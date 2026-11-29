@@ -2152,10 +2152,11 @@ html { scroll-behavior: smooth; }
   .md-typeset .toc-chapter__body > :first-child { margin-top: 0; }
 }
 
-/* トップの見出し：ヘッダーと同じ題名の画像を大きく置く */
-.home-hero__title--wordmark { line-height: 0 !important; letter-spacing: 0 !important; }
-.home-hero__title--wordmark img { display: inline-block; width: auto; height: 2.6rem; }
-@media (max-width: 600px) { .home-hero__title--wordmark img { height: 2rem; } }
+/* トップの見出しの下：サイトの説明の文章 */
+/* 色は見出しと同じ白にし，見出しとの区別は文字の大きさだけでつける。PC では1文ずつ改行する */
+.home-hero__lead { margin: .8rem 0 0; font-size: .7rem; line-height: 1.9; letter-spacing: .06em; color: #fff; }
+.home-hero__lead span { display: block; }
+@media (max-width: 600px) { .home-hero__lead { max-width: 20rem; margin-left: auto; margin-right: auto; text-align: left; } .home-hero__lead span { display: inline; } }
 
 /* ヘッダーの題名の左端を，下のタブの文字の左端にそろえる（PC でメニューのボタンがないとき） */
 @media screen and (min-width: 76.25em) {
@@ -2164,5 +2165,4 @@ html { scroll-behavior: smooth; }
 /* 題名の画像は P の矢印が P より少し左に出るので，P の縦線を下のタブや説明文の左端にそろえるため左に寄せる */
 @media screen and (min-width: 76.25em) {
   .md-header__topic:first-child .md-ellipsis { margin-left: -.2rem; }
-  .home-hero__title--wordmark img { margin-left: -.42rem; }
 }
