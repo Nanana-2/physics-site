@@ -4,10 +4,7 @@
 -#}
 <nav class="md-nav md-nav--primary" aria-label="メニュー" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-nav__button md-logo" aria-label="{{ config.site_name }}">
-      {% include "partials/logo.html" %}
-    </a>
-    {{ config.site_name }}
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="site-wordmark" aria-label="{{ config.site_name }}"></a>
   </label>
   <div class="drawer">
     {% include "partials/side-chapters.html" %}

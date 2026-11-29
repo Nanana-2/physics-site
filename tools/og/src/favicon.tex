@@ -1,0 +1,11 @@
+\documentclass[tikz]{standalone}
+\usepackage{graphicx}
+\definecolor{bg}{HTML}{1E1E1E}
+\begin{document}
+% ロゴ（logo.tex：ヘッダーの題名の最初の P と矢印）を正方形の中央に置く
+\begin{tikzpicture}
+\useasboundingbox (0,0) rectangle (2,2);
+\fill[bg] (0,0) rectangle (2,2);
+\node[inner sep=0] at (1,1) {\includegraphics[height=1.5cm]{logo.pdf}};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[tikz,border=1pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{acc}{HTML}{FFD60A}
+\begin{document}
+\begin{tikzpicture}[baseline]
+\node[inner sep=0,anchor=base west,text=white,font=\sffamily\bfseries] (a) at (0,0) {P};
+\node[inner sep=0,anchor=base west,text=white,font=\sffamily\bfseries] (b) at (a.base east) {ractice};
+\node[inner sep=0,anchor=base west,text=white,font=\sffamily\bfseries] (c) at ([xshift=3.6pt]b.base east) {P};
+\node[inner sep=0,anchor=base west,text=white,font=\sffamily\bfseries] (d) at (c.base east) {hysics};
+% ベクトルの矢印
+\draw[acc,line width=0.75pt,-{Stealth[length=2.6pt,width=3pt]}] ([xshift=0.2pt,yshift=1.7pt]a.north west) -- ([xshift=1.6pt,yshift=1.7pt]a.north east);
+% 演算子の山形
+\draw[acc,line width=0.75pt,line join=miter] ([xshift=0.9pt,yshift=1.1pt]c.north west) -- ([yshift=2.9pt]c.north) -- ([xshift=-0.9pt,yshift=1.1pt]c.north east);
+\end{tikzpicture}
+\end{document}
