@@ -1732,7 +1732,7 @@ html { scroll-behavior: smooth; }
 .md-typeset .exam-builder__filters .exam-builder__check::before { content: "✓"; display: inline-block; width: 0; margin-right: 0; overflow: hidden; color: var(--site-navy); vertical-align: top; }
 .md-typeset .exam-builder__filters .exam-builder__check.is-on::before { width: 1em; margin-right: .15em; }
 [data-md-color-scheme="slate"] .md-typeset .exam-builder__check::before { color: #a4a4a4; }
-.md-typeset .exam-builder__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin: .9rem 0 .6rem; font-size: var(--fs-70); color: var(--md-default-fg-color--light); }
+.md-typeset .exam-builder__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin: .9rem 0 .6rem; font-size: var(--fs-70); color: var(--md-typeset-color); }
 .md-typeset .exam-builder__select { display: inline-flex; align-items: center; gap: .5rem; }
 .md-typeset .exam-builder__random { display: inline-flex; align-items: center; gap: .4rem; }
 .md-typeset .exam-builder__random .exam-builder__chip { white-space: nowrap; }
@@ -1771,7 +1771,7 @@ html { scroll-behavior: smooth; }
 /* 選んだ問題の行：番号・題名と分野・並べ替えと外す */
 .md-typeset [data-exam-chosen] .exam-builder__row { grid-template-columns: 2.6rem 1fr auto; }
 .md-typeset .exam-builder__text { display: flex; flex-direction: column; gap: .1em; }
-.md-typeset .exam-builder__meta { font-size: var(--fs-64); color: var(--md-default-fg-color--light); }
+.md-typeset .exam-builder__meta { font-size: var(--fs-64); color: var(--md-typeset-color); }
 .md-typeset .exam-builder__ops { display: inline-flex; gap: .25rem; }
 .md-typeset .exam-builder__ops button {
   width: 1.7rem; height: 1.7rem; border: none; background: #f6f6f6; color: var(--md-typeset-color); font: inherit; font-size: var(--fs-72); cursor: pointer;
@@ -1779,12 +1779,12 @@ html { scroll-behavior: smooth; }
 .md-typeset .exam-builder__ops button:hover { background: #e3e3e3; }
 .md-typeset .exam-builder__ops button:disabled { opacity: .3; cursor: default; }
 [data-md-color-scheme="slate"] .md-typeset .exam-builder__ops button { background: rgba(255, 255, 255, .06); }
-.md-typeset .exam-builder__empty { margin: .6rem .2rem; font-size: var(--fs-72); color: var(--md-default-fg-color--light); }
+.md-typeset .exam-builder__empty { margin: .6rem .2rem; font-size: var(--fs-72); color: var(--md-typeset-color); }
 .md-typeset .exam-builder__clear { display: flex; justify-content: flex-end; margin-top: .6rem; }
 
 /* 印刷の設定：題名は検索窓と同じ形，選択肢は難易度のボタンと同じ形 */
 .md-typeset .finder__search.exam-builder__title { margin: 0 0 1rem; }
-.md-typeset .exam-builder__title-label { flex: none; font-size: var(--fs-72); color: var(--md-default-fg-color--light); }
+.md-typeset .exam-builder__title-label { flex: none; font-size: var(--fs-72); color: var(--md-typeset-color); }
 .md-typeset .exam-builder__settings { display: grid; grid-template-columns: 5em 1fr; align-items: center; gap: .6rem 1rem; margin: 0; font-size: var(--fs-72); }
 .md-typeset .exam-builder__settings dt { margin: 0; color: var(--md-typeset-color); font-weight: 400; }
 .md-typeset .exam-builder__settings dd { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; }
@@ -1802,12 +1802,12 @@ html { scroll-behavior: smooth; }
 /* 院試過去問：年度と科目ごとの見出し（まとめて加えるボタンつき）と，行の分野 */
 .md-typeset .exam-builder__group {
   display: flex; align-items: center; justify-content: space-between; gap: .6rem;
-  padding: .7rem .2rem .35rem; border-bottom: 1px solid #ececec; font-size: var(--fs-72); color: var(--md-default-fg-color--light);
+  padding: .7rem .2rem .35rem; border-bottom: 1px solid #ececec; font-size: var(--fs-72); color: var(--md-typeset-color);
 }
 [data-md-color-scheme="slate"] .md-typeset .exam-builder__group { border-color: rgba(255, 255, 255, .07); }
 .md-typeset .exam-builder__group .exam-builder__chip { font-size: var(--fs-65); }
 .md-typeset .exam-builder__group .exam-builder__chip:disabled { opacity: .45; cursor: default; }
-.md-typeset .exam-builder__fields { font-size: var(--fs-64); color: var(--md-default-fg-color--light); white-space: nowrap; }
+.md-typeset .exam-builder__fields { font-size: var(--fs-64); color: var(--md-typeset-color); white-space: nowrap; }
 
 /* 注意書き：普段は閉じておき，開くと定型文のボタンと解答時間・自由に書く欄が出る */
 /* Material の折りたたみ（admonition の形）の枠・色・アイコンは使わない */
@@ -1816,12 +1816,11 @@ html { scroll-behavior: smooth; }
   display: inline-flex; align-items: center; gap: .4rem; margin: 0; padding: .3rem 0; border: none; border-radius: 0; background: none;
   color: var(--md-typeset-color); font-weight: 400; cursor: pointer;
 }
-.md-typeset details.exam-builder__notes > summary::before { content: "＋"; position: static; width: auto; height: auto; mask: none; -webkit-mask: none; background: none; transform: none; }
-.md-typeset details.exam-builder__notes[open] > summary::before { content: "－"; }
+.md-typeset details.exam-builder__notes > summary::before { display: none; }
 .md-typeset details.exam-builder__notes > summary::after { display: none; }
 .md-typeset details.exam-builder__notes > summary:hover { opacity: .7; }
 .md-typeset .exam-builder__notes-count { margin-left: .8em; }
-.md-typeset .exam-builder__notes-lead { margin: .6rem 0; color: var(--md-default-fg-color--light); }
+.md-typeset .exam-builder__notes-lead { margin: .6rem 0; color: var(--md-typeset-color); }
 .md-typeset .exam-builder__notes-list { display: grid; grid-template-columns: repeat(auto-fill, 10rem); gap: .35rem; }
 .md-typeset .exam-builder__notes-list button {
   padding: .3rem .8rem; border: none; background: #f6f6f6; color: var(--md-typeset-color); font: inherit; cursor: pointer; transition: background .15s;
@@ -1836,6 +1835,7 @@ html { scroll-behavior: smooth; }
   width: 5em; padding: .3rem .5rem; border: none; border-radius: 0; background: #f6f6f6; color: var(--md-typeset-color); font: inherit;
 }
 .md-typeset .exam-builder__notes-field--memo input { flex: 1; width: auto; min-width: 0; }
+.md-typeset .exam-builder__notes-field--memo > span { flex: none; width: 2em; }
 .md-typeset .exam-builder__notes-field input:disabled { opacity: .45; }
 [data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-field input { background: rgba(255, 255, 255, .06); }
 
@@ -1852,7 +1852,7 @@ html { scroll-behavior: smooth; }
 [data-md-color-scheme="slate"] .md-typeset a.exam-builder__open { background-color: #4b4b4b; }
 .md-typeset a.exam-builder__open.is-disabled { opacity: .45; }
 .md-typeset .exam-builder__status { font-size: var(--fs-70); color: var(--md-default-fg-color--light); }
-.md-typeset .exam-builder__note { font-size: var(--fs-66); color: var(--md-default-fg-color--light); }
+.md-typeset .exam-builder__note { font-size: var(--fs-66); color: var(--md-typeset-color); }
 /* PC：ほかの一覧ページと同じく，見出しを左の列，中身を右の列に並べる。見出しの外に置くもの（ボタンと注記）は右の列にそろえる */
 @media (min-width: 1100px) {
   .md-typeset .exam-builder > :not(.toc-chapter) { margin-left: 17rem; }

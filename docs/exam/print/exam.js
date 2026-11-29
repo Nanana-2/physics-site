@@ -1,5 +1,5 @@
 // 問題の印刷ページ：URL の設定に従って問題ページから問題と解答を取り出し，試験問題のような体裁でページに割り付ける。
-// 例：?p=01mechanics/03/03_050,pastexam/todai-ributsu/R7_1&title=物理学 期末試験&num=mon&paper=A4&break=0&book=0&notes=open,time&time=90&memo=…
+// 例：?p=01mechanics/03/03_050,pastexam/todai-ributsu/R7_1&title=物理学 期末試験&num=mon&paper=A4&break=0&book=0&notes=open,time&time=90&memo=…&memo=…
 // 院試過去問を含むときは，題名の下に出典の注を入れる（東大理物の二次利用の条件：出典，引用元，改変したこと，解答が大学の公表したものでないこと）。
 // 設定は問題を印刷するページ（docs/exam.md と docs/javascripts/exam.js）が作る。
 (() => {
@@ -19,7 +19,7 @@
     book: q.get("book") === "1",
     notes: (q.get("notes") || "").split(","),
     time: String(Math.min(600, Number(q.get("time")) || 0) || ""),
-    memo: (q.get("memo") || "").slice(0, 60),
+    memos: q.getAll("memo").map((m) => m.slice(0, 60)).filter(Boolean).slice(0, 3),
   };
   const isExam = (id) => id.startsWith("pastexam/");
   // 注意書きの定型文。pages の数は組み終えてから入れる
@@ -31,8 +31,8 @@
       sheet: "解答は，別紙の解答用紙に書きなさい。",
     };
     const lines = ["open", "time", "pages", "sheet"].filter((k) => opt.notes.includes(k) && text[k]).map((k) => text[k]);
-    if (opt.memo) lines.push(esc(opt.memo));
-    return lines.slice(0, 4);
+    opt.memos.forEach((m) => lines.push(esc(m)));
+    return lines;
   };
   const plain = (i) => opt.num === "box" ? `<span class="cite-box">${i}</span>` : opt.num === "dai" ? `第 ${i} 問` : `問題 ${i}`;
   const label = (i) => opt.num === "box" ? `<span class="q-head__box">${i}</span>` : opt.num === "dai" ? `<span>第<span class="q-head__num">${i}</span>問</span>` : `<span>問題<span class="q-head__num">${i}</span></span>`;
@@ -151,7 +151,7 @@
 
   const padTo4 = (pages, site) => { while (pages.length % 4) pages.push(newPage(site)); };
   // 題名の下に置くもの：注意書き（問題の側だけ）と，院試過去問の出典の注（問題と解答の両方）
-  // 出典の注は，問題の側では注意事項の最後の番号として入れる（注意書きの4行とは別に数える）。解答・解説の側では「注」の段落にする
+  // 出典の注は，問題の側では注意事項の最後の番号として入れる。解答・解説の側では「注」の段落にする
   let cites = [];
   const notesHtml = (answer) => {
     if (answer) return cites.map((c) => `<p class="exam-cite">注　${c}</p>`).join("");

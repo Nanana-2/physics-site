@@ -8,9 +8,9 @@
   const MAX = 6;
   const ID = /^[0-9a-z_-]+\/[0-9a-z_-]+\/[0-9A-Za-z_]+$/;
   const EXAM = "pastexam";
-  // 注意書き：印を付けた定型文と自由に書いた1行を，題名の下（冊子は表紙）に並べる。合わせて4行まで
+  // 注意書き：印を付けた定型文と，自由に書いた行（3行まで）を，題名の下（冊子は表紙）に並べる
   const NOTES = [["open", "合図まで開かない"], ["time", "解答時間"], ["pages", "ページ数"], ["sheet", "解答は別紙に"]];
-  const NOTE_MAX = 4;
+  const MEMO_MAX = 3;
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
   const chosen = () => read(KEY, []).filter((id) => ID.test(id)).slice(0, MAX);
@@ -35,9 +35,12 @@
 
     // URL に問題や設定があれば，それを読み込む（共有されたリンク）
     const params = new URLSearchParams(location.search);
-    const settings = Object.assign({ title: "", num: "mon", paper: "A4", book: "0", break: "0", notes: "", time: "", memo: "" }, read(SETTINGS, {}));
+    const settings = Object.assign({ title: "", num: "mon", paper: "A4", book: "0", break: "0", notes: "", time: "", memos: [] }, read(SETTINGS, {}));
+    if (!Array.isArray(settings.memos)) settings.memos = [];
+    delete settings.memo;
     if (params.get("p")) write(KEY, params.get("p").split(",").filter((id) => ID.test(id) && byId.has(id)).slice(0, MAX));
-    ["title", "num", "paper", "book", "break", "notes", "time", "memo"].forEach((k) => { if (params.has(k)) settings[k] = params.get(k); });
+    ["title", "num", "paper", "book", "break", "notes", "time"].forEach((k) => { if (params.has(k)) settings[k] = params.get(k); });
+    if (params.has("memo")) settings.memos = params.getAll("memo").slice(0, MEMO_MAX);
     write(SETTINGS, settings);
 
     const query = () => {
@@ -45,11 +48,11 @@
       const notes = noteKeys();
       if (notes.length) q.set("notes", notes.join(","));
       if (notes.includes("time")) q.set("time", settings.time);
-      if (settings.memo) q.set("memo", settings.memo);
+      settings.memos.filter(Boolean).forEach((m) => q.append("memo", m));
       return `?${q.toString()}`;
     };
-    let timer;
-    const status = (text) => { clearTimeout(timer); $("[data-exam-status]").textContent = text; timer = setTimeout(() => { $("[data-exam-status]").textContent = ""; }, 2500); };
+    // 操作の結果は文で知らせない（選んだ問題の一覧と数が変わるので見ればわかる）。コピーだけはボタンの文字で知らせる
+    const status = () => {};
 
     // 分野のタブと章の選択。その範囲の問題を一覧にし，行の「追加」で選ぶ
     const subjects = [...new Map(index.map((p) => [p.subjectSlug, p.subject])).entries()];
@@ -271,23 +274,21 @@
     const notesBox = $("[data-exam-notes]");
     const noteKeys = () => settings.notes.split(",").filter((k) => NOTES.some(([key]) => key === k));
     const timeInput = $("[data-exam-time]");
-    const memoInput = $("[data-exam-memo]");
+    const memoInputs = [...root.querySelectorAll("[data-exam-memo]")];
     const markNotes = () => {
       const keys = noteKeys();
-      const lines = keys.length + (settings.memo ? 1 : 0);
+      const lines = keys.length + settings.memos.filter(Boolean).length;
       notesBox.querySelectorAll("[data-note]").forEach((b) => {
         const on = keys.includes(b.dataset.note);
         b.classList.toggle("is-on", on);
         b.setAttribute("aria-pressed", String(on));
-        b.disabled = !on && lines >= NOTE_MAX;
       });
       timeInput.disabled = !keys.includes("time");
-      memoInput.disabled = !settings.memo && lines >= NOTE_MAX;
-      $("[data-exam-notes-count]").textContent = lines ? `${lines}行` : "なし";
+      $("[data-exam-notes-count]").textContent = lines ? `${lines}行` : "";
     };
     notesBox.querySelector("[data-exam-note-list]").innerHTML = NOTES.map(([key, name]) => `<button type="button" data-note="${key}">${name}</button>`).join("");
     timeInput.value = settings.time;
-    memoInput.value = settings.memo;
+    memoInputs.forEach((input, i) => { input.value = settings.memos[i] || ""; });
     notesBox.addEventListener("click", (e) => {
       const b = e.target.closest("[data-note]");
       if (!b) return;
@@ -299,13 +300,21 @@
       renderChosen();
     });
     timeInput.addEventListener("input", () => { settings.time = String(Math.max(1, Math.min(600, Number(timeInput.value) || 0)) || ""); write(SETTINGS, settings); renderChosen(); });
-    memoInput.addEventListener("input", () => { settings.memo = memoInput.value.trim(); write(SETTINGS, settings); markNotes(); renderChosen(); });
+    memoInputs.forEach((input) => input.addEventListener("input", () => {
+      settings.memos = memoInputs.map((x) => x.value.trim());
+      write(SETTINGS, settings);
+      markNotes();
+      renderChosen();
+    }));
     markNotes();
 
     $("[data-exam-open]").addEventListener("click", (e) => { if (!chosen().length) { e.preventDefault(); status("問題を選んでください"); } });
     $("[data-exam-share]").addEventListener("click", async () => {
       if (!chosen().length) { status("問題を選んでください"); return; }
-      try { await navigator.clipboard.writeText(new URL(query(), base).href); status("リンクをコピーしました"); } catch (e) { status("コピーできませんでした"); }
+      const button = $("[data-exam-share]");
+      const label = "このセットのリンクをコピー";
+      try { await navigator.clipboard.writeText(new URL(query(), base).href); button.textContent = "コピーしました"; } catch (e) { button.textContent = "コピーできませんでした"; }
+      setTimeout(() => { button.textContent = label; }, 2000);
     });
 
     // 分野の一覧ページから来たとき（?subject=）はその分野を開く。そうでなければ，選んだ最初の問題の分野を開く
