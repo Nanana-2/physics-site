@@ -1,0 +1,13 @@
+\documentclass[tikz]{standalone}
+\usepackage{fix-cm}
+\usetikzlibrary{arrows.meta}
+\definecolor{bg}{HTML}{1E1E1E}\definecolor{acc}{HTML}{FFD60A}
+\begin{document}
+\begin{tikzpicture}[font=\fontsize{50}{50}\sffamily\bfseries]
+\useasboundingbox (0,0) rectangle (2,2);
+\clip (0,0) rectangle (2,2);
+\fill[bg] (0,0) rectangle (2,2);
+\node[inner sep=0,anchor=base,text=white] (a) at (0.98,0.6) {p};
+\draw[acc,line width=3.40pt,-{Stealth[length=8.00pt,width=10.00pt]}] ([xshift=0.00pt,yshift=30.70pt]a.base west) -- ([xshift=4.00pt,yshift=30.70pt]a.base east);
+\end{tikzpicture}
+\end{document}
