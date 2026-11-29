@@ -1,10 +1,8 @@
-\documentclass[tikz,border=0.5pt]{standalone}
-\usepackage{fix-cm}
+\documentclass[border=0.5pt]{standalone}
+\usepackage{tikz,graphicx}
 \usetikzlibrary{arrows.meta}
 \definecolor{acc}{HTML}{FFD60A}
 \begin{document}
-\begin{tikzpicture}[font=\fontsize{40}{40}\sffamily\bfseries]
-\node[inner sep=0,anchor=base,text=white] (a) at (0,0) {p};
-\draw[acc,line width=2.72pt,-{Stealth[length=6.40pt,width=8.00pt]}] ([xshift=0.00pt,yshift=24.56pt]a.base west) -- ([xshift=3.20pt,yshift=24.56pt]a.base east);
-\end{tikzpicture}
+% ヘッダーの題名（wordmark.tex）の最初の P と矢印をそのまま拡大する
+\scalebox{3.6}{\input{P.tikz}\unskip}
 \end{document}
