@@ -330,9 +330,9 @@ def _subject_index(html, page, config):
         )
         sections.append(
             f'<section class="toc-chapter" id="ch{number}"><h2 class="toc-chapter__head"><span class="toc-chapter__no">{number}</span>'
-            f'<span class="toc-chapter__title">{title}</span></h2>'
+            f'<span class="toc-chapter__title">{title}</span></h2><div class="toc-chapter__body">'
             + (f'<p class="wip-note">{note}</p>' if note else "")
-            + f"{rows}</section>"
+            + f"{rows}</div></section>"
         )
         index.append(
             f'<a class="toc-index__link" href="#ch{number}"><span class="toc-index__no">{number}</span>'
@@ -406,7 +406,7 @@ def _exam_section(year: str, data: dict, href_prefix: str = "") -> str:
         body += f'<p class="toc-note">{data["note"]}</p>'
     return (
         f'<section class="toc-chapter" id="{year}"><h2 class="toc-chapter__head">'
-        f'<span class="toc-chapter__title">{data["name"]}</span></h2>{body}</section>'
+        f'<span class="toc-chapter__title">{data["name"]}</span></h2><div class="toc-chapter__body">{body}</div></section>'
     )
 
 
