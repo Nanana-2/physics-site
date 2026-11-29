@@ -330,9 +330,9 @@ def _subject_index(html, page, config):
         )
         sections.append(
             f'<section class="toc-chapter" id="ch{number}"><h2 class="toc-chapter__head"><span class="toc-chapter__no">{number}</span>'
-            f'<span class="toc-chapter__title">{title}</span></h2>'
+            f'<span class="toc-chapter__title">{title}</span></h2><div class="toc-chapter__body">'
             + (f'<p class="wip-note">{note}</p>' if note else "")
-            + f"{rows}</section>"
+            + f"{rows}</div></section>"
         )
         index.append(
             f'<a class="toc-index__link" href="#ch{number}"><span class="toc-index__no">{number}</span>'
@@ -406,7 +406,7 @@ def _exam_section(year: str, data: dict, href_prefix: str = "") -> str:
         body += f'<p class="toc-note">{data["note"]}</p>'
     return (
         f'<section class="toc-chapter" id="{year}"><h2 class="toc-chapter__head">'
-        f'<span class="toc-chapter__title">{data["name"]}</span></h2>{body}</section>'
+        f'<span class="toc-chapter__title">{data["name"]}</span></h2><div class="toc-chapter__body">{body}</div></section>'
     )
 
 
@@ -630,14 +630,14 @@ def _home(html: str, page, config) -> str:
         + _home_heading("何のサイト？", "about")
         + sections.get("何のサイト？", "")
         # 背景の帯をもう一度見せる欄：問題を探す・問題用紙をつくる・参考文献一覧への入口（「何のサイト？」を読んだ人がそのまま次へ進めるよう，すぐ後に置く）
-        + '<div class="home-band"><div class="home-tiles">'
+        + '<div class="home-band"><section class="home-sec">' + _home_heading("便利な機能", "tools") + '<div class="home-sec__body"><div class="home-tiles">'
         '<a class="home-tile" href="tags/"><span class="home-tile__body"><span class="home-tile__name">問題を探す</span>'
         '<span class="home-tile__desc">キーワードと難易度で，すべての分野から問題を絞り込みます。</span></span></a>'
         '<a class="home-tile" href="exam/"><span class="home-tile__body"><span class="home-tile__name">問題用紙をつくる</span>'
         '<span class="home-tile__desc">好きな問題を選んで，試験の形式で印刷します。</span></span></a>'
         '<a class="home-tile" href="books/"><span class="home-tile__body"><span class="home-tile__name">参考文献一覧</span>'
         '<span class="home-tile__desc">このサイトを作るにあたって参照した教科書を紹介します。</span></span></a>'
-        '</div></div>'
+        '</div></div></section></div>'
         + _home_heading("AIの利用について", "ai")
         + sections.get("AIの利用について", "")
         + _home_heading("推奨される使い方", "usage")

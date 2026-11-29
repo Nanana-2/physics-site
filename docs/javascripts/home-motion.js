@@ -33,13 +33,13 @@
     });
     if (sheets.length) sheets[sheets.length - 1].classList.add("home-sheet--last");
 
-    /* 節の組み立て：見出しと，次の見出しまでの中身を section.home-sec にまとめる */
+    /* 節の組み立て：見出しと，次の見出しまでの中身を section.home-sec にまとめる（共有と運営者情報は入れない） */
     darks.concat(sheets).forEach(function (box) {
       Array.prototype.forEach.call(box.querySelectorAll(":scope > h2.home-head"), function (h) {
         var sec = document.createElement("section"), main = document.createElement("div");
         sec.className = "home-sec"; main.className = "home-sec__body";
         box.insertBefore(sec, h);
-        for (var n = h.nextElementSibling; n && !n.matches("h2"); ) { var nx = n.nextElementSibling; main.appendChild(n); n = nx; }
+        for (var n = h.nextElementSibling; n && !n.matches("h2, .page-share, .owner"); ) { var nx = n.nextElementSibling; main.appendChild(n); n = nx; }
         sec.appendChild(h); sec.appendChild(main);
       });
     });
