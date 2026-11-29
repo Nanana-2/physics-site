@@ -49,6 +49,13 @@
 
   const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return [...t.content.children]; };
   const status = (text) => { document.querySelector("[data-status]").textContent = text; };
+  // 組み終えるまでの進み具合：問題の読み込み（0〜40%），数式（40〜70%），ページ割り（70〜100%）
+  const progress = (ratio, text) => {
+    const bar = document.querySelector("[data-progress]");
+    if (bar) { bar.hidden = ratio >= 1; bar.firstElementChild.style.width = `${Math.round(ratio * 100)}%`; }
+    if (text) status(text);
+  };
+  const tick = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 
   // 問題ページの HTML から，問題・考え方・解答を取り出す
   const extract = (doc, url) => {
@@ -77,6 +84,12 @@
       title: doc.querySelector("h1.problem-title")?.textContent.trim() || "",
       // 過去問の出典の注記は，題名の下の注にまとめるので問題文からは除く
       problem: [...(doc.querySelector(".problem-box__body")?.children || [])].filter((n) => !n.classList.contains("problem-source")),
+      // 過去問の出典（大学，年度，科目，大問，引用元）。ページの出典の注記から読む
+      source: (() => {
+        const n = doc.querySelector(".problem-source");
+        const m = n && n.textContent.match(/出典：(\S+) (\S+?年度)修士課程入学試験 (.+?) (第\d+問)（引用元：(\S+?)）/);
+        return m ? { university: m[1], head: `${m[2]} ${m[3]}`, number: m[4], url: m[5] } : null;
+      })(),
       approach: [...(doc.querySelector(".approach")?.children || [])],
       parts,
       notes,
@@ -177,6 +190,26 @@
     if (scale < 1) pages.style.zoom = scale;
   };
 
+  // 数式の大きさを px に固定する。MathJax は数式の幅と高さを ex で書くので，そのままでは周りのフォントの
+  // x の高さや，画面に合わせて縮めたときのブラウザの扱いで数式の大きさが変わり，行からはみ出すことがある。
+  // ここでは 1ex = 0.514em（体裁を決めたときの原ノ味明朝での値）で px に直し，どの環境でも本文に対して同じ大きさにする。
+  // あわせて，本文の幅より広い別行の式は，幅に収まるよう縮める
+  const EX = 0.514;
+  const fixMath = (flow) => {
+    const width = flow.clientWidth;
+    flow.querySelectorAll("mjx-container > svg").forEach((svg) => {
+      const w = parseFloat(svg.getAttribute("width")), h = parseFloat(svg.getAttribute("height"));
+      if (!w || !/ex$/.test(svg.getAttribute("width") || "")) return;
+      const ex = EX * parseFloat(getComputedStyle(svg.parentNode).fontSize);
+      const display = svg.parentNode.getAttribute("display") === "true";
+      const scale = display && w * ex > width ? width / (w * ex) : 1;
+      const va = parseFloat(svg.style.verticalAlign) || 0;
+      svg.style.width = `${(w * ex * scale).toFixed(2)}px`;
+      svg.style.height = `${(h * ex * scale).toFixed(2)}px`;
+      if (va) svg.style.verticalAlign = `${(va * ex * scale).toFixed(2)}px`;
+    });
+  };
+
   const build = async () => {
     document.querySelector("[data-back]").href = `../${location.search}`;
     if (!ids.length) { status(""); document.getElementById("pages").innerHTML = '<p class="message">問題が選ばれていません。問題を印刷するページで問題を選んでください。</p>'; return; }
@@ -187,25 +220,28 @@
     document.title = `${opt.title}｜大学物理の問題集`;
 
     const base = new URL("../../", location.href);
+    let loaded = 0;
+    progress(0, `問題を読み込んでいます（0 / ${ids.length}）`);
     const items = await Promise.all(ids.map(async (id) => {
       const url = new URL(`${id}/`, base);
       const res = await fetch(url);
       if (!res.ok) throw new Error(id);
-      return { id, ...extract(new DOMParser().parseFromString(await res.text(), "text/html"), url) };
+      const item = { id, ...extract(new DOMParser().parseFromString(await res.text(), "text/html"), url) };
+      loaded++;
+      progress(0.4 * loaded / ids.length, `問題を読み込んでいます（${loaded} / ${ids.length}）`);
+      return item;
     }));
     // 院試過去問の出典の注。大学ごとに，どの問題がどの年度の何問かを並べる
     // 同じ年度と科目の大問は「令和7年度 専門科目 第1問，第2問」のようにまとめる
     const merge = (rows) => rows.map(([, head, no], k) => esc(k && rows[k - 1][1] === head ? no : `${head} ${no}`)).join("，");
     const examIdx = items.map((it, i) => [it, i]).filter(([it]) => isExam(it.id));
     if (examIdx.length) {
-      const data = (await (await fetch(new URL("problem-index.json", base))).json()).exams || [];
-      const info = new Map(data.map((e) => [e.url.replace(/\/$/, ""), e]));
       const byUniv = new Map();
       examIdx.forEach(([it, i]) => {
-        const e = info.get(it.id);
+        const e = it.source;
         if (!e) return;
-        if (!byUniv.has(e.university)) byUniv.set(e.university, { url: e.sourceUrl, rows: [] });
-        byUniv.get(e.university).rows.push([i + 1, `${e.yearName} ${e.groupName}`, e.examNumber]);
+        if (!byUniv.has(e.university)) byUniv.set(e.university, { url: e.url, rows: [] });
+        byUniv.get(e.university).rows.push([i + 1, e.head, e.number]);
       });
       cites = [...byUniv.entries()].map(([univ, { url, rows }]) =>
         `${rows.map(([n]) => plain(n)).join("，")} は，${esc(univ)}の入学試験問題（${merge(rows)}）からの引用です。引用元は <span class="nowrap">${esc(url)}</span> です。Web 掲載にあたり，数式のテキスト化などの改変をしています。解答・解説は当サイトが独自に作成したもので，大学が公表したものではありません。`);
@@ -217,9 +253,18 @@
     flow.append(...prob.map((b) => b.node), ...ans.map((b) => b.node));
     while (!(window.MathJax && MathJax.typesetPromise)) await new Promise((r) => setTimeout(r, 50));
     await MathJax.startup.promise;
-    await MathJax.typesetPromise([flow]);
+    // 数式は要素を少しずつ組み，そのたびに進み具合を進める（一度に組むと，終わるまで画面が止まって見える）
+    const nodes = [...flow.children];
+    const STEP = 12;
+    for (let k = 0; k < nodes.length; k += STEP) {
+      progress(0.4 + 0.3 * k / nodes.length, "数式を組んでいます");
+      await MathJax.typesetPromise(nodes.slice(k, k + STEP));
+    }
     await document.fonts.ready;
     await Promise.all([...flow.querySelectorAll("img")].map((img) => img.complete ? 0 : new Promise((r) => { img.onload = img.onerror = r; })));
+    fixMath(flow);
+    progress(0.7, "ページに割り付けています");
+    await tick();
     // 図はサイトでは 1.4 倍に拡大して表示している。印刷では TikZ で描いたときの大きさに戻す
     flow.querySelectorAll("img").forEach((img) => { if (img.naturalWidth) img.style.width = `${(img.naturalWidth * 0.75 / 1.4).toFixed(1)}pt`; });
 
@@ -245,7 +290,7 @@
     }
     flow.remove();
     const total = document.querySelectorAll(".page").length;
-    status(`${opt.paper}・${total} ページ`);
+    progress(1, `${opt.paper}・${total} ページ`);
     const button = document.querySelector("[data-print]");
     button.disabled = false;
     button.addEventListener("click", () => window.print());

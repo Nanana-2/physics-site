@@ -22,6 +22,9 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 .toolbar__status { flex: 1; text-align: right; opacity: .8; }
 .toolbar__print { padding: 6px 18px; border: none; border-radius: 3px; background: #f2c200; color: #1a1a1a; font: inherit; cursor: pointer; }
 .toolbar__print:disabled { opacity: .5; cursor: default; }
+/* 組み終えるまでの進み具合（操作欄の下端の細い線） */
+.toolbar__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .15); }
+.toolbar__progress span { display: block; width: 0; height: 100%; background: #f2c200; transition: width .3s; }
 
 /* 組版前の流し込み先：用紙の本文幅で見えないところに置いて大きさを測る */
 .flow { position: absolute; left: -9999px; top: 0; width: calc(var(--paper-w) - 2 * var(--margin-x)); visibility: hidden; }
