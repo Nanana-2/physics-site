@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{#- ページの題名：トップは「Practice Physics｜大学物理の問題集」，問題ページは分野名を添える -#}
+{#- ページの題名：トップは「Practice Physics」，問題ページは分野名を添える -#}
 {% block htmltitle %}
   {% if page and page.is_homepage %}
-    <title>{{ config.site_name }}｜大学物理の問題集</title>
+    <title>{{ config.site_name }}</title>
   {% elif page and page.meta and page.meta.seo_subject %}
     <title>{{ page.title | striptags }}｜{{ page.meta.seo_subject }}の演習問題 - {{ config.site_name }}</title>
   {% elif page and page.title %}
@@ -58,8 +58,8 @@
     <div class="home-ring" aria-hidden="true" data-home-ring data-ring-base="{{ 'assets/images/ring/' | url }}" style="background-image: url('{{ 'assets/images/index.jpg' | url }}');"></div>
     <section class="home-hero" style="background-image: url('{{ 'assets/images/index.jpg' | url }}');">
       <div class="home-hero__inner">
-        <h1 class="home-hero__title">大学物理の問題集</h1>
-        <p class="home-hero__facts">物理6分野と物理数学・{{ page.meta.problem_total }}問で学べる大学物理の問題集サイト</p>
+        <h1 class="home-hero__title home-hero__title--wordmark"><img src="{{ 'assets/wordmark.svg' | url }}" alt="{{ config.site_name }}" width="75" height="14"></h1>
+        <p class="home-hero__lead"><span>大学物理の問題を定期試験レベルから院試レベルまで{{ page.meta.problem_total }}問でまとめてます！</span><span>下のリストから気になる分野を見てみましょう</span></p>
       </div>
     </section>
     <style>.md-content__inner > h1:first-child { display: none; }</style>
