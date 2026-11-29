@@ -1796,6 +1796,46 @@ html { scroll-behavior: smooth; }
 [data-md-color-scheme="slate"] .md-typeset .exam-builder__settings button.is-on { background: #4b4b4b; }
 .md-typeset .exam-builder__box { display: inline-flex; align-items: center; justify-content: center; width: 1.35em; height: 1.35em; border: 1.5px solid currentColor; line-height: 1; }
 
+/* 院試過去問：年度と科目ごとの見出し（まとめて加えるボタンつき）と，行の分野 */
+.md-typeset .exam-builder__group {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .7rem .2rem .35rem; border-bottom: 1px solid #ececec; font-size: var(--fs-72); color: var(--md-default-fg-color--light);
+}
+[data-md-color-scheme="slate"] .md-typeset .exam-builder__group { border-color: rgba(255, 255, 255, .07); }
+.md-typeset .exam-builder__group .exam-builder__chip { font-size: var(--fs-65); }
+.md-typeset .exam-builder__group .exam-builder__chip:disabled { opacity: .45; cursor: default; }
+.md-typeset .exam-builder__fields { font-size: var(--fs-64); color: var(--md-default-fg-color--light); white-space: nowrap; }
+
+/* 注意書き：普段は閉じておき，開くと定型文のボタンと解答時間・自由に書く欄が出る */
+/* Material の折りたたみ（admonition の形）の枠・色・アイコンは使わない */
+.md-typeset details.exam-builder__notes { margin: 1rem 0 0; padding: 0; border: none; border-radius: 0; box-shadow: none; background: none; font-size: var(--fs-72); }
+.md-typeset details.exam-builder__notes > summary {
+  display: inline-flex; align-items: center; gap: .4rem; margin: 0; padding: .3rem 0; border: none; border-radius: 0; background: none;
+  color: var(--md-default-fg-color--light); font-weight: 400; cursor: pointer;
+}
+.md-typeset details.exam-builder__notes > summary::before { content: "＋"; position: static; width: auto; height: auto; mask: none; -webkit-mask: none; background: none; transform: none; }
+.md-typeset details.exam-builder__notes[open] > summary::before { content: "－"; }
+.md-typeset details.exam-builder__notes > summary::after { display: none; }
+.md-typeset details.exam-builder__notes > summary:hover { color: var(--md-typeset-color); }
+.md-typeset .exam-builder__notes-count { margin-left: .8em; }
+.md-typeset .exam-builder__notes-lead { margin: .6rem 0; color: var(--md-default-fg-color--light); }
+.md-typeset .exam-builder__notes-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+.md-typeset .exam-builder__notes-list button {
+  padding: .3rem .8rem; border: none; background: #f6f6f6; color: var(--md-typeset-color); font: inherit; cursor: pointer; transition: background .15s;
+}
+.md-typeset .exam-builder__notes-list button:hover { background: #e3e3e3; }
+.md-typeset .exam-builder__notes-list button.is-on { background: var(--site-navy); color: #fff; }
+.md-typeset .exam-builder__notes-list button:disabled { opacity: .35; cursor: default; }
+[data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-list button { background: rgba(255, 255, 255, .06); }
+[data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-list button.is-on { background: #4b4b4b; }
+.md-typeset .exam-builder__notes-field { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; color: var(--md-default-fg-color--light); }
+.md-typeset .exam-builder__notes-field input {
+  width: 5em; padding: .3rem .5rem; border: none; border-radius: 0; background: #f6f6f6; color: var(--md-typeset-color); font: inherit;
+}
+.md-typeset .exam-builder__notes-field--memo input { flex: 1; width: auto; min-width: 0; }
+.md-typeset .exam-builder__notes-field input:disabled { opacity: .45; }
+[data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-field input { background: rgba(255, 255, 255, .06); }
+
 .md-typeset .exam-builder__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 .8rem; }
 .md-typeset a.exam-builder__open {
   display: inline-block; padding: .55rem 1.4rem; background-color: var(--site-navy); color: #fff; font-size: var(--fs-80);
@@ -1809,7 +1849,7 @@ html { scroll-behavior: smooth; }
 .md-typeset .exam-builder__note { font-size: var(--fs-66); color: var(--md-default-fg-color--light); }
 @media screen and (max-width: 30em) {
   .md-typeset .toc-row.exam-builder__row { grid-template-columns: 2.2rem 1fr auto; gap: .4rem; }
-  .md-typeset .exam-builder__list .toc-row__stars { display: none; }
+  .md-typeset .exam-builder__list .toc-row__stars, .md-typeset .exam-builder__list .exam-builder__fields { display: none; }
   .md-typeset [data-exam-chosen] .exam-builder__row { grid-template-columns: 1.2rem 1fr auto; }
   .md-typeset .exam-builder__ops { gap: .15rem; }
   .md-typeset .exam-builder__ops button { width: 1.5rem; height: 1.5rem; }

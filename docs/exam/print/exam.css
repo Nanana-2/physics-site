@@ -49,6 +49,16 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 .cover { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6mm; padding-bottom: 40mm; box-sizing: border-box; }
 .cover .exam-title { margin: 0; font-size: 13.3pt; }
 .cover__sub { margin: 0; font-size: 11.1pt; letter-spacing: .3em; }
+/* 表紙の注意書きと出典の注は，題名の下に左寄せで置く */
+.cover__head { display: flex; flex-direction: column; align-items: center; gap: 6mm; }
+.cover__notes { align-self: stretch; margin-top: 20mm; }
+
+/* 注意書き（注意事項の見出しと番号つきの行）と，院試過去問の出典の注。文字の大きさは本文と同じ */
+.exam-notes { margin: 0 0 4mm; }
+.exam-notes__head { font-family: var(--gothic); }
+.exam-notes__list { margin: 0; padding-left: 1.8em; }
+.exam-cite { margin: 0 0 6mm; padding-left: 2em; text-indent: -2em !important; }
+.cite-box { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 1.3em; height: 1.3em; border: .8pt solid #000; line-height: 1; vertical-align: -.15em; text-indent: 0; }
 
 /* 大問の見出し */
 .q-head { margin: 6mm 0 2mm; font-size: inherit; display: flex; align-items: center; gap: 1em; }
@@ -58,7 +68,7 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 
 /* 本文 */
 .pages p { margin: 0; text-align: justify; text-indent: 1em; }
-.pages .subq, .pages p.cont, .pages .subq__cont p, .pages figure p, .pages .a-label, .pages .a-source, .cover p { text-indent: 0; }
+.pages .subq, .pages p.cont, .pages .subq__cont p, .pages figure p, .pages .a-label, .pages .a-source, .cover p, .exam-notes p { text-indent: 0; }
 /* 小問は番号の幅をそろえ，続きの行（別行の式とそのあとの文）を小問の文の頭にそろえる */
 .pages .subq { display: flex; align-items: baseline; }
 .pages .subq__number { flex: none; width: 1.8em; }
@@ -80,3 +90,4 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 .pages aside { margin: 2mm 0; font-size: 8.5pt; line-height: 14pt; }
 
 .message { max-width: 560px; margin: 40px auto; padding: 0 16px; font-family: var(--gothic); }
+.nowrap { white-space: nowrap; }
