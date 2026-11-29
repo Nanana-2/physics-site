@@ -29,9 +29,8 @@
       time: opt.time ? `解答時間は ${opt.time} 分です。` : "",
       pages: opt.book ? "この問題冊子は，表紙を除いて <span data-page-count></span> ページあります。" : "問題は <span data-page-count></span> ページあります。",
       sheet: "解答は，別紙の解答用紙に書きなさい。",
-      calc: "電卓などの計算機は使えません。",
     };
-    const lines = ["open", "time", "pages", "sheet", "calc"].filter((k) => opt.notes.includes(k) && text[k]).map((k) => text[k]);
+    const lines = ["open", "time", "pages", "sheet"].filter((k) => opt.notes.includes(k) && text[k]).map((k) => text[k]);
     if (opt.memo) lines.push(esc(opt.memo));
     return lines.slice(0, 4);
   };

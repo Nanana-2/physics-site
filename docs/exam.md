@@ -10,9 +10,10 @@ hide:
 
 好きな問題を選ぶと，問題用紙と解答・解説の別冊を印刷できます。院試過去問も選ぶことができます。
 
-<div class="exam-builder" data-exam-builder data-index-url="../problem-index.json" markdown="0">
+<div class="toc exam-builder" data-exam-builder data-index-url="../problem-index.json" markdown="0">
   <section class="toc-chapter">
     <h2 class="toc-chapter__head"><span class="toc-chapter__no">1</span><span class="toc-chapter__title">問題を選ぶ</span></h2>
+    <div class="toc-chapter__body">
     <div class="finder__subjects" data-exam-subjects role="group" aria-label="分野"></div>
     <dl class="exam-builder__filters">
       <dt>章</dt>
@@ -32,17 +33,21 @@ hide:
       </span>
     </div>
     <div class="exam-builder__list" data-exam-list></div>
+    </div>
   </section>
 
   <section class="toc-chapter">
     <h2 class="toc-chapter__head"><span class="toc-chapter__no">2</span><span class="toc-chapter__title">選んだ問題<span class="exam-builder__count" data-exam-count></span></span></h2>
+    <div class="toc-chapter__body">
     <div data-exam-chosen></div>
     <div class="exam-builder__clear"><button type="button" class="exam-builder__chip" data-exam-clear hidden>すべて外す</button></div>
     <p class="exam-builder__empty" data-exam-empty>まだ問題が選ばれていません。上の一覧の「追加」から選んでください。</p>
+    </div>
   </section>
 
   <section class="toc-chapter">
     <h2 class="toc-chapter__head"><span class="toc-chapter__no">3</span><span class="toc-chapter__title">印刷の設定</span></h2>
+    <div class="toc-chapter__body">
     <label class="finder__search exam-builder__title">
       <span class="exam-builder__title-label">題名</span>
       <input type="text" data-exam-title maxlength="40" placeholder="物理学 問題" aria-label="題名">
@@ -53,7 +58,7 @@ hide:
       <dt>用紙</dt>
       <dd data-exam-option="paper"><button type="button" data-value="A4">A4</button><button type="button" data-value="B5">B5</button></dd>
       <dt>形式</dt>
-      <dd data-exam-option="book"><button type="button" data-value="0">プリント</button><button type="button" data-value="1">冊子（表紙つき）</button></dd>
+      <dd data-exam-option="book"><button type="button" data-value="0">プリント</button><button type="button" data-value="1">冊子</button></dd>
       <dt>改ページ</dt>
       <dd data-exam-option="break"><button type="button" data-value="0">続けて組む</button><button type="button" data-value="1">1問ごと</button></dd>
     </dl>
@@ -64,6 +69,7 @@ hide:
       <label class="exam-builder__notes-field"><span>解答時間</span><input type="number" min="1" max="600" step="5" data-exam-time aria-label="解答時間（分）"><span>分</span></label>
       <label class="exam-builder__notes-field exam-builder__notes-field--memo"><span>自由に書く</span><input type="text" maxlength="60" data-exam-memo placeholder="例：問題 1 と問題 2 は必ず解くこと。" aria-label="自由に書く注意書き"></label>
     </details>
+    </div>
   </section>
 
   <div class="exam-builder__actions">
@@ -72,6 +78,6 @@ hide:
     <span class="exam-builder__status" data-exam-status role="status" aria-live="polite"></span>
   </div>
   <p class="exam-builder__note">院試過去問を選んだときは，題名の下に出典の注が入ります。</p>
-  <p class="exam-builder__note">冊子形式は，ページ数を4の倍数にそろえて印刷します。冊子の形に並べるには，プリンターや PDF ビューアーの小冊子印刷の設定を使ってください。</p>
+  <p class="exam-builder__note">冊子形式は，表紙をつけ，ページ数を4の倍数にそろえて印刷します。冊子の形に並べるには，プリンターや PDF ビューアーの小冊子印刷の設定を使ってください。</p>
   <noscript>このページを使うには，ブラウザのJavaScriptを有効にしてください。</noscript>
 </div>

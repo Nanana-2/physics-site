@@ -9,7 +9,7 @@
   const ID = /^[0-9a-z_-]+\/[0-9a-z_-]+\/[0-9A-Za-z_]+$/;
   const EXAM = "pastexam";
   // 注意書き：印を付けた定型文と自由に書いた1行を，題名の下（冊子は表紙）に並べる。合わせて4行まで
-  const NOTES = [["open", "合図があるまで開かない"], ["time", "解答時間"], ["pages", "ページ数"], ["sheet", "解答は別紙に"], ["calc", "電卓は使えない"]];
+  const NOTES = [["open", "合図まで開かない"], ["time", "解答時間"], ["pages", "ページ数"], ["sheet", "解答は別紙に"]];
   const NOTE_MAX = 4;
   const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
