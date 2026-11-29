@@ -42,6 +42,8 @@
     tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], macros: { finalanswer: ["\\boxed{#1}", 1] } },
     svg: { fontCache: "global", matchFontHeight: false, mtextInheritFont: true }, // 数式は本文と同じ 10pt（和文の x の高さに合わせて拡大しない）
     startup: { typeset: false },
+    // 読み上げ用の情報は印刷には要らない。作ると数式を組む時間が大きく延びるので作らない
+    options: { enableEnrichment: false, enableSpeech: false, enableBraille: false, enableExplorer: false, menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: false } } },
     // 数式のフォントは LaTeX の標準に近い Latin Modern（MathJax 4 の既定の New Computer Modern より線が細い）
     loader: { paths: { "mathjax-modern": "https://cdn.jsdelivr.net/npm/@mathjax/mathjax-modern-font@4.0.0" } },
     output: { font: "mathjax-modern" },
@@ -60,7 +62,8 @@
   // 問題ページの HTML から，問題・考え方・解答を取り出す
   const extract = (doc, url) => {
     doc.querySelectorAll('img[src*="#only-dark"]').forEach((img) => img.remove());
-    doc.querySelectorAll("img").forEach((img) => { img.src = new URL(img.getAttribute("src"), url).href; });
+    // 問題ページの図は loading="lazy" なので，画面の外に置いた組版用の領域では読み込まれない。すぐに読み込ませる
+    doc.querySelectorAll("img").forEach((img) => { img.removeAttribute("loading"); img.src = new URL(img.getAttribute("src"), url).href; });
     // 数式の前後の半角スペースは消し，間隔は CSS でそろえる。段落の頭と約物の隣には間隔を入れない
     const PUNCT_L = /[\s（「『【〔［｛，、。・：；]$/, PUNCT_R = /^[\s）」』】〕］｝，、。・：；！？]/;
     doc.querySelectorAll("span.arithmatex").forEach((m) => {
@@ -84,8 +87,11 @@
       const t = tex[1];
       for (let i = 0; i < t.length; i++) {
         const c = t[i];
+        // 波括弧，\\left と \\right，\\begin と \\end の内側では分けない
         if (c === "{" && t[i - 1] !== "\\") depth++;
         else if (c === "}" && t[i - 1] !== "\\") depth--;
+        else if (c === "\\" && /^\\(left|begin)(?![A-Za-z])/.test(t.slice(i, i + 8))) depth++;
+        else if (c === "\\" && /^\\(right|end)(?![A-Za-z])/.test(t.slice(i, i + 8))) depth--;
         else if (c === "," && depth === 0 && t.startsWith("\\ ", i + 1)) { pieces.push(t.slice(start, i + 1)); start = i + 3; }
       }
       if (!pieces.length) return;
@@ -116,7 +122,7 @@
       // 過去問の出典（大学，年度，科目，大問，引用元）。ページの出典の注記から読む
       source: (() => {
         const n = doc.querySelector(".problem-source");
-        const m = n && n.textContent.match(/出典：(\S+) (\S+?年度)修士課程入学試験 (.+?) (第\d+問)（引用元：(\S+?)）/);
+        const m = n && n.textContent.match(/出典：(\S+) (\S+?年度)(?:修士課程入学試験)? (.+?) (第\d+問)（引用元：(\S+?)）/);
         return m ? { university: m[1], head: `${m[2]} ${m[3]}`, number: m[4], url: m[5] } : null;
       })(),
       approach: [...(doc.querySelector(".approach")?.children || [])],
@@ -290,7 +296,8 @@
       await MathJax.typesetPromise(nodes.slice(k, k + STEP));
     }
     await document.fonts.ready;
-    await Promise.all([...flow.querySelectorAll("img")].map((img) => img.complete ? 0 : new Promise((r) => { img.onload = img.onerror = r; })));
+    // 図が読み込めないときも止まらないよう，1 枚あたり 10 秒で待つのをやめる
+    await Promise.all([...flow.querySelectorAll("img")].map((img) => img.complete ? 0 : new Promise((r) => { img.onload = img.onerror = r; setTimeout(r, 10000); })));
     fixMath(flow);
     progress(0.7, "ページに割り付けています");
     await tick();

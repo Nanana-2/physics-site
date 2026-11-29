@@ -184,8 +184,9 @@ def _fold_answers(rest: str) -> str:
         return rest
     before, after = rest[: heading.end()], rest[heading.end() :]
     # 末尾の補足は，最後の解答の外へ出して，押すと開く1行（details）にする
+    # 途中にも補足があるページで，途中の補足から末尾までを1つの補足と取り違えないよう，最後の補足だけを取る
     note = ""
-    m = re.search(r'<aside class="rigor-note">(.*?)</aside>\s*$', after, re.DOTALL)
+    m = re.search(r'<aside class="rigor-note">((?:(?!<aside class="rigor-note">).)*?)</aside>\s*$', after, re.DOTALL)
     if m:
         after = after[: m.start()]
         note = ('<details class="rigor-note"><summary>'

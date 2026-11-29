@@ -1848,7 +1848,8 @@ html { scroll-behavior: smooth; }
 /* PC：ほかの一覧ページと同じく，見出しを左の列，中身を右の列に並べる。見出しの外に置くもの（ボタンと注記）は右の列にそろえる */
 @media (min-width: 1100px) {
   .md-typeset .exam-builder > :not(.toc-chapter) { margin-left: 17rem; }
-  .md-typeset .exam-builder > .toc-chapter:last-of-type { margin-bottom: 2.4rem; }
+  /* 印刷の設定の欄と，その下のボタンの間を空ける（section の :last-of-type は効かなかった） */
+  .md-typeset .exam-builder > .exam-builder__actions { margin-top: 2.4rem; }
 }
 @media screen and (max-width: 30em) {
   /* スマホでは項目名を上に置き，選択肢を横いっぱいに3つ並べる */
