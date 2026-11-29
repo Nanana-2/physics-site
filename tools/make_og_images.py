@@ -60,6 +60,7 @@ URL = _font("Regular", 26)
 TITLE_1 = _font("Medium", 62)
 TITLE_2 = _font("Medium", 50)
 WORDMARK = Image.open(PARTS / "wordmark.png").convert("RGBA")
+WORDMARK_LARGE = Image.open(PARTS / "wordmark-large.png").convert("RGBA")
 
 
 def _text(draw, xy, text, font, fill, spacing=0.0, right=False):
@@ -112,7 +113,7 @@ def _glass(img: Image.Image, radius: int = 28) -> None:
     img.paste(region, (x0, y0), mask)
 
 
-def card(path: Path, where: str, title: str, level: int, note: str = "") -> None:
+def card(path: Path, where: str, title: str, level: int) -> None:
     img = _background(str(path.relative_to(OUT)) if path.is_relative_to(OUT) else str(path))
     _glass(img)
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -133,20 +134,33 @@ def card(path: Path, where: str, title: str, level: int, note: str = "") -> None
         y += 70
 
     # 難易度のバー：難易度の数だけ明るくする（トップの分野カードのバーと同じ太さと間隔）
-    ybar = BOX[3] - (112 if note else 72)
+    ybar = BOX[3] - 72
     seg = (right - left - 2 * 8) / 3
     for i in range(3 if level else 0):
         x = left + i * (seg + 8)
         fill = (232, 232, 232, 255) if i < level else (255, 255, 255, 36)
         d.rounded_rectangle((x, ybar, x + seg, ybar + 8), 4, fill=fill)
-    if note:
-        _text(d, (left, ybar + 30), note, SMALL, DIM)
 
     layer.alpha_composite(WORDMARK, (80, 520))
     _text(d, (1120, 534), "practice-physics.com", URL, (255, 255, 255, 150), right=True)
 
     out = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
     path.parent.mkdir(parents=True, exist_ok=True)
+    out.save(path, quality=82, optimize=True, progressive=True)
+
+
+def default_card(path: Path) -> None:
+    """問題以外のページ用：板の中に題名を大きく置くだけにする。"""
+    img = _background("default")
+    _glass(img)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.rounded_rectangle(BOX, 28, outline=(255, 255, 255, 64), width=2)
+    x = (BOX[0] + BOX[2] - WORDMARK_LARGE.width) // 2
+    y = (BOX[1] + BOX[3] - WORDMARK_LARGE.height) // 2
+    layer.alpha_composite(WORDMARK_LARGE, (x, y))
+    _text(d, (1120, 534), "practice-physics.com", URL, (255, 255, 255, 150), right=True)
+    out = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
     out.save(path, quality=82, optimize=True, progressive=True)
 
 
@@ -166,13 +180,8 @@ def _chapter_title(subject: str, chapter: str) -> str:
     return chapter
 
 
-def _problem_count() -> int:
-    return sum(1 for s in SUBJECTS if (DOCS / s).is_dir() for _ in (DOCS / s).glob("*/*.md"))
-
-
 def main() -> None:
-    card(OUT / "default.jpg", "物理6分野と物理数学", "大学物理の問題集", 0,
-         f"{_problem_count()}問の問題と解答・解説を分野別に掲載しています")
+    default_card(OUT / "default.jpg")
     count = 0
     for subject, name in SUBJECTS.items():
         if not (DOCS / subject).is_dir():
