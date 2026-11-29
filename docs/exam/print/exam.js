@@ -152,16 +152,18 @@
 
   const padTo4 = (pages, site) => { while (pages.length % 4) pages.push(newPage(site)); };
   // 題名の下に置くもの：注意書き（問題の側だけ）と，院試過去問の出典の注（問題と解答の両方）
-  let cite = "";
-  const notesHtml = () => {
-    const lines = noteLines();
-    return lines.length ? `<div class="exam-notes"><p class="exam-notes__head">注意事項</p><ol class="exam-notes__list">${lines.map((l) => `<li>${l}</li>`).join("")}</ol></div>` : "";
+  // 出典の注は，問題の側では注意事項の最後の番号として入れる（注意書きの4行とは別に数える）。解答・解説の側では「注」の段落にする
+  let cites = [];
+  const notesHtml = (answer) => {
+    if (answer) return cites.map((c) => `<p class="exam-cite">注　${c}</p>`).join("");
+    const lines = [...noteLines(), ...cites];
+    return lines.length ? `<div class="exam-notes"><p class="exam-notes__head">【注意事項】</p><ol class="exam-notes__list">${lines.map((l) => `<li>${l}</li>`).join("")}</ol></div>` : "";
   };
-  const headHtml = (answer) => (answer ? "" : notesHtml()) + cite;
-  const cover = (sub, answer) => {
+  // 冊子の表紙：題名を大きく字間を空けて上のほうに置き，その下に注意事項を並べる（試験の問題冊子の表紙の配置）
+  const cover = (answer) => {
     const page = newPage(false);
-    const extra = headHtml(answer);
-    page.querySelector(".page__body").append(...el(`<div class="cover"><div class="cover__head"><h1 class="exam-title">${opt.title}</h1><p class="cover__sub">${sub}</p></div>${extra ? `<div class="cover__notes">${extra}</div>` : ""}</div>`));
+    const extra = notesHtml(answer);
+    page.querySelector(".page__body").append(...el(`<div class="cover"><div class="cover__head"><h1 class="cover__title">${opt.title}</h1>${answer ? '<p class="cover__sub">解答・解説</p>' : ""}</div>${extra ? `<div class="cover__notes">${extra}</div>` : ""}</div>`));
     return page;
   };
   const number = (pages) => pages.forEach((p, i) => { p.querySelector(".page__no").textContent = i + 1; });
@@ -206,8 +208,8 @@
         if (!byUniv.has(e.university)) byUniv.set(e.university, { url: e.sourceUrl, rows: [] });
         byUniv.get(e.university).rows.push([i + 1, `${e.yearName} ${e.groupName}`, e.examNumber]);
       });
-      cite = [...byUniv.entries()].map(([univ, { url, rows }]) =>
-        `<p class="exam-cite">注　${rows.map(([n]) => plain(n)).join("，")} は，${esc(univ)}の入学試験問題（${merge(rows)}）からの引用です。引用元は <span class="nowrap">${esc(url)}</span> です。Web 掲載にあたり，数式のテキスト化などの改変をしています。解答・解説は当サイトが独自に作成したもので，大学が公表したものではありません。</p>`).join("");
+      cites = [...byUniv.entries()].map(([univ, { url, rows }]) =>
+        `${rows.map(([n]) => plain(n)).join("，")} は，${esc(univ)}の入学試験問題（${merge(rows)}）からの引用です。引用元は <span class="nowrap">${esc(url)}</span> です。Web 掲載にあたり，数式のテキスト化などの改変をしています。解答・解説は当サイトが独自に作成したもので，大学が公表したものではありません。`);
     }
     const { prob, ans } = blocks(items);
 
@@ -224,21 +226,21 @@
 
     if (opt.book) {
       // 冊子：問題と解答・解説に表紙をつけ，それぞれ 4 の倍数のページにそろえる
-      const c1 = cover("問題", false);
+      const c1 = cover(false);
       const p1 = paginate(prob, false);
       number(p1);
       document.querySelectorAll("[data-page-count]").forEach((n) => { n.textContent = p1.length; });
       padTo4([c1, ...p1], false);
-      const c2 = cover("解答・解説", true);
+      const c2 = cover(true);
       const p2 = paginate(ans, true);
       number(p2);
       padTo4([c2, ...p2], true);
     } else {
       const first = newPage(false);
-      first.querySelector(".page__body").append(...el(`<h1 class="exam-title">${opt.title}</h1>${headHtml(false)}`));
+      first.querySelector(".page__body").append(...el(`<h1 class="exam-title">${opt.title}</h1>${notesHtml(false)}`));
       const p1 = paginate(prob, false, first);
       document.querySelectorAll("[data-page-count]").forEach((n) => { n.textContent = p1.length; });
-      const head = [{ node: el('<h1 class="exam-title">解答・解説</h1>')[0], keep: true }, ...el(cite).map((node) => ({ node, keep: true }))];
+      const head = [{ node: el('<h1 class="exam-title">解答・解説</h1>')[0], keep: true }, ...el(notesHtml(true) || "<i></i>").filter((n) => n.tagName === "P").map((node) => ({ node, keep: true }))];
       const p2 = paginate([...head, ...ans], true);
       number([...p1, ...p2]);
     }
