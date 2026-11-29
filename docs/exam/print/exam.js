@@ -74,6 +74,35 @@
     });
     // 別行の数式に続く段落は，LaTeX と同じく行頭を下げない
     doc.querySelectorAll("div.arithmatex + p").forEach((p) => p.classList.add("cont"));
+    // 「$a,\ b,\ c$」のように読点で区切って並べた長い文中の数式は，1つのままだと途中で改行できず，
+    // 前の行が両端そろえで字間の大きく空いた行になる。最上位の「,\ 」で別々の数式に分け，間の「\ 」を普通の空白に替えて，そこで改行できるようにする
+    doc.querySelectorAll("span.arithmatex").forEach((m) => {
+      const tex = m.textContent.match(/^\\\(([\s\S]*)\\\)$/);
+      if (!tex) return;
+      const pieces = [];
+      let depth = 0, start = 0;
+      const t = tex[1];
+      for (let i = 0; i < t.length; i++) {
+        const c = t[i];
+        if (c === "{" && t[i - 1] !== "\\") depth++;
+        else if (c === "}" && t[i - 1] !== "\\") depth--;
+        else if (c === "," && depth === 0 && t.startsWith("\\ ", i + 1)) { pieces.push(t.slice(start, i + 1)); start = i + 3; }
+      }
+      if (!pieces.length) return;
+      pieces.push(t.slice(start));
+      const nodes = [];
+      pieces.forEach((piece, k) => {
+        const span = doc.createElement("span");
+        span.className = m.className;
+        span.textContent = `\\(${piece}\\)`;
+        if (k > 0) { span.classList.add("no-l"); nodes.push(doc.createTextNode(" ")); }
+        if (k < pieces.length - 1) span.classList.add("no-r");
+        else span.classList.toggle("no-r", m.classList.contains("no-r"));
+        if (k === 0) span.classList.toggle("no-l", m.classList.contains("no-l"));
+        nodes.push(span);
+      });
+      m.replaceWith(...nodes);
+    });
     const parts = [...doc.querySelectorAll("h3.solution-part")].map((h) => {
       let a = h.nextElementSibling;
       while (a && !a.classList.contains("answer")) a = a.nextElementSibling;
