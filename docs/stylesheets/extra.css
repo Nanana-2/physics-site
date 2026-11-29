@@ -1810,17 +1810,9 @@ html { scroll-behavior: smooth; }
 .md-typeset .exam-builder__fields { font-size: var(--fs-64); color: var(--md-typeset-color); white-space: nowrap; }
 
 /* 注意書き：普段は閉じておき，開くと定型文のボタンと解答時間・自由に書く欄が出る */
-/* Material の折りたたみ（admonition の形）の枠・色・アイコンは使わない */
-.md-typeset details.exam-builder__notes { margin: 1rem 0 0; padding: 0; border: none; border-radius: 0; box-shadow: none; background: none; font-size: var(--fs-72); }
-.md-typeset details.exam-builder__notes > summary {
-  display: inline-flex; align-items: center; gap: .4rem; margin: 0; padding: .3rem 0; border: none; border-radius: 0; background: none;
-  color: var(--md-typeset-color); font-weight: 400; cursor: pointer;
-}
-.md-typeset details.exam-builder__notes > summary::before { display: none; }
-.md-typeset details.exam-builder__notes > summary::after { display: none; }
-.md-typeset details.exam-builder__notes > summary:hover { opacity: .7; }
-.md-typeset .exam-builder__notes-count { margin-left: .8em; }
-.md-typeset .exam-builder__notes-lead { margin: .6rem 0; color: var(--md-typeset-color); }
+/* 注意書きの欄：設定の「注意書き」で「入れる」を選んだときだけ出す */
+.md-typeset .exam-builder__notes { margin: .8rem 0 0; font-size: var(--fs-72); }
+.md-typeset .exam-builder__notes-lead { margin: 0 0 .6rem; color: var(--md-typeset-color); }
 .md-typeset .exam-builder__notes-list { display: grid; grid-template-columns: repeat(auto-fill, 10rem); gap: .35rem; }
 .md-typeset .exam-builder__notes-list button {
   padding: .3rem .8rem; border: none; background: #f6f6f6; color: var(--md-typeset-color); font: inherit; cursor: pointer; transition: background .15s;

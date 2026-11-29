@@ -61,16 +61,17 @@ hide:
       <dd data-exam-option="book"><button type="button" data-value="0">プリント</button><button type="button" data-value="1">冊子</button></dd>
       <dt>改ページ</dt>
       <dd data-exam-option="break"><button type="button" data-value="0">続けて組む</button><button type="button" data-value="1">1問ごと</button></dd>
+      <dt>注意書き</dt>
+      <dd data-exam-option="notesOn"><button type="button" data-value="0">なし</button><button type="button" data-value="1">入れる</button></dd>
     </dl>
-    <details class="exam-builder__notes" data-exam-notes>
-      <summary>注意書き<span class="exam-builder__notes-count" data-exam-notes-count></span></summary>
+    <div class="exam-builder__notes" data-exam-notes hidden>
       <p class="exam-builder__notes-lead">題名の下（冊子形式では表紙）に，試験の注意書きを入れることができます。よく使う文はボタンで選び，ほかに書きたいことは下の欄に3行まで書くことができます。</p>
       <div class="exam-builder__notes-list" data-exam-note-list></div>
       <label class="exam-builder__notes-field"><span>解答時間</span><input type="number" min="1" max="600" step="5" data-exam-time aria-label="解答時間（分）"><span>分</span></label>
       <label class="exam-builder__notes-field exam-builder__notes-field--memo"><span>1</span><input type="text" maxlength="60" data-exam-memo placeholder="例：問題 1 と問題 2 は必ず解くこと。" aria-label="自由に書く注意書き 1"></label>
       <label class="exam-builder__notes-field exam-builder__notes-field--memo"><span>2</span><input type="text" maxlength="60" data-exam-memo aria-label="自由に書く注意書き 2"></label>
       <label class="exam-builder__notes-field exam-builder__notes-field--memo"><span>3</span><input type="text" maxlength="60" data-exam-memo aria-label="自由に書く注意書き 3"></label>
-    </details>
+    </div>
     </div>
   </section>
 

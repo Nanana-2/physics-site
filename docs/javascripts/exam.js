@@ -35,16 +35,19 @@
 
     // URL に問題や設定があれば，それを読み込む（共有されたリンク）
     const params = new URLSearchParams(location.search);
-    const settings = Object.assign({ title: "", num: "mon", paper: "A4", book: "0", break: "0", notes: "", time: "", memos: [] }, read(SETTINGS, {}));
+    const settings = Object.assign({ title: "", num: "mon", paper: "A4", book: "0", break: "0", notes: "", time: "", memos: [], notesOn: "0" }, read(SETTINGS, {}));
     if (!Array.isArray(settings.memos)) settings.memos = [];
     delete settings.memo;
     if (params.get("p")) write(KEY, params.get("p").split(",").filter((id) => ID.test(id) && byId.has(id)).slice(0, MAX));
     ["title", "num", "paper", "book", "break", "notes", "time"].forEach((k) => { if (params.has(k)) settings[k] = params.get(k); });
     if (params.has("memo")) settings.memos = params.getAll("memo").slice(0, MEMO_MAX);
+    if (params.has("notes") || params.has("memo")) settings.notesOn = "1";
     write(SETTINGS, settings);
 
     const query = () => {
       const q = new URLSearchParams({ p: chosen().join(","), title: settings.title || "物理学 問題", num: settings.num, paper: settings.paper, book: settings.book, break: settings.break });
+      // 注意書きは「入れる」を選んだときだけ渡す（「なし」にしても書いた内容は残しておく）
+      if (settings.notesOn !== "1") return `?${q.toString()}`;
       const notes = noteKeys();
       if (notes.length) q.set("notes", notes.join(","));
       if (notes.includes("time")) q.set("time", settings.time);
@@ -231,6 +234,7 @@
           + `<button type="button" data-down="${i}" aria-label="下へ"${i < list.length - 1 ? "" : " disabled"}>↓</button>`
           + `<button type="button" data-remove="${i}" aria-label="外す">×</button></span></div>`;
       }).join("");
+      $("[data-exam-notes]").hidden = settings.notesOn !== "1";
       const open = $("[data-exam-open]");
       open.href = `print/${query()}`;
       open.classList.toggle("is-disabled", !list.length);
@@ -277,14 +281,13 @@
     const memoInputs = [...root.querySelectorAll("[data-exam-memo]")];
     const markNotes = () => {
       const keys = noteKeys();
-      const lines = keys.length + settings.memos.filter(Boolean).length;
       notesBox.querySelectorAll("[data-note]").forEach((b) => {
         const on = keys.includes(b.dataset.note);
         b.classList.toggle("is-on", on);
         b.setAttribute("aria-pressed", String(on));
       });
       timeInput.disabled = !keys.includes("time");
-      $("[data-exam-notes-count]").textContent = lines ? `${lines}行` : "";
+
     };
     notesBox.querySelector("[data-exam-note-list]").innerHTML = NOTES.map(([key, name]) => `<button type="button" data-note="${key}">${name}</button>`).join("");
     timeInput.value = settings.time;
