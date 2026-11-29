@@ -148,7 +148,7 @@
   };
 
   const newPage = (site) => {
-    const [page] = el(`<section class="page"><div class="page__body"></div><footer class="page__foot"><span class="page__no"></span>${site ? `<span class="page__site">大学物理の問題集　${SITE}</span>` : ""}</footer></section>`);
+    const [page] = el(`<section class="page"><div class="page__body"></div><footer class="page__foot"><span class="page__no"></span>${site ? `<span class="page__site">Practice Physics　${SITE}</span>` : ""}</footer></section>`);
     document.getElementById("pages").append(page);
     return page;
   };
@@ -246,7 +246,7 @@
     const css = { "--paper-w": w, "--paper-h": h, "--margin-y": my, "--margin-x": mx, "--foot": foot };
     Object.entries(css).forEach(([k, v]) => document.documentElement.style.setProperty(k, `${v}mm`));
     document.getElementById("paper").textContent = `@page { size: ${w}mm ${h}mm; margin: 0; }`;
-    document.title = `${opt.title}｜大学物理の問題集`;
+    document.title = `${opt.title}｜Practice Physics`;
 
     const base = new URL("../../", location.href);
     let loaded = 0;

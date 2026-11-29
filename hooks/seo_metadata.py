@@ -34,12 +34,12 @@ PAGE_DESCRIPTIONS = {
     "index.md": "力学・電磁気学・熱力学・量子力学・統計力学・物性物理学と物理数学の演習問題と解答・解説を掲載する、大学物理の問題集です。",
     "tags.md": "大学物理の演習問題を、分野・章・難易度・キーワードから絞り込んで探せます。",
     "exam.md": "好きな問題を8問まで選んで、問題用紙と解答・解説を印刷できます。",
-    "tag-index.md": "大学物理の問題集で使用している基本・標準・発展の難易度タグを確認できます。",
+    "tag-index.md": "Practice Physics で使用している基本・標準・発展の難易度タグを確認できます。",
     "books.md": "大学物理の学習と演習問題の作成で参考にした教科書・参考書を、分野別に紹介します。",
-    "privacy.md": "大学物理の問題集におけるアクセス解析、広告・アフィリエイト、Cookieなどの取り扱いを説明します。",
+    "privacy.md": "Practice Physics におけるアクセス解析、広告・アフィリエイト、Cookieなどの取り扱いを説明します。",
     "pastexam/index.md": "大学院入試（院試）の物理学・数学の過去問に、独自の解答・解説を付けて掲載しています。",
     "pastexam/todai-ributsu/index.md": "東京大学大学院理学系研究科物理学専攻（東大理物）の院試過去問を年度別に掲載し、独自の解答・解説を付けています。",
-    "terms.md": "大学物理の問題集の利用条件、著作権、免責事項、生成AIの利用方針について説明します。",
+    "terms.md": "Practice Physics の利用条件、著作権、免責事項、生成AIの利用方針について説明します。",
 }
 
 
@@ -117,6 +117,7 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     chapter = _pages_title(chapter_dir, f"第{int(parts[1])}章")
     subject = SUBJECT_NAMES[parts[0]]
 
+    page.meta["seo_subject"] = subject
     page.meta["description"] = (
         f"{subject}の「{title}」に関する演習問題です。"
         f"{chapter}の問題文と解答・解説を掲載しています。"
