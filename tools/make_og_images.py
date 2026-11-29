@@ -5,9 +5,9 @@
 docs/assets/og/<分野>/<章>/<問題>.jpg，docs/assets/og/pastexam/<大学>/<問題>.jpg と，
 問題以外のページ用の docs/assets/og/default.jpg を書き出す。
 問題の図を並べた暗い背景に，トップの分野カードと同じすりガラスの板を置き，
-分野と章・番号・題名・難易度のバーを入れる。右下に Practice Physics の題名。
+分野と章・題名・難易度のバーを入れる。左下に Practice Physics の題名。
 描画には Pillow を使う（pip install pillow）。書体は tools/fonts/ の Zen Kaku Gothic New，
-題名とロゴの画像は tools/og/ にある。問題を追加・改題したら実行し直す。
+題名の画像は tools/og/ にある。問題を追加・改題したら実行し直す。
 """
 
 import random
@@ -42,7 +42,6 @@ SUBJECTS = {
     "13probability_statistics": "確率・統計",
 }
 LEVELS = {"基本": 1, "標準": 2, "発展": 3}
-LEVEL_TEXT = {1: "基本　定期試験に出てくる程度", 2: "標準　院試のベーシックな問題", 3: "発展　やや発展的なトピック"}
 EXAM_SHORT = {"東京大学大学院理学系研究科物理学専攻": "東大理物"}
 
 W, H = 1200, 630
@@ -61,7 +60,6 @@ URL = _font("Regular", 26)
 TITLE_1 = _font("Medium", 62)
 TITLE_2 = _font("Medium", 50)
 WORDMARK = Image.open(PARTS / "wordmark.png").convert("RGBA")
-MARK = Image.open(PARTS / "mark.png").convert("RGBA")
 
 
 def _text(draw, xy, text, font, fill, spacing=0.0, right=False):
@@ -114,7 +112,7 @@ def _glass(img: Image.Image, radius: int = 28) -> None:
     img.paste(region, (x0, y0), mask)
 
 
-def card(path: Path, where: str, number: str, title: str, level: int, note: str = "") -> None:
+def card(path: Path, where: str, title: str, level: int, note: str = "") -> None:
     img = _background(str(path.relative_to(OUT)) if path.is_relative_to(OUT) else str(path))
     _glass(img)
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -123,8 +121,6 @@ def card(path: Path, where: str, number: str, title: str, level: int, note: str 
     left, right = BOX[0] + PAD, BOX[2] - PAD
 
     _text(d, (left, BOX[1] + 44), where, SMALL, DIM)
-    if number:
-        _text(d, (right, BOX[1] + 44), number, SMALL, DIM, right=True)
 
     font, lines = TITLE_1, _wrap(d, title, TITLE_1, right - left)
     if len(lines) > 1:
@@ -137,19 +133,16 @@ def card(path: Path, where: str, number: str, title: str, level: int, note: str 
         y += 70
 
     # 難易度のバー：難易度の数だけ明るくする（トップの分野カードのバーと同じ太さと間隔）
-    ybar = BOX[3] - 112
+    ybar = BOX[3] - (112 if note else 72)
     seg = (right - left - 2 * 8) / 3
-    for i in range(3):
+    for i in range(3 if level else 0):
         x = left + i * (seg + 8)
         fill = (232, 232, 232, 255) if i < level else (255, 255, 255, 36)
         d.rounded_rectangle((x, ybar, x + seg, ybar + 8), 4, fill=fill)
-    if level:
-        _text(d, (left, ybar + 30), f"{'★' * level}{'☆' * (3 - level)}  {LEVEL_TEXT[level]}", SMALL, DIM)
-    elif note:
+    if note:
         _text(d, (left, ybar + 30), note, SMALL, DIM)
 
-    layer.alpha_composite(MARK, (80, 520))
-    layer.alpha_composite(WORDMARK, (80 + MARK.width + 16, 520 + (MARK.height - WORDMARK.height) // 2 + 2))
+    layer.alpha_composite(WORDMARK, (80, 520))
     _text(d, (1120, 534), "practice-physics.com", URL, (255, 255, 255, 150), right=True)
 
     out = Image.alpha_composite(img.convert("RGBA"), layer).convert("RGB")
@@ -178,7 +171,7 @@ def _problem_count() -> int:
 
 
 def main() -> None:
-    card(OUT / "default.jpg", "物理6分野と物理数学", "", "大学物理の問題集", 0,
+    card(OUT / "default.jpg", "物理6分野と物理数学", "大学物理の問題集", 0,
          f"{_problem_count()}問の問題と解答・解説を分野別に掲載しています")
     count = 0
     for subject, name in SUBJECTS.items():
@@ -186,14 +179,12 @@ def main() -> None:
             continue
         for chapter_dir in sorted(p for p in (DOCS / subject).iterdir() if p.is_dir()):
             chapter = _chapter_title(subject, chapter_dir.name)
-            chapter_no = re.match(r"\d+", chapter)
             chapter_name = re.sub(r"^\d+\.\s*", "", chapter)
-            for i, md in enumerate(sorted(chapter_dir.glob("*.md")), 1):
+            for md in sorted(chapter_dir.glob("*.md")):
                 title, meta = _meta(md)
                 tags = meta.get("tags") or []
                 level = next((LEVELS[t] for t in tags if t in LEVELS), 0)
-                number = f"{chapter_no.group(0)}-{i}" if chapter_no else ""
-                card(OUT / subject / chapter_dir.name / f"{md.stem}.jpg", f"{name}｜{chapter_name}", number, title, level)
+                card(OUT / subject / chapter_dir.name / f"{md.stem}.jpg", f"{name}｜{chapter_name}", title, level)
                 count += 1
     for md in sorted((DOCS / "pastexam").glob("*/*.md")):
         title, meta = _meta(md)
@@ -201,15 +192,14 @@ def main() -> None:
             continue
         univ = EXAM_SHORT.get(meta.get("exam_university", ""), meta.get("exam_university", ""))
         topic = title.split("：", 1)[1] if "：" in title else title
-        where = f"{univ}｜{meta.get('exam_year', '')} {meta.get('exam_subject', '')}"
-        card(OUT / "pastexam" / md.parent.name / f"{md.stem}.jpg", where, str(meta["exam_number"]), topic, 0,
-             "院試過去問の解答・解説")
+        where = f"{univ}｜{meta.get('exam_year', '')} {meta.get('exam_subject', '')} {meta['exam_number']}"
+        card(OUT / "pastexam" / md.parent.name / f"{md.stem}.jpg", where, topic, 0)
         count += 1
     print(f"{count} cards + default")
 
 
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--sample":
-        card(Path(sys.argv[2]), "力学｜運動方程式と力学の基本", "2-1", "斜面上の束縛運動と摩擦", 1)
+        card(Path(sys.argv[2]), "力学｜運動方程式と力学の基本", "斜面上の束縛運動と摩擦", 1)
     else:
         main()
