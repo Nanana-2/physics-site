@@ -630,7 +630,7 @@ def _home(html: str, page, config) -> str:
         + _home_heading("何のサイト？", "about")
         + sections.get("何のサイト？", "")
         # 背景の帯をもう一度見せる欄：問題を探す・問題用紙をつくる・参考文献一覧への入口（「何のサイト？」を読んだ人がそのまま次へ進めるよう，すぐ後に置く）
-        + '<div class="home-band"><section class="home-sec">' + _home_heading("サイトの機能", "tools") + '<div class="home-sec__body"><div class="home-tiles">'
+        + '<div class="home-band"><section class="home-sec">' + _home_heading("便利な機能", "tools") + '<div class="home-sec__body"><div class="home-tiles">'
         '<a class="home-tile" href="tags/"><span class="home-tile__body"><span class="home-tile__name">問題を探す</span>'
         '<span class="home-tile__desc">キーワードと難易度で，すべての分野から問題を絞り込みます。</span></span></a>'
         '<a class="home-tile" href="exam/"><span class="home-tile__body"><span class="home-tile__name">問題用紙をつくる</span>'
