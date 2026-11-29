@@ -1,21 +1,40 @@
 // 問題の印刷ページ：URL の設定に従って問題ページから問題と解答を取り出し，試験問題のような体裁でページに割り付ける。
-// 例：?p=01mechanics/03/03_050,02electromagnetism/01/01_010&title=物理学 期末試験&num=mon&paper=A4&break=0&book=0
+// 例：?p=01mechanics/03/03_050,pastexam/todai-ributsu/R7_1&title=物理学 期末試験&num=mon&paper=A4&break=0&book=0&notes=open,time&time=90&memo=…&memo=…
+// 院試過去問を含むときは，題名の下に出典の注を入れる（東大理物の二次利用の条件：出典，引用元，改変したこと，解答が大学の公表したものでないこと）。
 // 設定は問題を印刷するページ（docs/exam.md と docs/javascripts/exam.js）が作る。
 (() => {
   const SITE = "https://practice-physics.com/";
-  const MAX = 8;
+  const MAX = 6;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // 用紙の大きさと余白（上下，左右，ページ番号の下端からの位置）。B5 は日本の B5（JIS）。
   // 余白は LaTeX（jsarticle）の A4 の標準に合わせ，B5 は用紙の大きさに比例させる
   const PAPER = { A4: [210, 297, 35, 25, 20], B5: [182, 257, 30, 22, 17] };
   const q = new URLSearchParams(location.search);
-  const ids = (q.get("p") || "").split(",").filter((id) => /^[0-9a-z_]+\/[0-9a-z_]+\/[0-9a-z_]+$/.test(id)).slice(0, MAX);
+  const ids = (q.get("p") || "").split(",").filter((id) => /^[0-9a-z_-]+\/[0-9a-z_-]+\/[0-9A-Za-z_]+$/.test(id)).slice(0, MAX);
   const opt = {
     title: (q.get("title") || "物理学 問題").replace(/[<>&"]/g, ""),
     num: ["box", "dai", "mon"].includes(q.get("num")) ? q.get("num") : "mon",
     paper: q.get("paper") === "B5" ? "B5" : "A4",
     breakEach: q.get("break") === "1",
     book: q.get("book") === "1",
+    notes: (q.get("notes") || "").split(","),
+    time: String(Math.min(600, Number(q.get("time")) || 0) || ""),
+    memos: q.getAll("memo").map((m) => m.slice(0, 60)).filter(Boolean).slice(0, 3),
   };
+  const isExam = (id) => id.startsWith("pastexam/");
+  // 注意書きの定型文。pages の数は組み終えてから入れる
+  const noteLines = () => {
+    const text = {
+      open: opt.book ? "試験開始の合図があるまで，この問題冊子を開いてはいけません。" : "試験開始の合図があるまで，問題を見てはいけません。",
+      time: opt.time ? `解答時間は ${opt.time} 分です。` : "",
+      pages: opt.book ? "この問題冊子は，表紙を除いて <span data-page-count></span> ページあります。" : "問題は <span data-page-count></span> ページあります。",
+      sheet: "解答は，別紙の解答用紙に書きなさい。",
+    };
+    const lines = ["open", "time", "pages", "sheet"].filter((k) => opt.notes.includes(k) && text[k]).map((k) => text[k]);
+    opt.memos.forEach((m) => lines.push(esc(m)));
+    return lines;
+  };
+  const plain = (i) => opt.num === "box" ? `<span class="cite-box">${i}</span>` : opt.num === "dai" ? `第 ${i} 問` : `問題 ${i}`;
   const label = (i) => opt.num === "box" ? `<span class="q-head__box">${i}</span>` : opt.num === "dai" ? `<span>第<span class="q-head__num">${i}</span>問</span>` : `<span>問題<span class="q-head__num">${i}</span></span>`;
 
   // 答えは黄色の下地ではなく枠で囲む。数式の中の日本語は本文と同じフォントにする
@@ -56,7 +75,8 @@
     const notes = [...doc.querySelectorAll(".rigor-note__body")].map((n) => el(`<aside>補足：${n.innerHTML}</aside>`)[0]);
     return {
       title: doc.querySelector("h1.problem-title")?.textContent.trim() || "",
-      problem: [...(doc.querySelector(".problem-box__body")?.children || [])],
+      // 過去問の出典の注記は，題名の下の注にまとめるので問題文からは除く
+      problem: [...(doc.querySelector(".problem-box__body")?.children || [])].filter((n) => !n.classList.contains("problem-source")),
       approach: [...(doc.querySelector(".approach")?.children || [])],
       parts,
       notes,
@@ -130,9 +150,19 @@
   };
 
   const padTo4 = (pages, site) => { while (pages.length % 4) pages.push(newPage(site)); };
-  const cover = (sub) => {
+  // 題名の下に置くもの：注意書き（問題の側だけ）と，院試過去問の出典の注（問題と解答の両方）
+  // 出典の注は，問題の側では注意事項の最後の番号として入れる。解答・解説の側では「注」の段落にする
+  let cites = [];
+  const notesHtml = (answer) => {
+    if (answer) return cites.map((c) => `<p class="exam-cite">注　${c}</p>`).join("");
+    const lines = [...noteLines(), ...cites];
+    return lines.length ? `<div class="exam-notes"><p class="exam-notes__head">【注意事項】</p><ol class="exam-notes__list">${lines.map((l) => `<li>${l}</li>`).join("")}</ol></div>` : "";
+  };
+  // 冊子の表紙：題名を大きく字間を空けて上のほうに置き，その下に注意事項を並べる（試験の問題冊子の表紙の配置）
+  const cover = (answer) => {
     const page = newPage(false);
-    page.querySelector(".page__body").append(...el(`<div class="cover"><h1 class="exam-title">${opt.title}</h1><p class="cover__sub">${sub}</p></div>`));
+    const extra = notesHtml(answer);
+    page.querySelector(".page__body").append(...el(`<div class="cover"><div class="cover__head"><h1 class="cover__title">${opt.title}</h1>${answer ? '<p class="cover__sub">解答・解説</p>' : ""}</div>${extra ? `<div class="cover__notes">${extra}</div>` : ""}</div>`));
     return page;
   };
   const number = (pages) => pages.forEach((p, i) => { p.querySelector(".page__no").textContent = i + 1; });
@@ -163,6 +193,23 @@
       if (!res.ok) throw new Error(id);
       return { id, ...extract(new DOMParser().parseFromString(await res.text(), "text/html"), url) };
     }));
+    // 院試過去問の出典の注。大学ごとに，どの問題がどの年度の何問かを並べる
+    // 同じ年度と科目の大問は「令和7年度 専門科目 第1問，第2問」のようにまとめる
+    const merge = (rows) => rows.map(([, head, no], k) => esc(k && rows[k - 1][1] === head ? no : `${head} ${no}`)).join("，");
+    const examIdx = items.map((it, i) => [it, i]).filter(([it]) => isExam(it.id));
+    if (examIdx.length) {
+      const data = (await (await fetch(new URL("problem-index.json", base))).json()).exams || [];
+      const info = new Map(data.map((e) => [e.url.replace(/\/$/, ""), e]));
+      const byUniv = new Map();
+      examIdx.forEach(([it, i]) => {
+        const e = info.get(it.id);
+        if (!e) return;
+        if (!byUniv.has(e.university)) byUniv.set(e.university, { url: e.sourceUrl, rows: [] });
+        byUniv.get(e.university).rows.push([i + 1, `${e.yearName} ${e.groupName}`, e.examNumber]);
+      });
+      cites = [...byUniv.entries()].map(([univ, { url, rows }]) =>
+        `${rows.map(([n]) => plain(n)).join("，")} は，${esc(univ)}の入学試験問題（${merge(rows)}）からの引用です。引用元は <span class="nowrap">${esc(url)}</span> です。Web 掲載にあたり，数式のテキスト化などの改変をしています。解答・解説は当サイトが独自に作成したもので，大学が公表したものではありません。`);
+    }
     const { prob, ans } = blocks(items);
 
     // 数式を組み，フォントと図を読み込んでから大きさを測る
@@ -178,19 +225,22 @@
 
     if (opt.book) {
       // 冊子：問題と解答・解説に表紙をつけ，それぞれ 4 の倍数のページにそろえる
-      const c1 = cover("問題");
+      const c1 = cover(false);
       const p1 = paginate(prob, false);
       number(p1);
+      document.querySelectorAll("[data-page-count]").forEach((n) => { n.textContent = p1.length; });
       padTo4([c1, ...p1], false);
-      const c2 = cover("解答・解説");
+      const c2 = cover(true);
       const p2 = paginate(ans, true);
       number(p2);
       padTo4([c2, ...p2], true);
     } else {
       const first = newPage(false);
-      first.querySelector(".page__body").append(...el(`<h1 class="exam-title">${opt.title}</h1>`));
+      first.querySelector(".page__body").append(...el(`<h1 class="exam-title">${opt.title}</h1>${notesHtml(false)}`));
       const p1 = paginate(prob, false, first);
-      const p2 = paginate([{ node: el('<h1 class="exam-title">解答・解説</h1>')[0], keep: true }, ...ans], true);
+      document.querySelectorAll("[data-page-count]").forEach((n) => { n.textContent = p1.length; });
+      const head = [{ node: el('<h1 class="exam-title">解答・解説</h1>')[0], keep: true }, ...el(notesHtml(true) || "<i></i>").filter((n) => n.tagName === "P").map((node) => ({ node, keep: true }))];
+      const p2 = paginate([...head, ...ans], true);
       number([...p1, ...p2]);
     }
     flow.remove();

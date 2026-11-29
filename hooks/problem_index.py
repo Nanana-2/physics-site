@@ -80,6 +80,64 @@ def _sort_key(path: Path):
     )
 
 
+# 院試過去問（docs/pastexam/<大学>/<年度>_<大問>.md）。問題を印刷するページで選べるよう，本編とは別の exams に入れる。
+# 問題を探す（site-search.js）は problems だけを読むので，院試過去問は検索には出ない
+EXAM_GROUPS = ("", "butsuri", "sugaku", "ippan_butsuri", "ippan_sugaku")
+
+
+def _exam_year_order(year: str):
+    return (0 if year[0] == "R" else 1, -int(year[1:]))
+
+
+def _exams(docs_dir: Path) -> list:
+    exams = []
+    root = docs_dir / "pastexam"
+    if not root.is_dir():
+        return exams
+    for univ_dir in sorted(path for path in root.iterdir() if path.is_dir()):
+        for markdown_file in univ_dir.glob("*_*.md"):
+            parts = markdown_file.stem.split("_")
+            if not parts[-1].isdigit():
+                continue
+            markdown = markdown_file.read_text(encoding="utf-8")
+            metadata = _front_matter(markdown)
+            if not metadata.get("exam_number"):
+                continue
+            title = str(metadata.get("title", markdown_file.stem))
+            label, _, name = title.partition("：")
+            tags = metadata.get("tags", [])
+            if isinstance(tags, str):
+                tags = [tags]
+            group = "_".join(parts[1:-1])
+            exams.append(
+                {
+                    "title": name or label,
+                    "label": label,
+                    "url": markdown_file.relative_to(docs_dir).with_suffix("").as_posix() + "/",
+                    "univ": univ_dir.name,
+                    "univName": label.split(" ")[0],
+                    "university": str(metadata.get("exam_university", "")),
+                    "sourceUrl": str(metadata.get("exam_source_url", "")),
+                    "year": parts[0],
+                    "yearName": str(metadata.get("exam_year", parts[0])),
+                    "group": group,
+                    "groupName": str(metadata.get("exam_subject", "")),
+                    "number": int(parts[-1]),
+                    "examNumber": str(metadata.get("exam_number", "")),
+                    "fields": [tag for tag in tags if tag not in ("院試過去問", label.split(" ")[0])],
+                }
+            )
+    exams.sort(
+        key=lambda e: (
+            e["univ"],
+            _exam_year_order(e["year"]),
+            EXAM_GROUPS.index(e["group"]) if e["group"] in EXAM_GROUPS else 9,
+            e["number"],
+        )
+    )
+    return exams
+
+
 def on_post_build(config, **kwargs):
     docs_dir = Path(config["docs_dir"])
     site_dir = Path(config["site_dir"])
@@ -133,6 +191,6 @@ def on_post_build(config, **kwargs):
 
     output = site_dir / "problem-index.json"
     output.write_text(
-        json.dumps({"problems": problems}, ensure_ascii=False, separators=(",", ":")),
+        json.dumps({"problems": problems, "exams": _exams(docs_dir)}, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )

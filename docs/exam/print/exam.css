@@ -46,9 +46,22 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 
 /* 表題（プリント形式の1ページ目）と表紙（冊子形式） */
 .exam-title { margin: 0 0 8mm; font-size: 11.1pt; letter-spacing: .05em; text-align: center; }
-.cover { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6mm; padding-bottom: 40mm; box-sizing: border-box; }
-.cover .exam-title { margin: 0; font-size: 13.3pt; }
-.cover__sub { margin: 0; font-size: 11.1pt; letter-spacing: .3em; }
+/* 表紙：題名は用紙の上から 3 割ほどの位置に大きく字間を空けて置き，注意事項はその下に左寄せで並べる */
+.cover { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+.cover__head { display: flex; flex-direction: column; align-items: center; gap: 8mm; margin-top: 28mm; }
+.cover__title { margin: 0; font-size: 24pt; line-height: 1.4; letter-spacing: .5em; margin-right: -.5em; text-align: center; }
+.cover__sub { margin: 0; font-size: 13.3pt; letter-spacing: .5em; margin-right: -.5em; }
+/* 表紙の注意書きと出典の注は，題名の下に左寄せで置く */
+.cover__notes { margin-top: 40mm; padding: 0 4mm; }
+
+/* 注意書き（注意事項の見出しと番号つきの行）と，院試過去問の出典の注。文字の大きさは本文と同じ */
+.exam-notes { margin: 0 0 4mm; }
+.exam-notes__head { margin-left: -.5em !important; }
+.exam-notes__list { margin: .3em 0 0; padding-left: 2em; }
+.exam-notes__list li { padding-left: .3em; }
+.cover .exam-notes__list li + li { margin-top: .35em; }
+.exam-cite { margin: 0 0 6mm; padding-left: 2em; text-indent: -2em !important; }
+.cite-box { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 1.3em; height: 1.3em; border: .8pt solid #000; line-height: 1; vertical-align: -.15em; text-indent: 0; }
 
 /* 大問の見出し */
 .q-head { margin: 6mm 0 2mm; font-size: inherit; display: flex; align-items: center; gap: 1em; }
@@ -58,13 +71,13 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 
 /* 本文 */
 .pages p { margin: 0; text-align: justify; text-indent: 1em; }
-.pages .subq, .pages p.cont, .pages .subq__cont p, .pages figure p, .pages .a-label, .pages .a-source, .cover p { text-indent: 0; }
+.pages .subq, .pages p.cont, .pages .subq__cont p, .pages figure p, .pages .a-label, .pages .a-source, .cover p, .exam-notes p { text-indent: 0; }
 /* 小問は番号の幅をそろえ，続きの行（別行の式とそのあとの文）を小問の文の頭にそろえる */
 .pages .subq { display: flex; align-items: baseline; }
 .pages .subq__number { flex: none; width: 1.8em; }
 .pages .subq__cont { padding-left: 1.8em; }
 .pages figure { margin: 3mm 0; }
-.pages figure p { text-align: center; }
+.pages figure p, .pages figcaption { text-align: center; }
 .pages figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
 .pages mjx-container[display="true"] { margin: .5em 0 !important; }
 /* 和文と数式の間は TeX と同じく四分ほど空ける（原稿の半角スペースは使わない）。
@@ -80,3 +93,5 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 .pages aside { margin: 2mm 0; font-size: 8.5pt; line-height: 14pt; }
 
 .message { max-width: 560px; margin: 40px auto; padding: 0 16px; font-family: var(--gothic); }
+.nowrap { white-space: nowrap; }
+.exam-cite, .exam-notes__list li { text-align: left; }
