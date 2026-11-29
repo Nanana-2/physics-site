@@ -2011,12 +2011,12 @@ html { scroll-behavior: smooth; }
 /* ヘッダーのサイト名（Practice Physics）：Computer Modern Sans の太字で組んだ画像に置き換える。
    最初の P の矢印（ベクトル）と2つ目の P の山形（演算子）だけを黄色にする。原稿は tools/og/src/wordmark.tex */
 .md-header__topic:first-child .md-ellipsis {
-  font-size: 0; width: 6.8rem; height: 1.25rem; margin: .575rem 0;
+  font-size: 0; width: 6.6rem; height: 1.25rem; margin: .575rem 0;
   background: url("../assets/wordmark.svg") no-repeat left center / contain;
 }
 /* スマホのメニューの上の段も同じ題名の画像にする */
 .site-wordmark {
-  display: block; width: 6.8rem; height: 1.25rem;
+  display: block; width: 6.6rem; height: 1.25rem;
   background: url("../assets/wordmark.svg") no-repeat left center / contain;
 }
 
@@ -2150,4 +2150,19 @@ html { scroll-behavior: smooth; }
   /* 長い章の題名は，語の途中で折り返さず，文節の切れ目で折り返す（対応していないブラウザでは今までどおり） */
   .md-typeset .toc > .toc-chapter .toc-chapter__title { word-break: auto-phrase; }
   .md-typeset .toc-chapter__body > :first-child { margin-top: 0; }
+}
+
+/* トップの見出し：ヘッダーと同じ題名の画像を大きく置く */
+.home-hero__title--wordmark { line-height: 0 !important; letter-spacing: 0 !important; }
+.home-hero__title--wordmark img { display: inline-block; width: auto; height: 2.6rem; }
+@media (max-width: 600px) { .home-hero__title--wordmark img { height: 2rem; } }
+
+/* ヘッダーの題名の左端を，下のタブの文字の左端にそろえる（PC でメニューのボタンがないとき） */
+@media screen and (min-width: 76.25em) {
+  .md-header__title { margin-left: .5rem !important; }
+}
+/* 題名の画像は P の矢印が P より少し左に出るので，P の縦線を下のタブや説明文の左端にそろえるため左に寄せる */
+@media screen and (min-width: 76.25em) {
+  .md-header__topic:first-child .md-ellipsis { margin-left: -.2rem; }
+  .home-hero__title--wordmark img { margin-left: -.42rem; }
 }
