@@ -1,0 +1,31 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,line width=0.9pt]
+  % 断熱壁の枠
+  \draw[line width=0.4pt,dashed] (-0.3,-1.25) rectangle (4.3,1.25);
+
+  % 物体 A (高温 T1)
+  \fill[black!12] (0.05,-0.55) rectangle (1.15,0.55);
+  \draw (0.05,-0.55) rectangle (1.15,0.55);
+  \node at (0.6,0.16) {$\mathrm{A}$};
+  \node at (0.6,-0.20) {$T_1$};
+
+  % 可逆熱機関 E
+  \draw (2.0,0) circle (0.38);
+  \node at (2.0,0) {$\mathrm{E}$};
+
+  % 物体 B (低温 T2)
+  \fill[black!12] (2.85,-0.55) rectangle (3.95,0.55);
+  \draw (2.85,-0.55) rectangle (3.95,0.55);
+  \node at (3.4,0.16) {$\mathrm{B}$};
+  \node at (3.4,-0.20) {$T_2$};
+
+  % 熱流と仕事の矢印
+  \draw[->] (1.15,0) -- (1.62,0);
+  \draw[->] (2.38,0) -- (2.85,0);
+  \draw[->] (2.0,-0.38) -- (2.0,-1.05);
+  \node[right] at (2.04,-0.78) {$W$};
+\end{tikzpicture}
+\end{document}

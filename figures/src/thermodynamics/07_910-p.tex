@@ -1,0 +1,30 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,line width=0.9pt]
+  % 地面と z 軸
+  \fill[black!12] (-1.0,-0.22) rectangle (3.1,0);
+  \draw (-1.0,0) -- (3.1,0);
+  \draw[line width=0.4pt,->] (0,-0.25) -- (0,2.75) node[above] {$z$};
+  \node[below left] at (0,0) {$O$};
+
+  % 高さ z の気体塊と z + dz への断熱上昇
+  \fill[black!10] (0.95,0.65) circle (0.20);
+  \draw (0.95,0.65) circle (0.20);
+  \draw[line width=0.4pt,dashed] (0,0.65) -- (0.75,0.65);
+  \node[left] at (0,0.65) {$z$};
+
+  \draw[line width=0.7pt,->] (0.95,0.92) -- (0.95,1.53);
+  \draw[dashed] (0.95,1.80) circle (0.20);
+  \draw[line width=0.4pt,dashed] (0,1.80) -- (0.75,1.80);
+  \node[left] at (0,1.80) {$z+\delta z$};
+
+  % 重力加速度 g
+  \draw[->] (2.5,2.05) -- (2.5,1.25);
+  \node[right] at (2.5,1.65) {$g$};
+
+  % 地上圧力 P0, 温度 T0
+  \node[right] at (1.35,0.32) {$P_0,\ T_0$};
+\end{tikzpicture}
+\end{document}

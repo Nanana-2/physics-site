@@ -1,0 +1,21 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,line width=0.9pt]
+  % 座標軸 (横軸 RT/(MgH), 縦軸 C/(nR))
+  \draw[line width=0.4pt,->] (-0.25,0) -- (4.4,0) node[right] {$\dfrac{RT}{MgH}$};
+  \draw[line width=0.4pt,->] (0,-0.2) -- (0,2.5) node[above] {$\dfrac{C}{nR}$};
+  \node[below left] at (0,0) {$O$};
+
+  % 目盛り: 1.5 -> 1.2, 2.5 -> 2.0 (スケール 0.8)
+  \draw[line width=0.4pt,dashed] (0,2.0) -- (4.1,2.0);
+  \draw[line width=0.4pt,dashed] (0,1.2) -- (4.1,1.2);
+  \node[left] at (0,2.0) {$\dfrac{5}{2}$};
+  \node[left] at (0,1.2) {$\dfrac{3}{2}$};
+
+  % C/(nR) = 2.5 - x^2 exp(-x)/(1 - exp(-x))^2, x = 1.6/\x
+  \draw (0,2.0) -- (0.16,2.0);
+  \draw[domain=0.16:4.1,samples=90] plot (\x, {0.8*(2.5 - ((1.6/\x)^2 * exp(-1.6/\x)) / (1 - exp(-1.6/\x))^2)});
+\end{tikzpicture}
+\end{document}
