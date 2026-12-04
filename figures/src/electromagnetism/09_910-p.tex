@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,patterns,angles,quotes}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Plasma slab region 0 <= z <= L
+  \fill[black!7] (0,-1.45) rectangle (5.2,1.45);
+  \draw[dashed, black!55] (0,-1.55) -- (0,1.55);
+  \node[below] at (0,-1.55) {$z=0$};
+
+  % Mirror at z = L
+  \fill[pattern=north east lines, pattern color=black!45] (5.2,-1.55) rectangle (5.48,1.55);
+  \draw[line width=1.1pt] (5.2,-1.55) -- (5.2,1.55);
+  \node[below] at (5.2,-1.55) {$z=L$};
+
+  % z axis
+  \draw[->, line width=0.6pt, black!70] (-1.2,0) -- (6.1,0) node[right] {$z$};
+
+  % Uniform magnetic field B0 along +z
+  \foreach \y in {1.15, -1.15} {
+    \draw[->, black!60, line width=0.7pt] (0.5,\y) -- (4.7,\y);
+  }
+  \node[above] at (2.6,1.15) {$\boldsymbol{B}_0 = B_0\boldsymbol{e}_z$};
+
+  % Polarization ellipse / axes at z = 0 (along x)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, line width=0.5pt, black!50] (0,0) -- (0,0.92) node[above left=-2pt, font=\scriptsize] {$x$};
+    \draw[->, line width=0.5pt, black!50] (0,0) -- (-0.52,-0.32) node[below left=-2pt, font=\scriptsize] {$y$};
+    \draw[<->, line width=1.2pt] (0,-0.68) -- (0,0.68);
+    \node[below right=-1pt, font=\footnotesize] at (0.04,-0.38) {$\boldsymbol{E}(0)$};
+  \end{scope}
+
+  % Polarization rotated by theta(z) at intermediate z
+  \begin{scope}[shift={(2.7,0)}]
+    \draw[dashed, line width=0.5pt, black!45] (0,-0.82) -- (0,0.82);
+    \draw[->, line width=0.5pt, black!50] (0,0) -- (-0.52,-0.32);
+    % Rotated vector toward +y (represented in perspective)
+    \draw[<->, line width=1.2pt] (0.42,0.58) -- (-0.42,-0.58);
+    \draw[->, line width=0.6pt] (0,0.52) arc[start angle=90, end angle=54, radius=0.52];
+    \node[above right=-1pt, font=\footnotesize] at (0.14,0.52) {$\theta(z)$};
+  \end{scope}
+
+  % Propagation arrow
+  \draw[->, line width=0.9pt] (-1.15,0.48) -- (-0.35,0.48);
+  \node[above, font=\footnotesize] at (-0.75,0.52) {$\boldsymbol{k}$};
+\end{tikzpicture}
+\end{document}
