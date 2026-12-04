@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Potential V(r) = -V0 (r < R), 0 (r > R) and radial wave u(r) showing scattering length a
+  % Top axis: V(r)
+  \draw[->, line width=0.65pt] (0,-1.2) -- (4.8,-1.2) node[right] {$r$};
+  \draw[->, line width=0.65pt] (0,-2.65) -- (0,1.65) node[above] {$u(r),\,V(r)$};
+
+  % Potential well
+  \draw[line width=1.0pt, black!55] (0,-2.35) -- (1.65,-2.35) -- (1.65,-1.2) -- (4.4,-1.2);
+  \node[left, font=\small] at (-0.05,-2.35) {$-V_0$};
+  \draw[dashed, black!45] (1.65,-1.2) -- (1.65,1.25);
+  \node[below left=-1pt, font=\small] at (1.65,-1.2) {$R$};
+  \node[below left=-1pt, font=\small] at (0,-1.2) {$0$};
+
+  % Radial wavefunction u(r) shifted to baseline y = 0.15
+  \draw[dashed, black!40] (0,0.15) -- (4.5,0.15);
+  % Inside well (r < R = 1.65): K*R = 1.9 rad (> pi/2, so tangent hits positive a > R)
+  % u(r) = 1.0 * sin(1.9 * r / 1.65) -> at r=1.65, u=sin(1.9)=0.946, u'= (1.9/1.65)*cos(1.9) = -0.372
+  % Intercept with baseline: r_a = 1.65 - 0.946/(-0.372) = 4.19
+  \draw[line width=1.2pt, smooth, samples=60, domain=0:1.65]
+    plot (\x, {0.15 + 1.0*sin(deg(1.9*\x/1.65))});
+  \draw[line width=1.2pt] (1.65, {0.15 + 1.0*sin(deg(1.9))}) -- (4.35, {0.15 + 1.0*sin(deg(1.9)) + (1.9/1.65)*cos(deg(1.9))*(4.35-1.65)});
+
+  \fill (4.19, 0.15) circle (1.6pt);
+  \node[above right=-1pt, font=\small] at (4.15, 0.18) {$a$};
+  \node[above, font=\small] at (1.0, 1.15) {$u(r)$};
+\end{tikzpicture}
+\end{document}

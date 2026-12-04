@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Left concave mirror
+  \fill[black!15] (-2.6, -1.25) -- (-2.35, -1.25) arc[start angle=-25, end angle=25, radius=2.96] -- (-2.6, 1.25) -- cycle;
+  \draw[line width=1.1pt] (-2.35, -1.25) arc[start angle=-25, end angle=25, radius=2.96];
+  \draw[line width=0.7pt] (-2.6, -1.25) -- (-2.35, -1.25) (-2.6, 1.25) -- (-2.35, 1.25) (-2.6, -1.25) -- (-2.6, 1.25);
+
+  % Right concave mirror
+  \fill[black!15] (2.6, -1.25) -- (2.35, -1.25) arc[start angle=205, end angle=155, radius=2.96] -- (2.6, 1.25) -- cycle;
+  \draw[line width=1.1pt] (2.35, -1.25) arc[start angle=205, end angle=155, radius=2.96];
+  \draw[line width=0.7pt] (2.6, -1.25) -- (2.35, -1.25) (2.6, 1.25) -- (2.35, 1.25) (2.6, -1.25) -- (2.6, 1.25);
+
+  % Cavity standing wave envelope
+  \draw[black!45, line width=0.65pt, smooth, samples=80, domain=-2.0:2.0]
+    plot (\x, {0.82*cos(deg(pi*\x/4.0))});
+  \draw[black!45, line width=0.65pt, smooth, samples=80, domain=-2.0:2.0]
+    plot (\x, {-0.82*cos(deg(pi*\x/4.0))});
+  \node[below, font=\small] at (0, -0.88) {$\omega_{\mathrm{c}},\ |n\rangle$};
+
+  % Two-level atom energy diagram in center
+  \draw[line width=1.1pt] (-0.42, 0.38) -- (0.42, 0.38);
+  \draw[line width=1.1pt] (-0.42, -0.32) -- (0.42, -0.32);
+  \node[left, font=\small] at (-0.45, 0.38) {$|e\rangle$};
+  \node[left, font=\small] at (-0.45, -0.32) {$|g\rangle$};
+  \draw[<->, line width=0.75pt] (0.0, -0.30) -- (0.0, 0.36);
+  \node[right, font=\footnotesize] at (0.06, 0.03) {$\hbar\omega_{\mathrm{a}}$};
+
+  % Coupling g label
+  \node[above, font=\small] at (0, 0.92) {$g$};
+\end{tikzpicture}
+\end{document}
