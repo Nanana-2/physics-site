@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Sphere of radius a, permittivity eps in uniform field E0 along +z
+  \def\R{1.45}
+
+  % External uniform field lines E0 (placed outside sphere)
+  \foreach \x in {-2.4, -1.85, 2.05, 2.6} {
+    \draw[->, black!55, line width=0.65pt] (\x, -2.0) -- (\x, 2.0);
+  }
+  \node[right, font=\small] at (2.65, 1.65) {$\boldsymbol{E}_0$};
+
+  % Dielectric sphere
+  \fill[black!10] (0,0) circle (\R);
+  \draw[line width=1.1pt] (0,0) circle (\R);
+
+  % z axis through center
+  \draw[->, line width=0.6pt, black!70] (0,-2.15) -- (0,2.25) node[above] {$z$};
+
+  % Radius a in lower-right quadrant
+  \draw[->, line width=0.75pt] (0,0) -- (-35:\R) node[midway, below left=-2pt, font=\small] {$a$};
+
+  % Point P(r, theta) in upper-right quadrant
+  \draw[dashed, line width=0.65pt] (0,0) -- (58:1.85) node[above=-1pt, font=\small] {$\mathrm{P}(r,\theta)$};
+  \draw[->, line width=0.55pt] (0,0.68) arc[start angle=90, end angle=55, radius=0.68];
+  \node[above right=-2pt, font=\footnotesize] at (73:0.72) {$\theta$};
+
+  % Internal uniform field arrows E_in
+  \draw[->, line width=0.8pt] (-0.7, -0.72) -- (-0.7, 0.72);
+  \node[left, font=\footnotesize] at (-0.72, 0.15) {$\boldsymbol{E}_{\mathrm{in}}$};
+
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+  \node[left, font=\small] at (-0.18, -0.95) {$\varepsilon$};
+\end{tikzpicture}
+\end{document}

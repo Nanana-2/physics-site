@@ -1,0 +1,59 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Oblique 3D projection: x right, y up, z into depth (0.62, 0.36)
+  \def\a{3.6}
+  \def\b{1.9}
+  \def\dx{2.5}
+  \def\dy{1.35}
+
+  % Back edges (dashed)
+  \draw[dashed, black!45] (\dx,\dy) -- (\dx,\b+\dy);
+  \draw[dashed, black!45] (\dx,\dy) -- (\a+\dx,\dy);
+  \draw[dashed, black!45] (0,0) -- (\dx,\dy);
+
+  % Visible conductor outer shading on top and right walls
+  \fill[black!10] (0,\b) -- (\a,\b) -- (\a+\dx,\b+\dy) -- (\dx,\b+\dy) -- cycle;
+  \fill[black!16] (\a,0) -- (\a,\b) -- (\a+\dx,\b+\dy) -- (\a+\dx,\dy) -- cycle;
+
+  % Back visible edges
+  \draw (\dx,\b+\dy) -- (\a+\dx,\b+\dy) -- (\a+\dx,\dy);
+  % Connecting edges
+  \draw (0,\b) -- (\dx,\b+\dy);
+  \draw (\a,\b) -- (\a+\dx,\b+\dy);
+  \draw (\a,0) -- (\a+\dx,\dy);
+
+  % Front cross-section face
+  \draw[line width=1.1pt] (0,0) rectangle (\a,\b);
+
+  % Coordinate axes
+  \draw[->, line width=0.65pt] (0,0) -- (\a+0.9,0) node[right] {$x$};
+  \draw[->, line width=0.65pt] (0,0) -- (0,\b+0.7) node[above] {$y$};
+  \draw[->, line width=0.65pt] (0,0) -- (1.1*\dx,1.1*\dy) node[above right=-1pt] {$z$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Dimensions a and b
+  \draw[<->, line width=0.55pt] (0,-0.38) -- (\a,-0.38) node[midway, fill=white, inner sep=1.5pt, font=\small] {$a$};
+  \draw[<->, line width=0.55pt] (-0.42,0) -- (-0.42,\b) node[midway, fill=white, inner sep=1.5pt, font=\small] {$b$};
+
+  % Electric field profile E_y(x) = E0 sin(pi x / a) on front face
+  \foreach \fracx/\h in {0.2/0.58, 0.35/0.89, 0.5/1.0, 0.65/0.89, 0.8/0.58} {
+    \pgfmathsetmacro{\xx}{\a*\fracx}
+    \pgfmathsetmacro{\ybot}{0.5*\b - 0.62*\h}
+    \pgfmathsetmacro{\ytop}{0.5*\b + 0.62*\h}
+    \draw[->, line width=0.8pt] (\xx,\ybot) -- (\xx,\ytop);
+  }
+  \node[fill=white, inner sep=1pt, font=\small] at (0.5*\a-0.32, 0.5*\b+0.68) {$\boldsymbol{E}$};
+
+  % Skin depth inset callout on top wall
+  \draw[line width=0.6pt, black!70] (3.0, \b+0.35) -- (5.05, \b+0.35);
+  \fill[pattern=north east lines, pattern color=black!40] (5.05, \b+0.02) rectangle (6.35, \b+0.68);
+  \draw[line width=0.9pt] (5.05, \b+0.02) -- (5.05, \b+0.68);
+  \draw[dashed, line width=0.6pt] (5.52, \b+0.02) -- (5.52, \b+0.68);
+  \draw[<->, line width=0.55pt] (5.05, \b-0.14) -- (5.52, \b-0.14);
+  \node[below, font=\footnotesize] at (5.285, \b-0.15) {$\delta$};
+  \node[right, font=\small] at (6.38, \b+0.35) {$\sigma$};
+\end{tikzpicture}
+\end{document}

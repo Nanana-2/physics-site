@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Plot of dimensionless attenuation alpha_tilde(u) = (u^{3/2} + u^{-1/2})/sqrt(u^2 - 1) for a = 2b (gamma = 1)
+  % Domain u in [1.06, 5.2], scaled: X = 1.15 * u, Y = 0.65 * alpha_tilde
+  \draw[->, line width=0.65pt] (0,0) -- (6.3,0) node[right] {$u = \omega/\omega_{\mathrm{c}}$};
+  \draw[->, line width=0.65pt] (0,0) -- (0,3.8) node[above] {$\dfrac{b Z_0}{R_{\mathrm{c}}}\alpha$};
+
+  % Vertical asymptote at u = 1
+  \draw[dashed, black!60] (1.15,0) -- (1.15,3.55);
+  \node[below] at (1.15,0) {$1$};
+  \node[below left=-1pt] at (0,0) {$0$};
+
+  % Curve: gamma = 1 (a = 2b)
+  \draw[line width=1.15pt, smooth, samples=140, domain=1.065:5.15]
+    plot ({1.15*\x}, {0.65*((\x)^1.5 + (\x)^(-0.5))/sqrt(\x*\x - 1)});
+
+  % Minimum at u_min = 1 + sqrt(2) ~ 2.4142, f(u_min) = 2 * sqrt(1 + sqrt(2)/2)? Wait:
+  % u_min = 1 + sqrt(2) = 2.41421, alpha_tilde(u_min) = (2.41421^1.5 + 2.41421^-0.5)/sqrt(2.41421^2 - 1)
+  % Let's use exact pgfmath expression for point
+  \pgfmathsetmacro{\umin}{1+sqrt(2)}
+  \pgfmathsetmacro{\fmin}{((\umin)^1.5 + (\umin)^(-0.5))/sqrt(\umin*\umin - 1)}
+  \pgfmathsetmacro{\Xmin}{1.15*\umin}
+  \pgfmathsetmacro{\Ymin}{0.65*\fmin}
+
+  \draw[dashed, black!60] (\Xmin,0) -- (\Xmin,\Ymin);
+  \fill (\Xmin,\Ymin) circle (1.6pt);
+  \node[below] at (\Xmin,0) {$1+\sqrt{2}$};
+  \node[above, font=\footnotesize] at (\Xmin+0.25,\Ymin+0.12) {$\alpha_{\min}$};
+
+  % High frequency label placed cleanly above/right of curve end
+  \node[right, font=\footnotesize] at (5.92, {0.65*(5.15^1.5 + 5.15^(-0.5))/sqrt(5.15^2-1)}) {$a=2b$};
+\end{tikzpicture}
+\end{document}
