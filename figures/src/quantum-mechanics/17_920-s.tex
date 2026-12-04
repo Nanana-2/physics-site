@@ -1,0 +1,18 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,line width=0.9pt]
+  % 座標軸
+  \draw[line width=0.4pt,->] (-0.3,0) -- (4.4,0) node[right] {$\dfrac{\omega_{\mathrm{c}}\Omega}{\lambda}$};
+  \draw[line width=0.4pt,->] (0,-0.25) -- (0,2.5) node[above] {$\dfrac{\langle -|\hat{L}_z|-\rangle}{\hbar}$};
+  \node[below left] at (0,0) {$O$};
+
+  % 漸近線 y = 1 (高さ 2.0 に対応)
+  \draw[line width=0.4pt,dashed] (0,2.0) -- (4.1,2.0);
+  \node[left] at (0,2.0) {$1$};
+
+  % 曲線 y = u / sqrt(u^2 + 1), x 座標は 0.75 * u (u: 0 -> 5.3)
+  \draw[domain=0:4.0,samples=80] plot (\x, {2.0 * (\x/0.75) / sqrt((\x/0.75)^2 + 1)});
+\end{tikzpicture}
+\end{document}
