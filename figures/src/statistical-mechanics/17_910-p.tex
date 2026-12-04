@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Left: 1D/lattice chain of spins with Ising coupling J and transverse field Gamma
+  \foreach \x in {0, 1.0, 2.0, 3.0} {
+    \draw[fill=black!10] (\x, 0) circle (0.14);
+    \draw[->, line width=0.95pt] (\x, -0.38) -- (\x, 0.38);
+  }
+  \draw[line width=0.85pt, black!55] (0.14,0) -- (0.86,0) (1.14,0) -- (1.86,0) (2.14,0) -- (2.86,0);
+  \node[below, font=\small] at (1.5, -0.42) {$J$};
+
+  % Transverse field arrow Gamma along x
+  \draw[->, line width=0.95pt] (-0.95, 0.0) -- (-0.25, 0.0);
+  \node[above, font=\small] at (-0.65, 0.05) {$\Gamma$};
+
+  % Right: Mean-field effective vector B_eff = (Gamma, 0, zJm)
+  \begin{scope}[shift={(4.6, -0.45)}]
+    \draw[->, line width=0.65pt, black!60] (0,0) -- (1.6,0) node[right, font=\footnotesize] {$x$};
+    \draw[->, line width=0.65pt, black!60] (0,0) -- (0,1.5) node[above, font=\footnotesize] {$z$};
+    \draw[->, line width=1.15pt] (0,0) -- (1.1,1.05);
+    \draw[dashed, black!50] (1.1,0) -- (1.1,1.05) -- (0,1.05);
+    \node[below, font=\footnotesize] at (1.1,0) {$\Gamma$};
+    \node[left, font=\footnotesize] at (0,1.05) {$zJm$};
+    \node[above right=-1pt, font=\footnotesize] at (1.1,1.05) {$\boldsymbol{B}_{\mathrm{eff}}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

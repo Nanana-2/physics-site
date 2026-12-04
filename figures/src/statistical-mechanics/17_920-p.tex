@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Harmonic trap V(r) = 1/2 m omega^2 r^2 and energy levels spaced by hbar omega
+  \draw[->, line width=0.65pt] (-2.2, 0) -- (2.2, 0) node[right] {$r$};
+  \draw[->, line width=0.65pt] (0, -0.25) -- (0, 3.1) node[above] {$V(r)$};
+
+  % Parabola y = 0.72 * x^2
+  \draw[line width=1.1pt, smooth, samples=80, domain=-1.95:1.95]
+    plot (\x, {0.72*\x*\x});
+
+  % Equally spaced energy levels
+  \foreach \y/\lvl in {0.45/0, 1.05/1, 1.65/2, 2.25/3} {
+    \pgfmathsetmacro{\xr}{sqrt(\y/0.72)}
+    \draw[black!55, line width=0.65pt] (-\xr, \y) -- (\xr, \y);
+  }
+
+  % Ground state boson dots at y = 0.45
+  \foreach \xb in {-0.32, -0.16, 0.0, 0.16, 0.32} {
+    \fill (\xb, 0.45) circle (1.9pt);
+  }
+  % Thermal excited particles
+  \fill (0.45, 1.05) circle (1.9pt);
+  \fill (-0.55, 1.05) circle (1.9pt);
+  \fill (0.65, 1.65) circle (1.9pt);
+
+  % Spacing hbar omega indicator on right
+  \draw[<->, line width=0.6pt] (1.6, 1.05) -- (1.6, 1.65);
+  \node[right, font=\footnotesize] at (1.62, 1.35) {$\hbar\omega$};
+
+  % Label ground state N0
+  \node[right, font=\footnotesize] at (0.85, 0.45) {$N_0$};
+\end{tikzpicture}
+\end{document}

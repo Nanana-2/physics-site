@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Heat capacity C/(NkB) vs T/Tc for 3D harmonic trap BEC
+  % Scale: X = 1.6 * (T/Tc), Y = 0.28 * (C/(NkB))
+  % At T/Tc = 1: C_-/(NkB) = 10.805 -> Y = 3.025; C_+/(NkB) = 4.228 -> Y = 1.184
+  % Classical limit C/(NkB) = 3 -> Y = 0.84
+  \draw[->, line width=0.65pt] (0,0) -- (5.3,0) node[right] {$T/T_{\mathrm{c}}$};
+  \draw[->, line width=0.65pt] (0,0) -- (0,3.5) node[above] {$C/(Nk_{\mathrm{B}})$};
+
+  % Classical limit dashed line at 3
+  \draw[dashed, black!55] (0, 0.84) -- (5.0, 0.84);
+  \node[left] at (-0.05, 0.84) {$3$};
+
+  % Vertical dashed line at T/Tc = 1
+  \draw[dashed, black!55] (1.6, 0) -- (1.6, 3.025);
+  \node[below] at (1.6, 0) {$1$};
+  \node[below left=-1pt] at (0,0) {$0$};
+
+  % Y ticks at C_- and C_+
+  \draw[dashed, black!40] (0, 3.025) -- (1.6, 3.025);
+  \node[left, font=\footnotesize] at (-0.05, 3.025) {$\dfrac{12\zeta(4)}{\zeta(3)}$};
+
+  % Lower T < Tc curve: 10.805 * (T/Tc)^3
+  \draw[line width=1.15pt, smooth, samples=80, domain=0:1.0]
+    plot ({1.6*\x}, {3.025*\x*\x*\x});
+  \fill (1.6, 3.025) circle (1.7pt);
+
+  % Jump arrow Delta C on right side cleanly away from curve
+  \draw[<->, line width=0.65pt] (1.80, 1.184) -- (1.80, 3.025);
+  \node[right, font=\footnotesize] at (1.83, 2.15) {$\Delta C$};
+
+  % Higher T > Tc exact numerically computed curve
+  \draw[line width=1.15pt, smooth] plot coordinates {
+    (1.600, 1.184)
+    (1.637, 1.093)
+    (1.674, 1.051)
+    (1.755, 0.997)
+    (1.848, 0.961)
+    (1.958, 0.934)
+    (2.093, 0.911)
+    (2.267, 0.893)
+    (2.507, 0.877)
+    (2.883, 0.863)
+    (3.432, 0.853)
+    (4.115, 0.848)
+    (4.966, 0.844)
+  };
+  \draw[line width=1.15pt, fill=white] (1.6, 1.184) circle (1.7pt);
+\end{tikzpicture}
+\end{document}
