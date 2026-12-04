@@ -1,0 +1,28 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,line width=0.9pt]
+  % 座標軸
+  \draw[line width=0.4pt,->] (-0.25,0) -- (4.4,0) node[right] {$\varepsilon$};
+  \draw[line width=0.4pt,->] (0,-0.2) -- (0,2.4);
+  \node[below left] at (0,0) {$O$};
+
+  % 化学ポテンシャル mu = 2.3
+  \draw[line width=0.4pt,dashed] (2.3,0) -- (2.3,1.95);
+  \node[below] at (2.3,0) {$\mu$};
+
+  % -df0/dE (x0=2.3, width=0.28): ピーク高さ 1.85
+  \fill[black!12,domain=0.9:3.7,samples=80] (0.9,0) -- plot (\x, {1.85 * 4 / (exp((\x-2.3)/0.28) + exp(-(\x-2.3)/0.28) + 2)}) -- (3.7,0) -- cycle;
+  \draw[domain=0.6:4.0,samples=100] plot (\x, {1.85 * 4 / (exp((\x-2.3)/0.28) + exp(-(\x-2.3)/0.28) + 2)});
+  \node[above] at (2.3,1.98) {$-\dfrac{\partial f_0}{\partial\varepsilon}$};
+
+  % 幅 ~ k_B T の表示（曲線内の広い位置に配置）
+  \draw[line width=0.4pt,<->] (1.80,0.45) -- (2.80,0.45);
+  \node[above=1pt] at (2.3,0.45) {$\sim k_{\mathrm{B}}T$};
+
+  % sigma(E) の傾きを表す破線曲線（上部を通して重なりを回避）
+  \draw[densely dashed,domain=0.3:4.0,samples=60] plot (\x, {0.20 + 0.36 * (\x)^1.2});
+  \node[right] at (3.95,2.08) {$\sigma(\varepsilon)$};
+\end{tikzpicture}
+\end{document}
