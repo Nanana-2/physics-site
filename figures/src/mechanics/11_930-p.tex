@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Kapitza pendulum: vertically oscillating pivot y_s(t) = a cos(Omega t), rod l, bob m, angle theta from downward vertical
+  \def\L{2.5}
+  \def\ang{-34} % angle from -90 (downward vertical) -> -90 + 34 = -56 deg
+  \pgfmathsetmacro{\bx}{\L*sin(34)}
+  \pgfmathsetmacro{\by}{-\L*cos(34)}
+
+  % y axis (vertical upward)
+  \draw[->, line width=0.6pt, black!70] (-1.4, -2.7) -- (-1.4, 1.35) node[above] {$y$};
+  \draw[dashed, line width=0.5pt, black!45] (-1.4, 0) -- (0, 0);
+  \node[left, font=\small] at (-1.4, 0) {$y_{\mathrm{s}}(t)$};
+
+  % Vertical reference line through pivot
+  \draw[dashed, line width=0.6pt, black!55] (0, -2.7) -- (0, 0.75);
+
+  % Pivot oscillation arrows
+  \draw[<->, line width=0.75pt] (0.55, -0.4) -- (0.55, 0.4);
+  \node[right, font=\footnotesize] at (0.58, 0.16) {$a\cos\Omega t$};
+
+  % Rod and bob
+  \draw[line width=1.1pt] (0,0) -- (\bx, \by) node[midway, above right=-2pt, font=\small] {$l$};
+  \fill[black!15] (\bx, \by) circle (0.16);
+  \draw[line width=0.9pt] (\bx, \by) circle (0.16);
+  \node[below right=1pt, font=\small] at (\bx, \by) {$m$};
+
+  % Pivot dot
+  \fill (0,0) circle (2.0pt);
+
+  % Angle theta from downward vertical
+  \draw[->, line width=0.6pt] (0, -0.95) arc[start angle=-90, end angle=-56, radius=0.95];
+  \node[below right=-1pt, font=\footnotesize] at (0.18, -0.95) {$\theta$};
+
+  % Gravity g arrow
+  \draw[->, line width=0.8pt] (2.1, 0.35) -- (2.1, -0.55) node[midway, right, font=\small] {$g$};
+\end{tikzpicture}
+\end{document}

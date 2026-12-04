@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Plot of normalized eigenfrequencies omega_pm / omega vs mu in [0, mu_c]
+  % mu_c = (1 - sqrt(23/27))/2 ~ 0.0385209
+  % Scale: X = 120 * mu (so mu_c ~ 4.6225), Y = 2.8 * (omega_pm / omega)
+  \def\muc{0.0385208965}
+  \pgfmathsetmacro{\Xc}{120*\muc}
+  \pgfmathsetmacro{\Yc}{2.8/sqrt(2)}
+
+  % Axes
+  \draw[->, line width=0.65pt] (0,0) -- (5.7,0) node[right] {$\mu$};
+  \draw[->, line width=0.65pt] (0,0) -- (0,3.3) node[above] {$\omega_{\pm}/\omega$};
+
+  % Y ticks: 1 and 1/sqrt(2)
+  \draw[line width=0.5pt] (-0.08,2.8) -- (0.08,2.8);
+  \node[left] at (-0.08,2.8) {$1$};
+  \draw[dashed, black!50] (0,\Yc) -- (\Xc,\Yc);
+  \node[left] at (-0.08,\Yc) {$\dfrac{1}{\sqrt{2}}$};
+  \node[below left=-1pt] at (0,0) {$0$};
+
+  % Vertical dashed line at mu_c
+  \draw[dashed, black!60] (\Xc,0) -- (\Xc,\Yc);
+  \node[below] at (\Xc,0) {$\mu_{\mathrm{c}}$};
+
+  % Upper branch omega_+ / omega
+  \draw[line width=1.15pt, smooth, samples=120, domain=0:\muc]
+    plot ({120*\x}, {2.8*sqrt(0.5*(1 + sqrt(max(0, 1 - 27*\x*(1-\x)))))});
+
+  % Lower branch omega_- / omega
+  \draw[line width=1.15pt, smooth, samples=120, domain=0:\muc]
+    plot ({120*\x}, {2.8*sqrt(0.5*(1 - sqrt(max(0, 1 - 27*\x*(1-\x)))))});
+
+  % Meeting point at (mu_c, 1/sqrt(2))
+  \fill (\Xc,\Yc) circle (1.7pt);
+
+  % Branch labels placed cleanly away from curves
+  \node[above, font=\small] at (2.2, 2.75) {$\omega_+/\omega$};
+  \node[below right=-1pt, font=\small] at (2.0, 1.05) {$\omega_-/\omega$};
+
+  % Unstable region annotation
+  \node[right, font=\footnotesize] at (\Xc+0.12, 0.55) {$\mu > \mu_{\mathrm{c}}$};
+\end{tikzpicture}
+\end{document}
