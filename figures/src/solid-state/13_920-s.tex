@@ -1,0 +1,25 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth,line width=0.9pt]
+  % 座標軸
+  \draw[line width=0.4pt,->] (-0.25,0) -- (4.5,0) node[right] {$\omega$};
+  \draw[line width=0.4pt,->] (0,-0.2) -- (0,2.4) node[above] {$\bar{P}_\pm(\omega)$};
+  \node[below left] at (0,0) {$O$};
+
+  % 共鳴位置: w_ch = 1.35, w_ce = 2.85 (電子の方が有効質量が小さい例)
+  \draw[line width=0.4pt,dotted] (1.35,0) -- (1.35,1.55);
+  \draw[line width=0.4pt,dotted] (2.85,0) -- (2.85,1.95);
+  \node[below] at (1.35,0) {$\omega_{\mathrm{ch}}$};
+  \node[below] at (2.85,0) {$\omega_{\mathrm{ce}}$};
+
+  % P_+ (電子共鳴: w_ce=2.85 にピーク, gamma=0.28)
+  \draw[domain=0:4.2,samples=120] plot (\x, {1.95/(1 + ((\x - 2.85)/0.28)^2) + 0.10/(1 + ((\x + 1.35)/0.35)^2)});
+  % P_- (正孔共鳴: w_ch=1.35 にピーク, gamma=0.32)
+  \draw[densely dashed,domain=0:4.2,samples=120] plot (\x, {1.55/(1 + ((\x - 1.35)/0.32)^2) + 0.12/(1 + ((\x + 2.85)/0.30)^2)});
+
+  \node[above right] at (3.05,1.65) {$\bar{P}_+(\omega)$};
+  \node[above right] at (1.50,1.25) {$\bar{P}_-(\omega)$};
+\end{tikzpicture}
+\end{document}
