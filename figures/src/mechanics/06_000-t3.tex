@@ -1,0 +1,51 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  \tikzset{
+    spring/.style={decorate, decoration={coil, aspect=0.45, segment length=2.9pt, amplitude=2.3pt}, line width=0.65pt}
+  }
+
+  % Equilibrium vertical dashed lines at x = 1.0, 2.6, 4.2 (spacing a = 1.6)
+  \foreach \eq/\lbl in {1.0/{n-1}, 2.6/{n}, 4.2/{n+1}} {
+    \draw[dashed, line width=0.4pt, black!55] (\eq, 0.05) -- (\eq, 1.35);
+    \node[below, font=\footnotesize] at (\eq, 0.05) {$\lbl$};
+  }
+
+  % Equilibrium spacing a arrow at bottom
+  \draw[<->, line width=0.45pt, black!65] (1.0, -0.35) -- (2.6, -0.35);
+  \node[below=-1pt, font=\footnotesize] at (1.8, -0.35) {$a$};
+
+  % Displaced centers: x_{n-1} = 1.18, x_n = 2.95, x_{n+1} = 4.30
+  \pgfmathsetmacro{\xa}{1.18}
+  \pgfmathsetmacro{\xb}{2.95}
+  \pgfmathsetmacro{\xc}{4.30}
+
+  % Leading / trailing dots & springs
+  \node[font=\small] at (0.20, 0.65) {$\cdots$};
+  \draw[spring] (0.45, 0.65) -- ({\xa - 0.18}, 0.65);
+  \draw[spring] ({\xa + 0.18}, 0.65) -- ({\xb - 0.18}, 0.65);
+  \draw[spring] ({\xb + 0.18}, 0.65) -- ({\xc - 0.18}, 0.65);
+  \draw[spring] ({\xc + 0.18}, 0.65) -- (4.95, 0.65);
+  \node[font=\small] at (5.20, 0.65) {$\cdots$};
+
+  % Spring labels k
+  \node[below=5pt, font=\footnotesize] at ({0.5*(\xa+\xb)}, 0.65) {$k$};
+  \node[below=5pt, font=\footnotesize] at ({0.5*(\xb+\xc)}, 0.65) {$k$};
+
+  % Masses (circles)
+  \filldraw[fill=black!12, draw=black] (\xa, 0.65) circle (0.18);
+  \filldraw[fill=black!12, draw=black] (\xb, 0.65) circle (0.18);
+  \filldraw[fill=black!12, draw=black] (\xc, 0.65) circle (0.18);
+  \node[below=5pt, font=\footnotesize] at (\xb, 0.45) {$m$};
+
+  % Displacement arrows y_{n-1}, y_n, y_{n+1}
+  \draw[->, line width=0.6pt] (1.0, 1.12) -- (\xa, 1.12);
+  \node[above=-1pt, font=\scriptsize] at (1.10, 1.12) {$y_{n-1}$};
+  \draw[->, line width=0.6pt] (2.6, 1.12) -- (\xb, 1.12);
+  \node[above=-1pt, font=\scriptsize] at (2.82, 1.12) {$y_n$};
+  \draw[->, line width=0.6pt] (4.2, 1.12) -- (\xc, 1.12);
+  \node[above=-1pt, font=\scriptsize] at (4.38, 1.12) {$y_{n+1}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Nodes for the 4 thermodynamic potentials
+  \node[draw, line width=0.7pt, minimum width=2.0cm, minimum height=0.9cm, fill=black!5] (U) at (0, 2.6) {$U(S, V)$};
+  \node[draw, line width=0.7pt, minimum width=2.0cm, minimum height=0.9cm, fill=black!5] (H) at (3.6, 2.6) {$H(S, p)$};
+  \node[draw, line width=0.7pt, minimum width=2.0cm, minimum height=0.9cm, fill=black!5] (F) at (0, 0) {$F(T, V)$};
+  \node[draw, line width=0.7pt, minimum width=2.0cm, minimum height=0.9cm, fill=black!5] (G) at (3.6, 0) {$G(T, p)$};
+
+  % Horizontal: V -> p (+ pV)
+  \draw[->] (U) -- (H) node[midway, above, font=\small] {$+\,pV$};
+  \draw[->] (F) -- (G) node[midway, above, font=\small] {$+\,pV$};
+
+  % Vertical: S -> T (- TS)
+  \draw[->] (U) -- (F) node[midway, left, font=\small] {$-\,TS$};
+  \draw[->] (H) -- (G) node[midway, right, font=\small] {$-\,TS$};
+
+  % Diagonal U -> G
+  \draw[->, dashed, line width=0.6pt, black!60] (U) -- (G) node[midway, sloped, above, font=\footnotesize, text=black] {$-\,TS + pV$};
+\end{tikzpicture}
+\end{document}

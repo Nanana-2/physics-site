@@ -117,6 +117,13 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
     chapter = _pages_title(chapter_dir, f"第{int(parts[1])}章")
     subject = SUBJECT_NAMES[parts[0]]
 
+    if page.meta.get("type") == "textbook":
+        page.meta["description"] = (
+            f"{subject}「{chapter}」の解説ページです。"
+            "前提となる知識の確認から基本概念の導出，対応する演習問題までをまとめています。"
+        )
+        return markdown
+
     page.meta["seo_subject"] = subject
     page.meta["description"] = (
         f"{subject}の「{title}」に関する演習問題です。"
