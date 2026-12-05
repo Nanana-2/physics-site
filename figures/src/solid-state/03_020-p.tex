@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Left: Real-space Bragg reflection geometry with k, k', Delta k = G
+  \draw[black!55, line width=0.7pt] (-1.8, 0) -- (1.8, 0);
+  \draw[black!40, dashed, line width=0.6pt] (-1.8, -0.75) -- (1.8, -0.75);
+  \draw[<->, line width=0.55pt] (1.45, -0.75) -- (1.45, 0) node[midway, right, font=\footnotesize] {$d$};
+
+  % Incident k and scattered k'
+  \draw[->, line width=1.05pt] (-1.5, 0.95) -- (0, 0) node[midway, above right=-2pt, font=\small] {$\boldsymbol{k}$};
+  \draw[->, line width=1.05pt] (0, 0) -- (1.5, 0.95) node[midway, above left=-2pt, font=\small] {$\boldsymbol{k}'$};
+
+  % Angle theta on both sides
+  \draw[->, line width=0.55pt] (-0.75, 0) arc[start angle=180, end angle=147.6, radius=0.75];
+  \node[left, font=\footnotesize] at (-0.72, 0.24) {$\theta$};
+  \draw[->, line width=0.55pt] (0.75, 0) arc[start angle=0, end angle=32.4, radius=0.75];
+  \node[right, font=\footnotesize] at (0.72, 0.24) {$\theta$};
+
+  % Right: Wavevector triangle k' - k = G
+  \begin{scope}[shift={(3.8, -0.25)}]
+    \draw[->, line width=1.0pt] (0,0) -- (1.6, 1.0) node[midway, above left=-2pt, font=\small] {$\boldsymbol{k}'$};
+    \draw[->, line width=1.0pt] (0,0) -- (1.6, -1.0) node[midway, below left=-2pt, font=\small] {$\boldsymbol{k}$};
+    \draw[->, line width=1.15pt] (1.6, -1.0) -- (1.6, 1.0) node[midway, right, font=\small] {$\Delta\boldsymbol{k}=\boldsymbol{G}$};
+    \draw[->, line width=0.55pt] (0.68, -0.425) arc[start angle=-32, end angle=32, radius=0.80];
+    \node[right, font=\footnotesize] at (0.82, 0) {$2\theta$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Destructive interference for (200) reflection in diamond structure:
+  % Sublattice A planes at x = 0, a/2, a; Sublattice B planes at x = a/4, 3a/4
+  % Wait: for (200), plane spacing is d_200 = a/2, so B sits halfway at d_200 / 2 -> phase difference pi!
+  \def\W{4.4}
+  \def\yA{0.0}
+  \def\yB{1.05}
+  \def\yC{2.1}
+
+  % Planes x = 0, a/4, a/2
+  \draw[line width=1.0pt] (0, \yC) -- (\W, \yC);
+  \draw[dashed, line width=0.9pt, black!70] (0, \yB) -- (\W, \yB);
+  \draw[line width=1.0pt] (0, \yA) -- (\W, \yA);
+
+  % Atoms on planes
+  \foreach \x in {0.8, 2.2, 3.6} {
+    \fill (\x, \yC) circle (2.3pt);
+    \fill (\x, \yA) circle (2.3pt);
+    \fill[black!20] (\x+0.45, \yB) circle (2.3pt);
+    \draw[line width=0.8pt] (\x+0.45, \yB) circle (2.3pt);
+  }
+
+  % Plane labels on left
+  \node[left, font=\footnotesize] at (-0.08, \yC) {$x=0$};
+  \node[left, font=\footnotesize] at (-0.08, \yB) {$x=\tfrac{a}{4}$};
+  \node[left, font=\footnotesize] at (-0.08, \yA) {$x=\tfrac{a}{2}$};
+
+  % Spacing d_200 = a/2 on right
+  \draw[<->, line width=0.6pt] (\W+0.25, \yA) -- (\W+0.25, \yC) node[midway, right, font=\footnotesize] {$d_{200}=\tfrac{a}{2}$};
+
+  % Phase annotations
+  \draw[<->, line width=0.55pt] (0.25, \yB) -- (0.25, \yC) node[midway, right, font=\footnotesize] {$\Delta\phi=\pi$};
+\end{tikzpicture}
+\end{document}
