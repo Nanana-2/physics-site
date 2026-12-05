@@ -41,7 +41,7 @@ hide:
     <div class="toc-chapter__body">
     <div data-exam-chosen></div>
     <div class="exam-builder__clear"><button type="button" class="exam-builder__chip" data-exam-clear hidden>すべて外す</button></div>
-    <p class="exam-builder__empty" data-exam-empty>まだ問題が選ばれていません。上の一覧の「追加」から選んでください。</p>
+    <p class="exam-builder__empty" data-exam-empty>まだ問題が選ばれていません。一覧の「追加」から選んでください。</p>
     </div>
   </section>
 
