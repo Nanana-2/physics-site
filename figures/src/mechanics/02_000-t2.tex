@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left-high incline descending to right at angle theta = 26 deg
+  % Horizontal base from (0,0) to (4.8,0), slope from (0.2, 2.24) down to (4.8, 0)
+  \pgfmathsetmacro{\th}{25}
+  \pgfmathsetmacro{\slen}{4.6}
+  \pgfmathsetmacro{\xtop}{0.2}
+  \pgfmathsetmacro{\ytop}{\slen*sin(\th)}
+  \pgfmathsetmacro{\xbot}{\xtop + \slen*cos(\th)}
+
+  \draw[line width=0.75pt] (\xtop, 0) -- (\xbot, 0) -- (\xtop, \ytop) -- cycle;
+  \draw[line width=0.5pt] ({\xbot - 0.90}, 0) arc (180:{180-\th}:0.90);
+  \node[font=\footnotesize] at ({\xbot - 1.16}, 0.24) {$\theta$};
+
+  % Block on slope at distance s = 2.0 down from top
+  \pgfmathsetmacro{\sd}{2.0}
+  \pgfmathsetmacro{\bx}{\xtop + \sd*cos(\th)}
+  \pgfmathsetmacro{\by}{\ytop - \sd*sin(\th)}
+
+  % Draw rotated block + local axes
+  \begin{scope}[shift={(\bx, \by)}, rotate={-\th}]
+    \filldraw[fill=black!12, draw=black, line width=0.85pt] (-0.38, 0) rectangle (0.38, 0.50);
+    \node[font=\footnotesize] at (0, 0.25) {$m$};
+
+    % Local coordinate axes (x down-slope, y normal up)
+    \draw[->, line width=0.45pt] (0.55, 0.25) -- (1.45, 0.25) node[below right=-2pt, font=\footnotesize] {$x$};
+    \draw[->, line width=0.45pt] (0, 0.55) -- (0, 1.50) node[above right=-2pt, font=\footnotesize] {$y$};
+
+    % Normal force N along +y
+    \draw[->, line width=0.9pt] (0.08, 0.50) -- (0.08, 1.25);
+    \node[right=1pt, font=\footnotesize] at (0.08, 1.18) {$N$};
+
+    % Friction force f up-slope (-x)
+    \draw[->, line width=0.9pt] (-0.38, 0.08) -- (-1.15, 0.08);
+    \node[above=1pt, font=\footnotesize] at (-1.05, 0.08) {$f$};
+  \end{scope}
+
+  % Gravity mg straight down from block center
+  \pgfmathsetmacro{\cx}{\bx + 0.25*sin(\th)}
+  \pgfmathsetmacro{\cy}{\by + 0.25*cos(\th)}
+  \draw[->, line width=0.9pt] (\cx, \cy) -- (\cx, {\cy - 1.25});
+  \node[left=1pt, font=\footnotesize] at (\cx, {\cy - 1.15}) {$mg$};
+\end{tikzpicture}
+\end{document}

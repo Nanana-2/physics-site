@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Orthonormal basis axes
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.2,0) node[right] {$|0\rangle$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.2) node[above] {$|1\rangle$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % State vector |psi>
+  \draw[->] (0,0) -- (3.1,2.2) node[above right] {$|\psi\rangle$};
+
+  % Projections
+  \draw[dashed, line width=0.4pt] (3.1,2.2) -- (3.1,0);
+  \draw[dashed, line width=0.4pt] (3.1,2.2) -- (0,2.2);
+
+  % Basis component arrows
+  \draw[->, line width=1.1pt] (0,0) -- (3.1,0);
+  \draw[->, line width=1.1pt] (0,0) -- (0,2.2);
+
+  \node[below] at (3.1,-0.05) {$\langle 0|\psi\rangle$};
+  \node[left] at (-0.05,2.2) {$\langle 1|\psi\rangle$};
+
+  % Formula placed cleanly away from tip
+  \node[right, font=\small] at (0.2,3.0) {$|\psi\rangle = |0\rangle\langle 0|\psi\rangle + |1\rangle\langle 1|\psi\rangle$};
+\end{tikzpicture}
+\end{document}

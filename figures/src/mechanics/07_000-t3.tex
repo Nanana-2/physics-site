@@ -1,0 +1,50 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Orbital plane tilted ellipse (perspective)
+  \draw[line width=0.5pt, black!45] (0, 0) ellipse (2.35 and 0.92);
+
+  % Star at origin O
+  \fill (0, 0) circle (2.0pt);
+  \node[below left=-1pt, font=\small] at (0, 0) {$O$};
+
+  % Constant angular momentum vector L perpendicular to plane
+  \draw[->, line width=1.0pt] (0, 0) -- (0, 1.75);
+  \node[above, font=\small] at (0, 1.75) {$\boldsymbol{L} = \boldsymbol{r}\times\boldsymbol{p}$};
+
+  % Right-angle marker at O
+  \draw[line width=0.45pt] (0, 0.22) -- (0.22, 0.19) -- (0.22, -0.03);
+
+  % Swept wedge dS between angles -38 deg and -4 deg on the perspective ellipse
+  \pgfmathsetmacro{\aa}{2.35}
+  \pgfmathsetmacro{\bb}{0.92}
+  \pgfmathsetmacro{\tOne}{-38}
+  \pgfmathsetmacro{\tTwo}{-4}
+  \pgfmathsetmacro{\rx}{\aa*cos(\tOne)}
+  \pgfmathsetmacro{\ry}{\bb*sin(\tOne)}
+  \pgfmathsetmacro{\rxx}{\aa*cos(\tTwo)}
+  \pgfmathsetmacro{\ryy}{\bb*sin(\tTwo)}
+
+  \fill[black!12] (0, 0) -- (\rx, \ry) arc (\tOne:\tTwo:\aa\space and \bb) -- cycle;
+  \draw[line width=0.55pt, black!60] (0, 0) -- (\rxx, \ryy);
+  \node[font=\footnotesize] at (1.82, -0.24) {$\mathrm{d}S$};
+
+  % Position vector r to particle m
+  \draw[->, line width=0.9pt] (0, 0) -- (\rx, \ry);
+  \node[below left=-2pt, font=\footnotesize] at ({0.52*\rx}, {0.52*\ry}) {$\boldsymbol{r}$};
+  \fill (\rx, \ry) circle (1.8pt);
+  \node[below right=-1pt, font=\footnotesize] at (\rx, \ry) {$m$};
+
+  % Central force F pointing toward O along -r (label below-left of arrow, clear of wedge)
+  \draw[->, line width=0.9pt] (\rx, \ry) -- ({0.64*\rx}, {0.64*\ry});
+  \node[below=3pt, font=\footnotesize] at ({0.80*\rx}, {0.80*\ry}) {$\boldsymbol{F}$};
+
+  % Momentum p tangent to ellipse at tOne
+  \pgfmathsetmacro{\tx}{-\aa*sin(\tOne)}
+  \pgfmathsetmacro{\ty}{\bb*cos(\tOne)}
+  \draw[->, line width=0.9pt] (\rx, \ry) -- ({\rx + 0.68*\tx}, {\ry + 0.68*\ty});
+  \node[right, font=\footnotesize] at ({\rx + 0.65*\tx}, {\ry + 0.65*\ty}) {$\boldsymbol{p}$};
+\end{tikzpicture}
+\end{document}
