@@ -301,10 +301,10 @@ def _exam_info(docs: Path, key: str):
     return f"{name or head}【{head}】", f"{EXAM_DIR}/{key}/"
 
 
-def _related_section(label: str, links, cls: str = "") -> str:
+def _related_section(label: str, links) -> str:
     items = "".join(f'<li><a class="related__link" href="{href}">{text}</a></li>' for href, text in links)
     return (
-        f'<section class="related{cls}" aria-label="{label}">'
+        f'<section class="related" aria-label="{label}">'
         f'<span class="related__label"><span class="related__icon" aria-hidden="true">{_icon("link")}</span>{label}</span>'
         f'<ul class="related__list">{items}</ul></section>'
     )
@@ -325,32 +325,23 @@ def _related_html(page, config) -> str:
         text, url = _exam_info(docs, key)
         return posixpath.relpath(url, here) + "/", text
 
+    # 本編の問題と過去問を同じ「関連」の欄に並べる。本編の問題を先に，過去問をあとに置く
     em = re.fullmatch(EXAM_DIR + r"/(\w+)\.md", src)
     if em and em.group(1) != "index":
         key = em.group(1)
-        html = ""
-        main = exam_links["main"].get(key, [])[:5]
-        if main:
-            html += _related_section("関連", [main_link(k) for k in main])
-        exams = exam_links["exam"].get(key, [])[:5]
-        if exams:
-            html += _related_section("院試", [exam_link(k) for k in exams], " related--exam")
-        return html
+        links = [main_link(k) for k in exam_links["main"].get(key, [])[:5]]
+        links += [exam_link(k) for k in exam_links["exam"].get(key, [])[:5]]
+        return _related_section("関連", links) if links else ""
 
     m = re.match(r"(\d\d[a-z_]+)/\d\d/(\d\d_\d\d\d)\.md$", src)
     if not m:
         return ""
     key = f"{m.group(1)}/{m.group(2)}"
-    html = ""
-    others = _related_index(docs).get(key, [])
-    if others:
-        # 他の分野の問題を先に，最大5つ
-        others = sorted(others, key=lambda k: k.split("/")[0] == m.group(1))[:5]
-        html += _related_section("関連", [main_link(k) for k in others])
-    exams = exam_links["reverse"].get(key, [])[:3]
-    if exams:
-        html += _related_section("院試", [exam_link(k) for k in exams], " related--exam")
-    return html
+    # 他の分野の問題を先に，最大5つ
+    others = sorted(_related_index(docs).get(key, []), key=lambda k: k.split("/")[0] == m.group(1))[:5]
+    links = [main_link(k) for k in others]
+    links += [exam_link(k) for k in exam_links["reverse"].get(key, [])[:3]]
+    return _related_section("関連", links) if links else ""
 
 
 def on_post_page(output, page, config):
