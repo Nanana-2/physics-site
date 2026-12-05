@@ -2250,10 +2250,13 @@ html { scroll-behavior: smooth; }
   background: currentColor;
 }
 
-/* 一覧・サイドバー・スマホの章リストの「解説」：地の色を付けず，問題番号と同じ扱いの文字にする */
+/* 一覧・サイドバー・スマホの章リストの基本事項のページ */
 .toc-row__num--textbook,
 .side-chapter__num--textbook,
-.chapter-list__num--textbook { letter-spacing: .04em; }
+.chapter-list__num--textbook { display: inline-flex; align-items: center; }
+/* 基本事項のページは，番号の代わりに開いた本のアイコンを番号と同じ色で置く */
+:is(.toc-row__num--textbook, .side-chapter__num--textbook, .chapter-list__num--textbook) svg { width: 1em; height: 1em; fill: currentColor; }
+.side-chapter__num--textbook, .chapter-list__num--textbook { min-width: 1.6em; }
 
 /* 前提となる知識：黒地に白字の吹き出しを箱の外に置き，リンクは灰色の地の箱に1行ずつ並べる */
 .md-typeset .tb-prereq { margin: 1.6rem 0 2.2rem; }
