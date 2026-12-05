@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Plot of Debye-Waller factor I(T)/I0 vs k_B T / (hbar omega)
+  % Let x = k_B T / (hbar omega), W0 = hbar G^2 / (2 M omega) = 0.35
+  % Quantum: exp(-0.35 * coth(1/(2x))) = exp(-0.35 * (1 + exp(-1/x))/(1 - exp(-1/x)))
+  % Classical: exp(-0.70 * x)
+  % Scale: X = 1.6 * x (x in [0, 3.0]), Y = 3.0 * (I/I0)
+  \draw[->, line width=0.65pt] (0,0) -- (5.2,0) node[right] {$k_{\mathrm{B}}T/(\hbar\omega)$};
+  \draw[->, line width=0.65pt] (0,0) -- (0,3.4) node[above] {$I/I_0$};
+
+  % Y tick at 1 and zero-point e^{-0.35} ~ 0.7047
+  \draw[line width=0.5pt] (-0.07, 3.0) -- (0.07, 3.0);
+  \node[left] at (-0.07, 3.0) {$1$};
+  \node[below left=-1pt] at (0,0) {$0$};
+
+  \pgfmathsetmacro{\yzero}{3.0*exp(-0.35)}
+  \draw[dashed, black!50] (0, \yzero) -- (1.1, \yzero);
+  \fill (0, \yzero) circle (1.6pt);
+  \node[left, font=\footnotesize] at (-0.07, \yzero) {$e^{-\frac{\hbar G^2}{2M\omega}}$};
+
+  % Classical curve: exp(-0.70 * x)
+  \draw[dashed, line width=0.95pt, black!65, smooth, samples=80, domain=0:3.0]
+    plot ({1.6*\x}, {3.0*exp(-0.70*\x)});
+
+  % Quantum curve: avoid x=0 singularity by starting at x=0.05 and connecting from (0, yzero)
+  \draw[line width=1.15pt] (0, \yzero) -- ({1.6*0.08}, \yzero);
+  \draw[line width=1.15pt, smooth, samples=100, domain=0.08:3.0]
+    plot ({1.6*\x}, {3.0*exp(-0.35*(1+exp(-1/\x))/(1-exp(-1/\x)))});
+
+  % Label for classical dashed curve placed cleanly away from curves
+  \node[above right, font=\footnotesize] at (1.15, 2.05) {$\exp\!\left(-\dfrac{G^2k_{\mathrm{B}}T}{M\omega^2}\right)$};
+\end{tikzpicture}
+\end{document}

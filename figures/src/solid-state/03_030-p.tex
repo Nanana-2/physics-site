@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Oblique cube representing conventional cell of fcc + diamond (1/4, 1/4, 1/4) shift
+  \def\L{2.6}
+  \def\dx{1.0}
+  \def\dy{0.72}
+
+  % Back edges (dashed)
+  \draw[dashed, black!45] (\dx,\dy) -- (\L+\dx,\dy) (\dx,\dy) -- (\dx,\L+\dy) (0,0) -- (\dx,\dy);
+  % Visible back/side edges
+  \draw[black!65] (\dx,\L+\dy) -- (\L+\dx,\L+\dy) -- (\L+\dx,\dy);
+  \draw[black!65] (0,\L) -- (\dx,\L+\dy) (\L,\L) -- (\L+\dx,\L+\dy) (\L,0) -- (\L+\dx,\dy);
+  % Front square
+  \draw[line width=0.95pt] (0,0) rectangle (\L,\L);
+
+  % FCC sites (filled black circles): origin corner and three adjacent face centers
+  \fill (0,0) circle (2.8pt);
+  \fill (0.5*\L, 0.5*\L) circle (2.6pt);
+  \fill (0.5*\L+0.5*\dx, 0.5*\dy) circle (2.6pt);
+  \fill (0.5*\dx, 0.5*\L+0.5*\dy) circle (2.6pt);
+
+  % Shifted diamond sublattice atom at (1/4, 1/4, 1/4) -> gray circle with arrow
+  \pgfmathsetmacro{\sx}{0.25*\L + 0.25*\dx}
+  \pgfmathsetmacro{\sy}{0.25*\L + 0.25*\dy}
+  \draw[->, line width=0.95pt] (0,0) -- (\sx-0.06, \sy-0.06);
+  \fill[black!20] (\sx,\sy) circle (2.8pt);
+  \draw[line width=0.9pt] (\sx,\sy) circle (2.8pt);
+
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$(0,0,0)$};
+  \draw[line width=0.45pt, black!60] (\sx+0.07, \sy-0.02) -- (\L+\dx+0.2, 0.35*\L);
+  \node[right, font=\footnotesize] at (\L+\dx+0.2, 0.35*\L) {$\left(\tfrac{1}{4},\tfrac{1}{4},\tfrac{1}{4}\right)$};
+  \node[below, font=\small] at (0.5*\L, -0.1) {$a$};
+\end{tikzpicture}
+\end{document}

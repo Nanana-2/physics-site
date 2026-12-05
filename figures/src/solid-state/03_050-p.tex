@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Top: Debye-Scherrer cone schematic
+  \draw[->, line width=1.0pt] (-1.6, 2.2) -- (-0.12, 2.2) node[midway, above, font=\footnotesize] {$\lambda$};
+  \fill[black!25] (-0.12, 2.02) rectangle (0.12, 2.38);
+  \draw[line width=0.8pt] (-0.12, 2.02) rectangle (0.12, 2.38);
+  \draw[dashed, black!50] (0.12, 2.2) -- (2.9, 2.2);
+  % Diffracted cone rays at angle 2theta
+  \draw[line width=0.9pt] (0.05, 2.2) -- (2.4, 2.92);
+  \draw[line width=0.9pt] (0.05, 2.2) -- (2.4, 1.48);
+  \draw[black!60, line width=0.7pt] (2.4, 2.2) ellipse (0.22 and 0.72);
+  \draw[->, line width=0.55pt] (0.95, 2.2) arc[start angle=0, end angle=16.8, radius=0.95];
+  \node[right, font=\footnotesize] at (0.98, 2.34) {$2\theta$};
+
+  % Bottom: Observed powder diffraction peaks vs 2theta
+  \draw[->, line width=0.65pt] (-1.6, 0) -- (4.3, 0) node[right, font=\small] {$2\theta\ [^\circ]$};
+  \draw[->, line width=0.65pt] (-1.6, 0) -- (-1.6, 1.25) node[above, font=\footnotesize] {$I$};
+
+  % 4 observed peaks: 43.36, 50.50, 74.20, 90.04 mapped cleanly along x in [-0.9, 3.6]
+  % X = -1.2 + (2theta - 38) * 0.09
+  \foreach \ang/\h/\lbl/\dxshift in {43.36/0.95/43.36/-2pt, 50.50/0.72/50.50/3pt, 74.20/0.55/74.20/0pt, 90.04/0.48/90.04/0pt} {
+    \pgfmathsetmacro{\xx}{-1.2 + (\ang - 38)*0.09}
+    \draw[line width=1.25pt] (\xx, 0) -- (\xx, \h);
+    \node[below, xshift=\dxshift, font=\scriptsize] at (\xx, -0.02) {$\lbl$};
+  }
+\end{tikzpicture}
+\end{document}

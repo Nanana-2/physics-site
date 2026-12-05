@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Spherically symmetric electron cloud n(r) and polar axis along scattering vector G
+  % Radial shaded electron cloud
+  \fill[black!6] (0,0) circle (1.55);
+  \fill[black!12] (0,0) circle (1.05);
+  \fill[black!20] (0,0) circle (0.55);
+  \draw[dashed, black!45, line width=0.55pt] (0,0) circle (1.55);
+
+  % Polar axis G upward
+  \draw[->, line width=1.1pt] (0,-1.85) -- (0,2.25) node[above] {$\boldsymbol{G}$};
+
+  % Position vector r at angle vartheta
+  \draw[->, line width=0.95pt] (0,0) -- (42:1.35) node[midway, below right=-2pt, font=\small] {$\boldsymbol{r}$};
+  \fill (42:1.35) circle (1.6pt);
+  \draw[->, line width=0.55pt] (0,0.62) arc[start angle=90, end angle=42, radius=0.62];
+  \node[above right=-2pt, font=\footnotesize] at (66:0.66) {$\vartheta$};
+
+  % Nucleus dot and label
+  \fill (0,0) circle (2.0pt);
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+  \node[below left, font=\small] at (-0.85, -1.0) {$n(r)$};
+\end{tikzpicture}
+\end{document}
