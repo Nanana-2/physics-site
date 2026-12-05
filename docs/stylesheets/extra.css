@@ -2299,6 +2299,16 @@ html { scroll-behavior: smooth; }
 [data-md-color-scheme="slate"] .md-typeset .tb-box__title {
   border-bottom-color: rgba(255, 255, 255, .1);
 }
+/* 公式のまとめ箱は，見出しを問題ページの「問題」の帯と同じ黒にする（前提となる知識の箱は灰色のまま） */
+.md-typeset .tb-box:not(.tb-prereq) .tb-box__title {
+  border-bottom: none;
+  background: var(--site-navy);
+  color: #fff;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-box:not(.tb-prereq) .tb-box__title {
+  background: rgba(255, 255, 255, .12);
+  color: #e3e3e3;
+}
 .md-typeset .tb-box__body {
   padding: .5em 1.1rem .7em;
 }
