@@ -2316,7 +2316,7 @@ html { scroll-behavior: smooth; }
   background-image: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1));
 }
 
-/* まとめ箱：問題の枠の本文と同じ灰色の地。見出しは本文と同じ大きさで，細い線で区切るだけ */
+/* まとめ箱：問題ページの「問題」の枠と同じ形（黒い帯＋灰色の地）。帯の大きさ・余白・色は .problem-box > h2 にそろえる */
 .md-typeset .tb-box {
   margin: 1.4rem 0 1.6rem;
   background: #f6f6f6;
@@ -2326,23 +2326,13 @@ html { scroll-behavior: smooth; }
 }
 .md-typeset .tb-box__title {
   margin: 0;
-  padding: .6rem 1.1rem .5rem;
-  border-bottom: 1px solid #e3e3e3;
-  font-weight: 500;
-  letter-spacing: .04em;
-}
-[data-md-color-scheme="slate"] .md-typeset .tb-box__title {
-  border-bottom-color: rgba(255, 255, 255, .1);
-}
-/* 公式のまとめ箱は，見出しを問題ページの「問題」の帯と同じ黒にする */
-.md-typeset .tb-box .tb-box__title {
-  border-bottom: none;
+  padding: .35em .9rem .3em 1.2rem;
   background: var(--site-navy);
   color: #fff;
-}
-[data-md-color-scheme="slate"] .md-typeset .tb-box .tb-box__title {
-  background: rgba(255, 255, 255, .12);
-  color: #e3e3e3;
+  font-size: var(--fs-90);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: .05em;
 }
 .md-typeset .tb-box__body {
   padding: .5em 1.1rem .7em;
