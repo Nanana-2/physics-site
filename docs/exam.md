@@ -34,15 +34,14 @@ hide:
     </div>
     <div class="exam-builder__list" data-exam-list></div>
     </div>
-  </section>
-
-  <section class="toc-chapter">
-    <h2 class="toc-chapter__head"><span class="toc-chapter__no">2</span><span class="toc-chapter__title">選んだ問題<span class="exam-builder__count" data-exam-count></span></span></h2>
-    <div class="toc-chapter__body">
-    <div data-exam-chosen></div>
-    <div class="exam-builder__clear"><button type="button" class="exam-builder__chip" data-exam-clear hidden>すべて外す</button></div>
-    <p class="exam-builder__empty" data-exam-empty>まだ問題が選ばれていません。一覧の「追加」から選んでください。</p>
-    </div>
+    <section class="toc-chapter exam-builder__chosen-box">
+      <h2 class="toc-chapter__head"><span class="toc-chapter__no">2</span><span class="toc-chapter__title">選んだ問題<span class="exam-builder__count" data-exam-count></span></span></h2>
+      <div class="toc-chapter__body">
+      <div data-exam-chosen></div>
+      <div class="exam-builder__clear"><button type="button" class="exam-builder__chip" data-exam-clear hidden>すべて外す</button></div>
+      <p class="exam-builder__empty" data-exam-empty>まだ問題が選ばれていません。一覧の「追加」から選んでください。</p>
+      </div>
+    </section>
   </section>
 
   <section class="toc-chapter">
