@@ -299,10 +299,10 @@
           {% for tag in target.meta.tags or [] %}{% if tag in levels %}{% set level.n = levels[tag] %}{% endif %}{% endfor %}
           <a class="page-nav__side {{ cls }}" href="{{ target.url | url }}">
             {% if 'next' in cls %}
-              {% set next_label = '解説へ' if is_tb else '次の問題' %}
+              {% set next_label = '基本事項へ' if is_tb else '次の問題' %}
               <span class="page-nav__dir"><span class="page-nav__arrow page-nav__arrow--in" aria-hidden="true">→</span>{{ next_label }}<span class="page-nav__arrow page-nav__arrow--out" aria-hidden="true">→</span></span>
             {% else %}
-              <span class="page-nav__dir">{{ '← この章の解説' if is_tb else label }}</span>
+              <span class="page-nav__dir">{{ '← この章の基本事項' if is_tb else label }}</span>
             {% endif %}
             <span class="page-nav__title">{{ target.title }}</span>
             {% if level.n %}
@@ -338,7 +338,7 @@
                 <li>
                   <a class="chapter-list__link{% if item.active %} is-current{% endif %}" href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>
                     {%- if is_tb %}
-                      <span class="chapter-list__num chapter-list__num--textbook">解説</span>{{ item.title }}
+                      <span class="chapter-list__num chapter-list__num--textbook"></span>{{ item.title }}
                     {%- else %}
                       <span class="chapter-list__num">{{ chapter_no }}-{{ prob.idx }}</span>{{ item.title }}
                     {%- endif %}

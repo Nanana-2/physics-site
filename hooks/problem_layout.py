@@ -424,13 +424,13 @@ def _textbook(html: str, page, config) -> str:
 
     html = convert_tb_boxes(html)
 
-    # 前提となる知識：末尾の「関連」と同じ2列の罫線ではなく，まとめ箱と同じ灰色の箱に入れる
+    # 前提となる知識：黒地に白字の吹き出しを見出しにし，その下にリンクを1行ずつ並べる
     def convert_prereq(m):
         links = re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', m.group(1))
         items = "".join(f'<li><a class="tb-prereq__link" href="{href}">{name}</a></li>' for href, name in links)
         return (
-            '<section class="tb-box tb-prereq" aria-label="前提となる知識">'
-            '<p class="tb-box__title">前提となる知識</p>'
+            '<section class="tb-prereq" aria-label="前提となる知識">'
+            '<p class="tb-prereq__label">前提となる知識</p>'
             f'<ul class="tb-prereq__list">{items}</ul></section>'
         )
 
@@ -501,7 +501,7 @@ def _subject_index(html, page, config):
             if _front_matter(md_path).get("type") == "textbook":
                 rows += (
                     f'<a class="toc-row toc-row--textbook" href="{href}">'
-                    f'<span class="toc-row__num toc-row__num--textbook">解説</span>'
+                    f'<span class="toc-row__num toc-row__num--textbook"></span>'
                     f'<span class="toc-row__title">{name}</span></a>'
                 )
             else:
