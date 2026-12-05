@@ -11,7 +11,7 @@ hide:
 <div class="finder" data-index-url="../problem-index.json">
   <label class="finder__search">
     <span class="finder__glass" aria-hidden="true"></span>
-    <input type="search" data-finder-keyword placeholder="問題名・問題文から検索（例：角運動量，分配関数）" autocomplete="off" aria-label="キーワード">
+    <input type="search" data-finder-keyword placeholder="例：角運動量，分配関数" autocomplete="off" aria-label="キーワード">
   </label>
 
   <div class="finder__subjects" data-finder-subjects role="group" aria-label="分野">
