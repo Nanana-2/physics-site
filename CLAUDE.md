@@ -161,6 +161,12 @@ PDF 原稿（`private/pdf-books/`），これまでの図の TikZ ソース（`o
 - 検索・印刷用インデックス（`hooks/problem_index.py`）では `type: textbook` を除外します。一覧・サイドバー・スマホ用章リスト（`hooks/problem_layout.py`，`overrides/partials/side-chapters.html`，`overrides/main.html`）でも `type: textbook` は番号の代わりにアイコンを置いて並べ，続く演習問題の番号（`1-1`，`1-2`…）がずれないようにしています。
 - OGP 画像（`overrides/main.html`）は問題ごとのカードではなく共通画像（`assets/og/default.jpg`）を使います。
 
+### 作る手順
+1. 本文を書く（Antigravity などで作ってよい）。題名と分野の `index.md` のリンクは，あとの点検で直すので仮でよい。
+2. `python3 tools/checks/textbook_check.py --fix docs/<分野>` を流す。題名を `<章名>の基本事項` にし，`index.md` の章のリストの先頭にリンクを置く。ほかに直すところ（リンク切れ，図のファイルがない，「この節の問題」に出てこない章の問題，まとめ箱の見出しの数式，`<` の空白など）は一覧で出る。この点検は PR のたびに GitHub Actions でも流れる。
+3. `python3 tools/checks/flag_sentences.py <分野>` で文体を点検する。
+4. `python3 -m mkdocs build` が通ることを確かめる。見た目はフックとスタイルシートが組むので，Markdown 側で見た目のための class や HTML を足さない。
+
 ### 構成と書き方
 - **見出し**: 教科書らしい名詞ベースの落ち着いた表現にします（「なぜ〜なのか」のような煽りや会話調の見出しにしない）。
 - **幹と具体例**: 章全体を貫く1本の見方の転換を冒頭で示し，各節の頭で前の節の続きとして橋を架けます。また抽象的な解法手順の説明（「まず座標軸を決めて…」）だけで済ませず，斜面上の物体や極限の振る舞いなど具体的な1つの系と式をその場で見せて手触りを補います。

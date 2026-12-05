@@ -29,3 +29,6 @@ jobs:
             echo "ビルドで警告またはエラーが出ました。"
             exit 1
           fi
+      - name: Check textbook pages
+        # 各章の基本事項のページ（00_textbook.md）の書き方を点検する（tools/checks/textbook_check.py）
+        run: python tools/checks/textbook_check.py
