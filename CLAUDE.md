@@ -180,15 +180,15 @@ PDF 原稿（`private/pdf-books/`），これまでの図の TikZ ソース（`o
   - 静止図は `figures/src/<分野>/<章>_000-t1.tex` のように作り，`tools/figures/build.py` でライト・ダーク両対応 SVG にします。
   - スライダー等のインタラクティブ図（`<div class="tb-widget" data-tb-widget="...">` と `docs/javascripts/textbook-widgets.js`）は，パラメータの変化が直感に直結する単元（極座標の基底の回転，バンドギャップの開閉など）にだけ絞り，装飾目的で増やしません。
 
-### デザイン仕上げの引き継ぎ（Claude 向け）
-現状は既存の配色・線材に合わせた仮組みを `hooks/problem_layout.py`（`_textbook`）と `docs/stylesheets/extra.css` 末尾に置いています。力学一通りなどまとまった段階で見た目を仕上げるときは，次の要素を対象に調整してください。
+### 見た目の決まり
+見た目は `hooks/problem_layout.py`（`_textbook`）と `docs/stylesheets/extra.css` 末尾にあります。サイトにある部品に合わせ，新しい飾りや色は足しません。
 
-- `h1.textbook-title`: 問題ページの鉛筆アイコン（`h1.problem-title`）を外し，下線だけ残したタイトル。
-- `.related--prereq`: 冒頭の「前提」リンク帯（末尾の `.related` と同じ2列罫線）。
-- `.tb-box` / `.tb-box__title` / `.tb-box__body`: 重要式・定義のまとめ箱（現在は `#f6f6f6`＋左線3pxの仮組み。`tcolorbox` らしい落ち着いた枠・余白・見出し表現に整える）。
-- `.textbook-roadmap`（`.textbook-roadmap::before` と `.toc-row`）: 各節末尾の「この節の問題」ブロック。
-- `.toc-row--textbook` / `.toc-row__num--textbook` / `.side-chapter__num--textbook` / `.chapter-list__num--textbook`: 一覧・サイドバー・スマホ目次の「解説」ラベル。
-- `.tb-widget`: インタラクティブ図解とスライダーのコンテナ。ライト・ダーク両モードとスマホ幅での操作性・余白を確認する。
+- 題名 `h1.textbook-title` は，問題ページの題名から鉛筆の丸を外した形。
+- 節の見出し `h2.textbook-head`（フックが付ける）は，トップや参考文献一覧の見出しと同じ形（太さ500，下に短い線）。
+- まとめ箱 `.tb-box` は，問題の枠の本文と同じ灰色の地。見出しは本文と同じ大きさ・太さ500で，細い線で区切るだけ。左の線や太字は使わない。
+- 「この節の問題」`.textbook-roadmap` の見出しは，解説の「考え方」と同じ部品。
+- 一覧・サイドバー・スマホの章リストの「解説」は，地の色を付けず，問題番号と同じ文字の扱い。
+- 動く図 `.tb-widget` は白黒だけで描く（黄色や青を使わない）。区別は線の太さ・破線・濃さで付ける。図の文字は数式と同じセリフ体の斜体。スマホでは名前と値を1行目，つまみを2行目の全幅に置く。
 
 ## 残っている作業（2026-10-21 時点）
 

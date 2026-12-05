@@ -2167,29 +2167,36 @@ html { scroll-behavior: smooth; }
 }
 
 /* ==========================================
-   教科書ページ（叩き台）：既存の枠・線・色味にそろえて静かに組む
+   教科書ページ（各章の解説）
+   部品はサイトにあるものに合わせ，新しい飾りや色は足さない
    ========================================== */
+/* 題名：問題ページの題名から鉛筆の丸だけを外した形 */
 .md-typeset h1.textbook-title { padding-left: 0; }
 .md-typeset h1.textbook-title::before,
 .md-typeset h1.textbook-title::after { display: none; }
 
+/* 節の見出し：トップや参考文献一覧の見出しと同じ形（太字にせず，下に短い線） */
+.md-typeset h2.textbook-head {
+  margin: 2.6rem 0 1rem;
+  padding: 0;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.5;
+}
+.md-typeset h2.textbook-head::after {
+  content: "";
+  display: block;
+  width: 1.6rem; height: 2px;
+  margin-top: .6rem;
+  background: currentColor;
+}
+
+/* 一覧・サイドバー・スマホの章リストの「解説」：地の色を付けず，問題番号と同じ扱いの文字にする */
 .toc-row__num--textbook,
 .side-chapter__num--textbook,
-.chapter-list__num--textbook {
-  display: inline-block;
-  padding: .05em .45em;
-  background: rgba(31, 31, 31, .08);
-  color: var(--site-navy);
-  font-size: .85em;
-  font-weight: 500;
-  line-height: 1.4;
-}
-[data-md-color-scheme="slate"] :is(.toc-row__num--textbook, .side-chapter__num--textbook, .chapter-list__num--textbook) {
-  background: rgba(255, 255, 255, .12);
-  color: #e3e3e3;
-}
-.md-typeset a.toc-row--textbook { border-bottom-color: var(--site-navy); }
-[data-md-color-scheme="slate"] .md-typeset a.toc-row--textbook { border-bottom-color: rgba(255, 255, 255, .28); }
+.chapter-list__num--textbook { letter-spacing: .04em; }
 
 .md-typeset .related--prereq {
   margin: 1.4rem 0 2rem;
@@ -2199,6 +2206,7 @@ html { scroll-behavior: smooth; }
   border-bottom-color: rgba(255, 255, 255, .1);
 }
 
+/* この節の問題：見出しは解説の「考え方」と同じ部品 */
 .md-typeset .textbook-roadmap {
   margin: 1.4rem 0 1.8rem;
 }
@@ -2207,7 +2215,7 @@ html { scroll-behavior: smooth; }
   display: block;
   margin: 0 0 .35rem;
   color: var(--site-navy);
-  font-size: var(--fs-70);
+  font-size: var(--fs-72);
   font-weight: 700;
   letter-spacing: .1em;
   background: linear-gradient(#e3e3e3, #e3e3e3) right center / calc(100% - 6.6em) 1px no-repeat;
@@ -2217,51 +2225,43 @@ html { scroll-behavior: smooth; }
   background-image: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1));
 }
 
-/* 重要事項のまとめ箱（tcolorbox 相当：見た目はいったんサイト標準にそろえた仮組み） */
+/* まとめ箱：問題の枠の本文と同じ灰色の地。見出しは本文と同じ大きさで，細い線で区切るだけ */
 .md-typeset .tb-box {
   margin: 1.4rem 0 1.6rem;
-  border-left: 3px solid var(--site-navy);
   background: #f6f6f6;
 }
 [data-md-color-scheme="slate"] .md-typeset .tb-box {
-  border-left-color: #6f6f6f;
   background: rgba(255, 255, 255, .035);
 }
 .md-typeset .tb-box__title {
   margin: 0;
-  padding: .45rem .95rem .35rem;
-  border-bottom: 1px solid rgba(0, 0, 0, .07);
-  color: var(--site-navy);
-  font-size: var(--fs-74);
-  font-weight: 700;
+  padding: .6rem 1.1rem .5rem;
+  border-bottom: 1px solid #e3e3e3;
+  font-weight: 500;
   letter-spacing: .04em;
 }
 [data-md-color-scheme="slate"] .md-typeset .tb-box__title {
-  border-bottom-color: rgba(255, 255, 255, .08);
-  color: #e3e3e3;
+  border-bottom-color: rgba(255, 255, 255, .1);
 }
 .md-typeset .tb-box__body {
-  padding: .55rem .95rem .7rem;
+  padding: .5em 1.1rem .7em;
 }
 .md-typeset .tb-box__body > :first-child { margin-top: 0; }
 .md-typeset .tb-box__body > :last-child { margin-bottom: 0; }
 
-/* インタラクティブ図解（スライダー） */
+/* 動く図：まとめ箱と同じ灰色の地。図もつまみも白黒だけで描く */
 .md-typeset .tb-widget {
   margin: 1.5rem 0 1.8rem;
-  padding: 1rem 1.1rem;
+  padding: .9rem 1.1rem 1rem;
   background: #f6f6f6;
-  border-top: 2px solid var(--site-navy);
 }
 [data-md-color-scheme="slate"] .md-typeset .tb-widget {
   background: rgba(255, 255, 255, .035);
-  border-top-color: #4b4b4b;
 }
 .md-typeset .tb-widget__title {
-  margin: 0 0 .6rem;
-  font-size: var(--fs-76);
+  margin: 0 0 .4rem;
   font-weight: 500;
-  color: var(--md-typeset-color);
+  letter-spacing: .04em;
 }
 .md-typeset .tb-widget__stage {
   display: flex;
@@ -2276,40 +2276,43 @@ html { scroll-behavior: smooth; }
 }
 .md-typeset .tb-widget__controls {
   display: grid;
-  gap: .45rem;
-  padding-top: .6rem;
-  border-top: 1px solid var(--md-default-fg-color--lightest);
+  gap: .5rem;
+  padding-top: .7rem;
+  border-top: 1px solid #e3e3e3;
 }
+[data-md-color-scheme="slate"] .md-typeset .tb-widget__controls { border-top-color: rgba(255, 255, 255, .1); }
 .md-typeset .tb-widget__row {
   display: grid;
-  grid-template-columns: 7.2rem 1fr 4.4rem;
+  grid-template-columns: 8rem 1fr 3.6rem;
+  grid-template-areas: "name range val";
   align-items: center;
-  gap: .6rem;
-  font-size: var(--fs-70);
+  gap: .3rem .8rem;
 }
+.md-typeset .tb-widget__row > span:first-child { grid-area: name; }
 .md-typeset .tb-widget__row input[type="range"] {
+  grid-area: range;
   width: 100%;
-  accent-color: var(--site-navy);
+  margin: 0;
+  accent-color: #1f1f1f;
   cursor: pointer;
 }
 [data-md-color-scheme="slate"] .md-typeset .tb-widget__row input[type="range"] {
-  accent-color: var(--site-star);
+  accent-color: #d2d2d2;
 }
 .md-typeset .tb-widget__val {
+  grid-area: val;
   text-align: right;
-  font-family: var(--md-code-font), monospace;
-  font-size: var(--fs-68);
-  color: var(--md-default-fg-color--light);
+  font-variant-numeric: tabular-nums;
 }
 .md-typeset .tb-widget__caption {
-  margin: .55rem 0 0;
-  font-size: var(--fs-68);
-  color: var(--md-default-fg-color--light);
-  line-height: 1.55;
+  margin: .7rem 0 0;
+  line-height: 1.7;
 }
+/* スマホ：名前と値を1行目に，つまみを2行目の全幅に置く */
 @media screen and (max-width: 45em) {
+  .md-typeset .tb-widget { padding: .8rem .9rem .9rem; }
   .md-typeset .tb-widget__row {
-    grid-template-columns: 6rem 1fr 4rem;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "name val" "range range";
   }
 }
-

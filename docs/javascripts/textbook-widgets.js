@@ -6,6 +6,14 @@
     if (text) node.textContent = text;
     return node;
   };
+  // 図の文字は数式と同じセリフ体の斜体にし，色は使わない
+  const MATH = { fill: "currentColor", "font-family": "'Times New Roman', 'STIX Two Math', serif", "font-style": "italic" };
+  const vecLabel = (base, sub = "", opacity = 1) => {
+    const t = el("text", { fill: "currentColor", "fill-opacity": opacity, "font-family": MATH["font-family"], "font-size": "14" });
+    t.appendChild(el("tspan", { "font-weight": "700", "font-style": "italic" }, base));
+    if (sub) t.appendChild(el("tspan", { "font-style": "italic", "font-size": "10", dy: "3" }, sub));
+    return t;
+  };
 
   function mountPolarKinematics(root) {
     root.innerHTML = `
@@ -30,32 +38,30 @@
       return m;
     };
     defs.appendChild(marker("tb-arr-fg", "currentColor"));
-    defs.appendChild(marker("tb-arr-acc", "var(--md-accent-fg-color)"));
-    defs.appendChild(marker("tb-arr-v", "#d49b00"));
     svg.appendChild(defs);
 
-    const R = 74;
+    const R = 84;
     // Axes & reference circle
     svg.appendChild(el("line", { x1: -150, y1: 0, x2: 150, y2: 0, stroke: "currentColor", "stroke-opacity": "0.25", "stroke-width": "1" }));
     svg.appendChild(el("line", { x1: 0, y1: 130, x2: 0, y2: -130, stroke: "currentColor", "stroke-opacity": "0.25", "stroke-width": "1" }));
-    svg.appendChild(el("text", { x: 148, y: 14, fill: "currentColor", "fill-opacity": "0.55", "font-size": "12", "font-style": "italic" }, "x"));
-    svg.appendChild(el("text", { x: 8, y: -122, fill: "currentColor", "fill-opacity": "0.55", "font-size": "12", "font-style": "italic" }, "y"));
-    svg.appendChild(el("text", { x: -14, y: 14, fill: "currentColor", "fill-opacity": "0.6", "font-size": "12", "font-style": "italic" }, "O"));
+    svg.appendChild(el("text", { x: 148, y: 14, ...MATH, "fill-opacity": "0.55", "font-size": "12" }, "x"));
+    svg.appendChild(el("text", { x: 8, y: -122, ...MATH, "fill-opacity": "0.55", "font-size": "12" }, "y"));
+    svg.appendChild(el("text", { x: -14, y: 14, ...MATH, "fill-opacity": "0.6", "font-size": "12" }, "O"));
     svg.appendChild(el("circle", { cx: 0, cy: 0, r: R, fill: "none", stroke: "currentColor", "stroke-opacity": "0.25", "stroke-dasharray": "4 4", "stroke-width": "1" }));
 
     const arc = el("path", { fill: "none", stroke: "currentColor", "stroke-opacity": "0.5", "stroke-width": "1.1" });
     const posLine = el("line", { x1: 0, y1: 0, stroke: "currentColor", "stroke-opacity": "0.45", "stroke-width": "1.2", "stroke-dasharray": "3 3" });
-    const erLine = el("line", { stroke: "currentColor", "stroke-width": "1.8", "marker-end": "url(#tb-arr-fg)" });
-    const etLine = el("line", { stroke: "currentColor", "stroke-width": "1.8", "marker-end": "url(#tb-arr-fg)" });
-    const vLine = el("line", { stroke: "#d49b00", "stroke-width": "2.2", "marker-end": "url(#tb-arr-v)" });
-    const aLine = el("line", { stroke: "var(--md-accent-fg-color)", "stroke-width": "2.2", "marker-end": "url(#tb-arr-acc)" });
+    const erLine = el("line", { stroke: "currentColor", "stroke-opacity": "0.55", "stroke-width": "1.2", "marker-end": "url(#tb-arr-fg)" });
+    const etLine = el("line", { stroke: "currentColor", "stroke-opacity": "0.55", "stroke-width": "1.2", "marker-end": "url(#tb-arr-fg)" });
+    const vLine = el("line", { stroke: "currentColor", "stroke-width": "1.8", "marker-end": "url(#tb-arr-fg)" });
+    const aLine = el("line", { stroke: "currentColor", "stroke-width": "1.8", "stroke-dasharray": "5 3", "marker-end": "url(#tb-arr-fg)" });
     const dot = el("circle", { r: "4.2", fill: "currentColor" });
 
-    const lblTheta = el("text", { fill: "currentColor", "fill-opacity": "0.75", "font-size": "11", "font-style": "italic" }, "θ");
-    const lblEr = el("text", { fill: "currentColor", "font-size": "12", "font-weight": "600" }, "eᵣ");
-    const lblEt = el("text", { fill: "currentColor", "font-size": "12", "font-weight": "600" }, "eθ");
-    const lblV = el("text", { fill: "#d49b00", "font-size": "12", "font-weight": "700" }, "v");
-    const lblA = el("text", { fill: "var(--md-accent-fg-color)", "font-size": "12", "font-weight": "700" }, "a");
+    const lblTheta = el("text", { ...MATH, "fill-opacity": "0.75", "font-size": "12" }, "θ");
+    const lblEr = vecLabel("e", "r", 0.7);
+    const lblEt = vecLabel("e", "θ", 0.7);
+    const lblV = vecLabel("v");
+    const lblA = vecLabel("a");
 
     svg.append(arc, posLine, erLine, etLine, vLine, aLine, dot, lblTheta, lblEr, lblEt, lblV, lblA);
     stage.appendChild(svg);
@@ -92,7 +98,7 @@
       posLine.setAttribute("y2", cy);
 
       // Angle arc
-      const ar = 22;
+      const ar = 18;
       if (deg > 2) {
         const ax = ar * Math.cos(th);
         const ay = -ar * Math.sin(th);
@@ -107,7 +113,7 @@
         lblTheta.style.display = "none";
       }
 
-      const unitLen = 36;
+      const unitLen = 28;
       erLine.setAttribute("x1", cx); erLine.setAttribute("y1", cy);
       erLine.setAttribute("x2", cx + unitLen * erx); erLine.setAttribute("y2", cy + unitLen * ery);
       lblEr.setAttribute("x", cx + (unitLen + 11) * erx - 5);
@@ -115,11 +121,12 @@
 
       etLine.setAttribute("x1", cx); etLine.setAttribute("y1", cy);
       etLine.setAttribute("x2", cx + unitLen * etx); etLine.setAttribute("y2", cy + unitLen * ety);
-      lblEt.setAttribute("x", cx + (unitLen + 11) * etx - 6);
-      lblEt.setAttribute("y", cy + (unitLen + 11) * ety + 4);
+      // e_θ は速度 v と同じ向きになりやすいので，文字を矢印の横（e_r の向き）にずらす
+      lblEt.setAttribute("x", cx + (unitLen * 0.6) * etx + 12 * erx - 4);
+      lblEt.setAttribute("y", cy + (unitLen * 0.6) * ety + 12 * ery + 4);
 
       // Velocity: v = rd * er + (1 * om) * et (with normalized r=1)
-      const scale = 38;
+      const scale = 54;
       const vx = scale * (rd * erx + om * etx);
       const vy = scale * (rd * ery + om * ety);
       const vNorm = Math.hypot(vx, vy);
@@ -138,8 +145,9 @@
       // Acceleration (for rdot=const, om=const): a = (-om^2) er + (2*rd*om) et
       const arComp = -(om * om);
       const atComp = 2 * rd * om;
-      const ax = scale * (arComp * erx + atComp * etx);
-      const ay = scale * (arComp * ery + atComp * ety);
+      const aScale = 40;
+      const ax = aScale * (arComp * erx + atComp * etx);
+      const ay = aScale * (arComp * ery + atComp * ety);
       const aNorm = Math.hypot(ax, ay);
       if (aNorm > 3) {
         aLine.style.display = "";
@@ -193,8 +201,10 @@
     // Axes
     svg.appendChild(el("line", { x1: 20, y1: Y0, x2: 345, y2: Y0, stroke: "currentColor", "stroke-opacity": "0.45", "stroke-width": "1" }));
     svg.appendChild(el("line", { x1: X0, y1: Y0 + 4, x2: X0, y2: 14, stroke: "currentColor", "stroke-opacity": "0.45", "stroke-width": "1" }));
-    svg.appendChild(el("text", { x: 338, y: Y0 + 15, fill: "currentColor", "fill-opacity": "0.75", "font-size": "11", "font-style": "italic" }, "k"));
-    svg.appendChild(el("text", { x: X0 + 7, y: 20, fill: "currentColor", "fill-opacity": "0.75", "font-size": "11", "font-style": "italic" }, "E / E_ZB"));
+    svg.appendChild(el("text", { x: 338, y: Y0 + 15, ...MATH, "fill-opacity": "0.75", "font-size": "11" }, "k"));
+    const eLabel = el("text", { x: X0 + 7, y: 20, ...MATH, "fill-opacity": "0.75", "font-size": "11" }, "E / E");
+    eLabel.appendChild(el("tspan", { "font-size": "8", dy: "3", "font-style": "normal" }, "ZB"));
+    svg.appendChild(eLabel);
     svg.appendChild(el("text", { x: toX(-1) - 12, y: Y0 + 16, fill: "currentColor", "fill-opacity": "0.7", "font-size": "10" }, "-π/a"));
     svg.appendChild(el("text", { x: toX(1) - 9, y: Y0 + 16, fill: "currentColor", "fill-opacity": "0.7", "font-size": "10" }, "π/a"));
     svg.appendChild(el("text", { x: X0 - 5, y: Y0 + 16, fill: "currentColor", "fill-opacity": "0.7", "font-size": "10" }, "0"));
@@ -208,12 +218,12 @@
 
     const lowerRight = el("polyline", { fill: "none", stroke: "currentColor", "stroke-width": "2.2" });
     const lowerLeft = el("polyline", { fill: "none", stroke: "currentColor", "stroke-width": "2.2" });
-    const upperRight = el("polyline", { fill: "none", stroke: "var(--md-accent-fg-color)", "stroke-width": "2" });
-    const upperLeft = el("polyline", { fill: "none", stroke: "var(--md-accent-fg-color)", "stroke-width": "2" });
-    const gapLine = el("line", { x1: toX(1), x2: toX(1), stroke: "#d49b00", "stroke-width": "2" });
-    const gapLabel = el("text", { x: toX(1) + 6, fill: "#d49b00", "font-size": "11", "font-weight": "600" }, "2|V₁|");
-    const tangent = el("line", { stroke: "#d49b00", "stroke-width": "1.8" });
-    const markerDot = el("circle", { r: "4.5", fill: "#d49b00" });
+    const upperRight = el("polyline", { fill: "none", stroke: "currentColor", "stroke-width": "2.2" });
+    const upperLeft = el("polyline", { fill: "none", stroke: "currentColor", "stroke-width": "2.2" });
+    const gapLine = el("line", { x1: toX(1), x2: toX(1), stroke: "currentColor", "stroke-opacity": "0.6", "stroke-width": "1.4" });
+    const gapLabel = el("text", { x: toX(1) + 6, ...MATH, "font-size": "12" }, "2|V₁|");
+    const tangent = el("line", { stroke: "currentColor", "stroke-opacity": "0.6", "stroke-width": "1.2", "stroke-dasharray": "4 3" });
+    const markerDot = el("circle", { r: "4.2", fill: "currentColor" });
 
     svg.append(lowerLeft, lowerRight, upperLeft, upperRight, gapLine, gapLabel, tangent, markerDot);
     stage.appendChild(svg);
@@ -316,8 +326,8 @@
 
     svg.appendChild(el("line", { x1: X0, y1: Y0, x2: X0 + X_LEN + 6, y2: Y0, stroke: "currentColor", "stroke-opacity": "0.4", "stroke-width": "1" }));
     svg.appendChild(el("line", { x1: X0, y1: 18, x2: X0, y2: 176, stroke: "currentColor", "stroke-opacity": "0.4", "stroke-width": "1" }));
-    svg.appendChild(el("text", { x: X0 + X_LEN + 2, y: Y0 + 13, fill: "currentColor", "fill-opacity": "0.7", "font-size": "11", "font-style": "italic" }, "ω₀t"));
-    svg.appendChild(el("text", { x: X0 + 6, y: 22, fill: "currentColor", "fill-opacity": "0.7", "font-size": "11", "font-style": "italic" }, "x / x₀"));
+    svg.appendChild(el("text", { x: X0 + X_LEN + 2, y: Y0 + 13, ...MATH, "fill-opacity": "0.7", "font-size": "11" }, "ω₀t"));
+    svg.appendChild(el("text", { x: X0 + 6, y: 22, ...MATH, "fill-opacity": "0.7", "font-size": "11" }, "x / x₀"));
     svg.appendChild(el("text", { x: X0 - 14, y: toY(1) + 4, fill: "currentColor", "fill-opacity": "0.65", "font-size": "10" }, "1"));
     svg.appendChild(el("text", { x: X0 - 12, y: Y0 + 4, fill: "currentColor", "fill-opacity": "0.65", "font-size": "10" }, "0"));
 
@@ -328,7 +338,7 @@
     }
     svg.appendChild(el("polyline", { points: critPts.join(" "), fill: "none", stroke: "currentColor", "stroke-opacity": "0.25", "stroke-dasharray": "4 4", "stroke-width": "1.2" }));
 
-    const curve = el("polyline", { fill: "none", stroke: "var(--md-accent-fg-color)", "stroke-width": "2.2" });
+    const curve = el("polyline", { fill: "none", stroke: "currentColor", "stroke-width": "2" });
     svg.appendChild(curve);
     stage.appendChild(svg);
 

@@ -316,6 +316,7 @@ def _textbook(html: str, page, config) -> str:
     prob_num = {f.stem: f"{chapter_no}-{i}" for i, f in enumerate(prob_files, 1)}
 
     html = re.sub(r"<h1 ", '<h1 class="problem-title textbook-title" ', html, count=1)
+    html = re.sub(r"<h2 (?!class=)", '<h2 class="textbook-head" ', html)
 
     def convert_note(m):
         attrs, body = m.group(1), m.group(2).strip()
