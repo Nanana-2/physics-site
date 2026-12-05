@@ -1958,7 +1958,10 @@ html { scroll-behavior: smooth; }
   .home-motion .md-content__inner { max-width: none; margin-left: 0; margin-right: 0; padding-left: .7rem; padding-right: .7rem; }
   .md-typeset .home-sec { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 3rem; align-items: start; margin-top: 4.5rem; }
   .md-typeset .home-sec:first-child { margin-top: 2rem; }
-  .md-typeset .home-sec > h2.home-head { position: sticky; top: 8.5rem; margin: 0; }
+  .md-typeset .home-sec > h2.home-head, .md-typeset .home-sec:first-child > h2.home-head { margin: 0; }
+  /* 見出しの上端と本文の1行目の上端をそろえる（本文の欄の上の余白を消す） */
+  .home-motion .md-typeset .home-promise { padding-top: 0; }
+  .md-typeset :is(.home-sec__body, .home-promise) > p:first-child { margin-top: 0; }
   /* 運営者情報も，見出しを左，中身を右に並べる */
   .home-motion .md-typeset .owner { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
   .home-motion .md-typeset .owner__heading { margin: 0; }
