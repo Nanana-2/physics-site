@@ -163,8 +163,6 @@ def on_post_build(config, **kwargs):
             for markdown_file in markdown_files:
                 markdown = markdown_file.read_text(encoding="utf-8")
                 metadata = _front_matter(markdown)
-                if metadata.get("type") == "textbook":
-                    continue
                 tags = metadata.get("tags", [])
                 if isinstance(tags, str):
                     tags = [tags]
