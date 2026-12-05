@@ -288,7 +288,7 @@ def on_post_page(output, page, config):
     related = _related_html(page, config)
     if related:
         # 次の問題とこの章の問題の下（参考文献一覧の上）に置く
-        at = output.find('<nav class="page-links"')
+        at = output.find('<nav class="page-links')
         if at < 0:
             at = output.rfind("</article>")
         if at >= 0:
@@ -353,7 +353,7 @@ def _subject_index(html, page, config):
     exam = (
         '<nav class="page-links page-links--pair" aria-label="関連ページ">'
         f'<a class="page-links__button page-links__button--print" href="../exam/?subject={slug}">'
-        '<span class="page-links__label">問題用紙を<wbr>つくる</span><span class="page-links__arrow" aria-hidden="true">→</span></a>'
+        '<span class="page-links__label">問題を<wbr>印刷する</span><span class="page-links__arrow" aria-hidden="true">→</span></a>'
         '<a class="page-links__button page-links__button--books" href="../books/">'
         '<span class="page-links__label">参考文献一覧</span><span class="page-links__arrow" aria-hidden="true">→</span></a></nav>'
     )
@@ -625,6 +625,14 @@ def _home(html: str, page, config) -> str:
     )
 
     news = sections.get("更新履歴", "")
+    # 最新の1回分だけを見せ，それより前は「以前の更新」の中に畳む
+    entries = re.split(r"(?=<li><strong>)", news.strip().removeprefix("<ul>").removesuffix("</ul>").strip())
+    entries = [e for e in entries if e.strip()]
+    if len(entries) > 1:
+        news = (
+            f"<ul>{entries[0]}</ul>"
+            f'<details class="home-news__more"><summary>以前の更新</summary><ul>{"".join(entries[1:])}</ul></details>'
+        )
     exam_root = docs / "pastexam"
     exam_tiles = _exam_tiles(exam_root, "pastexam/", short=True) if exam_root.is_dir() else ""
     return (
@@ -640,7 +648,7 @@ def _home(html: str, page, config) -> str:
         + '<div class="home-band"><section class="home-sec">' + _home_heading("便利な機能", "tools") + '<div class="home-sec__body"><div class="home-tiles">'
         '<a class="home-tile" href="tags/"><span class="home-tile__body"><span class="home-tile__name">問題を探す</span>'
         '<span class="home-tile__desc">キーワードと難易度で，すべての分野から問題を絞り込みます。</span></span></a>'
-        '<a class="home-tile" href="exam/"><span class="home-tile__body"><span class="home-tile__name">問題用紙をつくる</span>'
+        '<a class="home-tile" href="exam/"><span class="home-tile__body"><span class="home-tile__name">問題を印刷する</span>'
         '<span class="home-tile__desc">好きな問題を選んで，試験の形式で印刷します。</span></span></a>'
         '<a class="home-tile" href="books/"><span class="home-tile__body"><span class="home-tile__name">参考文献一覧</span>'
         '<span class="home-tile__desc">このサイトを作るにあたって参照した教科書を紹介します。</span></span></a>'
