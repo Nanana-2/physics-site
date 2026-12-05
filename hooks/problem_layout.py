@@ -329,13 +329,44 @@ def _textbook(html: str, page, config) -> str:
 
     html = re.sub(r'<aside class="rigor-note"([^>]*)>(.*?)</aside>', convert_note, html, flags=re.DOTALL)
 
-    def convert_box(m):
-        attrs, body = m.group(1), m.group(2).strip()
-        t = re.search(r'data-title="([^"]+)"', attrs)
-        title = t.group(1) if t else "まとめ"
-        return f'<section class="tb-box"><p class="tb-box__title">{title}</p><div class="tb-box__body">{body}</div></section>'
+    def convert_tb_boxes(src: str) -> str:
+        out, pos = [], 0
+        for m in re.finditer(r'<div class="tb-box"([^>]*)>', src):
+            if m.start() < pos:
+                continue
+            out.append(src[pos:m.start()])
+            attrs = m.group(1)
+            depth, i = 1, m.end()
+            while depth > 0 and i < len(src):
+                nxt_open = src.find("<div", i)
+                nxt_close = src.find("</div>", i)
+                if nxt_close < 0:
+                    break
+                if 0 <= nxt_open < nxt_close:
+                    depth += 1
+                    i = nxt_open + 4
+                else:
+                    depth -= 1
+                    i = nxt_close + 6
+            if depth == 0:
+                body = src[m.end():i - 6].strip()
+                t = re.search(r'data-title="([^"]+)"', attrs)
+                title = t.group(1) if t else "まとめ"
+                out.append(f'<section class="tb-box"><p class="tb-box__title">{title}</p><div class="tb-box__body">{body}</div></section>')
+                pos = i
+            else:
+                out.append(m.group(0))
+                pos = m.end()
+        out.append(src[pos:])
+        return "".join(out)
 
-    html = re.sub(r'<div class="tb-box"([^>]*)>(.*?)</div>', convert_box, html, flags=re.DOTALL)
+    html = convert_tb_boxes(html)
+    html = re.sub(
+        r'(<section\b[^>]*class="related[^"]*"[^>]*>\s*)<p>(<span class="related__label">.*?</span>)</p>',
+        r"\1\2",
+        html,
+        flags=re.DOTALL,
+    )
 
     def convert_roadmap(m):
         attrs, inner = m.group(1), m.group(2)
