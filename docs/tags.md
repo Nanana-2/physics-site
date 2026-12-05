@@ -39,9 +39,9 @@ hide:
       <button type="button" class="finder__level" data-level="標準" aria-label="標準">★★</button>
       <button type="button" class="finder__level" data-level="発展" aria-label="発展">★★★</button>
     </span>
-    <span class="finder__count" data-finder-count aria-live="polite">読み込み中…</span>
   </div>
 
+  <p class="finder__count" data-finder-count aria-live="polite">読み込み中…</p>
   <div data-finder-results></div>
   <noscript>この検索を使うには，ブラウザのJavaScriptを有効にしてください。</noscript>
 </div>
