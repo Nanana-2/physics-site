@@ -1,0 +1,4196 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="量子力学の「井戸型ポテンシャルの散乱長」に関する演習問題です。総合問題の問題文と解答・解説を掲載しています。">
+      
+      
+      
+        <link rel="canonical" href="https://practice-physics.com/04quantum_mechanics/17/17_930/">
+      
+      
+        <link rel="prev" href="../17_920/">
+      
+      
+        <link rel="next" href="../17_940/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+  
+    <title>井戸型ポテンシャルの散乱長｜量子力学の演習問題 - Practice Physics</title>
+  
+
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css?v=20261205s">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">
+  function __md_analytics() {
+    function gtag() { dataLayer.push(arguments) }
+    function stripQuery(url) {
+      try {
+        var u = new URL(url)
+        return u.origin + u.pathname
+      } catch (e) {
+        return ""
+      }
+    }
+    window.dataLayer = window.dataLayer || []
+    gtag("js", new Date)
+    gtag("config", "G-FDK0HJQRC9", {
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer ? stripQuery(document.referrer) : ""
+    })
+    var script = document.createElement("script")
+    script.async = true
+    script.src = "https://www.googletagmanager.com/gtag/js?id=G-FDK0HJQRC9"
+    document.getElementById("__analytics").insertAdjacentElement("afterEnd", script)
+  }
+</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto+Mono&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500&text=%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E3%81%AE%E5%95%8F%E9%A1%8C%E9%9B%86&display=swap">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="google-site-verification" content="jie4wQ2XdRy1mia55f4j85EhJrJZECMTF-P9B286dB8" />
+    
+    
+      
+    
+    <meta property="og:image" content="https://practice-physics.com/assets/og/04quantum_mechanics/17/17_930.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://practice-physics.com/assets/og/04quantum_mechanics/17/17_930.jpg" />
+  
+  
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Practice Physics" />
+    <meta property="og:title" content="井戸型ポテンシャルの散乱長" />
+    <meta property="og:description" content="量子力学の「井戸型ポテンシャルの散乱長」に関する演習問題です。総合問題の問題文と解答・解説を掲載しています。" />
+    <meta property="og:url" content="https://practice-physics.com/04quantum_mechanics/17/17_930/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="井戸型ポテンシャルの散乱長" />
+    <meta name="twitter:description" content="量子力学の「井戸型ポテンシャルの散乱長」に関する演習問題です。総合問題の問題文と解答・解説を掲載しています。" />
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー"><label class="md-header__button md-icon site-burger" for="__drawer" aria-label="メニュー">
+      <span class="site-burger__line"></span><span class="site-burger__line"></span><span class="site-burger__line"></span>
+    </label>
+    <a href="../../.." class="md-header__title header-home-link" title="Practice Physics（トップページへ）" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Practice Physics
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              井戸型ポテンシャルの散乱長
+            
+          </span>
+        </div>
+      </div>
+    </a>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ダークモードに切り替え"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモードに切り替え" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ライトモードに切り替え"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモードに切り替え" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    <a class="md-header__button md-icon site-search__mobile" href="../../../tags/" aria-label="問題を探す">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+    </a>
+    <form class="site-search" action="../../../tags/" method="get" role="search" data-site-search data-index-url="../../../problem-index.json">
+      <span class="site-search__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span>
+      <input class="site-search__input" type="search" name="keyword" placeholder="問題を検索" autocomplete="off" aria-label="問題を検索" aria-autocomplete="list" aria-controls="site-search-results">
+      <div class="site-search__results" id="site-search-results" role="listbox" hidden></div>
+    </form>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="タブ" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+  
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01mechanics/" class="md-tabs__link">
+          
+  
+  力学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02electromagnetism/" class="md-tabs__link">
+          
+  
+  電磁気学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03thermodynamics/" class="md-tabs__link">
+          
+  
+  熱力学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  量子力学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05statistical_mechanics/" class="md-tabs__link">
+          
+  
+  統計力学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../06solid_state/" class="md-tabs__link">
+          
+  
+  物性物理学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    <li class="md-tabs__item md-tabs__item--menu">
+      <button type="button" class="md-tabs__link md-tabs__menu-toggle" aria-expanded="false" aria-controls="tabs-menu-physmath">
+        
+  
+  物理数学
+
+        <span class="md-tabs__caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>
+      </button>
+      <div class="md-tabs__menu" id="tabs-menu-physmath" hidden>
+        <ul class="md-tabs__menu-list">
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../14calculus/" class="md-tabs__menu-link">
+                微積分
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../07linear_algebra/" class="md-tabs__menu-link">
+                線形代数
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../08differential_equations/" class="md-tabs__menu-link">
+                微分方程式
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../09vector_analysis/" class="md-tabs__menu-link">
+                ベクトル解析
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../10integral_transforms/" class="md-tabs__menu-link">
+                積分変換
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../11complex_analysis/" class="md-tabs__menu-link">
+                複素関数
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../12special_functions/" class="md-tabs__menu-link">
+                特殊関数・変分法
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../13probability_statistics/" class="md-tabs__menu-link">
+                確率・統計
+              </a>
+            </li>
+          
+        </ul>
+      </div>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../pastexam/" class="md-tabs__link">
+          
+  
+  院試過去問
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--tool">
+      <a href="../../../books/" class="md-tabs__link">
+        
+  
+  参考文献一覧
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--tool">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  問題を探す
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--tool">
+      <a href="../../../exam/" class="md-tabs__link">
+        
+  
+  問題を印刷する
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  
+        
+      
+  
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" aria-label="メニュー" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Practice Physics" class="site-wordmark" aria-label="Practice Physics"></a>
+  </label>
+  <div class="drawer">
+    
+
+  <nav class="side-chapters" aria-label="量子力学の章">
+    
+      <a class="side-chapters__index" href="../../">
+          <span class="side-chapters__label">量子力学の問題一覧</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">1. 波動関数とシュレーディンガー方程式</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_010/">
+                  <span class="side-chapter__num">1-1</span>波動関数の規格化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_020/">
+                  <span class="side-chapter__num">1-2</span>期待値と分散
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_030/">
+                  <span class="side-chapter__num">1-3</span>運動量演算子と交換関係
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_040/">
+                  <span class="side-chapter__num">1-4</span>時間依存シュレーディンガー方程式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_050/">
+                  <span class="side-chapter__num">1-5</span>確率保存と連続の式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_060/">
+                  <span class="side-chapter__num">1-6</span>エルミート演算子と固有値
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_070/">
+                  <span class="side-chapter__num">1-7</span>不確定性関係
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">2. ブラケット記法と量子力学の描像</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../02/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>ブラケット記法と量子力学の描像の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_010/">
+                  <span class="side-chapter__num">2-1</span>ブラケット記法の基本
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_020/">
+                  <span class="side-chapter__num">2-2</span>完全性関係と基底展開
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_030/">
+                  <span class="side-chapter__num">2-3</span>位置表示と運動量表示
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_040/">
+                  <span class="side-chapter__num">2-4</span>演算子の行列要素
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_050/">
+                  <span class="side-chapter__num">2-5</span>シュレーディンガー描像
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_060/">
+                  <span class="side-chapter__num">2-6</span>ハイゼンベルク描像
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_070/">
+                  <span class="side-chapter__num">2-7</span>シュレーディンガー描像とハイゼンベルク描像の等価性
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_080/">
+                  <span class="side-chapter__num">2-8</span>相互作用描像
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">3. 1次元束縛問題</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_010/">
+                  <span class="side-chapter__num">3-1</span>無限に深い井戸型ポテンシャル
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_020/">
+                  <span class="side-chapter__num">3-2</span>有限に深い井戸型ポテンシャル
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_030/">
+                  <span class="side-chapter__num">3-3</span>パリティと固有状態の分類
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_040/">
+                  <span class="side-chapter__num">3-4</span>デルタ関数ポテンシャルの束縛状態
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_050/">
+                  <span class="side-chapter__num">3-5</span>二重井戸ポテンシャルと準位分裂
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_060/">
+                  <span class="side-chapter__num">3-6</span>半無限井戸と境界条件
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">4. ポテンシャル障壁とトンネル効果</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_010/">
+                  <span class="side-chapter__num">4-1</span>ポテンシャルステップでの反射と透過
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_020/">
+                  <span class="side-chapter__num">4-2</span>有限ポテンシャル障壁とトンネル効果
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_030/">
+                  <span class="side-chapter__num">4-3</span>共鳴透過
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_040/">
+                  <span class="side-chapter__num">4-4</span>確率流密度と透過係数
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_050/">
+                  <span class="side-chapter__num">4-5</span>WKB近似によるトンネル確率
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_060/">
+                  <span class="side-chapter__num">4-6</span>アルファ崩壊のトンネル模型
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_070/">
+                  <span class="side-chapter__num">4-7</span>クローニッヒ・ペニー模型とエネルギーバンド
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">5. 調和振動子</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_010/">
+                  <span class="side-chapter__num">5-1</span>調和振動子の無次元化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_020/">
+                  <span class="side-chapter__num">5-2</span>調和振動子の基底状態
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_030/">
+                  <span class="side-chapter__num">5-3</span>エルミート多項式と固有関数
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_040/">
+                  <span class="side-chapter__num">5-4</span>期待値と不確定性
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_050/">
+                  <span class="side-chapter__num">5-5</span>生成消滅演算子の導入
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_060/">
+                  <span class="side-chapter__num">5-6</span>数状態と演算子の作用
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_070/">
+                  <span class="side-chapter__num">5-7</span>位置演算子と運動量演算子の行列要素
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_080/">
+                  <span class="side-chapter__num">5-8</span>半調和振動子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_090/">
+                  <span class="side-chapter__num">5-9</span>コヒーレント状態
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_100/">
+                  <span class="side-chapter__num">5-10</span>スクイーズド状態
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">6. 軌道角運動量と角運動量代数</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_010/">
+                  <span class="side-chapter__num">6-1</span>角運動量演算子の交換関係
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_020/">
+                  <span class="side-chapter__num">6-2</span>昇降演算子と角運動量固有値
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_030/">
+                  <span class="side-chapter__num">6-3</span>球面調和関数
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_040/">
+                  <span class="side-chapter__num">6-4</span>角運動量の行列表現
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_050/">
+                  <span class="side-chapter__num">6-5</span>角運動量の合成
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_060/">
+                  <span class="side-chapter__num">6-6</span>選択則と角運動量
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">7. スピンと二準位系</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_010/">
+                  <span class="side-chapter__num">7-1</span>スピン1/2の行列表現
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_020/">
+                  <span class="side-chapter__num">7-2</span>任意方向のスピン測定
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_030/">
+                  <span class="side-chapter__num">7-3</span>磁場中のスピンの時間発展
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_040/">
+                  <span class="side-chapter__num">7-4</span>シュテルン・ゲルラッハ実験
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_050/">
+                  <span class="side-chapter__num">7-5</span>二準位系のラビ振動と非共鳴への拡張
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">8. 中心力場と水素原子</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_010/">
+                  <span class="side-chapter__num">8-1</span>中心力場での変数分離
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_020/">
+                  <span class="side-chapter__num">8-2</span>動径方程式と有効ポテンシャル
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_030/">
+                  <span class="side-chapter__num">8-3</span>水素原子のエネルギー準位
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_040/">
+                  <span class="side-chapter__num">8-4</span>水素原子の波動関数
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_050/">
+                  <span class="side-chapter__num">8-5</span>水素原子の隠れた対称性と縮退の計算
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_060/">
+                  <span class="side-chapter__num">8-6</span>スピン軌道相互作用
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">9. 電磁場中の荷電粒子</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_010/">
+                  <span class="side-chapter__num">9-1</span>最小結合とシュレーディンガー方程式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_020/">
+                  <span class="side-chapter__num">9-2</span>ゲージ変換と波動関数の位相
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_030/">
+                  <span class="side-chapter__num">9-3</span>一様磁場中の荷電粒子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_040/">
+                  <span class="side-chapter__num">9-4</span>ランダウ準位
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_050/">
+                  <span class="side-chapter__num">9-5</span>アハラノフ・ボーム効果
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_060/">
+                  <span class="side-chapter__num">9-6</span>ゼーマン効果
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_070/">
+                  <span class="side-chapter__num">9-7</span>荷電粒子の保存電流
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">10. 摂動論・変分法・WKB近似</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_010/">
+                  <span class="side-chapter__num">10-1</span>時間に依存しない摂動論
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_020/">
+                  <span class="side-chapter__num">10-2</span>調和振動子への非調和摂動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_030/">
+                  <span class="side-chapter__num">10-3</span>縮退摂動論
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_040/">
+                  <span class="side-chapter__num">10-4</span>変分法
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_050/">
+                  <span class="side-chapter__num">10-5</span>ヘリウム原子の変分近似
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_060/">
+                  <span class="side-chapter__num">10-6</span>WKB近似の量子化条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_070/">
+                  <span class="side-chapter__num">10-7</span>時間依存摂動論
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_080/">
+                  <span class="side-chapter__num">10-8</span>フェルミの黄金律
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">11. 散乱理論</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_010/">
+                  <span class="side-chapter__num">11-1</span>散乱振幅と微分断面積
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_020/">
+                  <span class="side-chapter__num">11-2</span>ボルン近似
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_030/">
+                  <span class="side-chapter__num">11-3</span>中心力ポテンシャルによる部分波展開
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_040/">
+                  <span class="side-chapter__num">11-4</span>低エネルギーs波散乱
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_050/">
+                  <span class="side-chapter__num">11-5</span>光学定理
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">12. 経路積分</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_010/">
+                  <span class="side-chapter__num">12-1</span>伝播核と時間発展
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_020/">
+                  <span class="side-chapter__num">12-2</span>経路積分の導入
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_030/">
+                  <span class="side-chapter__num">12-3</span>作用と古典極限
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_040/">
+                  <span class="side-chapter__num">12-4</span>自由粒子の伝播核
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_050/">
+                  <span class="side-chapter__num">12-5</span>調和振動子の経路積分
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_060/">
+                  <span class="side-chapter__num">12-6</span>虚時間と統計力学
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_070/">
+                  <span class="side-chapter__num">12-7</span>経路積分とトンネル効果
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">13. 電磁場の量子化</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_010/">
+                  <span class="side-chapter__num">13-1</span>古典電磁場のモード展開
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_020/">
+                  <span class="side-chapter__num">13-2</span>クーロンゲージと横波条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_030/">
+                  <span class="side-chapter__num">13-3</span>電磁場の正準量子化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_040/">
+                  <span class="side-chapter__num">13-4</span>光子数状態
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_050/">
+                  <span class="side-chapter__num">13-5</span>光と物質の相互作用
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">14. 量子力学と対称性・群論</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_010/">
+                  <span class="side-chapter__num">14-1</span>対称操作による波動関数と演算子の変換
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_020/">
+                  <span class="side-chapter__num">14-2</span>対称性と保存量
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_030/">
+                  <span class="side-chapter__num">14-3</span>群の定義と対称操作の群
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_040/">
+                  <span class="side-chapter__num">14-4</span>点群と簡単な対称性の分類
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_050/">
+                  <span class="side-chapter__num">14-5</span>群の表現と既約表現
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_060/">
+                  <span class="side-chapter__num">14-6</span>ハミルトニアンの固有状態と既約表現
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_070/">
+                  <span class="side-chapter__num">14-7</span>摂動によるエネルギー準位の分裂
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_080/">
+                  <span class="side-chapter__num">14-8</span>選択則と対称性
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">15. 相対論的量子力学</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_010/">
+                  <span class="side-chapter__num">15-1</span>クライン・ゴルドン方程式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_020/">
+                  <span class="side-chapter__num">15-2</span>クライン・ゴルドン方程式の保存流
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_030/">
+                  <span class="side-chapter__num">15-3</span>ディラック方程式の導入
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_040/">
+                  <span class="side-chapter__num">15-4</span>ディラック方程式とスピン
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_050/">
+                  <span class="side-chapter__num">15-5</span>ディラック方程式の非相対論極限
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_060/">
+                  <span class="side-chapter__num">15-6</span>ワイル方程式
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">16. 場の量子論入口</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_010/">
+                  <span class="side-chapter__num">16-1</span>フォック空間と粒子数表示
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_020/">
+                  <span class="side-chapter__num">16-2</span>生成消滅演算子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_030/">
+                  <span class="side-chapter__num">16-3</span>一体演算子の第二量子化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_040/">
+                  <span class="side-chapter__num">16-4</span>二体相互作用の第二量子化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_050/">
+                  <span class="side-chapter__num">16-5</span>場の量子化と粒子数表示
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_060/">
+                  <span class="side-chapter__num">16-6</span>実スカラー場の量子化
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter" open>
+          <summary class="side-chapter__head">17. 総合問題</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../17_910/">
+                  <span class="side-chapter__num">17-1</span>共振器の中の原子と光子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../17_920/">
+                  <span class="side-chapter__num">17-2</span>磁場中の2次元調和振動子と異方摂動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link is-current" href="./" aria-current="page">
+                  <span class="side-chapter__num">17-3</span>井戸型ポテンシャルの散乱長
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../17_940/">
+                  <span class="side-chapter__num">17-4</span>弱く相互作用するボース気体
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+  </nav>
+
+    <p class="drawer__heading side-heading"><span class="side-heading__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512m50.7-186.9-144.3 55.5c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31l-55.5 144.3c-3.2 8.5-9.9 15.1-18.4 18.4M288 256a32 32 0 1 0-64 0 32 32 0 1 0 64 0"/></svg></span>分野・ページ</p>
+    <ul class="drawer__links">
+      
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../01mechanics/">
+              力学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../02electromagnetism/">
+              電磁気学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../03thermodynamics/">
+              熱力学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link is-current" href="../../">
+              量子力学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../05statistical_mechanics/">
+              統計力学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../06solid_state/">
+              物性物理学
+            </a>
+          </li>
+        
+      
+        <li>
+            <details class="drawer__group">
+              <summary class="drawer__link drawer__toggle">
+                物理数学
+                <span class="drawer__caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>
+              </summary>
+              <ul class="drawer__sublinks">
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../14calculus/">
+                      微積分
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../07linear_algebra/">
+                      線形代数
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../08differential_equations/">
+                      微分方程式
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../09vector_analysis/">
+                      ベクトル解析
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../10integral_transforms/">
+                      積分変換
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../11complex_analysis/">
+                      複素関数
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../12special_functions/">
+                      特殊関数・変分法
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../13probability_statistics/">
+                      確率・統計
+                    </a>
+                  </li>
+                
+              </ul>
+            </details>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../pastexam/">
+              院試過去問
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../books/">
+              参考文献一覧
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../tags/">
+              問題を探す
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../exam/">
+              問題を印刷する
+            </a>
+          </li>
+        
+      
+    </ul>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title side-heading" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      <span class="side-heading__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 0C28.7 0 0 28.7 0 64v416c0 11.5 6.2 22.2 16.2 27.8s22.3 5.5 32.2-.4L192 421.3l143.5 86.1c9.9 5.9 22.2 6.1 32.2.4S384 491.5 384 480V64c0-35.3-28.7-64-64-64z"/></svg></span>このページ
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        
+<li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="toc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M128.1 0c-35.3 0-64 28.7-64 64v384c0 35.3 28.7 64 64 64h146.2l10.9-54.5c4.3-21.7 15-41.6 30.6-57.2L448 268.1v-97.5c0-17-6.7-33.3-18.7-45.3L322.8 18.7C310.8 6.7 294.5 0 277.6 0zm261.5 176h-93.5c-13.3 0-24-10.7-24-24V58.5zm-57.3 290.9-11.9 59.6c-.2.9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80z"/></svg></span>
+      
+        問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        
+<li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="toc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512m118-366.3c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8l135.9-187c7.8-10.7 5.4-25.7-5.3-33.5"/></svg></span>
+      
+        解答・解説
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="解答・解説">
+      <ul class="md-nav__list">
+        
+          
+<li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          
+<li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          
+<li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          
+<li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (4)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          
+<li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          
+<li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (6)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+  
+
+  <nav class="side-chapters" aria-label="量子力学の章">
+    
+      <a class="side-chapters__index" href="../../">
+          <span class="side-chapters__label">量子力学の問題一覧</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">1. 波動関数とシュレーディンガー方程式</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_010/">
+                  <span class="side-chapter__num">1-1</span>波動関数の規格化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_020/">
+                  <span class="side-chapter__num">1-2</span>期待値と分散
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_030/">
+                  <span class="side-chapter__num">1-3</span>運動量演算子と交換関係
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_040/">
+                  <span class="side-chapter__num">1-4</span>時間依存シュレーディンガー方程式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_050/">
+                  <span class="side-chapter__num">1-5</span>確率保存と連続の式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_060/">
+                  <span class="side-chapter__num">1-6</span>エルミート演算子と固有値
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../01/01_070/">
+                  <span class="side-chapter__num">1-7</span>不確定性関係
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">2. ブラケット記法と量子力学の描像</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../02/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>ブラケット記法と量子力学の描像の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_010/">
+                  <span class="side-chapter__num">2-1</span>ブラケット記法の基本
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_020/">
+                  <span class="side-chapter__num">2-2</span>完全性関係と基底展開
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_030/">
+                  <span class="side-chapter__num">2-3</span>位置表示と運動量表示
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_040/">
+                  <span class="side-chapter__num">2-4</span>演算子の行列要素
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_050/">
+                  <span class="side-chapter__num">2-5</span>シュレーディンガー描像
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_060/">
+                  <span class="side-chapter__num">2-6</span>ハイゼンベルク描像
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_070/">
+                  <span class="side-chapter__num">2-7</span>シュレーディンガー描像とハイゼンベルク描像の等価性
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_080/">
+                  <span class="side-chapter__num">2-8</span>相互作用描像
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">3. 1次元束縛問題</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_010/">
+                  <span class="side-chapter__num">3-1</span>無限に深い井戸型ポテンシャル
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_020/">
+                  <span class="side-chapter__num">3-2</span>有限に深い井戸型ポテンシャル
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_030/">
+                  <span class="side-chapter__num">3-3</span>パリティと固有状態の分類
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_040/">
+                  <span class="side-chapter__num">3-4</span>デルタ関数ポテンシャルの束縛状態
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_050/">
+                  <span class="side-chapter__num">3-5</span>二重井戸ポテンシャルと準位分裂
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_060/">
+                  <span class="side-chapter__num">3-6</span>半無限井戸と境界条件
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">4. ポテンシャル障壁とトンネル効果</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_010/">
+                  <span class="side-chapter__num">4-1</span>ポテンシャルステップでの反射と透過
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_020/">
+                  <span class="side-chapter__num">4-2</span>有限ポテンシャル障壁とトンネル効果
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_030/">
+                  <span class="side-chapter__num">4-3</span>共鳴透過
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_040/">
+                  <span class="side-chapter__num">4-4</span>確率流密度と透過係数
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_050/">
+                  <span class="side-chapter__num">4-5</span>WKB近似によるトンネル確率
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_060/">
+                  <span class="side-chapter__num">4-6</span>アルファ崩壊のトンネル模型
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_070/">
+                  <span class="side-chapter__num">4-7</span>クローニッヒ・ペニー模型とエネルギーバンド
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">5. 調和振動子</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_010/">
+                  <span class="side-chapter__num">5-1</span>調和振動子の無次元化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_020/">
+                  <span class="side-chapter__num">5-2</span>調和振動子の基底状態
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_030/">
+                  <span class="side-chapter__num">5-3</span>エルミート多項式と固有関数
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_040/">
+                  <span class="side-chapter__num">5-4</span>期待値と不確定性
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_050/">
+                  <span class="side-chapter__num">5-5</span>生成消滅演算子の導入
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_060/">
+                  <span class="side-chapter__num">5-6</span>数状態と演算子の作用
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_070/">
+                  <span class="side-chapter__num">5-7</span>位置演算子と運動量演算子の行列要素
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_080/">
+                  <span class="side-chapter__num">5-8</span>半調和振動子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_090/">
+                  <span class="side-chapter__num">5-9</span>コヒーレント状態
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_100/">
+                  <span class="side-chapter__num">5-10</span>スクイーズド状態
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">6. 軌道角運動量と角運動量代数</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_010/">
+                  <span class="side-chapter__num">6-1</span>角運動量演算子の交換関係
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_020/">
+                  <span class="side-chapter__num">6-2</span>昇降演算子と角運動量固有値
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_030/">
+                  <span class="side-chapter__num">6-3</span>球面調和関数
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_040/">
+                  <span class="side-chapter__num">6-4</span>角運動量の行列表現
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_050/">
+                  <span class="side-chapter__num">6-5</span>角運動量の合成
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_060/">
+                  <span class="side-chapter__num">6-6</span>選択則と角運動量
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">7. スピンと二準位系</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_010/">
+                  <span class="side-chapter__num">7-1</span>スピン1/2の行列表現
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_020/">
+                  <span class="side-chapter__num">7-2</span>任意方向のスピン測定
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_030/">
+                  <span class="side-chapter__num">7-3</span>磁場中のスピンの時間発展
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_040/">
+                  <span class="side-chapter__num">7-4</span>シュテルン・ゲルラッハ実験
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_050/">
+                  <span class="side-chapter__num">7-5</span>二準位系のラビ振動と非共鳴への拡張
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">8. 中心力場と水素原子</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_010/">
+                  <span class="side-chapter__num">8-1</span>中心力場での変数分離
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_020/">
+                  <span class="side-chapter__num">8-2</span>動径方程式と有効ポテンシャル
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_030/">
+                  <span class="side-chapter__num">8-3</span>水素原子のエネルギー準位
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_040/">
+                  <span class="side-chapter__num">8-4</span>水素原子の波動関数
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_050/">
+                  <span class="side-chapter__num">8-5</span>水素原子の隠れた対称性と縮退の計算
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_060/">
+                  <span class="side-chapter__num">8-6</span>スピン軌道相互作用
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">9. 電磁場中の荷電粒子</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_010/">
+                  <span class="side-chapter__num">9-1</span>最小結合とシュレーディンガー方程式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_020/">
+                  <span class="side-chapter__num">9-2</span>ゲージ変換と波動関数の位相
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_030/">
+                  <span class="side-chapter__num">9-3</span>一様磁場中の荷電粒子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_040/">
+                  <span class="side-chapter__num">9-4</span>ランダウ準位
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_050/">
+                  <span class="side-chapter__num">9-5</span>アハラノフ・ボーム効果
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_060/">
+                  <span class="side-chapter__num">9-6</span>ゼーマン効果
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../09/09_070/">
+                  <span class="side-chapter__num">9-7</span>荷電粒子の保存電流
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">10. 摂動論・変分法・WKB近似</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_010/">
+                  <span class="side-chapter__num">10-1</span>時間に依存しない摂動論
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_020/">
+                  <span class="side-chapter__num">10-2</span>調和振動子への非調和摂動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_030/">
+                  <span class="side-chapter__num">10-3</span>縮退摂動論
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_040/">
+                  <span class="side-chapter__num">10-4</span>変分法
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_050/">
+                  <span class="side-chapter__num">10-5</span>ヘリウム原子の変分近似
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_060/">
+                  <span class="side-chapter__num">10-6</span>WKB近似の量子化条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_070/">
+                  <span class="side-chapter__num">10-7</span>時間依存摂動論
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../10/10_080/">
+                  <span class="side-chapter__num">10-8</span>フェルミの黄金律
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">11. 散乱理論</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_010/">
+                  <span class="side-chapter__num">11-1</span>散乱振幅と微分断面積
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_020/">
+                  <span class="side-chapter__num">11-2</span>ボルン近似
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_030/">
+                  <span class="side-chapter__num">11-3</span>中心力ポテンシャルによる部分波展開
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_040/">
+                  <span class="side-chapter__num">11-4</span>低エネルギーs波散乱
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../11/11_050/">
+                  <span class="side-chapter__num">11-5</span>光学定理
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">12. 経路積分</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_010/">
+                  <span class="side-chapter__num">12-1</span>伝播核と時間発展
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_020/">
+                  <span class="side-chapter__num">12-2</span>経路積分の導入
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_030/">
+                  <span class="side-chapter__num">12-3</span>作用と古典極限
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_040/">
+                  <span class="side-chapter__num">12-4</span>自由粒子の伝播核
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_050/">
+                  <span class="side-chapter__num">12-5</span>調和振動子の経路積分
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_060/">
+                  <span class="side-chapter__num">12-6</span>虚時間と統計力学
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../12/12_070/">
+                  <span class="side-chapter__num">12-7</span>経路積分とトンネル効果
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">13. 電磁場の量子化</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_010/">
+                  <span class="side-chapter__num">13-1</span>古典電磁場のモード展開
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_020/">
+                  <span class="side-chapter__num">13-2</span>クーロンゲージと横波条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_030/">
+                  <span class="side-chapter__num">13-3</span>電磁場の正準量子化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_040/">
+                  <span class="side-chapter__num">13-4</span>光子数状態
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../13/13_050/">
+                  <span class="side-chapter__num">13-5</span>光と物質の相互作用
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">14. 量子力学と対称性・群論</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_010/">
+                  <span class="side-chapter__num">14-1</span>対称操作による波動関数と演算子の変換
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_020/">
+                  <span class="side-chapter__num">14-2</span>対称性と保存量
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_030/">
+                  <span class="side-chapter__num">14-3</span>群の定義と対称操作の群
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_040/">
+                  <span class="side-chapter__num">14-4</span>点群と簡単な対称性の分類
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_050/">
+                  <span class="side-chapter__num">14-5</span>群の表現と既約表現
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_060/">
+                  <span class="side-chapter__num">14-6</span>ハミルトニアンの固有状態と既約表現
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_070/">
+                  <span class="side-chapter__num">14-7</span>摂動によるエネルギー準位の分裂
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../14/14_080/">
+                  <span class="side-chapter__num">14-8</span>選択則と対称性
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">15. 相対論的量子力学</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_010/">
+                  <span class="side-chapter__num">15-1</span>クライン・ゴルドン方程式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_020/">
+                  <span class="side-chapter__num">15-2</span>クライン・ゴルドン方程式の保存流
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_030/">
+                  <span class="side-chapter__num">15-3</span>ディラック方程式の導入
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_040/">
+                  <span class="side-chapter__num">15-4</span>ディラック方程式とスピン
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_050/">
+                  <span class="side-chapter__num">15-5</span>ディラック方程式の非相対論極限
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../15/15_060/">
+                  <span class="side-chapter__num">15-6</span>ワイル方程式
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">16. 場の量子論入口</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_010/">
+                  <span class="side-chapter__num">16-1</span>フォック空間と粒子数表示
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_020/">
+                  <span class="side-chapter__num">16-2</span>生成消滅演算子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_030/">
+                  <span class="side-chapter__num">16-3</span>一体演算子の第二量子化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_040/">
+                  <span class="side-chapter__num">16-4</span>二体相互作用の第二量子化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_050/">
+                  <span class="side-chapter__num">16-5</span>場の量子化と粒子数表示
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../16/16_060/">
+                  <span class="side-chapter__num">16-6</span>実スカラー場の量子化
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter" open>
+          <summary class="side-chapter__head">17. 総合問題</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../17_910/">
+                  <span class="side-chapter__num">17-1</span>共振器の中の原子と光子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../17_920/">
+                  <span class="side-chapter__num">17-2</span>磁場中の2次元調和振動子と異方摂動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link is-current" href="./" aria-current="page">
+                  <span class="side-chapter__num">17-3</span>井戸型ポテンシャルの散乱長
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../17_940/">
+                  <span class="side-chapter__num">17-4</span>弱く相互作用するボース気体
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+  </nav>
+
+
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tag-index/#tag:発展" class="md-tag">発展</a>
+      
+    
+  </nav>
+
+
+
+<h1 class="problem-title" id="_1">井戸型ポテンシャルの散乱長</h1><nav class="md-path" aria-label="ナビゲーション" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link" aria-label="トップページ">
+        
+  <span class="md-ellipsis">
+    ホーム
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    量子力学
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../17_910/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    17. 総合問題
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              
+<div class="page-tools"><button type="button" class="page-tools__copy" data-copy-markdown hidden><span class="page-tools__icon" aria-hidden="true"></span><span data-copy-label>Markdownでコピー</span></button></div><script type="text/markdown" id="page-markdown"># 井戸型ポテンシャルの散乱長
+
+## 問題
+質量 $m$ の粒子が，次の球対称な井戸型ポテンシャル $V(r)$ によって散乱される場合を考える（図）。
+
+$$
+V(r)=\begin{cases}
+-V_0 & (r<R) \\
+0 & (r>R)
+\end{cases}
+$$
+
+ここで $V_0>0$ とし，入射粒子の波数 $k$ は $kR\ll 1$ を満たすほど十分小さく，$s$ 波（$l=0$）のみが寄与するものとする。動径波動関数を $\psi(r)=\dfrac{u(r)}{r}$ とおき，井戸内部の波数を $K=\dfrac{\sqrt{2mV_0}}{\hbar}$ とする。
+
+（図は省略）
+
+(1) $k\to 0$ の極限では，井戸の外側 $r>R$ で $u(r)\propto r-a$ となる。この $a$ を散乱長という。$r=R$ での接続条件から $a$ を $K$ と $R$ を用いて表せ。
+
+(2) 井戸の外側 $r>R$ で $u(r)\propto\sin(kr+\delta_0)$ と書くときの位相差 $\delta_0$ の $k\to 0$ における振る舞いを調べ，低エネルギー極限の全断面積 $\sigma$ を $a$ で表せ。
+
+(3) 井戸が浅い極限 $KR\ll 1$ における散乱長 $a$ の主要な項を $m$，$V_0$，$R$，$\hbar$ を用いて表せ。また，同じポテンシャルに対する第1ボルン近似の散乱振幅を用いて結果が一致することを確かめよ。ただし第1ボルン近似の散乱振幅は次のように与えられる。
+
+$$
+f_{\mathrm{B}}(0)=-\frac{m}{2\pi\hbar^2}\int V(\boldsymbol{r})\,\mathrm{d}^3r
+$$
+
+(4) $V_0$ を $0$ から増やしていくと，$a$ が発散する点が存在する。最初に $a$ が発散する深さ $V_0^{(1)}$ を $m$，$R$，$\hbar$ を用いて求めよ。
+
+(5) $V_0$ が $V_0^{(1)}$ をわずかに超えると，$a>0$ で $a\gg R$ となり，井戸に1つの浅い $s$ 波束縛状態が現れる。この束縛状態の結合エネルギー $E_{\mathrm{b}}$ の主要な項を $m$，$\hbar$，$a$ を用いて表せ。
+
+(6) 波数 $k$ は $kR\ll 1$ を満たすが $|a|$ が大きいため $k|a|$ は必ずしも小さくない場合，有効到達距離展開の主要項として $k\cot\delta_0\simeq -\dfrac{1}{a}$ が成り立つ。このときの $s$ 波全断面積 $\sigma(k)$ を $k$ と $a$ を用いて求め，$k|a|\ll 1$ および $|a|\to\infty$ における極限を調べよ。
+
+---
+
+## 解答・解説
+
+考え方：粒子のド・ブロイ波長がポテンシャルの届く距離より十分長くなる低エネルギー極限では，散乱の詳細は $s$ 波散乱長とよばれるただ1つの長さで特徴づけられます。低エネルギーの $s$ 波散乱は井戸の内部解 $\sin Kr$ と外部解を $r=R$ で滑らかに接続するだけで完全に決まり，散乱長の発散点から弱く束縛された状態のエネルギーまで統一的に求められます。
+
+### (1)
+$s$ 波の動径波動関数に対するシュレーディンガー方程式は次のとおりです。
+
+$$
+-\frac{\hbar^2}{2m}u''(r)+V(r)u(r)=Eu(r)
+$$
+
+$k\to 0$ では入射エネルギー $E=\dfrac{\hbar^2k^2}{2m}\to 0$ となります。井戸の内部 $r<R$ では $V=-V_0$ なので $u''=-K^2u$ であり，原点で波動関数 $\psi(r)=\dfrac{u(r)}{r}$ が有限に保たれるためには $u(0)=0$ が必要ですから $u_{\mathrm{in}}(r)=A\sin(Kr)$ となります。一方，井戸の外側 $r>R$ では $V=0$ かつ $E\to 0$ なので $u''=0$ となり，一般解は直線 $u_{\mathrm{out}}(r)=B(r-a)$ の形をとります。
+
+境界 $r=R$ で波動関数とその1階微分が連続である条件から，対数微分 $\dfrac{u'}{u}$ を等置して $a$ を解きます。
+
+$$
+\begin{aligned}
+\frac{u'_{\mathrm{in}}(R)}{u_{\mathrm{in}}(R)} &= \frac{u'_{\mathrm{out}}(R)}{u_{\mathrm{out}}(R)} \\
+K\cot(KR) &= \frac{1}{R-a} \\
+R-a &= \frac{\tan(KR)}{K}
+\end{aligned}
+$$
+
+これを $a$ について整理します。したがって，
+
+$$
+\finalanswer{a=R\left(1-\frac{\tan(KR)}{KR}\right)}
+$$
+
+### (2)
+$k\to 0$ かつ $kr\ll 1$ の領域では，外部解 $u(r)\propto\sin(kr+\delta_0)$ を展開して $r-a$ に比例する形と比較します。
+
+$$
+\sin(kr+\delta_0)\simeq kr+\delta_0=k\left(r+\frac{\delta_0}{k}\right)
+$$
+
+したがって $r-a$ との一致から次が従います。
+
+$$
+\begin{aligned}
+\frac{\delta_0}{k} &\simeq -a \\
+\delta_0 &\simeq -ka
+\end{aligned}
+$$
+
+$s$ 波の全断面積 $\sigma=\dfrac{4\pi\sin^2\delta_0}{k^2}$ に $\sin\delta_0\simeq\delta_0\simeq -ka$ を代入します。
+
+$$
+\begin{aligned}
+\sigma &= \lim_{k\to 0}\frac{4\pi}{k^2}\sin^2\delta_0 \\
+&= \lim_{k\to 0}\frac{4\pi}{k^2}\left(-ka\right)^2 \\
+&= 4\pi a^2
+\end{aligned}
+$$
+
+したがって，低エネルギー極限の全断面積は次のとおりです。
+
+$$
+\finalanswer{\delta_0\simeq -ka, \qquad \sigma=4\pi a^2}
+$$
+
+### (3)
+$x=KR\ll 1$ のとき，$\tan x\simeq x+\dfrac{x^3}{3}$ のテイラー展開を (1) の結果に代入し，$K^2=\dfrac{2mV_0}{\hbar^2}$ を戻します。
+
+$$
+\begin{aligned}
+a &\simeq R\left[1-\left(1+\frac{(KR)^2}{3}\right)\right] \\
+&= -\frac{R(KR)^2}{3} \\
+&= -\frac{2mV_0R^3}{3\hbar^2}
+\end{aligned}
+$$
+
+次に第1ボルン近似で計算します。ポテンシャルの体積積分は井戸の体積と $-V_0$ の積になります。
+
+$$
+\begin{aligned}
+\int V(\boldsymbol{r})\,\mathrm{d}^3r &= -V_0\cdot\frac{4\pi R^3}{3} \\
+f_{\mathrm{B}}(0) &= -\frac{m}{2\pi\hbar^2}\left(-\frac{4\pi R^3V_0}{3}\right)=\frac{2mV_0R^3}{3\hbar^2}
+\end{aligned}
+$$
+
+部分波展開 $f(k)=\dfrac{e^{i\delta_0}\sin\delta_0}{k}\simeq\dfrac{\delta_0}{k}\simeq -a$ より低エネルギー極限では $f(0)=-a$ が成り立ちます。したがってボルン近似から得られる散乱長は $-f_{\mathrm{B}}(0)=-\dfrac{2mV_0R^3}{3\hbar^2}$ となり，厳密解の展開結果と完全に一致します。
+
+$$
+\finalanswer{a\simeq -\frac{2mV_0R^3}{3\hbar^2}}
+$$
+
+弱く引き合う引力ポテンシャルでは，井戸内の波動関数が外側に比べてわずかに内向きに曲げられるため，境界 $r=R$ での傾き $u'(R)$ が自由粒子の傾き $\dfrac{u(R)}{R}$ より緩やかになり，外側の直線接線を延長した $r$ 切片は負の値 $a<0$ をとります。これに対して斥力ポテンシャルでは波動関数が外へ押し出されるため $a>0$ となります。
+
+### (4)
+$V_0$ を $0$ から増加させると $K=\dfrac{\sqrt{2mV_0}}{\hbar}$ も単調に増加します。(1) の結果に含まれる $\tan(KR)$ が最初に発散するのは $KR=\dfrac{\pi}{2}$ に達したときです。このときの $K=\dfrac{\pi}{2R}$ を $K^2=\dfrac{2mV_0}{\hbar^2}$ に代入して $V_0^{(1)}$ を求めます。
+
+$$
+\begin{aligned}
+\frac{2mV_0^{(1)}}{\hbar^2} &= \left(\frac{\pi}{2R}\right)^2=\frac{\pi^2}{4R^2} \\
+V_0^{(1)} &= \frac{\pi^2\hbar^2}{8mR^2}
+\end{aligned}
+$$
+
+$$
+\finalanswer{V_0^{(1)}=\frac{\pi^2\hbar^2}{8mR^2}}
+$$
+
+$KR=\dfrac{\pi}{2}$ では $\cos(KR)=0$ であるため，境界 $r=R$ で内部波動関数の傾きが $u'_{\mathrm{in}}(R)=AK\cos(KR)=0$ となります。一方，井戸の外側 $r>R$ のエネルギー $E=0$ の解 $u_{\mathrm{out}}(r)=B(r-a)$ が滑らかに接続するためには外側の傾きも $0$ でなければならず，波動関数が定数 $u_{\mathrm{out}}(r)=C_0$ となって直線と $r$ 軸が平行になり，交点 $a$ が無限遠に発散します。これは井戸の内部に4分の1波長がちょうど収まり，エネルギー $E=0$ の最初の $s$ 波束縛状態が出現するしきい値にあたります。その様子を下図に示します。
+
+（図は省略）
+
+### (5)
+$V_0$ が $V_0^{(1)}$ をわずかに超えると $KR$ は $\dfrac{\pi}{2}$ より少し大きくなり，$\tan(KR)<0$ かつ $|\tan(KR)|\gg KR$ となるため散乱長 $a$ は正の非常に大きな値をとります。このときエネルギー $E=-E_{\mathrm{b}}<0$ の浅い束縛状態が現れます。
+
+$\kappa=\dfrac{\sqrt{2mE_{\mathrm{b}}}}{\hbar}>0$ とおくと，井戸の外側 $r>R$ では $u''=\kappa^2 u$ より無限遠で減衰する解が $u_{\mathrm{out}}(r)=Ce^{-\kappa r}$ となります。$E_{\mathrm{b}}\ll V_0$ より井戸内部の対数微分は (1) と同じ $K\cot(KR)=\dfrac{1}{R-a}$ で近似でき，境界 $r=R$ での接続条件から $E_{\mathrm{b}}$ が求まります。
+
+$$
+\begin{aligned}
+\left.\frac{u'_{\mathrm{out}}}{u_{\mathrm{out}}}\right|_{r=R} &= -\kappa=\frac{1}{R-a} \\
+\kappa &\simeq \frac{1}{a} \qquad (a\gg R) \\
+E_{\mathrm{b}} &= \frac{\hbar^2\kappa^2}{2m}\simeq\frac{\hbar^2}{2ma^2}
+\end{aligned}
+$$
+
+ここで $a>0$ であることは $\kappa>0$ の束縛条件と確かに整合しています。したがって，
+
+$$
+\finalanswer{E_{\mathrm{b}}\simeq\frac{\hbar^2}{2ma^2}}
+$$
+
+井戸の詳細な半径 $R$ や深さ $V_0$ には直接よらず，散乱長 $a$ のみで結合エネルギーが決まるという普遍性が現れています。
+
+### (6)
+$s$ 波の全断面積の式 $\sigma(k)=\dfrac{4\pi\sin^2\delta_0}{k^2}$ を恒等式 $\sin^2\delta_0=\dfrac{1}{1+\cot^2\delta_0}$ で書き換え，有効到達距離展開 $k\cot\delta_0\simeq -\dfrac{1}{a}$ を代入します。
+
+$$
+\begin{aligned}
+\sigma(k) &= \frac{4\pi}{k^2\left(1+\cot^2\delta_0\right)} \\
+&= \frac{4\pi}{k^2+\left(k\cot\delta_0\right)^2} \\
+&\simeq \frac{4\pi}{k^2+\dfrac{1}{a^2}}
+\end{aligned}
+$$
+
+2つの極限を調べます。$k|a|\ll 1$ では分母の $k^2$ が $a^{-2}$ に対して無視できるため $\sigma(k)\simeq 4\pi a^2$ となり，(2) で求めた定数断面積に一致します。一方，共鳴点におけるユニタリー極限 $|a|\to\infty$ では $a^{-2}\to 0$ となり，$\sigma(k)\to\dfrac{4\pi}{k^2}$ に達します。以上をまとめます。
+
+$$
+\finalanswer{\sigma(k)=\frac{4\pi}{k^2+\dfrac{1}{a^2}}, \qquad \sigma(k)\to\begin{cases} 4\pi a^2 & (k|a|\ll 1) \\ \dfrac{4\pi}{k^2} & (|a|\to\infty) \end{cases}}
+$$
+
+ユニタリー極限 $\sigma=\dfrac{4\pi}{k^2}$ は $\sin^2\delta_0=1$ すなわち $\delta_0=\dfrac{\pi}{2}$ に対応し，角運動量 $l=0$ の部分波で量子力学の確率保存則が許す散乱断面積の理論上の上限です。</script><div class="problem-box"><h2 id="_2"><span>総合問題</span><span class="problem-stars" aria-label="難易度 3/3"><span class="problem-stars__on">★★★</span><span class="problem-stars__off"></span></span></h2><div class="problem-box__body">
+<p>質量 <span class="arithmatex">\(m\)</span> の粒子が，次の球対称な井戸型ポテンシャル <span class="arithmatex">\(V(r)\)</span> によって散乱される場合を考える（図）。</p>
+<div class="arithmatex">\[
+V(r)=\begin{cases}
+-V_0 &amp; (r&lt;R) \\
+0 &amp; (r&gt;R)
+\end{cases}
+\]</div>
+<p>ここで <span class="arithmatex">\(V_0&gt;0\)</span> とし，入射粒子の波数 <span class="arithmatex">\(k\)</span> は <span class="arithmatex">\(kR\ll 1\)</span> を満たすほど十分小さく，<span class="arithmatex">\(s\)</span> 波（<span class="arithmatex">\(l=0\)</span>）のみが寄与するものとする。動径波動関数を <span class="arithmatex">\(\psi(r)=\dfrac{u(r)}{r}\)</span> とおき，井戸内部の波数を <span class="arithmatex">\(K=\dfrac{\sqrt{2mV_0}}{\hbar}\)</span> とする。</p>
+<figure class="problem-figure">
+<p><img alt="問題の図" src="../../../assets/figures/quantum-mechanics/17_930-p-light.svg#only-light" />
+<img alt="問題の図" src="../../../assets/figures/quantum-mechanics/17_930-p-dark.svg#only-dark" /></p>
+</figure>
+<p class="subq"><span class="subq__number">(1)</span><span><span class="arithmatex">\(k\to 0\)</span> の極限では，井戸の外側 <span class="arithmatex">\(r&gt;R\)</span> で <span class="arithmatex">\(u(r)\propto r-a\)</span> となる。この <span class="arithmatex">\(a\)</span> を散乱長という。<span class="arithmatex">\(r=R\)</span> での接続条件から <span class="arithmatex">\(a\)</span> を <span class="arithmatex">\(K\)</span> と <span class="arithmatex">\(R\)</span> を用いて表せ。</span></p>
+<p class="subq"><span class="subq__number">(2)</span><span>井戸の外側 <span class="arithmatex">\(r&gt;R\)</span> で <span class="arithmatex">\(u(r)\propto\sin(kr+\delta_0)\)</span> と書くときの位相差 <span class="arithmatex">\(\delta_0\)</span> の <span class="arithmatex">\(k\to 0\)</span> における振る舞いを調べ，低エネルギー極限の全断面積 <span class="arithmatex">\(\sigma\)</span> を <span class="arithmatex">\(a\)</span> で表せ。</span></p>
+<p class="subq"><span class="subq__number">(3)</span><span>井戸が浅い極限 <span class="arithmatex">\(KR\ll 1\)</span> における散乱長 <span class="arithmatex">\(a\)</span> の主要な項を <span class="arithmatex">\(m\)</span>，<span class="arithmatex">\(V_0\)</span>，<span class="arithmatex">\(R\)</span>，<span class="arithmatex">\(\hbar\)</span> を用いて表せ。また，同じポテンシャルに対する第1ボルン近似の散乱振幅を用いて結果が一致することを確かめよ。ただし第1ボルン近似の散乱振幅は次のように与えられる。</span></p><div class="subq__cont">
+<div class="arithmatex">\[
+f_{\mathrm{B}}(0)=-\frac{m}{2\pi\hbar^2}\int V(\boldsymbol{r})\,\mathrm{d}^3r
+\]</div>
+</div><p class="subq"><span class="subq__number">(4)</span><span><span class="arithmatex">\(V_0\)</span> を <span class="arithmatex">\(0\)</span> から増やしていくと，<span class="arithmatex">\(a\)</span> が発散する点が存在する。最初に <span class="arithmatex">\(a\)</span> が発散する深さ <span class="arithmatex">\(V_0^{(1)}\)</span> を <span class="arithmatex">\(m\)</span>，<span class="arithmatex">\(R\)</span>，<span class="arithmatex">\(\hbar\)</span> を用いて求めよ。</span></p>
+<p class="subq"><span class="subq__number">(5)</span><span><span class="arithmatex">\(V_0\)</span> が <span class="arithmatex">\(V_0^{(1)}\)</span> をわずかに超えると，<span class="arithmatex">\(a&gt;0\)</span> で <span class="arithmatex">\(a\gg R\)</span> となり，井戸に1つの浅い <span class="arithmatex">\(s\)</span> 波束縛状態が現れる。この束縛状態の結合エネルギー <span class="arithmatex">\(E_{\mathrm{b}}\)</span> の主要な項を <span class="arithmatex">\(m\)</span>，<span class="arithmatex">\(\hbar\)</span>，<span class="arithmatex">\(a\)</span> を用いて表せ。</span></p>
+<p class="subq"><span class="subq__number">(6)</span><span>波数 <span class="arithmatex">\(k\)</span> は <span class="arithmatex">\(kR\ll 1\)</span> を満たすが <span class="arithmatex">\(|a|\)</span> が大きいため <span class="arithmatex">\(k|a|\)</span> は必ずしも小さくない場合，有効到達距離展開の主要項として <span class="arithmatex">\(k\cot\delta_0\simeq -\dfrac{1}{a}\)</span> が成り立つ。このときの <span class="arithmatex">\(s\)</span> 波全断面積 <span class="arithmatex">\(\sigma(k)\)</span> を <span class="arithmatex">\(k\)</span> と <span class="arithmatex">\(a\)</span> を用いて求め，<span class="arithmatex">\(k|a|\ll 1\)</span> および <span class="arithmatex">\(|a|\to\infty\)</span> における極限を調べよ。</span></p>
+</div></div>
+<h2 id="_3" class="solution-heading">解答・解説</h2>
+<div class="approach">
+<p>粒子のド・ブロイ波長がポテンシャルの届く距離より十分長くなる低エネルギー極限では，散乱の詳細は <span class="arithmatex">\(s\)</span> 波散乱長とよばれるただ1つの長さで特徴づけられます。低エネルギーの <span class="arithmatex">\(s\)</span> 波散乱は井戸の内部解 <span class="arithmatex">\(\sin Kr\)</span> と外部解を <span class="arithmatex">\(r=R\)</span> で滑らかに接続するだけで完全に決まり，散乱長の発散点から弱く束縛された状態のエネルギーまで統一的に求められます。</p>
+</div>
+<h3 id="1" class="solution-part">(1)</h3><button type="button" class="answer-toggle" data-answer-toggle hidden>解答を見る</button><div class="answer"><div class="answer__inner">
+<p><span class="arithmatex">\(s\)</span> 波の動径波動関数に対するシュレーディンガー方程式は次のとおりです。</p>
+<div class="arithmatex">\[
+-\frac{\hbar^2}{2m}u''(r)+V(r)u(r)=Eu(r)
+\]</div>
+<p><span class="arithmatex">\(k\to 0\)</span> では入射エネルギー <span class="arithmatex">\(E=\dfrac{\hbar^2k^2}{2m}\to 0\)</span> となります。井戸の内部 <span class="arithmatex">\(r&lt;R\)</span> では <span class="arithmatex">\(V=-V_0\)</span> なので <span class="arithmatex">\(u''=-K^2u\)</span> であり，原点で波動関数 <span class="arithmatex">\(\psi(r)=\dfrac{u(r)}{r}\)</span> が有限に保たれるためには <span class="arithmatex">\(u(0)=0\)</span> が必要ですから <span class="arithmatex">\(u_{\mathrm{in}}(r)=A\sin(Kr)\)</span> となります。一方，井戸の外側 <span class="arithmatex">\(r&gt;R\)</span> では <span class="arithmatex">\(V=0\)</span> かつ <span class="arithmatex">\(E\to 0\)</span> なので <span class="arithmatex">\(u''=0\)</span> となり，一般解は直線 <span class="arithmatex">\(u_{\mathrm{out}}(r)=B(r-a)\)</span> の形をとります。</p>
+<p>境界 <span class="arithmatex">\(r=R\)</span> で波動関数とその1階微分が連続である条件から，対数微分 <span class="arithmatex">\(\dfrac{u'}{u}\)</span> を等置して <span class="arithmatex">\(a\)</span> を解きます。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\frac{u'_{\mathrm{in}}(R)}{u_{\mathrm{in}}(R)} &amp;= \frac{u'_{\mathrm{out}}(R)}{u_{\mathrm{out}}(R)} \\
+K\cot(KR) &amp;= \frac{1}{R-a} \\
+R-a &amp;= \frac{\tan(KR)}{K}
+\end{aligned}
+\]</div>
+<p>これを <span class="arithmatex">\(a\)</span> について整理します。したがって，</p>
+<div class="arithmatex">\[
+\finalanswer{a=R\left(1-\frac{\tan(KR)}{KR}\right)}
+\]</div>
+</div></div><h3 id="2" class="solution-part">(2)</h3><button type="button" class="answer-toggle" data-answer-toggle hidden>解答を見る</button><div class="answer"><div class="answer__inner">
+<p><span class="arithmatex">\(k\to 0\)</span> かつ <span class="arithmatex">\(kr\ll 1\)</span> の領域では，外部解 <span class="arithmatex">\(u(r)\propto\sin(kr+\delta_0)\)</span> を展開して <span class="arithmatex">\(r-a\)</span> に比例する形と比較します。</p>
+<div class="arithmatex">\[
+\sin(kr+\delta_0)\simeq kr+\delta_0=k\left(r+\frac{\delta_0}{k}\right)
+\]</div>
+<p>したがって <span class="arithmatex">\(r-a\)</span> との一致から次が従います。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\frac{\delta_0}{k} &amp;\simeq -a \\
+\delta_0 &amp;\simeq -ka
+\end{aligned}
+\]</div>
+<p><span class="arithmatex">\(s\)</span> 波の全断面積 <span class="arithmatex">\(\sigma=\dfrac{4\pi\sin^2\delta_0}{k^2}\)</span> に <span class="arithmatex">\(\sin\delta_0\simeq\delta_0\simeq -ka\)</span> を代入します。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\sigma &amp;= \lim_{k\to 0}\frac{4\pi}{k^2}\sin^2\delta_0 \\
+&amp;= \lim_{k\to 0}\frac{4\pi}{k^2}\left(-ka\right)^2 \\
+&amp;= 4\pi a^2
+\end{aligned}
+\]</div>
+<p>したがって，低エネルギー極限の全断面積は次のとおりです。</p>
+<div class="arithmatex">\[
+\finalanswer{\delta_0\simeq -ka, \qquad \sigma=4\pi a^2}
+\]</div>
+</div></div><h3 id="3" class="solution-part">(3)</h3><button type="button" class="answer-toggle" data-answer-toggle hidden>解答を見る</button><div class="answer"><div class="answer__inner">
+<p><span class="arithmatex">\(x=KR\ll 1\)</span> のとき，<span class="arithmatex">\(\tan x\simeq x+\dfrac{x^3}{3}\)</span> のテイラー展開を (1) の結果に代入し，<span class="arithmatex">\(K^2=\dfrac{2mV_0}{\hbar^2}\)</span> を戻します。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+a &amp;\simeq R\left[1-\left(1+\frac{(KR)^2}{3}\right)\right] \\
+&amp;= -\frac{R(KR)^2}{3} \\
+&amp;= -\frac{2mV_0R^3}{3\hbar^2}
+\end{aligned}
+\]</div>
+<p>次に第1ボルン近似で計算します。ポテンシャルの体積積分は井戸の体積と <span class="arithmatex">\(-V_0\)</span> の積になります。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\int V(\boldsymbol{r})\,\mathrm{d}^3r &amp;= -V_0\cdot\frac{4\pi R^3}{3} \\
+f_{\mathrm{B}}(0) &amp;= -\frac{m}{2\pi\hbar^2}\left(-\frac{4\pi R^3V_0}{3}\right)=\frac{2mV_0R^3}{3\hbar^2}
+\end{aligned}
+\]</div>
+<p>部分波展開 <span class="arithmatex">\(f(k)=\dfrac{e^{i\delta_0}\sin\delta_0}{k}\simeq\dfrac{\delta_0}{k}\simeq -a\)</span> より低エネルギー極限では <span class="arithmatex">\(f(0)=-a\)</span> が成り立ちます。したがってボルン近似から得られる散乱長は <span class="arithmatex">\(-f_{\mathrm{B}}(0)=-\dfrac{2mV_0R^3}{3\hbar^2}\)</span> となり，厳密解の展開結果と完全に一致します。</p>
+<div class="arithmatex">\[
+\finalanswer{a\simeq -\frac{2mV_0R^3}{3\hbar^2}}
+\]</div>
+<p>弱く引き合う引力ポテンシャルでは，井戸内の波動関数が外側に比べてわずかに内向きに曲げられるため，境界 <span class="arithmatex">\(r=R\)</span> での傾き <span class="arithmatex">\(u'(R)\)</span> が自由粒子の傾き <span class="arithmatex">\(\dfrac{u(R)}{R}\)</span> より緩やかになり，外側の直線接線を延長した <span class="arithmatex">\(r\)</span> 切片は負の値 <span class="arithmatex">\(a&lt;0\)</span> をとります。これに対して斥力ポテンシャルでは波動関数が外へ押し出されるため <span class="arithmatex">\(a&gt;0\)</span> となります。</p>
+</div></div><h3 id="4" class="solution-part">(4)</h3><button type="button" class="answer-toggle" data-answer-toggle hidden>解答を見る</button><div class="answer"><div class="answer__inner">
+<p><span class="arithmatex">\(V_0\)</span> を <span class="arithmatex">\(0\)</span> から増加させると <span class="arithmatex">\(K=\dfrac{\sqrt{2mV_0}}{\hbar}\)</span> も単調に増加します。(1) の結果に含まれる <span class="arithmatex">\(\tan(KR)\)</span> が最初に発散するのは <span class="arithmatex">\(KR=\dfrac{\pi}{2}\)</span> に達したときです。このときの <span class="arithmatex">\(K=\dfrac{\pi}{2R}\)</span> を <span class="arithmatex">\(K^2=\dfrac{2mV_0}{\hbar^2}\)</span> に代入して <span class="arithmatex">\(V_0^{(1)}\)</span> を求めます。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\frac{2mV_0^{(1)}}{\hbar^2} &amp;= \left(\frac{\pi}{2R}\right)^2=\frac{\pi^2}{4R^2} \\
+V_0^{(1)} &amp;= \frac{\pi^2\hbar^2}{8mR^2}
+\end{aligned}
+\]</div>
+<div class="arithmatex">\[
+\finalanswer{V_0^{(1)}=\frac{\pi^2\hbar^2}{8mR^2}}
+\]</div>
+<p><span class="arithmatex">\(KR=\dfrac{\pi}{2}\)</span> では <span class="arithmatex">\(\cos(KR)=0\)</span> であるため，境界 <span class="arithmatex">\(r=R\)</span> で内部波動関数の傾きが <span class="arithmatex">\(u'_{\mathrm{in}}(R)=AK\cos(KR)=0\)</span> となります。一方，井戸の外側 <span class="arithmatex">\(r&gt;R\)</span> のエネルギー <span class="arithmatex">\(E=0\)</span> の解 <span class="arithmatex">\(u_{\mathrm{out}}(r)=B(r-a)\)</span> が滑らかに接続するためには外側の傾きも <span class="arithmatex">\(0\)</span> でなければならず，波動関数が定数 <span class="arithmatex">\(u_{\mathrm{out}}(r)=C_0\)</span> となって直線と <span class="arithmatex">\(r\)</span> 軸が平行になり，交点 <span class="arithmatex">\(a\)</span> が無限遠に発散します。これは井戸の内部に4分の1波長がちょうど収まり，エネルギー <span class="arithmatex">\(E=0\)</span> の最初の <span class="arithmatex">\(s\)</span> 波束縛状態が出現するしきい値にあたります。その様子を下図に示します。</p>
+<figure class="problem-figure">
+<p><img alt="解答の図" src="../../../assets/figures/quantum-mechanics/17_930-s-light.svg#only-light" />
+<img alt="解答の図" src="../../../assets/figures/quantum-mechanics/17_930-s-dark.svg#only-dark" /></p>
+</figure>
+</div></div><h3 id="5" class="solution-part">(5)</h3><button type="button" class="answer-toggle" data-answer-toggle hidden>解答を見る</button><div class="answer"><div class="answer__inner">
+<p><span class="arithmatex">\(V_0\)</span> が <span class="arithmatex">\(V_0^{(1)}\)</span> をわずかに超えると <span class="arithmatex">\(KR\)</span> は <span class="arithmatex">\(\dfrac{\pi}{2}\)</span> より少し大きくなり，<span class="arithmatex">\(\tan(KR)&lt;0\)</span> かつ <span class="arithmatex">\(|\tan(KR)|\gg KR\)</span> となるため散乱長 <span class="arithmatex">\(a\)</span> は正の非常に大きな値をとります。このときエネルギー <span class="arithmatex">\(E=-E_{\mathrm{b}}&lt;0\)</span> の浅い束縛状態が現れます。</p>
+<p><span class="arithmatex">\(\kappa=\dfrac{\sqrt{2mE_{\mathrm{b}}}}{\hbar}&gt;0\)</span> とおくと，井戸の外側 <span class="arithmatex">\(r&gt;R\)</span> では <span class="arithmatex">\(u''=\kappa^2 u\)</span> より無限遠で減衰する解が <span class="arithmatex">\(u_{\mathrm{out}}(r)=Ce^{-\kappa r}\)</span> となります。<span class="arithmatex">\(E_{\mathrm{b}}\ll V_0\)</span> より井戸内部の対数微分は (1) と同じ <span class="arithmatex">\(K\cot(KR)=\dfrac{1}{R-a}\)</span> で近似でき，境界 <span class="arithmatex">\(r=R\)</span> での接続条件から <span class="arithmatex">\(E_{\mathrm{b}}\)</span> が求まります。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\left.\frac{u'_{\mathrm{out}}}{u_{\mathrm{out}}}\right|_{r=R} &amp;= -\kappa=\frac{1}{R-a} \\
+\kappa &amp;\simeq \frac{1}{a} \qquad (a\gg R) \\
+E_{\mathrm{b}} &amp;= \frac{\hbar^2\kappa^2}{2m}\simeq\frac{\hbar^2}{2ma^2}
+\end{aligned}
+\]</div>
+<p>ここで <span class="arithmatex">\(a&gt;0\)</span> であることは <span class="arithmatex">\(\kappa&gt;0\)</span> の束縛条件と確かに整合しています。したがって，</p>
+<div class="arithmatex">\[
+\finalanswer{E_{\mathrm{b}}\simeq\frac{\hbar^2}{2ma^2}}
+\]</div>
+<p>井戸の詳細な半径 <span class="arithmatex">\(R\)</span> や深さ <span class="arithmatex">\(V_0\)</span> には直接よらず，散乱長 <span class="arithmatex">\(a\)</span> のみで結合エネルギーが決まるという普遍性が現れています。</p>
+</div></div><h3 id="6" class="solution-part">(6)</h3><button type="button" class="answer-toggle" data-answer-toggle hidden>解答を見る</button><div class="answer"><div class="answer__inner">
+<p><span class="arithmatex">\(s\)</span> 波の全断面積の式 <span class="arithmatex">\(\sigma(k)=\dfrac{4\pi\sin^2\delta_0}{k^2}\)</span> を恒等式 <span class="arithmatex">\(\sin^2\delta_0=\dfrac{1}{1+\cot^2\delta_0}\)</span> で書き換え，有効到達距離展開 <span class="arithmatex">\(k\cot\delta_0\simeq -\dfrac{1}{a}\)</span> を代入します。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\sigma(k) &amp;= \frac{4\pi}{k^2\left(1+\cot^2\delta_0\right)} \\
+&amp;= \frac{4\pi}{k^2+\left(k\cot\delta_0\right)^2} \\
+&amp;\simeq \frac{4\pi}{k^2+\dfrac{1}{a^2}}
+\end{aligned}
+\]</div>
+<p>2つの極限を調べます。<span class="arithmatex">\(k|a|\ll 1\)</span> では分母の <span class="arithmatex">\(k^2\)</span> が <span class="arithmatex">\(a^{-2}\)</span> に対して無視できるため <span class="arithmatex">\(\sigma(k)\simeq 4\pi a^2\)</span> となり，(2) で求めた定数断面積に一致します。一方，共鳴点におけるユニタリー極限 <span class="arithmatex">\(|a|\to\infty\)</span> では <span class="arithmatex">\(a^{-2}\to 0\)</span> となり，<span class="arithmatex">\(\sigma(k)\to\dfrac{4\pi}{k^2}\)</span> に達します。以上をまとめます。</p>
+<div class="arithmatex">\[
+\finalanswer{\sigma(k)=\frac{4\pi}{k^2+\dfrac{1}{a^2}}, \qquad \sigma(k)\to\begin{cases} 4\pi a^2 &amp; (k|a|\ll 1) \\ \dfrac{4\pi}{k^2} &amp; (|a|\to\infty) \end{cases}}
+\]</div>
+<p>ユニタリー極限 <span class="arithmatex">\(\sigma=\dfrac{4\pi}{k^2}\)</span> は <span class="arithmatex">\(\sin^2\delta_0=1\)</span> すなわち <span class="arithmatex">\(\delta_0=\dfrac{\pi}{2}\)</span> に対応し，角運動量 <span class="arithmatex">\(l=0\)</span> の部分波で量子力学の確率保存則が許す散乱断面積の理論上の上限です。</p></div></div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+
+  
+    
+    
+    
+
+    
+      
+      
+      
+      <nav class="page-nav" aria-label="前後の問題">
+        
+        
+        
+          
+          
+          
+          <a class="page-nav__side " href="../17_920/">
+            
+              <span class="page-nav__dir">← 前の問題</span>
+            
+            <span class="page-nav__title">磁場中の2次元調和振動子と異方摂動</span>
+            
+              <span class="page-nav__stars" aria-label="難易度 3/3"><span class="on">★★★</span><span class="off"></span></span>
+            
+          </a>
+        
+      <div class="page-nav__hub">
+          <a class="page-nav__home" href="../../.."><span>トップへ</span></a>
+          <a class="page-nav__list" href="../../"><span><span class="page-nav__subject">量子力学の</span>一覧へ</span></a>
+        </div>
+        
+        
+        
+          
+          
+          
+          <a class="page-nav__side page-nav__side--next" href="../17_940/">
+            
+              
+              <span class="page-nav__dir"><span class="page-nav__arrow page-nav__arrow--in" aria-hidden="true">→</span>次の問題<span class="page-nav__arrow page-nav__arrow--out" aria-hidden="true">→</span></span>
+            
+            <span class="page-nav__title">弱く相互作用するボース気体</span>
+            
+              <span class="page-nav__stars" aria-label="難易度 3/3"><span class="on">★★★</span><span class="off"></span></span>
+            
+          </a>
+        
+      
+      </nav>
+      
+        
+        <section class="chapter-list" aria-label="この章の問題">
+          <div class="chapter-list__body">
+            
+            <p class="chapter-list__title"><span class="chapter-list__num">17章</span>総合問題</p>
+            <ol class="chapter-list__items">
+              
+              
+                
+                
+                <li>
+                  <a class="chapter-list__link" href="../17_910/">
+                      <span class="chapter-list__num">17-1</span>共振器の中の原子と光子
+                  </a>
+                </li>
+              
+                
+                
+                <li>
+                  <a class="chapter-list__link" href="../17_920/">
+                      <span class="chapter-list__num">17-2</span>磁場中の2次元調和振動子と異方摂動
+                  </a>
+                </li>
+              
+                
+                
+                <li>
+                  <a class="chapter-list__link is-current" href="./" aria-current="page">
+                      <span class="chapter-list__num">17-3</span>井戸型ポテンシャルの散乱長
+                  </a>
+                </li>
+              
+                
+                
+                <li>
+                  <a class="chapter-list__link" href="../17_940/">
+                      <span class="chapter-list__num">17-4</span>弱く相互作用するボース気体
+                  </a>
+                </li>
+              
+            </ol>
+          </div>
+        </section>
+      
+      <section class="related" aria-label="関連"><span class="related__label"><span class="related__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M419.5 96c-16.6 0-32.7 4.5-46.8 12.7-15.8-16-34.2-29.4-54.5-39.5 28.2-24 64.1-37.2 101.3-37.2C505.9 32 576 102 576 188.5c0 41.5-16.5 81.3-45.8 110.6l-71.1 71.1C429.8 399.5 390 416 348.5 416 262.1 416 192 346 192 259.5c0-1.5 0-3 .1-4.5.5-17.7 15.2-31.6 32.9-31.1s31.6 15.2 31.1 32.9v2.6c0 51.1 41.4 92.5 92.5 92.5 24.5 0 48-9.7 65.4-27.1l71.1-71.1c17.3-17.3 27.1-40.9 27.1-65.4 0-51.1-41.4-92.5-92.5-92.5zm-144.3 77.3c-1.9-.8-3.8-1.9-5.5-3.1-12.6-6.5-27-10.2-42.1-10.2-24.5 0-48 9.7-65.4 27.1l-71.1 71.1C73.8 275.5 64 299.1 64 323.6c0 51.1 41.4 92.5 92.5 92.5 16.5 0 32.6-4.4 46.7-12.6 15.8 16 34.2 29.4 54.6 39.5-28.2 23.9-64 37.2-101.3 37.2C70.1 480.2 0 410.2 0 323.7c0-41.5 16.5-81.3 45.8-110.6l71.1-71.1c29.3-29.3 69.1-45.8 110.6-45.8 86.6 0 156.5 70.6 156.5 156.9v3.9c-.4 17.7-15.1 31.6-32.8 31.2s-31.6-15.1-31.2-32.8v-2.3c0-33.7-18-63.3-44.8-79.6z"/></svg></span>関連</span><ul class="related__list"><li><a class="related__link" href="../../../pastexam/todai-ributsu/H8_butsuri_1/">球対称井戸型ポテンシャルの浅い束縛状態とs波散乱の位相のずれ【東大理物 平成8年度 物理学 第1問】</a></li></ul></section><nav class="page-links page-links--pair" aria-label="関連ページ">
+        <a class="page-links__button page-links__button--print" href="../../../exam/?subject=04quantum_mechanics">
+          <span class="page-links__label">問題を<wbr>印刷する</span>
+          <span class="page-links__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="page-links__button page-links__button--books" href="../../../books/">
+          <span class="page-links__label">参考文献一覧</span>
+          <span class="page-links__arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    
+
+    
+      
+        
+      
+      <section class="page-share" aria-label="このページを共有" data-page-share data-share-title="井戸型ポテンシャルの散乱長｜Practice Physics">
+        <p class="page-share__label">＼ よかったらシェアしてね！ ／</p>
+        <div class="page-share__buttons">
+          <a class="page-share__button" data-share-x href="#" target="_blank" rel="noopener noreferrer" aria-label="Xでシェア">
+            <span class="page-share__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></span>
+            <span>X</span>
+          </a>
+          <a class="page-share__button" data-share-facebook href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebookでシェア">
+            <span class="page-share__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M80 299.3V512h116V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4.4 37 1.2V7.9C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4v42.1H14v97.8z"/></svg></span>
+            <span>Facebook</span>
+          </a>
+          <a class="page-share__button" data-share-line href="#" target="_blank" rel="noopener noreferrer" aria-label="LINEでシェア">
+            <span class="page-share__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M311 196.8v81.3c0 2.1-1.6 3.7-3.7 3.7h-13c-1.3 0-2.4-.7-3-1.5L254 230v48.2c0 2.1-1.6 3.7-3.7 3.7h-13c-2.1 0-3.7-1.6-3.7-3.7v-81.3c0-2.1 1.6-3.7 3.7-3.7h12.9c1.1 0 2.4.6 3 1.6l37.3 50.3v-48.2c0-2.1 1.6-3.7 3.7-3.7h13c2.1-.1 3.8 1.6 3.8 3.5zm-93.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 2.1 1.6 3.7 3.7 3.7h13c2.1 0 3.7-1.6 3.7-3.7v-81.3c0-1.9-1.6-3.7-3.7-3.7m-31.4 68.1h-35.6v-64.4c0-2.1-1.6-3.7-3.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 1 .3 1.8 1 2.5.7.6 1.5 1 2.5 1h52.2c2.1 0 3.7-1.6 3.7-3.7v-13c0-1.9-1.6-3.7-3.5-3.7zm193.7-68.1h-52.3c-1.9 0-3.7 1.6-3.7 3.7v81.3c0 1.9 1.6 3.7 3.7 3.7h52.2c2.1 0 3.7-1.6 3.7-3.7V265c0-2.1-1.6-3.7-3.7-3.7H344v-13.6h35.5c2.1 0 3.7-1.6 3.7-3.7v-13.1c0-2.1-1.6-3.7-3.7-3.7H344v-13.7h35.5c2.1 0 3.7-1.6 3.7-3.7v-13c-.1-1.9-1.7-3.7-3.7-3.7zM512 93.4v326c-.1 51.2-42.1 92.7-93.4 92.6h-326C41.4 511.9-.1 469.8 0 418.6v-326C.1 41.4 42.2-.1 93.4 0h326c51.2.1 92.7 42.1 92.6 93.4m-70.4 140.1c0-83.4-83.7-151.3-186.4-151.3S68.8 150.1 68.8 233.5c0 74.7 66.3 137.4 155.9 149.3 21.8 4.7 19.3 12.7 14.4 42.1-.8 4.7-3.8 18.4 16.1 10.1s107.3-63.2 146.5-108.2c27-29.7 39.9-59.8 39.9-93.1z"/></svg></span>
+            <span>LINE</span>
+          </a>
+          <button class="page-share__button" type="button" data-share-copy aria-label="リンクをコピー">
+            <span class="page-share__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></span>
+            <span data-share-copy-label>リンクコピー</span>
+          </button>
+        </div>
+        <p class="page-share__status" data-share-status role="status" aria-live="polite"></p>
+      </section>
+    <aside class="owner" aria-label="運営者情報">
+      <p class="owner__heading"><span class="owner__heading-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240m-29.7 56C95.8 304 16 383.8 16 482.3c0 16.4 13.3 29.7 29.7 29.7h356.6c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3z"/></svg></span>運営者情報</p>
+      <div class="owner__card">
+        <img class="owner__avatar" src="../../../assets/owner.png" alt="" width="64" height="64" loading="lazy">
+        <div class="owner__body">
+          <p class="owner__name">ななな２</p>
+          <p class="owner__text">なななつとか呼ばれます。物性物理が好きな院生です。超伝導や情報統計力学に興味があります。</p>
+          <p class="owner__links">
+            <a class="owner__link" href="https://twitter.com/nanana_UTM1" target="_blank" rel="noopener"><span class="owner__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></span>X</a>
+            <a class="owner__link" href="https://note.com/john_doenote" target="_blank" rel="noopener"><span class="owner__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 .279c4.623 0 10.953-.235 15.498-.117 6.099.156 8.39 2.813 8.468 9.374.077 3.71 0 14.335 0 14.335h-6.598c0-9.296.04-10.83 0-13.759-.078-2.578-.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z"/></svg></span>note</a>
+          </p>
+        </div>
+      </div>
+    </aside>
+  
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+<div class="site-footer">
+  <div class="site-footer__brand">
+    <img src="../../../assets/logo.svg" alt="" class="site-footer__logo" width="52" height="52">
+    <div>
+      <p class="site-footer__name">Practice Physics</p>
+      <p class="site-footer__by">運営：ななな２</p>
+    </div>
+  </div>
+  <nav class="site-footer__col" aria-label="分野">
+    <p class="site-footer__head">分野</p>
+    <ul>
+      
+        <li><a href="../../../01mechanics/">力学</a></li>
+      
+        <li><a href="../../../02electromagnetism/">電磁気学</a></li>
+      
+        <li><a href="../../../03thermodynamics/">熱力学</a></li>
+      
+        <li><a href="../../">量子力学</a></li>
+      
+        <li><a href="../../../05statistical_mechanics/">統計力学</a></li>
+      
+        <li><a href="../../../06solid_state/">物性物理学</a></li>
+      
+        <li><a href="../../../physmath/">物理数学</a></li>
+      
+    </ul>
+  </nav>
+  <nav class="site-footer__col" aria-label="探す">
+    <p class="site-footer__head">探す</p>
+    <ul>
+      <li><a href="../../../tags/">問題を探す</a></li>
+      <li><a href="../../../books/">参考文献一覧</a></li>
+      <li><a href="../../../exam/">問題を印刷する</a></li>
+    </ul>
+  </nav>
+  <nav class="site-footer__col" aria-label="このサイト">
+    <p class="site-footer__head">このサイト</p>
+    <ul>
+      <li><a href="../../../privacy/">プライバシーポリシー</a></li>
+      <li><a href="../../../terms/">このサイトの利用について</a></li>
+    </ul>
+  </nav>
+  <p class="site-footer__bottom">
+    © 2026 ななな２
+    
+      <span aria-hidden="true">・</span>Made with <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">Material for MkDocs</a>
+    
+  </p>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.top"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js?v=20261128b"></script>
+      
+        <script src="../../../javascripts/problem-filter.js?v=20261205a"></script>
+      
+        <script src="../../../javascripts/share.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/tabs.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/site-search.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/answers.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/copy-markdown.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/exam.js?v=20261129h"></script>
+      
+        <script src="../../../javascripts/home-motion.js?v=20261122a"></script>
+      
+        <script src="../../../javascripts/textbook-widgets.js?v=20261205c"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
