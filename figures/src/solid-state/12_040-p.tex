@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Mass profile m(x) = m0 tanh(x/lambda) crossing zero at x=0
+  \draw[->, line width=0.65pt] (-2.9,0) -- (2.9,0) node[right, font=\small] {$x$};
+  \draw[->, line width=0.65pt] (0,-1.55) -- (0,1.55) node[above, font=\small] {$m(x)$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  \draw[dashed, black!50, line width=0.55pt] (-2.7, 1.1) -- (2.7, 1.1);
+  \draw[dashed, black!50, line width=0.55pt] (-2.7,-1.1) -- (2.7,-1.1);
+  \node[left, font=\footnotesize] at (-0.05, 1.1) {$+m_0$};
+  \node[right, font=\footnotesize] at (0.05,-1.1) {$-m_0$};
+
+  \draw[line width=1.15pt, smooth, samples=100, domain=-2.7:2.7]
+    plot (\x, {1.1*tanh(1.5*\x)});
+
+  \node[above, font=\footnotesize] at (-1.85, 0.1) {$m(x)<0$};
+  \node[below, font=\footnotesize] at (1.85, -0.1) {$m(x)>0$};
+\end{tikzpicture}
+\end{document}

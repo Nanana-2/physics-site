@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Landau levels E_n(X) bending upward at edges x=0 and x=Lx, crossing E_F
+  \draw[->, line width=0.65pt] (-0.2, 0) -- (5.5, 0) node[right, font=\small] {$x$};
+  \draw[->, line width=0.65pt] (0, 0) -- (0, 3.25) node[above, font=\small] {$E$};
+
+  % Left and right walls
+  \draw[dashed, black!50, line width=0.55pt] (0.5, 0) -- (0.5, 3.0);
+  \draw[dashed, black!50, line width=0.55pt] (4.7, 0) -- (4.7, 3.0);
+  \node[below, font=\footnotesize] at (0.5, -0.04) {$0$};
+  \node[below, font=\footnotesize] at (4.7, -0.04) {$L_x$};
+
+  % Fermi energy E_F
+  \draw[dashed, black!70, line width=0.85pt] (0.2, 2.05) -- (5.2, 2.05) node[right, font=\small] {$E_{\mathrm{F}}$};
+
+  % Landau levels n = 0, 1, 2
+  \foreach \n/\Eb in {0/0.65, 1/1.45, 2/2.25} {
+    \draw[line width=1.1pt, smooth, samples=80, domain=0.58:4.62]
+      plot (\x, {\Eb + 0.55*exp(-3.4*(\x-0.58)) + 0.55*exp(-3.4*(4.62-\x))});
+    \node[font=\footnotesize] at (2.6, \Eb-0.2) {$n=\n$};
+  }
+
+  % Crossing markers for n=0,1 at both edges and chiral direction indicators
+  \fill (0.71, 2.05) circle (2.0pt);
+  \fill (0.98, 2.05) circle (2.0pt);
+  \fill (4.22, 2.05) circle (2.0pt);
+  \fill (4.49, 2.05) circle (2.0pt);
+
+  \node[above, font=\footnotesize] at (0.85, 2.55) {$v_y<0$};
+  \node[above, font=\footnotesize] at (4.35, 2.55) {$v_y>0$};
+\end{tikzpicture}
+\end{document}

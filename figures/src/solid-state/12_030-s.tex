@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Probability amplitude |a_n|^2 decaying exponentially from n=1 (v/w = 0.6 -> (v/w)^2 = 0.36)
+  \draw[->, line width=0.65pt] (0,0) -- (5.6,0) node[right, font=\small] {$n$};
+  \draw[->, line width=0.65pt] (0,0) -- (0,3.1) node[above, font=\small] {$|a_n|^2,\,|b_n|^2$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$0$};
+
+  % Exponential envelope: A0 = 2.6, r = 0.36 -> 2.6 * exp(-1.02165*(n-1))
+  \draw[dashed, black!55, line width=0.8pt, smooth, samples=60, domain=1:6]
+    plot ({0.82*\x}, {2.6*0.36^(\x-1)});
+
+  \foreach \n in {1,2,3,4,5,6} {
+    \pgfmathsetmacro\amp{2.6*(0.36)^(\n-1)}
+    \draw[line width=1.4pt] ({0.82*\n}, 0) -- ({0.82*\n}, \amp);
+    \fill ({0.82*\n}, \amp) circle (2.2pt);
+    % b_n = 0 at half-integer positions
+    \draw[black!70, fill=white, line width=0.7pt] ({0.82*\n+0.36}, 0) circle (2.0pt);
+    \node[below, font=\footnotesize] at ({0.82*\n}, -0.05) {$\n$};
+  }
+  \node[right, font=\footnotesize] at (1.55, 2.25) {$|a_n|^2 \propto e^{-2(n-1)a/\xi}$};
+  \node[above right, font=\footnotesize] at (2.8, 0.35) {$b_n=0$};
+\end{tikzpicture}
+\end{document}
