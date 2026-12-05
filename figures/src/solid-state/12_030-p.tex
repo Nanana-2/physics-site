@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  \tikzset{
+    siteA/.style={circle, fill=black, inner sep=0pt, minimum size=6.5pt},
+    siteB/.style={circle, draw=black, fill=white, line width=0.85pt, inner sep=0pt, minimum size=6.5pt}
+  }
+  % Left boundary barrier
+  \draw[line width=0.9pt, black!60] (-0.55,-0.5) -- (-0.55,0.6);
+  \foreach \y in {-0.4,-0.2,...,0.4} {
+    \draw[line width=0.45pt, black!45] (-0.55,\y) -- (-0.75,\y-0.15);
+  }
+
+  \foreach \n in {1,2,3} {
+    \pgfmathsetmacro\xa{2.1*(\n-1)}
+    \pgfmathsetmacro\xb{2.1*(\n-1)+0.85}
+    \draw[line width=1.7pt] (\xa,0) -- (\xb,0);
+    \ifnum\n<3
+      \draw[line width=0.65pt] (\xb,0) -- (\xa+2.1,0);
+    \fi
+    \node[siteA] at (\xa,0) {};
+    \node[siteB] at (\xb,0) {};
+    \node[above, font=\footnotesize] at (\xa,0.14) {$\mathrm{A}_{\n}$};
+    \node[above, font=\footnotesize] at (\xb,0.14) {$\mathrm{B}_{\n}$};
+  }
+  \draw[line width=0.65pt, dashed] (5.05,0) -- (6.0,0);
+  \node[below, font=\footnotesize] at (0.425,-0.12) {$v$};
+  \node[below, font=\footnotesize] at (1.475,-0.12) {$w$};
+  \draw[<->, line width=0.6pt] (0,-0.62) -- (2.1,-0.62) node[midway, below, font=\footnotesize] {$a$};
+\end{tikzpicture}
+\end{document}

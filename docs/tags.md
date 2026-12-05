@@ -11,7 +11,7 @@ hide:
 <div class="finder" data-index-url="../problem-index.json">
   <label class="finder__search">
     <span class="finder__glass" aria-hidden="true"></span>
-    <input type="search" data-finder-keyword placeholder="問題名・問題文から検索（例：角運動量，分配関数）" autocomplete="off" aria-label="キーワード">
+    <input type="search" data-finder-keyword placeholder="例：角運動量，分配関数" autocomplete="off" aria-label="キーワード">
   </label>
 
   <div class="finder__subjects" data-finder-subjects role="group" aria-label="分野">
@@ -39,9 +39,9 @@ hide:
       <button type="button" class="finder__level" data-level="標準" aria-label="標準">★★</button>
       <button type="button" class="finder__level" data-level="発展" aria-label="発展">★★★</button>
     </span>
-    <span class="finder__count" data-finder-count aria-live="polite">読み込み中…</span>
   </div>
 
+  <p class="finder__count" data-finder-count aria-live="polite">読み込み中…</p>
   <div data-finder-results></div>
   <noscript>この検索を使うには，ブラウザのJavaScriptを有効にしてください。</noscript>
 </div>

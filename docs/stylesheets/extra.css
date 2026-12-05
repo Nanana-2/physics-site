@@ -610,6 +610,16 @@ body, input {
 .md-typeset .finder__subject:hover::after,
 .md-typeset .finder__subject.is-on::after { transform: scaleX(1); }
 .md-typeset .finder__subject.is-on { color: var(--md-typeset-color); font-weight: 500; }
+/* 分野の文字の左端を検索窓・見出しの左端にそろえる（左右の余白をなくし，間隔は gap で取る） */
+.md-typeset .finder__subjects { column-gap: 1.1rem; }
+.md-typeset .finder__subject { padding-left: 0; padding-right: 0; }
+.md-typeset .finder__subject::after { left: 0; right: 0; }
+/* スマホ：分野は1行に並べて横に送る（最初の画面を分野のボタンで埋めない） */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .finder__subjects { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .md-typeset .finder__subjects::-webkit-scrollbar { display: none; }
+  .md-typeset .finder__subject { flex: none; white-space: nowrap; }
+}
 
 /* 検索窓の虫眼鏡（SVG をマスクにして文字色で塗る） */
 .md-typeset .finder__glass {
@@ -628,10 +638,12 @@ body, input {
   justify-content: space-between;
   align-items: center;
   margin: .9rem 0 1.4rem;
-  font-size: var(--fs-70);
-  color: var(--md-default-fg-color--light);
+  font-size: var(--fs-74);
+  color: var(--md-typeset-color);
 }
 .md-typeset .finder__levels { display: inline-flex; align-items: center; gap: .35rem; }
+/* 問題数：難易度の行から外し，一覧のすぐ上に置く */
+.md-typeset .finder__count { display: block; margin: 0 0 .4rem; font-size: var(--fs-74); color: var(--md-typeset-color); }
 .md-typeset .finder__label { margin-right: .3rem; }
 .md-typeset .finder__level {
   min-width: 2.6rem;
@@ -684,9 +696,18 @@ body, input {
 .md-typeset .toc-index { margin: .6em 0 1.6em; padding: .3rem 0; border-top: 1px solid #e3e3e3; border-bottom: 1px solid #e3e3e3; }
 .md-typeset a.toc-index__link { display: flex; gap: .6rem; padding: .4rem .2rem; border: none; color: var(--md-typeset-color); font-size: var(--fs-80); line-height: 1.5; }
 .md-typeset a.toc-index__link:hover { color: var(--md-accent-fg-color); }
-.md-typeset .toc-index__no { flex: none; width: 2.8em; color: var(--site-navy); }
+.md-typeset .toc-index__no { flex: none; width: 1.8em; color: var(--site-navy); }
 [data-md-color-scheme="slate"] .md-typeset .toc-index { border-color: rgba(255, 255, 255, .1); }
 [data-md-color-scheme="slate"] .md-typeset .toc-index__no { color: #d2d2d2; }
+/* 分野別の問題一覧の目次：見出し「目次」の下に，薄い灰色の箱（参考文献一覧のボタンと同じ下地）で置く。PC では2列にし，上から下へ流す */
+.md-typeset .toc-chapter--index .toc-index { margin: 0; padding: .6rem 1rem; border: none; background: #f6f6f6; }
+[data-md-color-scheme="slate"] .md-typeset .toc-chapter--index .toc-index { background: rgba(255, 255, 255, .035); }
+@media (min-width: 1100px) {
+  .md-typeset .toc-chapter--index .toc-index {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--toc-rows), auto); grid-auto-flow: column;
+    column-gap: 2rem; padding: .8rem 1.2rem;
+  }
+}
 
 .md-typeset a.toc-row {
   display: grid;
@@ -826,7 +847,10 @@ body, input {
   background-size: 0 100%;
   transition: background-size .45s cubic-bezier(.25, .8, .25, 1), color .3s;
 }
-.site-footer ul a:is(:hover, :focus-visible, :active) { background-size: 100% 100%; color: #fff; }
+.site-footer ul a:is(:hover, :focus-visible, :active) { background-size: 100% 100%; color: #fff; border-bottom: none; }
+/* 塗りは黄色にし，文字の長さによらず列の幅いっぱいに塗る（サイドバーと同じ形） */
+.site-footer ul a { display: flex; width: calc(100% + .9rem); box-sizing: border-box; background-image: linear-gradient(var(--site-star), var(--site-star)); }
+html .md-footer-meta .site-footer ul a:is(:hover, :focus-visible, :active) { color: #1f1f1f; }
 .site-footer__bottom {
   grid-column: 1 / -1;
   margin-top: 1rem !important;
@@ -923,7 +947,7 @@ body, input {
 .md-typeset mjx-container[display="true"] mjx-mtable mjx-mtd { padding-top: .3em !important; padding-bottom: .3em !important; }
 
 /* 左右のサイドバーを出さないページ（問題を探す など）は，本文を中央に置く */
-.md-sidebar--primary[hidden] ~ .md-content > .md-content__inner { margin-left: auto; margin-right: auto; }
+@media screen and (min-width: 60em) { .md-sidebar--primary[hidden] ~ .md-content > .md-content__inner { margin-left: auto; margin-right: auto; } }
 
 /* ==========================================
    ヘッダーの検索（javascripts/site-search.js）。スマホは虫眼鏡から「問題を探す」へ
@@ -1465,27 +1489,41 @@ html { scroll-behavior: smooth; }
   background-image: var(--site-stripe);
   font-size: var(--fs-74);
 }
-.md-typeset .home-news > ul { margin: 0; padding: 0; list-style: none; }
-.md-typeset .home-news > ul > li { position: relative; margin: 0; padding: 0 0 1.1em 1.4rem; }
-.md-typeset .home-news > ul > li::before {
+.md-typeset :is(.home-news, .home-news__more) > ul { margin: 0; padding: 0; list-style: none; }
+.md-typeset :is(.home-news, .home-news__more) > ul > li { position: relative; margin: 0; padding: 0 0 1.1em 1.4rem; }
+.md-typeset :is(.home-news, .home-news__more) > ul > li::before {
   content: ""; position: absolute; left: .18rem; top: .42em;
   width: .5rem; height: .5rem; border-radius: 50%;
   background: var(--site-navy); box-shadow: 0 0 0 3px #f6f6f6;
 }
-.md-typeset .home-news > ul > li::after {
+.md-typeset :is(.home-news, .home-news__more) > ul > li::after {
   content: ""; position: absolute; left: .42rem; top: 1.1em; bottom: -.3em;
   width: 1px; background: #dcdcdc;
 }
-.md-typeset .home-news > ul > li:last-child::after { display: none; }
-.md-typeset .home-news > ul > li > p { margin: 0; }
-.md-typeset .home-news > ul > li strong { display: block; margin-bottom: .15em; font-weight: 600; letter-spacing: .04em; color: var(--site-navy); font-variant-numeric: tabular-nums; }
+.md-typeset :is(.home-news, .home-news__more) > ul > li:last-child::after { display: none; }
+.md-typeset :is(.home-news, .home-news__more) > ul > li > p { margin: 0; }
+.md-typeset :is(.home-news, .home-news__more) > ul > li strong { display: block; margin-bottom: .15em; font-weight: 600; letter-spacing: .04em; color: var(--site-navy); font-variant-numeric: tabular-nums; }
 .md-typeset .home-news ul ul { margin: .45em 0 0; padding: 0; list-style: none; color: var(--md-default-fg-color--light); }
 .md-typeset .home-news ul ul li { position: relative; margin: .2em 0; padding-left: .9em; }
 .md-typeset .home-news ul ul li::before { content: ""; position: absolute; left: 0; top: .8em; width: .35em; height: 1px; background: currentColor; opacity: .6; }
 [data-md-color-scheme="slate"] .md-typeset .home-news { background-color: rgba(255, 255, 255, .035); }
-[data-md-color-scheme="slate"] .md-typeset .home-news > ul > li::before { background: #9f9f9f; box-shadow: 0 0 0 3px #292929; }
-[data-md-color-scheme="slate"] .md-typeset .home-news > ul > li::after { background: rgba(255, 255, 255, .12); }
-[data-md-color-scheme="slate"] .md-typeset .home-news > ul > li strong { color: #d2d2d2; }
+[data-md-color-scheme="slate"] .md-typeset :is(.home-news, .home-news__more) > ul > li::before { background: #9f9f9f; box-shadow: 0 0 0 3px #292929; }
+[data-md-color-scheme="slate"] .md-typeset :is(.home-news, .home-news__more) > ul > li::after { background: rgba(255, 255, 255, .12); }
+[data-md-color-scheme="slate"] .md-typeset :is(.home-news, .home-news__more) > ul > li strong { color: #d2d2d2; }
+/* 更新履歴：最新の1回分より前は畳む。文字の大きさは本文のまま，色だけ薄くする */
+.md-typeset details.home-news__more { margin: 0 0 1em; padding: 0; border: 0; background: none; box-shadow: none; font-size: inherit; overflow: visible; }
+.md-typeset details.home-news__more > summary {
+  display: inline-flex; align-items: center; gap: .4em; margin: 0 0 1em 1.4rem; padding: 0; min-height: 0;
+  border: 0; background: none; color: var(--md-default-fg-color--light); font-weight: 400; cursor: pointer; list-style: none;
+}
+.md-typeset details.home-news__more > summary::-webkit-details-marker { display: none; }
+.md-typeset details.home-news__more > summary::before { display: none; }
+.md-typeset details.home-news__more > summary::after {
+  content: ""; position: static; width: .45em; height: .45em; margin-top: -.2em; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  background: none; -webkit-mask: none; mask: none; transform: rotate(45deg); transition: transform .2s;
+}
+.md-typeset details.home-news__more[open] > summary::after { margin-top: .25em; transform: rotate(-135deg); }
+.md-typeset details.home-news__more > summary:hover { color: var(--md-default-fg-color); }
 
 
 /* パンくず */
@@ -1850,6 +1888,19 @@ html { scroll-behavior: smooth; }
   .md-typeset .exam-builder > :not(.toc-chapter) { margin-left: 17rem; }
   /* 印刷の設定の欄と，その下のボタンの間を空ける（section の :last-of-type は効かなかった） */
   .md-typeset .exam-builder > .exam-builder__actions { margin-top: 2.4rem; }
+  /* 「選んだ問題」は「問題を選ぶ」の見出しの下（左の列）に置き，スクロールしても見えるようにする */
+  .md-typeset .toc.exam-builder { display: grid; grid-template-columns: 14rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 3rem; align-items: start; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(1) { display: contents; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(1) > h2.toc-chapter__head { grid-column: 1; grid-row: 1; position: static; margin-top: 1.6rem; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(1) > .toc-chapter__body { grid-column: 2; grid-row: 1 / span 2; margin-top: 1.6rem; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(2) { display: block; grid-column: 1; grid-row: 2; position: sticky; top: 7rem; margin: 2rem 0 0; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(2) > h2.toc-chapter__head { position: static; margin: 0 0 .8rem; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(2) [data-exam-chosen] .exam-builder__row { grid-template-columns: 1.1rem minmax(0, 1fr) auto; gap: .35rem; padding-left: 0; padding-right: 0; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(2) .exam-builder__meta { display: none; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(2) .exam-builder__ops { gap: .15rem; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(2) .exam-builder__ops button { width: 1.4rem; height: 1.4rem; }
+  .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(n+3) { grid-column: 1 / -1; grid-row: 3; }
+  .md-typeset .toc.exam-builder > :not(.toc-chapter) { grid-column: 2; margin-left: 0; }
 }
 @media screen and (max-width: 30em) {
   /* スマホでは項目名を上に置き，選択肢を横いっぱいに3つ並べる */
@@ -1935,7 +1986,10 @@ html { scroll-behavior: smooth; }
   .home-motion .md-content__inner { max-width: none; margin-left: 0; margin-right: 0; padding-left: .7rem; padding-right: .7rem; }
   .md-typeset .home-sec { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 3rem; align-items: start; margin-top: 4.5rem; }
   .md-typeset .home-sec:first-child { margin-top: 2rem; }
-  .md-typeset .home-sec > h2.home-head { position: sticky; top: 8.5rem; margin: 0; }
+  .md-typeset .home-sec > h2.home-head, .md-typeset .home-sec:first-child > h2.home-head { position: sticky; top: 8.5rem; margin: 0; }
+  /* 見出しの上端と本文の1行目の上端をそろえる（本文の欄の上の余白を消す） */
+  .home-motion .md-typeset .home-promise { padding-top: 0; }
+  .md-typeset :is(.home-sec__body, .home-promise) > p:first-child { margin-top: 0; }
   /* 運営者情報も，見出しを左，中身を右に並べる */
   .home-motion .md-typeset .owner { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
   .home-motion .md-typeset .owner__heading { margin: 0; }
@@ -2023,10 +2077,10 @@ html { scroll-behavior: smooth; }
 .md-typeset .chapter-list__num { flex: none; min-width: 2.2em; color: var(--site-navy); }
 .md-typeset .page-nav + .chapter-list { border-top: none; }
 .md-typeset .chapter-list + .related { margin-top: 0; }
-.md-typeset .page-nav + .related { margin-top: 0; }
+.md-typeset .page-nav + .related { margin-top: 0; border-top: 0; }
 [data-md-color-scheme="slate"] .md-typeset .chapter-list { border-color: rgba(255, 255, 255, .1); }
 [data-md-color-scheme="slate"] .md-typeset .chapter-list__num { color: #d2d2d2; }
-@media screen and (min-width: 60em) { .md-typeset .chapter-list { display: none; } .md-typeset .chapter-list + .related { margin-top: 0; } }
+@media screen and (min-width: 60em) { .md-typeset .chapter-list { display: none; } .md-typeset .chapter-list + .related { margin-top: 0; border-top: 0; } }
 
 /* スマホ：一覧へのボタンに分野の名前も書く。PC とタブレットでは「一覧へ」だけ */
 .md-typeset .page-nav__subject { display: none; }
@@ -2143,6 +2197,14 @@ html { scroll-behavior: smooth; }
   /* 長い章の題名は，語の途中で折り返さず，文節の切れ目で折り返す（対応していないブラウザでは今までどおり） */
   .md-typeset .toc > .toc-chapter .toc-chapter__title { word-break: auto-phrase; }
   .md-typeset .toc-chapter__body > :first-child { margin-top: 0; }
+  /* 問題を探す：分野の一覧ページと同じく，本文を 61rem まで広げ，検索の欄と問題数は右の列，結果の見出しは左の列に置く */
+  .md-main .md-content__inner:has(.finder) { max-width: none; margin-left: 0 !important; margin-right: 0 !important; padding-left: .7rem; padding-right: .7rem; }
+  /* 検索の欄も2列：検索窓を左の列，分野・難易度・問題数を右の列に置く。結果は下に2列で続く */
+  .md-typeset .finder { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .md-typeset .finder > .finder__search { grid-column: 1; grid-row: 1 / span 3; }
+  .md-typeset .finder > :is(.finder__subjects, .finder__bar, .finder__count) { grid-column: 2; }
+  .md-typeset .finder > .finder__subjects { margin-top: 0; }
+  .md-typeset .finder > [data-finder-results] { grid-column: 1 / -1; }
 }
 
 /* トップの見出し：ヘッダーと同じ題名の画像を大きく置く。P の矢印が少し左に出るので，PC では P の縦線を説明の文章の左端にそろえる */

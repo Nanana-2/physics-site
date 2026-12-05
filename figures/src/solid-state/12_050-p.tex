@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % 2D square lattice Brillouin zone [-pi, pi]^2 with 4 Dirac/TRIM points
+  \def\L{1.5}
+  \fill[black!5] (-\L,-\L) rectangle (\L,\L);
+  \draw[dashed, black!55, line width=0.7pt] (-\L,-\L) rectangle (\L,\L);
+
+  \draw[->, line width=0.6pt] (-2.05,0) -- (2.25,0) node[right, font=\small] {$k_x$};
+  \draw[->, line width=0.6pt] (0,-2.05) -- (0,2.25) node[above, font=\small] {$k_y$};
+
+  % High-symmetry points (0,0), (pi,0), (0,pi), (pi,pi)
+  \fill (0,0) circle (2.4pt);
+  \fill (\L,0) circle (2.4pt);
+  \fill (0,\L) circle (2.4pt);
+  \fill (\L,\L) circle (2.4pt);
+
+  \node[below right=-1pt, font=\footnotesize] at (0,0) {$(0,0)$};
+  \node[below right=-1pt, font=\footnotesize] at (\L,0) {$(\pi,0)$};
+  \node[above left=-1pt, font=\footnotesize] at (0,\L) {$(0,\pi)$};
+  \node[above right=-1pt, font=\footnotesize] at (\L,\L) {$(\pi,\pi)$};
+  \node[below left=-1pt, font=\footnotesize] at (-\L,0) {$-\pi$};
+  \node[below left=-1pt, font=\footnotesize] at (0,-\L) {$-\pi$};
+\end{tikzpicture}
+\end{document}

@@ -209,14 +209,26 @@
       }
 
       /* タブレットとスマホでは，メニューが画面の端から並ぶので，見出しの左端は本文の左端にそろえる。
-         本文と同じく幅 35rem の箱を中央に置き，内側に 1.5rem の余白をとる */
-      @media screen and (max-width: 76.234375em) {
+         本文と同じく幅 35rem の箱を中央に置き，内側に 1.5rem の余白をとる。
+         1100px 以上は本文が PC と同じ並べ方になるので，見出しも PC と同じくメニューの左端にそろえる */
+      @media screen and (max-width: 1099.98px) {
         .page-hero__inner {
           max-width: 35rem;
         }
 
         .page-hero__text {
           padding: 0 1.5rem;
+        }
+      }
+
+      /* 右に目次の欄があるページ（参考文献一覧）は，本文の箱が目次の欄（幅 12.1rem）を除いた幅の中央に寄る。見出しもその箱の左端にそろえる */
+      @media screen and (min-width: 60em) and (max-width: 1099.98px) {
+        body:has(.md-sidebar--secondary:not([hidden])) .page-hero__inner {
+          max-width: none;
+        }
+
+        body:has(.md-sidebar--secondary:not([hidden])) .page-hero__text {
+          padding-left: calc(max(0px, (100% - 12.1rem - 35rem) / 2) + 1.5rem);
         }
       }
 
@@ -339,7 +351,7 @@
       {% endif %}
       <nav class="page-links page-links--pair" aria-label="関連ページ">
         <a class="page-links__button page-links__button--print" href="{{ 'exam/' | url }}?subject={{ path_parts[0] }}">
-          <span class="page-links__label">問題用紙を<wbr>つくる</span>
+          <span class="page-links__label">問題を<wbr>印刷する</span>
           <span class="page-links__arrow" aria-hidden="true">→</span>
         </a>
         <a class="page-links__button page-links__button--books" href="{{ 'books/' | url }}">

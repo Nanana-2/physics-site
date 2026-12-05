@@ -58,17 +58,20 @@
       let html = "";
       let group = "";
       hits.forEach((p) => {
-        const key = `${p.subjectSlug}/${p.chapterSlug}`;
+        // 分野を1つに絞ったときは章ごと，すべての分野のときは分野ごとに見出しを立てる（見出しに2種類の文字を混ぜない）
+        const key = state.subject ? `${p.subjectSlug}/${p.chapterSlug}` : p.subjectSlug;
         if (key !== group) {
-          if (group) html += "</section>";
+          if (group) html += "</div></section>";
           group = key;
-          const subjectLabel = state.subject ? "" : `<span class="finder__subject-label">${escapeHtml(p.subject)}</span>`;
-          html += `<section class="toc-chapter"><h2 class="toc-chapter__head"><span class="toc-chapter__no">${p.chapterNumber}</span><span class="toc-chapter__title">${subjectLabel}${escapeHtml(p.chapterName)}</span></h2>`;
+          const head = state.subject
+            ? `<span class="toc-chapter__no">${p.chapterNumber}</span><span class="toc-chapter__title">${escapeHtml(p.chapterName)}</span>`
+            : `<span class="toc-chapter__title">${escapeHtml(p.subject)}</span>`;
+          html += `<section class="toc-chapter"><h2 class="toc-chapter__head">${head}</h2><div class="toc-chapter__body">`;
         }
         const href = new URL(`../${p.url}`, window.location.href).href;
         html += `<a class="toc-row finder__row" href="${escapeHtml(href)}"><span class="toc-row__num">${p.label}</span><span class="finder__text"><span class="toc-row__title">${escapeHtml(p.title)}</span>${snippet(p, words)}</span>${stars(LEVELS[p.difficulty] || 0)}</a>`;
       });
-      results.innerHTML = `${html}</section>`;
+      results.innerHTML = `<div class="toc">${html}</div></section></div>`;
     };
 
     const select = (group, selector, attribute, value) => {
@@ -110,6 +113,7 @@
         if (!button) return;
         state.subject = button.dataset.subject;
         select(subjects, "[data-subject]", "subject", state.subject);
+        button.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
         render();
       });
       levels.addEventListener("click", (event) => {

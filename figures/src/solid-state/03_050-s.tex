@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Comparison of allowed N/N_1 peak ratios for sc, bcc, fcc
+  % Scale X = 0.68 * (N / N_1), from 0.5 to 8.4 -> X in [0.34, 5.7]
+  \draw[->, line width=0.65pt] (0.2, 0) -- (6.0, 0) node[right, font=\small] {$N/N_1$};
+
+  \foreach \y/\lbl in {2.1/\mathrm{sc}, 1.3/\mathrm{bcc}, 0.5/\mathrm{fcc}} {
+    \draw[black!35, line width=0.55pt] (0.35, \y) -- (5.8, \y);
+    \node[left, font=\small] at (0.32, \y) {$\lbl$};
+  }
+
+  % sc: N/N1 = 1, 2, 3, 4, 5, 6, 8 (missing 7!)
+  \foreach \r in {1, 2, 3, 4, 5, 6, 8} {
+    \draw[line width=1.15pt] ({0.68*\r}, 2.1) -- ({0.68*\r}, 2.48);
+  }
+  % bcc: N/N1 = 1, 2, 3, 4, 5, 6, 7
+  \foreach \r in {1, 2, 3, 4, 5, 6, 7} {
+    \draw[line width=1.15pt] ({0.68*\r}, 1.3) -- ({0.68*\r}, 1.68);
+  }
+  % fcc: N/N1 = 1, 1.333, 2.667, 3.667, 4.0, 5.333, 6.333, 6.667, 8.0
+  \foreach \r in {1, 1.333, 2.667, 3.667, 4.0, 5.333, 6.333, 6.667, 8.0} {
+    \draw[line width=1.15pt] ({0.68*\r}, 0.5) -- ({0.68*\r}, 0.88);
+  }
+
+  % X-axis ticks 1, 2, 3, 4, 7, 8
+  \foreach \x in {1, 2, 3, 4, 7, 8} {
+    \draw[line width=0.5pt] ({0.68*\x}, -0.06) -- ({0.68*\x}, 0.06);
+    \node[below, font=\footnotesize] at ({0.68*\x}, -0.06) {$\x$};
+  }
+\end{tikzpicture}
+\end{document}
