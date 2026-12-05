@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Fixed frame (i, j)
+  \draw[->, line width=0.4pt] (-1.8, 0) -- (3.0, 0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0, -0.5) -- (0, 2.9) node[above] {$y$};
+  \node[below left=-1pt] at (0, 0) {$O$};
+
+  % Fixed unit vectors i, j
+  \draw[->, line width=0.8pt, black!55] (0, 0) -- (1.4, 0) node[below, font=\small] {$\boldsymbol{i}$};
+  \draw[->, line width=0.8pt, black!55] (0, 0) -- (0, 1.4) node[left, font=\small] {$\boldsymbol{j}$};
+
+  % Rotating basis at theta = 32 deg, length L = 2.0
+  \pgfmathsetmacro{\th}{32}
+  \pgfmathsetmacro{\rad}{2.0}
+  \draw[->, line width=0.95pt] (0, 0) -- ({\rad*cos(\th)}, {\rad*sin(\th)}) node[right, font=\small] {$\boldsymbol{e}'_1$};
+  \draw[->, line width=0.95pt] (0, 0) -- ({-\rad*sin(\th)}, {\rad*cos(\th)}) node[above left, font=\small] {$\boldsymbol{e}'_2$};
+
+  % Rotated slightly at t + dt (theta + 14 deg)
+  \pgfmathsetmacro{\thd}{\th + 14}
+  \draw[->, dashed, line width=0.65pt, black!65] (0, 0) -- ({\rad*cos(\thd)}, {\rad*sin(\thd)});
+  \draw[->, line width=0.8pt] ({\rad*cos(\th)}, {\rad*sin(\th)}) -- ({\rad*cos(\thd)}, {\rad*sin(\thd)});
+  \node[above right=-1pt, font=\footnotesize] at ({\rad*cos(\thd)}, {\rad*sin(\thd)}) {$\mathrm{d}\boldsymbol{e}'_1 = (\boldsymbol{\omega}\times\boldsymbol{e}'_1)\,\mathrm{d}t$};
+
+  % Angle arcs
+  \draw[line width=0.5pt] (0.75, 0) arc (0:\th:0.75);
+  \node[font=\footnotesize] at (0.98, 0.25) {$\omega t$};
+
+  % Rotation direction omega (CCW)
+  \draw[->, line width=0.6pt] ({0.45*cos(45)+0.35}, {0.45*sin(45)+1.95}) arc (45:140:0.45);
+  \node[right, font=\small] at (0.72, 2.30) {$\boldsymbol{\omega}$};
+\end{tikzpicture}
+\end{document}

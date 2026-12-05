@@ -2227,3 +2227,151 @@ html { scroll-behavior: smooth; }
 @media screen and (min-width: 76.25em) {
   .md-header__topic:first-child .md-ellipsis { margin-left: -.2rem; }
 }
+
+/* ==========================================
+   教科書ページ（叩き台）：既存の枠・線・色味にそろえて静かに組む
+   ========================================== */
+.md-typeset h1.textbook-title { padding-left: 0; }
+.md-typeset h1.textbook-title::before,
+.md-typeset h1.textbook-title::after { display: none; }
+
+.toc-row__num--textbook,
+.side-chapter__num--textbook,
+.chapter-list__num--textbook {
+  display: inline-block;
+  padding: .05em .45em;
+  background: rgba(31, 31, 31, .08);
+  color: var(--site-navy);
+  font-size: .85em;
+  font-weight: 500;
+  line-height: 1.4;
+}
+[data-md-color-scheme="slate"] :is(.toc-row__num--textbook, .side-chapter__num--textbook, .chapter-list__num--textbook) {
+  background: rgba(255, 255, 255, .12);
+  color: #e3e3e3;
+}
+.md-typeset a.toc-row--textbook { border-bottom-color: var(--site-navy); }
+[data-md-color-scheme="slate"] .md-typeset a.toc-row--textbook { border-bottom-color: rgba(255, 255, 255, .28); }
+
+.md-typeset .related--prereq {
+  margin: 1.4rem 0 2rem;
+  border-bottom: 1px solid #e3e3e3;
+}
+[data-md-color-scheme="slate"] .md-typeset .related--prereq {
+  border-bottom-color: rgba(255, 255, 255, .1);
+}
+
+.md-typeset .textbook-roadmap {
+  margin: 1.4rem 0 1.8rem;
+}
+.md-typeset .textbook-roadmap::before {
+  content: attr(data-label);
+  display: block;
+  margin: 0 0 .35rem;
+  color: var(--site-navy);
+  font-size: var(--fs-70);
+  font-weight: 700;
+  letter-spacing: .1em;
+  background: linear-gradient(#e3e3e3, #e3e3e3) right center / calc(100% - 6.6em) 1px no-repeat;
+}
+[data-md-color-scheme="slate"] .md-typeset .textbook-roadmap::before {
+  color: #d2d2d2;
+  background-image: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1));
+}
+
+/* 重要事項のまとめ箱（tcolorbox 相当：見た目はいったんサイト標準にそろえた仮組み） */
+.md-typeset .tb-box {
+  margin: 1.4rem 0 1.6rem;
+  border-left: 3px solid var(--site-navy);
+  background: #f6f6f6;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-box {
+  border-left-color: #6f6f6f;
+  background: rgba(255, 255, 255, .035);
+}
+.md-typeset .tb-box__title {
+  margin: 0;
+  padding: .45rem .95rem .35rem;
+  border-bottom: 1px solid rgba(0, 0, 0, .07);
+  color: var(--site-navy);
+  font-size: var(--fs-74);
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-box__title {
+  border-bottom-color: rgba(255, 255, 255, .08);
+  color: #e3e3e3;
+}
+.md-typeset .tb-box__body {
+  padding: .55rem .95rem .7rem;
+}
+.md-typeset .tb-box__body > :first-child { margin-top: 0; }
+.md-typeset .tb-box__body > :last-child { margin-bottom: 0; }
+
+/* インタラクティブ図解（スライダー） */
+.md-typeset .tb-widget {
+  margin: 1.5rem 0 1.8rem;
+  padding: 1rem 1.1rem;
+  background: #f6f6f6;
+  border-top: 2px solid var(--site-navy);
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-widget {
+  background: rgba(255, 255, 255, .035);
+  border-top-color: #4b4b4b;
+}
+.md-typeset .tb-widget__title {
+  margin: 0 0 .6rem;
+  font-size: var(--fs-76);
+  font-weight: 500;
+  color: var(--md-typeset-color);
+}
+.md-typeset .tb-widget__stage {
+  display: flex;
+  justify-content: center;
+  margin: .3rem 0 .7rem;
+}
+.md-typeset .tb-widget__stage svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+}
+.md-typeset .tb-widget__controls {
+  display: grid;
+  gap: .45rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset .tb-widget__row {
+  display: grid;
+  grid-template-columns: 7.2rem 1fr 4.4rem;
+  align-items: center;
+  gap: .6rem;
+  font-size: var(--fs-70);
+}
+.md-typeset .tb-widget__row input[type="range"] {
+  width: 100%;
+  accent-color: var(--site-navy);
+  cursor: pointer;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-widget__row input[type="range"] {
+  accent-color: var(--site-star);
+}
+.md-typeset .tb-widget__val {
+  text-align: right;
+  font-family: var(--md-code-font), monospace;
+  font-size: var(--fs-68);
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .tb-widget__caption {
+  margin: .55rem 0 0;
+  font-size: var(--fs-68);
+  color: var(--md-default-fg-color--light);
+  line-height: 1.55;
+}
+@media screen and (max-width: 45em) {
+  .md-typeset .tb-widget__row {
+    grid-template-columns: 6rem 1fr 4rem;
+  }
+}
+

@@ -1,0 +1,54 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % --- Left: Plane pendulum (l, m, theta) ---
+  \draw[line width=0.8pt] (0.3, 2.55) -- (2.1, 2.55);
+  \coordinate (O1) at (1.2, 2.55);
+  \fill (O1) circle (1.5pt) node[above=1pt, font=\footnotesize] {$O$};
+  \draw[dashed, line width=0.45pt, black!60] (O1) -- (1.2, 0.65);
+
+  \pgfmathsetmacro{\th}{28}
+  \pgfmathsetmacro{\ll}{1.70}
+  \pgfmathsetmacro{\px}{1.2 + \ll*sin(\th)}
+  \pgfmathsetmacro{\py}{2.55 - \ll*cos(\th)}
+
+  \draw[line width=0.9pt] (O1) -- (\px, \py);
+  \node[above right=-2pt, font=\footnotesize] at ({0.5*(1.2+\px)}, {0.5*(2.55+\py)}) {$l$};
+  \filldraw[fill=black!15, draw=black] (\px, \py) circle (0.14);
+  \node[right=2pt, font=\footnotesize] at (\px, \py) {$m$};
+
+  \draw[line width=0.5pt] (1.2, 1.85) arc (-90:{-90+\th}:0.70);
+  \node[below, font=\footnotesize] at (1.39, 1.84) {$\theta$};
+
+  % --- Right: Double pendulum (theta1, theta2) ---
+  \draw[line width=0.8pt] (3.1, 2.55) -- (5.2, 2.55);
+  \coordinate (O2) at (4.0, 2.55);
+  \fill (O2) circle (1.5pt);
+  \draw[dashed, line width=0.45pt, black!60] (O2) -- (4.0, 1.25);
+
+  \pgfmathsetmacro{\tha}{22}
+  \pgfmathsetmacro{\thb}{38}
+  \pgfmathsetmacro{\la}{1.15}
+  \pgfmathsetmacro{\lb}{1.15}
+  \pgfmathsetmacro{\xa}{4.0 + \la*sin(\tha)}
+  \pgfmathsetmacro{\ya}{2.55 - \la*cos(\tha)}
+  \pgfmathsetmacro{\xb}{\xa + \lb*sin(\thb)}
+  \pgfmathsetmacro{\yb}{\ya - \lb*cos(\thb)}
+
+  \draw[line width=0.9pt] (O2) -- (\xa, \ya);
+  \draw[dashed, line width=0.45pt, black!60] (\xa, \ya) -- (\xa, {\ya - 0.85});
+  \draw[line width=0.9pt] (\xa, \ya) -- (\xb, \yb);
+
+  \filldraw[fill=black!15, draw=black] (\xa, \ya) circle (0.12);
+  \filldraw[fill=black!15, draw=black] (\xb, \yb) circle (0.12);
+  \node[right=2pt, font=\footnotesize] at (\xa, \ya) {$m$};
+  \node[right=2pt, font=\footnotesize] at (\xb, \yb) {$m$};
+
+  \draw[line width=0.5pt] (4.0, 1.85) arc (-90:{-90+\tha}:0.70);
+  \node[below, font=\footnotesize] at (4.18, 1.83) {$\theta_1$};
+  \draw[line width=0.5pt] (\xa, {\ya - 0.52}) arc (-90:{-90+\thb}:0.52);
+  \node[below, font=\footnotesize] at ({\xa + 0.19}, {\ya - 0.50}) {$\theta_2$};
+\end{tikzpicture}
+\end{document}

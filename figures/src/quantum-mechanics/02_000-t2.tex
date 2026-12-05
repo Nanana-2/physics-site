@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top: Schrodinger picture (state rotates, axis fixed)
+  \begin{scope}[yshift=3.1cm]
+    \draw[->, line width=0.4pt] (-0.3,0) -- (3.4,0) node[right] {$\hat{A}_{\mathrm{S}}$};
+    \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.2);
+    \node[below left=-1pt] at (0,0) {$O$};
+
+    \draw[->, black!45] (0,0) -- (2.2,0.75) node[right, text=black] {$|\psi_{\mathrm{S}}(0)\rangle$};
+    \draw[->] (0,0) -- (1.1,2.05) node[above right] {$|\psi_{\mathrm{S}}(t)\rangle$};
+    \draw[->, line width=0.6pt] (1.35,0.46) arc (19:61:1.43);
+    \node[right, font=\small] at (2.8,1.7) {$\hat{U}(t)$};
+  \end{scope}
+
+  % Bottom: Heisenberg picture (state fixed, operator axis rotates oppositely)
+  \begin{scope}
+    \draw[->, line width=0.4pt, black!45] (-0.3,0) -- (3.4,0) node[right] {$\hat{A}_{\mathrm{H}}(0)$};
+    \draw[->, line width=0.4pt, black!45] (0,-0.3) -- (0,2.2);
+    \node[below left=-1pt] at (0,0) {$O$};
+
+    % Rotated operator axis
+    \draw[->, line width=0.7pt] (0,0) -- (2.7,-1.55) node[right] {$\hat{A}_{\mathrm{H}}(t)$};
+    \draw[->] (0,0) -- (2.2,0.75) node[right] {$|\psi_{\mathrm{H}}\rangle = |\psi_{\mathrm{S}}(0)\rangle$};
+    \draw[->, line width=0.6pt] (1.5,0) arc (0:-30:1.5);
+    \node[below right, font=\small] at (1.55,-0.22) {$\hat{U}^\dagger(t)\hat{A}\hat{U}(t)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

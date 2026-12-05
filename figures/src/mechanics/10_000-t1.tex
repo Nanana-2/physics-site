@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.3, 0) -- (5.2, 0) node[right] {$t$};
+  \draw[->, line width=0.4pt] (0, -0.3) -- (0, 3.0) node[above] {$q(t)$};
+  \node[below left=-1pt] at (0, 0) {$O$};
+
+  % Endpoints at t1=0.9 and t2=4.2
+  \pgfmathsetmacro{\ta}{0.9}
+  \pgfmathsetmacro{\tb}{4.2}
+  % True path: f(t) = 0.8 + 0.32*t + 0.25*sin(deg(1.1*(t-0.9)))
+  % Varied path: f(t) + 0.72*sin(deg(pi*(t-0.9)/(4.2-0.9)))
+  \draw[smooth, samples=70, domain=\ta:\tb]
+    plot (\x, {0.8 + 0.32*\x + 0.22*sin(deg(1.1*(\x-\ta)))});
+  \draw[dashed, line width=0.75pt, smooth, samples=70, domain=\ta:\tb]
+    plot (\x, {0.8 + 0.32*\x + 0.22*sin(deg(1.1*(\x-\ta))) + 0.72*sin(deg(3.14159*(\x-\ta)/(\tb-\ta)))});
+
+  % Endpoint drops
+  \pgfmathsetmacro{\qa}{0.8 + 0.32*\ta}
+  \pgfmathsetmacro{\qb}{0.8 + 0.32*\tb + 0.22*sin(deg(1.1*(\tb-\ta)))}
+  \draw[dashed, line width=0.4pt, black!55] (\ta, 0) -- (\ta, \qa);
+  \draw[dashed, line width=0.4pt, black!55] (\tb, 0) -- (\tb, \qb);
+  \fill (\ta, \qa) circle (1.6pt);
+  \fill (\tb, \qb) circle (1.6pt);
+  \node[below, font=\small] at (\ta, 0) {$t_1$};
+  \node[below, font=\small] at (\tb, 0) {$t_2$};
+
+  % Variation arrow delta q at t = 2.4
+  \pgfmathsetmacro{\tm}{2.4}
+  \pgfmathsetmacro{\qm}{0.8 + 0.32*\tm + 0.22*sin(deg(1.1*(\tm-\ta)))}
+  \pgfmathsetmacro{\qmv}{\qm + 0.72*sin(deg(3.14159*(\tm-\ta)/(\tb-\ta)))}
+  \draw[->, line width=0.7pt] (\tm, \qm) -- (\tm, \qmv);
+  \node[right, font=\footnotesize] at (\tm, {0.5*(\qm+\qmv)}) {$\delta q(t)$};
+
+  % Path labels
+  \node[below right, font=\footnotesize] at (2.8, 1.48) {$q(t)$};
+  \node[above left, font=\footnotesize] at (2.2, 2.32) {$q(t) + \delta q(t)$};
+\end{tikzpicture}
+\end{document}

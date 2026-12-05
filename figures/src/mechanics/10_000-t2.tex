@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-2.7, 0) -- (2.9, 0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0, -2.0) -- (0, 2.1) node[above] {$p$};
+  \node[below left=-1pt] at (0, 0) {$O$};
+
+  % Inner ellipse E1
+  \draw[line width=0.75pt, black!70] (0, 0) ellipse (1.25 and 0.85);
+  % Outer ellipse E2
+  \draw[line width=0.95pt] (0, 0) ellipse (2.15 and 1.48);
+
+  % Clockwise direction arrows on outer ellipse
+  \draw[->, line width=0.95pt] (-0.1, 1.48) -- (0.15, 1.48);
+  \draw[->, line width=0.95pt] (0.1, -1.48) -- (-0.15, -1.48);
+  % Clockwise arrow on inner ellipse
+  \draw[->, line width=0.75pt, black!70] (-0.08, 0.85) -- (0.12, 0.85);
+
+  % Energy labels and intercepts
+  \node[above right=-1pt, font=\footnotesize] at (0.85, 0.60) {$E_1$};
+  \node[above right=-1pt, font=\footnotesize] at (1.52, 1.04) {$E_2$};
+  \node[below right, font=\footnotesize] at (2.15, -0.04) {$\sqrt{\dfrac{2E_2}{k}}$};
+  \node[above left=1pt, font=\footnotesize] at (-0.04, 1.50) {$\sqrt{2mE_2}$};
+\end{tikzpicture}
+\end{document}

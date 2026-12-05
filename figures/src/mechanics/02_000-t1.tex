@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.3,0) -- (5.2,0) node[right] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.0) node[above] {$v(t)$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Asymptote v_infty = 2.2
+  \draw[dashed, line width=0.5pt, black!60] (0,2.2) -- (4.8,2.2);
+  \node[left] at (0,2.2) {$v_\infty = \dfrac{mg}{k}$};
+
+  % Initial slope line v = g t (tau = 1.15 -> reaches 2.2 at t = 1.15)
+  \draw[dashed, line width=0.5pt, black!50] (0,0) -- (1.4,2.68);
+  \node[right, font=\small] at (1.4,2.65) {$v = gt$};
+
+  % Curve v(t) = 2.2*(1 - exp(-t/1.15))
+  \draw[smooth, samples=80, domain=0:4.7]
+    plot (\x, {2.2*(1 - exp(-\x/1.15))});
+\end{tikzpicture}
+\end{document}
