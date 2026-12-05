@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.1, line width=0.8pt]
+  % Surface Dirac cone E_pm(p) = +- v p
+  \fill[black!7] (-1.35, 1.65) -- (0,0) -- (1.35, 1.65) arc[start angle=0, end angle=360, x radius=1.35, y radius=0.35] -- cycle;
+  \fill[black!10] (-1.35,-1.65) -- (0,0) -- (1.35,-1.65) arc[start angle=0, end angle=-180, x radius=1.35, y radius=0.35] -- cycle;
+
+  % Axes
+  \draw[->, line width=0.6pt] (-1.9,0) -- (2.0,0) node[right, font=\small] {$p_x$};
+  \draw[->, line width=0.6pt] (0,-1.95) -- (0,2.15) node[above, font=\small] {$E$};
+  \draw[->, line width=0.6pt] (-0.9,-0.65) -- (0.9,0.65) node[above right=-2pt, font=\small] {$p_y$};
+
+  % Cone outlines
+  \draw[line width=0.95pt] (-1.35, 1.65) -- (0,0) -- (1.35, 1.65);
+  \draw[line width=0.95pt] (-1.35,-1.65) -- (0,0) -- (1.35,-1.65);
+  \draw[line width=0.85pt] (0,1.65) ellipse[x radius=1.35, y radius=0.35];
+  \draw[dashed, black!50, line width=0.65pt] (1.35,-1.65) arc[start angle=0, end angle=180, x radius=1.35, y radius=0.35];
+  \draw[line width=0.85pt] (-1.35,-1.65) arc[start angle=180, end angle=360, x radius=1.35, y radius=0.35];
+
+  % Fermi circle at E > 0
+  \draw[line width=1.1pt] (0,0.98) ellipse[x radius=0.80, y radius=0.21];
+  \node[right, font=\footnotesize] at (1.35, 1.15) {$E_+(p)=+vp$};
+  \node[right, font=\footnotesize] at (1.35,-1.25) {$E_-(p)=-vp$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.25, line width=0.8pt]
+  % Spin-momentum locking on Fermi circle: <sigma> = (sin theta, -cos theta)
+  \draw[->, line width=0.6pt] (-1.85,0) -- (1.95,0) node[right, font=\small] {$p_x$};
+  \draw[->, line width=0.6pt] (0,-1.85) -- (0,1.95) node[above, font=\small] {$p_y$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  \def\R{1.15}
+  \draw[line width=0.95pt] (0,0) circle[radius=\R];
+
+  % Tangent spin arrows at 45-degree increments: clockwise tangent (sin theta, -cos theta)
+  \foreach \ang in {35, 90, 145, 215, 270, 325} {
+    \pgfmathsetmacro\sx{sin(\ang)}
+    \pgfmathsetmacro\sy{-cos(\ang)}
+    \fill (\ang:\R) circle (1.6pt);
+    \draw[->, line width=1.1pt] (\ang:\R) -- ++({0.58*\sx}, {0.58*\sy});
+  }
+
+  % Highlight p (theta=35) and -p (theta=215)
+  \draw[->, dashed, black!60, line width=0.7pt] (0,0) -- (35:\R);
+  \draw[->, dashed, black!60, line width=0.7pt] (0,0) -- (215:\R);
+  \draw[line width=0.5pt] (0.4,0) arc[start angle=0, end angle=35, radius=0.4];
+  \node[font=\footnotesize] at (17:0.56) {$\theta$};
+
+  \node[above, font=\footnotesize] at (35:\R+0.25) {$\boldsymbol{p}$};
+  \node[below, font=\footnotesize] at (215:\R+0.25) {$-\boldsymbol{p}$};
+  \node[right, font=\footnotesize] at (1.15, 0.25) {$\langle\boldsymbol{\sigma}\rangle$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Chern number C(m) phase diagram for QWZ model
+  % X = 0.72 * m, Y = 1.2 * C
+  \draw[->, line width=0.65pt] (-2.6,0) -- (2.8,0) node[right, font=\small] {$m$};
+  \draw[->, line width=0.65pt] (0,-1.65) -- (0,1.75) node[above, font=\small] {$C$};
+
+  \draw[dashed, black!45, line width=0.55pt] (-1.44,-1.45) -- (-1.44,1.45);
+  \draw[dashed, black!45, line width=0.55pt] ( 1.44,-1.45) -- ( 1.44,1.45);
+
+  \node[below, font=\footnotesize] at (-1.44,-0.04) {$-2$};
+  \node[below right=-1pt, font=\footnotesize] at (0,0) {$0$};
+  \node[below, font=\footnotesize] at ( 1.44,-0.04) {$2$};
+
+  \draw[line width=0.5pt] (-0.07, 1.2) -- (0.07, 1.2) node[right=2pt, font=\footnotesize] {$+1$};
+  \draw[line width=0.5pt] (-0.07,-1.2) -- (0.07,-1.2) node[left=2pt, font=\footnotesize] {$-1$};
+
+  % Plateaus
+  \draw[line width=1.4pt] (-2.45, 0) -- (-1.44, 0);
+  \draw[line width=1.4pt] (-1.44, 1.2) -- (0, 1.2);
+  \draw[line width=1.4pt] (0, -1.2) -- (1.44, -1.2);
+  \draw[line width=1.4pt] (1.44, 0) -- (2.45, 0);
+
+  % Open circles at transitions m = -2, 0, 2
+  \foreach \x/\y in {-1.44/0, -1.44/1.2, 0/1.2, 0/-1.2, 1.44/-1.2, 1.44/0} {
+    \draw[fill=white, line width=0.9pt] (\x, \y) circle (2.2pt);
+  }
+\end{tikzpicture}
+\end{document}
