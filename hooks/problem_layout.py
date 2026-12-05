@@ -341,7 +341,13 @@ def _subject_index(html, page, config):
         )
     if not sections:
         return html
-    nav = '<nav class="toc-index" aria-label="章の一覧">' + "".join(index) + "</nav>"
+    # 章の目次は，章と同じ形の節（見出し「目次」）に入れて，章の並びの先頭に置く。PC では2列にし，縦に流す行の数を渡す
+    nav = (
+        '<section class="toc-chapter toc-chapter--index"><h2 class="toc-chapter__head"><span class="toc-chapter__title">目次</span></h2>'
+        f'<div class="toc-chapter__body"><nav class="toc-index" aria-label="章の一覧" style="--toc-rows: {(len(index) + 1) // 2}">'
+        + "".join(index)
+        + "</nav></div></section>"
+    )
     slug = page.file.src_uri.split("/")[0]
     # 一覧の最後：問題用紙をつくるページ（この分野を選んだ状態で開く）と参考文献一覧。問題ページの参考文献一覧と同じボタンを2列に並べる
     exam = (
@@ -351,7 +357,7 @@ def _subject_index(html, page, config):
         '<a class="page-links__button page-links__button--books" href="../books/">'
         '<span class="page-links__label">参考文献一覧</span><span class="page-links__arrow" aria-hidden="true">→</span></a></nav>'
     )
-    return html[: grid.start()] + nav + '<div class="toc">' + "".join(sections) + "</div>" + exam + html[grid.end() :]
+    return html[: grid.start()] + '<div class="toc">' + nav + "".join(sections) + "</div>" + exam + html[grid.end() :]
 
 
 # ---- 過去問の大学のページ：年度ごとに大問を並べる（年度の目次を先に置く）。中身は同じフォルダのページのフロントマターから作る ----

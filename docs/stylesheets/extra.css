@@ -684,9 +684,18 @@ body, input {
 .md-typeset .toc-index { margin: .6em 0 1.6em; padding: .3rem 0; border-top: 1px solid #e3e3e3; border-bottom: 1px solid #e3e3e3; }
 .md-typeset a.toc-index__link { display: flex; gap: .6rem; padding: .4rem .2rem; border: none; color: var(--md-typeset-color); font-size: var(--fs-80); line-height: 1.5; }
 .md-typeset a.toc-index__link:hover { color: var(--md-accent-fg-color); }
-.md-typeset .toc-index__no { flex: none; width: 2.8em; color: var(--site-navy); }
+.md-typeset .toc-index__no { flex: none; width: 1.8em; color: var(--site-navy); }
 [data-md-color-scheme="slate"] .md-typeset .toc-index { border-color: rgba(255, 255, 255, .1); }
 [data-md-color-scheme="slate"] .md-typeset .toc-index__no { color: #d2d2d2; }
+/* 分野別の問題一覧の目次：見出し「目次」の下に，薄い灰色の箱（参考文献一覧のボタンと同じ下地）で置く。PC では2列にし，上から下へ流す */
+.md-typeset .toc-chapter--index .toc-index { margin: 0; padding: .6rem 1rem; border: none; background: #f6f6f6; }
+[data-md-color-scheme="slate"] .md-typeset .toc-chapter--index .toc-index { background: rgba(255, 255, 255, .035); }
+@media (min-width: 1100px) {
+  .md-typeset .toc-chapter--index .toc-index {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--toc-rows), auto); grid-auto-flow: column;
+    column-gap: 2rem; padding: .8rem 1.2rem;
+  }
+}
 
 .md-typeset a.toc-row {
   display: grid;
