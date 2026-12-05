@@ -2255,7 +2255,7 @@ html { scroll-behavior: smooth; }
 .side-chapter__num--textbook,
 .chapter-list__num--textbook { letter-spacing: .04em; }
 
-/* 前提となる知識：黒地に白字の吹き出しを見出しにし，その下にリンクを1行ずつ並べる（行の形は問題の一覧と同じ） */
+/* 前提となる知識：黒地に白字の吹き出しを箱の外に置き，リンクは灰色の地の箱に1行ずつ並べる */
 .md-typeset .tb-prereq { margin: 1.6rem 0 2.2rem; }
 .md-typeset p.tb-prereq__label {
   position: relative;
@@ -2278,11 +2278,11 @@ html { scroll-behavior: smooth; }
 }
 [data-md-color-scheme="slate"] .md-typeset p.tb-prereq__label { background: #4b4b4b; color: #e3e3e3; }
 [data-md-color-scheme="slate"] .md-typeset p.tb-prereq__label::after { border-top-color: #4b4b4b; }
-.md-typeset ul.tb-prereq__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #ececec; }
+.md-typeset ul.tb-prereq__list { margin: 0; padding: .5rem 1.1rem .6rem; list-style: none; background: #f6f6f6; }
+[data-md-color-scheme="slate"] .md-typeset ul.tb-prereq__list { background: rgba(255, 255, 255, .035); }
 .md-typeset ul.tb-prereq__list > li { margin: 0; padding: 0; }
-.md-typeset a.tb-prereq__link { display: block; padding: .5rem .2rem; border-bottom: 1px solid #ececec; color: var(--md-typeset-color); }
+.md-typeset a.tb-prereq__link { display: block; padding: .3rem 0; border: none; color: var(--md-typeset-color); }
 .md-typeset a.tb-prereq__link:hover { color: var(--md-accent-fg-color); }
-[data-md-color-scheme="slate"] .md-typeset :is(ul.tb-prereq__list, a.tb-prereq__link) { border-color: rgba(255, 255, 255, .08); }
 
 /* この節の問題：見出しは解説の「考え方」と同じ部品 */
 .md-typeset .textbook-roadmap {
