@@ -423,6 +423,18 @@ def _textbook(html: str, page, config) -> str:
         return "".join(out)
 
     html = convert_tb_boxes(html)
+
+    # 前提となる知識：末尾の「関連」と同じ2列の罫線ではなく，まとめ箱と同じ灰色の箱に入れる
+    def convert_prereq(m):
+        links = re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', m.group(1))
+        items = "".join(f'<li><a class="tb-prereq__link" href="{href}">{name}</a></li>' for href, name in links)
+        return (
+            '<section class="tb-box tb-prereq" aria-label="前提となる知識">'
+            '<p class="tb-box__title">前提となる知識</p>'
+            f'<ul class="tb-prereq__list">{items}</ul></section>'
+        )
+
+    html = re.sub(r'<section\b[^>]*class="related related--prereq"[^>]*>(.*?)</section>', convert_prereq, html, flags=re.DOTALL)
     html = re.sub(
         r'(<section\b[^>]*class="related[^"]*"[^>]*>\s*)<p>(<span class="related__label">.*?</span>)</p>',
         r"\1\2",

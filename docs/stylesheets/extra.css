@@ -2232,10 +2232,7 @@ html { scroll-behavior: smooth; }
    教科書ページ（各章の解説）
    部品はサイトにあるものに合わせ，新しい飾りや色は足さない
    ========================================== */
-/* 題名：問題ページの題名から鉛筆の丸だけを外した形 */
-.md-typeset h1.textbook-title { padding-left: 0; }
-.md-typeset h1.textbook-title::before,
-.md-typeset h1.textbook-title::after { display: none; }
+/* 題名：問題ページの題名と同じ形（鉛筆の丸つき） */
 
 /* 節の見出し：トップや参考文献一覧の見出しと同じ形（太字にせず，下に短い線） */
 .md-typeset h2.textbook-head {
@@ -2260,13 +2257,12 @@ html { scroll-behavior: smooth; }
 .side-chapter__num--textbook,
 .chapter-list__num--textbook { letter-spacing: .04em; }
 
-.md-typeset .related--prereq {
-  margin: 1.4rem 0 2rem;
-  border-bottom: 1px solid #e3e3e3;
-}
-[data-md-color-scheme="slate"] .md-typeset .related--prereq {
-  border-bottom-color: rgba(255, 255, 255, .1);
-}
+/* 前提となる知識：まとめ箱と同じ灰色の箱に，リンクを1行ずつ並べる */
+.md-typeset .tb-prereq { margin: 1.4rem 0 2rem; }
+.md-typeset ul.tb-prereq__list { margin: 0; padding: .4rem 1.1rem .6rem; list-style: none; }
+.md-typeset ul.tb-prereq__list > li { margin: 0; padding: 0; }
+.md-typeset a.tb-prereq__link { display: block; padding: .3rem 0; border: none; color: var(--md-typeset-color); }
+.md-typeset a.tb-prereq__link:hover { color: var(--md-accent-fg-color); }
 
 /* この節の問題：見出しは解説の「考え方」と同じ部品 */
 .md-typeset .textbook-roadmap {

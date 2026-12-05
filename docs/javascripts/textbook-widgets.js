@@ -6,6 +6,22 @@
     if (text) node.textContent = text;
     return node;
   };
+  // つまみの名前や説明の数式は MathJax で組む（サイトの設定では class="arithmatex" の中だけを処理する）
+  const m = (tex) => `<span class="arithmatex">\\(${tex}\\)</span>`;
+  const queue = new Set();
+  const typeset = (node) => {
+    queue.add(node);
+    if (queue.size > 1) return;
+    requestAnimationFrame(() => {
+      const nodes = [...queue];
+      queue.clear();
+      const mj = window.MathJax;
+      if (!mj || !mj.startup || !mj.startup.promise || !mj.typesetPromise) return setTimeout(() => nodes.forEach(typeset), 200);
+      mj.startup.promise = mj.startup.promise
+        .then(() => { mj.typesetClear(nodes); return mj.typesetPromise(nodes); })
+        .catch(() => {});
+    });
+  };
   // 図の文字は数式と同じセリフ体の斜体にし，色は使わない
   const MATH = { fill: "currentColor", "font-family": "'Times New Roman', 'STIX Two Math', serif", "font-style": "italic" };
   const vecLabel = (base, sub = "", opacity = 1) => {
@@ -20,9 +36,9 @@
       <p class="tb-widget__title">極座標の基底ベクトルと速度・加速度の向き</p>
       <div class="tb-widget__stage"></div>
       <div class="tb-widget__controls">
-        <label class="tb-widget__row"><span>角度 θ</span><input type="range" min="0" max="360" step="1" value="35" data-param="theta"><span class="tb-widget__val" data-val="theta"></span></label>
-        <label class="tb-widget__row"><span>角速度 θ̇</span><input type="range" min="0" max="1.6" step="0.05" value="1.0" data-param="omega"><span class="tb-widget__val" data-val="omega"></span></label>
-        <label class="tb-widget__row"><span>動径速度 ṙ</span><input type="range" min="-0.8" max="0.8" step="0.05" value="0.0" data-param="rdot"><span class="tb-widget__val" data-val="rdot"></span></label>
+        <label class="tb-widget__row"><span>角度 ${m("\\theta")}</span><input type="range" min="0" max="360" step="1" value="35" data-param="theta"><span class="tb-widget__val" data-val="theta"></span></label>
+        <label class="tb-widget__row"><span>角速度 ${m("\\dot{\\theta}")}</span><input type="range" min="0" max="1.6" step="0.05" value="1.0" data-param="omega"><span class="tb-widget__val" data-val="omega"></span></label>
+        <label class="tb-widget__row"><span>動径速度 ${m("\\dot{r}")}</span><input type="range" min="-0.8" max="0.8" step="0.05" value="0.0" data-param="rdot"><span class="tb-widget__val" data-val="rdot"></span></label>
       </div>
       <p class="tb-widget__caption" data-caption></p>
     `;
@@ -165,7 +181,8 @@
       const vtText = om.toFixed(2);
       const arText = (-om * om).toFixed(2);
       const atText = (2 * rd * om).toFixed(2);
-      caption.textContent = `速度 v = (${vrText}) eᵣ + (${vtText}) eθ，加速度 a = (${arText}) eᵣ + (${atText}) eθ（r = 1，r̈ = θ̈ = 0 として表示）。`;
+      caption.innerHTML = `速度 ${m(`\\boldsymbol{v} = (${vrText})\\,\\boldsymbol{e}_r + (${vtText})\\,\\boldsymbol{e}_\\theta`)}，加速度 ${m(`\\boldsymbol{a} = (${arText})\\,\\boldsymbol{e}_r + (${atText})\\,\\boldsymbol{e}_\\theta`)}（${m("r = 1")}，${m("\\ddot{r} = \\ddot{\\theta} = 0")} として表示）。`;
+      typeset(caption);
     };
 
     Object.values(inputs).forEach((inp) => inp.addEventListener("input", update));
@@ -177,8 +194,8 @@
       <p class="tb-widget__title">1次元周期ポテンシャルでのバンドギャップと有効質量</p>
       <div class="tb-widget__stage"></div>
       <div class="tb-widget__controls">
-        <label class="tb-widget__row"><span>ポテンシャル |V₁|</span><input type="range" min="0" max="0.45" step="0.01" value="0.22" data-param="v1"><span class="tb-widget__val" data-val="v1"></span></label>
-        <label class="tb-widget__row"><span>波数 ka / π</span><input type="range" min="-1" max="1" step="0.02" value="0.72" data-param="k"><span class="tb-widget__val" data-val="k"></span></label>
+        <label class="tb-widget__row"><span>ポテンシャル ${m("|V_1|")}</span><input type="range" min="0" max="0.45" step="0.01" value="0.22" data-param="v1"><span class="tb-widget__val" data-val="v1"></span></label>
+        <label class="tb-widget__row"><span>波数 ${m("ka/\\pi")}</span><input type="range" min="-1" max="1" step="0.02" value="0.72" data-param="k"><span class="tb-widget__val" data-val="k"></span></label>
       </div>
       <p class="tb-widget__caption" data-caption></p>
     `;
@@ -298,7 +315,8 @@
 
       const mRatio = Math.abs(curv) < 0.02 ? "∞" : (2 / curv).toFixed(2);
       const vgText = (slope / 2).toFixed(2);
-      caption.textContent = `下のバンド：群速度に比例する傾き ∝ ${vgText}，有効質量比 m*/m ≈ ${mRatio}（ゾーン境界付近では曲がり方が下向きになり m* < 0）。`;
+      caption.innerHTML = `下のバンド：群速度に比例する傾き ${m(`\\propto ${vgText}`)}，有効質量比 ${m(`m^*/m \\approx ${mRatio === "∞" ? "\\infty" : mRatio}`)}（ゾーン境界付近では曲がり方が下向きになり ${m("m^* < 0")}）。`;
+      typeset(caption);
     };
 
     vInput.addEventListener("input", update);
@@ -308,10 +326,10 @@
 
   function mountDampedOscillation(root) {
     root.innerHTML = `
-      <p class="tb-widget__title">減衰比 γ₀ / ω₀ による運動の変化</p>
+      <p class="tb-widget__title">減衰比 ${m("\\gamma_0/\\omega_0")} による運動の変化</p>
       <div class="tb-widget__stage"></div>
       <div class="tb-widget__controls">
-        <label class="tb-widget__row"><span>減衰比 γ₀ / ω₀</span><input type="range" min="0.05" max="2.00" step="0.05" value="0.25" data-param="g"><span class="tb-widget__val" data-val="g"></span></label>
+        <label class="tb-widget__row"><span>減衰比 ${m("\\gamma_0/\\omega_0")}</span><input type="range" min="0.05" max="2.00" step="0.05" value="0.25" data-param="g"><span class="tb-widget__val" data-val="g"></span></label>
       </div>
       <p class="tb-widget__caption" data-caption></p>
     `;
@@ -364,10 +382,10 @@
       }
       curve.setAttribute("points", pts.join(" "));
 
-      let kind = "臨界減衰（γ₀ = ω₀）：振動せず最も速く 0 へ近づく（破線と一致）。";
-      if (g < 0.999) kind = "不足減衰（γ₀ < ω₀）：振動しながら振幅が減っていく。";
-      else if (g > 1.001) kind = "過減衰（γ₀ > ω₀）：振動しないが，臨界減衰（破線）より戻りが遅くなる。";
-      caption.textContent = kind;
+      let kind = `臨界減衰（${m("\\gamma_0 = \\omega_0")}）：振動せず最も速く ${m("0")} へ近づく（破線と一致）。`;
+      if (g < 0.999) kind = `不足減衰（${m("\\gamma_0 < \\omega_0")}）：振動しながら振幅が減っていく。`;
+      else if (g > 1.001) kind = `過減衰（${m("\\gamma_0 > \\omega_0")}）：振動しないが，臨界減衰（破線）より戻りが遅くなる。`;
+      if (caption.dataset.kind !== kind) { caption.dataset.kind = kind; caption.innerHTML = kind; typeset(caption); }
     };
 
     gInput.addEventListener("input", update);
@@ -382,6 +400,7 @@
       if (kind === "polar-kinematics") mountPolarKinematics(node);
       else if (kind === "nfe-band") mountNfeBand(node);
       else if (kind === "damped-oscillation") mountDampedOscillation(node);
+      node.querySelectorAll(".tb-widget__title, .tb-widget__row > span:first-child").forEach(typeset);
     });
   }
 
