@@ -1,0 +1,58 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  \tikzset{
+    spring/.style={decorate, decoration={coil, aspect=0.45, segment length=3.2pt, amplitude=2.6pt}, line width=0.65pt}
+  }
+
+  % --- Top: Mode 1 (in-phase, omega_1) ---
+  \node[left, font=\small] at (-0.25, 1.8) {$\omega_1$};
+  % Walls
+  \draw[line width=0.7pt] (0, 1.35) -- (0, 2.25);
+  \draw[line width=0.7pt] (5.6, 1.35) -- (5.6, 2.25);
+  % Springs
+  \draw[spring] (0, 1.8) -- (1.45, 1.8);
+  \draw[spring] (1.95, 1.8) -- (3.65, 1.8);
+  \draw[spring] (4.15, 1.8) -- (5.6, 1.8);
+  % Spring constants
+  \node[below=4pt, font=\footnotesize] at (0.72, 1.8) {$k$};
+  \node[below=4pt, font=\footnotesize] at (2.80, 1.8) {$k'$};
+  \node[below=4pt, font=\footnotesize] at (4.88, 1.8) {$k$};
+  % Masses
+  \filldraw[fill=black!12, draw=black] (1.45, 1.55) rectangle (1.95, 2.05);
+  \filldraw[fill=black!12, draw=black] (3.65, 1.55) rectangle (4.15, 2.05);
+  \node[font=\footnotesize] at (1.70, 1.8) {$m$};
+  \node[font=\footnotesize] at (3.90, 1.8) {$m$};
+  % Displacement arrows (both right)
+  \draw[->, line width=0.9pt] (1.70, 2.28) -- (2.30, 2.28);
+  \draw[->, line width=0.9pt] (3.90, 2.28) -- (4.50, 2.28);
+  \node[above, font=\footnotesize] at (2.00, 2.28) {$x_1$};
+  \node[above, font=\footnotesize] at (4.20, 2.28) {$x_2 = x_1$};
+
+  % --- Bottom: Mode 2 (out-of-phase, omega_2) ---
+  \node[left, font=\small] at (-0.25, 0.0) {$\omega_2$};
+  % Walls
+  \draw[line width=0.7pt] (0, -0.45) -- (0, 0.45);
+  \draw[line width=0.7pt] (5.6, -0.45) -- (5.6, 0.45);
+  % Springs
+  \draw[spring] (0, 0.0) -- (1.45, 0.0);
+  \draw[spring] (1.95, 0.0) -- (3.65, 0.0);
+  \draw[spring] (4.15, 0.0) -- (5.6, 0.0);
+  % Spring constants
+  \node[below=4pt, font=\footnotesize] at (0.72, 0.0) {$k$};
+  \node[below=4pt, font=\footnotesize] at (2.80, 0.0) {$k'$};
+  \node[below=4pt, font=\footnotesize] at (4.88, 0.0) {$k$};
+  % Masses
+  \filldraw[fill=black!12, draw=black] (1.45, -0.25) rectangle (1.95, 0.25);
+  \filldraw[fill=black!12, draw=black] (3.65, -0.25) rectangle (4.15, 0.25);
+  \node[font=\footnotesize] at (1.70, 0.0) {$m$};
+  \node[font=\footnotesize] at (3.90, 0.0) {$m$};
+  % Displacement arrows (opposite)
+  \draw[->, line width=0.9pt] (1.70, 0.48) -- (2.30, 0.48);
+  \draw[->, line width=0.9pt] (3.90, 0.48) -- (3.30, 0.48);
+  \node[above, font=\footnotesize] at (2.00, 0.48) {$x_1$};
+  \node[above, font=\footnotesize] at (3.60, 0.48) {$x_2 = -x_1$};
+\end{tikzpicture}
+\end{document}

@@ -28,7 +28,7 @@
   {#- SNS のカード画像（tools/make_og_images.py で作る）。問題ページは問題ごと，ほかは共通の1枚 -#}
   {% if page and page.file %}
     {% set og_path = page.file.src_uri | replace('.md', '.jpg') %}
-    {% if (og_path.split('/') | length == 3 and og_path[0] in '01' and not og_path.endswith('index.jpg')) or (page.meta.exam_number and og_path.startswith('pastexam/')) %}
+    {% if (og_path.split('/') | length == 3 and og_path[0] in '01' and not og_path.endswith('index.jpg') and page.meta.type != 'textbook') or (page.meta.exam_number and og_path.startswith('pastexam/')) %}
       {% set og_image = 'assets/og/' ~ og_path %}
     {% else %}
       {% set og_image = 'assets/og/default.jpg' %}
@@ -290,17 +290,19 @@
 
     {% if path_parts | length == 3 and path_parts[0] in subject_links %}
       {% set subject = subject_links[path_parts[0]] %}
-      {# 前後の問題（同じ分野の問題ページのときだけ出す）と，その難易度の★ #}
+      {# 前後の問題（同じ分野のページのときだけ出す）と，その難易度の★ #}
       {% macro side(target, label, cls) %}
         {% set parts = target.file.src_uri.split('/') if target and target.file else [] %}
         {% if parts | length == 3 and parts[0] == path_parts[0] %}
+          {% set is_tb = target.meta and target.meta.type == 'textbook' %}
           {% set level = namespace(n=0) %}
           {% for tag in target.meta.tags or [] %}{% if tag in levels %}{% set level.n = levels[tag] %}{% endif %}{% endfor %}
           <a class="page-nav__side {{ cls }}" href="{{ target.url | url }}">
             {% if 'next' in cls %}
-              <span class="page-nav__dir"><span class="page-nav__arrow page-nav__arrow--in" aria-hidden="true">→</span>次の問題<span class="page-nav__arrow page-nav__arrow--out" aria-hidden="true">→</span></span>
+              {% set next_label = '基本事項へ' if is_tb else '次の問題' %}
+              <span class="page-nav__dir"><span class="page-nav__arrow page-nav__arrow--in" aria-hidden="true">→</span>{{ next_label }}<span class="page-nav__arrow page-nav__arrow--out" aria-hidden="true">→</span></span>
             {% else %}
-              <span class="page-nav__dir">{{ label }}</span>
+              <span class="page-nav__dir">{{ '← この章の基本事項' if is_tb else label }}</span>
             {% endif %}
             <span class="page-nav__title">{{ target.title }}</span>
             {% if level.n %}
@@ -329,10 +331,17 @@
             {% set ch_parts = chapter.title.split('.', 1) %}
             <p class="chapter-list__title"><span class="chapter-list__num">{{ chapter_no }}章</span>{{ (ch_parts[1] if ch_parts | length > 1 else chapter.title) | trim }}</p>
             <ol class="chapter-list__items">
+              {% set prob = namespace(idx=0) %}
               {% for item in chapter.children %}
+                {% set is_tb = item.meta and item.meta.type == 'textbook' %}
+                {% if not is_tb %}{% set prob.idx = prob.idx + 1 %}{% endif %}
                 <li>
                   <a class="chapter-list__link{% if item.active %} is-current{% endif %}" href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>
-                    <span class="chapter-list__num">{{ chapter_no }}-{{ loop.index }}</span>{{ item.title }}
+                    {%- if is_tb %}
+                      <span class="chapter-list__num chapter-list__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>{{ item.title }}
+                    {%- else %}
+                      <span class="chapter-list__num">{{ chapter_no }}-{{ prob.idx }}</span>{{ item.title }}
+                    {%- endif %}
                   </a>
                 </li>
               {% endfor %}

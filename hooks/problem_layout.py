@@ -132,6 +132,8 @@ def on_page_content(html, page, config, files):
         return html
     if page.file.src_uri.endswith("/index.md"):
         return _subject_index(html, page, config)
+    if page.meta.get("type") == "textbook":
+        return _textbook(html, page, config)
     heading = PROBLEM_HEADING.search(html)
     if not heading:
         return html
@@ -251,7 +253,7 @@ def _related_index(docs: Path) -> dict:
 def _problem_info(docs: Path, key: str):
     subject, stem = key.split("/")
     chapter = stem[:2]
-    files = sorted((docs / subject / chapter).glob("*.md"))
+    files = sorted(f for f in (docs / subject / chapter).glob("*.md") if _front_matter(f).get("type") != "textbook")
     path = docs / subject / chapter / f"{stem}.md"
     title = re.search(r"^# (.*)$", path.read_text(encoding="utf-8"), re.M).group(1)
     number = f"{int(chapter)}-{files.index(path) + 1}"
@@ -365,6 +367,113 @@ def on_post_page(output, page, config):
     return output[: nav.start()] + output[nav.end() : at] + crumb + output[at:]
 
 
+# ---- 教科書ページ：見出し・折りたたみ補足・問題ロードマップの組版 ----
+
+def _textbook(html: str, page, config) -> str:
+    docs = Path(config["docs_dir"])
+    chapter_dir = docs / Path(page.file.src_uri).parent
+    chapter_no = int(chapter_dir.name) if chapter_dir.name.isdigit() else 0
+    prob_files = sorted(f for f in chapter_dir.glob("*.md") if _front_matter(f).get("type") != "textbook")
+    prob_num = {f.stem: f"{chapter_no}-{i}" for i, f in enumerate(prob_files, 1)}
+
+    html = re.sub(r"<h1 ", '<h1 class="problem-title textbook-title" ', html, count=1)
+    html = re.sub(r"<h2 (?!class=)", '<h2 class="textbook-head" ', html)
+
+    def convert_note(m):
+        attrs, body = m.group(1), m.group(2).strip()
+        s = re.search(r'data-summary="([^"]+)"', attrs)
+        summary = s.group(1) if s else "補足"
+        return (
+            f'<details class="rigor-note"><summary>'
+            f'<span class="rigor-note__icon" aria-hidden="true">{_icon("circle-info")}</span>{summary}</summary>'
+            f'<div class="rigor-note__body">{body}</div></details>'
+        )
+
+    html = re.sub(r'<aside class="rigor-note"([^>]*)>(.*?)</aside>', convert_note, html, flags=re.DOTALL)
+
+    def convert_tb_boxes(src: str) -> str:
+        out, pos = [], 0
+        for m in re.finditer(r'<div class="tb-box"([^>]*)>', src):
+            if m.start() < pos:
+                continue
+            out.append(src[pos:m.start()])
+            attrs = m.group(1)
+            depth, i = 1, m.end()
+            while depth > 0 and i < len(src):
+                nxt_open = src.find("<div", i)
+                nxt_close = src.find("</div>", i)
+                if nxt_close < 0:
+                    break
+                if 0 <= nxt_open < nxt_close:
+                    depth += 1
+                    i = nxt_open + 4
+                else:
+                    depth -= 1
+                    i = nxt_close + 6
+            if depth == 0:
+                body = src[m.end():i - 6].strip()
+                t = re.search(r'data-title="([^"]+)"', attrs)
+                title = t.group(1) if t else "まとめ"
+                out.append(f'<section class="tb-box"><p class="tb-box__title">{title}</p><div class="tb-box__body">{body}</div></section>')
+                pos = i
+            else:
+                out.append(m.group(0))
+                pos = m.end()
+        out.append(src[pos:])
+        return "".join(out)
+
+    html = convert_tb_boxes(html)
+
+    # 前提となる知識：黒地に白字の吹き出しを見出しにし，その下にリンクを1行ずつ並べる
+    def convert_prereq(m):
+        links = re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', m.group(1))
+        items = "".join(f'<li><a class="tb-prereq__link" href="{href}">{name}</a></li>' for href, name in links)
+        return (
+            '<section class="tb-prereq" aria-label="前提となる知識">'
+            '<p class="tb-prereq__label">前提となる知識</p>'
+            f'<ul class="tb-prereq__list">{items}</ul></section>'
+        )
+
+    html = re.sub(r'<section\b[^>]*class="related related--prereq"[^>]*>(.*?)</section>', convert_prereq, html, flags=re.DOTALL)
+    html = re.sub(
+        r'(<section\b[^>]*class="related[^"]*"[^>]*>\s*)<p>(<span class="related__label">.*?</span>)</p>',
+        r"\1\2",
+        html,
+        flags=re.DOTALL,
+    )
+
+    def convert_roadmap(m):
+        attrs, inner = m.group(1), m.group(2)
+        label_m = re.search(r'data-label="([^"]+)"', attrs)
+        label = label_m.group(1) if label_m else "この節の問題"
+        links = re.findall(r'<a href="([^"]+)">(.*?)</a>', inner)
+        rows = ""
+        for href, name in links:
+            rel = posixpath.normpath(posixpath.join(page.url.rstrip("/") or ".", href.strip("/")))
+            if rel.startswith("."):
+                target = chapter_dir / (href.strip("/").split("/")[-1] + ".md")
+            else:
+                target = docs / f"{rel}.md"
+            stem = target.stem
+            if target.parent == chapter_dir:
+                num = prob_num.get(stem, "")
+            elif target.is_file() and target.parent.name.isdigit():
+                files = sorted(f for f in target.parent.glob("*.md") if _front_matter(f).get("type") != "textbook")
+                num = f"{int(target.parent.name)}-{files.index(target) + 1}" if target in files else ""
+            else:
+                num = ""
+            stars = _stars_html(_level(target), "toc-row__stars") if target.is_file() else ""
+            rows += (
+                f'<a class="toc-row" href="{href}">'
+                f'<span class="toc-row__num">{num}</span>'
+                f'<span class="toc-row__title">{name}</span>{stars}</a>'
+            )
+        return f'<div class="toc-chapter__body textbook-roadmap" data-label="{label}">{rows}</div>'
+
+    html = re.sub(r'<div class="textbook-problems"([^>]*)>\s*<ul>(.*?)</ul>\s*</div>', convert_roadmap, html, flags=re.DOTALL)
+    return html
+
+
 # ---- 分野別の問題一覧：章ごとのカードを目次（番号・タイトル・★）に組み替え，最初に章の目次（押すとその章へ移る）を置く ----
 
 CHAPTER_CARD = re.compile(
@@ -385,11 +494,22 @@ def _subject_index(html, page, config):
     sections, index = [], []
     for number, title, note, items in CHAPTER_CARD.findall(grid.group(0)):
         links = re.findall(r'<a href="([^"]+)">(.*?)</a>', items)
-        rows = "".join(
-            f'<a class="toc-row" href="{href}"><span class="toc-row__num">{number}-{i}</span>'
-            f'<span class="toc-row__title">{name}</span>{_stars_html(_level(base / (href.strip("/") + ".md")), "toc-row__stars")}</a>'
-            for i, (href, name) in enumerate(links, 1)
-        )
+        rows = ""
+        prob_i = 0
+        for href, name in links:
+            md_path = base / (href.strip("/") + ".md")
+            if _front_matter(md_path).get("type") == "textbook":
+                rows += (
+                    f'<a class="toc-row toc-row--textbook" href="{href}">'
+                    f'<span class="toc-row__num toc-row__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>'
+                    f'<span class="toc-row__title">{name}</span></a>'
+                )
+            else:
+                prob_i += 1
+                rows += (
+                    f'<a class="toc-row" href="{href}"><span class="toc-row__num">{number}-{prob_i}</span>'
+                    f'<span class="toc-row__title">{name}</span>{_stars_html(_level(md_path), "toc-row__stars")}</a>'
+                )
         sections.append(
             f'<section class="toc-chapter" id="ch{number}"><h2 class="toc-chapter__head"><span class="toc-chapter__no">{number}</span>'
             f'<span class="toc-chapter__title">{title}</span></h2><div class="toc-chapter__body">'

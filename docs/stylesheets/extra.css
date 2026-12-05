@@ -2225,3 +2225,195 @@ html { scroll-behavior: smooth; }
 @media screen and (min-width: 76.25em) {
   .md-header__topic:first-child .md-ellipsis { margin-left: -.2rem; }
 }
+
+/* ==========================================
+   教科書ページ（各章の解説）
+   部品はサイトにあるものに合わせ，新しい飾りや色は足さない
+   ========================================== */
+/* 題名：問題ページの題名と同じ形（鉛筆の丸つき） */
+
+/* 節の見出し：トップや参考文献一覧の見出しと同じ形（太字にせず，下に短い線） */
+.md-typeset h2.textbook-head {
+  margin: 2.6rem 0 1rem;
+  padding: 0;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.5;
+}
+.md-typeset h2.textbook-head::after {
+  content: "";
+  display: block;
+  width: 1.6rem; height: 2px;
+  margin-top: .6rem;
+  background: currentColor;
+}
+
+/* 一覧・サイドバー・スマホの章リストの基本事項のページ */
+.toc-row__num--textbook,
+.side-chapter__num--textbook,
+.chapter-list__num--textbook { display: inline-flex; align-items: center; }
+/* 基本事項のページは，番号の代わりに題名と同じ灰色の丸＋ペンを小さく置き，行の文字の高さの中央にそろえる */
+.md-typeset a.toc-row--textbook { align-items: center; }
+.side-chapter__link--textbook, .chapter-list__link:has(.chapter-list__num--textbook) { align-items: center; }
+.side-chapter__num--textbook, .chapter-list__num--textbook { min-width: 1.6em; }
+.tb-pen { position: relative; display: block; width: 1.4em; height: 1.4em; border-radius: 50%; background: #ececec; }
+.tb-pen::after {
+  content: ""; position: absolute; left: .44em; top: .44em; width: .52em; height: .52em;
+  background: var(--site-navy);
+  -webkit-mask: url("../assets/icons/pencil.svg") center / contain no-repeat;
+  mask: url("../assets/icons/pencil.svg") center / contain no-repeat;
+}
+[data-md-color-scheme="slate"] .tb-pen { background: rgba(255, 255, 255, .08); }
+[data-md-color-scheme="slate"] .tb-pen::after { background: #d2d2d2; }
+
+/* 前提となる知識：黒地に白字の吹き出しを箱の外に置き，リンクは灰色の地の箱に1行ずつ並べる */
+.md-typeset .tb-prereq { margin: 1.6rem 0 2.2rem; }
+.md-typeset p.tb-prereq__label {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 .9rem;
+  padding: .3rem .8rem;
+  background: var(--site-navy);
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.5;
+}
+.md-typeset p.tb-prereq__label::after {
+  content: "";
+  position: absolute;
+  left: 1rem; top: 100%;
+  border: .4rem solid transparent;
+  border-top-color: var(--site-navy);
+  border-bottom: 0;
+}
+[data-md-color-scheme="slate"] .md-typeset p.tb-prereq__label { background: #4b4b4b; color: #e3e3e3; }
+[data-md-color-scheme="slate"] .md-typeset p.tb-prereq__label::after { border-top-color: #4b4b4b; }
+.md-typeset ul.tb-prereq__list { margin: 0; padding: .5rem 1.1rem .6rem; list-style: none; background: #f6f6f6; }
+[data-md-color-scheme="slate"] .md-typeset ul.tb-prereq__list { background: rgba(255, 255, 255, .035); }
+.md-typeset ul.tb-prereq__list > li { margin: 0; padding: 0; }
+.md-typeset a.tb-prereq__link { display: block; padding: .3rem 0; border: none; color: var(--md-typeset-color); }
+.md-typeset a.tb-prereq__link:hover { color: var(--md-accent-fg-color); }
+
+/* この節の問題：見出しは解説の「考え方」と同じ部品 */
+.md-typeset .textbook-roadmap {
+  margin: 1.4rem 0 1.8rem;
+}
+.md-typeset .textbook-roadmap::before {
+  content: attr(data-label);
+  display: block;
+  margin: 0 0 .35rem;
+  color: var(--site-navy);
+  font-size: var(--fs-72);
+  font-weight: 700;
+  letter-spacing: .1em;
+  background: linear-gradient(#e3e3e3, #e3e3e3) right center / calc(100% - 6.6em) 1px no-repeat;
+}
+[data-md-color-scheme="slate"] .md-typeset .textbook-roadmap::before {
+  color: #d2d2d2;
+  background-image: linear-gradient(rgba(255, 255, 255, .1), rgba(255, 255, 255, .1));
+}
+
+/* まとめ箱：問題の枠の本文と同じ灰色の地。見出しは本文と同じ大きさで，細い線で区切るだけ */
+.md-typeset .tb-box {
+  margin: 1.4rem 0 1.6rem;
+  background: #f6f6f6;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-box {
+  background: rgba(255, 255, 255, .035);
+}
+.md-typeset .tb-box__title {
+  margin: 0;
+  padding: .6rem 1.1rem .5rem;
+  border-bottom: 1px solid #e3e3e3;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-box__title {
+  border-bottom-color: rgba(255, 255, 255, .1);
+}
+/* 公式のまとめ箱は，見出しを問題ページの「問題」の帯と同じ黒にする */
+.md-typeset .tb-box .tb-box__title {
+  border-bottom: none;
+  background: var(--site-navy);
+  color: #fff;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-box .tb-box__title {
+  background: rgba(255, 255, 255, .12);
+  color: #e3e3e3;
+}
+.md-typeset .tb-box__body {
+  padding: .5em 1.1rem .7em;
+}
+.md-typeset .tb-box__body > :first-child { margin-top: 0; }
+.md-typeset .tb-box__body > :last-child { margin-bottom: 0; }
+
+/* 動く図：まとめ箱と同じ灰色の地。図もつまみも白黒だけで描く */
+.md-typeset .tb-widget {
+  margin: 1.5rem 0 1.8rem;
+  padding: .9rem 1.1rem 1rem;
+  background: #f6f6f6;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-widget {
+  background: rgba(255, 255, 255, .035);
+}
+.md-typeset .tb-widget__title {
+  margin: 0 0 .4rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.md-typeset .tb-widget__stage {
+  display: flex;
+  justify-content: center;
+  margin: .3rem 0 .7rem;
+}
+.md-typeset .tb-widget__stage svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+}
+.md-typeset .tb-widget__controls {
+  display: grid;
+  gap: .5rem;
+  padding-top: .7rem;
+  border-top: 1px solid #e3e3e3;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-widget__controls { border-top-color: rgba(255, 255, 255, .1); }
+.md-typeset .tb-widget__row {
+  display: grid;
+  grid-template-columns: 8rem 1fr 3.6rem;
+  grid-template-areas: "name range val";
+  align-items: center;
+  gap: .3rem .8rem;
+}
+.md-typeset .tb-widget__row > span:first-child { grid-area: name; }
+.md-typeset .tb-widget__row input[type="range"] {
+  grid-area: range;
+  width: 100%;
+  margin: 0;
+  accent-color: #1f1f1f;
+  cursor: pointer;
+}
+[data-md-color-scheme="slate"] .md-typeset .tb-widget__row input[type="range"] {
+  accent-color: #d2d2d2;
+}
+.md-typeset .tb-widget__val {
+  grid-area: val;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.md-typeset .tb-widget__caption {
+  margin: .7rem 0 0;
+  line-height: 1.7;
+}
+/* スマホ：名前と値を1行目に，つまみを2行目の全幅に置く */
+@media screen and (max-width: 45em) {
+  .md-typeset .tb-widget { padding: .8rem .9rem .9rem; }
+  .md-typeset .tb-widget__row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "name val" "range range";
+  }
+}

@@ -1,0 +1,50 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Train car outline
+  \draw[line width=0.75pt, black!70] (0, 0) rectangle (4.2, 2.45);
+  % Acceleration arrow of train car on top-right
+  \draw[->, line width=0.9pt] (3.35, 2.75) -- (4.35, 2.75);
+  \node[left, font=\footnotesize] at (3.35, 2.75) {$\boldsymbol{\alpha}$};
+
+  % Pivot on ceiling at (2.3, 2.45)
+  \coordinate (P) at (2.3, 2.45);
+  \fill (P) circle (1.4pt);
+
+  % Vertical dashed reference line
+  \draw[dashed, line width=0.45pt, black!60] (P) -- (2.3, 0.45);
+
+  % Pendulum tilted backward (left) by theta0 = 26 deg, length 1.42
+  \pgfmathsetmacro{\th}{26}
+  \pgfmathsetmacro{\len}{1.42}
+  \pgfmathsetmacro{\mx}{2.3 - \len*sin(\th)}
+  \pgfmathsetmacro{\my}{2.45 - \len*cos(\th)}
+
+  \draw[line width=0.85pt] (P) -- (\mx, \my);
+  \filldraw[fill=black!15, draw=black] (\mx, \my) circle (0.13);
+  \node[above left=-1pt, font=\footnotesize] at ({\mx - 0.08}, {\my + 0.04}) {$m$};
+
+  % Angle theta0 arc
+  \draw[line width=0.5pt] (2.3, 1.80) arc (-90:{-90-\th}:0.65);
+  \node[below, font=\footnotesize] at (2.14, 1.77) {$\theta_0$};
+
+  % Forces on m inside train frame
+  % Tension S along string toward P (label on left, clear of theta0 arc)
+  \draw[->, line width=0.9pt] (\mx, \my) -- ({\mx + 0.85*sin(\th)}, {\my + 0.85*cos(\th)});
+  \node[above left=-1pt, font=\footnotesize] at ({\mx + 0.65*sin(\th)}, {\my + 0.65*cos(\th)}) {$\boldsymbol{S}$};
+
+  % Gravity mg straight down
+  \draw[->, line width=0.85pt] (\mx, \my) -- (\mx, {\my - 0.72});
+  \node[right=1pt, font=\footnotesize] at (\mx, {\my - 0.60}) {$m\boldsymbol{g}$};
+
+  % Inertial force -m alpha straight left
+  \draw[->, line width=0.85pt] (\mx, \my) -- ({\mx - 0.46}, \my);
+  \node[left=1pt, font=\footnotesize] at ({\mx - 0.46}, \my) {$-m\boldsymbol{\alpha}$};
+
+  % Apparent gravity m g_eff dashed diagonal
+  \draw[->, dashed, line width=0.8pt] (\mx, \my) -- ({\mx - 0.46}, {\my - 0.72});
+  \node[below left=-2pt, font=\footnotesize] at ({\mx - 0.46}, {\my - 0.68}) {$m\boldsymbol{g}_{\mathrm{eff}}$};
+\end{tikzpicture}
+\end{document}
