@@ -2254,9 +2254,19 @@ html { scroll-behavior: smooth; }
 .toc-row__num--textbook,
 .side-chapter__num--textbook,
 .chapter-list__num--textbook { display: inline-flex; align-items: center; }
-/* 基本事項のページは，番号の代わりに開いた本のアイコンを番号と同じ色で置く */
-:is(.toc-row__num--textbook, .side-chapter__num--textbook, .chapter-list__num--textbook) svg { width: 1em; height: 1em; fill: currentColor; }
+/* 基本事項のページは，番号の代わりに題名と同じ灰色の丸＋ペンを小さく置き，行の文字の高さの中央にそろえる */
+.md-typeset a.toc-row--textbook { align-items: center; }
+.side-chapter__link--textbook, .chapter-list__link:has(.chapter-list__num--textbook) { align-items: center; }
 .side-chapter__num--textbook, .chapter-list__num--textbook { min-width: 1.6em; }
+.tb-pen { position: relative; display: block; width: 1.4em; height: 1.4em; border-radius: 50%; background: #ececec; }
+.tb-pen::after {
+  content: ""; position: absolute; left: .44em; top: .44em; width: .52em; height: .52em;
+  background: var(--site-navy);
+  -webkit-mask: url("../assets/icons/pencil.svg") center / contain no-repeat;
+  mask: url("../assets/icons/pencil.svg") center / contain no-repeat;
+}
+[data-md-color-scheme="slate"] .tb-pen { background: rgba(255, 255, 255, .08); }
+[data-md-color-scheme="slate"] .tb-pen::after { background: #d2d2d2; }
 
 /* 前提となる知識：黒地に白字の吹き出しを箱の外に置き，リンクは灰色の地の箱に1行ずつ並べる */
 .md-typeset .tb-prereq { margin: 1.6rem 0 2.2rem; }

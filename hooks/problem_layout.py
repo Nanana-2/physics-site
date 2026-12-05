@@ -501,7 +501,7 @@ def _subject_index(html, page, config):
             if _front_matter(md_path).get("type") == "textbook":
                 rows += (
                     f'<a class="toc-row toc-row--textbook" href="{href}">'
-                    f'<span class="toc-row__num toc-row__num--textbook" aria-hidden="true">{_icon("book-open")}</span>'
+                    f'<span class="toc-row__num toc-row__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>'
                     f'<span class="toc-row__title">{name}</span></a>'
                 )
             else:

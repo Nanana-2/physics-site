@@ -338,7 +338,7 @@
                 <li>
                   <a class="chapter-list__link{% if item.active %} is-current{% endif %}" href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>
                     {%- if is_tb %}
-                      <span class="chapter-list__num chapter-list__num--textbook" aria-hidden="true">{% include ".icons/fontawesome/solid/book-open.svg" %}</span>{{ item.title }}
+                      <span class="chapter-list__num chapter-list__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>{{ item.title }}
                     {%- else %}
                       <span class="chapter-list__num">{{ chapter_no }}-{{ prob.idx }}</span>{{ item.title }}
                     {%- endif %}
