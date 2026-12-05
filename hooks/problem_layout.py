@@ -260,37 +260,107 @@ def _problem_info(docs: Path, key: str):
     return subject, number, title, f"{subject}/{chapter}/{stem}/"
 
 
+# ---- 院試過去問との関連：pastexam/todai-ributsu/related_links.md の「過去問ごとの関連一覧」を読む ----
+# 各過去問は「#### `<過去問キー>` 題名」で始まり，その下に「関連する本編の問題」「関連する過去問」の箇条書きが
+# `<キー>` で始まる形で並ぶ。本編の問題ページには，そこから逆に引いた過去問を新しい年度から並べる。
+EXAM_LINKS_FILE = Path(__file__).resolve().parent.parent / "pastexam" / "todai-ributsu" / "related_links.md"
+EXAM_DIR = "pastexam/todai-ributsu"
+
+
+def _exam_links() -> dict:
+    if "exam" in _related_cache:
+        return _related_cache["exam"]
+    links = {"main": {}, "exam": {}, "reverse": {}}
+    if EXAM_LINKS_FILE.exists():
+        text = EXAM_LINKS_FILE.read_text(encoding="utf-8")
+        body = text.split("## 過去問ごとの関連一覧", 1)[-1].split("\n## ", 1)[0]
+        for block in re.split(r"^#### ", body, flags=re.M)[1:]:
+            key = re.match(r"`([^`]+)`", block).group(1)
+            main, exam, target = [], [], None
+            for line in block.splitlines():
+                if "**関連する本編の問題**" in line:
+                    target = main
+                elif "**関連する過去問**" in line:
+                    target = exam
+                elif target is not None:
+                    m = re.match(r"\s+- `([^`]+)`", line)
+                    if m:
+                        target.append(m.group(1))
+            links["main"][key] = main
+            links["exam"][key] = exam
+            # 一覧は新しい年度から並んでいるので，読んだ順に足せば逆引きも新しい順になる
+            for other in main:
+                links["reverse"].setdefault(other, []).append(key)
+    _related_cache["exam"] = links
+    return links
+
+
+def _exam_info(docs: Path, key: str):
+    meta = _front_matter(docs / EXAM_DIR / f"{key}.md")
+    head, _, name = meta.get("title", key).partition("：")
+    return f"{name or head}【{head}】", f"{EXAM_DIR}/{key}/"
+
+
+def _related_section(label: str, links, cls: str = "") -> str:
+    items = "".join(f'<li><a class="related__link" href="{href}">{text}</a></li>' for href, text in links)
+    return (
+        f'<section class="related{cls}" aria-label="{label}">'
+        f'<span class="related__label"><span class="related__icon" aria-hidden="true">{_icon("link")}</span>{label}</span>'
+        f'<ul class="related__list">{items}</ul></section>'
+    )
+
+
 def _related_html(page, config) -> str:
     src = page.file.src_uri
+    docs = Path(config["docs_dir"])
+    here = page.url.rstrip("/") or "."
+    names = {slug: name for slug, name, _, _ in (*HOME_SUBJECTS, *MATH_SUBJECTS)}
+    exam_links = _exam_links()
+
+    def main_link(key):
+        subject, number, title, url = _problem_info(docs, key)
+        return posixpath.relpath(url, here) + "/", f"{title}【{names.get(subject, subject)}】"
+
+    def exam_link(key):
+        text, url = _exam_info(docs, key)
+        return posixpath.relpath(url, here) + "/", text
+
+    em = re.fullmatch(EXAM_DIR + r"/(\w+)\.md", src)
+    if em and em.group(1) != "index":
+        key = em.group(1)
+        html = ""
+        main = exam_links["main"].get(key, [])[:5]
+        if main:
+            html += _related_section("関連", [main_link(k) for k in main])
+        exams = exam_links["exam"].get(key, [])[:5]
+        if exams:
+            html += _related_section("院試", [exam_link(k) for k in exams], " related--exam")
+        return html
+
     m = re.match(r"(\d\d[a-z_]+)/\d\d/(\d\d_\d\d\d)\.md$", src)
     if not m:
         return ""
-    docs = Path(config["docs_dir"])
     key = f"{m.group(1)}/{m.group(2)}"
+    html = ""
     others = _related_index(docs).get(key, [])
-    if not others:
-        return ""
-    # 他の分野の問題を先に，最大5つ
-    others = sorted(others, key=lambda k: k.split("/")[0] == m.group(1))[:5]
-    names = {slug: name for slug, name, _, _ in (*HOME_SUBJECTS, *MATH_SUBJECTS)}
-    here = page.url
-    items = ""
-    for other in others:
-        subject, number, title, url = _problem_info(docs, other)
-        href = posixpath.relpath(url, here.rstrip("/") or ".") + "/"
-        items += f'<li><a class="related__link" href="{href}">{title}【{names.get(subject, subject)}】</a></li>'
-    return (
-        '<section class="related" aria-label="関連">'
-        f'<span class="related__label"><span class="related__icon" aria-hidden="true">{_icon("link")}</span>関連</span>'
-        f'<ul class="related__list">{items}</ul></section>'
-    )
+    if others:
+        # 他の分野の問題を先に，最大5つ
+        others = sorted(others, key=lambda k: k.split("/")[0] == m.group(1))[:5]
+        html += _related_section("関連", [main_link(k) for k in others])
+    exams = exam_links["reverse"].get(key, [])[:3]
+    if exams:
+        html += _related_section("院試", [exam_link(k) for k in exams], " related--exam")
+    return html
 
 
 def on_post_page(output, page, config):
     related = _related_html(page, config)
     if related:
         # 次の問題とこの章の問題の下（参考文献一覧の上）に置く
+        # 過去問のページには参考文献の欄がないので，共有ボタンの上に置く
         at = output.find('<nav class="page-links')
+        if at < 0:
+            at = output.find('<section class="page-share')
         if at < 0:
             at = output.rfind("</article>")
         if at >= 0:
