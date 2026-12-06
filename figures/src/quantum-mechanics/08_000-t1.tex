@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.20,0) -- (5.55,0) node[right=-1pt, font=\small] {$r$};
+  \draw[->, line width=0.4pt] (0,-2.05) -- (0,2.35) node[above=-1pt, font=\small] {$V_{\text{eff}}(r)$};
+
+  % l = 0: pure attractive Coulomb V(r) = -0.85/r (dashed)
+  \draw[dashed, line width=0.8pt, smooth, samples=70, domain=0.42:5.10]
+    plot (\x, {-0.85/\x});
+  \node[below right=-1pt, font=\scriptsize] at (0.55,-1.55) {$l = 0$};
+
+  % l >= 1: V_eff(r) = -2.3/r + 1.5/r^2
+  \draw[line width=1.1pt, smooth, samples=90, domain=0.49:5.10]
+    plot (\x, {-2.30/\x + 1.50/(\x*\x)});
+  \node[right=2pt, font=\scriptsize] at (0.55,1.45) {$l \ge 1$};
+
+  % Bound state energy E < 0
+  \draw[dotted, line width=0.55pt, black!65] (0,-0.55) -- (4.30,-0.55);
+  \node[left=1pt, font=\scriptsize] at (0,-0.55) {$E < 0$};
+
+  % Minimum marker V_min
+  \draw[dotted, line width=0.5pt, black!65] (1.304,0) -- (1.304,-0.882) -- (0,-0.882);
+  \node[left=1pt, font=\scriptsize] at (0,-0.882) {$V_{\min}$};
+\end{tikzpicture}
+\end{document}
