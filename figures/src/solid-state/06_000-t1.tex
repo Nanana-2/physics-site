@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4.5pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  guide/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % Axes: x = E/E_F (0..1.75 -> 0..5.0), y = f(E) (0..1 -> 0..2.1)
+  % Put E_F at x = 2.8, f=1 at y = 2.0
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$E$};
+  \draw[axis] (0,0) -- (0,2.5) node[above, lbl] {$f(E)$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % T = 0 step function
+  \draw[curve, dashed] (0,2.0) -- (2.8,2.0) -- (2.8,0) -- (5.1,0);
+
+  % T > 0 Fermi-Dirac (stable form avoiding exp overflow: if x>2.8 use exp(-u)/(1+exp(-u)), else 1/(1+exp(u)))
+  \draw[curve, domain=0:2.8, samples=60]
+    plot (\x, {2.0 / (1 + exp((\x - 2.8)/0.22))});
+  \draw[curve, domain=2.8:5.1, samples=60]
+    plot (\x, {2.0 * exp((2.8 - \x)/0.22) / (1 + exp((2.8 - \x)/0.22))});
+
+  % Shaded thermal window around E_F: [2.8-0.38, 2.8+0.38]
+  \draw[guide] (2.42,0) -- (2.42,2.0);
+  \draw[guide] (3.18,0) -- (3.18,2.0);
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.45pt]
+    (2.42,2.18) -- (3.18,2.18) node[midway, above, lbl] {$\sim k_{\mathrm{B}}T$};
+
+  % Markers
+  \fill (2.8,1.0) circle[radius=1.5pt];
+  \node[below, lbl] at (2.8,0) {$E_{\mathrm{F}}$};
+  \node[left, lbl] at (0,2.0) {$1$};
+  \node[lbl, left] at (1.8,1.62) {$T = 0$};
+  \node[lbl, right] at (3.35,0.62) {$T > 0$};
+\end{tikzpicture}
+\end{document}

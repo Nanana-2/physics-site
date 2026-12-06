@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\small}
+]
+  % Top view (x-y plane) showing carrier force balance for electron (q=-e)
+  \fill[black!10] (0,0) rectangle (5.0,2.2);
+  \draw[line width=0.6pt] (0,0) -- (5.0,0);
+  \draw[line width=0.6pt] (0,2.2) -- (5.0,2.2);
+
+  % Axes labels
+  \draw[axis] (-0.5,0) -- (-0.5,2.4) node[above, lbl] {$y$};
+  \node[left, lbl] at (-0.5,0) {$0$};
+  \node[left, lbl] at (-0.5,2.2) {$w$};
+
+  % B out of page (+z)
+  \draw[line width=0.5pt] (4.5,1.8) circle[radius=4.5pt];
+  \fill (4.5,1.8) circle[radius=1.2pt];
+  \node[left, lbl] at (4.3,1.8) {$\boldsymbol{B}$};
+
+  % Carrier (q=-e) moving left (v_x < 0 for I > 0)
+  \draw[fill=white, line width=0.6pt] (2.5,1.1) circle[radius=5.0pt];
+  \node[lbl] at (2.5,1.1) {\tiny $-e$};
+  \draw[-{Stealth[length=4pt]}, line width=0.8pt] (2.25,1.1) -- (1.1,1.1)
+    node[above, lbl] {$v_x < 0$};
+
+  % Lorentz force q(v x B) downward (-y) for q=-e, v_x<0, B_z>0: (-e)(-v_x e_x x B e_z) = -e v_x B e_y -> -y
+  \draw[-{Stealth[length=4pt]}, line width=0.85pt] (2.5,0.88) -- (2.5,0.22)
+    node[midway, right, lbl] {$q(\boldsymbol{v}\times\boldsymbol{B})$};
+
+  % Hall electric force q E_y upward (+y), so E_y < 0, V(w) > V(0)
+  \draw[-{Stealth[length=4pt]}, line width=0.85pt, dashed] (2.5,1.32) -- (2.5,1.98)
+    node[midway, right, lbl] {$q\mathcal{E}_y$};
+
+  % Edge charges: bottom y=0 (-), top y=w (+)
+  \node[lbl] at (0.6,0.2) {$-$};
+  \node[lbl] at (1.5,0.2) {$-$};
+  \node[lbl] at (3.6,0.2) {$-$};
+  \node[lbl] at (0.6,2.0) {$+$};
+  \node[lbl] at (1.5,2.0) {$+$};
+  \node[lbl] at (3.6,2.0) {$+$};
+\end{tikzpicture}
+\end{document}

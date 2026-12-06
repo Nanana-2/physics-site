@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4.5pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  guide/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % Axes: X = 2.0 * (omega / omega_p), omega/omega_p = 1 -> X = 2.0
+  % eps_r(x) = 1 - 1/x^2, scaled Y = 1.3 * (1 - (2/X)^2)
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$\omega/\omega_{\mathrm{p}}$};
+  \draw[axis] (0,-2.0) -- (0,2.0) node[above, lbl] {$\varepsilon_{\mathrm{r}}(\omega)$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Asymptote eps_r = 1 (Y = 1.3)
+  \draw[guide] (0,1.3) -- (5.2,1.3);
+  \node[left, lbl] at (0,1.3) {$1$};
+
+  % Curve eps_r = 1 - (2/X)^2 from X = 1.25 to 5.2
+  % Wait: at X = 1.26, 1 - (2/1.26)^2 = 1 - 2.52 = -1.52 -> Y = -1.97
+  \draw[curve, domain=1.28:5.2, samples=100]
+    plot (\x, {1.3*(1 - (2.0/\x)^2)});
+
+  % Marker at omega/omega_p = 1 (X = 2.0, Y = 0)
+  \fill (2.0,0) circle[radius=1.6pt];
+  \node[above left, lbl] at (2.0,0.05) {$1$};
+
+  % Regime notes (math only)
+  \node[lbl, right] at (0.3,-1.25) {$\varepsilon_{\mathrm{r}} < 0$};
+  \node[lbl] at (3.6,0.48) {$\varepsilon_{\mathrm{r}} > 0$};
+\end{tikzpicture}
+\end{document}
