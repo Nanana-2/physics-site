@@ -28,7 +28,7 @@
   % Coordinate axes at corner O
   \draw[axis] (0,0) -- (3.8,0) node[right, lbl] {$x$};
   \draw[axis] (0,0) -- (0,3.2) node[above, lbl] {$z$};
-  \draw[axis] (\dx,\dy) -- (1.45,1.12);
+  \draw[axis] (\dx,\dy) -- (1.22,0.98) node[below right, lbl] {$y$};
   \node[below left, lbl] at (0,0) {$O$};
 
   % Length labels
@@ -37,9 +37,9 @@
   \node[below right, lbl] at (\L+\dx/2,\dy/2) {$L$};
 
   % Electron wavevector k inside box
-  \draw[-{Stealth[length=4.5pt]}, line width=0.9pt] (1.1,1.1) -- (2.15,2.05)
-    node[above right, lbl] {$\boldsymbol{k}$};
-  \fill (1.1,1.1) circle[radius=1.8pt];
-  \node[below, lbl] at (1.1,1.05) {$e^-$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.9pt] (1.55,1.48) -- (2.15,2.05)
+    node[above, lbl] {$\boldsymbol{k}$};
+  \fill (1.55,1.48) circle[radius=1.8pt];
+  \node[above left, lbl] at (1.52,1.50) {$e^-$};
 \end{tikzpicture}
 \end{document}

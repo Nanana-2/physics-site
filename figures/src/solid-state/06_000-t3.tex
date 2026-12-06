@@ -10,7 +10,7 @@
   % Equilibrium sphere centered at (0,0) radius 1.55 (dashed)
   % Shifted sphere centered at (-0.42, 0) radius 1.55 (solid)
   \def\R{1.55}
-  \def\dk{-0.42}
+  \def\dk{-0.52}
 
   % Shade shifted circle minus original circle approximately by filling shifted black!12 and original white, then redraw axes?
   % Even cleaner: fill shifted disk black!15, fill equilibrium disk white, draw dashed original circle and solid shifted circle!
@@ -30,8 +30,8 @@
   \node[below right, lbl] at (0,0) {$O$};
 
   % Shift arrow delta k
-  \draw[-{Stealth[length=3.5pt]}, line width=0.8pt] (0,0.22) -- (\dk,0.22)
-    node[midway, above, lbl] {$\delta k_x$};
+  \draw[-{Stealth[length=3.5pt]}, line width=0.8pt] (0,0.22) -- (\dk,0.22);
+  \node[above left, lbl] at (-0.06,0.22) {$\delta k_x$};
 
   % Radius k_F
   \draw[-{Stealth[length=3.5pt]}, line width=0.45pt] (0,0) -- (52:\R)
