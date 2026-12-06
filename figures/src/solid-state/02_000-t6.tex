@@ -1,0 +1,55 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  lbl/.style={font=\small}
+]
+  % Top: Bonding orbital psi_b (shared continuous peanut-like electron cloud around A and B)
+  \begin{scope}[yshift=2.2cm]
+    \node[lbl, anchor=west] at (-2.8,0.85) {$\psi_{\mathrm{b}}$};
+    % Continuous shaded contour enclosing both A(-0.8,0) and B(+0.8,0)
+    \draw[line width=0.8pt, fill=black!14]
+      (-0.8,0.68) .. controls (-0.2,0.68) and (0.2,0.68) .. (0.8,0.68)
+      .. controls (1.55,0.68) and (1.55,-0.68) .. (0.8,-0.68)
+      .. controls (0.2,-0.68) and (-0.2,-0.68) .. (-0.8,-0.68)
+      .. controls (-1.55,-0.68) and (-1.55,0.68) .. (-0.8,0.68) -- cycle;
+
+    \fill (-0.8,0) circle[radius=2.0pt];
+    \fill (0.8,0) circle[radius=2.0pt];
+    \node[below, lbl] at (-0.8,-0.04) {$\mathrm{A}$};
+    \node[below, lbl] at (0.8,-0.04) {$\mathrm{B}$};
+    \node[lbl] at (-1.85,0) {$+$};
+    \node[lbl] at (1.85,0) {$+$};
+    \node[above, lbl] at (0,0.06) {$+$};
+  \end{scope}
+
+  % Bottom: Antibonding orbital psi_a (two separated opposite-sign lobes with nodal plane at M)
+  \begin{scope}
+    \node[lbl, anchor=west] at (-2.8,0.85) {$\psi_{\mathrm{a}}$};
+
+    % Left lobe (+)
+    \draw[line width=0.8pt, fill=black!14]
+      (-0.95,0.68) .. controls (-0.3,0.62) and (-0.18,0.28) .. (-0.18,0)
+      .. controls (-0.18,-0.28) and (-0.3,-0.62) .. (-0.95,-0.68)
+      .. controls (-1.65,-0.68) and (-1.65,0.68) .. (-0.95,0.68) -- cycle;
+
+    % Right lobe (-)
+    \draw[line width=0.8pt, fill=black!6]
+      (0.95,0.68) .. controls (0.3,0.62) and (0.18,0.28) .. (0.18,0)
+      .. controls (0.18,-0.28) and (0.3,-0.62) .. (0.95,-0.68)
+      .. controls (1.65,-0.68) and (1.65,0.68) .. (0.95,0.68) -- cycle;
+
+    % Nodal plane at x = 0
+    \draw[line width=0.6pt, dashed] (0,-0.88) -- (0,0.88);
+    \node[below, lbl] at (0,-0.92) {$\mathrm{M}$};
+
+    \fill (-0.85,0) circle[radius=2.0pt];
+    \fill (0.85,0) circle[radius=2.0pt];
+    \node[below, lbl] at (-0.85,-0.04) {$\mathrm{A}$};
+    \node[below, lbl] at (0.85,-0.04) {$\mathrm{B}$};
+    \node[lbl] at (-1.85,0) {$+$};
+    \node[lbl] at (1.85,0) {$-$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
