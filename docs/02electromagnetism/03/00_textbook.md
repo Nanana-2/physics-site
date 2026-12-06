@@ -34,7 +34,7 @@ type: textbook
 その結果，球の表面には $\sigma_b = P\cos\theta$ の束縛電荷が現れ，球の内部には分極と逆向きの一定電場 $\boldsymbol{E}_{\mathrm{in}} = -\dfrac{\boldsymbol{P}}{3\varepsilon_0}$ が生じます。
 
 <aside class="rigor-note" data-summary="表面束縛電荷から体積束縛電荷の式を導く" markdown>
-体積 $V$ を囲む誘電体内部の任意の閉曲面 $S$ を考えます。外から $S$ をまたいで内部へ移動した束縛電荷の総量 $Q_b$ は，表面束縛電荷の積分と符号が逆になり $Q_b = -\oint_S \boldsymbol{P}\cdotd\boldsymbol{S}$ です。
+体積 $V$ を囲む誘電体内部の任意の閉曲面 $S$ を考えます。外から $S$ をまたいで内部へ移動した束縛電荷の総量 $Q_b$ は，表面束縛電荷の積分と符号が逆になり $Q_b = -\oint_S \boldsymbol{P}\cdot d\boldsymbol{S}$ です。
 
 右辺にガウスの発散定理を適用すると $Q_b = -\int_V \nabla\cdot\boldsymbol{P}\,dV$ となります。
 
@@ -65,7 +65,7 @@ $$
 
 そこでかっこ内のベクトルを**電束密度** $\boldsymbol{D} \equiv \varepsilon_0\boldsymbol{E} + \boldsymbol{P}$ と定義します。すると $\nabla\cdot\boldsymbol{D} = \rho_f$ となり，右辺に自由電荷だけが残るすっきりした形になります。
 
-両辺を閉曲面 $S$ の内部で積分すれば，誘電体中のガウスの法則 $\oint_S \boldsymbol{D}\cdotd\boldsymbol{S} = Q_f$ が得られます。未知の束縛電荷を気にせず自由電荷 $Q_f$ だけから $\boldsymbol{D}$ を決められるのが最大の利点です。
+両辺を閉曲面 $S$ の内部で積分すれば，誘電体中のガウスの法則 $\oint_S \boldsymbol{D}\cdot d\boldsymbol{S} = Q_f$ が得られます。未知の束縛電荷を気にせず自由電荷 $Q_f$ だけから $\boldsymbol{D}$ を決められるのが最大の利点です。
 
 多くの絶縁体は電場に比例して分極する線形誘電体であり，$\boldsymbol{P} = \varepsilon_0\chi_e\boldsymbol{E}$ と書けます。このとき誘電率 $\varepsilon = \varepsilon_0(1 + \chi_e) = \varepsilon_r\varepsilon_0$ を用いて $\boldsymbol{D} = \varepsilon\boldsymbol{E}$ となります。
 
@@ -76,7 +76,7 @@ $$
 \begin{aligned}
 \boldsymbol{D} &= \varepsilon_0\boldsymbol{E} + \boldsymbol{P} \\
 \nabla\cdot\boldsymbol{D} &= \rho_f \\
-\oint_S \boldsymbol{D}\cdotd\boldsymbol{S} &= Q_f \\
+\oint_S \boldsymbol{D}\cdot d\boldsymbol{S} &= Q_f \\
 \boldsymbol{D} &= \varepsilon\boldsymbol{E} = \varepsilon_r\varepsilon_0\boldsymbol{E}
 \end{aligned}
 $$

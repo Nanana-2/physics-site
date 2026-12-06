@@ -58,7 +58,7 @@ $$
 閉曲面 $S$ を貫く電場の面積分を電束といいます。$S$ の内部に含まれる全電荷を $Q_{\mathrm{in}}$ とすると，次の関係が成り立ちます。
 
 $$
-\int_S \boldsymbol{E}\cdotd\boldsymbol{S} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
+\int_S \boldsymbol{E}\cdot d\boldsymbol{S} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
 $$
 
 たとえば原点に点電荷 $q$ があるとき，半径 $r$ の球面 $S$ を仮想的にとります。対称性から電場 $\boldsymbol{E}$ は球面上のどこでも同じ大きさ $E(r)$ をもち，外向き法線 $d\boldsymbol{S}$ と同じ向きになります。
@@ -68,11 +68,11 @@ $$
 ![点電荷を囲む球面のガウス面](../../assets/figures/electromagnetism/01_000-t1-dark.svg#only-dark)
 </figure>
 
-そのため内積 $\boldsymbol{E}\cdotd\boldsymbol{S} = E(r)\,dS$ となり，定数 $E(r)$ を積分の外へ出すことができます。
+そのため内積 $\boldsymbol{E}\cdot d\boldsymbol{S} = E(r)\,dS$ となり，定数 $E(r)$ を積分の外へ出すことができます。
 
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdotd\boldsymbol{S} &= E(r)\int_S dS \\
+\int_S \boldsymbol{E}\cdot d\boldsymbol{S} &= E(r)\int_S dS \\
 &= 4\pi r^2 E(r)
 \end{aligned}
 $$
@@ -84,7 +84,7 @@ $$
 <div class="tb-box" data-title="ガウスの法則（積分形・微分形）" markdown>
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdotd\boldsymbol{S} &= \frac{Q_{\mathrm{in}}}{\varepsilon_0} \\
+\int_S \boldsymbol{E}\cdot d\boldsymbol{S} &= \frac{Q_{\mathrm{in}}}{\varepsilon_0} \\
 \nabla\cdot\boldsymbol{E} &= \frac{\rho}{\varepsilon_0}
 \end{aligned}
 $$
@@ -102,7 +102,7 @@ $$
 
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdotd\boldsymbol{S} &= \int_V \nabla\cdot\boldsymbol{E}\,dV \\
+\int_S \boldsymbol{E}\cdot d\boldsymbol{S} &= \int_V \nabla\cdot\boldsymbol{E}\,dV \\
 \int_V \left(\nabla\cdot\boldsymbol{E} - \frac{\rho}{\varepsilon_0}\right)dV &= 0
 \end{aligned}
 $$

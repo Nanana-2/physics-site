@@ -25,8 +25,11 @@ type: textbook
 
 $$
 \begin{aligned}
-\boldsymbol{v}(t) &= \lim_{\Delta t \to 0} \frac{\boldsymbol{r}(t + \Delta t) - \boldsymbol{r}(t)}{\Delta t} = \frac{d\boldsymbol{r}}{dt} \\
-\boldsymbol{a}(t) &= \lim_{\Delta t \to 0} \frac{\boldsymbol{v}(t + \Delta t) - \boldsymbol{v}(t)}{\Delta t} = \frac{d\boldsymbol{v}}{dt} = \frac{d^2\boldsymbol{r}}{dt^2}
+\boldsymbol{v}(t) &= \lim_{\Delta t \to 0} \frac{\boldsymbol{r}(t + \Delta t) - \boldsymbol{r}(t)}{\Delta t} \\
+&= \frac{d\boldsymbol{r}}{dt} \\
+\boldsymbol{a}(t) &= \lim_{\Delta t \to 0} \frac{\boldsymbol{v}(t + \Delta t) - \boldsymbol{v}(t)}{\Delta t} \\
+&= \frac{d\boldsymbol{v}}{dt} \\
+&= \frac{d^2\boldsymbol{r}}{dt^2}
 \end{aligned}
 $$
 
@@ -97,8 +100,11 @@ $$
 <div class="tb-box" data-title="位置・速度・加速度の定義と微積分" markdown>
 $$
 \begin{aligned}
-\boldsymbol{v}(t) &= \lim_{\Delta t \to 0}\frac{\boldsymbol{r}(t+\Delta t)-\boldsymbol{r}(t)}{\Delta t} = \frac{d\boldsymbol{r}}{dt} \\
-\boldsymbol{a}(t) &= \lim_{\Delta t \to 0}\frac{\boldsymbol{v}(t+\Delta t)-\boldsymbol{v}(t)}{\Delta t} = \frac{d\boldsymbol{v}}{dt} = \frac{d^2\boldsymbol{r}}{dt^2}
+\boldsymbol{v}(t) &= \lim_{\Delta t \to 0}\frac{\boldsymbol{r}(t+\Delta t)-\boldsymbol{r}(t)}{\Delta t} \\
+&= \frac{d\boldsymbol{r}}{dt} \\
+\boldsymbol{a}(t) &= \lim_{\Delta t \to 0}\frac{\boldsymbol{v}(t+\Delta t)-\boldsymbol{v}(t)}{\Delta t} \\
+&= \frac{d\boldsymbol{v}}{dt} \\
+&= \frac{d^2\boldsymbol{r}}{dt^2}
 \end{aligned}
 $$
 
