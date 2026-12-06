@@ -424,17 +424,22 @@ def _textbook(html: str, page, config) -> str:
 
     html = convert_tb_boxes(html)
 
-    # 前提となる知識：黒地に白字の吹き出しを見出しにし，その下にリンクを1行ずつ並べる
-    def convert_prereq(m):
+    # 前提となる知識と，ページ末尾の発展：黒地に白字の吹き出しを見出しにし，その下の灰色の地の箱にリンクを1行ずつ並べる
+    def convert_links(m, label):
         links = re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', m.group(1))
         items = "".join(f'<li><a class="tb-prereq__link" href="{href}">{name}</a></li>' for href, name in links)
         return (
-            '<section class="tb-prereq" aria-label="前提となる知識">'
-            '<p class="tb-prereq__label">前提となる知識</p>'
+            f'<section class="tb-prereq" aria-label="{label}">'
+            f'<p class="tb-prereq__label">{label}</p>'
             f'<ul class="tb-prereq__list">{items}</ul></section>'
         )
 
-    html = re.sub(r'<section\b[^>]*class="related related--prereq"[^>]*>(.*?)</section>', convert_prereq, html, flags=re.DOTALL)
+    def convert_related(m):
+        found = re.search(r'<span class="related__label">(.*?)</span>', m.group(1))
+        return convert_links(m, found.group(1) if found else "発展")
+
+    html = re.sub(r'<section\b[^>]*class="related related--prereq"[^>]*>(.*?)</section>', lambda m: convert_links(m, "前提となる知識"), html, flags=re.DOTALL)
+    html = re.sub(r'<section\b[^>]*class="related"[^>]*>(.*?)</section>', convert_related, html, flags=re.DOTALL)
     html = re.sub(
         r'(<section\b[^>]*class="related[^"]*"[^>]*>\s*)<p>(<span class="related__label">.*?</span>)</p>',
         r"\1\2",
