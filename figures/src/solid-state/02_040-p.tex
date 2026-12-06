@@ -11,9 +11,10 @@
   \draw[line width=0.7pt] (-1.05,0) circle[radius=1.35];
   \draw[line width=0.7pt, dashed] (1.05,0) circle[radius=1.35];
 
-  % Internuclear axis and midpoint M
+  % Internuclear axis and midpoint M (leave gap below M for label)
   \draw[line width=0.45pt] (-2.7,0) -- (2.7,0);
-  \draw[line width=0.4pt, dotted] (0,-1.4) -- (0,1.4);
+  \draw[line width=0.4pt, dotted] (0,0.08) -- (0,1.4);
+  \draw[line width=0.4pt, dotted] (0,-0.62) -- (0,-1.4);
 
   % Protons A, B and midpoint M
   \fill (-1.05,0) circle[radius=2.0pt];
@@ -22,7 +23,7 @@
 
   \node[below, lbl] at (-1.05,-0.08) {$\mathrm{A}$};
   \node[below, lbl] at (1.05,-0.08) {$\mathrm{B}$};
-  \node[below right, lbl] at (0,-0.06) {$\mathrm{M}$};
+  \node[below, lbl] at (0,-0.08) {$\mathrm{M}$};
 
   \node[lbl] at (-1.75,0.8) {$\phi_{\mathrm{A}}$};
   \node[lbl] at (1.75,0.8) {$\phi_{\mathrm{B}}$};
