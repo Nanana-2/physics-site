@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Solution figure 11_058-s: Vortex core profile |psi(r)|/psi_0 (solid) and B(r)/B(0) (dashed)
+  \draw[->, line width=0.45pt] (0,0) -- (4.9,0) node[right, font=\small] {$r$};
+  \draw[->, line width=0.45pt] (0,0) -- (0,2.75) node[above, font=\small] {$|\psi|/\psi_0,\ B/B_0$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  \draw[dashed, black!45, line width=0.45pt] (0, 2.0) -- (4.4, 2.0);
+  \node[left, font=\footnotesize] at (-0.04, 2.0) {$1$};
+
+  % |psi(r)|/psi_0 = tanh(r / 0.55) -> core radius xi ~ 0.55
+  \draw[line width=1.1pt, smooth, samples=90, domain=0:4.4]
+    plot (\x, {2.0*tanh(\x/0.55)});
+  % B(r)/B0 = exp(-r / 1.9) -> penetration depth lambda ~ 1.9
+  \draw[dashed, black!75, line width=1.0pt, smooth, samples=90, domain=0:4.4]
+    plot (\x, {2.0*exp(-\x/1.85)});
+
+  \draw[<->, line width=0.5pt] (0, 0.35) -- (0.65, 0.35) node[midway, above, font=\footnotesize] {$\xi$};
+  \draw[<->, line width=0.5pt] (0, 2.25) -- (1.85, 2.25) node[midway, above, font=\footnotesize] {$\lambda$};
+
+  \node[above right, font=\footnotesize] at (2.4, 2.02) {$|\psi(r)|/\psi_0$};
+  \node[above right, font=\footnotesize] at (2.15, 0.65) {$B(r)/B_0$};
+\end{tikzpicture}
+\end{document}

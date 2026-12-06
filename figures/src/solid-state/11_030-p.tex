@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Problem figure 11_030-p: Type-I H_c(T) phase diagram
+  \draw[->, line width=0.45pt] (0,0) -- (4.6,0) node[right, font=\small] {$T$};
+  \draw[->, line width=0.45pt] (0,0) -- (0,2.9) node[above, font=\small] {$H$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded superconducting phase below H_c(T)
+  \fill[black!10] (0,0) -- plot[domain=0:3.6, samples=60] (\x, {2.2*(1 - (\x/3.6)^2)}) -- (3.6,0) -- cycle;
+  \draw[line width=1.05pt, smooth, samples=70, domain=0:3.6]
+    plot (\x, {2.2*(1 - (\x/3.6)^2)});
+
+  \node[left, font=\footnotesize] at (-0.04, 2.2) {$H_0$};
+  \node[below, font=\footnotesize] at (3.6, -0.04) {$T_{\mathrm{c}}$};
+  \node[font=\footnotesize] at (1.35, 0.72) {$G_{\mathrm{s}}(T,H)$};
+  \node[font=\footnotesize] at (2.75, 1.95) {$G_{\mathrm{n}}(T)$};
+  \node[above right, font=\footnotesize] at (1.85, 1.55) {$H_{\mathrm{c}}(T)$};
+  \draw[->, line width=0.45pt] (2.0, 1.62) -- (1.6, 1.77);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.0, line width=0.8pt]
+  % Textbook t2: Type-II vs Type-I H-T phase diagram overview
+  \draw[->, line width=0.45pt] (0,0) -- (5.2,0) node[right, font=\small] {$T$};
+  \draw[->, line width=0.45pt] (0,0) -- (0,3.2) node[above, font=\small] {$H$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % T_c tick
+  \node[below, font=\footnotesize] at (4.0, -0.04) {$T_{\mathrm{c}}$};
+  \fill (4.0, 0) circle (1.6pt);
+
+  % H_c2(T) upper curve
+  \draw[line width=1.05pt, smooth, samples=70, domain=0:4.0]
+    plot (\x, {2.7*(1 - (\x/4.0)^2)});
+  % H_c(T) thermodynamic (dashed reference)
+  \draw[dashed, black!60, line width=0.7pt, smooth, samples=70, domain=0:4.0]
+    plot (\x, {1.75*(1 - (\x/4.0)^2)});
+  % H_c1(T) lower curve
+  \draw[line width=1.05pt, smooth, samples=70, domain=0:4.0]
+    plot (\x, {0.95*(1 - (\x/4.0)^2)});
+
+  \node[left, font=\footnotesize] at (-0.04, 2.7) {$H_{\mathrm{c}2}$};
+  \node[left, font=\footnotesize] at (-0.04, 1.75) {$H_{\mathrm{c}}$};
+  \node[left, font=\footnotesize] at (-0.04, 0.95) {$H_{\mathrm{c}1}$};
+
+  \node[font=\footnotesize] at (1.35, 0.35) {$B=0$};
+  \node[font=\footnotesize] at (1.35, 1.85) {$\Phi_0$};
+\end{tikzpicture}
+\end{document}
