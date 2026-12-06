@@ -24,11 +24,11 @@ type: textbook
 
 3次元空間のベクトル $\boldsymbol{v}$ は，どの向きに座標軸を引くかとは無関係に存在しています。座標軸を決めて初めて成分 $(v_x, v_y, v_z)$ が定まります。
 
-量子力学の状態も同じで，どの基底で展開するかを決める前の状態ベクトルそのものを**ケット** $|\psi\rangle$ と書きます。第1章の波動関数 $\psi(x)$ は，この状態ベクトルを位置の座標軸に射影して取り出した成分にすぎません。
+量子力学の状態も同じで，位置という座標軸に射影した成分が第1章の波動関数 $\psi(x)$ です。そして第1章では，2つの状態の直交性 $\int_{-\infty}^{\infty} \phi^*(x)\psi(x)\,dx = 0$ や期待値 $\int_{-\infty}^{\infty} \psi^*(x)\hat{A}\psi(x)\,dx$ をつねに積分で計算していました。
 
-状態どうしの重なりや期待値を計算するには内積が必要です。そこでケットの相棒として，複素共役をとって横向きにした**ブラ** $\langle\phi|$ を用意します。
+この積分は，左側の関数に複素共役をとって掛けて足し上げるため，線形代数のベクトルの内積と同じ構造をしています。
 
-正規直交基底 $\{|n\rangle\}$ で $|\psi\rangle = \sum_n c_n |n\rangle$ と展開されるとき，対応するブラは各係数の複素共役をとって次の形になります。
+そこで位置 $x$ という具体的な変数から離れ，状態そのものを**ケット** $|\psi\rangle$ と書き，左側から複素共役をとって内積を作る相棒を**ブラ** $\langle\phi|$ と書きます。正規直交基底 $\{|n\rangle\}$ で $|\psi\rangle = \sum_n c_n |n\rangle$ と展開されるとき，対応するブラは各係数の複素共役をとって次の形になります。
 
 $$
 \langle\psi| = \sum_n c_n^* \langle n|
@@ -39,9 +39,16 @@ $$
 ![正規直交基底への状態ベクトルの射影](../../assets/figures/quantum-mechanics/02_000-t1-dark.svg#only-dark)
 </figure>
 
-ブラとケットをこの順に並べた $\langle\phi|\psi\rangle$ は複素数の内積を表し，順序を入れ替えると複素共役をとった $(\langle\phi|\psi\rangle)^* = \langle\psi|\phi\rangle$ になります。
+ブラとケットを並べた $\langle\phi|\psi\rangle$ は複素数の内積を表し，順序を入れ替えると複素共役をとった $(\langle\phi|\psi\rangle)^* = \langle\psi|\phi\rangle$ になります。位置基底で表した第1章の積分は，ブラケット記法ではそのまま次の式に対応します。
 
-たとえば位置の空間での積分 $\int_{-\infty}^{\infty} f^*(x)g(x)\,dx$ も，実は $\langle f|g\rangle$ という内積そのものです。第1章で確かめたエルミート演算子の固有関数の直交性や規格化条件も，ブラケットでは $\langle m|n\rangle = \delta_{mn}$ の1本で書けます。
+$$
+\begin{aligned}
+\langle\phi|\psi\rangle &= \int_{-\infty}^{\infty} \phi^*(x)\psi(x)\,dx \\
+\langle\psi|\hat{A}|\psi\rangle &= \int_{-\infty}^{\infty} \psi^*(x)\hat{A}\psi(x)\,dx
+\end{aligned}
+$$
+
+第1章で見慣れた位置の積分を $\langle\phi|\psi\rangle$ や $\langle\psi|\hat{A}|\psi\rangle$ と書けば，離散的な基底の和 $\sum_n b_n^* c_n$ とまったく同じ形で扱えます。エルミート演算子の固有関数の直交性と規格化条件も，$\langle m|n\rangle = \delta_{mn}$ の1本にまとまります。
 
 逆にケットの後ろにブラを背中合わせに並べた $|\phi\rangle\langle\psi|$ は数ではありません。右から来た状態 $|\chi\rangle$ を受け取ると，$\bigl(|\phi\rangle\langle\psi|\bigr)|\chi\rangle = \bigl(\langle\psi|\chi\rangle\bigr)|\phi\rangle$ のように内積 $\langle\psi|\chi\rangle$ 倍して $|\phi\rangle$ の向きへ移す演算子です。
 
@@ -203,7 +210,11 @@ $$
 
 2つ目は，ハミルトニアン $\hat{H} = \dfrac{\hat{p}^2}{2m} + V(\hat{x})$ に対して位置 $\hat{x}_{\mathrm{H}}$ と運動量 $\hat{p}_{\mathrm{H}}$ の方程式を計算すると，古典力学の運動方程式と同じ形の演算子の式 $\dfrac{d\hat{x}_{\mathrm{H}}}{dt} = \dfrac{\hat{p}_{\mathrm{H}}}{m}$ および $\dfrac{d\hat{p}_{\mathrm{H}}}{dt} = -V'(\hat{x}_{\mathrm{H}})$ が現れることです。
 
-さらにハミルトニアンが $\hat{H} = \hat{H}_0 + \hat{H}_{\mathrm{I}}$ と分かれるときは，よく知っている自由部分 $\hat{H}_0$ の時間発展だけを演算子側へ移し，相互作用 $\hat{H}_{\mathrm{I}}$ による変化だけを状態側で追う**相互作用描像**が便利になります。
+実際の問題では，井戸型ポテンシャルや孤立原子のようにすでに解ける系 $\hat{H}_0$ へ，外から当てた光や電場などの弱い影響 $\hat{H}_{\mathrm{I}}$ が後から加わり，$\hat{H} = \hat{H}_0 + \hat{H}_{\mathrm{I}}$ と分かれる場面がよくあります。
+
+そのままシュレーディンガー方程式で追うと $\hat{H}_0$ による決まりきった速い時間変化まで毎回抱え込むため，わかっている $\hat{H}_0$ の動きだけを演算子側へ預け，加わった $\hat{H}_{\mathrm{I}}$ による正味の変化だけを状態側で追います。
+
+この第3の立場を**相互作用描像**といい，のちの時間依存摂動論で光の吸収や放出を計算するときに使います。
 
 <aside class="rigor-note" data-summary="相互作用描像の定義と時間発展方程式を導く" markdown>
 $\hat{U}_0(t) = e^{-i\hat{H}_0 t/\hbar}$ を用いて，状態と演算子を $|\psi_{\mathrm{I}}(t)\rangle = \hat{U}_0^\dagger(t)|\psi_{\mathrm{S}}(t)\rangle$，$\hat{A}_{\mathrm{I}}(t) = \hat{U}_0^\dagger(t)\hat{A}_{\mathrm{S}}\hat{U}_0(t)$ と定めます。
