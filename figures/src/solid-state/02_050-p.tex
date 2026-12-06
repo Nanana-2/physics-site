@@ -19,15 +19,15 @@
 
   % Radius arrows
   \draw[-{Stealth[length=4pt]}, line width=0.45pt] (0,0) -- (30:2.0)
-    node[pos=0.82, above left, lbl] {$r_s$};
+    node[pos=0.86, above left, lbl] {$r_s$};
   \draw[-{Stealth[length=4pt]}, line width=0.45pt] (0,0) -- (-45:1.05)
     node[midway, below left, lbl] {$r$};
 
   % Shell dq label
-  \node[lbl] at (1.58,-0.78) {$dq$};
-  \draw[-{Stealth[length=3.5pt]}, line width=0.4pt] (1.38,-0.72) -- (-28:1.18);
+  \node[lbl] at (1.58,-0.82) {$dq$};
+  \draw[-{Stealth[length=3.5pt]}, line width=0.4pt] (1.38,-0.74) -- (-28:1.18);
 
-  % Background label
-  \node[lbl] at (-0.95,1.1) {$-e$};
+  % Background label cleanly inside outer annulus
+  \node[lbl] at (-1.12,1.22) {$-e$};
 \end{tikzpicture}
 \end{document}
