@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Source, two paths around solenoid with flux Phi, and screen
+  \fill (0.25,1.25) circle (1.6pt);
+  \node[left=2pt, font=\scriptsize] at (0.22,1.25) {$S$};
+
+  % Solenoid core containing magnetic flux Phi
+  \fill[black!15] (2.45,1.25) circle (0.38);
+  \draw[line width=0.95pt] (2.45,1.25) circle (0.38);
+  \node[font=\footnotesize] at (2.45,1.25) {$\Phi$};
+
+  % Upper path C_1 and lower path C_2 enclosing the solenoid with wide clearance
+  \draw[->, line width=0.9pt, smooth] (0.25,1.25) .. controls (1.25,2.50) and (3.55,2.50) .. (4.65,1.25);
+  \node[above=1pt, font=\scriptsize] at (1.15,2.08) {$C_1$};
+  \node[above=1pt, font=\scriptsize] at (2.45,2.22) {$\boldsymbol{B}=0,\, \boldsymbol{A}\neq 0$};
+
+  \draw[->, line width=0.9pt, smooth] (0.25,1.25) .. controls (1.25,0.00) and (3.55,0.00) .. (4.65,1.25);
+  \node[below=1pt, font=\scriptsize] at (1.15,0.42) {$C_2$};
+
+  % Screen on right with AB phase formula
+  \draw[line width=1.1pt] (4.75,0.20) -- (4.75,2.30);
+  \fill (4.75,1.25) circle (1.5pt);
+  \node[right=2pt, font=\scriptsize] at (4.78,1.50) {$\Delta\phi_{\text{AB}} = \frac{q}{\hbar}\oint\boldsymbol{A}\cdot d\boldsymbol{r}$};
+  \node[right=2pt, font=\scriptsize] at (4.78,0.98) {$= \frac{q\Phi}{\hbar}$};
+\end{tikzpicture}
+\end{document}
