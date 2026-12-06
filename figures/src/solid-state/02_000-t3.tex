@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4.5pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  guide/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % x-axis centered at midpoint M (x=0), range [-2.7, 2.7], y-axis up to 2.4
+  % phi_A(x) = exp(-((x+0.95)/0.85)^2), phi_B(x) = exp(-((x-0.95)/0.85)^2)
+  % Overlap S at M: phi_A(0) = exp(-(0.95/0.85)^2) = exp(-1.249) = 0.287
+  % Plot |psi_b|^2 = 0.65 * (phi_A + phi_B)^2 (at x=0: 0.65*(0.574)^2 = 0.214; wait make d=0.75 so overlap is prominent!)
+  % With d=0.75, width=0.85: phi_A(0) = exp(-(0.75/0.85)^2) = exp(-0.779) = 0.459 -> (2*0.459)^2 = 0.842!
+  \draw[axis] (-2.7,0) -- (2.8,0) node[right, lbl] {$x$};
+  \draw[axis] (0,0) -- (0,2.3) node[above, lbl] {$|\psi(x)|^2$};
+
+  % Nuclear positions A (-0.75) and B (+0.75) and midpoint M (0)
+  \draw[guide] (-0.75,0) -- (-0.75,1.9);
+  \draw[guide] (0.75,0) -- (0.75,1.9);
+  \fill (-0.75,0) circle[radius=1.8pt];
+  \fill (0.75,0) circle[radius=1.8pt];
+  \node[below, lbl] at (-0.75,0) {$\mathrm{A}$};
+  \node[below, lbl] at (0.75,0) {$\mathrm{B}$};
+  \node[below right, lbl] at (0,0) {$\mathrm{M}$};
+
+  % Bonding |psi_b|^2 (solid)
+  \draw[curve, domain=-2.5:2.5, samples=100]
+    plot (\x, {0.85*(exp(-((\x+0.75)/0.82)^2) + exp(-((\x-0.75)/0.82)^2))^2});
+  \node[lbl, above right] at (0.12,1.35) {$|\psi_{\mathrm{b}}|^2$};
+
+  % Antibonding |psi_a|^2 (dashed)
+  \draw[curve, dashed, domain=-2.5:2.5, samples=100]
+    plot (\x, {1.25*(exp(-((\x+0.75)/0.82)^2) - exp(-((\x-0.75)/0.82)^2))^2});
+  \node[lbl, right] at (1.55,0.85) {$|\psi_{\mathrm{a}}|^2$};
+\end{tikzpicture}
+\end{document}
