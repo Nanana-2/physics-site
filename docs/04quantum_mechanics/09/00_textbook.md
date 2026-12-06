@@ -6,9 +6,9 @@ type: textbook
 
 第8章までは，クーロンポテンシャルのように位置 $\boldsymbol{r}$ だけで決まるスカラーポテンシャル $V(\boldsymbol{r})$ の運動を扱ってきました。
 
-しかし磁場 $\boldsymbol{B}$ の中を動く電荷 $q$ の粒子が受けるローレンツ力 $q\boldsymbol{v}\times\boldsymbol{B}$ は速度に依存するため，通常のポテンシャルエネルギーでは表せません。そこで量子力学でも電磁気学や解析力学にならい，スカラーポテンシャル $\phi(\boldsymbol{r}, t)$ とベクトルポテンシャル $\boldsymbol{A}(\boldsymbol{r}, t)$ を使ってハミルトニアンを組み立てます。
+古典電磁気学では電場 $\boldsymbol{E}$ と磁場 $\boldsymbol{B}$ が粒子に力を及ぼす主役であり，スカラーポテンシャル $\phi$ やベクトルポテンシャル $\boldsymbol{A}$ は計算のための補助変数でした。しかしローレンツ力 $q\boldsymbol{v}\times\boldsymbol{B}$ は速度に依存して通常の $V(\boldsymbol{r})$ で書けないため，量子力学のハミルトニアンには $\boldsymbol{E}, \boldsymbol{B}$ ではなく $(\phi, \boldsymbol{A})$ が直接現れます。
 
-この章では電磁ポテンシャルを組み込む最小結合の規則と確率流密度から出発し，ゲージ不変性とアハラノフ・ボーム効果，さらに一様磁場中のランダウ準位と原子のゼーマン効果までを順に整理します。
+こうして量子力学では電磁ポテンシャル $(\phi, \boldsymbol{A})$ が主役に代わり，波動関数の位相を通じて磁場のない領域にも影響が及びます。この章では最小結合と保存電流から出発し，ゲージ不変性とアハラノフ・ボーム効果，さらにランダウ準位とゼーマン効果を順に整理します。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -86,13 +86,13 @@ $-i\hbar\boldsymbol{\nabla}(e^{i\Lambda}\psi) = e^{i\Lambda}(-i\hbar\boldsymbol{
 左辺の $i\hbar\frac{\partial}{\partial t}(e^{i\Lambda}\psi)$ から出る $-\hbar\frac{\partial\Lambda}{\partial t} = -q\frac{\partial\chi}{\partial t}$ も右辺の $q\phi'$ の変化と打ち消し合うため，変換後のシュレーディンガー方程式は元の式に因子 $e^{i\Lambda}$ を掛けたものになります。
 </aside>
 
-ゲージ変換で位相が変わるだけなら，ベクトルポテンシャル $\boldsymbol{A}$ 自体は観測にかからない単なる計算上の道具のように見えます。しかし空間に穴が開いていたり磁束が局在していたりすると，状況が変わります。
+ゲージ変換で位相が変わるだけなら，ベクトルポテンシャル $\boldsymbol{A}$ 自体は観測にかからない単なる計算上の道具のように見えます。実際，古典力学で力を及ぼすのは電場 $\boldsymbol{E}$ と磁場 $\boldsymbol{B}$ だけなので，$\boldsymbol{E} = \boldsymbol{B} = 0$ の場所を通る粒子は何の力も受けません。
 
-長いソレノイドの内部だけに磁束 $\Phi$ が閉じ込められ，外部では磁場 $\boldsymbol{B} = 0$ である領域を考えます。ソレノイドを避けて進む2つの経路 $C_1$ と $C_2$ に沿って粒子を干渉させると，各経路の波動関数には $\phi_i = \frac{q}{\hbar}\int_{C_i}\boldsymbol{A}\cdot d\boldsymbol{r}$ の位相が加わります。
+ところが長いソレノイドの内部だけに磁束 $\Phi$ を閉じ込め，外部で磁場 $\boldsymbol{B} = 0$ となる領域に粒子を通すと，量子力学では状況が一変します。
 
-2つの経路の位相差を足し合わせると，ソレノイドを1周する閉曲線に沿った線積分になります。
+ソレノイドを避ける2つの経路 $C_1$ と $C_2$ で粒子を干渉させると，各経路の波動関数に $\phi_i = \frac{q}{\hbar}\int_{C_i}\boldsymbol{A}\cdot d\boldsymbol{r}$ の位相が加わります。
 
-内部を貫く磁束 $\Phi \neq 0$ が存在する限り，$\boldsymbol{A}$ を外部全体で一価のゲージ関数で消すことはできず，ストークスの定理から干渉縞のズレが現れます。この現象が**アハラノフ・ボーム効果**です。
+2つの経路の位相差をとると，ソレノイドを1周する閉曲線に沿った線積分になります。外部全体で一価のゲージ関数を選んで $\boldsymbol{A}$ を消すことはできず，ストークスの定理から干渉縞のズレが現れる現象を**アハラノフ・ボーム効果**と呼びます。
 
 <div class="tb-box" data-title="アハラノフ・ボーム効果と磁束量子" markdown>
 $$
@@ -102,7 +102,7 @@ $$
 $\Delta\phi_{\text{AB}}$ が $2\pi$ の整数倍になる磁束 $\Phi_0$ ごとに，干渉縞は磁場がないときと同じ配置に一致します。
 </div>
 
-下の図のように，粒子が磁場 $\boldsymbol{B} = 0$ の領域だけを通過しても，囲まれた磁束 $\Phi$ の情報が位相を通じて観測量に現れます。
+磁場が $0$ の領域だけを通っても干渉結果が変わるこの効果は，量子力学では場 $(\boldsymbol{E}, \boldsymbol{B})$ ではなく電磁ポテンシャル $(\phi, \boldsymbol{A})$ こそが基本的な量であることを端的に示しています。
 
 <figure class="problem-figure" markdown>
 ![ソレノイドの磁束を囲む2経路とアハラノフ・ボーム位相差](../../assets/figures/quantum-mechanics/09_000-t1-light.svg#only-light)
