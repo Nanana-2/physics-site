@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4.5pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  guide/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % Axes
+  \draw[axis] (0,0) -- (5.6,0) node[right, lbl] {$r$};
+  \draw[axis] (0,-1.8) -- (0,2.3) node[above, lbl] {$u(r)$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Attractive curve (-1.4/x^2, scaled visually)
+  \draw[curve, dashed, domain=0.75:5.3, samples=60]
+    plot (\x, {-1.6/(\x*\x)});
+  \node[lbl, right] at (3.6,-0.55) {$u_{\mathrm{att}}(r)$};
+
+  % Repulsive curve (+1.2/x^4)
+  \draw[curve, dotted, domain=0.82:5.3, samples=60]
+    plot (\x, {1.4/(\x*\x*\x*\x)});
+  \node[lbl, right] at (1.35,1.8) {$u_{\mathrm{rep}}(r)$};
+
+  % Total Lennard-Jones-like curve u(r) = 3.2*((1.35/x)^6 - (1.35/x)^3)
+  % Easier: u(x) = 4*1.2*((1.25/x)^6 - (1.25/x)^3), minimum at x = 1.25*2^(1/3) = 1.575, value = -1.2
+  \draw[curve, domain=1.13:5.3, samples=100]
+    plot (\x, {4.8*((1.25/\x)^6 - (1.25/\x)^3)});
+  \node[lbl, right] at (2.3,-1.05) {$u(r)$};
+
+  % Equilibrium markers: x0 = 1.575, u0 = -1.2
+  \draw[guide] (1.575,0) -- (1.575,-1.2);
+  \draw[guide] (0,-1.2) -- (1.575,-1.2);
+  \fill (1.575,-1.2) circle[radius=1.6pt];
+  \node[above, lbl] at (1.575,0) {$r_0$};
+  \node[left, lbl] at (0,-1.2) {$-\varepsilon_0$};
+\end{tikzpicture}
+\end{document}

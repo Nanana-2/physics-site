@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4.5pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  guide/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % U(R) = U0 * (-1/x + (rho/R0) * exp((1-x)*R0/rho)) around x = R/R0 = 1
+  % Take R0/rho = 8.8 (NaCl-like): u(x) = -1/x + (1/8.8)*exp(8.8*(1-x))
+  % Minimum at x=1, u(1) = -1 + 1/8.8 = -0.886
+  % Plot scaled: x_plot = 2.4*x (x from 0.72 to 2.2 -> 1.73 to 5.28), y_plot = 1.6*u(x)
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$R$};
+  \draw[axis] (0,-1.9) -- (0,1.9) node[above, lbl] {$U(R)$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Exact U(R)
+  \draw[curve, domain=1.75:5.2, samples=90]
+    plot (\x, {1.6*(-2.4/\x + (1/8.8)*exp(8.8*(1 - \x/2.4)))});
+  \node[lbl, above] at (4.55,-0.65) {$U(R)$};
+
+  % Harmonic quadratic approximation around R0 = 2.4:
+  % u''(1) = 8.8 - 2 = 6.8, so 0.5*u''(1)*(x-1)^2 = 3.4*(X/2.4 - 1)^2
+  \draw[curve, dashed, domain=1.8:3.05, samples=50]
+    plot (\x, {1.6*(-0.8864 + 3.4*(\x/2.4 - 1)^2)});
+
+  % Equilibrium markers at R0 -> X = 2.4, Y = -1.418
+  \draw[guide] (2.4,0) -- (2.4,-1.418);
+  \draw[guide] (0,-1.418) -- (2.4,-1.418);
+  \fill (2.4,-1.418) circle[radius=1.6pt];
+  \node[above, lbl] at (2.4,0) {$R_0$};
+  \node[left, lbl] at (0,-1.418) {$U(R_0)$};
+  \node[lbl, right] at (3.0,0.4) {$U^{\prime\prime}(R_0) \propto B$};
+  \draw[-{Stealth[length=3.5pt]}, line width=0.45pt] (3.0,0.3) -- (2.75,-0.55);
+\end{tikzpicture}
+\end{document}

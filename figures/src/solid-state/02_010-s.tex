@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4.5pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  guide/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % Axes: x = r/r0 (0..3.6 -> 0..5.2), y = U/(N*U_C0) scaled
+  % Use u(x) = -1/x + (1/n)*(1/x)^n with n=9, min at x=1, u(1) = -8/9 = -0.889
+  % Scale x by 2.0 (so x=1 is at 2.0), y by 1.6 (so u=-0.889 is at -1.42)
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$r/r_0$};
+  \draw[axis] (0,-2.0) -- (0,2.2) node[above, lbl] {$U(r)$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Coulomb attraction: -1.6*(2/X)
+  \draw[curve, dashed, domain=1.1:5.2, samples=60]
+    plot (\x, {-1.6*(2.0/\x)});
+  \node[lbl, below] at (4.3,-0.8) {$U_{\mathrm{C}}(r)$};
+
+  % Short-range repulsion (n=9): (1.6/9)*(2/X)^9
+  \draw[curve, dotted, domain=1.42:3.5, samples=60]
+    plot (\x, {(1.6/9)*(2.0/\x)^9});
+  \node[lbl, right] at (1.58,1.8) {$U_{\mathrm{rep}}(r)$};
+
+  % Total energy
+  \draw[curve, domain=1.45:5.2, samples=90]
+    plot (\x, {-1.6*(2.0/\x) + (1.6/9)*(2.0/\x)^9});
+  \node[lbl, above right] at (2.85,-1.05) {$U(r)$};
+
+  % Minimum at x = 2.0, y = -1.422
+  \draw[guide] (2.0,0) -- (2.0,-1.422);
+  \draw[guide] (0,-1.422) -- (2.0,-1.422);
+  \fill (2.0,-1.422) circle[radius=1.6pt];
+  \node[above, lbl] at (2.0,0) {$1$};
+  \node[left, lbl] at (0,-1.422) {$U(r_0)$};
+\end{tikzpicture}
+\end{document}
