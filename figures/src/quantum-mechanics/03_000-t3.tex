@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes for first quadrant (xi, eta)
+  \draw[->, line width=0.4pt] (-0.25,0) -- (4.95,0) node[right] {$\xi$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,3.55) node[above] {$\eta$};
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+
+  % Tick marks on xi axis
+  \draw[line width=0.4pt] (1.649,0) -- (1.649,-0.07);
+  \node[below=1pt, font=\footnotesize] at (1.649,0) {$\frac{\pi}{2}$};
+  \draw[line width=0.4pt] (3.299,0) -- (3.299,-0.07);
+  \node[below=1pt, font=\footnotesize] at (3.299,0) {$\pi$};
+
+  % Vertical asymptotes at pi/2 and pi
+  \draw[dotted, line width=0.45pt, black!55] (1.649,0) -- (1.649,3.15);
+  \draw[dotted, line width=0.45pt, black!55] (3.299,0) -- (3.299,3.15);
+
+  % Even branch: eta = xi * tan(xi)
+  \draw[line width=0.95pt, smooth, samples=70, domain=0:1.24]
+    plot (\x, {1.05*(\x/1.05)*tan(deg(\x/1.05))});
+  \draw[line width=0.95pt, smooth, samples=70, domain=3.299:3.98]
+    plot (\x, {1.05*(\x/1.05)*tan(deg(\x/1.05))});
+
+  % Odd branch: eta = -xi * cot(xi) on [pi/2, pi)
+  \draw[dashed, line width=0.85pt, smooth, samples=70, domain=1.649:2.55]
+    plot (\x, {-1.05*(\x/1.05)*cos(deg(\x/1.05))/sin(deg(\x/1.05))});
+
+  % Quarter-circle xi^2 + eta^2 = R0^2
+  \draw[line width=0.85pt, black!65] (2.604,0) arc (0:90:2.604);
+  \node[below=1pt, font=\footnotesize] at (2.604,0) {$R_0$};
+  \node[left=1pt, font=\footnotesize] at (0,2.604) {$R_0$};
+
+  % Exact intersection dots
+  \fill (1.163, 2.332) circle (1.7pt);
+  \fill (2.223, 1.351) circle (1.7pt);
+
+  % Clean, non-overlapping labels
+  \node[right=2pt, font=\footnotesize] at (3.85, 2.65) {$\xi\tan\xi$};
+  \node[right=1pt, font=\footnotesize] at (2.46, 2.75) {$-\xi\cot\xi$};
+\end{tikzpicture}
+\end{document}
