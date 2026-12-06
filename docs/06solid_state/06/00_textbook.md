@@ -68,7 +68,7 @@ $$
 - [状態密度とフェルミエネルギー](06_020.md)
 </div>
 
-## 有限温度の電子比熱と格子比熱との分離
+## ゾンマーフェルト展開と低温の熱力学
 
 温度を $0$ から $T$（$k_{\mathrm{B}}T \ll E_{\mathrm{F}}$）へ上げても，フェルミ面のずっと下にある電子は上の状態が空いていないためエネルギーを受け取れません。下の図のように，フェルミ・ディラック分布 $f(E)$ が変化して熱励起に参加できるのは，化学ポテンシャル $\mu \approx E_{\mathrm{F}}$ のまわり幅 $\sim k_{\mathrm{B}}T$ にある一部の電子だけです。
 
@@ -77,26 +77,50 @@ $$
 ![フェルミ・ディラック分布の熱による変化](../../assets/figures/solid-state/06_000-t1-dark.svg#only-dark)
 </figure>
 
-励起される電子の割合がおよそ $T/T_{\mathrm{F}}$ で，各電子が約 $k_{\mathrm{B}}T$ のエネルギーを得るため，電子の内部エネルギーの増加分は $T^2$ に比例します。**ゾンマーフェルト展開**を使って丁寧に計算すると，電子比熱 $C_{\mathrm{el}} = \gamma T$ は状態密度 $D(E_{\mathrm{F}})$ に比例する形になります。
+熱統計力学の量を求めるとき，状態密度やエネルギーにフェルミ分布 $f(E)$ を掛けて全エネルギーにわたって積分します。ここで部分積分をして $-\dfrac{\partial f}{\partial E}$ をつくりだすと，被積分関数が $E = \mu$ のまわりに鋭く局在するため，$H(E)$ の原始関数を $\mu$ のまわりで展開する**ゾンマーフェルト展開**が使えます。
+
+<div class="tb-box" data-title="ゾンマーフェルト展開と電子比熱" markdown>
+$k_{\mathrm{B}}T \ll \mu$ の低温で滑らかな関数 $H(E)$ を含む積分は，$T^2$ の項まで次の式で近似できます。
 
 $$
-\gamma = \frac{\pi^2}{3}k_{\mathrm{B}}^{\,2} D(E_{\mathrm{F}})
+\int_0^\infty H(E) f(E)\,\mathrm{d}E \approx \int_0^\mu H(E)\,\mathrm{d}E + \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2 H'(\mu)
 $$
 
-第5章のデバイ模型で得た格子比熱 $\beta T^3$ と合わせると，低温の金属の比熱は $C = \gamma T + \beta T^3$ になります。両辺を $T$ で割って $C/T = \gamma + \beta T^2$ の直線を描けば，実験データから電子の寄与 $\gamma$ と格子の寄与 $\beta$（デバイ温度 $\Theta_{\mathrm{D}}$）を切り分けることができます。
-
-<aside class="rigor-note" data-summary="低温での化学ポテンシャルの温度変化" markdown>
-$T > 0$ でフェルミ分布の裾が広がるとき，全電子数 $N$ を一定に保つため化学ポテンシャル $\mu$ もわずかに動きます。ゾンマーフェルト展開を用いると，2次までの近似で次の表式が得られます。
+これを用いると，化学ポテンシャル $\mu$，内部エネルギー $U$，電子比熱 $C_{\mathrm{el}} = \gamma T$ が次で与えられます。
 
 $$
-\mu \approx E_{\mathrm{F}} - \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2 \frac{D'(E_{\mathrm{F}})}{D(E_{\mathrm{F}})}
+\begin{aligned}
+\mu(T) &\approx E_{\mathrm{F}} - \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2\frac{D'(E_{\mathrm{F}})}{D(E_{\mathrm{F}})} \\
+U(T) &\approx E_0 + \frac{\pi^2}{6}D(E_{\mathrm{F}})(k_{\mathrm{B}}T)^2 \\
+C_{\mathrm{el}} &= \gamma T = \frac{\pi^2}{3}k_{\mathrm{B}}^{\,2} D(E_{\mathrm{F}}) T
+\end{aligned}
+$$
+</div>
+
+電子数が一定になる条件から $\mu(T)$ の温度変化が決まります。3次元自由電子気体では $D \propto \sqrt{E}$ で $D'(E_{\mathrm{F}}) > 0$ のため，温度が上がると $\mu(T) \approx E_{\mathrm{F}}\left[1 - \dfrac{\pi^2}{12}\left(\dfrac{T}{T_{\mathrm{F}}}\right)^2\right]$ となってわずかに下がります。一方，内部エネルギー $U(T)$ では $\mu - E_{\mathrm{F}}$ による項と $D'(E_{\mathrm{F}})$ の項が打ち消し合い，$C_{\mathrm{el}} = \gamma T$ になります。さらに $S(T) = \gamma T$ からヘルムホルツ自由エネルギー $F(T) = E_0 - \dfrac{1}{2}\gamma T^2$ と有限温度の圧力 $p(T)$ まで一貫して導くことができます。
+
+第5章のデバイ模型で得た格子比熱 $\beta T^3$ と合わせると，低温の金属の比熱は $C = \gamma T + \beta T^3$ になります。両辺を $T$ で割って $C/T = \gamma + \beta T^2$ の直線を描けば，実験データから電子の寄与 $\gamma$ とデバイ温度 $\Theta_{\mathrm{D}}$ に直結する $\beta$ を切り分けることができます。
+
+<aside class="rigor-note" data-summary="部分積分からゾンマーフェルト展開を導く要点" markdown>
+原始関数 $K(E)$ を用いて部分積分を行うと，境界項が消えて次の形になります。
+
+$$
+\begin{aligned}
+K(E) &= \int_0^E H(E')\,\mathrm{d}E' \\
+\int_0^\infty H(E) f(E)\,\mathrm{d}E &= \int_0^\infty K(E)\left(-\frac{\partial f}{\partial E}\right)\mathrm{d}E
+\end{aligned}
 $$
 
-3次元自由電子気体では $D'(E_{\mathrm{F}}) > 0$ なので，温度が上がると $\mu$ は $E_{\mathrm{F}}$ より少し下がります。
+ここで $x = \dfrac{E - \mu}{k_{\mathrm{B}}T}$ とおき，$K(E)$ を $\mu$ のまわりで2次まで展開すると1次の奇関数項が消えます。2次の項に現れる標準積分を用いると，$(k_{\mathrm{B}}T)^2$ の係数 $\dfrac{\pi^2}{6}$ が得られます。
+
+$$
+\int_{-\infty}^\infty \frac{x^2 e^x}{(e^x + 1)^2}\,\mathrm{d}x = \frac{\pi^2}{3}
+$$
 </aside>
 
 <div class="textbook-problems" markdown>
 - [電子比熱とゾンマーフェルト展開](06_030.md)
+- [自由電子気体の低温熱力学](06_035.md)
 - [金属の比熱：電子とフォノンの分離](06_070.md)
 </div>
 
