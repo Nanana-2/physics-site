@@ -1,0 +1,49 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left panel: position vectors r(t), r(t+dt), Delta r, tangent v(t)
+  \coordinate (O) at (0,0);
+  \fill (O) circle (1.5pt);
+  \node[below left=-1pt, font=\small] at (O) {$O$};
+
+  % Curved trajectory with stronger bend so tangent and chord separate cleanly
+  \draw[line width=0.65pt, black!55] (0.35,2.00) .. controls (0.95,2.80) and (2.15,2.60) .. (2.85,1.35);
+
+  \coordinate (P1) at (0.85,2.35);
+  \coordinate (P2) at (2.25,2.05);
+  \fill (P1) circle (1.5pt);
+  \fill (P2) circle (1.5pt);
+
+  % Position vectors
+  \draw[->] (O) -- (P1);
+  \node[left=1pt, font=\small] at (0.42,1.25) {$\boldsymbol{r}(t)$};
+  \draw[->] (O) -- (P2);
+  \node[below right=-1pt, font=\small] at (1.28,1.02) {$\boldsymbol{r}(t+\Delta t)$};
+
+  % Displacement Delta r
+  \draw[->, line width=1.05pt] (P1) -- (P2);
+  \node[below=-1pt, font=\small] at (1.58,2.14) {$\Delta\boldsymbol{r}$};
+
+  % Velocity tangent at P1 pointing clearly above the chord
+  \draw[->, dashed, line width=0.75pt] (P1) -- (1.72,2.78);
+  \node[above=1pt, font=\small] at (1.42,2.68) {$\boldsymbol{v}(t)$};
+
+  % Right panel: velocity vectors and Delta v
+  \coordinate (Ov) at (3.65,0.75);
+  \fill (Ov) circle (1.4pt);
+
+  \coordinate (V1) at (5.15,1.95);
+  \coordinate (V2) at (5.55,1.00);
+
+  \draw[->] (Ov) -- (V1);
+  \node[above left=-1pt, font=\small] at (4.42,1.42) {$\boldsymbol{v}(t)$};
+
+  \draw[->] (Ov) -- (V2);
+  \node[below=-1pt, font=\small] at (4.65,0.82) {$\boldsymbol{v}(t+\Delta t)$};
+
+  \draw[->, line width=1.05pt] (V1) -- (V2);
+  \node[right=1pt, font=\small] at (5.42,1.52) {$\Delta\boldsymbol{v}$};
+\end{tikzpicture}
+\end{document}

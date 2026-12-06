@@ -25,19 +25,23 @@ $$
 \boldsymbol{E}(\boldsymbol{r}) = \frac{q}{4\pi\varepsilon_0}\frac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}
 $$
 
-複数の点電荷があるとき，全体の電場はそれぞれの電荷が単独でつくる電場のベクトル和になります。この性質を**重ね合わせの原理**といいます。電荷が体積密度 $\rho(\boldsymbol{r}')$ で連続に分布しているときは，微小体積 $\mathrm{d}V'$ に含まれる電荷 $\rho(\boldsymbol{r}')\,\mathrm{d}V'$ を点電荷とみなして空間全体で積分します。
+複数の点電荷があるとき，全体の電場はそれぞれの電荷が単独でつくる電場のベクトル和になります。この性質を**重ね合わせの原理**といいます。
+
+電荷が体積密度 $\rho(\boldsymbol{r}')$ で連続に分布しているときは，微小体積 $dV'$ に含まれる電荷 $\rho(\boldsymbol{r}')\,dV'$ を点電荷とみなして空間全体で積分します。
 
 $$
-\boldsymbol{E}(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\int_V \rho(\boldsymbol{r}')\frac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}\,\mathrm{d}V'
+\boldsymbol{E}(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\int_V \rho(\boldsymbol{r}')\frac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}\,dV'
 $$
 
-電場は3つの成分をもつベクトルですが，静電場ではどの経路で運んでも仕事が変わらないため，スカラー量である**電位** $\phi(\boldsymbol{r})$ を導入できます。$\boldsymbol{E} = -\nabla\phi$ と書けるため，先にスカラー積分で $\phi(\boldsymbol{r})$ を求めてあとから微分するほうが計算しやすくなります。
+電場は3つの成分をもつベクトルですが，静電場ではどの経路で運んでも仕事が変わらないため，スカラー量である**電位** $\phi(\boldsymbol{r})$ を導入できます。
+
+$\boldsymbol{E} = -\nabla\phi$ と書けるため，先にスカラー積分で $\phi(\boldsymbol{r})$ を求めてあとから微分するほうが計算しやすくなります。
 
 <div class="tb-box" data-title="連続分布の電場と電位" markdown>
 $$
 \begin{aligned}
 \boldsymbol{E}(\boldsymbol{r}) &= -\nabla\phi(\boldsymbol{r}) \\
-\phi(\boldsymbol{r}) &= \frac{1}{4\pi\varepsilon_0}\int_V \frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|}\,\mathrm{d}V'
+\phi(\boldsymbol{r}) &= \frac{1}{4\pi\varepsilon_0}\int_V \frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|}\,dV'
 \end{aligned}
 $$
 </div>
@@ -54,31 +58,33 @@ $$
 閉曲面 $S$ を貫く電場の面積分を電束といいます。$S$ の内部に含まれる全電荷を $Q_{\mathrm{in}}$ とすると，次の関係が成り立ちます。
 
 $$
-\int_S \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
+\int_S \boldsymbol{E}\cdot d\boldsymbol{S} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
 $$
 
-たとえば原点に点電荷 $q$ があるとき，半径 $r$ の球面 $S$ を仮想的にとります。対称性から電場 $\boldsymbol{E}$ は球面上のどこでも同じ大きさ $E(r)$ をもち，外向き法線 $\mathrm{d}\boldsymbol{S}$ と同じ向きになります。
+たとえば原点に点電荷 $q$ があるとき，半径 $r$ の球面 $S$ を仮想的にとります。対称性から電場 $\boldsymbol{E}$ は球面上のどこでも同じ大きさ $E(r)$ をもち，外向き法線 $d\boldsymbol{S}$ と同じ向きになります。
 
 <figure class="problem-figure" markdown>
 ![点電荷を囲む球面のガウス面](../../assets/figures/electromagnetism/01_000-t1-light.svg#only-light)
 ![点電荷を囲む球面のガウス面](../../assets/figures/electromagnetism/01_000-t1-dark.svg#only-dark)
 </figure>
 
-そのため内積 $\boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} = E(r)\,\mathrm{d}S$ となり，定数 $E(r)$ を積分の外へ出すことができます。
+そのため内積 $\boldsymbol{E}\cdot d\boldsymbol{S} = E(r)\,dS$ となり，定数 $E(r)$ を積分の外へ出すことができます。
 
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} &= E(r)\int_S \mathrm{d}S \\
+\int_S \boldsymbol{E}\cdot d\boldsymbol{S} &= E(r)\int_S dS \\
 &= 4\pi r^2 E(r)
 \end{aligned}
 $$
 
-これを $q/\varepsilon_0$ と等しいとおけば，$E(r) = \dfrac{q}{4\pi\varepsilon_0 r^2}$ がそのまま出てきます。ガウスの法則自体は対称性のない場合にも常に成り立ちますが，電場 $E$ を積分の外へ出せるのは対称な閉曲面を選べるときに限られます。
+これを $q/\varepsilon_0$ と等しいとおけば，$E(r) = \dfrac{q}{4\pi\varepsilon_0 r^2}$ がそのまま出てきます。
+
+ガウスの法則自体は対称性のない場合にも常に成り立ちますが，電場 $E$ を積分の外へ出せるのは対称な閉曲面を選べるときに限られます。
 
 <div class="tb-box" data-title="ガウスの法則（積分形・微分形）" markdown>
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} &= \frac{Q_{\mathrm{in}}}{\varepsilon_0} \\
+\int_S \boldsymbol{E}\cdot d\boldsymbol{S} &= \frac{Q_{\mathrm{in}}}{\varepsilon_0} \\
 \nabla\cdot\boldsymbol{E} &= \frac{\rho}{\varepsilon_0}
 \end{aligned}
 $$
@@ -96,23 +102,29 @@ $$
 
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} &= \int_V \nabla\cdot\boldsymbol{E}\,\mathrm{d}V \\
-\int_V \left(\nabla\cdot\boldsymbol{E} - \frac{\rho}{\varepsilon_0}\right)\mathrm{d}V &= 0
+\int_S \boldsymbol{E}\cdot d\boldsymbol{S} &= \int_V \nabla\cdot\boldsymbol{E}\,dV \\
+\int_V \left(\nabla\cdot\boldsymbol{E} - \frac{\rho}{\varepsilon_0}\right)dV &= 0
 \end{aligned}
 $$
 
-任意の領域 $V$ で成り立つため被積分関数が $0$ になり，$\nabla\cdot\boldsymbol{E} = \dfrac{\rho}{\varepsilon_0}$ が導かれます。ここに $\boldsymbol{E} = -\nabla\phi$ を代入すると，電位 $\phi$ が満たす**ポアソン方程式**になります。
+任意の領域 $V$ で成り立つため被積分関数が $0$ になり，$\nabla\cdot\boldsymbol{E} = \dfrac{\rho}{\varepsilon_0}$ が導かれます。
+
+ここに $\boldsymbol{E} = -\nabla\phi$ を代入すると，電位 $\phi$ が満たす**ポアソン方程式**になります。
 
 $$
 \nabla^2\phi = -\frac{\rho}{\varepsilon_0}
 $$
 
-電荷のない空間 $\rho = 0$ では右辺が $0$ となり，**ラプラス方程式** $\nabla^2\phi = 0$ とよばれます。空間全体での電荷が最初からわかっていなくても，導体の表面などで電位の値を与えておけば，この偏微分方程式を解いて電位を決めることができます。
+電荷のない空間 $\rho = 0$ では右辺が $0$ となり，**ラプラス方程式** $\nabla^2\phi = 0$ とよばれます。
+
+空間全体での電荷が最初からわかっていなくても，導体の表面などで電位の値を与えておけば，この偏微分方程式を解いて電位を決めることができます。
 
 面密度 $\sigma$ で電荷が分布する面をまたぐときは，その面を挟む薄い円柱にガウスの法則を使い，垂直成分が $\dfrac{\sigma}{\varepsilon_0}$ だけ跳ぶ境界条件を出します。
 
 <aside class="rigor-note" data-summary="面電荷をまたぐときの電場の境界条件を確認する" markdown>
-面電荷 $\sigma$ がのった面に垂直な向きを $\boldsymbol{n}$ とし，面の両側の電場を $\boldsymbol{E}_1$，$\boldsymbol{E}_2$ とします。面を挟む面積 $\Delta S$ で高さがごく薄い円柱のガウス面を考えると，側面の寄与は高さを $0$ に近づけると消えます。上面と下面の寄与だけが残るため，
+面電荷 $\sigma$ がのった面に垂直な向きを $\boldsymbol{n}$ とし，面の両側の電場を $\boldsymbol{E}_1$，$\boldsymbol{E}_2$ とします。
+
+面を挟む面積 $\Delta S$ で高さがごく薄い円柱のガウス面を考えると，側面の寄与は高さを $0$ に近づけると消えます。上面と下面の寄与だけが残るため，
 
 $$
 \begin{aligned}

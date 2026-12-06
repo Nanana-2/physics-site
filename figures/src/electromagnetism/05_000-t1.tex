@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Cross-section of uniformly magnetized cylinder (M out of page / +z)
+  \filldraw[fill=black!8, draw=black, line width=0.95pt] (0, 0) circle (1.55);
+
+  % Outer CCW arrow indicating bound surface current K_b = M x n
+  \draw[->, line width=0.95pt] ({1.80*cos(25)}, {1.80*sin(25)}) arc (25:70:1.80);
+  \node[above right=-1pt, font=\footnotesize] at ({1.82*cos(48)}, {1.82*sin(48)}) {$\boldsymbol{K}_b$};
+
+  % Internal tiny CCW current loops canceling pairwise
+  \foreach \cx/\cy in {0/0, 0.72/0, -0.72/0, 0/0.72, 0/-0.72} {
+    \draw[->, line width=0.55pt, black!70] ({\cx+0.22}, \cy) arc (0:315:0.22);
+  }
+
+  % M out of page dot on top-left outside or inside clear corner
+  \draw[line width=0.6pt] (-1.95, 1.15) circle (0.14);
+  \fill (-1.95, 1.15) circle (1.2pt);
+  \node[left=2pt, font=\footnotesize] at (-2.05, 1.15) {$\boldsymbol{M}$};
+
+  % Outward normal n at angle -35 deg
+  \draw[->, line width=0.7pt] ({1.55*cos(-35)}, {1.55*sin(-35)}) -- ({2.15*cos(-35)}, {2.15*sin(-35)});
+  \node[below right=-1pt, font=\footnotesize] at ({2.12*cos(-35)}, {2.12*sin(-35)}) {$\boldsymbol{n}$};
+\end{tikzpicture}
+\end{document}

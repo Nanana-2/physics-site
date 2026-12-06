@@ -147,6 +147,11 @@ def check_page(md: Path, fix: bool, widgets: set) -> list:
                 line = text.count("\n", 0, block.start(2) + math.start()) + 1
                 issues.append(f"{line} 行目：数式の `<` の前後に空白を入れる（{math.group(0)[:40]}）")
 
+    # 微分の d を記号の直後に詰めて書くと，`\cdotd` のような存在しない命令になって表示が崩れる
+    for m in re.finditer(r"\\(cdot|times|wedge|quad|qquad)d(?![a-z])", text):
+        line = text.count("\n", 0, m.start()) + 1
+        issues.append(f"{line} 行目：`{m.group(0)}` は存在しない命令（`\\{m.group(1)} d` のように空白を入れる）")
+
     return [f"{rel}: {i}" for i in issues]
 
 
