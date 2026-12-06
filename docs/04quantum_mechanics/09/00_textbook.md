@@ -23,7 +23,11 @@ type: textbook
 
 質量 $m$，電荷 $q$ の粒子が電磁ポテンシャル $\phi(\boldsymbol{r}, t)$ と $\boldsymbol{A}(\boldsymbol{r}, t)$ の中にあるとき，自由粒子の運動量演算子 $\hat{\boldsymbol{p}}$ を $\hat{\boldsymbol{p}} - q\boldsymbol{A}$ で置き換えて静電エネルギー $q\phi$ を加えます。この規則を**最小結合**と呼びます。
 
-空間表示 $\hat{\boldsymbol{p}} = -i\hbar\boldsymbol{\nabla}$ を代入して2乗を展開するときは，$\boldsymbol{\nabla}$ と $\boldsymbol{A}(\boldsymbol{r}, t)$ が可換でない点に注意して $\boldsymbol{\nabla}\cdot(\boldsymbol{A}\psi) = (\boldsymbol{\nabla}\cdot\boldsymbol{A})\psi + \boldsymbol{A}\cdot\boldsymbol{\nabla}\psi$ を使います。
+空間表示 $\hat{\boldsymbol{p}} = -i\hbar\boldsymbol{\nabla}$ を代入して2乗を展開するときは，$\boldsymbol{\nabla}$ と $\boldsymbol{A}(\boldsymbol{r}, t)$ が可換でない点に注意して積の公式を使います。
+
+$$
+\boldsymbol{\nabla}\cdot(\boldsymbol{A}\psi) = (\boldsymbol{\nabla}\cdot\boldsymbol{A})\psi + \boldsymbol{A}\cdot\boldsymbol{\nabla}\psi
+$$
 
 <div class="tb-box" data-title="電磁場中のハミルトニアンとシュレーディンガー方程式" markdown>
 $$
@@ -37,15 +41,19 @@ $$
 $\boldsymbol{A}$ に比例する常磁性項と $\boldsymbol{A}^2$ に比例する反磁性項が現れます。
 </div>
 
-次に確率密度 $\rho = |\psi|^2 = \psi^*\psi$ が電磁場中でも保存するかを確かめます。時間依存シュレーディンガー方程式とその複素共役を組み合わせて $\frac{\partial\rho}{\partial t}$ を計算すると，連続の式 $\frac{\partial\rho}{\partial t} + \boldsymbol{\nabla}\cdot\boldsymbol{J} = 0$ が成り立ちます。
+次に確率密度 $\rho = |\psi|^2 = \psi^*\psi$ が電磁場中でも保存するかを確かめます。時間依存シュレーディンガー方程式とその複素共役を組み合わせて $\dfrac{\partial\rho}{\partial t}$ を計算すると，連続の式 $\dfrac{\partial\rho}{\partial t} + \boldsymbol{\nabla}\cdot\boldsymbol{J} = 0$ が成り立ちます。
 
 <aside class="rigor-note" data-summary="連続の式から確率流密度 \boldsymbol{J} の補正項を確認する" markdown>
-シュレーディンガー方程式に左から $\psi^*$ を掛けた式から，複素共役式に $\psi$ を掛けた式を引くと，スカラーポテンシャル $q\phi\rho$ と反磁性項 $\frac{q^2}{2m}\boldsymbol{A}^2\rho$ が消えます。
+シュレーディンガー方程式に左から $\psi^*$ を掛けた式から，複素共役式に $\psi$ を掛けた式を引くと，スカラーポテンシャル $q\phi\rho$ と反磁性項 $\dfrac{q^2}{2m}\boldsymbol{A}^2\rho$ が消えます。
 
-残る $\boldsymbol{A}$ の1次項 $\frac{q}{2m}\left[(\boldsymbol{\nabla}\cdot\boldsymbol{A})\psi^*\psi + \boldsymbol{A}\cdot\boldsymbol{\nabla}(\psi^*\psi)\right]$ は $\boldsymbol{\nabla}\cdot\left(\frac{q}{m}\boldsymbol{A}|\psi|^2\right)$ にまとめられるため，確率流密度に $-\frac{q}{m}\boldsymbol{A}|\psi|^2$ の項が加わります。
+残る $\boldsymbol{A}$ の1次項は次の発散の形にまとめられるため，確率流密度に $-\dfrac{q}{m}\boldsymbol{A}|\psi|^2$ の項が加わります。
+
+$$
+\frac{q}{2m}\left[(\boldsymbol{\nabla}\cdot\boldsymbol{A})\psi^*\psi + \boldsymbol{A}\cdot\boldsymbol{\nabla}(\psi^*\psi)\right] = \boldsymbol{\nabla}\cdot\left(\frac{q}{2m}\boldsymbol{A}|\psi|^2\right)
+$$
 </aside>
 
-粒子の力学的な速度演算子が $\frac{\hat{\boldsymbol{p}} - q\boldsymbol{A}}{m}$ に対応することから，確率流密度にもベクトルポテンシャルに比例する補正項が現れます。
+粒子の力学的な速度演算子が $\dfrac{\hat{\boldsymbol{p}} - q\boldsymbol{A}}{m}$ に対応することから，確率流密度にもベクトルポテンシャルに比例する補正項が現れます。
 
 <div class="tb-box" data-title="電磁場中の確率流密度" markdown>
 $$
@@ -74,23 +82,32 @@ $$
 
 <div class="tb-box" data-title="ゲージ不変性と波動関数の局所位相変換" markdown>
 $$
-\psi'(\boldsymbol{r}, t) = e^{i\Lambda(\boldsymbol{r}, t)}\psi(\boldsymbol{r}, t), \qquad \Lambda(\boldsymbol{r}, t) = \frac{q}{\hbar}\chi(\boldsymbol{r}, t)
+\begin{aligned}
+\psi'(\boldsymbol{r}, t) &= e^{i\Lambda(\boldsymbol{r}, t)}\psi(\boldsymbol{r}, t) \qquad \left(\Lambda = \frac{q}{\hbar}\chi\right) \\
+(\hat{\boldsymbol{p}} - q\boldsymbol{A}')\psi' &= e^{i\Lambda}(\hat{\boldsymbol{p}} - q\boldsymbol{A})\psi
+\end{aligned}
 $$
 
-この変換のもとで $(\hat{\boldsymbol{p}} - q\boldsymbol{A}')\psi' = e^{i\Lambda}(\hat{\boldsymbol{p}} - q\boldsymbol{A})\psi$ が成り立ち，方程式の形と $|\psi|^2$ や $\boldsymbol{J}$ はすべて保たれます。
+この変換のもとで方程式の形と $|\psi|^2$ や $\boldsymbol{J}$ はすべて保たれます。
 </div>
 
 <aside class="rigor-note" data-summary="ゲージ変換に対する共変性の計算を確認する" markdown>
-$-i\hbar\boldsymbol{\nabla}(e^{i\Lambda}\psi) = e^{i\Lambda}(-i\hbar\boldsymbol{\nabla}\psi + \hbar(\boldsymbol{\nabla}\Lambda)\psi)$ において $\hbar\boldsymbol{\nabla}\Lambda = q\boldsymbol{\nabla}\chi$ となるため，$-q\boldsymbol{A}' = -q\boldsymbol{A} - q\boldsymbol{\nabla}\chi$ の余分な勾配項が消えて $e^{i\Lambda}(\hat{\boldsymbol{p}} - q\boldsymbol{A})\psi$ だけが残ります。
+運動量演算子を $\psi' = e^{i\Lambda}\psi$ に作用させると次のようになります。
 
-左辺の $i\hbar\frac{\partial}{\partial t}(e^{i\Lambda}\psi)$ から出る $-\hbar\frac{\partial\Lambda}{\partial t} = -q\frac{\partial\chi}{\partial t}$ も右辺の $q\phi'$ の変化と打ち消し合うため，変換後のシュレーディンガー方程式は元の式に因子 $e^{i\Lambda}$ を掛けたものになります。
+$$
+-i\hbar\boldsymbol{\nabla}(e^{i\Lambda}\psi) = e^{i\Lambda}\bigl[-i\hbar\boldsymbol{\nabla}\psi + \hbar(\boldsymbol{\nabla}\Lambda)\psi\bigr]
+$$
+
+ここで $\hbar\boldsymbol{\nabla}\Lambda = q\boldsymbol{\nabla}\chi$ となるため，$-q\boldsymbol{A}' = -q\boldsymbol{A} - q\boldsymbol{\nabla}\chi$ の余分な勾配項が消えて $e^{i\Lambda}(\hat{\boldsymbol{p}} - q\boldsymbol{A})\psi$ だけが残ります。
+
+左辺の $i\hbar\dfrac{\partial}{\partial t}(e^{i\Lambda}\psi)$ から出る $-\hbar\dfrac{\partial\Lambda}{\partial t} = -q\dfrac{\partial\chi}{\partial t}$ も右辺の $q\phi'$ の変化と打ち消し合うため，変換後のシュレーディンガー方程式は元の式に因子 $e^{i\Lambda}$ を掛けたものになります。
 </aside>
 
 ゲージ変換で位相が変わるだけなら，ベクトルポテンシャル $\boldsymbol{A}$ 自体は観測にかからない単なる計算上の道具のように見えます。実際，古典力学で力を及ぼすのは電場 $\boldsymbol{E}$ と磁場 $\boldsymbol{B}$ だけなので，$\boldsymbol{E} = \boldsymbol{B} = 0$ の場所を通る粒子は何の力も受けません。
 
 ところが長いソレノイドの内部だけに磁束 $\Phi$ を閉じ込め，外部で磁場 $\boldsymbol{B} = 0$ となる領域に粒子を通すと，量子力学では状況が一変します。
 
-ソレノイドを避ける2つの経路 $C_1$ と $C_2$ で粒子を干渉させると，各経路の波動関数に $\phi_i = \frac{q}{\hbar}\int_{C_i}\boldsymbol{A}\cdot d\boldsymbol{r}$ の位相が加わります。
+ソレノイドを避ける2つの経路 $C_1$ と $C_2$ で粒子を干渉させると，各経路の波動関数に $\phi_i = \dfrac{q}{\hbar}\int_{C_i}\boldsymbol{A}\cdot d\boldsymbol{r}$ の位相が加わります。
 
 2つの経路の位相差をとると，ソレノイドを1周する閉曲線に沿った線積分になります。外部全体で一価のゲージ関数を選んで $\boldsymbol{A}$ を消すことはできず，ストークスの定理から干渉縞のズレが現れる現象を**アハラノフ・ボーム効果**と呼びます。
 
@@ -124,7 +141,13 @@ $\Delta\phi_{\text{AB}}$ が $2\pi$ の整数倍になる磁束 $\Phi_0$ ごと�
 
 $xy$ 平面内を自由に動く電荷 $q \gt 0$ の粒子に一様磁場 $B_0$ をかけるとき，ゲージの自由度を利用してベクトルポテンシャルを**ランダウゲージ** $\boldsymbol{A} = (-B_0 y, 0, 0)$ に選びます。
 
-すると2次元ハミルトニアン $\hat{H} = \frac{\hat{p}_y^2}{2m} + \frac{1}{2m}(\hat{p}_x + qB_0 y)^2$ には座標 $x$ が含まれなくなるため，交換関係 $[\hat{H}, \hat{p}_x] = 0$ が成り立ちます。そこで波動関数を $\psi(x, y) = e^{ip_x x/\hbar}\chi(y)$ と置くと，$y$ 方向の式はサイクロトロン角振動数 $\omega_c = \frac{qB_0}{m}$ をもち中心が $y_0 = -\frac{p_x}{qB_0}$ へずれた1次元調和振動子になります。
+すると2次元ハミルトニアンには座標 $x$ が含まれなくなるため，交換関係 $[\hat{H}, \hat{p}_x] = 0$ が成り立ちます。
+
+$$
+\hat{H} = \frac{\hat{p}_y^2}{2m} + \frac{1}{2m}(\hat{p}_x + qB_0 y)^2
+$$
+
+そこで波動関数を $\psi(x, y) = e^{ip_x x/\hbar}\chi(y)$ と置くと，$y$ 方向の式はサイクロトロン角振動数 $\omega_c = \dfrac{qB_0}{m}$ をもち中心が $y_0 = -\dfrac{p_x}{qB_0}$ へずれた1次元調和振動子になります。
 
 $$
 \left[\frac{\hat{p}_y^2}{2m} + \frac{1}{2}m\omega_c^2(y - y_0)^2\right]\chi(y) = E\chi(y)
@@ -132,14 +155,14 @@ $$
 
 第5章の調和振動子の結果からエネルギー固有値は等間隔にとびとびの値になり，これを**ランダウ準位**と呼びます。
 
-さらに $x$ 方向の長さ $L_x$ に周期境界条件を課して運動量を $p_x = \frac{2\pi\hbar k}{L_x}$ と量子化し，中心位置 $y_0$ が幅 $L_y$ の領域 $0 \le y \le L_y$ に収まる整数 $k$ の個数を数えると，1つの準位に多数の状態が縮退していることがわかります。
+さらに $x$ 方向の長さ $L_x$ に周期境界条件を課して運動量を $p_x = \dfrac{2\pi\hbar k}{L_x}$ と量子化し，中心位置 $y_0$ が幅 $L_y$ の領域 $0 \le y \le L_y$ に収まる整数 $k$ の個数を数えると，1つの準位に多数の状態が縮退していることがわかります。
 
 <div class="tb-box" data-title="ランダウ準位と縮退度" markdown>
 $$
 E_n = \hbar\omega_c\left(n + \frac{1}{2}\right), \qquad N \approx \frac{qB_0 L_x L_y}{2\pi\hbar} = \frac{\Phi}{\Phi_0}
 $$
 
-面積 $S = L_x L_y$ を貫く全磁束 $\Phi = B_0 S$ をアハラノフ・ボーム効果でも現れた磁束量子 $\Phi_0 = \frac{2\pi\hbar}{q}$ で割った数だけ状態が縮退します。
+面積 $S = L_x L_y$ を貫く全磁束 $\Phi = B_0 S$ をアハラノフ・ボーム効果でも現れた磁束量子 $\Phi_0 = \dfrac{2\pi\hbar}{q}$ で割った数だけ状態が縮退します。
 </div>
 
 下の図のように，異なる波数 $k$ に対応する中心位置 $y_0$ が試料の幅 $L_y$ の中に並んで同じエネルギー準位を作ります。
@@ -153,18 +176,30 @@ $$
 
 次に原子に束縛された電子へ弱い一様磁場 $\boldsymbol{B} = (0, 0, B_0)$ をかけたときの**ゼーマン効果**を考えます。
 
-第7章で触れたように電子のスピン磁気モーメントには軌道運動の2倍の $g$ 因子が掛かるため，ボーア磁子 $\mu_{\text{B}} = \frac{e\hbar}{2m}$ を用いたゼーマンハミルトニアンは $\hat{H}_{\text{Z}} = \frac{\mu_{\text{B}}B_0}{\hbar}(\hat{L}_z + 2\hat{S}_z)$ になります。
+第7章で触れたように電子のスピン磁気モーメントには軌道運動の2倍の $g$ 因子が掛かるため，ボーア磁子 $\mu_{\text{B}} = \dfrac{e\hbar}{2m}$ を用いたゼーマンハミルトニアンは次の形になります。
 
-磁場がスピン軌道相互作用より弱いとき，よい量子数は第8章の全角運動量 $\hat{\boldsymbol{J}} = \hat{\boldsymbol{L}} + \hat{\boldsymbol{S}}$ による固有状態 $|n, l, s, j, m_j\rangle$ です。スピンの係数 $2$ により $\hat{\boldsymbol{L}} + 2\hat{\boldsymbol{S}} = \hat{\boldsymbol{J}} + \hat{\boldsymbol{S}}$ は $\hat{\boldsymbol{J}}$ と平行でないため，$\hat{\boldsymbol{J}}$ のまわりに歳差運動する成分のうち $\hat{\boldsymbol{J}}$ 方向の射影 $\langle\hat{S}_z\rangle \approx \frac{\langle\hat{\boldsymbol{S}}\cdot\hat{\boldsymbol{J}}\rangle}{\langle\hat{\boldsymbol{J}}^2\rangle}\langle\hat{J}_z\rangle$ をとって期待値を求めます。
+$$
+\hat{H}_{\text{Z}} = \frac{\mu_{\text{B}}B_0}{\hbar}(\hat{L}_z + 2\hat{S}_z)
+$$
 
-$\hat{\boldsymbol{L}}^2 = (\hat{\boldsymbol{J}} - \hat{\boldsymbol{S}})^2$ から $\hat{\boldsymbol{S}}\cdot\hat{\boldsymbol{J}} = \frac{1}{2}(\hat{\boldsymbol{J}}^2 + \hat{\boldsymbol{S}}^2 - \hat{\boldsymbol{L}}^2)$ を代入すると，エネルギーの1次シフトを表す**ランデの $g$ 因子** $g_j$ が得られます。
+磁場がスピン軌道相互作用より弱いとき，よい量子数は第8章の全角運動量 $\hat{\boldsymbol{J}} = \hat{\boldsymbol{L}} + \hat{\boldsymbol{S}}$ による固有状態 $|n, l, s, j, m_j\rangle$ です。スピンの係数 $2$ により $\hat{\boldsymbol{L}} + 2\hat{\boldsymbol{S}} = \hat{\boldsymbol{J}} + \hat{\boldsymbol{S}}$ は $\hat{\boldsymbol{J}}$ と平行でないため，$\hat{\boldsymbol{J}}$ のまわりに歳差運動する成分のうち $\hat{\boldsymbol{J}}$ 方向の射影をとって期待値を求めます。
+
+$$
+\langle\hat{S}_z\rangle \approx \frac{\langle\hat{\boldsymbol{S}}\cdot\hat{\boldsymbol{J}}\rangle}{\langle\hat{\boldsymbol{J}}^2\rangle}\langle\hat{J}_z\rangle
+$$
+
+ここで $\hat{\boldsymbol{L}}^2 = (\hat{\boldsymbol{J}} - \hat{\boldsymbol{S}})^2$ から得られる内積関係式を代入すると，エネルギーの1次シフトを表す**ランデの $g$ 因子** $g_j$ が得られます。
+
+$$
+\hat{\boldsymbol{S}}\cdot\hat{\boldsymbol{J}} = \frac{1}{2}\left(\hat{\boldsymbol{J}}^2 + \hat{\boldsymbol{S}}^2 - \hat{\boldsymbol{L}}^2\right)
+$$
 
 <div class="tb-box" data-title="ゼーマン効果とランデの g 因子" markdown>
 $$
 \langle\hat{H}_{\text{Z}}\rangle = g_j\mu_{\text{B}}B_0 m_j, \qquad g_j = 1 + \frac{j(j+1) - l(l+1) + 3/4}{2j(j+1)}
 $$
 
-たとえば $2p_{1/2}$ 状態では $l = 1, j = \frac{1}{2}$ より $g_j = \frac{2}{3}$ となり，$m_j = \pm\frac{1}{2}$ の2準位へ $\pm\frac{1}{3}\mu_{\text{B}}B_0$ だけ分裂します。
+たとえば $2p_{1/2}$ 状態では $l = 1, j = \dfrac{1}{2}$ より $g_j = \dfrac{2}{3}$ となり，$m_j = \pm\dfrac{1}{2}$ の2準位へ $\pm\dfrac{1}{3}\mu_{\text{B}}B_0$ だけ分裂します。
 </div>
 
 下の図は，$\hat{\boldsymbol{J}}$ まわりの射影と $2p_{1/2}$ 準位のゼーマン分裂を表しています。

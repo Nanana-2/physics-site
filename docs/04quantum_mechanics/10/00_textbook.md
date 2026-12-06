@@ -27,7 +27,13 @@ $$
 |n\rangle = |n^{(0)}\rangle + \lambda|n^{(1)}\rangle + \dots, \qquad E_n = E_n^{(0)} + \lambda E_n^{(1)} + \dots
 $$
 
-これを固有値方程式 $\hat{H}|n\rangle = E_n|n\rangle$ に代入し，$\lambda$ の1次の項を比較すると $(\hat{H}_0 - E_n^{(0)})|n^{(1)}\rangle = (E_n^{(1)} - \hat{V})|n^{(0)}\rangle$ が得られます。左から非摂動状態 $\langle n^{(0)}|$ を掛けると左辺が消えて1次のエネルギー補正が求まり，$m \neq n$ の $\langle m^{(0)}|$ を掛けると状態の1次補正が定まります。
+これを固有値方程式 $\hat{H}|n\rangle = E_n|n\rangle$ に代入し，$\lambda$ の1次の項を比較すると次の関係が得られます。
+
+$$
+(\hat{H}_0 - E_n^{(0)})|n^{(1)}\rangle = (E_n^{(1)} - \hat{V})|n^{(0)}\rangle
+$$
+
+左から非摂動状態 $\langle n^{(0)}|$ を掛けると左辺が消えて1次のエネルギー補正が求まり，$m \neq n$ の $\langle m^{(0)}|$ を掛けると状態の1次補正が定まります。
 
 <div class="tb-box" data-title="非縮退の定常摂動論" markdown>
 $$
@@ -40,10 +46,22 @@ $$
 <aside class="rigor-note" data-summary="状態の1次補正と2次のエネルギー補正の導出を確認する" markdown>
 1次補正状態を $|n^{(1)}\rangle = \sum_{k} c_k|k^{(0)}\rangle$ と展開して $\langle m^{(0)}|(\hat{H}_0 - E_n^{(0)})|n^{(1)}\rangle = -\langle m^{(0)}|\hat{V}|n^{(0)}\rangle$ へ代入すると，$(E_m^{(0)} - E_n^{(0)})c_m = -\langle m^{(0)}|\hat{V}|n^{(0)}\rangle$ より係数 $c_m$ が決まります。
 
-同じ展開を $\lambda^2$ の次数まで進めると，2次のエネルギー補正 $E_n^{(2)} = \langle n^{(0)}|\hat{V}|n^{(1)}\rangle = \sum_{m\neq n}\frac{|\langle m^{(0)}|\hat{V}|n^{(0)}\rangle|^2}{E_n^{(0)} - E_m^{(0)}}$ が得られます。近い準位どうしでは互いに遠ざかる向きにエネルギーがずれます。
+同じ展開を $\lambda^2$ の次数まで進めると，2次のエネルギー補正が求まります。
+
+$$
+E_n^{(2)} = \langle n^{(0)}|\hat{V}|n^{(1)}\rangle = \sum_{m\neq n}\frac{|\langle m^{(0)}|\hat{V}|n^{(0)}\rangle|^2}{E_n^{(0)} - E_m^{(0)}}
+$$
+
+近い準位どうしでは互いに遠ざかる向きにエネルギーがずれます。
 </aside>
 
-具体的な応用として，調和振動子に非調和摂動 $\hat{V} = \lambda\hat{x}^4$ が加わった場合を見ます。位置演算子を $\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger)$ と表せば，1次補正 $\langle n|\hat{V}|n\rangle$ の計算では $\hat{a}$ と $\hat{a}^\dagger$ を2個ずつ含む6通りの項だけが残るため，波動関数の積分をせずに準位のずれが求まります。
+具体的な応用として，調和振動子に非調和摂動 $\hat{V} = \lambda\hat{x}^4$ が加わった場合を見ます。
+
+$$
+\hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger)
+$$
+
+この表式を使えば，1次補正 $\langle n|\hat{V}|n\rangle$ の計算では $\hat{a}$ と $\hat{a}^\dagger$ を2個ずつ含む6通りの項だけが残るため，波動関数の積分をせずに準位のずれが求まります。
 
 一方で非摂動準位に縮退があると，エネルギー差 $E_n^{(0)} - E_m^{(0)}$ を含む分母が $0$ になるため上の公式はそのまま使えません。
 
@@ -99,13 +117,13 @@ $$
 ![変分パラメータに対するエネルギー期待値と真の基底エネルギー E_0 の関係](../../assets/figures/quantum-mechanics/10_000-t2-dark.svg#only-dark)
 </figure>
 
-変分法の代表的な応用が**ヘリウム原子**です。核電荷 $+2e$ と2つの電子の間には反発項 $\frac{1}{|\boldsymbol{r}_1 - \boldsymbol{r}_2|}$ があるため厳密には解けませんが，もう一方の電子が核電荷を弱める**遮蔽**の効果を見込んで有効核電荷 $Z$ の試行関数 $\psi_Z(\boldsymbol{r}_1)\psi_Z(\boldsymbol{r}_2)$ を最小化すると，実験値に近い基底エネルギーと最適値 $Z_0 = \frac{27}{16} \lt 2$ が得られます。
+変分法の代表的な応用が**ヘリウム原子**です。核電荷 $+2e$ と2つの電子の間には反発項 $\dfrac{1}{|\boldsymbol{r}_1 - \boldsymbol{r}_2|}$ があるため厳密には解けませんが，もう一方の電子が核電荷を弱める**遮蔽**の効果を見込んで有効核電荷 $Z$ の試行関数 $\psi_Z(\boldsymbol{r}_1)\psi_Z(\boldsymbol{r}_2)$ を最小化すると，実験値に近い基底エネルギーと最適値 $Z_0 = \dfrac{27}{16} \lt 2$ が得られます。
 
 ### WKB 近似の量子化条件
 
 第4章で導入した **WKB 近似**は，ポテンシャル $V(x)$ の変化がド・ブロイ波長に比べて緩やかな領域で局所運動量 $p(x) = \sqrt{2m(E - V(x))}$ を用いて波動関数を組み立てる方法です。
 
-束縛状態で $V(x) = E$ となる2つの転回点 $x_1 \lt x_2$ があると，外側の減衰領域と内側の振動領域を転回点近傍で滑らかにつなぐ条件から，それぞれの壁の近くで位相 $\frac{\pi}{4}$ のズレが生じます。
+束縛状態で $V(x) = E$ となる2つの転回点 $x_1 \lt x_2$ があると，外側の減衰領域と内側の振動領域を転回点近傍で滑らかにつなぐ条件から，それぞれの壁の近くで位相 $\dfrac{\pi}{4}$ のズレが生じます。
 
 $$
 \psi_1(x) \propto \frac{1}{\sqrt{p(x)}}\sin\left(\frac{1}{\hbar}\int_{x_1}^x p(x')\,dx' + \frac{\pi}{4}\right), \qquad \psi_2(x) \propto \frac{1}{\sqrt{p(x)}}\sin\left(\frac{1}{\hbar}\int_x^{x_2} p(x')\,dx' + \frac{\pi}{4}\right)
@@ -118,10 +136,10 @@ $$
 \int_{x_1}^{x_2}\sqrt{2m(E - V(x))}\,dx = \pi\hbar\left(n + \frac{1}{2}\right) \qquad (n = 0, 1, 2, \dots)
 $$
 
-両側の転回点での位相のずれ $\frac{\pi}{4}$ が2つ合わさり，量子数に零点振動に対応する $\frac{1}{2}$ が現れます。
+両側の転回点での位相のずれ $\dfrac{\pi}{4}$ が2つ合わさり，量子数に零点振動に対応する $\dfrac{1}{2}$ が現れます。
 </div>
 
-この式を1次元調和振動子 $V(x) = \frac{1}{2}m\omega^2 x^2$ に当てはめると，転回点 $\pm x_0 = \pm\sqrt{\frac{2E}{m\omega^2}}$ の間の積分が半円の面積計算より $\frac{\pi E}{\omega}$ となり，近似法でありながら厳密解 $E_n = \hbar\omega(n + \frac{1}{2})$ がそのまま得られます。
+この式を1次元調和振動子 $V(x) = \dfrac{1}{2}m\omega^2 x^2$ に当てはめると，転回点 $\pm x_0 = \pm\sqrt{\dfrac{2E}{m\omega^2}}$ の間の積分が半円の面積計算より $\dfrac{\pi E}{\omega}$ となり，近似法でありながら厳密解 $E_n = \hbar\omega(n + \dfrac{1}{2})$ がそのまま得られます。
 
 変分法の計算と WKB 量子化条件の応用は，次の3題で確認します。
 
@@ -145,10 +163,13 @@ $$
 
 <div class="tb-box" data-title="1次時間依存摂動と一定の摂動による遷移確率" markdown>
 $$
-c_f(t) \approx \frac{1}{i\hbar}\int_0^t V_{fi}(t')e^{i\omega_{fi}t'}\,dt' \qquad \left(\omega_{fi} = \frac{E_f - E_i}{\hbar}\right)
+\begin{aligned}
+c_f(t) &\approx \frac{1}{i\hbar}\int_0^t V_{fi}(t')e^{i\omega_{fi}t'}\,dt' \qquad \left(\omega_{fi} = \frac{E_f - E_i}{\hbar}\right) \\
+P_{i\to f}(t) &= \frac{|V_{fi}|^2}{\hbar^2}\frac{\sin^2(\omega_{fi}t/2)}{(\omega_{fi}/2)^2}
+\end{aligned}
 $$
 
-時刻 $t = 0$ から一定の摂動 $\hat{V}$ を加え続けると，遷移確率は $P_{i\to f}(t) = \frac{|V_{fi}|^2}{\hbar^2}\frac{\sin^2(\omega_{fi}t/2)}{(\omega_{fi}/2)^2}$ となります。
+時刻 $t = 0$ から一定の摂動 $\hat{V}$ を加え続けると，上のようにシンク関数型の遷移確率が得られます。
 </div>
 
 <aside class="rigor-note" data-summary="一定の摂動からシンク関数型の遷移確率を導く" markdown>
@@ -161,16 +182,26 @@ $$
 絶対値の2乗 $|c_f(t)|^2$ をとれば，$\sin^2(\omega_{fi}t/2)/(\omega_{fi}/2)^2$ の因子が現れます。
 </aside>
 
-ここで時間 $t$ が十分長くなると，$\frac{\sin^2(\omega_{fi}t/2)}{(\omega_{fi}/2)^2}$ のピークは高さが $t^2$ に比例して鋭くなり，幅が $1/t$ で狭まって $\omega_{fi} = 0$ すなわちエネルギー保存則 $E_f = E_i$ の周囲に集中します。
+ここで時間 $t$ が十分長くなると，$\dfrac{\sin^2(\omega_{fi}t/2)}{(\omega_{fi}/2)^2}$ のピークは高さが $t^2$ に比例して鋭くなり，幅が $1/t$ で狭まって $\omega_{fi} = 0$ すなわちエネルギー保存則 $E_f = E_i$ の周囲に集中します。
 
-下の図のように，デルタ関数への極限 $\lim_{t\to\infty}\frac{\sin^2(xt)}{\pi t x^2} = \delta(x)$ を用いると，この因子は $2\pi t\,\delta(\omega_{fi}) = 2\pi\hbar t\,\delta(E_f - E_i)$ と近似できます。
+下の図のように，デルタ関数への極限を用いると，この因子は $2\pi t\,\delta(\omega_{fi}) = 2\pi\hbar t\,\delta(E_f - E_i)$ と近似できます。
+
+$$
+\lim_{t\to\infty}\frac{\sin^2(xt)}{\pi t x^2} = \delta(x)
+$$
 
 <figure class="problem-figure" markdown>
 ![時間とともにデルタ関数へ鋭くなる遷移確率の共鳴ピーク](../../assets/figures/quantum-mechanics/10_000-t3-light.svg#only-light)
 ![時間とともにデルタ関数へ鋭くなる遷移確率の共鳴ピーク](../../assets/figures/quantum-mechanics/10_000-t3-dark.svg#only-dark)
 </figure>
 
-最終状態が単位エネルギーあたり状態密度 $\rho(E_f)$ で連続的に分布しているとき，エネルギーで積分した全遷移確率 $P_{\text{total}}(t) = \int P_{i\to f}(t)\rho(E_f)\,dE_f$ は時間 $t$ に比例して増加します。そのため単位時間あたりの遷移レート $\Gamma = \frac{P_{\text{total}}(t)}{t}$ は時間に依らない定数になり，**フェルミの黄金律**が得られます。
+最終状態が単位エネルギーあたり状態密度 $\rho(E_f)$ で連続的に分布しているとき，エネルギーで積分した全遷移確率は時間 $t$ に比例して増加します。
+
+$$
+P_{\text{total}}(t) = \int P_{i\to f}(t)\rho(E_f)\,dE_f
+$$
+
+そのため単位時間あたりの遷移レート $\Gamma = \dfrac{P_{\text{total}}(t)}{t}$ は時間に依らない定数になり，**フェルミの黄金律**が得られます。
 
 <div class="tb-box" data-title="フェルミの黄金律" markdown>
 $$
