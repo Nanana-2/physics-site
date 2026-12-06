@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Solution figure 11_050-s: GL potential f_s - f_n vs psi for T > T_c (dashed) and T < T_c (solid)
+  \draw[->, line width=0.45pt] (-2.6, 0) -- (2.7, 0) node[right, font=\small] {$\psi$};
+  \draw[->, line width=0.45pt] (0, -1.25) -- (0, 2.2) node[above, font=\small] {$f_{\mathrm{s}} - f_{\mathrm{n}}$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % T > T_c: alpha > 0 -> x^2 + 0.35 x^4 (dashed)
+  \draw[dashed, black!65, line width=0.85pt, smooth, samples=70, domain=-1.35:1.35]
+    plot (\x, {0.72*\x*\x + 0.25*\x*\x*\x*\x});
+
+  % T < T_c: alpha < 0 -> -x^2 + 0.28 x^4 (solid), minimum at psi_0 = 1.336, val = -0.893
+  \draw[line width=1.1pt, smooth, samples=90, domain=-2.22:2.22]
+    plot (\x, {-1.0*\x*\x + 0.28*\x*\x*\x*\x});
+
+  \draw[dashed, black!50, line width=0.45pt] (1.336, 0) -- (1.336, -0.893);
+  \draw[dashed, black!50, line width=0.45pt] (0, -0.893) -- (1.336, -0.893);
+  \fill (1.336, -0.893) circle (1.8pt);
+
+  \node[above, font=\footnotesize] at (1.336, 0.04) {$|\psi_0|$};
+  \node[left, font=\footnotesize] at (-0.04, -0.893) {$-\dfrac{\mu_0 H_{\mathrm{c}}^2}{2}$};
+  \node[above right, font=\footnotesize] at (0.85, 1.35) {$T > T_{\mathrm{c}}$};
+  \node[right, font=\footnotesize] at (2.15, 1.15) {$T < T_{\mathrm{c}}$};
+\end{tikzpicture}
+\end{document}

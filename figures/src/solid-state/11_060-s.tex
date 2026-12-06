@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.0, line width=0.8pt]
+  % Solution figure 11_060-s: Top: DC Josephson I = I_c sin(delta), Bottom: AC Josephson I(t)
+  \begin{scope}[shift={(2.1, 3.35)}]
+    \draw[->, line width=0.45pt] (-2.2, 0) -- (2.5, 0) node[right, font=\small] {$\delta$};
+    \draw[->, line width=0.45pt] (0, -1.2) -- (0, 1.4) node[above, font=\small] {$I$};
+    \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+    \draw[dashed, black!45, line width=0.45pt] (-2.0, 0.95) -- (2.1, 0.95);
+    \draw[dashed, black!45, line width=0.45pt] (-2.0,-0.95) -- (2.1,-0.95);
+    \node[above left=-1pt, font=\footnotesize] at (0, 0.95) {$I_{\mathrm{c}}$};
+    \node[below right=-1pt, font=\footnotesize] at (0,-0.95) {$-I_{\mathrm{c}}$};
+    \draw[line width=1.1pt, smooth, samples=90, domain=-2.0:2.0]
+      plot (\x, {0.95*sin(deg(pi*\x/2))});
+    \node[below, font=\footnotesize] at (1.0, -0.04) {$\tfrac{\pi}{2}$};
+    \node[below, font=\footnotesize] at (2.0, -0.04) {$\pi$};
+  \end{scope}
+
+  \begin{scope}[shift={(0, 0)}]
+    \draw[->, line width=0.45pt] (-0.2, 0) -- (4.7, 0) node[right, font=\small] {$t$};
+    \draw[->, line width=0.45pt] (0, -1.2) -- (0, 1.45) node[above, font=\small] {$I(t)$};
+    \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+    \draw[dashed, black!45, line width=0.45pt] (0, 0.95) -- (4.3, 0.95);
+    \node[left, font=\footnotesize] at (-0.04, 0.95) {$I_{\mathrm{c}}$};
+    \draw[line width=1.1pt, smooth, samples=120, domain=0:4.2]
+      plot (\x, {0.95*sin(deg(pi*\x))});
+    \draw[<->, line width=0.5pt] (0.5, 1.15) -- (2.5, 1.15) node[midway, above, font=\footnotesize] {$1/f = h/(|q|\,|V_0|)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
