@@ -1,0 +1,47 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  lbl/.style={font=\small}
+]
+  % Top/Oblique schematic of equilateral triangle base and vertical height c/2
+  % Base equilateral vertices in oblique perspective:
+  \coordinate (P0) at (0,0);
+  \coordinate (P1) at (3.4,0);
+  \coordinate (P2) at (2.05,1.45);
+  % Centroid G = (P0+P1+P2)/3 = (1.817, 0.483)
+  \coordinate (G)  at (1.817,0.483);
+  % B atom directly above G at height h = 2.65
+  \coordinate (B)  at (1.817,3.133);
+
+  \fill[black!10] (P0) -- (P1) -- (P2) -- cycle;
+  \draw[line width=0.65pt] (P0) -- (P1) -- (P2) -- cycle;
+
+  % Dashed lines to centroid and vertical leg c/2
+  \draw[dashed, line width=0.5pt] (P0) -- (G);
+  \draw[dashed, line width=0.5pt] (P1) -- (G);
+  \draw[dashed, line width=0.5pt] (P2) -- (G);
+  \draw[line width=0.7pt] (G) -- (B);
+  \node[right, lbl] at (1.84,2.22) {$\dfrac{c}{2}$};
+
+  % Hypotenuse A-B = a
+  \draw[line width=0.85pt] (P0) -- (B) node[midway, above left, lbl] {$a$};
+  \draw[dashed, line width=0.45pt] (P1) -- (B);
+  \draw[dashed, line width=0.45pt] (P2) -- (B);
+
+  % Right angle mark at G
+  \draw[line width=0.45pt] (1.817-0.16, 0.483-0.04) -- (1.817-0.16, 0.483+0.16) -- (1.817, 0.483+0.20);
+
+  % Labels
+  \node[below, lbl] at (1.7,-0.02) {$a$};
+  \node[lbl] at (1.12,0.52) {$\dfrac{a}{\sqrt{3}}$};
+
+  \draw[fill=white, line width=0.65pt] (P0) circle[radius=2.5pt];
+  \draw[fill=white, line width=0.65pt] (P1) circle[radius=2.5pt];
+  \draw[fill=white, line width=0.65pt] (P2) circle[radius=2.5pt];
+  \fill (G) circle[radius=1.4pt];
+  \fill (B) circle[radius=2.8pt];
+  \node[above, lbl] at (1.817,3.18) {$\boldsymbol{r}_2$};
+\end{tikzpicture}
+\end{document}

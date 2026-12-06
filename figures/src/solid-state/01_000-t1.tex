@@ -1,0 +1,83 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  vec/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % --- Top Left: 2D Triangular Bravais Lattice ---
+  \begin{scope}[shift={(0,2.75)}]
+    \def\a{0.75}
+    \foreach \i in {0,1,2} {
+      \foreach \j in {0,1} {
+        \fill ({\i*\a + \j*0.5*\a}, {\j*0.866*\a}) circle[radius=1.7pt];
+      }
+    }
+    \draw[vec] (0,0) -- (\a,0) node[midway, below, lbl] {$\boldsymbol{a}_1$};
+    \draw[vec] (0,0) -- (0.5*\a, 0.866*\a) node[midway, left, lbl] {$\boldsymbol{a}_2$};
+  \end{scope}
+
+  % Plus sign
+  \node[font=\normalsize] at (2.7,3.12) {$+$};
+
+  % --- Top Right: 2-atom Basis ---
+  \begin{scope}[shift={(3.25,2.75)}]
+    \draw[line width=0.7pt] (0.5,0.12) -- (0.5,0.68);
+    \fill (0.5,0.12) circle[radius=2.3pt];
+    \draw[fill=white, line width=0.7pt] (0.5,0.68) circle[radius=2.3pt];
+    \node[right, lbl] at (0.62,0.12) {$\mathrm{A}$};
+    \node[right, lbl] at (0.62,0.68) {$\mathrm{B}$};
+    \draw[-{Stealth[length=3.5pt]}, line width=0.5pt] (0.18,0.12) -- (0.18,0.68)
+      node[midway, left, lbl] {$\boldsymbol{\delta}$};
+  \end{scope}
+
+  % Equals sign (rotated/vertical transition arrow or =)
+  \node[font=\normalsize] at (2.4,2.15) {$\Downarrow$};
+
+  % --- Bottom: Honeycomb Crystal Structure (Lattice + Basis) ---
+  \begin{scope}[shift={(0.45,0.25)}]
+    \def\ah{0.82}
+    \def\dh{0.473} % ah / sqrt(3)
+    % Primitive unit cell shading
+    \fill[black!10] (\ah,0) -- (2*\ah,0) -- (2.5*\ah,0.866*\ah) -- (1.5*\ah,0.866*\ah) -- cycle;
+    \draw[dashed, line width=0.5pt] (\ah,0) -- (2*\ah,0) -- (2.5*\ah,0.866*\ah) -- (1.5*\ah,0.866*\ah) -- cycle;
+
+    % Draw bonds first
+    \foreach \i in {0,1,2,3} {
+      \foreach \j in {0,1} {
+        \pgfmathsetmacro{\ax}{\i*\ah + \j*0.5*\ah}
+        \pgfmathsetmacro{\ay}{\j*0.866*\ah}
+        % vertical bond A -> B
+        \draw[line width=0.6pt] (\ax,\ay) -- (\ax,\ay+\dh);
+        % down-left & down-right from A if inside window
+        \ifnum\j>0
+          \draw[line width=0.6pt] (\ax,\ay) -- ({\ax - 0.5*\ah}, {\ay - 0.866*\ah + \dh});
+          \draw[line width=0.6pt] (\ax,\ay) -- ({\ax + 0.5*\ah}, {\ay - 0.866*\ah + \dh});
+        \fi
+      }
+    }
+    % Draw extra bonds for bottom row to complete hexagons cleanly
+    \foreach \i in {0,1,2,3} {
+      \draw[line width=0.6pt] (\i*\ah,\dh) -- ({\i*\ah + 0.5*\ah}, {0.866*\ah});
+      \ifnum\i>0
+        \draw[line width=0.6pt] (\i*\ah,\dh) -- ({\i*\ah - 0.5*\ah}, {0.866*\ah});
+      \fi
+    }
+
+    % Draw A (filled) and B (open) sites
+    \foreach \i in {0,1,2,3} {
+      \foreach \j in {0,1} {
+        \pgfmathsetmacro{\ax}{\i*\ah + \j*0.5*\ah}
+        \pgfmathsetmacro{\ay}{\j*0.866*\ah}
+        \fill (\ax,\ay) circle[radius=2.1pt];
+        \draw[fill=white, line width=0.65pt] (\ax,\ay+\dh) circle[radius=2.1pt];
+      }
+    }
+
+    % Primitive vectors on honeycomb
+    \draw[vec] (\ah,0) -- (2*\ah,0) node[midway, below, lbl] {$\boldsymbol{a}_1$};
+    \draw[vec] (\ah,0) -- (1.5*\ah, 0.866*\ah) node[pos=0.45, right, lbl] {$\boldsymbol{a}_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,99 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  lbl/.style={font=\small}
+]
+  % --- Top Panel: A-layer spheres and B / C hollow sites ---
+  \begin{scope}[shift={(0.5,2.25)}]
+    \def\r{0.62}
+    \def\d{1.24} % 2*r
+    \def\h{1.074} % sqrt(3)*r
+
+    % A-layer spheres (5 circles forming two triangles of hollows)
+    \foreach \x/\y in {0/0, \d/0, 2*\d/0, {0.5*\d}/\h, {1.5*\d}/\h} {
+      \fill[black!10] (\x,\y) circle[radius=\r];
+      \draw[line width=0.6pt] (\x,\y) circle[radius=\r];
+    }
+
+    % Label one A sphere cleanly
+    \node[lbl] at (0,0) {$\mathrm{A}$};
+
+    % B-sites (upward triangle centroid y = d/(2*sqrt(3)) = 0.358)
+    \fill (0.5*\d, 0.358) circle[radius=2pt];
+    \fill (1.5*\d, 0.358) circle[radius=2pt];
+    \draw[-{Stealth[length=3pt]}, line width=0.45pt] (1.92*\d, 0.358) -- (1.55*\d, 0.358);
+    \node[right, lbl] at (1.92*\d, 0.358) {$\mathrm{B}$};
+
+    % C-site (downward triangle centroid y = h - 0.358 = 0.716)
+    \draw[fill=white, line width=0.7pt] (\d, 0.716) circle[radius=2.1pt];
+    \draw[-{Stealth[length=3pt]}, line width=0.45pt] (\d, 1.55) -- (\d, 0.77);
+    \node[above, lbl] at (\d, 1.55) {$\mathrm{C}$};
+  \end{scope}
+
+  % --- Bottom Panel: Stacking sequences ABAB (HCP) vs ABC (FCC) ---
+  % Left: HCP (ABAB)
+  \begin{scope}[shift={(0.0,0)}]
+    \node[lbl] at (1.1,-0.45) {$\mathrm{HCP}\ (\mathrm{ABAB}\cdots)$};
+    \def\rc{0.22}
+    \def\dc{0.48}
+    \def\dy{0.42}
+    % Layer A (bottom)
+    \foreach \i in {0,1,2} {
+      \fill[black!12] (\i*\dc,0) circle[radius=\rc];
+      \draw[line width=0.55pt] (\i*\dc,0) circle[radius=\rc];
+    }
+    \node[left, lbl] at (-0.32,0) {$\mathrm{A}$};
+    % Layer B
+    \foreach \i in {0,1,2} {
+      \fill[black!25] ({\i*\dc + 0.33*\dc},\dy) circle[radius=\rc];
+      \draw[line width=0.55pt] ({\i*\dc + 0.33*\dc},\dy) circle[radius=\rc];
+    }
+    \node[left, lbl] at (-0.32,\dy) {$\mathrm{B}$};
+    % Layer A
+    \foreach \i in {0,1,2} {
+      \fill[black!12] (\i*\dc,2*\dy) circle[radius=\rc];
+      \draw[line width=0.55pt] (\i*\dc,2*\dy) circle[radius=\rc];
+    }
+    \node[left, lbl] at (-0.32,2*\dy) {$\mathrm{A}$};
+    % Layer B
+    \foreach \i in {0,1,2} {
+      \fill[black!25] ({\i*\dc + 0.33*\dc},3*\dy) circle[radius=\rc];
+      \draw[line width=0.55pt] ({\i*\dc + 0.33*\dc},3*\dy) circle[radius=\rc];
+    }
+    \node[left, lbl] at (-0.32,3*\dy) {$\mathrm{B}$};
+  \end{scope}
+
+  % Right: FCC (ABCA)
+  \begin{scope}[shift={(3.15,0)}]
+    \node[lbl] at (1.1,-0.45) {$\mathrm{FCC}\ (\mathrm{ABCA}\cdots)$};
+    \def\rc{0.22}
+    \def\dc{0.48}
+    \def\dy{0.42}
+    % Layer A
+    \foreach \i in {0,1,2} {
+      \fill[black!12] (\i*\dc,0) circle[radius=\rc];
+      \draw[line width=0.55pt] (\i*\dc,0) circle[radius=\rc];
+    }
+    \node[left, lbl] at (-0.32,0) {$\mathrm{A}$};
+    % Layer B
+    \foreach \i in {0,1,2} {
+      \fill[black!25] ({\i*\dc + 0.33*\dc},\dy) circle[radius=\rc];
+      \draw[line width=0.55pt] ({\i*\dc + 0.33*\dc},\dy) circle[radius=\rc];
+    }
+    \node[left, lbl] at (-0.32,\dy) {$\mathrm{B}$};
+    % Layer C
+    \foreach \i in {0,1,2} {
+      \draw[fill=white, line width=0.6pt] ({\i*\dc + 0.66*\dc},2*\dy) circle[radius=\rc];
+    }
+    \node[left, lbl] at (-0.32,2*\dy) {$\mathrm{C}$};
+    % Layer A
+    \foreach \i in {0,1,2} {
+      \fill[black!12] (\i*\dc,3*\dy) circle[radius=\rc];
+      \draw[line width=0.55pt] (\i*\dc,3*\dy) circle[radius=\rc];
+    }
+    \node[left, lbl] at (-0.32,3*\dy) {$\mathrm{A}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,74 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  vec/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % --- Top Panel: Two choices of primitive cell ---
+  \begin{scope}[shift={(0,2.75)}]
+    \def\ax{1.15}
+    \def\bx{0.42}
+    \def\by{0.88}
+
+    % Standard primitive cell (left)
+    \fill[black!12] (0,0) -- (\ax,0) -- (\ax+\bx,\by) -- (\bx,\by) -- cycle;
+    \draw[line width=0.55pt] (0,0) -- (\ax,0) -- (\ax+\bx,\by) -- (\bx,\by) -- cycle;
+
+    % Sheared primitive cell (right)
+    \fill[black!12] (2*\ax,0) -- (3*\ax,0) -- (3*\ax+\bx+\ax,\by) -- (2*\ax+\bx+\ax,\by) -- cycle;
+    \draw[dashed, line width=0.65pt] (2*\ax,0) -- (3*\ax,0) -- (3*\ax+\bx+\ax,\by) -- (2*\ax+\bx+\ax,\by) -- cycle;
+
+    % Lattice points
+    \foreach \i in {0,1,2,3,4} {
+      \foreach \j in {0,1} {
+        \ifnum\i<5
+          \fill ({\i*\ax + \j*\bx}, {\j*\by}) circle[radius=1.7pt];
+        \fi
+      }
+    }
+
+    % Vectors for left cell
+    \draw[vec] (0,0) -- (\ax,0) node[midway, below, lbl] {$\boldsymbol{a}_1$};
+    \draw[vec] (0,0) -- (\bx,\by) node[midway, left, lbl] {$\boldsymbol{a}_2$};
+
+    % Vectors for right cell
+    \draw[vec] (2*\ax,0) -- (3*\ax,0) node[midway, below, lbl] {$\boldsymbol{a}'_1$};
+    \draw[vec] (2*\ax,0) -- (3*\ax+\bx,\by) node[pos=0.38, above left, lbl] {$\boldsymbol{a}'_2$};
+  \end{scope}
+
+  % --- Bottom Panel: Wigner-Seitz Cell (triangular lattice for crisp bisectors) ---
+  \begin{scope}[shift={(2.75,1.05)}]
+    \def\R{1.05}
+    % Wigner-Seitz hexagon radius R/sqrt(3)
+    \def\rw{0.606}
+    \fill[black!14] (30:\rw) -- (90:\rw) -- (150:\rw) -- (210:\rw) -- (270:\rw) -- (330:\rw) -- cycle;
+
+    % Nearest neighbor lines and perpendicular bisectors
+    \foreach \ang in {0,60,120,180,240,300} {
+      \draw[dotted, line width=0.5pt] (0,0) -- (\ang:\R);
+      \fill (\ang:\R) circle[radius=1.7pt];
+      \pgfmathsetmacro{\am}{\ang - 30}
+      \pgfmathsetmacro{\ap}{\ang + 30}
+      \draw[dashed, line width=0.45pt]
+        ({\rw*cos(\am) - 0.16*sin(\ang)}, {\rw*sin(\am) + 0.16*cos(\ang)}) --
+        ({\rw*cos(\ap) + 0.16*sin(\ang)}, {\rw*sin(\ap) - 0.16*cos(\ang)});
+    }
+    % Solid WS boundary
+    \draw[line width=0.85pt] (30:\rw) -- (90:\rw) -- (150:\rw) -- (210:\rw) -- (270:\rw) -- (330:\rw) -- cycle;
+
+    % Extra outer dots for context
+    \fill (-2*\R,0) circle[radius=1.7pt];
+    \fill (2*\R,0) circle[radius=1.7pt];
+    \fill ({-1.5*\R},{0.866*\R}) circle[radius=1.7pt];
+    \fill ({1.5*\R},{0.866*\R}) circle[radius=1.7pt];
+    \fill ({-1.5*\R},{-0.866*\R}) circle[radius=1.7pt];
+    \fill ({1.5*\R},{-0.866*\R}) circle[radius=1.7pt];
+
+    % Central dot
+    \fill (0,0) circle[radius=2.1pt];
+    \node[lbl] at (-30:0.30) {$O$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
