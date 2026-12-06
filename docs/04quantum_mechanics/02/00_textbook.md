@@ -4,9 +4,11 @@ type: textbook
 
 # ブラケット記法と量子力学の描像の基本事項
 
-第1章では，量子力学の状態を波動関数 $\psi(x)$ で表しました。ただ，運動量で計算したいときや，電子のスピンのようにそもそも位置をもたない自由度を扱うときは，位置の関数 $\psi(x)$ だけでは書きにくくなります。
+第1章では，量子力学の状態を波動関数 $\psi(x)$ で表しました。しかし運動量で計算したいときや，スピンのように位置をもたない自由度を扱うときは，位置の関数 $\psi(x)$ だけでは書きにくくなります。
 
-そこで位置という特定の表し方に寄らず，状態そのものをベクトルとして扱う方法を用意します。これが**ブラケット記法**です。位置と運動量の表示の切り替えが見通しよくなるだけでなく，スピンや離散準位の系も同じ記号で扱えるようになります。
+そこで位置という特定の表し方に寄らず，状態そのものをベクトルとして扱う方法を用意します。
+
+これが**ブラケット記法**です。位置と運動量の表示の切り替えが見通しよくなるだけでなく，スピンや離散準位の系も同じ記号で扱えるようになります。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -20,9 +22,13 @@ type: textbook
 
 ## 状態ベクトルとブラケット記法
 
-3次元空間のベクトル $\boldsymbol{v}$ は，どの向きに座標軸を引くかとは無関係に存在しています。座標軸を決めて初めて成分 $(v_x, v_y, v_z)$ が定まります。量子力学の状態も同じで，どの基底で展開するかを決める前の抽象的な状態ベクトルそのものを**ケット** $|\psi\rangle$ と書きます。
+3次元空間のベクトル $\boldsymbol{v}$ は，どの向きに座標軸を引くかとは無関係に存在しています。座標軸を決めて初めて成分 $(v_x, v_y, v_z)$ が定まります。
 
-状態どうしの重なりや期待値を計算するには内積が必要です。そこでケットの相棒として，複素共役をとって横向きにした**ブラ** $\langle\phi|$ を考えます。正規直交基底 $\{|n\rangle\}$ で $|\psi\rangle = \sum_n c_n |n\rangle$ と表されるとき，対応するブラは各係数の複素共役をとって次の形になります。
+量子力学の状態も同じで，どの基底で展開するかを決める前の抽象的な状態ベクトルそのものを**ケット** $|\psi\rangle$ と書きます。
+
+状態どうしの重なりや期待値を計算するには内積が必要です。そこでケットの相棒として，複素共役をとって横向きにした**ブラ** $\langle\phi|$ を考えます。
+
+正規直交基底 $\{|n\rangle\}$ で $|\psi\rangle = \sum_n c_n |n\rangle$ と表されるとき，対応するブラは各係数の複素共役をとって次の形になります。
 
 $$
 \langle\psi| = \sum_n c_n^* \langle n|
@@ -59,7 +65,7 @@ $$
 \sum_n |n\rangle\langle n| = \hat{I}
 $$
 
-右辺の $\hat{I}$ は何も変えない単位演算子です。そのため，数式の途中にいつでも好きな基底の「1」を差し込むことができます。たとえば $|\psi\rangle$ の左に $\hat{I}$ を掛けると，展開係数 $c_n$ が内積 $\langle n|\psi\rangle$ であることもそのまま出てきます。
+右辺の $\hat{I}$ は何も変えない単位演算子なので，数式の途中にいつでも好きな基底の和を差し込むことができます。たとえば $|\psi\rangle$ の左に $\hat{I}$ を掛けると，展開係数 $c_n$ が内積 $\langle n|\psi\rangle$ であることもそのまま出てきます。
 
 $$
 \begin{aligned}
@@ -72,19 +78,21 @@ $$
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} |x\rangle\langle x|\,\mathrm{d}x &= \hat{I} \\
-\int_{-\infty}^{\infty} |p\rangle\langle p|\,\mathrm{d}p &= \hat{I}
+\int_{-\infty}^{\infty} |x\rangle\langle x|\,dx &= \hat{I} \\
+\int_{-\infty}^{\infty} |p\rangle\langle p|\,dp &= \hat{I}
 \end{aligned}
 $$
 
-第1章の波動関数 $\psi(x)$ は，状態 $|\psi\rangle$ を位置の基底 $|x\rangle$ で取り出した成分 $\psi(x) = \langle x|\psi\rangle$ です。運動量表示の波動関数 $\phi(p) = \langle p|\psi\rangle$ へ移りたいときは，間に位置の完全性関係を差し込んで計算します。$\langle p|x\rangle = \langle x|p\rangle^*$ と $\langle x|p\rangle = \dfrac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}$ を使うと，フーリエ変換の式が導かれます。
+第1章の波動関数 $\psi(x)$ は，状態 $|\psi\rangle$ を位置の基底 $|x\rangle$ で取り出した成分 $\psi(x) = \langle x|\psi\rangle$ です。運動量表示の波動関数 $\phi(p) = \langle p|\psi\rangle$ へ移りたいときは，間に位置の完全性関係を差し込んで計算します。
+
+$\langle p|x\rangle = \langle x|p\rangle^*$ と $\langle x|p\rangle = \dfrac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}$ を使うと，フーリエ変換の式が導かれます。
 
 $$
 \begin{aligned}
 \phi(p) &= \langle p|\psi\rangle \\
 &= \langle p|\hat{I}|\psi\rangle \\
-&= \int_{-\infty}^{\infty} \langle p|x\rangle\langle x|\psi\rangle\,\mathrm{d}x \\
-&= \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty} \psi(x)\,e^{-\frac{i}{\hbar}px}\,\mathrm{d}x
+&= \int_{-\infty}^{\infty} \langle p|x\rangle\langle x|\psi\rangle\,dx \\
+&= \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty} \psi(x)\,e^{-\frac{i}{\hbar}px}\,dx
 \end{aligned}
 $$
 
@@ -93,14 +101,14 @@ $$
 <aside class="rigor-note" data-summary="連続基底の規格化と ⟨x|p⟩ の形を確認する" markdown>
 連続基底ではクロネッカーのデルタ $\delta_{mn}$ の代わりにディラックのデルタ関数を使い，$\langle x|x'\rangle = \delta(x - x')$，$\langle p|p'\rangle = \delta(p - p')$ と規格化します。
 
-位置表示での運動量固有状態 $|p\rangle$ の固有値方程式 $-i\hbar\dfrac{\mathrm{d}}{\mathrm{d}x}\langle x|p\rangle = p\langle x|p\rangle$ を解き，デルタ関数の規格化に合わせると，$\langle x|p\rangle = \dfrac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}$ が定まります。
+位置表示での運動量固有状態 $|p\rangle$ の固有値方程式 $-i\hbar\dfrac{d}{dx}\langle x|p\rangle = p\langle x|p\rangle$ を解き，デルタ関数の規格化に合わせると，$\langle x|p\rangle = \dfrac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}$ が定まります。
 </aside>
 
 <div class="tb-box" data-title="完全性関係と表示の対応" markdown>
 $$
 \begin{aligned}
 \sum_n |n\rangle\langle n| &= \hat{I} \\
-\int_{-\infty}^{\infty} |x\rangle\langle x|\,\mathrm{d}x &= \hat{I}
+\int_{-\infty}^{\infty} |x\rangle\langle x|\,dx &= \hat{I}
 \end{aligned}
 $$
 
@@ -139,7 +147,7 @@ $$
 ハイゼンベルク描像では演算子が次の運動方程式に従い，古典力学の運動方程式と直接比べることができます。
 
 $$
-\frac{\mathrm{d}\hat{A}_{\mathrm{H}}(t)}{\mathrm{d}t} = \frac{1}{i\hbar}[\hat{A}_{\mathrm{H}}(t), \hat{H}]
+\frac{d\hat{A}_{\mathrm{H}}(t)}{dt} = \frac{1}{i\hbar}[\hat{A}_{\mathrm{H}}(t), \hat{H}]
 $$
 
 さらにハミルトニアンが $\hat{H} = \hat{H}_0 + \hat{H}_{\mathrm{I}}$ に分かれるときは，よく知っている $\hat{H}_0$ の時間発展だけを演算子側へ移し，相互作用 $\hat{H}_{\mathrm{I}}$ による変化だけを状態側で追います。これを**相互作用描像**といい，のちの時間依存摂動論で用います。
@@ -154,7 +162,7 @@ $$
 \end{aligned}
 $$
 
-ハイゼンベルク方程式は $\dfrac{\mathrm{d}\hat{A}_{\mathrm{H}}}{\mathrm{d}t} = \dfrac{1}{i\hbar}[\hat{A}_{\mathrm{H}}, \hat{H}]$ です。
+ハイゼンベルク方程式は $\dfrac{d\hat{A}_{\mathrm{H}}}{dt} = \dfrac{1}{i\hbar}[\hat{A}_{\mathrm{H}}, \hat{H}]$ です。
 </div>
 
 <div class="textbook-problems" markdown>
