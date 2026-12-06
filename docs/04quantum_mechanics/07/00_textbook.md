@@ -4,11 +4,21 @@ type: textbook
 
 # スピンと二準位系の基本事項
 
-第6章で交換関係から角運動量の固有値を導いたとき，量子数 $l$ には整数だけでなく半整数 $\frac{1}{2}, \frac{3}{2}, \dots$ も許されました。
+第6章で交換関係だけを頼りに角運動量の固有値を調べたところ，軌道角運動量には現れない**半整数** $s = \frac{1}{2}$ の解が数学的に許されることがわかりました。
 
-しかし空間の波動関数である球面調和関数は整数 $l$ しか表せません。半整数の角運動量は空間の回転運動ではなく，電子などの粒子が静止していても生まれつき備えている**スピン角運動量**に対応します。
+この半整数の自由度は実際に自然界に存在しており，電子や陽子などの素粒子が生まれつき備えている内部自由度，すなわち**スピン**を表しています。
 
-最小のスピンである $s = \frac{1}{2}$ は状態が2つしかない最も単純な量子系であり，同じ数学的枠組みは原子や超伝導回路などの**二準位系**全般にそのまま使えます。この章ではパウリ行列とブロッホ球から出発し，磁場中の振る舞いと外場によるラビ振動までを扱います。
+軌道角運動量 $\boldsymbol{L} = \boldsymbol{r} \times \boldsymbol{p}$ とは違い，スピンは粒子が空間をぐるぐる回っている結果ではありません。たとえ粒子が空間内で静止し，点として振る舞っていても消えることのない固有の角運動量です。
+
+では，空間を回っていないスピンをどうやって実験室で観測するのでしょうか。手がかりになるのが磁気との結びつきです。
+
+古典電磁気学では，電荷 $q$ と質量 $m$ をもつ粒子が角運動量 $\boldsymbol{L}$ で円運動すると，回転軸に沿って磁気モーメント $\boldsymbol{\mu} = \frac{q}{2m}\boldsymbol{L}$ が生じます。量子力学のスピン $\hat{\boldsymbol{S}}$ にも同じように比例する固有の磁気モーメントが備わっており，磁気回転比 $\gamma$ を用いて次のように書けます。
+
+$$
+\hat{\boldsymbol{\mu}} = \gamma\hat{\boldsymbol{S}}
+$$
+
+電子の場合，軌道運動のときの比率 $\frac{q}{2m}$ に約 $2$ 倍の補正係数である $g$ 因子が掛かります。こうして磁気モーメントをもつおかげで，外から磁場をかけるとスピンの向きに応じたエネルギー変化や力が生じ，目に見えない内部の角運動量を観測・操作できるようになります。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -18,182 +28,182 @@ type: textbook
 </ul>
 </section>
 
-## スピン1/2とパウリ行列
+## z軸を固定してスピンの骨組みを作る
 
-スピン量子数 $s = \frac{1}{2}$ の系では，ある軸方向の成分の量子数が $m = +\frac{1}{2}$ と $-\frac{1}{2}$ の2通りしかありません。
+スピン $s = \frac{1}{2}$ の状態を表すには，まず空間の中に1本だけ基準となる軸を決めるのが近道です。慣例に従ってこれを $z$ 軸と呼び，$z$ 成分 $\hat{S}_z$ の測定値がとれる2つの値 $+\frac{\hbar}{2}$ と $-\frac{\hbar}{2}$ に対応する状態を基底に選びます。
 
-$z$ 軸方向の固有状態をとってそれぞれ上向き状態 $|+\rangle$ と下向き状態 $|-\rangle$ と書き，標準的な2成分の列ベクトルで表します。
+上向きの固有状態を $|+\rangle$，下向きの固有状態を $|-\rangle$ と置けば，この系の任意の状態は2つの複素数の組で表せます。
 
 $$
 |+\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad |-\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
 $$
 
-第6章で導いた昇降演算子の係数公式 $\sqrt{s(s+1) - m(m\pm 1)}\hbar$ に $s = \frac{1}{2}$ を代入すると，遷移する成分の係数が $\hbar$ になります。したがってスピンの昇降演算子 $\hat{S}_\pm = \hat{S}_x \pm i\hat{S}_y$ の作用規則と行列表現は次の通りです。
+基準の軸を決めただけでは，$x$ 軸や $y$ 軸の向きのスピンをどう表すかがまだわかりません。そこで第6章の昇降演算子の公式を手がかりにします。
 
-$$
-\hat{S}_+|-\rangle = \hbar|+\rangle,\quad \hat{S}_-|+\rangle = \hbar|-\rangle \qquad \Longrightarrow \qquad S_+ = \hbar\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix},\quad S_- = \hbar\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}
-$$
-
-ここから $\hat{S}_x = \frac{1}{2}(\hat{S}_+ + \hat{S}_-)$ と $\hat{S}_y = \frac{1}{2i}(\hat{S}_+ - \hat{S}_-)$ で直交成分を組み立てると，スピン演算子は $\hat{\boldsymbol{S}} = \frac{\hbar}{2}\boldsymbol{\sigma}$ と表せます。ここで現れる2行2列のエルミート行列 $\boldsymbol{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$ が**パウリ行列**です。
+$\sqrt{s(s+1) - m(m\pm 1)}\,\hbar$ に $s = \frac{1}{2}$ と $m = \pm\frac{1}{2}$ を代入すると，状態を移すときの係数はちょうど $\hbar$ になります。したがって $\hat{S}_+|-\rangle = \hbar|+\rangle$ と $\hat{S}_-|+\rangle = \hbar|-\rangle$ が成り立ち，$\hat{S}_x = \frac{1}{2}(\hat{S}_+ + \hat{S}_-)$ および $\hat{S}_y = \frac{1}{2i}(\hat{S}_+ - \hat{S}_-)$ を通じてすべての成分が2行2列の行列で一意に組めます。
 
 <div class="tb-box" data-title="スピン1/2とパウリ行列" markdown>
 $$
-\sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
+\hat{\boldsymbol{S}} = \frac{\hbar}{2}\boldsymbol{\sigma}, \qquad \sigma_x = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \qquad \sigma_y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \qquad \sigma_z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}
 $$
 
-$\hat{\boldsymbol{S}} = \frac{\hbar}{2}\boldsymbol{\sigma}$ と置くと，角運動量の交換関係 $[\hat{S}_x, \hat{S}_y] = i\hbar\hat{S}_z$ などが2次正方行列でそのまま成り立ちます。
+この3つの行列を**パウリ行列**と呼び，$\hat{S}_z$ を対角にする基底のもとでスピン演算子の全成分を表します。
 </div>
 
-実際に積を計算すると $\sigma_x\sigma_y = -\sigma_y\sigma_x = i\sigma_z$ および $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I$ が確かめられます。ここから交換関係 $[\sigma_x, \sigma_y] = 2i\sigma_z$ が得られるため，$\hat{\boldsymbol{S}}$ は軌道角運動量と同じ交換関係を満たします。
+ここで積 $\sigma_x\sigma_y = i\sigma_z$ と $\sigma_y\sigma_x = -i\sigma_z$ を確かめると，$[\sigma_x, \sigma_y] = 2i\sigma_z$ が得られます。係数の $\frac{\hbar}{2}$ を2回掛けると $[\hat{S}_x, \hat{S}_y] = i\hbar\hat{S}_z$ になり，最初に $z$ 軸だけを特別扱いして作った行列が，ちゃんと3次元空間の角運動量と同じ交換関係を満たしていることがわかります。
 
-## 任意方向の測定とブロッホ球
+また $\sigma_x^2 = \sigma_y^2 = \sigma_z^2 = I$ かつ $\sigma_x\sigma_y + \sigma_y\sigma_x = 0$ という性質から，どの成分も2乗すると単位行列の定数倍になります。
 
-スピンは $z$ 軸だけでなく，3次元空間のどんな向きに沿っても測定できます。極角 $\theta$ と方位角 $\phi$ で指定される単位ベクトル $\boldsymbol{n} = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ を考えます。
+## 軸の固定を外す：任意方向の測定とブロッホ球
 
-この $\boldsymbol{n}$ 方向のスピン成分を表す演算子は内積 $\hat{S}_n = \hat{\boldsymbol{S}}\cdot\boldsymbol{n} = \frac{\hbar}{2}\boldsymbol{\sigma}\cdot\boldsymbol{n}$ で与えられます。パウリ行列とオイラーの公式 $e^{\pm i\phi} = \cos\phi \pm i\sin\phi$ で整理すると次の行列になります。
+ここまでは計算の足場として $z$ 軸を特別扱いしてきました。しかし実際の宇宙空間には特別な基準軸が最初から引かれているわけではありません。
+
+そこで軸の固定を外し，極角 $\theta$ と方位角 $\phi$ で指定される任意の単位ベクトル $\boldsymbol{n} = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ に沿ってスピンを測ることを考えます。$\boldsymbol{n}$ 方向のスピン成分を表す演算子 $\hat{S}_n = \hat{\boldsymbol{S}}\cdot\boldsymbol{n}$ をパウリ行列で書き下すと次のようになります。
 
 $$
 \hat{S}_n = \frac{\hbar}{2}\begin{pmatrix} \cos\theta & e^{-i\phi}\sin\theta \\ e^{i\phi}\sin\theta & -\cos\theta \end{pmatrix}
 $$
 
-この行列の固有方程式 $\det(\hat{S}_n - \lambda I) = 0$ を解くと，$\lambda^2 = \frac{\hbar^2}{4}(\cos^2\theta + \sin^2\theta) = \frac{\hbar^2}{4}$ となります。どの方向を測っても測定値は必ず $+\frac{\hbar}{2}$ か $-\frac{\hbar}{2}$ のどちらか一方になります。
+この行列の固有値を調べると，$\theta$ や $\phi$ の値によらず常に $\lambda = \pm\frac{\hbar}{2}$ が得られます。どの向きに測定器を傾けても，測れる値はやはり2通りだけです。
 
-固有値 $+\frac{\hbar}{2}$ に対応する固有ベクトル $\begin{pmatrix} a \\ b \end{pmatrix}$ を求めるため，固有値方程式の第1行を書き下します。
-
-$$
-(\cos\theta - 1)a + e^{-i\phi}\sin\theta\,b = 0
-$$
-
-ここに半角の公式 $1 - \cos\theta = 2\sin^2\frac{\theta}{2}$ と $\sin\theta = 2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$ を代入すると，約分されて $\sin\frac{\theta}{2}\,a = e^{-i\phi}\cos\frac{\theta}{2}\,b$ になります。
-
-規格化条件 $|a|^2 + |b|^2 = 1$ を課して全体の位相を選べば，固有状態 $|\boldsymbol{n}, +\rangle$ と，$z$ 軸上向き状態 $|+\rangle$ で $\boldsymbol{n}$ 方向の上向きを得る確率 $P_+$ が求まります。
+では固有値 $+\frac{\hbar}{2}$ に対応する状態 $|\boldsymbol{n}, +\rangle$ は，最初に選んだ基底 $|+\rangle, |-\rangle$ でどう表せるでしょうか。固有値方程式の第1行 $(\cos\theta - 1)a + e^{-i\phi}\sin\theta\,b = 0$ を半角公式 $1 - \cos\theta = 2\sin^2\frac{\theta}{2}$ と $\sin\theta = 2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$ で整理すると，2つの係数の比が決まります。
 
 <div class="tb-box" data-title="任意方向の固有状態と測定確率" markdown>
 $$
 |\boldsymbol{n}, +\rangle = \begin{pmatrix} \cos\frac{\theta}{2} \\ e^{i\phi}\sin\frac{\theta}{2} \end{pmatrix}, \qquad P_+ = |\langle \boldsymbol{n}, +|+\rangle|^2 = \cos^2\frac{\theta}{2} = \frac{1 + \cos\theta}{2}
 $$
 
-たとえば赤道上の $\theta = \frac{\pi}{2}, \phi = 0$ を選ぶと $x$ 軸上向き状態 $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ が得られ，$\theta = \frac{\pi}{2}, \phi = \frac{\pi}{2}$ では $y$ 軸上向き状態 $\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ i \end{pmatrix}$ になります。
+$z$ 軸上向き状態 $|+\rangle$ にある粒子を $\boldsymbol{n}$ 方向に測ると，角度 $\theta$ だけで決まる確率 $P_+$ で上向きが観測されます。
 </div>
 
-上の式では角度 $\theta$ を $2\pi$ 増やして空間を1周しても，半角のため状態ベクトルに負符号 $-1$ が付き，$4\pi$ 回して初めて元の符号と一致します。
+ここで見方を逆転させてみます。任意の2成分の規格化状態 $c_+|+\rangle + c_-|-\rangle$ には，全体の位相を除くと実数パラメータが2つしかありません。
 
-全体の位相を除けば状態と方向 $(\theta, \phi)$ は1対1に対応するため，下の図のように単位球面上の点で表せます。この球面を**ブロッホ球**と呼びます。
+そのため $c_+$ と $c_-$ をどう組んだとしても，その重ね合わせ状態はほとんど例外なく，**ある方向 $\boldsymbol{n}(\theta, \phi)$ をちょうど上向きに指すスピンの状態**として読み直せます。
+
+たとえば $\theta = \frac{\pi}{2}, \phi = 0$ を選んで得られる等重みの重ね合わせ $\frac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$ は，抽象的な混ぜ合わせではなく，物理的には $+x$ 方向を向いたスピンそのものです。同じように $\frac{1}{\sqrt{2}}(|+\rangle + i|-\rangle)$ は $+y$ 方向を向いた状態に対応します。
+
+このように，全体の位相を除いたスピン $1/2$ のすべての純粋状態は，下の図のような単位球面上の1点と1対1に対応します。この球面を**ブロッホ球**と呼びます。
 
 <figure class="problem-figure" markdown>
 ![スピン1/2の任意方向状態を表すブロッホ球](../../assets/figures/quantum-mechanics/07_000-t1-light.svg#only-light)
 ![スピン1/2の任意方向状態を表すブロッホ球](../../assets/figures/quantum-mechanics/07_000-t1-dark.svg#only-dark)
 </figure>
 
-パウリ行列の演算と任意方向のスピン測定は，次の2題で確認します。
+ひとつ不思議な点として，状態 $|\boldsymbol{n}, +\rangle$ の中には半角 $\frac{\theta}{2}$ が入っています。そのため空間の向きを $\theta \to \theta + 2\pi$ と1回転させると状態ベクトルには負符号 $-1$ が掛かり，$4\pi$ 回して初めて元のベクトルと一致します。
+
+反対向き $\theta = \pi$ が元の状態 $\theta = 0$ と直交することから半角が自然に現れ，全体の位相が物理的な向きを変えないために1対1の球面像が保たれています。
 
 <div class="textbook-problems" markdown>
 - [スピン1/2の行列表現](07_010.md)
 - [任意方向のスピン測定](07_020.md)
 </div>
 
-## 磁場中のスピンと歳差運動
+## 磁場を使ってスピンを見分ける・回す
 
-スピンをもつ荷電粒子は，角運動量に比例した磁気モーメント $\hat{\boldsymbol{\mu}} = \gamma\hat{\boldsymbol{S}}$ をもちます。ここで比例定数 $\gamma$ は磁気回転比です。
+ブロッホ球で状態と空間の向きの対応が見えたところで，冒頭で触れた磁気モーメント $\hat{\boldsymbol{\mu}} = \gamma\hat{\boldsymbol{S}}$ を使って実際にスピンへ働きかけてみます。磁場のかけ方を変えると，状態を測る操作と状態を回す操作の2つが実現できます。
 
-磁場 $\boldsymbol{B}$ の中では磁気モーメントがポテンシャルエネルギー $\hat{V} = -\hat{\boldsymbol{\mu}}\cdot\boldsymbol{B}$ を受けるため，磁場を使ってスピンの向きを測ったり操作したりできます。
+### 不均一磁場でスピンを分ける：シュテルン・ゲルラッハ実験
 
-### シュテルン・ゲルラッハ実験
-
-まず $z$ 方向に勾配 $\frac{\partial B_z}{\partial z}$ をもつ不均一磁場の中へ，粒子ビームを通す**シュテルン・ゲルラッハ実験**を考えます。ポテンシャル $\hat{V} = -\gamma\hat{S}_z B_z(z)$ より，粒子が受ける $z$ 方向の力演算子は次の形になります。
+まず強さが位置 $z$ によって変わる不均一磁場 $B_z(z)$ に粒子ビームを通します。ポテンシャルエネルギー $\hat{V} = -\hat{\boldsymbol{\mu}}\cdot\boldsymbol{B} = -\gamma\hat{S}_z B_z(z)$ が場所ごとに異なるため，粒子は $z$ 方向の力を受けます。
 
 $$
 \hat{F}_z = -\frac{\partial\hat{V}}{\partial z} = \gamma\hat{S}_z\frac{\partial B_z}{\partial z}
 $$
 
-もし古典的な磁石のように向きが連続的にばらついていれば，検出器には縦長の連続した帯が映るはずです。しかし量子系では $|+\rangle$ と $|-\rangle$ に対して2通りの離散的な力しか生じません。
+もし粒子が古典的な棒磁石なら，ビームの向きがばらばらなぶんだけスクリーン上にも連続的な帯ができるはずです。しかし量子系では $\hat{S}_z$ が $\pm\frac{\hbar}{2}$ の2値しかとれないため，働く力も上下の2通りに限られます。
 
 <div class="tb-box" data-title="不均一磁場がスピンに及ぼす力" markdown>
 $$
 F_\pm = \pm\frac{\gamma\hbar}{2}\frac{\partial B_z}{\partial z}
 $$
 
-$x$ 軸上向きの状態 $\frac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$ を入射させると，スクリーン上には上下2つの点だけがそれぞれ確率 $\frac{1}{2}$ で現れます。
+$+x$ 方向を向いたビーム $\frac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$ を $z$ 方向の勾配磁場に入れると，スクリーン上の上下の2点だけに確率 $\frac{1}{2}$ ずつで到達します。
 </div>
 
-この実験は，粒子の角運動量が連続量ではなく飛び飛びの固有値しかもたないことを直接示しました。
+この**シュテルン・ゲルラッハ実験**では，途中で粒子が連続的に向きを変えているのではなく，測定器の軸に合わせて2つの状態のどちらか一方へ確率的に振り分けられます。
 
 <figure class="problem-figure" markdown>
 ![シュテルン・ゲルラッハ実験におけるスピンビームの2分岐](../../assets/figures/quantum-mechanics/07_000-t2-light.svg#only-light)
 ![シュテルン・ゲルラッハ実験におけるスピンビームの2分岐](../../assets/figures/quantum-mechanics/07_000-t2-dark.svg#only-dark)
 </figure>
 
-### ラーモア歳差運動
+### 一様磁場でスピンを回す：ラーモア歳差運動
 
-次に一様な静磁場 $\boldsymbol{B} = (0, 0, B_0)$ の中での時間発展を追います。符号付きのラーモア角振動数 $\omega_0 = -\gamma B_0$ を置くと，ハミルトニアンは次のように書けます。
+次に磁場勾配をなくし，一様な静磁場 $\boldsymbol{B} = (0, 0, B_0)$ をかけた場合を考えます。このとき軌道は曲がらず，純粋にスピンの時間発展だけが起こります。
 
-$$
-\hat{H} = -\gamma\hat{S}_z B_0 = \frac{\hbar\omega_0}{2}\sigma_z
-$$
+符号付きのラーモア角振動数 $\omega_0 = -\gamma B_0$ を用いてハミルトニアンを書くと，$\hat{H} = -\gamma\hat{S}_z B_0 = \frac{\hbar\omega_0}{2}\sigma_z$ となります。$|+\rangle$ と $|-\rangle$ はそれぞれエネルギー $+\frac{\hbar\omega_0}{2}$ と $-\frac{\hbar\omega_0}{2}$ の固有状態です。
 
-エネルギー固有値は $|+\rangle$ で $+\frac{\hbar\omega_0}{2}$，$|-\rangle$ で $-\frac{\hbar\omega_0}{2}$ です。時刻 $t = 0$ に状態が $x$ 軸上向き $|\psi(0)\rangle = \frac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$ だったとすると，各固有状態の位相が時間とともに逆向きに回ります。
+ここで時刻 $t = 0$ にスピンが $+x$ 方向 $|\psi(0)\rangle = \frac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$ を向いていたとします。時間が経つと $|+\rangle$ と $|-\rangle$ のエネルギー差によって2つの成分の位相が逆向きにずれ始めます。
 
 $$
-|\psi(t)\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} e^{-i\omega_0 t/2} \\ e^{+i\omega_0 t/2} \end{pmatrix}
+|\psi(t)\rangle = \frac{1}{\sqrt{2}}\begin{pmatrix} e^{-i\omega_0 t/2} \\ e^{+i\omega_0 t/2} \end{pmatrix} = e^{-i\omega_0 t/2}\frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ e^{+i\omega_0 t} \end{pmatrix}
 $$
 
-この状態について期待値 $\langle\hat{S}_x\rangle_t = \langle\psi(t)|\frac{\hbar}{2}\sigma_x|\psi(t)\rangle$ を計算すると，2つの成分が入れ替わって位相の和 $\frac{\hbar}{4}(e^{i\omega_0 t} + e^{-i\omega_0 t}) = \frac{\hbar}{2}\cos(\omega_0 t)$ になります。同様に $y$ 成分と $z$ 成分も求めると，$xy$ 平面内を回るベクトルが得られます。
+右辺の形を先ほどのブロッホ球の式 $|\boldsymbol{n}, +\rangle$ と見比べると，$\theta = \frac{\pi}{2}$ を保ったまま方位角 $\phi$ が $\omega_0 t$ で増えていることがひと目でわかります。実際に期待値 $\langle\boldsymbol{S}\rangle_t$ を計算しても，その通りの回転が現れます。
 
-<div class="tb-box" data-title="磁場中のラーモア歳差運動" markdown>
+<div class="tb-box" data-title="一様磁場中のラーモア歳差運動" markdown>
 $$
 \langle\boldsymbol{S}\rangle_t = \frac{\hbar}{2}\left(\cos(\omega_0 t),\ \sin(\omega_0 t),\ 0\right) \qquad (\omega_0 = -\gamma B_0)
 $$
 
-静磁場のもとでは状態間の重みは変わらず，ブロッホ球上で磁場の軸のまわりを角振動数 $\omega_0$ で歳差運動します。
+一様磁場のもとでは上向きと下向きの重みは変わらず，相対位相の変化がそのままブロッホ球上の回転運動になります。
 </div>
 
-磁場中の歳差運動とシュテルン・ゲルラッハ実験の計算は，次の2題で確かめます。
+古典力学でも磁場中のコマは $\boldsymbol{\mu}\times\boldsymbol{B}$ のトルクを受けて歳差運動をします。量子系ではエネルギー固有状態間の位相差の進行が，まさにその**ラーモア歳差運動**を生み出します。
 
 <div class="textbook-problems" markdown>
 - [磁場中のスピンの時間発展](07_030.md)
 - [シュテルン・ゲルラッハ実験](07_040.md)
 </div>
 
-## 二準位系とラビ振動
+## 二準位系と外場による状態の操作
 
-ここまではスピンを題材にしてきましたが，エネルギー $E_1 = 0$ の準位 $|1\rangle$ と $E_2 = \hbar\omega_0$ の準位 $|2\rangle$ だけからなる**二準位系**は，同じ2成分ベクトルで扱えます。
+ここまではスピンを題材にしてきましたが，実際の量子力学ではスピンを持たない系でも，注目する現象にエネルギー $E_1 = 0$ の準位 $|1\rangle$ と $E_2 = \hbar\omega_0$ の準位 $|2\rangle$ だけが関わることがよくあります。
 
-そこに角振動数 $\omega$ で振動する外場を加え，状態間の結合の強さを定数 $G \gt 0$ とします。回転波近似のもとで状態 $|\psi(t)\rangle = c_1(t)|1\rangle + c_2(t)|2\rangle$ に対するシュレーディンガー方程式を書くと，次の連立方程式になります。
+たとえば原子の2つの電子軌道や，超伝導量子ビットの基底状態と第1励起状態です。このような**二準位系**の状態 $|\psi(t)\rangle = c_1(t)|1\rangle + c_2(t)|2\rangle$ は，スピンと同じく2成分ベクトルで表せ，ブロッホ球上の点として描けます。
+
+静的なエネルギー差だけなら $|1\rangle$ と $|2\rangle$ の存在確率は変わりません。そこで $|1\rangle$ から $|2\rangle$ へ状態を移すため，角振動数 $\omega$ で振動する電磁波などの外場を加え，結合の強さを $G \gt 0$ とします。
+
+$\omega$ が準位間の遷移角振動数 $\omega_0$ に近いとき，逆向きに速く振動する項を落とす回転波近似を行うと，シュレーディンガー方程式は次の連立方程式にまとまります。
 
 $$
 i\frac{dc_1(t)}{dt} = G e^{i\omega t}c_2(t), \qquad i\frac{dc_2(t)}{dt} = \omega_0 c_2(t) + G e^{-i\omega t}c_1(t)
 $$
 
-ハミルトニアンが時間に依存するため，定常状態の重ね合わせのままでは解きにくくなります。そこで外場と同じ角振動数 $\omega$ で回る座標系へ移るため，$\tilde{c}_2(t) = c_2(t)e^{i\omega t}$ とおいて $c_2(t) = \tilde{c}_2(t)e^{-i\omega t}$ を第2式に代入します。
+外場が時刻 $t$ とともに振動しているため，静止した座標系では状態ベクトルが激しく振り回されて見通しが悪くなります。そこで前の節で見たラーモア歳差運動とは逆に，外場と同じ角振動数 $\omega$ で回る座標系へ乗り換えてみます。
 
-積の微分より $i\frac{d}{dt}(\tilde{c}_2 e^{-i\omega t}) = \left(i\frac{d\tilde{c}_2}{dt} + \omega\tilde{c}_2\right)e^{-i\omega t}$ となるため，両辺の $e^{-i\omega t}$ を落としてディチューニング $\Delta = \omega_0 - \omega$ を導入すると時間を含まない行列方程式が得られます。
+変数変換 $\tilde{c}_2(t) = c_2(t)e^{i\omega t}$ を導入して積の微分を計算すると，時間因子 $e^{\pm i\omega t}$ がきれいに消え，外場の角振動数とのズレであるディチューニング $\Delta = \omega_0 - \omega$ だけが残ります。
 
 <div class="tb-box" data-title="回転座標系の有効ハミルトニアン" markdown>
 $$
 i\frac{d}{dt}\begin{pmatrix} c_1(t) \\ \tilde{c}_2(t) \end{pmatrix} = M\begin{pmatrix} c_1(t) \\ \tilde{c}_2(t) \end{pmatrix}, \qquad M = \begin{pmatrix} 0 & G \\ G & \Delta \end{pmatrix}
 $$
 
-行列 $M$ の固有値は $\lambda_\pm = \frac{\Delta \pm \Omega}{2}$ となり，その差として有効ラビ角振動数 $\Omega = \sqrt{\Delta^2 + 4G^2}$ が現れます。
+回転座標系から見ると，振動していた外場は定数の非対角項 $G$ として止まって見えます。
 </div>
 
-連立方程式を2階微分方程式へまとめて初期条件 $c_1(0) = 1, c_2(0) = 0$ で解くと，時刻 $t$ に状態 $|2\rangle$ へ移っている遷移確率 $P_2(t) = |c_2(t)|^2$ が求まります。
+この行列 $M$ は定数 $\frac{\Delta}{2}I$ を除くと $\frac{\Delta}{2}\sigma_z$ の縦方向と $G\sigma_x$ の横方向を足した形をしており，有効的には傾いた一定磁場の中でスピンが歳差運動しているのと同じ構図です。
+
+共鳴条件 $\omega = \omega_0$ すなわち $\Delta = 0$ なら有効磁場は完全に横向き $G\sigma_x$ になるため，北極の $|1\rangle$ にあった状態はブロッホ球の大円に沿って南極の $|2\rangle$ まで真っすぐ回転し，確率 $1$ で反転したあと再び元へ戻ってきます。
+
+共鳴から外れると縦成分 $\Delta$ が加わって回転軸が傾くため，有効ラビ角振動数 $\Omega = \sqrt{\Delta^2 + 4G^2}$ は速くなる一方，軌道が南極に届かなくなり最大遷移確率は $1$ より小さくなります。
 
 <div class="tb-box" data-title="二準位系のラビ振動" markdown>
 $$
 P_2(t) = \frac{4G^2}{\Delta^2 + 4G^2}\sin^2\left(\frac{\sqrt{\Delta^2 + 4G^2}}{2}t\right) \qquad (\Delta = \omega_0 - \omega)
 $$
 
-共鳴時 $\Delta = 0$ では確率 $0$ と $1$ の間を角振動数 $G$ で完全に往復し，共鳴から外れると最大値が下がって周期は短くなります。
+共鳴時 $\Delta = 0$ では $P_2(t) = \sin^2(Gt)$ となり，$Gt = \frac{\pi}{2}$ の照射で $|1\rangle \to |2\rangle$ の完全反転が起きます。
 </div>
 
-共鳴条件 $\omega = \omega_0$ では $P_2(t) = \sin^2(Gt)$ となり，$Gt = \frac{\pi}{2}$ のパルスを当てれば $|1\rangle$ から $|2\rangle$ へ状態が完全に反転します。一方で外場の振動数がずれると最大振幅が $\frac{4G^2}{\Delta^2 + 4G^2} \lt 1$ へ落ち，2つの状態の間を速く浅く往復するようになります。
+この周期的な遷移を**ラビ振動**と呼びます。レーザー光の照射時間を調整してブロッホ球上の回転角を制御する技術は，原子時計や量子ビットのゲート操作の基本になっています。
 
 <figure class="problem-figure" markdown>
 ![二準位系の離調と共鳴時・非共鳴時のラビ振動](../../assets/figures/quantum-mechanics/07_000-t3-light.svg#only-light)
 ![二準位系の離調と共鳴時・非共鳴時のラビ振動](../../assets/figures/quantum-mechanics/07_000-t3-dark.svg#only-dark)
 </figure>
 
-磁気共鳴や量子ビットの制御の基礎になるこの計算は，最後の問題で詳しく解きます。
+共鳴・非共鳴での連立微分方程式の解法と最大遷移確率の計算は，最後の問題で詳しく確かめます。
 
 <div class="textbook-problems" markdown>
 - [二準位系のラビ振動と非共鳴への拡張](07_050.md)
