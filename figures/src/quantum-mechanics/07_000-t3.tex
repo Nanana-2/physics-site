@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Two-level system with detuning Delta = omega_0 - omega
+  \draw[line width=1.0pt] (0.10,0.45) -- (1.50,0.45);
+  \node[left=1pt, font=\scriptsize] at (0.08,0.45) {$|1\rangle$};
+  \node[right=1pt, font=\scriptsize] at (1.52,0.45) {$0$};
+
+  \draw[line width=1.0pt] (0.10,2.10) -- (1.50,2.10);
+  \node[left=1pt, font=\scriptsize] at (0.08,2.10) {$|2\rangle$};
+  \node[right=1pt, font=\scriptsize] at (1.52,2.10) {$\hbar\omega_0$};
+
+  \draw[dashed, line width=0.5pt, black!60] (0.45,1.70) -- (1.50,1.70);
+  \draw[->, line width=0.8pt] (0.75,0.48) -- (0.75,1.67)
+    node[midway, left=1pt, font=\scriptsize] {$\hbar\omega$};
+  \draw[<->, line width=0.5pt] (1.15,1.70) -- (1.15,2.10)
+    node[midway, right=1pt, font=\scriptsize] {$\hbar\Delta$};
+
+  % Right: Rabi oscillation P_2(t) for Delta=0 vs Delta!=0
+  \draw[->, line width=0.4pt] (2.65,0.35) -- (6.15,0.35) node[right=-1pt, font=\small] {$Gt$};
+  \draw[->, line width=0.4pt] (2.80,0.20) -- (2.80,2.45) node[above=-1pt, font=\small] {$P_2(t)$};
+  \node[left=1pt, font=\scriptsize] at (2.80,2.05) {$1$};
+  \draw[dotted, line width=0.45pt, black!55] (2.80,2.05) -- (6.00,2.05);
+
+  % Delta = 0: sin^2(Gt)
+  \draw[line width=0.95pt, smooth, samples=90, domain=0:3.40]
+    plot ({2.80 + 0.90*\x}, {0.35 + 1.70*(sin(deg(\x)))^2});
+  \node[above=1pt, font=\scriptsize] at (4.22,2.06) {$\Delta = 0$};
+
+  % Delta = 2G: Omega = sqrt(8)G, amp = 0.50 -> height 0.85
+  \draw[dashed, line width=0.85pt, smooth, samples=90, domain=0:3.40]
+    plot ({2.80 + 0.90*\x}, {0.35 + 0.85*(sin(deg(1.414*\x)))^2});
+  \node[above=2pt, font=\scriptsize] at (5.72,1.22) {$\Delta \neq 0$};
+\end{tikzpicture}
+\end{document}

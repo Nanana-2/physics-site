@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Bloch sphere circle and equator ellipse
+  \draw[line width=0.8pt] (0,0) circle (1.65);
+  \draw[dashed, line width=0.45pt, black!55] (1.65,0) arc (0:180:1.65 and 0.42);
+  \draw[line width=0.55pt, black!70] (-1.65,0) arc (180:360:1.65 and 0.42);
+
+  % Axes
+  \draw[->, line width=0.4pt] (0,-2.00) -- (0,2.15) node[above=-1pt, font=\small] {$z$};
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.15,0) node[right=-1pt, font=\small] {$y$};
+  \draw[->, line width=0.4pt] (0,0) -- (-1.15,-0.82) node[below left=-1pt, font=\small] {$x$};
+
+  % Poles |+> and |->
+  \fill (0,1.65) circle (1.3pt);
+  \node[above right=0pt, font=\footnotesize] at (0.04,1.68) {$|+\rangle$};
+  \fill (0,-1.65) circle (1.3pt);
+  \node[below right=0pt, font=\footnotesize] at (0.04,-1.68) {$|-\rangle$};
+
+  % State vector n at (theta, phi)
+  \draw[->, line width=1.1pt] (0,0) -- (0.88,1.18) node[above right=0pt, font=\footnotesize] {$|\boldsymbol{n},+\rangle$};
+  \draw[dotted, line width=0.5pt, black!65] (0.88,1.18) -- (0.88,-0.25);
+  \draw[line width=0.55pt, black!75] (0,0) -- (0.88,-0.25);
+
+  % Polar angle theta arc
+  \draw[->, line width=0.55pt] (0,0.58) arc (90:53:0.58);
+  \node[above right=-1pt, font=\scriptsize] at (0.14,0.56) {$\theta$};
+
+  % Azimuth angle phi arc on equator
+  \draw[->, line width=0.55pt] (-0.36,-0.26) arc (215:342:0.44 and 0.14);
+  \node[below=1pt, font=\scriptsize] at (0.20,-0.34) {$\phi$};
+\end{tikzpicture}
+\end{document}
