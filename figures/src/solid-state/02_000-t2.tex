@@ -1,0 +1,54 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw, line width=0.4pt, rounded corners=2pt},
+  ionp/.style={draw, line width=0.6pt, fill=white, circle, inner sep=0pt, minimum size=10pt},
+  ionm/.style={draw, line width=0.6pt, fill=black, circle, inner sep=0pt, minimum size=10pt},
+  core/.style={draw, line width=0.6pt, fill=white, circle, inner sep=0pt, minimum size=9pt},
+  lbl/.style={font=\footnotesize}
+]
+  % (a) Ionic (top-left)
+  \draw[box] (0,2.1) rectangle (2.7,3.9);
+  \node[lbl, anchor=north west] at (0.08,3.85) {(a)};
+  \foreach \x/\s in {0.6/p, 1.35/m, 2.1/p} {
+    \if\s p \node[ionp] at (\x,3.3) {$+$}; \else \node[ionm, text=white] at (\x,3.3) {$-$}; \fi
+  }
+  \foreach \x/\s in {0.6/m, 1.35/p, 2.1/m} {
+    \if\s p \node[ionp] at (\x,2.55) {$+$}; \else \node[ionm, text=white] at (\x,2.55) {$-$}; \fi
+  }
+
+  % (b) Covalent (top-right)
+  \draw[box] (3.0,2.1) rectangle (5.7,3.9);
+  \node[lbl, anchor=north west] at (3.08,3.85) {(b)};
+  \fill[black!15] (4.35,3.0) ellipse[x radius=0.85, y radius=0.38];
+  \draw[line width=0.7pt] (3.95,3.0) ellipse[x radius=0.45, y radius=0.36];
+  \draw[line width=0.7pt] (4.75,3.0) ellipse[x radius=0.45, y radius=0.36];
+  \fill (3.90,3.0) circle[radius=1.6pt];
+  \fill (4.80,3.0) circle[radius=1.6pt];
+  \node[lbl] at (4.35,2.4) {$\psi_{\mathrm{b}}$};
+
+  % (c) Metallic (bottom-left)
+  \draw[box] (0,0) rectangle (2.7,1.8);
+  \node[lbl, anchor=north west] at (0.08,1.75) {(c)};
+  \fill[black!12] (0.25,0.2) rectangle (2.45,1.45);
+  \foreach \x in {0.65, 1.35, 2.05} {
+    \foreach \y in {0.5, 1.15} {
+      \node[core] at (\x,\y) {\tiny $+$};
+    }
+  }
+  \node[lbl] at (1.7,0.82) {$e^-$};
+
+  % (d) van der Waals (bottom-right)
+  \draw[box] (3.0,0) rectangle (5.7,1.8);
+  \node[lbl, anchor=north west] at (3.08,1.75) {(d)};
+  \draw[line width=0.7pt, fill=black!10] (3.85,0.85) ellipse[x radius=0.45, y radius=0.30];
+  \draw[line width=0.7pt, fill=black!10] (4.95,0.85) ellipse[x radius=0.45, y radius=0.30];
+  \node[lbl] at (3.62,0.85) {\tiny $\delta^-$};
+  \node[lbl] at (4.06,0.85) {\tiny $\delta^+$};
+  \node[lbl] at (4.72,0.85) {\tiny $\delta^-$};
+  \node[lbl] at (5.16,0.85) {\tiny $\delta^+$};
+  \draw[<->, >={Stealth[length=3.5pt]}, line width=0.6pt] (4.25,0.85) -- (4.55,0.85);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Curved current-carrying wire on left
+  \draw[line width=1.1pt] (0.6, 0.2) .. controls (1.1, 1.0) and (0.9, 1.8) .. (1.4, 2.5);
+  \draw[->, line width=0.9pt] (0.78, 0.60) -- (0.94, 0.92);
+  \node[left=1pt, font=\footnotesize] at (0.86, 0.72) {$I$};
+
+  % Current element dl' at (0.97, 1.38)
+  \coordinate (P1) at (0.97, 1.38);
+  \draw[->, line width=1.35pt] (P1) -- (1.06, 1.72);
+  \node[above left=-1pt, font=\footnotesize] at (1.02, 1.65) {$d\boldsymbol{r}'$};
+
+  % Origin O and vectors r', r
+  \coordinate (O) at (0, 0);
+  \fill (O) circle (1.4pt) node[below left=-1pt, font=\footnotesize] {$O$};
+  \draw[->, line width=0.45pt, black!60] (O) -- (P1);
+  \node[left=1pt, font=\footnotesize] at (0.48, 0.78) {$\boldsymbol{r}'$};
+
+  % Field point P at (3.6, 1.6)
+  \coordinate (P2) at (3.6, 1.6);
+  \draw[->, line width=0.45pt, black!60] (O) -- (P2);
+  \node[below right=-1pt, font=\footnotesize] at (2.15, 0.90) {$\boldsymbol{r}$};
+
+  % Separation vector r - r'
+  \draw[->, line width=0.85pt] (P1) -- (P2);
+  \node[above=-1pt, font=\footnotesize] at (2.35, 1.54) {$\boldsymbol{r} - \boldsymbol{r}'$};
+
+  % Magnetic field dB pointing into page (circle with cross) at P2
+  \fill (P2) circle (1.5pt);
+  \draw[line width=0.6pt] (P2) circle (0.20);
+  \draw[line width=0.5pt] (3.48, 1.48) -- (3.72, 1.72);
+  \draw[line width=0.5pt] (3.48, 1.72) -- (3.72, 1.48);
+  \node[above right=1pt, font=\footnotesize] at (3.74, 1.70) {$d\boldsymbol{B}$};
+\end{tikzpicture}
+\end{document}

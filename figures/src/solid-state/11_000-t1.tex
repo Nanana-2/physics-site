@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.0, line width=0.8pt]
+  % Textbook t1: Meissner shielding B_z(x) = B_a exp(-x/lambda_L) and surface screening current in x > 0
+  \fill[black!10] (0,0) rectangle (4.5,2.5);
+  \draw[line width=0.9pt] (0,0) -- (0,2.65);
+
+  % Axes
+  \draw[->, line width=0.45pt] (-1.2,0) -- (4.85,0) node[right, font=\small] {$x$};
+  \draw[->, line width=0.45pt] (0,0) -- (0,2.9) node[above, font=\small] {$B_z(x)$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % External uniform field B_a for x < 0 and decaying field for x > 0
+  \draw[line width=1.05pt] (-1.1, 2.05) -- (0, 2.05);
+  \draw[line width=1.05pt, smooth, samples=80, domain=0:4.4]
+    plot (\x, {2.05*exp(-\x/0.95)});
+  \node[left, font=\footnotesize] at (0, 2.05) {$B_{\mathrm{a}}$};
+
+  % Penetration depth marker lambda_L
+  \pgfmathsetmacro{\yL}{2.05*exp(-1)}
+  \draw[dashed, black!55, line width=0.45pt] (0.95, 0) -- (0.95, \yL) -- (0, \yL);
+  \draw[<->, line width=0.5pt] (0, 0.35) -- (0.95, 0.35) node[midway, above, font=\footnotesize] {$\lambda_{\mathrm{L}}$};
+  \node[below, font=\footnotesize] at (0.95, -0.02) {$\lambda_{\mathrm{L}}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % z-axis and equatorial reference
+  \draw[->, line width=0.4pt] (0, -0.4) -- (0, 2.5) node[above, font=\small] {$z$};
+  \draw[line width=0.4pt] (-0.3, 0) -- (3.8, 0);
+  \node[below left=-1pt, font=\footnotesize] at (0, 0) {$O$};
+
+  % Oscillating electric dipole p(t) along z at origin
+  \draw[->, line width=1.15pt] (0, -0.25) -- (0, 0.72);
+  \node[left=1pt, font=\footnotesize] at (0, 0.48) {$\boldsymbol{p}(t)$};
+
+  % Vector r = r n at polar angle theta = 52 deg from +z axis (38 deg from horizontal)
+  \pgfmathsetmacro{\ang}{38}
+  \pgfmathsetmacro{\rad}{3.15}
+  \pgfmathsetmacro{\px}{\rad*cos(\ang)}
+  \pgfmathsetmacro{\py}{\rad*sin(\ang)}
+
+  \draw[->, line width=0.85pt] (0, 0) -- (\px, \py);
+  \node[below right=-1pt, font=\footnotesize] at ({0.52*\px}, {0.52*\py}) {$\boldsymbol{r} = r\boldsymbol{n}$};
+
+  % Angle theta from z-axis
+  \draw[line width=0.5pt] (0, 0.95) arc (90:\ang:0.95);
+  \node[above right=-1pt, font=\footnotesize] at (0.30, 0.92) {$\theta$};
+
+  % Observation point P
+  \fill (\px, \py) circle (1.8pt);
+  % Unit vector n continuing outward
+  \draw[->, line width=0.8pt] (\px, \py) -- ({\px + 0.62*cos(\ang)}, {\py + 0.62*sin(\ang)});
+  \node[above right=-2pt, font=\footnotesize] at ({\px + 0.56*cos(\ang)}, {\py + 0.56*sin(\ang)}) {$\boldsymbol{n}$};
+
+  % Transverse radiation E_rad along e_theta (pointing down-right perpendicular to n: angle = ang - 90)
+  \draw[->, line width=0.95pt] (\px, \py) -- ({\px + 0.78*sin(\ang)}, {\py - 0.78*cos(\ang)});
+  \node[right=1pt, font=\footnotesize] at ({\px + 0.74*sin(\ang)}, {\py - 0.74*cos(\ang)}) {$\boldsymbol{E}_{\mathrm{rad}}$};
+
+  % Radiation B_rad into page (circle with cross) at P
+  \draw[line width=0.55pt] ({\px - 0.28}, {\py + 0.28}) circle (0.14);
+  \draw[line width=0.45pt] ({\px - 0.37}, {\py + 0.19}) -- ({\px - 0.19}, {\py + 0.37});
+  \draw[line width=0.45pt] ({\px - 0.37}, {\py + 0.37}) -- ({\px - 0.19}, {\py + 0.19});
+  \node[above left=-1pt, font=\footnotesize] at ({\px - 0.35}, {\py + 0.32}) {$\boldsymbol{B}_{\mathrm{rad}}$};
+\end{tikzpicture}
+\end{document}

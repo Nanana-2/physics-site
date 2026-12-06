@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  lbl/.style={font=\small}
+]
+  % Overlapping 1s orbitals around protons A and B
+  \fill[black!10] (-1.05,0) circle[radius=1.35];
+  \fill[black!10] (1.05,0) circle[radius=1.35];
+  \draw[line width=0.7pt] (-1.05,0) circle[radius=1.35];
+  \draw[line width=0.7pt, dashed] (1.05,0) circle[radius=1.35];
+
+  % Internuclear axis and midpoint M
+  \draw[line width=0.45pt] (-2.7,0) -- (2.7,0);
+  \draw[line width=0.4pt, dotted] (0,-1.4) -- (0,1.4);
+
+  % Protons A, B and midpoint M
+  \fill (-1.05,0) circle[radius=2.0pt];
+  \fill (1.05,0) circle[radius=2.0pt];
+  \fill (0,0) circle[radius=1.4pt];
+
+  \node[below, lbl] at (-1.05,-0.08) {$\mathrm{A}$};
+  \node[below, lbl] at (1.05,-0.08) {$\mathrm{B}$};
+  \node[below right, lbl] at (0,-0.06) {$\mathrm{M}$};
+
+  \node[lbl] at (-1.75,0.8) {$\phi_{\mathrm{A}}$};
+  \node[lbl] at (1.75,0.8) {$\phi_{\mathrm{B}}$};
+\end{tikzpicture}
+\end{document}

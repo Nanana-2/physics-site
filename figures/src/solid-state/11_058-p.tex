@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Problem figure 11_058-p: Type-II superconductor H-T phase diagram (H_c1, H_c, H_c2)
+  \draw[->, line width=0.45pt] (0,0) -- (4.7,0) node[right, font=\small] {$T$};
+  \draw[->, line width=0.45pt] (0,0) -- (0,3.1) node[above, font=\small] {$H$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  \fill[black!8] (0,0) -- plot[domain=0:3.7, samples=60] (\x, {0.85*(1 - (\x/3.7)^2)}) -- (3.7,0) -- cycle;
+  \draw[line width=1.05pt, smooth, samples=70, domain=0:3.7]
+    plot (\x, {2.65*(1 - (\x/3.7)^2)});
+  \draw[dashed, black!55, line width=0.65pt, smooth, samples=70, domain=0:3.7]
+    plot (\x, {1.65*(1 - (\x/3.7)^2)});
+  \draw[line width=1.05pt, smooth, samples=70, domain=0:3.7]
+    plot (\x, {0.85*(1 - (\x/3.7)^2)});
+
+  \node[below, font=\footnotesize] at (3.7, -0.04) {$T_{\mathrm{c}}$};
+  \node[left, font=\footnotesize] at (-0.04, 2.65) {$H_{\mathrm{c}2}$};
+  \node[left, font=\footnotesize] at (-0.04, 1.65) {$H_{\mathrm{c}}$};
+  \node[left, font=\footnotesize] at (-0.04, 0.85) {$H_{\mathrm{c}1}$};
+  \node[font=\footnotesize] at (1.2, 0.32) {$B=0$};
+  \node[font=\footnotesize] at (1.2, 1.55) {$\Phi_0$};
+\end{tikzpicture}
+\end{document}

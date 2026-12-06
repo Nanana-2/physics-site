@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Problem figure 11_010-p: Cooling sequence (T > T_c in field B_a -> T < T_c -> B_ext = 0)
+  \foreach \cx/\lbl in {0/{T>T_{\mathrm{c}},\ B_{\mathrm{a}}}, 2.3/{T<T_{\mathrm{c}},\ B_{\mathrm{a}}}, 4.6/{T<T_{\mathrm{c}},\ B_{\mathrm{ext}}=0}} {
+    \fill[black!10] (\cx-0.58,-0.58) rectangle (\cx+0.58,0.58);
+    \draw[line width=0.85pt] (\cx-0.58,-0.58) rectangle (\cx+0.58,0.58);
+    \node[above, font=\footnotesize] at (\cx, 0.92) {$\lbl$};
+  }
+  % Step 1: uniform B_a
+  \foreach \dx in {-0.3, 0, 0.3} {
+    \draw[->, line width=0.65pt] (\dx, -0.82) -- (\dx, 0.82);
+  }
+  % Step 2: cooling in B_a (question mark inside)
+  \draw[->, line width=0.65pt] (2.3-0.78, -0.82) -- (2.3-0.78, 0.82);
+  \draw[->, line width=0.65pt] (2.3+0.78, -0.82) -- (2.3+0.78, 0.82);
+  \node[font=\normalsize] at (2.3, 0) {$?$};
+
+  % Step 3: B_ext -> 0
+  \node[font=\small] at (4.6, 0) {$B_z =\,?$};
+
+  \draw[->, line width=0.9pt] (0.9, 0) -- (1.45, 0);
+  \draw[->, line width=0.9pt] (3.25, 0) -- (3.8, 0);
+\end{tikzpicture}
+\end{document}
