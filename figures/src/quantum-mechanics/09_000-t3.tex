@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Precession of L, S, and L+2S around J axis
+  \coordinate (O) at (0,0);
+  \draw[->, line width=1.1pt] (O) -- (1.15,1.85);
+  \node[above left=-1pt, font=\footnotesize] at (0.72,1.12) {$\hat{\boldsymbol{J}}$};
+  \draw[dashed, line width=0.5pt, black!65] (1.15,1.85) -- (1.72,2.76);
+
+  \draw[->, line width=0.85pt] (O) -- (0.25,1.50) node[left=1pt, font=\footnotesize] {$\hat{\boldsymbol{L}}$};
+  \draw[->, line width=0.85pt] (0.25,1.50) -- (1.15,1.85) node[midway, above left=-1pt, font=\footnotesize] {$\hat{\boldsymbol{S}}$};
+
+  % L + 2S vector = (2.05, 2.20), perpendicular projection onto J ray at (1.58, 2.54)
+  \draw[->, line width=0.95pt, dashed] (O) -- (2.05,2.20) node[right=1pt, font=\footnotesize] {$\hat{\boldsymbol{L}}+2\hat{\boldsymbol{S}}$};
+  \draw[dotted, line width=0.55pt, black!70] (2.05,2.20) -- (1.58,2.54);
+  \draw[line width=0.45pt, black!60, rotate around={-36:(1.58,2.54)}] (1.58,2.54) ellipse (0.58 and 0.16);
+
+  % Right: Zeeman splitting of 2p_{1/2} (g_j = 2/3)
+  \draw[line width=1.0pt] (3.30,1.35) -- (4.10,1.35);
+  \node[above=1pt, font=\scriptsize] at (3.70,1.35) {$2p_{1/2}$};
+
+  \draw[dashed, line width=0.5pt, black!60] (4.10,1.35) -- (4.70,1.95);
+  \draw[dashed, line width=0.5pt, black!60] (4.10,1.35) -- (4.70,0.75);
+
+  \draw[line width=1.0pt] (4.70,1.95) -- (5.50,1.95);
+  \node[right=2pt, font=\scriptsize] at (5.50,1.95) {$m_j=+\tfrac{1}{2}\,(+\tfrac{1}{3}\mu_{\text{B}}B_0)$};
+
+  \draw[line width=1.0pt] (4.70,0.75) -- (5.50,0.75);
+  \node[right=2pt, font=\scriptsize] at (5.50,0.75) {$m_j=-\tfrac{1}{2}\,(-\tfrac{1}{3}\mu_{\text{B}}B_0)$};
+\end{tikzpicture}
+\end{document}

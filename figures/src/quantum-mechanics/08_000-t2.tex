@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes (x_plot = 0.42 * (r/a0), domain r/a0 in [0, 12.0] -> [0, 5.04])
+  \draw[->, line width=0.4pt] (-0.20,0) -- (5.55,0) node[right=-1pt, font=\small] {$r/a_0$};
+  \draw[->, line width=0.4pt] (0,-0.20) -- (0,2.45) node[above=-1pt, font=\small] {$a_0 D(r)$};
+
+  % Ticks at 1, 2, 4, 8
+  \draw[line width=0.4pt] (0.42,0) -- (0.42,-0.07) node[below=-1pt, font=\scriptsize] {$1$};
+  \draw[line width=0.4pt] (0.84,0) -- (0.84,-0.07) node[below=-1pt, font=\scriptsize] {$2$};
+  \draw[line width=0.4pt] (1.68,0) -- (1.68,-0.07) node[below=-1pt, font=\scriptsize] {$4$};
+  \draw[line width=0.4pt] (3.36,0) -- (3.36,-0.07) node[below=-1pt, font=\scriptsize] {$8$};
+
+  % 1s: 4 * r^2 * exp(-2r), use exp(-r)*exp(-r) to avoid PGF exp(-9) clamp
+  \draw[line width=1.0pt, smooth, samples=90, domain=0:7.5]
+    plot ({0.42*\x}, {3.6*4*\x*\x*exp(-\x)*exp(-\x)});
+  \node[right=2pt, font=\scriptsize] at (0.55,1.92) {$1s$};
+
+  % 2p: (1/24) * r^4 * exp(-r), use exp(-0.5r)^2
+  \draw[dashed, line width=0.95pt, smooth, samples=90, domain=0:11.8]
+    plot ({0.42*\x}, {3.6*(1/24)*\x*\x*\x*\x*exp(-0.5*\x)*exp(-0.5*\x)});
+  \node[above=2pt, font=\scriptsize] at (1.68,0.74) {$2p$};
+
+  % 2s: (1/8) * r^2 * (2-r)^2 * exp(-r), use exp(-0.5r)^2
+  \draw[dotted, line width=1.0pt, smooth, samples=100, domain=0:11.8]
+    plot ({0.42*\x}, {3.6*(1/8)*\x*\x*(2-\x)*(2-\x)*exp(-0.5*\x)*exp(-0.5*\x)});
+  \node[above right=1pt, font=\scriptsize] at (2.25,0.70) {$2s$};
+\end{tikzpicture}
+\end{document}
