@@ -1,0 +1,57 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Ladder operators L_+ and L_- between m=-1, 0, 1
+  \draw[->, line width=0.4pt] (-0.82,-0.15) -- (-0.82,2.65) node[above=-1pt, font=\small] {$L_z$};
+
+  \draw[line width=0.9pt] (0.05,0.45) -- (1.25,0.45);
+  \node[left=1pt, font=\scriptsize] at (-0.84,0.45) {$-\hbar$};
+  \node[above=1pt, font=\scriptsize] at (0.48,0.45) {$|l,-1\rangle$};
+
+  \draw[line width=0.9pt] (0.05,1.25) -- (1.25,1.25);
+  \node[left=1pt, font=\scriptsize] at (-0.84,1.25) {$0$};
+  \node[above=1pt, font=\scriptsize] at (0.48,1.25) {$|l,0\rangle$};
+
+  \draw[line width=0.9pt] (0.05,2.05) -- (1.25,2.05);
+  \node[left=1pt, font=\scriptsize] at (-0.84,2.05) {$+\hbar$};
+  \node[above=1pt, font=\scriptsize] at (0.48,2.05) {$|l,1\rangle$};
+
+  % L_+ raising arrows
+  \draw[->, line width=0.7pt, bend right=35] (1.33,0.48) to (1.33,1.22);
+  \draw[->, line width=0.7pt, bend right=35] (1.33,1.28) to (1.33,2.02);
+  \node[right=2pt, font=\footnotesize] at (1.46,1.65) {$\hat{L}_+$};
+
+  % L_- lowering arrows (clear of L_z axis)
+  \draw[->, line width=0.7pt, bend right=35] (-0.03,2.02) to (-0.03,1.28);
+  \draw[->, line width=0.7pt, bend right=35] (-0.03,1.22) to (-0.03,0.48);
+  \node[left=2pt, font=\footnotesize] at (-0.20,0.85) {$\hat{L}_-$};
+
+  % Caps placed at x=1.05 clear of |l,1> text
+  \draw[->, line width=0.6pt, dashed] (1.05,2.08) -- (1.05,2.50);
+  \draw[line width=0.7pt] (0.85,2.50) -- (1.25,2.50);
+  \node[right=2pt, font=\scriptsize] at (1.27,2.48) {$\hat{L}_+|l,l\rangle=0$};
+
+  \draw[->, line width=0.6pt, dashed] (1.05,0.42) -- (1.05,0.06);
+  \draw[line width=0.7pt] (0.85,0.06) -- (1.25,0.06);
+  \node[right=2pt, font=\scriptsize] at (1.27,0.08) {$\hat{L}_-|l,-l\rangle=0$};
+
+  % Right: Polar cross-sections of |Y_0^0| and Y_1^0
+  \draw[->, line width=0.4pt] (3.65,0.20) -- (3.65,2.45) node[above=-1pt, font=\small] {$z$};
+  \draw[->, line width=0.4pt] (2.85,1.25) -- (4.45,1.25);
+  \fill[black!12] (3.65,1.25) circle (0.52);
+  \draw[line width=0.9pt] (3.65,1.25) circle (0.52);
+  \node[below=2pt, font=\footnotesize] at (3.65,0.20) {$|Y_0^0|$};
+
+  \draw[->, line width=0.4pt] (5.45,0.20) -- (5.45,2.45) node[above=-1pt, font=\small] {$z$};
+  \draw[->, line width=0.4pt] (4.65,1.25) -- (6.25,1.25);
+  \fill[black!12] (5.45,1.73) circle (0.48);
+  \fill[black!12] (5.45,0.77) circle (0.48);
+  \draw[line width=0.9pt] (5.45,1.73) circle (0.48);
+  \draw[line width=0.9pt] (5.45,0.77) circle (0.48);
+  \node[right=1pt, font=\scriptsize] at (5.94,1.78) {$+$};
+  \node[right=1pt, font=\scriptsize] at (5.94,0.72) {$-$};
+  \node[below=2pt, font=\footnotesize] at (5.45,0.20) {$Y_1^0$};
+\end{tikzpicture}
+\end{document}
