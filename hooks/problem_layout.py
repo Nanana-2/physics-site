@@ -344,8 +344,64 @@ def _related_html(page, config) -> str:
     return _related_section("関連", links) if links else ""
 
 
+# ---- 参考書：参考文献一覧（docs/books.md）の本を，同じ分野の問題ページの末尾に1冊ずつ出す ----
+# 本の題名・著者・表紙・リンクは books.md のものをそのまま使う。紹介文は出さない。
+# 過去問のページには出さない（収益につながるものを置かない決まり）。
+BOOK_SECTIONS = {
+    "01mechanics": "力学",
+    "02electromagnetism": "電磁気学",
+    "03thermodynamics": "熱力学",
+    "04quantum_mechanics": "量子力学",
+    "05statistical_mechanics": "統計力学",
+}
+
+
+def _book_list(docs: Path) -> dict:
+    if "books" in _related_cache:
+        return _related_cache["books"]
+    text = (docs / "books.md").read_text(encoding="utf-8")
+    books = {}
+    for part in re.split(r"^## ", text, flags=re.MULTILINE)[1:]:
+        name = part.splitlines()[0].strip()
+        for card in part.split('<div class="book-card">')[1:]:
+            img = re.search(r'<img src="([^"]+)"', card)
+            title = re.search(r"<h3>(.*?)</h3>", card, re.DOTALL)
+            meta = re.search(r'<p class="book-meta">(.*?)</p>', card, re.DOTALL)
+            link = re.search(r'<a href="([^"]+)"[^>]*class="book-btn"', card)
+            if img and title and link:
+                books.setdefault(name, []).append(
+                    (img.group(1), title.group(1).strip(), meta.group(1).strip() if meta else "", link.group(1))
+                )
+    _related_cache["books"] = books
+    return books
+
+
+def _book_html(page, config) -> str:
+    m = re.match(r"(\d\d[a-z_]+)/\d\d/(\d\d_\d\d\d)\.md$", page.file.src_uri)
+    if not m or m.group(1) not in BOOK_SECTIONS or page.meta.get("type") == "textbook":
+        return ""
+    books = _book_list(Path(config["docs_dir"])).get(BOOK_SECTIONS[m.group(1)], [])
+    if not books:
+        return ""
+    # ページごとに決まった1冊（同じページを開き直しても変わらない）。章の中で順に入れ替わる
+    number = int(m.group(2).replace("_", "")) // 10
+    img, title, meta, href = books[number % len(books)]
+    meta_html = f'<p class="book-meta">{meta}</p>' if meta else ""
+    return (
+        '<section class="related related--book" aria-label="参考書">'
+        f'<span class="related__label"><span class="related__icon" aria-hidden="true">{_icon("book-open")}</span>参考書</span>'
+        '<div class="ad-book">'
+        f'<a class="ad-book__cover" href="{href}" target="_blank" rel="noopener sponsored"><img src="{img}" alt="{title}の表紙" loading="lazy"></a>'
+        f'<div class="ad-book__info"><p class="ad-book__title">{title}</p>{meta_html}'
+        f'<a class="book-btn" href="{href}" target="_blank" rel="noopener sponsored">Amazonでみる</a>'
+        '<p class="ad-book__note">Amazon アソシエイトのリンクです。</p></div>'
+        "</div></section>"
+    )
+
+
 def on_post_page(output, page, config):
-    related = _related_html(page, config)
+    # 参考書は関連の下，問題を印刷する・参考文献一覧のボタンの上
+    related = _related_html(page, config) + _book_html(page, config)
     if related:
         # 次の問題とこの章の問題の下（参考文献一覧の上）に置く
         # 過去問のページには参考文献の欄がないので，共有ボタンの上に置く

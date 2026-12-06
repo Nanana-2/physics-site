@@ -2423,3 +2423,18 @@ html { scroll-behavior: smooth; }
     grid-template-areas: "name val" "range range";
   }
 }
+
+/* ==========================================
+   問題ページの末尾の参考書（参考文献一覧の本を1冊）：関連と同じ左の見出し，右に表紙と題名。
+   文字は関連のリンクと同じ大きさにそろえ，著者と注記は色だけを薄くする
+   ========================================== */
+.md-typeset .related + .related--book { border-top: 0; margin-top: 0; }
+.md-typeset .ad-book { display: grid; grid-template-columns: 3.4rem 1fr; gap: .9rem; align-items: start; padding: .8rem .9rem 1rem; }
+.md-typeset a.ad-book__cover { display: block; border: none; }
+.md-typeset .ad-book__cover img { display: block; width: 100%; height: auto; box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .18); }
+.md-typeset .ad-book__info { min-width: 0; font-size: var(--fs-78); }
+.md-typeset .ad-book__info p { margin: 0; }
+.md-typeset .ad-book .book-meta { margin: 0 0 .5rem; color: var(--md-default-fg-color--light); }
+.md-typeset .ad-book .book-btn { margin-top: 0; }
+.md-typeset .ad-book .ad-book__note { margin: .5rem 0 0; color: var(--md-default-fg-color--light); }
+@media screen and (max-width: 44.9375em) { .md-typeset .ad-book { grid-template-columns: 2.8rem 1fr; gap: .7rem; padding-right: 0; } }
