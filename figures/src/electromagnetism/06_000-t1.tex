@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Parallel rails at y=0.35 and y=1.85, left connected with resistor R
+  \draw[line width=0.85pt] (0.4, 1.85) -- (4.4, 1.85);
+  \draw[line width=0.85pt] (0.4, 0.35) -- (4.4, 0.35);
+  % Left side resistor box R
+  \draw[line width=0.75pt] (0.4, 1.85) -- (0.4, 1.40);
+  \draw[line width=0.75pt] (0.4, 0.80) -- (0.4, 0.35);
+  \filldraw[fill=black!10, draw=black, line width=0.75pt] (0.24, 0.80) rectangle (0.56, 1.40);
+  \node[left=2pt, font=\footnotesize] at (0.24, 1.10) {$R$};
+
+  % Uniform magnetic field B out of page (+z)
+  \foreach \x/\y in {1.45/1.10, 3.85/1.10} {
+    \draw[line width=0.55pt, black!65] (\x, \y) circle (0.14);
+    \fill[black!75] (\x, \y) circle (1.2pt);
+  }
+  \node[above=1pt, font=\footnotesize] at (3.85, 1.24) {$\boldsymbol{B}$};
+
+  % Moving conducting rod at x=2.65
+  \filldraw[fill=black!20, draw=black, line width=0.9pt] (2.56, 0.25) rectangle (2.74, 1.95);
+  % Velocity v to the right (+x)
+  \draw[->, line width=0.95pt] (2.74, 1.30) -- (3.45, 1.30);
+  \node[above=-1pt, font=\footnotesize] at (3.18, 1.32) {$v$};
+
+  % Induced current I (with B=+z out of page and v=+x right, q>0 moves in v x B = -y downward -> CW loop)
+  % So current flows downward along rod, left along bottom rail, up through R, right along top rail!
+  \draw[->, line width=0.8pt] (1.35, 1.85) -- (1.85, 1.85);
+  \node[above=1pt, font=\footnotesize] at (1.60, 1.85) {$I$};
+
+  % Rail spacing ell
+  \draw[<->, line width=0.5pt] (4.25, 0.35) -- (4.25, 1.85);
+  \node[right=1pt, font=\footnotesize] at (4.25, 1.10) {$\ell$};
+\end{tikzpicture}
+\end{document}

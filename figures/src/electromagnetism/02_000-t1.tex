@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Conducting spherical shell: inner radius a=1.05, outer radius b=1.75
+  \fill[black!12] (0, 0) circle (1.75);
+  \fill[white] (0, 0) circle (1.05);
+  \draw[line width=0.85pt] (0, 0) circle (1.75);
+  \draw[line width=0.85pt] (0, 0) circle (1.05);
+
+  % Point charge +q at center O
+  \fill (0, 0) circle (1.8pt);
+  \node[below left=-1pt, font=\footnotesize] at (0, 0) {$+q$};
+
+  % Radii a and b
+  \draw[->, line width=0.55pt] (0, 0) -- ({1.05*cos(35)}, {1.05*sin(35)});
+  \node[above left=-2pt, font=\footnotesize] at ({0.55*cos(35)}, {0.55*sin(35)}) {$a$};
+  \draw[->, line width=0.55pt] (0, 0) -- ({1.75*cos(-28)}, {1.75*sin(-28)});
+  \node[above=-1pt, font=\footnotesize] at ({1.40*cos(-28)}, {1.40*sin(-28)}) {$b$};
+
+  % Induced inner charge -q and outer charge q+Q
+  \node[font=\footnotesize] at (-0.82, 0.25) {$-q$};
+  \node[right=2pt, font=\footnotesize] at (1.75, 0.45) {$q + Q$};
+
+  % Radial field lines inside cavity and outside shell (stopping inside conductor)
+  \foreach \ang in {0, 90, 180, 270} {
+    \draw[->, line width=0.5pt, black!65] ({0.25*cos(\ang)}, {0.25*sin(\ang)}) -- ({0.96*cos(\ang)}, {0.96*sin(\ang)});
+    \draw[->, line width=0.5pt, black!65] ({1.82*cos(\ang)}, {1.82*sin(\ang)}) -- ({2.38*cos(\ang)}, {2.38*sin(\ang)});
+  }
+
+  % E = 0 inside conductor body
+  \node[font=\footnotesize] at (0, 1.40) {$\boldsymbol{E}=\mathbf{0}$};
+\end{tikzpicture}
+\end{document}
