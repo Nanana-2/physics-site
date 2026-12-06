@@ -2334,6 +2334,22 @@ html { scroll-behavior: smooth; }
   line-height: 1.4;
   letter-spacing: .05em;
 }
+/* 見出しの頭のチェック（「問題」の帯のアイコンと同じ大きさ）。折り返した行は文字の先頭にそろえる */
+.md-typeset .tb-box__title {
+  display: flex;
+  align-items: baseline;
+}
+.md-typeset .tb-box__title::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: .85em;
+  margin-right: .5em;
+  vertical-align: -.05em;
+  background-color: currentColor;
+  -webkit-mask: url("../assets/icons/check.svg") center / contain no-repeat;
+  mask: url("../assets/icons/check.svg") center / contain no-repeat;
+}
 .md-typeset .tb-box__body {
   padding: .5em 1.1rem .7em;
 }
