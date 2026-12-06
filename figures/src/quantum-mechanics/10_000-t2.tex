@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.25,0) -- (5.15,0) node[right=-1pt, font=\small] {$\alpha$};
+  \draw[->, line width=0.4pt] (0,-0.20) -- (0,2.65) node[above=-1pt, font=\small] {$\langle\hat{H}\rangle$};
+
+  % True ground state energy E_0 (horizontal dashed lower bound)
+  \draw[dashed, line width=0.7pt, black!65] (0,0.58) -- (4.85,0.58);
+  \node[left=2pt, font=\scriptsize] at (0,0.58) {$E_0$};
+
+  % Expectation energy curve E(alpha) with minimum E_var > E_0 at alpha_0 = 2.35
+  \draw[line width=1.1pt, smooth, samples=80, domain=0.60:4.45]
+    plot (\x, {0.92 + 0.42*(\x-2.35)*(\x-2.35)});
+  \fill (2.35,0.92) circle (1.4pt);
+
+  % Markers for alpha_0 and E_var
+  \draw[dotted, line width=0.5pt, black!65] (2.35,0) -- (2.35,0.92) -- (0,0.92);
+  \node[below=-1pt, font=\scriptsize] at (2.35,0) {$\alpha_0$};
+  \node[left=2pt, font=\scriptsize] at (0,0.92) {$E_{\text{var}}$};
+
+  \node[font=\scriptsize] at (2.35,1.95) {$\langle\psi(\alpha)|\hat{H}|\psi(\alpha)\rangle \ge E_0$};
+\end{tikzpicture}
+\end{document}

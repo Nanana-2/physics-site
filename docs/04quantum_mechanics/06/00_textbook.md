@@ -154,11 +154,11 @@ $$
 
 ## 球面調和関数と角運動量の行列表現
 
-交換関係の議論だけでは $l$ に半整数 $\frac{1}{2}, \frac{3}{2}, \dots$ も含まれました。では実際の粒子が空間を回る**軌道角運動量**では，波動関数としてどのような関数が現れるでしょうか。
+交換関係の議論だけでは $l$ に半整数 $\dfrac{1}{2}, \dfrac{3}{2}, \dots$ も含まれました。では実際の粒子が空間を回る**軌道角運動量**では，波動関数としてどのような関数が現れるでしょうか。
 
 ### 球面調和関数
 
-極座標 $(r, \theta, \phi)$ を用いると，$z$ 成分の演算子は $\hat{L}_z = -i\hbar\frac{\partial}{\partial\phi}$ という簡単な形になります。固有値方程式 $\hat{L}_z\psi = m\hbar\psi$ を解くと，方位角 $\phi$ への依存性は $e^{im\phi}$ に比例します。
+極座標 $(r, \theta, \phi)$ を用いると，$z$ 成分の演算子は $\hat{L}_z = -i\hbar\dfrac{\partial}{\partial\phi}$ という簡単な形になります。固有値方程式 $\hat{L}_z\psi = m\hbar\psi$ を解くと，方位角 $\phi$ への依存性は $e^{im\phi}$ に比例します。
 
 ここで角度 $\phi$ を $2\pi$ だけ回しても同じ点に戻るため，空間の波動関数は一価性 $e^{im(\phi+2\pi)} = e^{im\phi}$ を満たさなければなりません。この条件により，軌道角運動量では $m$ および $l$ が非負の**整数** $l = 0, 1, 2, \dots$ に限られます。
 
@@ -176,7 +176,7 @@ $$
 \int_0^{2\pi} d\phi \int_0^\pi \sin\theta\,d\theta\,[Y_l^m(\theta, \phi)]^* Y_{l'}^{m'}(\theta, \phi) = \delta_{ll'}\delta_{mm'}
 $$
 
-最も単純な $l=0, m=0$ の状態は角度によらない定数であり，全立体角が $4\pi$ であることから $Y_0^0(\theta, \phi) = \frac{1}{\sqrt{4\pi}}$ となります。続く $l=1, m=0$ では極角に対して対称な $Y_1^0(\theta, \phi) = \sqrt{\frac{3}{4\pi}}\cos\theta$ が現れ，$z \gt 0$ と $z \lt 0$ に逆符号の分布を作ります。
+最も単純な $l=0, m=0$ の状態は角度によらない定数であり，全立体角が $4\pi$ であることから $Y_0^0(\theta, \phi) = \dfrac{1}{\sqrt{4\pi}}$ となります。続く $l=1, m=0$ では極角に対して対称な $Y_1^0(\theta, \phi) = \sqrt{\dfrac{3}{4\pi}}\cos\theta$ が現れ，$z \gt 0$ と $z \lt 0$ に逆符号の分布を作ります。
 
 <figure class="problem-figure" markdown>
 ![昇降演算子の梯子と球面調和関数 Y_0^0, Y_1^0 の分布](../../assets/figures/quantum-mechanics/06_000-t2-light.svg#only-light)
@@ -195,7 +195,7 @@ $$
 L_z = \hbar\begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & -1 \end{pmatrix}, \qquad L_+ = \hbar\begin{pmatrix} 0 & \sqrt{2} & 0 \\ 0 & 0 & \sqrt{2} \\ 0 & 0 & 0 \end{pmatrix}, \qquad L_- = \hbar\begin{pmatrix} 0 & 0 & 0 \\ \sqrt{2} & 0 & 0 \\ 0 & \sqrt{2} & 0 \end{pmatrix}
 $$
 
-ここで関係式 $\hat{L}_x = \frac{1}{2}(\hat{L}_+ + \hat{L}_-)$ と $\hat{L}_y = \frac{1}{2i}(\hat{L}_+ - \hat{L}_-)$ に代入すれば，直交成分の行列表現も求まります。
+ここで関係式 $\hat{L}_x = \dfrac{1}{2}(\hat{L}_+ + \hat{L}_-)$ と $\hat{L}_y = \dfrac{1}{2i}(\hat{L}_+ - \hat{L}_-)$ に代入すれば，直交成分の行列表現も求まります。
 
 $$
 L_x = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad L_y = \frac{\hbar}{\sqrt{2}}\begin{pmatrix} 0 & -i & 0 \\ i & 0 & -i \\ 0 & i & 0 \end{pmatrix}
@@ -226,9 +226,9 @@ $$
 |j_1 - j_2| \le J \le j_1 + j_2, \qquad -J \le M \le J
 $$
 
-具体的な作り方を見るため，$j_1 = \frac{1}{2}$ と $j_2 = \frac{1}{2}$ の2つを合成してみます。とりうる全角運動量は $J = 1$ と $J = 0$ であり，状態数の合計は $3 + 1 = 4$ 個となって直積基底の数 $2 \times 2 = 4$ と一致します。
+具体的な作り方を見るため，$j_1 = \dfrac{1}{2}$ と $j_2 = \dfrac{1}{2}$ の2つを合成してみます。とりうる全角運動量は $J = 1$ と $J = 0$ であり，状態数の合計は $3 + 1 = 4$ 個となって直積基底の数 $2 \times 2 = 4$ と一致します。
 
-$M$ が最大値 $1$ をとる組み合わせは1通りしかないため，上端の状態 $|1, 1\rangle = |+\frac{1}{2}, +\frac{1}{2}\rangle$ が一意に決まります。ここに全角運動量の下降演算子 $\hat{J}_- = \hat{J}_{1-} + \hat{J}_{2-}$ を作用させます。
+$M$ が最大値 $1$ をとる組み合わせは1通りしかないため，上端の状態 $|1, 1\rangle = |+\dfrac{1}{2}, +\dfrac{1}{2}\rangle$ が一意に決まります。ここに全角運動量の下降演算子 $\hat{J}_- = \hat{J}_{1-} + \hat{J}_{2-}$ を作用させます。
 
 左辺は係数 $\sqrt{1(2) - 1(0)}\hbar = \sqrt{2}\hbar$ を生み，右辺では各演算子がそれぞれの空間に別々に作用します。両辺を $\sqrt{2}\hbar$ で割ると，$M=0$ の三重項状態が得られます。
 

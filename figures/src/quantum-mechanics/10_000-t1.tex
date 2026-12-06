@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Degenerate perturbation splitting vs coupling v
+  \draw[->, line width=0.4pt] (-0.20,1.30) -- (3.95,1.30) node[right=-1pt, font=\small] {$v$};
+  \draw[->, line width=0.4pt] (0,0.05) -- (0,2.65) node[above=-1pt, font=\small] {$E$};
+
+  \node[left=2pt, font=\scriptsize] at (0,1.30) {$E^{(0)}$};
+  \draw[dashed, line width=0.5pt, black!55] (0,1.30) -- (3.45,1.30);
+
+  % Linear splitting branches E^(0) +/- v
+  \draw[line width=1.05pt] (0,1.30) -- (3.35,2.35)
+    node[right=2pt, font=\scriptsize] {$E^{(0)} + v\;\bigl(\tfrac{|1\rangle+|2\rangle}{\sqrt{2}}\bigr)$};
+  \draw[line width=1.05pt] (0,1.30) -- (3.35,0.25)
+    node[right=2pt, font=\scriptsize] {$E^{(0)} - v\;\bigl(\tfrac{|1\rangle-|2\rangle}{\sqrt{2}}\bigr)$};
+
+  % Vertical splitting arrow at v = 2.4
+  \draw[<->, line width=0.55pt] (2.40,0.55) -- (2.40,2.05)
+    node[midway, right=2pt, font=\scriptsize] {$2v$};
+\end{tikzpicture}
+\end{document}
