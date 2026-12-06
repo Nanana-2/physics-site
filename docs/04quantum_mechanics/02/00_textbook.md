@@ -4,11 +4,11 @@ type: textbook
 
 # ブラケット記法と量子力学の描像の基本事項
 
-第1章では，量子力学の状態を波動関数 $\psi(x)$ で表しました。しかし運動量で計算したいときや，スピンのように位置をもたない自由度を扱うときは，位置の関数 $\psi(x)$ だけでは書きにくくなります。
+第1章では，量子力学の状態を位置の関数 $\psi(x)$ で表しました。ただ，電子のスピンのように位置をもたない自由度を扱うには，位置の関数 $\psi(x)$ だけでは窮屈になります。
 
-そこで位置という特定の表し方に寄らず，状態そのものをベクトルとして扱う方法を用意します。
+そこで特定の表し方に寄らず，状態そのものを抽象的なベクトルとして扱う**ブラケット記法**を導入します。
 
-これが**ブラケット記法**です。位置と運動量の表示の切り替えが見通しよくなるだけでなく，スピンや離散準位の系も同じ記号で扱えるようになります。
+この視点に立つと，第1章の積分はベクトルの内積そのものになり，微分方程式は行列の固有値問題や時間発展を見通す3つの描像へとつながります。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -20,15 +20,15 @@ type: textbook
 </ul>
 </section>
 
-## 状態ベクトルとブラケット記法
+## 状態ベクトルとブラケット記法・行列表現
 
 3次元空間のベクトル $\boldsymbol{v}$ は，どの向きに座標軸を引くかとは無関係に存在しています。座標軸を決めて初めて成分 $(v_x, v_y, v_z)$ が定まります。
 
-量子力学の状態も同じで，どの基底で展開するかを決める前の抽象的な状態ベクトルそのものを**ケット** $|\psi\rangle$ と書きます。
+量子力学の状態も同じで，どの基底で展開するかを決める前の状態ベクトルそのものを**ケット** $|\psi\rangle$ と書きます。第1章の波動関数 $\psi(x)$ は，この状態ベクトルを位置の座標軸に射影して取り出した成分にすぎません。
 
-状態どうしの重なりや期待値を計算するには内積が必要です。そこでケットの相棒として，複素共役をとって横向きにした**ブラ** $\langle\phi|$ を考えます。
+状態どうしの重なりや期待値を計算するには内積が必要です。そこでケットの相棒として，複素共役をとって横向きにした**ブラ** $\langle\phi|$ を用意します。
 
-正規直交基底 $\{|n\rangle\}$ で $|\psi\rangle = \sum_n c_n |n\rangle$ と表されるとき，対応するブラは各係数の複素共役をとって次の形になります。
+正規直交基底 $\{|n\rangle\}$ で $|\psi\rangle = \sum_n c_n |n\rangle$ と展開されるとき，対応するブラは各係数の複素共役をとって次の形になります。
 
 $$
 \langle\psi| = \sum_n c_n^* \langle n|
@@ -39,18 +39,41 @@ $$
 ![正規直交基底への状態ベクトルの射影](../../assets/figures/quantum-mechanics/02_000-t1-dark.svg#only-dark)
 </figure>
 
-ブラとケットをこの順に並べた $\langle\phi|\psi\rangle$ は複素数の内積を表し，順序を入れ替えると複素共役をとった $(\langle\phi|\psi\rangle)^* = \langle\psi|\phi\rangle$ になります。逆にケットの後ろにブラを並べた $|\phi\rangle\langle\psi|$ は数ではなく，右から来たケット $|\chi\rangle$ を別の状態 $|\phi\rangle\langle\psi|\chi\rangle$ へ移す演算子です。
+ブラとケットをこの順に並べた $\langle\phi|\psi\rangle$ は複素数の内積を表し，順序を入れ替えると複素共役をとった $(\langle\phi|\psi\rangle)^* = \langle\psi|\phi\rangle$ になります。
 
-<div class="tb-box" data-title="ブラとケットの対応" markdown>
+たとえば位置の空間での積分 $\int_{-\infty}^{\infty} f^*(x)g(x)\,dx$ も，実は $\langle f|g\rangle$ という内積そのものです。第1章で確かめたエルミート演算子の固有関数の直交性や規格化条件も，ブラケットでは $\langle m|n\rangle = \delta_{mn}$ の1本で書けます。
+
+逆にケットの後ろにブラを背中合わせに並べた $|\phi\rangle\langle\psi|$ は数ではありません。右から来た状態 $|\chi\rangle$ を受け取ると，$\bigl(|\phi\rangle\langle\psi|\bigr)|\chi\rangle = \bigl(\langle\psi|\chi\rangle\bigr)|\phi\rangle$ のように内積 $\langle\psi|\chi\rangle$ 倍して $|\phi\rangle$ の向きへ移す演算子です。
+
+特に $|n\rangle\langle n|$ は状態ベクトルから基底 $|n\rangle$ に沿った成分だけを取り出すため，**射影演算子**と呼ばれます。
+
+さらに任意の演算子 $\hat{A}$ に対して，正規直交基底で両側を挟んだ複素数 $A_{mn} = \langle m|\hat{A}|n\rangle$ を**行列要素**と呼びます。なぜこれが線形代数の行列になるのかを，状態 $|\psi'\rangle = \hat{A}|\psi\rangle$ の成分 $c_m' = \langle m|\psi'\rangle$ から確かめます。
+
 $$
 \begin{aligned}
-|\psi\rangle &= \sum_n c_n |n\rangle \\
-\langle\psi| &= \sum_n c_n^* \langle n|
+|\psi'\rangle &= \hat{A}\sum_n c_n |n\rangle \\
+\langle m|\psi'\rangle &= \sum_n \langle m|\hat{A}|n\rangle c_n \\
+c_m' &= \sum_n A_{mn} c_n
 \end{aligned}
 $$
 
-内積は $\langle\phi|\psi\rangle^* = \langle\psi|\phi\rangle$ を満たし，外積 $|\phi\rangle\langle\psi|$ はケットに作用する演算子です。
+このように基底を1つ決めれば，状態は列ベクトル $(c_1, c_2, \dots)^T$ になり，演算子の作用は行列 $(A_{mn})$ の掛け算になります。
+
+また演算子 $\hat{A}$ の**エルミート共役** $\hat{A}^\dagger$ は，任意の状態に対して $\langle\phi|\hat{A}^\dagger|\psi\rangle = \langle\psi|\hat{A}|\phi\rangle^*$ を満たす演算子として定義されます。物理量に対応するエルミート演算子 $\hat{A}^\dagger = \hat{A}$ では行列要素が $A_{mn} = A_{nm}^*$ となり，線形代数で学ぶエルミート行列そのものに一致します。
+
+<div class="tb-box" data-title="ブラケット記法と行列表現" markdown>
+$$
+\begin{aligned}
+|\psi\rangle &= \sum_n c_n |n\rangle \\
+\langle\psi| &= \sum_n c_n^* \langle n| \\
+A_{mn} &= \langle m|\hat{A}|n\rangle
+\end{aligned}
+$$
+
+内積は $\langle\phi|\psi\rangle^* = \langle\psi|\phi\rangle$ を満たし，エルミート演算子 $\hat{A}^\dagger = \hat{A}$ の行列要素は $A_{mn} = A_{nm}^*$ となります。
 </div>
+
+ブラとケットの基本や行列要素の計算は，次の2題で身につけます。
 
 <div class="textbook-problems" markdown>
 - [ブラケット記法の基本](02_010.md)
@@ -59,13 +82,15 @@ $$
 
 ## 完全性関係と表示の変換
 
-ブラケット記法でよく使うのが，次の**完全性関係**です。
+ブラケット記法で最も頻繁に登場する道具が，次の**完全性関係**です。
 
 $$
 \sum_n |n\rangle\langle n| = \hat{I}
 $$
 
-右辺の $\hat{I}$ は何も変えない単位演算子なので，数式の途中にいつでも好きな基底の和を差し込むことができます。たとえば $|\psi\rangle$ の左に $\hat{I}$ を掛けると，展開係数 $c_n$ が内積 $\langle n|\psi\rangle$ であることもそのまま出てきます。
+右辺の $\hat{I}$ は状態を変えない単位演算子です。そのため数式の途中にいつでも好きな基底の $\hat{I}$ を差し込んで，抽象的な式を具体的な成分へ展開できます。
+
+たとえば $|\psi\rangle$ の左に $\hat{I}$ を掛けると，展開係数 $c_n$ が内積 $\langle n|\psi\rangle$ であることもそのまま出てきます。
 
 $$
 \begin{aligned}
@@ -74,7 +99,18 @@ $$
 \end{aligned}
 $$
 
-位置や運動量のように連続な値をとる基底でも，和を積分に替えるだけで同じ仕組みが使えます。
+さらに規格化条件 $\langle\psi|\psi\rangle = 1$ や期待値 $\langle\psi|\hat{A}|\psi\rangle$ の間にも $\hat{I}$ を差し込んでみます。
+
+$$
+\begin{aligned}
+\langle\psi|\psi\rangle &= \langle\psi|\hat{I}|\psi\rangle = \sum_n |\langle n|\psi\rangle|^2 = \sum_n |c_n|^2 \\
+\langle\psi|\hat{A}|\psi\rangle &= \langle\psi|\hat{I}\hat{A}\hat{I}|\psi\rangle = \sum_{m, n} c_m^* A_{mn} c_n
+\end{aligned}
+$$
+
+規格化条件 $\langle\psi|\psi\rangle = 1$ と比べると，物理量を測ったときに固有状態 $|n\rangle$ が見つかる確率は展開係数の絶対値の2乗 $|c_n|^2 = |\langle n|\psi\rangle|^2$ であることが読み取れます。
+
+位置や運動量のように連続な値をとる基底でも，和を積分に替えるだけでまったく同じ仕組みが使えます。
 
 $$
 \begin{aligned}
@@ -83,9 +119,9 @@ $$
 \end{aligned}
 $$
 
-第1章の波動関数 $\psi(x)$ は，状態 $|\psi\rangle$ を位置の基底 $|x\rangle$ で取り出した成分 $\psi(x) = \langle x|\psi\rangle$ です。運動量表示の波動関数 $\phi(p) = \langle p|\psi\rangle$ へ移りたいときは，間に位置の完全性関係を差し込んで計算します。
+第1章の波動関数 $\psi(x)$ は，状態 $|\psi\rangle$ を位置の固有ブラ $\langle x|$ で射影して取り出した成分 $\psi(x) = \langle x|\psi\rangle$ そのものです。同様に運動量の固有ブラ $\langle p|$ で射影した $\phi(p) = \langle p|\psi\rangle$ を**運動量表示の波動関数**と呼びます。
 
-$\langle p|x\rangle = \langle x|p\rangle^*$ と $\langle x|p\rangle = \dfrac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}$ を使うと，フーリエ変換の式が導かれます。
+位置表示 $\psi(x)$ から運動量表示 $\phi(p)$ へ移りたいときは，間に位置の完全性関係を差し込んで計算します。$\langle p|x\rangle = \langle x|p\rangle^*$ と $\langle x|p\rangle = \dfrac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}$ を使うと，フーリエ変換の式が自然に導かれます。
 
 $$
 \begin{aligned}
@@ -96,39 +132,46 @@ $$
 \end{aligned}
 $$
 
-計算しやすい基底を選んで式を変形し，最後に見たい表示へ移せるのがブラケット記法の便利な点です。
+逆に運動量表示の利点は，位置表示では微分 $-i\hbar\dfrac{d}{dx}$ だった運動量演算子 $\hat{p}$ が，運動量基底では固有値 $p$ によって $\langle p|\hat{p}|\psi\rangle = p\phi(p)$ という単なる掛け算へ変わることです。計算しやすい表示を選んで式を解き，最後に $|p\rangle\langle p|$ の完全性関係を挟んだ逆フーリエ変換で位置表示へ戻せます。
 
 <aside class="rigor-note" data-summary="連続基底の規格化と ⟨x|p⟩ の形を確認する" markdown>
 連続基底ではクロネッカーのデルタ $\delta_{mn}$ の代わりにディラックのデルタ関数を使い，$\langle x|x'\rangle = \delta(x - x')$，$\langle p|p'\rangle = \delta(p - p')$ と規格化します。
 
-位置表示での運動量固有状態 $|p\rangle$ の固有値方程式 $-i\hbar\dfrac{d}{dx}\langle x|p\rangle = p\langle x|p\rangle$ を解き，デルタ関数の規格化に合わせると，$\langle x|p\rangle = \dfrac{1}{\sqrt{2\pi\hbar}}e^{ipx/\hbar}$ が定まります。
+位置表示での運動量固有状態 $|p\rangle$ の固有値方程式 $-i\hbar\dfrac{d}{dx}\langle x|p\rangle = p\langle x|p\rangle$ を解くと，$\langle x|p\rangle = C e^{ipx/\hbar}$ となります。
+
+これを $\int_{-\infty}^{\infty} \langle p'|x\rangle\langle x|p\rangle\,dx = \delta(p' - p)$ に代入してデルタ関数のフーリエ積分表示 $\int_{-\infty}^{\infty} e^{i(p-p')x/\hbar}\,dx = 2\pi\hbar\,\delta(p - p')$ と比べると，係数 $|C| = \dfrac{1}{\sqrt{2\pi\hbar}}$ が定まります。
 </aside>
 
 <div class="tb-box" data-title="完全性関係と表示の対応" markdown>
 $$
 \begin{aligned}
 \sum_n |n\rangle\langle n| &= \hat{I} \\
-\int_{-\infty}^{\infty} |x\rangle\langle x|\,dx &= \hat{I}
+\int_{-\infty}^{\infty} |x\rangle\langle x|\,dx &= \hat{I} \\
+\phi(p) &= \frac{1}{\sqrt{2\pi\hbar}}\int_{-\infty}^{\infty} \psi(x)\,e^{-\frac{i}{\hbar}px}\,dx
 \end{aligned}
 $$
 
 展開係数と位置表示の波動関数はそれぞれ $c_n = \langle n|\psi\rangle$，$\psi(x) = \langle x|\psi\rangle$ で与えられます。
 </div>
 
+基底展開や表示の変換は，次の2題で確かめられます。
+
 <div class="textbook-problems" markdown>
 - [完全性関係と基底展開](02_020.md)
 - [位置表示と運動量表示](02_030.md)
 </div>
 
-## 時間発展の3つの描像
+## 時間発展の3つの描像とハイゼンベルク方程式
 
-時間に依存しないハミルトニアン $\hat{H}$ をもつ系では，時刻 $0$ の状態 $|\psi_{\mathrm{S}}(0)\rangle$ から時刻 $t$ の状態への変化は，ユニタリーな**時間発展演算子** $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ を使って書けます。
+時間に依存しないハミルトニアン $\hat{H}$ をもつ系では，シュレーディンガー方程式 $i\hbar\dfrac{d}{dt}|\psi_{\mathrm{S}}(t)\rangle = \hat{H}|\psi_{\mathrm{S}}(t)\rangle$ を形式的に積分することで，時刻 $0$ の状態から時刻 $t$ の状態へ移す**時間発展演算子** $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ が定義できます。
 
 $$
 |\psi_{\mathrm{S}}(t)\rangle = \hat{U}(t)|\psi_{\mathrm{S}}(0)\rangle
 $$
 
-実験で観測されるのは物理量 $\hat{A}$ の期待値です。この期待値に $\hat{U}(t)$ を代入して括弧の結び方を変えると，同じ期待値を与える2通りの見方が現れます。
+$\hat{H}$ がエルミート演算子 $\hat{H}^\dagger = \hat{H}$ であるため，その指数関数 $\hat{U}(t)$ は $\hat{U}^\dagger(t)\hat{U}(t) = e^{i\hat{H}t/\hbar}e^{-i\hat{H}t/\hbar} = \hat{I}$ を満たすユニタリー演算子になります。その結果，時間発展の途中で状態のノルム $\langle\psi_{\mathrm{S}}(t)|\psi_{\mathrm{S}}(t)\rangle = \langle\psi_{\mathrm{S}}(0)|\hat{U}^\dagger\hat{U}|\psi_{\mathrm{S}}(0)\rangle = 1$ はつねに保たれます。
+
+実験で観測されるのは物理量 $\hat{A}$ の期待値です。この期待値に $\hat{U}(t)$ を代入して括弧の結び方を変えると，まったく同じ期待値を与える2通りの見方が現れます。
 
 $$
 \begin{aligned}
@@ -144,26 +187,53 @@ $$
 
 1行目のように演算子 $\hat{A}_{\mathrm{S}}$ を固定して状態ベクトルを動かす立場を**シュレーディンガー描像**といいます。2行目のように状態 $|\psi_{\mathrm{H}}\rangle = |\psi_{\mathrm{S}}(0)\rangle$ を固定し，演算子の方を $\hat{A}_{\mathrm{H}}(t) = \hat{U}^\dagger(t)\hat{A}_{\mathrm{S}}\hat{U}(t)$ と動かす立場を**ハイゼンベルク描像**といいます。
 
-ハイゼンベルク描像では演算子が次の運動方程式に従い，古典力学の運動方程式と直接比べることができます。
+ではハイゼンベルク描像の演算子 $\hat{A}_{\mathrm{H}}(t)$ はどのような時間変化の式に従うでしょうか。$\hat{A}_{\mathrm{S}}$ が時間に陽に依存しない場合，$\dfrac{d\hat{U}}{dt} = -\dfrac{i}{\hbar}\hat{H}\hat{U}$ および $\dfrac{d\hat{U}^\dagger}{dt} = \dfrac{i}{\hbar}\hat{U}^\dagger\hat{H}$ を用いて直接 $t$ で微分してみます。
 
 $$
-\frac{d\hat{A}_{\mathrm{H}}(t)}{dt} = \frac{1}{i\hbar}[\hat{A}_{\mathrm{H}}(t), \hat{H}]
+\begin{aligned}
+\frac{d\hat{A}_{\mathrm{H}}(t)}{dt} &= \frac{d\hat{U}^\dagger}{dt}\hat{A}_{\mathrm{S}}\hat{U} + \hat{U}^\dagger\hat{A}_{\mathrm{S}}\frac{d\hat{U}}{dt} \\
+&= \frac{i}{\hbar}\hat{U}^\dagger\hat{H}\hat{A}_{\mathrm{S}}\hat{U} - \frac{i}{\hbar}\hat{U}^\dagger\hat{A}_{\mathrm{S}}\hat{H}\hat{U} \\
+&= \frac{1}{i\hbar}\bigl[\hat{A}_{\mathrm{H}}(t), \hat{H}\bigr]
+\end{aligned}
 $$
 
-さらにハミルトニアンが $\hat{H} = \hat{H}_0 + \hat{H}_{\mathrm{I}}$ に分かれるときは，よく知っている $\hat{H}_0$ の時間発展だけを演算子側へ移し，相互作用 $\hat{H}_{\mathrm{I}}$ による変化だけを状態側で追います。これを**相互作用描像**といい，のちの時間依存摂動論で用います。
+3行目では $\hat{H}$ と $\hat{U}$ が交換することと $\hat{U}\hat{U}^\dagger = \hat{I}$ を用いました。これが**ハイゼンベルクの運動方程式**です。
 
-<div class="tb-box" data-title="時間発展の表式" markdown>
+この式から大切な帰結が2つ得られます。1つ目は，$[\hat{A}_{\mathrm{S}}, \hat{H}] = 0$ のようにハミルトニアンと交換する物理量は $\dfrac{d\hat{A}_{\mathrm{H}}}{dt} = 0$ となり**保存量**になることです。
+
+2つ目は，ハミルトニアン $\hat{H} = \dfrac{\hat{p}^2}{2m} + V(\hat{x})$ に対して位置 $\hat{x}_{\mathrm{H}}$ と運動量 $\hat{p}_{\mathrm{H}}$ の方程式を計算すると，古典力学の運動方程式と同じ形の演算子の式 $\dfrac{d\hat{x}_{\mathrm{H}}}{dt} = \dfrac{\hat{p}_{\mathrm{H}}}{m}$ および $\dfrac{d\hat{p}_{\mathrm{H}}}{dt} = -V'(\hat{x}_{\mathrm{H}})$ が現れることです。
+
+さらにハミルトニアンが $\hat{H} = \hat{H}_0 + \hat{H}_{\mathrm{I}}$ と分かれるときは，よく知っている自由部分 $\hat{H}_0$ の時間発展だけを演算子側へ移し，相互作用 $\hat{H}_{\mathrm{I}}$ による変化だけを状態側で追う**相互作用描像**が便利になります。
+
+<aside class="rigor-note" data-summary="相互作用描像の定義と時間発展方程式を導く" markdown>
+$\hat{U}_0(t) = e^{-i\hat{H}_0 t/\hbar}$ を用いて，状態と演算子を $|\psi_{\mathrm{I}}(t)\rangle = \hat{U}_0^\dagger(t)|\psi_{\mathrm{S}}(t)\rangle$，$\hat{A}_{\mathrm{I}}(t) = \hat{U}_0^\dagger(t)\hat{A}_{\mathrm{S}}\hat{U}_0(t)$ と定めます。
+
+演算子 $\hat{A}_{\mathrm{I}}(t)$ はハイゼンベルク描像と同じ手順で $\dfrac{d\hat{A}_{\mathrm{I}}}{dt} = \dfrac{1}{i\hbar}[\hat{A}_{\mathrm{I}}, \hat{H}_0]$ に従います。
+
+一方，状態 $|\psi_{\mathrm{I}}(t)\rangle$ を時間微分してシュレーディンガー方程式 $i\hbar\dfrac{d}{dt}|\psi_{\mathrm{S}}(t)\rangle = (\hat{H}_0 + \hat{H}_{\mathrm{I}})|\psi_{\mathrm{S}}(t)\rangle$ を代入すると，$\hat{H}_0$ の項が打ち消し合って次の式だけが残ります。
+
+$$
+i\hbar\frac{d}{dt}|\psi_{\mathrm{I}}(t)\rangle = \hat{H}_{\mathrm{I,I}}(t)|\psi_{\mathrm{I}}(t)\rangle
+$$
+
+ここで $\hat{H}_{\mathrm{I,I}}(t) = \hat{U}_0^\dagger(t)\hat{H}_{\mathrm{I}}\hat{U}_0(t)$ であり，相互作用が小さいときの時間依存摂動論の出発点になります。
+</aside>
+
+<div class="tb-box" data-title="時間発展の表式とハイゼンベルク方程式" markdown>
 $\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ とおくと，2つの描像は次のように書けます。
 
 $$
 \begin{aligned}
 |\psi_{\mathrm{S}}(t)\rangle &= \hat{U}(t)|\psi_{\mathrm{S}}(0)\rangle \\
-\hat{A}_{\mathrm{H}}(t) &= \hat{U}^\dagger(t)\hat{A}_{\mathrm{S}}\hat{U}(t)
+\hat{A}_{\mathrm{H}}(t) &= \hat{U}^\dagger(t)\hat{A}_{\mathrm{S}}\hat{U}(t) \\
+\frac{d\hat{A}_{\mathrm{H}}(t)}{dt} &= \frac{1}{i\hbar}[\hat{A}_{\mathrm{H}}(t), \hat{H}]
 \end{aligned}
 $$
 
-ハイゼンベルク方程式は $\dfrac{d\hat{A}_{\mathrm{H}}}{dt} = \dfrac{1}{i\hbar}[\hat{A}_{\mathrm{H}}, \hat{H}]$ です。
+$[\hat{A}_{\mathrm{S}}, \hat{H}] = 0$ を満たす物理量は時間によらず保存します。
 </div>
+
+3つの描像における時間発展の計算と期待値の等価性は，次の4題で実際に手を動かして確かめます。
 
 <div class="textbook-problems" markdown>
 - [シュレーディンガー描像](02_050.md)
