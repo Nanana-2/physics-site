@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Cylinder cross section radius R = 1.05 with B(t) out of page increasing (dB/dt > 0)
+  \filldraw[fill=black!10, draw=black, line width=0.8pt] (0, 0) circle (1.05);
+  \fill (0, 0) circle (1.3pt);
+
+  % B out of page symbols inside r < R (clear of r arrow at 135 deg)
+  \draw[line width=0.55pt, black!70] (0.35, 0.42) circle (0.13);
+  \fill[black!80] (0.35, 0.42) circle (1.1pt);
+  \draw[line width=0.55pt, black!70] (-0.45, -0.35) circle (0.13);
+  \fill[black!80] (-0.45, -0.35) circle (1.1pt);
+  \node[left=1pt, font=\footnotesize] at (0.18, 0.42) {$\boldsymbol{B}(t)$};
+
+  % Radius R
+  \draw[->, line width=0.5pt] (0, 0) -- ({1.05*cos(-65)}, {1.05*sin(-65)});
+  \node[left=1pt, font=\footnotesize] at ({0.62*cos(-65)}, {0.62*sin(-65)}) {$R$};
+
+  % Circular electric field loop at radius r = 1.65 (clockwise when B out of page increases)
+  \draw[dashed, line width=0.65pt, black!65] (0, 0) circle (1.65);
+  \draw[->, line width=0.95pt] ({1.65*cos(60)}, {1.65*sin(60)}) arc (60:15:1.65);
+  \draw[->, line width=0.95pt] ({1.65*cos(240)}, {1.65*sin(240)}) arc (240:195:1.65);
+  \node[above right=-1pt, font=\footnotesize] at ({1.65*cos(38)}, {1.65*sin(38)}) {$\boldsymbol{E}$};
+
+  % Radius r to loop
+  \draw[->, line width=0.5pt] (0, 0) -- ({1.65*cos(135)}, {1.65*sin(135)});
+  \node[above right=-2pt, font=\footnotesize] at ({1.20*cos(135)}, {1.20*sin(135)}) {$r$};
+\end{tikzpicture}
+\end{document}

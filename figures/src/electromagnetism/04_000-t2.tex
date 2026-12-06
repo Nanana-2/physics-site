@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Uniform magnetic field B pointing out of page (dots in circles)
+  \foreach \x/\y in {-1.6/1.3, 1.6/1.3, -1.6/-1.3, 1.6/-1.3} {
+    \draw[line width=0.55pt, black!65] (\x, \y) circle (0.14);
+    \fill[black!75] (\x, \y) circle (1.2pt);
+  }
+  \node[right=3pt, font=\footnotesize] at (1.72, 1.3) {$\boldsymbol{B}$};
+
+  % Cyclotron circular orbit radius 1.15
+  \draw[line width=0.85pt] (0, 0) circle (1.15);
+  \fill (0, 0) circle (1.4pt) node[below left=-1pt, font=\footnotesize] {$O$};
+
+  % Radius r_c line
+  \draw[dashed, line width=0.45pt, black!60] (0, 0) -- ({1.15*cos(135)}, {1.15*sin(135)});
+  \node[above right=-2pt, font=\footnotesize] at ({0.55*cos(135)}, {0.55*sin(135)}) {$r$};
+
+  % Positive charge q > 0 at angle -25 deg (B out of page -> v x B inward if clockwise!)
+  % Wait: B = +z (out of page), q > 0. At right (1.15, 0), if moving UP (+y), v x B = (+y) x (+z) = +x (outward!),
+  % so centripetal force inward (-x) means moving DOWN (-y) -> clockwise!
+  \pgfmathsetmacro{\ang}{-30}
+  \pgfmathsetmacro{\px}{1.15*cos(\ang)}
+  \pgfmathsetmacro{\py}{1.15*sin(\ang)}
+  \fill (\px, \py) circle (2.2pt);
+  \node[right=3pt, font=\footnotesize] at (\px, \py) {$q > 0$};
+
+  % Tangent velocity v (clockwise at -30 deg -> angle -120 deg)
+  \draw[->, line width=0.95pt] (\px, \py) -- ({\px + 0.72*cos(\ang-90)}, {\py + 0.72*sin(\ang-90)});
+  \node[below right=-1pt, font=\footnotesize] at ({\px + 0.65*cos(\ang-90)}, {\py + 0.65*sin(\ang-90)}) {$\boldsymbol{v}$};
+
+  % Inward Lorentz force q v x B toward O
+  \draw[->, line width=0.95pt] (\px, \py) -- ({0.45*\px}, {0.45*\py});
+  \node[above=2pt, font=\footnotesize] at ({0.72*\px}, {0.72*\py}) {$q\boldsymbol{v}\times\boldsymbol{B}$};
+\end{tikzpicture}
+\end{document}

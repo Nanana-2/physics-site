@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left wire carrying I(t) into left plate
+  \draw[line width=1.0pt] (0, 0) -- (2.0, 0);
+  \draw[->, line width=0.95pt] (0.35, 0) -- (0.85, 0);
+  \node[above=1pt, font=\footnotesize] at (0.60, 0.04) {$I(t)$};
+
+  % Left and right capacitor plates (tilted ellipses in perspective)
+  \filldraw[fill=black!12, draw=black, line width=0.85pt] (2.0, 0) ellipse (0.28 and 0.92);
+  \filldraw[fill=black!12, draw=black, line width=0.85pt] (3.5, 0) ellipse (0.28 and 0.92);
+  % Right wire carrying I(t) out
+  \draw[line width=1.0pt] (3.78, 0) -- (5.0, 0);
+  \draw[->, line width=0.95pt] (4.10, 0) -- (4.60, 0);
+
+  % Electric field arrows E(t) between plates
+  \foreach \y in {-0.45, 0, 0.45} {
+    \draw[->, line width=0.7pt, black!70] (2.32, \y) -- (3.18, \y);
+  }
+  \node[below, font=\footnotesize] at (2.75, -0.98) {$\boldsymbol{E}(t)$};
+
+  % Amperian loop C around left wire at x = 1.25
+  \draw[line width=0.85pt] (1.25, 0) ellipse (0.22 and 0.85);
+  \node[below=1pt, font=\footnotesize] at (1.25, -0.86) {$C$};
+  \node[above=1pt, font=\footnotesize] at (1.25, 0.86) {$S_1$};
+
+  % Ballooned surface S2 passing between plates (dashed dome from loop C)
+  \draw[dashed, line width=0.65pt, black!65]
+    (1.25, 0.85) .. controls (2.75, 1.45) and (2.95, 0.95) .. (2.95, 0)
+    .. controls (2.95, -0.95) and (2.75, -1.45) .. (1.25, -0.85);
+  \node[above=2pt, font=\footnotesize] at (2.45, 1.15) {$S_2$};
+\end{tikzpicture}
+\end{document}
