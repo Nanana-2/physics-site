@@ -79,7 +79,7 @@ $$
 \begin{aligned}
 \boldsymbol{H} &= \frac{\boldsymbol{B}}{\mu_0} - \boldsymbol{M} \\
 \nabla\times\boldsymbol{H} &= \boldsymbol{j}_f \\
-\oint_C \boldsymbol{H}\cdot\mathrm{d}\boldsymbol{r} &= I_{f,\mathrm{enc}} \\
+\oint_C \boldsymbol{H}\cdotd\boldsymbol{r} &= I_{f,\mathrm{enc}} \\
 B_{1n} &= B_{2n} \\
 H_{1t} &= H_{2t}
 \end{aligned}

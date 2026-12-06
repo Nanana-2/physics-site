@@ -27,10 +27,10 @@ $$
 
 複数の点電荷があるとき，全体の電場はそれぞれの電荷が単独でつくる電場のベクトル和になります。この性質を**重ね合わせの原理**といいます。
 
-電荷が体積密度 $\rho(\boldsymbol{r}')$ で連続に分布しているときは，微小体積 $\mathrm{d}V'$ に含まれる電荷 $\rho(\boldsymbol{r}')\,\mathrm{d}V'$ を点電荷とみなして空間全体で積分します。
+電荷が体積密度 $\rho(\boldsymbol{r}')$ で連続に分布しているときは，微小体積 $dV'$ に含まれる電荷 $\rho(\boldsymbol{r}')\,dV'$ を点電荷とみなして空間全体で積分します。
 
 $$
-\boldsymbol{E}(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\int_V \rho(\boldsymbol{r}')\frac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}\,\mathrm{d}V'
+\boldsymbol{E}(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\int_V \rho(\boldsymbol{r}')\frac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}\,dV'
 $$
 
 電場は3つの成分をもつベクトルですが，静電場ではどの経路で運んでも仕事が変わらないため，スカラー量である**電位** $\phi(\boldsymbol{r})$ を導入できます。
@@ -41,7 +41,7 @@ $\boldsymbol{E} = -\nabla\phi$ と書けるため，先にスカラー積分で 
 $$
 \begin{aligned}
 \boldsymbol{E}(\boldsymbol{r}) &= -\nabla\phi(\boldsymbol{r}) \\
-\phi(\boldsymbol{r}) &= \frac{1}{4\pi\varepsilon_0}\int_V \frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|}\,\mathrm{d}V'
+\phi(\boldsymbol{r}) &= \frac{1}{4\pi\varepsilon_0}\int_V \frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|}\,dV'
 \end{aligned}
 $$
 </div>
@@ -58,21 +58,21 @@ $$
 閉曲面 $S$ を貫く電場の面積分を電束といいます。$S$ の内部に含まれる全電荷を $Q_{\mathrm{in}}$ とすると，次の関係が成り立ちます。
 
 $$
-\int_S \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
+\int_S \boldsymbol{E}\cdotd\boldsymbol{S} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
 $$
 
-たとえば原点に点電荷 $q$ があるとき，半径 $r$ の球面 $S$ を仮想的にとります。対称性から電場 $\boldsymbol{E}$ は球面上のどこでも同じ大きさ $E(r)$ をもち，外向き法線 $\mathrm{d}\boldsymbol{S}$ と同じ向きになります。
+たとえば原点に点電荷 $q$ があるとき，半径 $r$ の球面 $S$ を仮想的にとります。対称性から電場 $\boldsymbol{E}$ は球面上のどこでも同じ大きさ $E(r)$ をもち，外向き法線 $d\boldsymbol{S}$ と同じ向きになります。
 
 <figure class="problem-figure" markdown>
 ![点電荷を囲む球面のガウス面](../../assets/figures/electromagnetism/01_000-t1-light.svg#only-light)
 ![点電荷を囲む球面のガウス面](../../assets/figures/electromagnetism/01_000-t1-dark.svg#only-dark)
 </figure>
 
-そのため内積 $\boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} = E(r)\,\mathrm{d}S$ となり，定数 $E(r)$ を積分の外へ出すことができます。
+そのため内積 $\boldsymbol{E}\cdotd\boldsymbol{S} = E(r)\,dS$ となり，定数 $E(r)$ を積分の外へ出すことができます。
 
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} &= E(r)\int_S \mathrm{d}S \\
+\int_S \boldsymbol{E}\cdotd\boldsymbol{S} &= E(r)\int_S dS \\
 &= 4\pi r^2 E(r)
 \end{aligned}
 $$
@@ -84,7 +84,7 @@ $$
 <div class="tb-box" data-title="ガウスの法則（積分形・微分形）" markdown>
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} &= \frac{Q_{\mathrm{in}}}{\varepsilon_0} \\
+\int_S \boldsymbol{E}\cdotd\boldsymbol{S} &= \frac{Q_{\mathrm{in}}}{\varepsilon_0} \\
 \nabla\cdot\boldsymbol{E} &= \frac{\rho}{\varepsilon_0}
 \end{aligned}
 $$
@@ -102,8 +102,8 @@ $$
 
 $$
 \begin{aligned}
-\int_S \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} &= \int_V \nabla\cdot\boldsymbol{E}\,\mathrm{d}V \\
-\int_V \left(\nabla\cdot\boldsymbol{E} - \frac{\rho}{\varepsilon_0}\right)\mathrm{d}V &= 0
+\int_S \boldsymbol{E}\cdotd\boldsymbol{S} &= \int_V \nabla\cdot\boldsymbol{E}\,dV \\
+\int_V \left(\nabla\cdot\boldsymbol{E} - \frac{\rho}{\varepsilon_0}\right)dV &= 0
 \end{aligned}
 $$
 

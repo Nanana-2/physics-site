@@ -30,7 +30,7 @@ type: textbook
 ![局在した電荷分布と遠方での多重極展開の座標](../../assets/figures/electromagnetism/08_000-t1-dark.svg#only-dark)
 </figure>
 
-展開の最低次は，全電荷 $Q = \int \rho(\boldsymbol{r}')\,\mathrm{d}V'$ による $1/r$ に比例した単極子項です。もし全体が電気的に中性で $Q = 0$ なら，**電気双極子モーメント** $\boldsymbol{p} = \int \boldsymbol{r}'\rho(\boldsymbol{r}')\,\mathrm{d}V'$ がつくる $1/r^2$ の電位が主役になります。
+展開の最低次は，全電荷 $Q = \int \rho(\boldsymbol{r}')\,dV'$ による $1/r$ に比例した単極子項です。もし全体が電気的に中性で $Q = 0$ なら，**電気双極子モーメント** $\boldsymbol{p} = \int \boldsymbol{r}'\rho(\boldsymbol{r}')\,dV'$ がつくる $1/r^2$ の電位が主役になります。
 
 <div class="tb-box" data-title="電気双極子のポテンシャルと電場" markdown>
 $$

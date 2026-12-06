@@ -19,7 +19,7 @@ type: textbook
 
 ## ファラデーの法則と誘導起電力
 
-面 $S$ を貫く磁束を面積分 $\Phi_B = \int_S \boldsymbol{B}\cdot\mathrm{d}\boldsymbol{S}$ と定義します。閉じた回路 $C$ を貫く磁束 $\Phi_B$ が時間とともに変化すると，その変化を妨げる向きに誘導起電力 $\mathcal{E} = -\dfrac{\mathrm{d}\Phi_B}{\mathrm{d}t}$ が生じます。
+面 $S$ を貫く磁束を面積分 $\Phi_B = \int_S \boldsymbol{B}\cdotd\boldsymbol{S}$ と定義します。閉じた回路 $C$ を貫く磁束 $\Phi_B$ が時間とともに変化すると，その変化を妨げる向きに誘導起電力 $\mathcal{E} = -\dfrac{d\Phi_B}{dt}$ が生じます。
 
 この関係が**ファラデーの電磁誘導の法則**であり，変化を妨げる向きの法則を**レンツの法則**といいます。起電力 $\mathcal{E}$ が生じる仕組みは大きく2つに分けて理解すると見通しがよくなります。
 
@@ -32,7 +32,7 @@ type: textbook
 ![磁場中を運動する導体棒と誘導起電力](../../assets/figures/electromagnetism/06_000-t1-dark.svg#only-dark)
 </figure>
 
-2つ目は，回路が静止したまま磁場 $\boldsymbol{B}(t)$ 自体が時間変化する場合です。このとき空間には渦を巻く**誘導電場** $\boldsymbol{E}$ が生まれ，閉曲線 $C$ に沿った周回積分が $\oint_C \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{r} = -\dfrac{\mathrm{d}\Phi_B}{\mathrm{d}t}$ を満たします。
+2つ目は，回路が静止したまま磁場 $\boldsymbol{B}(t)$ 自体が時間変化する場合です。このとき空間には渦を巻く**誘導電場** $\boldsymbol{E}$ が生まれ，閉曲線 $C$ に沿った周回積分が $\oint_C \boldsymbol{E}\cdotd\boldsymbol{r} = -\dfrac{d\Phi_B}{dt}$ を満たします。
 
 ストークスの定理を適用すると微分形 $\nabla\times\boldsymbol{E} = -\dfrac{\partial\boldsymbol{B}}{\partial t}$ が得られます。たとえば円柱領域内の磁場が一様に変化するとき，対称性から同心円に沿った渦巻き状の電場が現れます。
 
@@ -46,14 +46,14 @@ type: textbook
 <aside class="rigor-note" data-summary="誘導起電力の2つの要因を統一して見る" markdown>
 磁場 $\boldsymbol{B}(\boldsymbol{r}, t)$ が時間変化しながら，閉曲線 $C$ も速度 $\boldsymbol{v}$ で動いている一般的な状況を考えます。
 
-単位電荷に働く力 $\boldsymbol{E} + \boldsymbol{v}\times\boldsymbol{B}$ を $C$ に沿って1周積分した $\mathcal{E} = \oint_C (\boldsymbol{E} + \boldsymbol{v}\times\boldsymbol{B})\cdot\mathrm{d}\boldsymbol{r}$ を計算すると，$\nabla\times\boldsymbol{E} = -\dfrac{\partial\boldsymbol{B}}{\partial t}$ により常に $-\dfrac{\mathrm{d}\Phi_B}{\mathrm{d}t}$ と一致します。
+単位電荷に働く力 $\boldsymbol{E} + \boldsymbol{v}\times\boldsymbol{B}$ を $C$ に沿って1周積分した $\mathcal{E} = \oint_C (\boldsymbol{E} + \boldsymbol{v}\times\boldsymbol{B})\cdotd\boldsymbol{r}$ を計算すると，$\nabla\times\boldsymbol{E} = -\dfrac{\partial\boldsymbol{B}}{\partial t}$ により常に $-\dfrac{d\Phi_B}{dt}$ と一致します。
 </aside>
 
 <div class="tb-box" data-title="ファラデーの電磁誘導の法則" markdown>
 $$
 \begin{aligned}
-\Phi_B &= \int_S \boldsymbol{B}\cdot\mathrm{d}\boldsymbol{S} \\
-\mathcal{E} &= -\frac{\mathrm{d}\Phi_B}{\mathrm{d}t} \\
+\Phi_B &= \int_S \boldsymbol{B}\cdotd\boldsymbol{S} \\
+\mathcal{E} &= -\frac{d\Phi_B}{dt} \\
 \nabla\times\boldsymbol{E} &= -\frac{\partial\boldsymbol{B}}{\partial t}
 \end{aligned}
 $$
@@ -68,7 +68,7 @@ $$
 
 ## 自己誘導・相互誘導・交流回路
 
-回路自身に流れる電流 $I$ が変化すると，自分が作る磁束 $\Phi_B = LI$ も変化して自分自身に起電力 $-L\dfrac{\mathrm{d}I}{\mathrm{d}t}$ が生じます。これを**自己誘導**といい，比例定数 $L$ を**自己インダクタンス**といいます。
+回路自身に流れる電流 $I$ が変化すると，自分が作る磁束 $\Phi_B = LI$ も変化して自分自身に起電力 $-L\dfrac{dI}{dt}$ が生じます。これを**自己誘導**といい，比例定数 $L$ を**自己インダクタンス**といいます。
 
 抵抗 $R$ とコイル $L$ を直列につないだRL回路では，電源を入れると電流は時定数 $\tau = L/R$ で $I_{\mathrm{on}}(t) = \dfrac{V_0}{R}(1 - e^{-t/\tau})$ と立ち上がります。電源を外すとコイルに蓄えられた磁気エネルギーが抵抗で熱になり，電流は $I_{\mathrm{off}}(t) = I_\infty e^{-t/\tau}$ として減衰します。
 
@@ -81,8 +81,8 @@ $$
 <div class="tb-box" data-title="自己誘導・相互誘導と複素インピーダンス" markdown>
 $$
 \begin{aligned}
-\mathcal{E} &= -L\frac{\mathrm{d}I}{\mathrm{d}t} \\
-\mathcal{E}_2 &= -M\frac{\mathrm{d}I_1}{\mathrm{d}t} \\
+\mathcal{E} &= -L\frac{dI}{dt} \\
+\mathcal{E}_2 &= -M\frac{dI_1}{dt} \\
 Z(\omega) &= R + i\left(\omega L - \frac{1}{\omega C}\right)
 \end{aligned}
 $$

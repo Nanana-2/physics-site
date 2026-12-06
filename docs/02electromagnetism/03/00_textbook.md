@@ -34,11 +34,11 @@ type: textbook
 その結果，球の表面には $\sigma_b = P\cos\theta$ の束縛電荷が現れ，球の内部には分極と逆向きの一定電場 $\boldsymbol{E}_{\mathrm{in}} = -\dfrac{\boldsymbol{P}}{3\varepsilon_0}$ が生じます。
 
 <aside class="rigor-note" data-summary="表面束縛電荷から体積束縛電荷の式を導く" markdown>
-体積 $V$ を囲む誘電体内部の任意の閉曲面 $S$ を考えます。外から $S$ をまたいで内部へ移動した束縛電荷の総量 $Q_b$ は，表面束縛電荷の積分と符号が逆になり $Q_b = -\oint_S \boldsymbol{P}\cdot\mathrm{d}\boldsymbol{S}$ です。
+体積 $V$ を囲む誘電体内部の任意の閉曲面 $S$ を考えます。外から $S$ をまたいで内部へ移動した束縛電荷の総量 $Q_b$ は，表面束縛電荷の積分と符号が逆になり $Q_b = -\oint_S \boldsymbol{P}\cdotd\boldsymbol{S}$ です。
 
-右辺にガウスの発散定理を適用すると $Q_b = -\int_V \nabla\cdot\boldsymbol{P}\,\mathrm{d}V$ となります。
+右辺にガウスの発散定理を適用すると $Q_b = -\int_V \nabla\cdot\boldsymbol{P}\,dV$ となります。
 
-これが体積束縛電荷密度の積分 $\int_V \rho_b\,\mathrm{d}V$ に一致することから，$\rho_b = -\nabla\cdot\boldsymbol{P}$ が導かれます。
+これが体積束縛電荷密度の積分 $\int_V \rho_b\,dV$ に一致することから，$\rho_b = -\nabla\cdot\boldsymbol{P}$ が導かれます。
 </aside>
 
 <div class="tb-box" data-title="分極と束縛電荷" markdown>
@@ -65,7 +65,7 @@ $$
 
 そこでかっこ内のベクトルを**電束密度** $\boldsymbol{D} \equiv \varepsilon_0\boldsymbol{E} + \boldsymbol{P}$ と定義します。すると $\nabla\cdot\boldsymbol{D} = \rho_f$ となり，右辺に自由電荷だけが残るすっきりした形になります。
 
-両辺を閉曲面 $S$ の内部で積分すれば，誘電体中のガウスの法則 $\oint_S \boldsymbol{D}\cdot\mathrm{d}\boldsymbol{S} = Q_f$ が得られます。未知の束縛電荷を気にせず自由電荷 $Q_f$ だけから $\boldsymbol{D}$ を決められるのが最大の利点です。
+両辺を閉曲面 $S$ の内部で積分すれば，誘電体中のガウスの法則 $\oint_S \boldsymbol{D}\cdotd\boldsymbol{S} = Q_f$ が得られます。未知の束縛電荷を気にせず自由電荷 $Q_f$ だけから $\boldsymbol{D}$ を決められるのが最大の利点です。
 
 多くの絶縁体は電場に比例して分極する線形誘電体であり，$\boldsymbol{P} = \varepsilon_0\chi_e\boldsymbol{E}$ と書けます。このとき誘電率 $\varepsilon = \varepsilon_0(1 + \chi_e) = \varepsilon_r\varepsilon_0$ を用いて $\boldsymbol{D} = \varepsilon\boldsymbol{E}$ となります。
 
@@ -76,7 +76,7 @@ $$
 \begin{aligned}
 \boldsymbol{D} &= \varepsilon_0\boldsymbol{E} + \boldsymbol{P} \\
 \nabla\cdot\boldsymbol{D} &= \rho_f \\
-\oint_S \boldsymbol{D}\cdot\mathrm{d}\boldsymbol{S} &= Q_f \\
+\oint_S \boldsymbol{D}\cdotd\boldsymbol{S} &= Q_f \\
 \boldsymbol{D} &= \varepsilon\boldsymbol{E} = \varepsilon_r\varepsilon_0\boldsymbol{E}
 \end{aligned}
 $$
@@ -98,17 +98,17 @@ $$
 ![コンデンサー極板間に差し込まれた誘電体板](../../assets/figures/electromagnetism/03_000-t2-dark.svg#only-dark)
 </figure>
 
-誘電体が差し込まれるときに働く力 $F$ を求めるときは，第2章と同じく電池の条件に注意します。電池を切り離して電荷 $Q$ を一定に保つなら，外からの仕事がないので力 $F_Q$ は静電エネルギー $U = \dfrac{Q^2}{2C(x)}$ の減少率 $-\dfrac{\mathrm{d}U}{\mathrm{d}x}$ に等しくなります。
+誘電体が差し込まれるときに働く力 $F$ を求めるときは，第2章と同じく電池の条件に注意します。電池を切り離して電荷 $Q$ を一定に保つなら，外からの仕事がないので力 $F_Q$ は静電エネルギー $U = \dfrac{Q^2}{2C(x)}$ の減少率 $-\dfrac{dU}{dx}$ に等しくなります。
 
-一方，電圧 $V$ の電池につないだままにすると，容量の変化 $\mathrm{d}C$ に伴って電池が電荷 $\mathrm{d}Q = V\,\mathrm{d}C$ を送り込み，電池が $\mathrm{d}W_{\text{電池}} = V^2\,\mathrm{d}C$ の仕事をします。その半分が静電エネルギーの増加 $\mathrm{d}U = \dfrac{1}{2}V^2\,\mathrm{d}C$ に使われ，残りの半分が誘電体を動かす仕事 $F_V\,\mathrm{d}x$ になります。
+一方，電圧 $V$ の電池につないだままにすると，容量の変化 $dC$ に伴って電池が電荷 $dQ = V\,dC$ を送り込み，電池が $dW_{\text{電池}} = V^2\,dC$ の仕事をします。その半分が静電エネルギーの増加 $dU = \dfrac{1}{2}V^2\,dC$ に使われ，残りの半分が誘電体を動かす仕事 $F_V\,dx$ になります。
 
 どちらの条件でも，$x$ が増えると静電容量 $C(x)$ が増えるため力は正になります。すなわち $\varepsilon_r > 1$ の誘電体はコンデンサーの奥へ引き込まれます。
 
 <div class="tb-box" data-title="誘電体に働く力" markdown>
 $$
 \begin{aligned}
-F_Q &= -\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{Q^2}{2C(x)}\right) \\
-F_V &= +\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{1}{2}C(x)V^2\right)
+F_Q &= -\frac{d}{dx}\left(\frac{Q^2}{2C(x)}\right) \\
+F_V &= +\frac{d}{dx}\left(\frac{1}{2}C(x)V^2\right)
 \end{aligned}
 $$
 
