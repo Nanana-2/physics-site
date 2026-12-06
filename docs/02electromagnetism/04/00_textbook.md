@@ -21,7 +21,7 @@ type: textbook
 
 空間を流れる電流の向きと強さを表すため，単位面積を単位時間に通過する電荷のベクトルとして**電流密度** $\boldsymbol{j}(\boldsymbol{r}, t)$ を定義します。密度 $n$，電荷 $q$ の粒子が速度 $\boldsymbol{v}$ で動いていれば $\boldsymbol{j} = nq\boldsymbol{v}$ です。
 
-ある面 $S$ を貫く全電流は面積分 $I = \int_S \boldsymbol{j}\cdotd\boldsymbol{S}$ で表せます。特に閉曲面 $S$ の外向きに出る電流の和は内部の電荷の減少速度に等しいため，ガウスの発散定理から電荷保存則を表す**連続の式**が得られます。
+ある面 $S$ を貫く全電流は面積分 $I = \int_S \boldsymbol{j}\cdot d\boldsymbol{S}$ で表せます。特に閉曲面 $S$ の外向きに出る電流の和は内部の電荷の減少速度に等しいため，ガウスの発散定理から電荷保存則を表す**連続の式**が得られます。
 
 $$
 \nabla\cdot\boldsymbol{j} + \frac{\partial\rho}{\partial t} = 0
@@ -71,7 +71,7 @@ $$
 $$
 \begin{aligned}
 \boldsymbol{B}(\boldsymbol{r}) &= \frac{\mu_0 I}{4\pi}\int \frac{d\boldsymbol{r}' \times (\boldsymbol{r} - \boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|^3} \\
-\oint_C \boldsymbol{B}\cdotd\boldsymbol{r} &= \mu_0 I_{\mathrm{enc}} \\
+\oint_C \boldsymbol{B}\cdot d\boldsymbol{r} &= \mu_0 I_{\mathrm{enc}} \\
 \nabla\times\boldsymbol{B} &= \mu_0\boldsymbol{j} \\
 \nabla\cdot\boldsymbol{B} &= 0
 \end{aligned}

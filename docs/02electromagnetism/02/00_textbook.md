@@ -115,7 +115,10 @@ $$
 
 <div class="tb-box" data-title="鏡像法による電位（接地導体平面 z = 0）" markdown>
 $$
-\phi(\rho, z) = \frac{q}{4\pi\varepsilon_0}\left(\frac{1}{\sqrt{\rho^2 + (z - a)^2}} - \frac{1}{\sqrt{\rho^2 + (z + a)^2}}\right)
+\begin{aligned}
+\phi(\rho, z) &= \frac{q}{4\pi\varepsilon_0}\frac{1}{\sqrt{\rho^2 + (z - a)^2}} \\
+&\quad - \frac{q}{4\pi\varepsilon_0}\frac{1}{\sqrt{\rho^2 + (z + a)^2}}
+\end{aligned}
 $$
 
 この式は導体の外側 $z \ge 0$ の領域で成り立ちます。
