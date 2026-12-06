@@ -206,7 +206,7 @@ $$
 
 3行目では $\hat{H}$ と $\hat{U}$ が交換することと $\hat{U}\hat{U}^\dagger = \hat{I}$ を用いました。これが**ハイゼンベルクの運動方程式**です。
 
-この式から大切な帰結が2つ得られます。1つ目は，$[\hat{A}_{\mathrm{S}}, \hat{H}] = 0$ のようにハミルトニアンと交換する物理量は $\dfrac{d\hat{A}_{\mathrm{H}}}{dt} = 0$ となり**保存量**になることです。
+この式から，2つの大切な性質がすぐに読み取れます。1つ目は，$[\hat{A}_{\mathrm{S}}, \hat{H}] = 0$ のようにハミルトニアンと交換する物理量は $\dfrac{d\hat{A}_{\mathrm{H}}}{dt} = 0$ となり**保存量**になることです。
 
 2つ目は，ハミルトニアン $\hat{H} = \dfrac{\hat{p}^2}{2m} + V(\hat{x})$ に対して位置 $\hat{x}_{\mathrm{H}}$ と運動量 $\hat{p}_{\mathrm{H}}$ の方程式を計算すると，古典力学の運動方程式と同じ形の演算子の式 $\dfrac{d\hat{x}_{\mathrm{H}}}{dt} = \dfrac{\hat{p}_{\mathrm{H}}}{m}$ および $\dfrac{d\hat{p}_{\mathrm{H}}}{dt} = -V'(\hat{x}_{\mathrm{H}})$ が現れることです。
 
