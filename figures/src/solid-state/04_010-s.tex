@@ -1,0 +1,44 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.45pt},
+  curve/.style={line width=0.95pt},
+  lbl/.style={font=\small}
+]
+  % Dispersion: omega(k) = 2 sqrt(C/M) |sin(k a / 2)|
+  % x in [-2.6, 2.6] where pi/a = 1.25 -> 2pi/a = 2.50, omega_max = 1.75
+  \def\kp{1.25}
+  \def\wm{1.75}
+
+  % Subtle 1st BZ shading [-kp, kp]
+  \fill[black!10] (-\kp,0) rectangle (\kp,\wm);
+
+  % Axes
+  \draw[axis] (-2.75,0) -- (2.85,0) node[right, lbl] {$k$};
+  \draw[axis] (0,0) -- (0,2.55) node[above, lbl] {$\omega$};
+  \node[below, lbl] at (0,-0.04) {$O$};
+
+  % Curves: [-2kp, 0] and [0, 2kp]
+  \draw[curve, domain=-2.5:0, samples=70] plot (\x, {\wm*abs(sin(deg(\x*3.14159265/(2*\kp))))});
+  \draw[curve, domain=0:2.5, samples=70] plot (\x, {\wm*abs(sin(deg(\x*3.14159265/(2*\kp))))});
+
+  % Acoustic tangent slope line near k=0: slope = wm * pi / (2*kp) = 1.75*pi/2.5 = 2.199
+  \draw[dashed, line width=0.5pt] (0,0) -- (0.98, 2.155);
+  \node[right, lbl] at (0.96, 2.12) {$v_{\mathrm{s}}k$};
+
+  % Zone boundary vertical dashed lines & horizontal max line
+  \draw[dashed, line width=0.45pt] (-\kp,0) -- (-\kp,\wm+0.15);
+  \draw[dashed, line width=0.45pt] (\kp,0) -- (\kp,\wm+0.15);
+  \draw[dashed, line width=0.45pt] (-2.5,\wm) -- (2.5,\wm);
+
+  \node[left, lbl] at (-2.55,\wm) {$2\sqrt{C/M}$};
+
+  % x-axis ticks
+  \node[below, lbl] at (-\kp,-0.04) {$-\pi/a$};
+  \node[below, lbl] at (\kp,-0.04) {$\pi/a$};
+  \node[below, lbl] at (-2*\kp,-0.04) {$-2\pi/a$};
+  \node[below, lbl] at (2*\kp,-0.04) {$2\pi/a$};
+\end{tikzpicture}
+\end{document}

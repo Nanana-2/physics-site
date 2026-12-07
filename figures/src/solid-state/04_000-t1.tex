@@ -1,0 +1,46 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  arr/.style={-{Stealth[length=3.5pt]}, line width=0.75pt},
+  lbl/.style={font=\small}
+]
+  % --- (a) Long-wavelength acoustic wave: smooth modulation ---
+  \begin{scope}[shift={(0,2.25)}]
+    \node[left, lbl] at (-0.25, 0.35) {$\mathrm{(a)}\ k \ll \pi/a$};
+    \def\dx{0.62}
+    % Equilibrium reference dashes & smooth sinusoidal displacement arrow
+    \foreach \i in {0,1,2,3,4,5,6} {
+      \pgfmathsetmacro{\xeq}{\i*\dx}
+      \pgfmathsetmacro{\disp}{0.20*sin(\i*50)}
+      \draw[dashed, line width=0.4pt, black!55] (\xeq,-0.32) -- (\xeq,0.45);
+      \draw[fill=black!12, line width=0.6pt] (\xeq+\disp,0) circle[radius=3.8pt];
+      \ifdim \disp pt > 0.03pt
+        \draw[arr] (\xeq,0.28) -- (\xeq+\disp+0.08,0.28);
+      \fi
+      \ifdim \disp pt < -0.03pt
+        \draw[arr] (\xeq,0.28) -- (\xeq+\disp-0.08,0.28);
+      \fi
+    }
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.45pt] (0,-0.45) -- (\dx,-0.45)
+      node[midway, below, lbl] {$a$};
+  \end{scope}
+
+  % --- (b) Zone-boundary standing wave: k = pi/a, (-1)^n alternation ---
+  \begin{scope}[shift={(0,0)}]
+    \node[left, lbl] at (-0.25, 0.35) {$\mathrm{(b)}\ k = \pi/a$};
+    \def\dx{0.62}
+    \foreach \i in {0,1,2,3,4,5,6} {
+      \pgfmathsetmacro{\xeq}{\i*\dx}
+      \pgfmathsetmacro{\sgn}{mod(\i,2)==0 ? 1 : -1}
+      \pgfmathsetmacro{\disp}{0.12*\sgn}
+      \draw[dashed, line width=0.4pt, black!55] (\xeq,-0.32) -- (\xeq,0.45);
+      \draw[fill=black!12, line width=0.6pt] (\xeq+\disp,0) circle[radius=3.8pt];
+      \draw[arr] (\xeq,0.28) -- (\xeq+0.23*\sgn,0.28);
+    }
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.45pt] (0,-0.45) -- (2*\dx,-0.45)
+      node[midway, below, lbl] {$\lambda = 2a$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
