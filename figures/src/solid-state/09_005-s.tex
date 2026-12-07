@@ -1,0 +1,35 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Axes (horizontal u = ln(omega*tau) in [-2.6, 2.6], shifted right to x=0..5.4)
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$\omega\tau$};
+  \draw[axis] (0,0) -- (0,2.55) node[above, lbl] {$\varepsilon',\,\varepsilon''$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Reference heights: epsilon_inf = 0.70, epsilon_r(0) = 2.20, peak eps'' = (2.20-0.70)/2 = 0.75
+  \draw[dotted, line width=0.45pt] (0,2.20) -- (5.2,2.20);
+  \node[left, lbl] at (0,2.20) {$\varepsilon_{\mathrm{r}}(0)$};
+  \draw[dotted, line width=0.45pt] (0,0.70) -- (5.2,0.70);
+  \node[left, lbl] at (0,0.70) {$\varepsilon_\infty$};
+
+  % Center line at omega*tau = 1 (x = 2.6)
+  \draw[dashed, line width=0.4pt] (2.6,0) -- (2.6,2.20);
+  \node[below, lbl] at (2.6,0) {$1$};
+
+  % eps'(u): eps_inf + Delta/(1 + exp(2*(x - 2.6)))
+  \draw[curve, domain=0.08:5.15, samples=70]
+    plot (\x, {0.70 + 1.50/(1 + exp(2.0*(\x - 2.6)))});
+  \node[lbl] at (1.15, 2.38) {$\varepsilon'$};
+
+  % eps''(u): Delta * exp(x - 2.6)/(1 + exp(2*(x - 2.6))) = 0.75 * sech(x - 2.6)
+  \draw[curve, dashed, domain=0.08:5.15, samples=70]
+    plot (\x, {1.50*exp(\x - 2.6)/(1 + exp(2.0*(\x - 2.6)))});
+  \node[lbl] at (2.05, 0.30) {$\varepsilon''$};
+\end{tikzpicture}
+\end{document}

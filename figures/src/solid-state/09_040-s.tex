@@ -1,0 +1,40 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Reststrahlen band shading: omega_T = 2.25, omega_L = 3.15
+  \fill[black!10] (2.25, -1.25) rectangle (3.15, 2.35);
+
+  % Axes
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$\omega$};
+  \draw[axis] (0,-1.25) -- (0,2.45) node[above, lbl] {$\varepsilon_{\mathrm{r}}$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Reference heights: eps_inf = 0.72, eps_r(0) = eps_inf*(3.15/2.25)^2 = 1.411
+  \draw[dotted, line width=0.45pt] (0,0.72) -- (5.2,0.72);
+  \node[left, lbl] at (0,0.72) {$\varepsilon_\infty$};
+  \node[left, lbl] at (0,1.41) {$\varepsilon_{\mathrm{r}}(0)$};
+
+  % Vertical asymptote at omega_T
+  \draw[dashed, line width=0.45pt] (2.25,-1.25) -- (2.25,2.35);
+  \node[below left=1pt, lbl] at (2.25,0) {$\omega_{\mathrm{T}}$};
+  \node[below right=1pt, lbl] at (3.15,0) {$\omega_{\mathrm{L}}$};
+
+  % Plot exact formula clipped nicely: eps_inf * (omega_L^2 - x^2)/(omega_T^2 - x^2) * scale (0.45 per unit, so eps_inf=0.72, eps(0)=1.411 -> scale factor 0.45*1.6? Just use y = 0.72*(3.15^2 - x^2)/(2.25^2 - x^2))
+  % Left branch: x in [0, 1.93] (at 1.93, y = 0.72*(9.9225-3.7249)/(5.0625-3.7249) = 3.33 -> clip at 1.79 -> y=2.36)
+  \draw[curve, domain=0.0:1.78, samples=60]
+    plot (\x, {0.72*(3.15^2 - \x^2)/(2.25^2 - \x^2)});
+
+  % Right branch: at x=2.48, y = 0.72*(9.9225-6.1504)/(5.0625-6.1504) = -2.50 -> start at x=2.62 (y=-1.21)
+  \draw[curve, domain=2.62:5.25, samples=80]
+    plot (\x, {0.72*(3.15^2 - \x^2)/(2.25^2 - \x^2)});
+
+  % Label eps_r < 0 inside top of shaded band cleanly
+  \node[lbl] at (2.70, 2.02) {$\varepsilon_{\mathrm{r}} < 0$};
+\end{tikzpicture}
+\end{document}
