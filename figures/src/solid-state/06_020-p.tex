@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\small}
+]
+  % 3D k-space cross section: spherical shell from k to k + dk
+  \fill[black!15] (0,0) circle[radius=1.95];
+  \fill[white] (0,0) circle[radius=1.55];
+  \draw[line width=0.75pt] (0,0) circle[radius=1.55];
+  \draw[line width=0.75pt] (0,0) circle[radius=1.95];
+
+  % Axes
+  \draw[axis] (-2.4,0) -- (2.5,0) node[right, lbl] {$k_x$};
+  \draw[axis] (0,-2.3) -- (0,2.4) node[above, lbl] {$k_y$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Radius k and thickness dk
+  \draw[-{Stealth[length=3.5pt]}, line width=0.45pt] (0,0) -- (42:1.55)
+    node[midway, above left, lbl] {$k$};
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.45pt]
+    (-28:1.55) -- (-28:1.95) node[right, lbl] {$dk$};
+
+  % Small k-grid cell of size 2pi/L
+  \draw[line width=0.5pt, fill=black!25] (-1.0,0.45) rectangle (-0.75,0.7);
+  \draw[-{Stealth[length=3pt]}, line width=0.45pt] (-2.05,1.65) -- (-1.03,0.72);
+  \node[lbl, above left] at (-2.02,1.62) {$\left(\dfrac{2\pi}{L}\right)^3$};
+\end{tikzpicture}
+\end{document}
