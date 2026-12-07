@@ -1,0 +1,39 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  arr/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % --- (a) Acoustic mode (k -> 0): M1 and M2 move in phase ---
+  \begin{scope}[shift={(0,2.05)}]
+    \node[left, lbl] at (-0.35, 0.15) {$\mathrm{(a)}$};
+    \draw[dotted, line width=0.5pt] (0,0) -- (4.5,0);
+    \foreach \i in {0,1} {
+      \pgfmathsetmacro{\x}{\i*2.2 + 0.6}
+      \draw[fill=black!20, line width=0.7pt] (\x,0) circle[radius=7.5pt];
+      \draw[arr] (\x, 0.45) -- (\x+0.48, 0.45);
+      \draw[fill=white, line width=0.7pt] (\x+1.1,0) circle[radius=5pt];
+      \draw[arr] (\x+1.1, 0.45) -- (\x+1.1+0.48, 0.45);
+    }
+    \node[below, lbl] at (0.6,-0.32) {$M_1$};
+    \node[below, lbl] at (1.7,-0.25) {$M_2$};
+  \end{scope}
+
+  % --- (b) Optical mode (k -> 0): M1 and M2 move out of phase ---
+  \begin{scope}[shift={(0,0)}]
+    \node[left, lbl] at (-0.35, 0.15) {$\mathrm{(b)}$};
+    \draw[dotted, line width=0.5pt] (0,0) -- (4.5,0);
+    \foreach \i in {0,1} {
+      \pgfmathsetmacro{\x}{\i*2.2 + 0.6}
+      \draw[fill=black!20, line width=0.7pt] (\x,0) circle[radius=7.5pt];
+      \draw[arr] (\x, 0.45) -- (\x-0.32, 0.45);
+      \draw[fill=white, line width=0.7pt] (\x+1.1,0) circle[radius=5pt];
+      \draw[arr] (\x+1.1, 0.45) -- (\x+1.1+0.55, 0.45);
+    }
+    \node[below, lbl] at (0.6,-0.32) {$M_1$};
+    \node[below, lbl] at (1.7,-0.25) {$M_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
