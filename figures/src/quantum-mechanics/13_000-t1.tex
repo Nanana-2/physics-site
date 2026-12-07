@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Propagation axis k / n_k
+  \draw[->, line width=1.05pt] (0.0,1.2) -- (5.5,1.2) node[right=2pt, font=\scriptsize] {$\boldsymbol{k}\ (\boldsymbol{n}_{\boldsymbol{k}})$};
+
+  % Transverse plane (parallelogram perspective) at x=2.6
+  \fill[black!6] (1.9,0.2) -- (3.3,0.6) -- (3.3,2.3) -- (1.9,1.9) -- cycle;
+  \draw[line width=0.55pt, black!45] (1.9,0.2) -- (3.3,0.6) -- (3.3,2.3) -- (1.9,1.9) -- cycle;
+
+  % Electric field / polarization e_k,1 (vertical)
+  \draw[->, line width=1.0pt] (2.6,1.2) -- (2.6,2.55) node[above=1pt, font=\scriptsize] {$\boldsymbol{E}_{\boldsymbol{k},\lambda} \parallel \boldsymbol{\epsilon}_{\boldsymbol{k},\lambda}$};
+  % Right-angle mark between E and k
+  \draw[line width=0.5pt] (2.6,1.38) -- (2.78,1.38) -- (2.78,1.2);
+
+  % Magnetic field (tilted in transverse plane)
+  \draw[->, line width=1.0pt, dashed] (2.6,1.2) -- (3.55,1.62) node[above right=-1pt, font=\scriptsize] {$\boldsymbol{B}_{\boldsymbol{k},\lambda} \parallel \boldsymbol{n}_{\boldsymbol{k}} \times \boldsymbol{\epsilon}_{\boldsymbol{k},\lambda}$};
+
+  % Sinusoidal E-wave envelope along k
+  \draw[line width=0.65pt, black!70, domain=0.2:4.9, samples=70]
+    plot (\x, {1.2 + 0.72*sin((\x - 2.6 + 0.785)*180/3.14159 * 1.4)});
+
+  % Clean bottom-right annotation completely clear of parallelogram
+  \node[font=\scriptsize, anchor=west] at (3.55,0.28) {$\boldsymbol{k}\cdot\boldsymbol{E}_{\boldsymbol{k},\lambda} = \boldsymbol{k}\cdot\boldsymbol{B}_{\boldsymbol{k},\lambda} = 0$};
+\end{tikzpicture}
+\end{document}
