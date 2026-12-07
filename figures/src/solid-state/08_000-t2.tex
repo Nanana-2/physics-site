@@ -1,0 +1,45 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  band/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Equilibrium pn-junction band bending:
+  % x in [-2.6, 2.6], depletion in [-0.95, 0.95], band gap = 1.35, built-in e V_bi = 0.85
+  % E_c(x): 2.55 on p-side (x<-0.95), smoothly dropping to 1.70 on n-side (x>0.95)
+  % E_v(x): E_c(x) - 1.35
+  % mu: constant at y = 1.50 (close to E_v on p-side, close to E_c on n-side!)
+
+  % Depletion region shading
+  \fill[black!10] (-0.95,-0.15) rectangle (0.95,2.85);
+  \draw[dashed, line width=0.45pt] (-0.95,-0.15) -- (-0.95,2.85);
+  \draw[dashed, line width=0.45pt] (0.95,-0.15) -- (0.95,2.85);
+
+  % Constant chemical potential mu
+  \draw[dotted, line width=0.75pt] (-2.55,1.50) -- (2.55,1.50) node[right, lbl] {$\mu$};
+
+  % Conduction band edge E_c(x)
+  \draw[band] (-2.55,2.55) -- (-0.95,2.55)
+    .. controls (-0.25,2.55) and (0.25,1.70) .. (0.95,1.70) -- (2.55,1.70)
+    node[right, lbl] {$E_{\mathrm{c}}$};
+
+  % Valence band edge E_v(x)
+  \draw[band] (-2.55,1.20) -- (-0.95,1.20)
+    .. controls (-0.25,1.20) and (0.25,0.35) .. (0.95,0.35) -- (2.55,0.35)
+    node[right, lbl] {$E_{\mathrm{v}}$};
+
+  % Built-in barrier height e V_bi on left/right comparison
+  \draw[dashed, line width=0.4pt] (-0.95,2.55) -- (-2.05,2.55);
+  \draw[dashed, line width=0.4pt] (0.95,1.70) -- (-1.65,1.70);
+  \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.5pt] (-1.55,1.70) -- (-1.55,2.55)
+    node[midway, left, lbl] {$eV_{\mathrm{bi}}$};
+
+  % Depletion labels below
+  \node[below, lbl] at (-0.95,-0.18) {$-x_{\mathrm{p}}$};
+  \node[below, lbl] at (0.95,-0.18) {$x_{\mathrm{n}}$};
+  \node[lbl] at (-1.85,0.12) {$\mathrm{p}$};
+  \node[lbl] at (1.85,0.12) {$\mathrm{n}$};
+\end{tikzpicture}
+\end{document}
