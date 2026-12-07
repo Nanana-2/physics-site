@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes
+  \draw[->] (0.0,0.0) -- (6.2,0.0) node[right=1pt, font=\scriptsize] {$t$};
+  \draw[->] (0.0,-0.2) -- (0.0,3.2) node[above=1pt, font=\scriptsize] {$x$};
+
+  % Vertical time slices
+  \foreach \x/\lbl in {0.8/t_i, 1.8/t_1, 2.8/t_2, 3.8/\cdots, 4.8/t_{N-1}, 5.6/t_f} {
+    \draw[dashed, line width=0.4pt, black!45] (\x,0.0) -- (\x,3.0);
+    \node[below=1pt, font=\scriptsize] at (\x,0.0) {$\lbl$};
+  }
+
+  % Time interval bracket epsilon
+  \draw[<->, line width=0.6pt] (1.8,2.85) -- (2.8,2.85) node[midway, above=1pt, font=\scriptsize] {$\epsilon$};
+
+  % Competing paths (non-classical piecewise linear)
+  \draw[line width=0.6pt, black!55] (0.8,0.8) -- (1.8,1.9) -- (2.8,1.3) -- (3.8,2.4) -- (4.8,1.7) -- (5.6,2.2);
+  \draw[line width=0.6pt, black!55] (0.8,0.8) -- (1.8,0.5) -- (2.8,1.0) -- (3.8,0.7) -- (4.8,1.4) -- (5.6,2.2);
+  \draw[line width=0.6pt, dashed, black!65] (0.8,0.8) -- (1.8,1.5) -- (2.8,2.3) -- (3.8,2.0) -- (4.8,2.5) -- (5.6,2.2);
+
+  % Representative smooth path
+  \draw[line width=1.1pt] (0.8,0.8) -- (1.8,1.15) -- (2.8,1.55) -- (3.8,1.85) -- (4.8,2.05) -- (5.6,2.2);
+
+  % Slice nodes on representative path
+  \foreach \x/\y in {1.8/1.15, 2.8/1.55, 3.8/1.85, 4.8/2.05} {
+    \fill (\x,\y) circle (1.3pt);
+  }
+
+  % Endpoints
+  \fill (0.8,0.8) circle (1.8pt) node[below left=1pt, font=\scriptsize] {$x_i$};
+  \fill (5.6,2.2) circle (1.8pt) node[above right=1pt, font=\scriptsize] {$x_f$};
+
+  % Phase weight annotation
+  \node[font=\scriptsize, anchor=west] at (3.2,0.35) {$\sim \exp(iS[x]/\hbar)$};
+\end{tikzpicture}
+\end{document}
