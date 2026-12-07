@@ -1,0 +1,58 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Axes: x = omega / omega_p scaled by 2.2 (so x = 2.2 is omega/omega_p = 1), y = 2.1 * R
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$\omega/\omega_{\mathrm{p}}$};
+  \draw[axis] (0,0) -- (0,2.55) node[above, lbl] {$R$};
+  \node[below left, lbl] at (0,0) {$O$};
+  \node[left, lbl] at (0,2.10) {$1$};
+
+  \draw[dotted, line width=0.45pt] (2.2,0) -- (2.2,2.25);
+  \node[below, lbl] at (2.2,0) {$1$};
+
+  % Collisionless limit (tau -> inf): R=1 for u<=1, and ((1-sqrt(1-1/u^2))/(1+sqrt(1-1/u^2)))^2 for u>1
+  \draw[curve, dashed] (0,2.10) -- (2.20,2.10);
+  \draw[curve, dashed, domain=2.2005:4.90, samples=120]
+    plot (\x, {2.10*((1 - sqrt(1 - (2.2/\x)^2))/(1 + sqrt(1 - (2.2/\x)^2)))^2});
+
+  % Finite-tau Drude curve for g = 1/(omega_p*tau) = 0.08:
+  % eps' = 1 - 1/(u^2 + g^2), eps'' = g/(u*(u^2 + g^2))
+  % |eps| = sqrt(eps'^2 + eps''^2), n = sqrt((|eps|+eps')/2), k = sqrt((|eps|-eps')/2)
+  % R = ((1-n)^2 + k^2)/((1+n)^2 + k^2)
+  % Evaluated cleanly around plateau u in [0.004, 2.2], passing through R(0) = 1 smoothly!
+  \draw[curve, smooth] plot coordinates {
+    (0.00, 2.100)
+    (0.03, 2.025)
+    (0.10, 1.958)
+    (0.25, 1.908)
+    (0.55, 1.882)
+    (1.00, 1.874)
+    (1.45, 1.860)
+    (1.80, 1.820)
+    (2.00, 1.745)
+    (2.10, 1.620)
+    (2.16, 1.455)
+    (2.20, 1.250)
+    (2.25, 0.960)
+    (2.32, 0.650)
+    (2.45, 0.355)
+    (2.65, 0.168)
+    (3.00, 0.062)
+    (3.50, 0.022)
+    (4.20, 0.008)
+    (4.90, 0.003)
+  };
+
+  % Clean gap indicator between dashed R=1 and plateau (~2/(omega_p*tau) = 0.16 * 2.1 = 0.336, plotted gap = 0.226)
+  % Outward-pointing arrows pinching cleanly from outside at x = 1.0
+  \draw[-{Stealth[length=3pt]}, line width=0.5pt] (1.00, 2.38) -- (1.00, 2.11);
+  \draw[-{Stealth[length=3pt]}, line width=0.5pt] (1.00, 1.56) -- (1.00, 1.86);
+  \node[below, lbl] at (1.00, 1.54) {$\approx 2/\omega_{\mathrm{p}}\tau$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,48 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Axes
+  \draw[axis] (0,0) -- (6.2,0) node[right, lbl] {$\omega$};
+  \draw[axis] (0,0) -- (0,2.75) node[above, lbl] {$\varepsilon'(\omega)$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % High-frequency asymptote epsilon' = 1
+  \draw[dotted, line width=0.5pt] (0,0.45) -- (5.9,0.45);
+  \node[left, lbl] at (0,0.45) {$1$};
+
+  % Intermediate optical plateau epsilon_inf
+  \draw[dotted, line width=0.45pt] (0,1.00) -- (3.65,1.00);
+  \node[left, lbl] at (0,1.00) {$\varepsilon_\infty$};
+
+  % Characteristic frequency vertical guides
+  \draw[dashed, line width=0.4pt] (1.25,0) -- (1.25,2.30);
+  \node[below, lbl] at (1.25,0) {$\tau^{-1}$};
+  \draw[dashed, line width=0.4pt] (2.85,0) -- (2.85,2.30);
+  \node[below, lbl] at (2.85,0) {$\omega_{\mathrm{T}}$};
+  \draw[dashed, line width=0.4pt] (4.55,0) -- (4.55,2.30);
+  \node[below, lbl] at (4.55,0) {$\omega_0$};
+
+  % Curve across orientational (Debye), ionic (IR), electronic (UV) steps
+  % 1) Orientational Debye step from y=2.30 down to y=1.55 centered at 1.25
+  \draw[curve, domain=0.05:2.20, samples=50]
+    plot (\x, {1.55 + 0.75/(1 + exp(4.0*(\x - 1.25)))});
+
+  % 2) Ionic Lorentz step around 2.85 (smoothly joined horizontally at 2.20)
+  \draw[curve] (2.18, 1.57) .. controls (2.45, 1.58) and (2.68, 2.02) .. (2.75, 2.02)
+               .. controls (2.80, 2.02) and (2.82, 1.45) .. (2.85, 1.25)
+               .. controls (2.88, 1.05) and (2.90, 0.72) .. (2.96, 0.72)
+               .. controls (3.04, 0.72) and (3.20, 0.98) .. (3.70, 1.00);
+
+  % 3) Electronic Lorentz step around 4.55 (from 1.00 down below 1, then -> 0.45)
+  \draw[curve] (3.70, 1.00) .. controls (4.18, 1.03) and (4.36, 1.45) .. (4.45, 1.45)
+               .. controls (4.50, 1.45) and (4.53, 0.90) .. (4.55, 0.72)
+               .. controls (4.58, 0.50) and (4.60, 0.16) .. (4.67, 0.16)
+               .. controls (4.76, 0.16) and (5.05, 0.43) .. (5.85, 0.45);
+\end{tikzpicture}
+\end{document}
