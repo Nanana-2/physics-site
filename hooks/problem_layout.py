@@ -638,7 +638,8 @@ def _exam_tiles(root: Path, prefix: str = "", short: bool = False) -> str:
         tiles += (
             f'<a class="home-tile" href="{prefix}{univ.name}/"><span class="home-tile__body">'
             # 問題数は出さない。過去問は年度でまとまっているので，量は年度の範囲で示す（新しい年度から遡る順に書く）
-            f'<span class="home-tile__name">{name}</span>'
+            # 長い正式名はスマホで語の途中（物／理学専攻）で折れないよう，大学院・研究科の後ろだけで折り返す
+            f'<span class="home-tile__name home-tile__name--keep">{re.sub(r"(大学院|研究科)", r"\1<wbr>", name)}</span>'
             f'<span class="home-tile__desc">{years[order[0]]["name"]}から{years[order[-1]]["name"]}まで</span></span></a>'
         )
     return tiles
