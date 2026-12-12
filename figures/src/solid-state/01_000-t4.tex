@@ -1,0 +1,54 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  vec/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % Shortest lattice spacing a = 2.8, theta = 72 deg (5-fold rotation)
+  \def\a{2.8}
+  \def\th{72}
+  \pgfmathsetmacro{\dx}{\a*cos(\th)}
+  \pgfmathsetmacro{\dy}{\a*sin(\th)}
+
+  % Coordinates: P = (0,0), Q = (a,0)
+  % Q' = rotate Q around P by +theta = (dx, dy) = (0.865, 2.663)
+  % P' = rotate P around Q by -theta = (a - dx, dy) = (1.935, 2.663)
+  % Vector from Q' to P' has length a(1 - 2 cos 72) = 1.070 < 2.8!
+
+  % Dotted extension of base lattice line
+  \draw[dotted, line width=0.5pt] (-0.6,0) -- (\a+0.6,0);
+
+  % Rotation arcs
+  \draw[dashed, line width=0.5pt, -{Stealth[length=3.5pt]}] (\a,0) arc[start angle=0, end angle=\th, radius=\a];
+  \draw[dashed, line width=0.5pt, -{Stealth[length=3.5pt]}] (0,0) arc[start angle=180, end angle={180-\th}, radius=\a];
+
+  % Segments P->Q', Q->P'
+  \draw[line width=0.55pt] (0,0) -- (\dx,\dy);
+  \draw[line width=0.55pt] (\a,0) -- ({\a-\dx},\dy);
+
+  % Base vector P->Q
+  \draw[vec] (0,0) -- (\a,0) node[midway, below, lbl] {$\boldsymbol{a}$};
+
+  % Short vector Q'->P'
+  \draw[vec] (\dx,\dy) -- ({\a-\dx},\dy) node[midway, above, lbl] {$\boldsymbol{a}'$};
+  \node[lbl] at ({\a/2}, 1.15) {$|\boldsymbol{a}'| < a$};
+
+  % Angle arcs
+  \draw[line width=0.4pt] (0.55,0) arc[start angle=0, end angle=\th, radius=0.55];
+  \node[lbl] at (36:0.78) {$\theta$};
+  \draw[line width=0.4pt] (\a-0.55,0) arc[start angle=180, end angle={180-\th}, radius=0.55];
+  \node[lbl] at ({\a - 0.78*cos(36)}, {0.78*sin(36)}) {$\theta$};
+
+  % Lattice points
+  \fill (0,0) circle[radius=2pt];
+  \node[below left, lbl] at (0,0) {$P$};
+  \fill (\a,0) circle[radius=2pt];
+  \node[below right, lbl] at (\a,0) {$Q$};
+  \fill (\dx,\dy) circle[radius=2pt];
+  \node[above left, lbl] at (\dx,\dy) {$Q'$};
+  \fill ({\a-\dx},\dy) circle[radius=2pt];
+  \node[above right, lbl] at ({\a-\dx},\dy) {$P'$};
+\end{tikzpicture}
+\end{document}

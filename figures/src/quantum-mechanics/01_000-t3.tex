@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Incoming plane wave lines
+  \foreach \x in {0.25, 0.55, 0.85} {
+    \draw[line width=0.55pt, black!55] (\x, 0.45) -- (\x, 2.35);
+  }
+  \draw[->, line width=0.8pt] (0.15, 1.40) -- (1.05, 1.40);
+
+  % Slit barrier at x=1.25 with slits at y=1.80 and y=1.00
+  \draw[line width=1.6pt] (1.25, 0.25) -- (1.25, 0.88);
+  \draw[line width=1.6pt] (1.25, 1.12) -- (1.25, 1.68);
+  \draw[line width=1.6pt] (1.25, 1.92) -- (1.25, 2.55);
+
+  % Circular wavelets from upper and lower slits (clipped before screen)
+  \begin{scope}
+    \clip (1.25, 0.20) rectangle (3.45, 2.60);
+    \foreach \r in {0.45, 0.90, 1.35, 1.80} {
+      \draw[line width=0.45pt, black!45] (1.25, 1.80) ++(-50:\r) arc (-50:50:\r);
+      \draw[line width=0.45pt, black!45] (1.25, 1.00) ++(-50:\r) arc (-50:50:\r);
+    }
+  \end{scope}
+
+  % Screen line at x=3.55
+  \draw[line width=0.7pt] (3.55, 0.20) -- (3.55, 2.65);
+
+  % Classical sum (dashed): |psi_1|^2 + |psi_2|^2
+  \draw[dashed, line width=0.7pt, black!60, smooth, samples=70, domain=0.25:2.55]
+    plot ({3.55 + 0.72*exp(-2.2*(\x-1.40)^2)}, \x);
+
+  % Quantum interference pattern (solid): |psi_1 + psi_2|^2
+  \draw[line width=0.95pt, smooth, samples=90, domain=0.25:2.55]
+    plot ({3.55 + 1.35*exp(-2.2*(\x-1.40)^2)*(cos(deg(5.5*(\x-1.40))))^2}, \x);
+
+  % Clean labels well away from curves
+  \node[right=1pt, font=\footnotesize] at (4.92, 1.40) {$|\psi_1 + \psi_2|^2$};
+  \node[above right=1pt, font=\footnotesize] at (4.05, 2.25) {$|\psi_1|^2 + |\psi_2|^2$};
+  \draw[->, line width=0.45pt, black!60] (4.10, 2.25) -- (3.76, 1.92);
+\end{tikzpicture}
+\end{document}

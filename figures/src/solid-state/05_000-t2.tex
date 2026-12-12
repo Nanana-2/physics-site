@@ -1,0 +1,43 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  vec/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % --- (a) Normal process: k1 + k2 = k3 <= pi/a ---
+  \begin{scope}[shift={(0,1.75)}]
+    \node[left, lbl] at (-2.25, 0.15) {$\mathrm{(a)}$};
+    \def\kp{1.75}
+    \fill[black!10] (-\kp,-0.25) rectangle (\kp,0.55);
+    \draw[axis] (-2.1,0) -- (2.2,0) node[right, lbl] {$k$};
+    \draw[dashed, line width=0.45pt] (-\kp,-0.32) -- (-\kp,0.62) node[above, lbl] {$-\pi/a$};
+    \draw[dashed, line width=0.45pt] (\kp,-0.32) -- (\kp,0.62) node[above, lbl] {$\pi/a$};
+
+    \draw[vec] (0, 0.34) -- (0.72, 0.34) node[midway, above, lbl] {$k_1$};
+    \draw[vec] (0.72, 0.34) -- (1.35, 0.34) node[midway, above, lbl] {$k_2$};
+    \draw[vec] (0, -0.18) -- (1.35, -0.18) node[midway, below, lbl] {$k_3$};
+    \fill (1.35, -0.18) circle[radius=1.6pt];
+  \end{scope}
+
+  % --- (b) Umklapp process: k1 + k2 > pi/a, folded by -G to k3 < 0 ---
+  \begin{scope}[shift={(0,0)}]
+    \node[left, lbl] at (-2.25, 0.15) {$\mathrm{(b)}$};
+    \def\kp{1.75}
+    \fill[black!10] (-\kp,-0.35) rectangle (\kp,0.55);
+    \draw[axis] (-2.1,0) -- (2.55,0) node[right, lbl] {$k$};
+    \draw[dashed, line width=0.45pt] (-\kp,-0.42) -- (-\kp,0.62);
+    \draw[dashed, line width=0.45pt] (\kp,-0.42) -- (\kp,0.62);
+
+    \draw[vec] (0, 0.34) -- (1.15, 0.34) node[midway, above, lbl] {$k_1$};
+    \draw[vec] (1.15, 0.34) -- (2.30, 0.34) node[midway, above, lbl] {$k_2$};
+    \draw[dotted, line width=0.5pt] (2.30, 0.34) -- (2.30, -0.24);
+    % Folding vector -G = -2*kp = -3.50 -> 2.30 - 3.50 = -1.20
+    \draw[vec] (2.30, -0.24) -- (-1.20, -0.24) node[pos=0.45, below, lbl] {$-\boldsymbol{G}$};
+    \fill (-1.20, -0.24) circle[radius=1.7pt];
+    \node[left, lbl] at (-1.24, -0.24) {$k_3$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

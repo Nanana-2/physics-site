@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Incoming flux and target
+  \draw[->, line width=0.95pt] (0.15,1.25) -- (1.55,1.25);
+  \node[above=2pt, font=\scriptsize] at (0.95,1.28) {$\boldsymbol{J}_{\text{in}}$};
+  \fill[black!15] (1.95,1.25) circle (0.30);
+  \draw[line width=0.9pt] (1.95,1.25) circle (0.30);
+
+  % Outgoing spherical scattered wave sphere S
+  \draw[dashed, line width=0.6pt, black!60] (1.95,1.25) circle (1.45);
+  \draw[->, line width=0.8pt] (2.98,2.25) -- (3.30,2.55);
+  \draw[->, line width=0.8pt] (2.98,0.25) -- (3.30,-0.05);
+  \node[above right=0pt, font=\scriptsize] at (3.25,2.35) {$\boldsymbol{J}_{\text{sc}}$};
+
+  % Forward shadow interference cone (theta ~ 0)
+  \fill[black!10] (2.25,1.25) -- (3.42,1.52) -- (3.42,0.98) -- cycle;
+  \draw[->, line width=1.0pt] (2.25,1.25) -- (3.65,1.25);
+  \node[right=2pt, font=\scriptsize] at (3.68,1.52) {$\theta = 0:\; \boldsymbol{J}_{\text{int}}$};
+  \node[right=2pt, font=\scriptsize] at (3.68,1.02) {$\sigma = \frac{4\pi}{k}\operatorname{Im}[f(0)]$};
+\end{tikzpicture}
+\end{document}

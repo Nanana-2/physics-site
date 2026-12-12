@@ -1,0 +1,57 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  ph/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % --- (a) Destructive cancellation: BCC (100), Delta phi = pi ---
+  \begin{scope}[shift={(0,2.35)}]
+    \node[left, lbl] at (-0.15, 0.55) {$\mathrm{(a)}\ (100)$};
+
+    % Planes x=0, x=a/2 (dashed), x=a
+    \draw[line width=0.65pt] (0,1.1) -- (2.9,1.1);
+    \draw[dashed, line width=0.6pt] (0,0.55) -- (2.9,0.55);
+    \draw[line width=0.65pt] (0,0.0) -- (2.9,0.0);
+
+    \foreach \x in {0.45, 1.45, 2.45} {
+      \fill (\x,1.1) circle[radius=1.8pt];
+      \fill (\x,0.0) circle[radius=1.8pt];
+    }
+    \foreach \x in {0.95, 1.95} {
+      \draw[fill=black!25, line width=0.55pt] (\x,0.55) circle[radius=1.8pt];
+    }
+
+    % Phase arrows showing +1 and -1 cancellation
+    \draw[ph] (3.45,0.25) -- (3.45,0.90);
+    \draw[ph] (3.75,0.90) -- (3.75,0.25);
+    \node[right, lbl] at (4.05,0.78) {$\Delta\phi = \pi$};
+    \node[right, lbl] at (4.05,0.32) {$S_{100} = 0$};
+  \end{scope}
+
+  % --- (b) Constructive reinforcement: BCC (110), Delta phi = 2pi ---
+  \begin{scope}[shift={(0,0)}]
+    \node[left, lbl] at (-0.15, 0.55) {$\mathrm{(b)}\ (110)$};
+
+    % Equivalent planes with corner and body-center atoms aligned in phase
+    \draw[line width=0.65pt] (0,1.1) -- (2.9,1.1);
+    \draw[line width=0.65pt] (0,0.32) -- (2.9,0.32);
+
+    \foreach \x in {0.45, 1.45, 2.45} {
+      \fill (\x,1.1) circle[radius=1.8pt];
+      \fill (\x,0.32) circle[radius=1.8pt];
+    }
+    \foreach \x in {0.95, 1.95} {
+      \draw[fill=black!25, line width=0.55pt] (\x,1.1) circle[radius=1.8pt];
+      \draw[fill=black!25, line width=0.55pt] (\x,0.32) circle[radius=1.8pt];
+    }
+
+    % Phase arrows aligned
+    \draw[ph] (3.45,0.25) -- (3.45,0.90);
+    \draw[ph] (3.75,0.25) -- (3.75,0.90);
+    \node[right, lbl] at (4.05,0.78) {$\Delta\phi = 2\pi$};
+    \node[right, lbl] at (4.05,0.32) {$S_{110} = 2f$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

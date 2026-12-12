@@ -1,0 +1,40 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Axes
+  \draw[axis] (0,0) -- (5.8,0) node[right, lbl] {$\omega$};
+  \draw[axis] (0,-0.85) -- (0,2.55) node[above, lbl] {$\varepsilon',\,\varepsilon''$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Dotted baseline y = 0.65 representing value 1
+  \draw[dotted, line width=0.45pt] (0,0.65) -- (5.5,0.65);
+  \node[left, lbl] at (0,0.65) {$1$};
+
+  % Resonance omega_0 at x = 2.6, with gamma/omega_0 = 0.22 (delta_x = 0.286)
+  % Scale: u = x/2.6, eps_0 - 1 = 0.45, gamma_u = 0.22
+  % Peak height of eps'' = 0.45 / 0.22 = 2.05
+  \draw[dashed, line width=0.4pt] (2.6,-0.75) -- (2.6,2.25);
+  \node[below, lbl] at (2.6,-0.82) {$\omega_0$};
+
+  % eps'(x): 0.65 + 0.45*(1 - (x/2.6)^2)/((1 - (x/2.6)^2)^2 + (0.22*x/2.6)^2)
+  \draw[curve, domain=0.0:5.45, samples=140]
+    plot (\x, {0.65 + 0.45*(1 - (\x/2.6)^2)/((1 - (\x/2.6)^2)^2 + (0.22*\x/2.6)^2)});
+  \node[lbl] at (1.35, 1.50) {$\varepsilon'$};
+
+  % eps''(x): 0.45*(0.22*x/2.6)/((1 - (x/2.6)^2)^2 + (0.22*x/2.6)^2)
+  \draw[curve, dashed, domain=0.0:5.45, samples=140]
+    plot (\x, {0.45*(0.22*\x/2.6)/((1 - (\x/2.6)^2)^2 + (0.22*\x/2.6)^2)});
+  \node[lbl] at (3.20, 1.72) {$\varepsilon''$};
+
+  % Clean FWHM indicator gamma (outward inward ticks at half max y = 1.025)
+  \draw[-{Stealth[length=3pt]}, line width=0.5pt] (1.92, 1.02) -- (2.31, 1.02);
+  \draw[-{Stealth[length=3pt]}, line width=0.5pt] (3.30, 1.02) -- (2.89, 1.02);
+  \node[right, lbl] at (3.32, 1.02) {$\gamma$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Scale: u = alpha * a in [0, 3*pi] -> x = u * 0.56 (3*pi*0.56 = 5.278)
+  % P = 4.5, vertical scale 0.48 cm per unit -> +1 at +0.48, -1 at -0.48, f(0)=5.5*0.48=2.64
+  \draw[->, line width=0.4pt] (-0.25,0) -- (5.65,0) node[right] {$\alpha a$};
+  \draw[->, line width=0.4pt] (0,-1.35) -- (0,2.85) node[above] {$f(\alpha a)$};
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+
+  % Band limits y = +0.48 (for +1) and y = -0.48 (for -1)
+  \fill[black!10] (0,-0.48) rectangle (5.35,0.48);
+  \draw[dashed, line width=0.55pt, black!60] (0,0.48) -- (5.35,0.48);
+  \draw[dashed, line width=0.55pt, black!60] (0,-0.48) -- (5.35,-0.48);
+  \node[left=1pt, font=\footnotesize] at (0,0.48) {$+1$};
+  \node[left=1pt, font=\footnotesize] at (0,-0.48) {$-1$};
+
+  % Ticks at pi, 2pi, 3pi (u = pi => x = 1.759, 2pi => 3.519, 3pi => 5.278)
+  \draw[line width=0.4pt] (1.759,-0.06) -- (1.759,0.06);
+  \node[below=1pt, font=\footnotesize] at (1.759,-0.05) {$\pi$};
+  \draw[line width=0.4pt] (3.519,-0.06) -- (3.519,0.06);
+  \node[below=1pt, font=\footnotesize] at (3.519,-0.05) {$2\pi$};
+  \draw[line width=0.4pt] (5.278,-0.06) -- (5.278,0.06);
+  \node[below=1pt, font=\footnotesize] at (5.278,-0.05) {$3\pi$};
+
+  % Curve f(u) = 0.48 * (4.5*sin(u)/u + cos(u))
+  \draw[line width=0.95pt, smooth, samples=120, domain=0.05:5.32]
+    plot (\x, {0.48*(4.5*sin(deg(\x/0.56))/(\x/0.56) + cos(deg(\x/0.56)))});
+
+  % Exact allowed-band intervals for P=4.5: [1.245, 1.759], [2.618, 3.519], [4.132, 5.278]
+  \draw[line width=2.2pt] (1.245,0) -- (1.759,0);
+  \draw[line width=2.2pt] (2.618,0) -- (3.519,0);
+  \draw[line width=2.2pt] (4.132,0) -- (5.278,0);
+\end{tikzpicture}
+\end{document}

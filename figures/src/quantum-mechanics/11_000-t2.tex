@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Hard-sphere s-wave phase shift (delta_0 = -kR)
+  \draw[->, line width=0.4pt] (-0.15,1.05) -- (3.25,1.05) node[right=-1pt, font=\small] {$r$};
+  \draw[->, line width=0.4pt] (0,-0.05) -- (0,2.25) node[above=-1pt, font=\small] {$u_0(r)$};
+
+  % Hard sphere wall [0, R]
+  \fill[black!12] (0,0.10) rectangle (0.75,2.05);
+  \draw[line width=0.8pt] (0.75,0.10) -- (0.75,2.05);
+  \node[below=1pt, font=\scriptsize] at (0.75,1.05) {$R$};
+
+  % Free wave sin(2.4 r) (dashed)
+  \draw[dashed, line width=0.7pt, black!70, smooth, samples=70, domain=0:2.95]
+    plot (\x, {1.05 + 0.78*sin(deg(2.4*\x))});
+
+  % Shifted wave sin(2.4 (r - R)) for r >= R (solid)
+  \draw[line width=1.05pt, smooth, samples=70, domain=0.75:2.95]
+    plot (\x, {1.05 + 0.78*sin(deg(2.4*(\x-0.75)))});
+  \node[above=1pt, font=\scriptsize] at (2.10,1.88) {$\delta_0 = -kR$};
+
+  % Right: Low-energy s-wave limit and scattering length a
+  \draw[->, line width=0.4pt] (3.70,0.45) -- (6.25,0.45) node[right=-1pt, font=\small] {$r$};
+  \draw[->, line width=0.4pt] (3.90,-0.05) -- (3.90,2.25) node[above=-1pt, font=\small] {$u_0(r)$};
+
+  % Asymptotic straight line u_0 ~ r - a in low-k limit: passes (4.70, 0.45) and (6.05, 1.90)
+  \draw[line width=1.05pt] (4.70,0.45) -- (6.05,1.90);
+  \draw[dotted, line width=0.6pt] (4.25,0.00) -- (4.70,0.45);
+  \fill (4.70,0.45) circle (1.3pt);
+  \node[below=1pt, font=\scriptsize] at (4.70,0.45) {$a$};
+  \node[above left=0pt, font=\scriptsize] at (5.85,1.62) {$u_0 \propto r - a$};
+\end{tikzpicture}
+\end{document}

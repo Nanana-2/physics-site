@@ -1,0 +1,38 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.45pt},
+  lbl/.style={font=\small}
+]
+  % Group velocity vg = cos(x * pi/2) and phase velocity vp = sin(x * pi/2) / (x * pi/2)
+  % x in [0, 3.6] corresponds to k in [0, pi/a], y scale = 2.0
+  \def\km{3.6}
+  \def\ym{2.0}
+
+  \draw[axis] (0,0) -- (4.1,0) node[right, lbl] {$k$};
+  \draw[axis] (0,0) -- (0,2.55) node[above, lbl] {$v/(a\sqrt{C/M})$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Zone boundary vertical dashed line
+  \draw[dashed, line width=0.45pt] (\km,0) -- (\km,2.15);
+  \node[below, lbl] at (\km,-0.04) {$\pi/a$};
+
+  % Group velocity (solid)
+  \draw[line width=0.95pt, domain=0:\km, samples=70]
+    plot (\x, {\ym*cos(deg(\x*3.14159265/(2*\km)))});
+  \node[below left, lbl] at (2.25, 1.05) {$v_{\mathrm{g}}$};
+
+  % Phase velocity (dashed)
+  \draw[dashed, line width=0.9pt, domain=0.05:\km, samples=70]
+    plot (\x, {\ym*sin(deg(\x*3.14159265/(2*\km)))/(\x*3.14159265/(2*\km))});
+  \node[above right, lbl] at (1.95, 1.62) {$v_{\mathrm{p}}$};
+
+  % Intercepts and dots
+  \node[left, lbl] at (-0.05,\ym) {$1$};
+  \fill (\km, {2/3.14159265*\ym}) circle[radius=2pt];
+  \node[right, lbl] at (\km+0.06, {2/3.14159265*\ym}) {$2/\pi$};
+  \fill (\km, 0) circle[radius=2pt];
+\end{tikzpicture}
+\end{document}

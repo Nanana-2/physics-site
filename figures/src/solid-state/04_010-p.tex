@@ -1,0 +1,46 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[
+  spring/.style={decorate, decoration={coil, aspect=0.45, segment length=3.5pt, amplitude=3.2pt}, line width=0.55pt},
+  lbl/.style={font=\small}
+]
+  % 5 equilibrium sites at x = 0, 1.35, 2.70, 4.05, 5.40
+  % n-1 at 1.35, n displaced to 2.70 + 0.24 = 2.94, n+1 at 4.05
+  \def\a{1.35}
+  \def\u{0.24}
+
+  % Vertical equilibrium dashed lines (drawn only in lower part + short top stub below labels)
+  \foreach \i in {0,1,2,3,4} {
+    \draw[dashed, line width=0.45pt, black!55] (\i*\a, -0.58) -- (\i*\a, 0.38);
+  }
+
+  % Springs
+  \draw[spring] (0,0) -- (\a,0);
+  \draw[spring] (\a,0) -- ({2*\a+\u},0);
+  \draw[spring] ({2*\a+\u},0) -- (3*\a,0);
+  \draw[spring] (3*\a,0) -- (4*\a,0);
+
+  % Masses (n-1, n displaced, n+1, etc.)
+  \foreach \x in {0, \a, {2*\a+\u}, 3*\a, 4*\a} {
+    \draw[fill=black!12, line width=0.65pt] (\x,0) circle[radius=4.8pt];
+  }
+
+  % Labels cleanly above dashed lines (zero overlap)
+  \node[above, lbl] at (\a, 0.38) {$n-1$};
+  \node[above, lbl] at ({2*\a+\u}, 0.38) {$n$};
+  \node[above, lbl] at (3*\a, 0.38) {$n+1$};
+
+  \node[above, lbl] at (0.5*\a, 0.42) {$M$};
+  \node[above, lbl] at (3.5*\a, 0.42) {$C$};
+
+  % Displacement u_n arrow from equilibrium 2*a to 2*a+u
+  \draw[-{Stealth[length=3.5pt]}, line width=0.7pt] (2*\a, -0.34) -- ({2*\a+\u+0.12}, -0.34)
+    node[right, lbl] {$u_n$};
+
+  % Lattice spacing a between 0 and a
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.5pt] (0,-0.48) -- (\a,-0.48)
+    node[midway, below, lbl] {$a$};
+\end{tikzpicture}
+\end{document}

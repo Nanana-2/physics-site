@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.8,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (1.95,-0.2) -- (1.95,2.75) node[above] {$V(x)$};
+  \node[below left=-1pt, font=\small] at (1.95,0) {$0$};
+
+  % Potential barrier [0, a] -> x in [1.95, 3.55]
+  \fill[black!10] (1.95,0) rectangle (3.55,2.15);
+  \draw[line width=1.05pt] (0.15,0) -- (1.95,0) -- (1.95,2.15) -- (3.55,2.15) -- (3.55,0) -- (5.55,0);
+  \node[below=-1pt, font=\small] at (3.55,0) {$a$};
+  \node[above right=-1pt, font=\small] at (1.95,2.15) {$V_0$};
+
+  % Energy line E < V_0
+  \draw[dashed, line width=0.55pt, black!60] (0.15,1.35) -- (5.55,1.35);
+  \node[left=1pt, font=\small] at (0.15,1.35) {$E$};
+
+  % Wave continuously matched at x=1.95 (value +0.48 above E) and x=3.55
+  \draw[smooth, samples=60, domain=0.20:1.95]
+    plot (\x, {1.35 + 0.48*cos(deg(5.4*(1.95-\x)))});
+  \draw[smooth, samples=40, domain=1.95:3.55]
+    plot (\x, {1.35 + 0.48*exp(-1.15*(\x-1.95))});
+  \draw[smooth, samples=60, domain=3.55:5.45]
+    plot (\x, {1.35 + 0.48*exp(-1.15*1.60)*cos(deg(5.4*(\x-3.55)))});
+
+  % Arrows indicating incident/reflected/transmitted
+  \draw[->, line width=0.7pt] (0.45,2.08) -- (1.20,2.08);
+  \draw[->, line width=0.7pt] (1.20,0.62) -- (0.45,0.62);
+  \draw[->, line width=0.7pt] (4.15,1.88) -- (4.95,1.88);
+\end{tikzpicture}
+\end{document}

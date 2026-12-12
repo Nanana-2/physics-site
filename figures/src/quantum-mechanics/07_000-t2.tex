@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Incoming beam in |+x> state (extended left for label room)
+  \draw[->, line width=1.0pt] (-0.25,1.25) -- (1.45,1.25);
+  \node[above=2pt, font=\scriptsize] at (0.55,1.28) {$\frac{1}{\sqrt{2}}(|+\rangle+|-\rangle)$};
+
+  % Inhomogeneous magnet pole pieces
+  \fill[black!12] (1.65,1.72) -- (3.05,1.72) -- (2.60,1.45) -- (2.10,1.45) -- cycle;
+  \draw[line width=0.8pt] (1.65,1.72) -- (3.05,1.72) -- (2.60,1.45) -- (2.10,1.45) -- cycle;
+  \node[above=1pt, font=\scriptsize] at (2.35,1.72) {$\partial B_z / \partial z > 0$};
+
+  \fill[black!12] (1.65,0.72) -- (3.05,0.72) -- (3.05,0.96) -- (1.65,0.96) -- cycle;
+  \draw[line width=0.8pt] (1.65,0.72) -- (3.05,0.72) -- (3.05,0.96) -- (1.65,0.96) -- cycle;
+
+  % Splitting trajectories after magnet
+  \draw[line width=0.85pt] (1.45,1.25) -- (2.85,1.25);
+  \draw[->, line width=0.95pt, smooth] (2.85,1.25) .. controls (3.60,1.35) and (4.15,1.70) .. (5.00,1.98);
+  \draw[->, line width=0.95pt, smooth] (2.85,1.25) .. controls (3.60,1.15) and (4.15,0.80) .. (5.00,0.52);
+
+  % Detector screen on the right
+  \draw[line width=1.1pt] (5.10,0.20) -- (5.10,2.30);
+  \fill (5.10,2.00) circle (1.6pt);
+  \fill (5.10,0.50) circle (1.6pt);
+
+  \node[right=2pt, font=\scriptsize] at (5.13,2.00) {$|+\rangle\,(P=\tfrac{1}{2})$};
+  \node[right=2pt, font=\scriptsize] at (5.13,0.50) {$|-\rangle\,(P=\tfrac{1}{2})$};
+
+  % z-axis arrow near detector
+  \draw[->, line width=0.4pt] (3.45,0.18) -- (3.45,0.68) node[above=-1pt, font=\scriptsize] {$z$};
+\end{tikzpicture}
+\end{document}

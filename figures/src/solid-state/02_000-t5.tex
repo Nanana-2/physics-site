@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  lbl/.style={font=\small}
+]
+  % Two neutral closed-shell atoms separated by distance r
+  % Left atom: nucleus at (-1.55, 0), shifted electron cloud center at (-1.85, 0)
+  % Right atom: nucleus at (+1.55, 0), induced electron cloud center at (+1.25, 0)
+  % Gap between ellipses is clean: left right-edge = -0.90, right left-edge = +0.30 (1.2 cm gap!)
+
+  % Left electron cloud
+  \fill[black!12] (-1.85,0) ellipse[x radius=0.95, y radius=0.68];
+  \draw[line width=0.7pt] (-1.85,0) ellipse[x radius=0.95, y radius=0.68];
+  \fill (-1.45,0) circle[radius=2.1pt];
+  \node[lbl] at (-2.30,0) {$\delta^-$};
+  \node[lbl] at (-1.18,0) {$\delta^+$};
+
+  % Right electron cloud
+  \fill[black!12] (1.25,0) ellipse[x radius=0.95, y radius=0.68];
+  \draw[line width=0.7pt] (1.25,0) ellipse[x radius=0.95, y radius=0.68];
+  \fill (1.65,0) circle[radius=2.1pt];
+  \node[lbl] at (0.78,0) {$\delta^-$};
+  \node[lbl] at (1.92,0) {$\delta^+$};
+
+  % Dipole moment arrows cleanly BELOW the ellipses (no border overlap)
+  \draw[-{Stealth[length=3.5pt]}, line width=0.65pt] (-2.2,-0.98) -- (-1.35,-0.98)
+    node[midway, below, lbl] {$\boldsymbol{p}_1$};
+  \draw[-{Stealth[length=3.5pt]}, line width=0.65pt] (0.95,-0.98) -- (1.8,-0.98)
+    node[midway, below, lbl] {$\boldsymbol{p}_2$};
+
+  % Clear mutual attraction between delta+ (left) and delta- (right) in the 1.2 cm gap
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.75pt] (-0.82,0) -- (0.22,0)
+    node[midway, above, lbl] {$F$};
+
+  % Distance r between nuclei cleanly above
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.45pt]
+    (-1.45,1.02) -- (1.65,1.02) node[midway, above, lbl] {$r$};
+  \draw[line width=0.35pt, dashed] (-1.45,0.22) -- (-1.45,1.02);
+  \draw[line width=0.35pt, dashed] (1.65,0.22) -- (1.65,1.02);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Parameters: omega_T = 1.0, omega_L = 1.45 (in y = 0.90*omega -> y_T = 0.90, y_L = 1.305)
+  % Light line omega = ck/sqrt(eps_inf) has slope 0.75 in (x, y), static line slope 0.75*(1.0/1.45)=0.517
+  % Shaded Reststrahlen band y in [0.90, 1.305]
+  \fill[black!10] (0, 0.90) rectangle (4.95, 1.305);
+
+  % Axes
+  \draw[axis] (0,0) -- (5.25,0) node[right, lbl] {$k$};
+  \draw[axis] (0,0) -- (0,2.85) node[above, lbl] {$\omega$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Horizontal guides at omega_T and omega_L
+  \draw[dashed, line width=0.45pt] (0,0.90) -- (4.95,0.90);
+  \draw[dashed, line width=0.45pt] (0,1.305) -- (4.95,1.305);
+  \node[left, lbl] at (0,0.90) {$\omega_{\mathrm{T}}$};
+  \node[left, lbl] at (0,1.305) {$\omega_{\mathrm{L}}$};
+
+  % Photon asymptotes: ck/sqrt(eps_inf) and ck/sqrt(eps_r(0))
+  \draw[dotted, line width=0.5pt] (0,0) -- (3.60, 2.70);
+  \draw[dotted, line width=0.5pt] (0,0) -- (2.30, 1.19);
+  \node[lbl] at (3.95, 2.45) {$\dfrac{ck}{\sqrt{\varepsilon_\infty}}$};
+
+  % Exact biquadratic solutions:
+  % u = 0.75*x = ck/sqrt(eps_inf), w_T = 0.90, w_L = 1.305
+  % w_pm^2 = 0.5*(w_L^2 + u^2 +/- sqrt((w_L^2 + u^2)^2 - 4*u^2*w_T^2))
+  \draw[curve, domain=0.0:3.55, samples=80]
+    plot (\x, {sqrt(0.5*(1.305^2 + (0.75*\x)^2 + sqrt((1.305^2 + (0.75*\x)^2)^2 - 4*(0.75*\x)^2*0.90^2)))});
+  \draw[curve, domain=0.0:4.85, samples=80]
+    plot (\x, {sqrt(0.5*(1.305^2 + (0.75*\x)^2 - sqrt((1.305^2 + (0.75*\x)^2)^2 - 4*(0.75*\x)^2*0.90^2)))});
+
+  \node[lbl] at (1.50, 1.72) {$\omega_+$};
+  \node[lbl] at (3.60, 0.62) {$\omega_-$};
+\end{tikzpicture}
+\end{document}

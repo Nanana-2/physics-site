@@ -1,0 +1,62 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  atom0/.style={draw, line width=0.7pt, fill=black, circle, inner sep=0pt, minimum size=8pt},
+  atom1/.style={draw, line width=0.6pt, fill=black!25, circle, inner sep=0pt, minimum size=7pt},
+  atom2/.style={draw, line width=0.6pt, fill=white, circle, inner sep=0pt, minimum size=7pt},
+  edge/.style={line width=0.5pt},
+  back/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % FCC cube side a = 2.6, depth (+1.0, +0.75)
+  \def\L{2.6}
+  \def\dx{1.0}
+  \def\dy{0.75}
+
+  \draw[back] (\dx,\dy) -- (\L+\dx,\dy);
+  \draw[back] (\dx,\dy) -- (\dx,\L+\dy);
+  \draw[back] (0,0) -- (\dx,\dy);
+
+  \draw[edge] (0,0) rectangle (\L,\L);
+  \draw[edge] (0,\L) -- (\dx,\L+\dy) -- (\L+\dx,\L+\dy) -- (\L,\L);
+  \draw[edge] (\L,0) -- (\L+\dx,\dy) -- (\L+\dx,\L+\dy);
+
+  % Nearest-neighbor vectors from (0,0) to face centers:
+  % front (L/2, L/2), bottom (L/2 + dx/2, dy/2), left (dx/2, L/2 + dy/2)
+  \draw[line width=0.75pt] (0,0) -- (\L/2,\L/2) node[midway, below right, lbl] {$R$};
+  \draw[line width=0.75pt] (0,0) -- (\L/2+\dx/2,\dy/2);
+  \draw[line width=0.75pt] (0,0) -- (\dx/2,\L/2+\dy/2);
+
+  % Distance a = sqrt(2) R along bottom edge
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.45pt]
+    (0,-0.38) -- (\L,-0.38) node[midway, below, lbl] {$a = \sqrt{2}R$};
+
+  % Other corner atoms (second-nearest neighbors at distance a along axes)
+  \node[atom2] at (\L,0) {};
+  \node[atom2] at (0,\L) {};
+  \node[atom2] at (\dx,\dy) {};
+  % Remaining corners (small dots for lattice clarity)
+  \fill (\L,\L) circle[radius=1.5pt];
+  \fill (\L+\dx,\dy) circle[radius=1.5pt];
+  \fill (\dx,\L+\dy) circle[radius=1.5pt];
+  \fill (\L+\dx,\L+\dy) circle[radius=1.5pt];
+
+  % First-nearest neighbor face-center atoms in cell
+  \node[atom1] at (\L/2,\L/2) {};
+  \node[atom1] at (\L/2+\dx/2,\dy/2) {};
+  \node[atom1] at (\dx/2,\L/2+\dy/2) {};
+
+  % Reference corner atom at origin (0,0)
+  \node[atom0] at (0,0) {};
+
+  % Legend
+  \node[atom0] at (4.15,2.4) {};
+  \node[right, lbl] at (4.35,2.4) {$O$};
+  \node[atom1] at (4.15,1.75) {};
+  \node[right, lbl] at (4.35,1.75) {$R$};
+  \node[atom2] at (4.15,1.1) {};
+  \node[right, lbl] at (4.35,1.1) {$\sqrt{2}R$};
+\end{tikzpicture}
+\end{document}

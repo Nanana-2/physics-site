@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Infinite potential well [0, L] with n=1,2
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.65,0) node[right=-1pt, font=\small] {$x$};
+  \draw[->, line width=0.4pt] (0.35,-0.15) -- (0.35,2.45) node[above=-1pt, font=\small] {$V(x)$};
+  \draw[line width=1.1pt] (0.35,2.25) -- (0.35,0) -- (2.25,0) -- (2.25,2.25);
+  \fill[black!10] (0.10,0) rectangle (0.35,2.25);
+  \fill[black!10] (2.25,0) rectangle (2.50,2.25);
+  \node[below=-1pt, font=\footnotesize] at (0.35,0) {$0$};
+  \node[below=-1pt, font=\footnotesize] at (2.25,0) {$L$};
+
+  % n=1 baseline and wave
+  \draw[dashed, line width=0.4pt, black!55] (0.35,0.55) -- (2.25,0.55);
+  \draw[smooth, samples=50, domain=0.35:2.25]
+    plot (\x, {0.55 + 0.42*sin(180*(\x-0.35)/1.90)});
+  \node[right=1pt, font=\footnotesize] at (2.26,0.55) {$E_1$};
+
+  % n=2 baseline and wave
+  \draw[dashed, line width=0.4pt, black!55] (0.35,1.50) -- (2.25,1.50);
+  \draw[smooth, samples=60, domain=0.35:2.25]
+    plot (\x, {1.50 + 0.40*sin(deg(2*(\x-0.35)/1.90*pi))});
+  \node[right=1pt, font=\footnotesize] at (2.26,1.50) {$E_2$};
+
+  % Right: Finite potential well [-a, a] showing exponential tail leakage
+  \draw[->, line width=0.4pt] (3.10,0) -- (6.05,0) node[right=-1pt, font=\small] {$x$};
+  \draw[->, line width=0.4pt] (4.55,-0.15) -- (4.55,2.45) node[above=-1pt, font=\small] {$V(x)$};
+  \draw[line width=1.1pt] (3.20,1.75) -- (3.85,1.75) -- (3.85,0) -- (5.25,0) -- (5.25,1.75) -- (5.95,1.75);
+  \node[below=-1pt, font=\footnotesize] at (3.85,0) {$-a$};
+  \node[below=-1pt, font=\footnotesize] at (5.25,0) {$a$};
+  \node[above=-1pt, font=\footnotesize] at (3.48,1.75) {$V_0$};
+
+  % Ground state wave with exponential decay outside [-a, a]
+  \draw[dashed, line width=0.4pt, black!55] (3.20,0.68) -- (5.95,0.68);
+  \draw[smooth, samples=40, domain=3.85:5.25]
+    plot (\x, {0.68 + 0.56*cos(deg(1.38*(\x-4.55)))});
+  \draw[smooth, samples=30, domain=5.25:5.95]
+    plot (\x, {0.68 + 0.56*cos(deg(1.38*0.70))*exp(-2.8*(\x-5.25))});
+  \draw[smooth, samples=30, domain=3.20:3.85]
+    plot (\x, {0.68 + 0.56*cos(deg(1.38*0.70))*exp(-2.8*(3.85-\x))});
+  \node[right=1pt, font=\footnotesize] at (5.95,0.68) {$E_1$};
+\end{tikzpicture}
+\end{document}

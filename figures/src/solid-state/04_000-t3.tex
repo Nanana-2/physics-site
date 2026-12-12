@@ -1,0 +1,29 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  vec/.style={-{Stealth[length=4.5pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % Convex quadrilateral for k = k' + q - G  <=>  k' + (-G) + q = k
+  \coordinate (A)  at (0,0);
+  \coordinate (Kp) at (0.85, 1.80);
+  \coordinate (Gm) at (3.45, 1.80);
+  \coordinate (Kt) at (3.05, 0.65);
+
+  \fill (A)  circle[radius=1.7pt];
+  \fill (Kp) circle[radius=1.7pt];
+  \fill (Gm) circle[radius=1.7pt];
+  \fill (Kt) circle[radius=1.7pt];
+
+  % k' (outgoing, shorter)
+  \draw[vec] (A) -- (Kp) node[midway, left, lbl] {$\boldsymbol{k}'$};
+  % -G (reciprocal lattice shift)
+  \draw[dashed, vec] (Kp) -- (Gm) node[midway, above, lbl] {$-\boldsymbol{G}$};
+  % q (created phonon)
+  \draw[vec] (Gm) -- (Kt) node[midway, right, lbl] {$\boldsymbol{q}$};
+  % k (incoming, longer)
+  \draw[vec] (A) -- (Kt) node[midway, below, lbl] {$\boldsymbol{k}$};
+\end{tikzpicture}
+\end{document}

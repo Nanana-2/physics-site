@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.6,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.2) -- (0,2.75) node[above] {$V(x)$};
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+
+  % Smooth barrier V(x) = 2.15*exp(-0.68*(x-2.75)^2) + 0.12
+  % Forbidden region where V(x) > E = 1.05: (x-2.75)^2 < ln(2.15/0.93)/0.68 = 1.232 -> dx = 1.11 -> x1=1.64, x2=3.86
+  \fill[black!12]
+    plot[domain=1.64:3.86, samples=50] (\x, {0.12 + 2.15*exp(-0.68*(\x-2.75)^2)})
+    -- (3.86,1.05) -- (1.64,1.05) -- cycle;
+
+  % Potential curve
+  \draw[smooth, samples=80, domain=0.35:5.15]
+    plot (\x, {0.12 + 2.15*exp(-0.68*(\x-2.75)^2)});
+
+  % Energy line E = 1.05
+  \draw[dashed, line width=0.6pt] (0,1.05) -- (5.25,1.05);
+  \node[left=1pt, font=\small] at (0,1.05) {$E$};
+
+  % Turning points x1, x2
+  \draw[dashed, line width=0.45pt, black!55] (1.64,0) -- (1.64,1.05);
+  \draw[dashed, line width=0.45pt, black!55] (3.86,0) -- (3.86,1.05);
+  \node[below=-1pt, font=\small] at (1.64,0) {$x_1$};
+  \node[below=-1pt, font=\small] at (3.86,0) {$x_2$};
+
+  % Label forbidden region condition
+  \node[font=\footnotesize] at (2.75,1.42) {$V(x) > E$};
+\end{tikzpicture}
+\end{document}

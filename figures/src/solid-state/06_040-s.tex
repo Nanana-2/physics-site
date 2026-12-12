@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4.5pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  guide/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % X = 1.0 * (t/tau) from 0..5.0, Y = 1.8 * (1 - exp(-X))
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$t/\tau$};
+  \draw[axis] (0,0) -- (0,2.4) node[above, lbl] {$v(t)/v_{\mathrm{d}}$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Asymptote y = 1 (Y = 1.8)
+  \draw[guide] (0,1.8) -- (5.2,1.8);
+  \node[left, lbl] at (0,1.8) {$1$};
+
+  % Initial tangent y = x -> crosses Y=1.8 at X=1.0
+  \draw[guide] (0,0) -- (1.0,1.8) -- (1.0,0);
+  \node[below, lbl] at (1.0,0) {$1$};
+
+  % Curve 1 - exp(-x)
+  \draw[curve, domain=0:5.1, samples=80]
+    plot (\x, {1.8*(1 - exp(-\x))});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4.5pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  guide/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % E0(V) ~ V^(-2/3), scaled: Y = 2.6 / (X/1.6)^(2/3)
+  \draw[axis] (0,0) -- (5.5,0) node[right, lbl] {$V$};
+  \draw[axis] (0,0) -- (0,2.7) node[above, lbl] {$E_0(V)$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  \draw[curve, domain=1.1:5.1, samples=80]
+    plot (\x, {1.4*(2.4/\x)^(2/3)});
+  \node[lbl, right] at (3.2,1.5) {$E_0 \propto V^{-2/3}$};
+
+  % Tangent at X = 2.4, Y = 1.4, slope = -2/3 * (1.4/2.4) = -0.389
+  \draw[guide] (2.4,0) -- (2.4,1.4);
+  \draw[guide] (0,1.4) -- (2.4,1.4);
+  \draw[line width=0.6pt] (1.3,1.828) -- (3.6,0.933);
+  \fill (2.4,1.4) circle[radius=1.6pt];
+
+  \node[below, lbl] at (2.4,0) {$V$};
+  \node[left, lbl] at (0,1.4) {$E_0$};
+  \node[lbl, above right] at (1.5,1.8) {$p = -\dfrac{\partial E_0}{\partial V} > 0$};
+\end{tikzpicture}
+\end{document}

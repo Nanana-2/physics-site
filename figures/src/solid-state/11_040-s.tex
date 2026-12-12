@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Solution figure 11_040-s: Stepwise quantized trapped flux Phi vs Phi_ext (N * h/q)
+  \draw[->, line width=0.45pt] (0,0) -- (4.8,0) node[right, font=\small] {$\Phi_{\mathrm{ext}}/\Phi_0$};
+  \draw[->, line width=0.45pt] (0,0) -- (0,3.2) node[above, font=\small] {$\Phi/\Phi_0$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Diagonal reference Phi = Phi_ext
+  \draw[dashed, black!45, line width=0.55pt] (0,0) -- (3.8, 2.85);
+
+  % Stepwise quantized plateaus N = 0, 1, 2, 3 (X step = 0.95, Y step = 0.7125)
+  \draw[line width=1.15pt] (0, 0) -- (0.475, 0);
+  \draw[line width=1.15pt] (0.475, 0.7125) -- (1.425, 0.7125);
+  \draw[line width=1.15pt] (1.425, 1.425) -- (2.375, 1.425);
+  \draw[line width=1.15pt] (2.375, 2.1375) -- (3.325, 2.1375);
+  \draw[line width=1.15pt] (3.325, 2.85) -- (4.0, 2.85);
+
+  \foreach \vx/\ya/\yb in {0.475/0/0.7125, 1.425/0.7125/1.425, 2.375/1.425/2.1375, 3.325/2.1375/2.85} {
+    \draw[dashed, black!55, line width=0.5pt] (\vx, \ya) -- (\vx, \yb);
+  }
+  \foreach \k in {1,2,3} {
+    \draw[line width=0.45pt] (-0.06, {0.7125*\k}) -- (0.06, {0.7125*\k});
+    \node[left, font=\footnotesize] at (-0.06, {0.7125*\k}) {$\k$};
+    \draw[line width=0.45pt] ({0.95*\k}, -0.06) -- ({0.95*\k}, 0.06);
+    \node[below, font=\footnotesize] at ({0.95*\k}, -0.06) {$\k$};
+  }
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Ladder operators on number states
+  \draw[->, line width=0.4pt] (-0.58,0) -- (-0.58,2.85) node[above=-1pt, font=\small] {$E$};
+  \foreach \n/\y/\lbl in {0/0.45/\frac{1}{2}\hbar\omega, 1/1.15/\frac{3}{2}\hbar\omega, 2/1.85/\frac{5}{2}\hbar\omega, 3/2.55/\frac{7}{2}\hbar\omega} {
+    \draw[line width=0.9pt] (0.05,\y) -- (1.30,\y);
+    \node[left=1pt, font=\scriptsize] at (-0.60,\y) {$\lbl$};
+    \node[above=-1pt, font=\scriptsize] at (0.68,\y) {$|\n\rangle$};
+  }
+
+  % Raising operator a^\dagger
+  \draw[->, line width=0.7pt, bend right=35] (1.38,0.48) to (1.38,1.12);
+  \draw[->, line width=0.7pt, bend right=35] (1.38,1.18) to (1.38,1.82);
+  \node[right=2pt, font=\footnotesize] at (1.54,1.50) {$\hat{a}^\dagger$};
+
+  % Lowering operator a (clear of E axis)
+  \draw[->, line width=0.7pt, bend right=35] (-0.02,1.82) to (-0.02,1.18);
+  \draw[->, line width=0.7pt, bend right=35] (-0.02,1.12) to (-0.02,0.48);
+  \node[left=2pt, font=\footnotesize] at (-0.18,1.50) {$\hat{a}$};
+
+  % Ground state lower bound: a|0> = 0
+  \draw[->, line width=0.7pt, dashed] (0.68,0.42) -- (0.68,0.06);
+  \draw[line width=0.7pt] (0.48,0.06) -- (0.88,0.06);
+  \node[right=1pt, font=\scriptsize] at (0.92,0.10) {$\hat{a}|0\rangle = 0$};
+
+  % Right: Half-harmonic oscillator (x > 0) selecting odd n
+  \draw[->, line width=0.4pt] (3.00,0) -- (6.05,0) node[right=-1pt, font=\small] {$x$};
+  \draw[->, line width=0.4pt] (3.65,-0.18) -- (3.65,2.85) node[above=-1pt, font=\small] {$V(x)$};
+  \fill[black!10] (3.25,0) rectangle (3.65,2.65);
+  \draw[line width=1.1pt] (3.65,2.65) -- (3.65,0);
+  \draw[line width=1.1pt, smooth, samples=60, domain=3.65:5.75]
+    plot (\x, {0.58*(\x-3.65)*(\x-3.65)});
+  \node[below=-1pt, font=\scriptsize] at (3.65,0) {$0$};
+
+  % Excluded even levels (dotted)
+  \draw[dotted, line width=0.5pt, black!45] (3.65,0.45) -- (5.65,0.45);
+  \draw[dotted, line width=0.5pt, black!45] (3.65,1.85) -- (5.65,1.85);
+
+  % Surviving odd levels n=1 (y=1.15) and n=3 (y=2.55)
+  \draw[dashed, line width=0.4pt, black!55] (3.65,1.15) -- (5.65,1.15);
+  \draw[smooth, samples=60, domain=3.65:5.85]
+    plot (\x, {1.15 + 0.72*(\x-3.65)*exp(-0.85*(\x-3.65)*(\x-3.65))});
+  \node[right=1pt, font=\scriptsize] at (5.68,1.15) {$E_1$};
+
+  \draw[dashed, line width=0.4pt, black!55] (3.65,2.55) -- (5.65,2.55);
+  \draw[smooth, samples=70, domain=3.65:5.85]
+    plot (\x, {2.55 + 0.28*(3.0*(\x-3.65)^3 - 3.6*(\x-3.65))*exp(-0.95*(\x-3.65)*(\x-3.65))});
+  \node[right=1pt, font=\scriptsize] at (5.68,2.55) {$E_3$};
+\end{tikzpicture}
+\end{document}

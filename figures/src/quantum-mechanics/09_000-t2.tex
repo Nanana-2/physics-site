@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Displaced harmonic oscillator potential V(y) at y_0
+  \draw[->, line width=0.4pt] (-0.15,0) -- (2.85,0) node[right=-1pt, font=\small] {$y$};
+  \draw[->, line width=0.4pt] (0,-0.15) -- (0,2.45) node[above=-1pt, font=\small] {$E$};
+
+  % Sample bounds 0 and L_y
+  \draw[dotted, line width=0.5pt, black!60] (2.45,0) -- (2.45,2.30);
+  \node[below=-1pt, font=\scriptsize] at (0,0) {$0$};
+  \node[below=-1pt, font=\scriptsize] at (2.45,0) {$L_y$};
+
+  % Displaced parabola centered at y_0 = 1.25
+  \draw[line width=1.05pt, smooth, samples=70, domain=0.25:2.25]
+    plot (\x, {2.05*(\x-1.25)*(\x-1.25)});
+  \draw[dotted, line width=0.5pt, black!65] (1.25,0) -- (1.25,2.05);
+  \node[below=-1pt, font=\scriptsize] at (1.25,0) {$y_0$};
+
+  % Levels n=0, 1, 2
+  \draw[line width=0.8pt] (0.80,0.42) -- (1.70,0.42);
+  \draw[line width=0.8pt] (0.55,1.02) -- (1.95,1.02);
+  \draw[line width=0.8pt] (0.38,1.62) -- (2.12,1.62);
+  \node[right=1pt, font=\scriptsize] at (1.70,0.42) {$E_0$};
+  \node[right=1pt, font=\scriptsize] at (1.95,1.02) {$E_1$};
+  \node[right=1pt, font=\scriptsize] at (2.12,1.62) {$E_2$};
+
+  % Right: Degenerate guiding centers y_0(k) across [0, L_y]
+  \draw[->, line width=0.4pt] (3.40,0) -- (6.20,0) node[right=-1pt, font=\small] {$y$};
+  \draw[->, line width=0.4pt] (3.55,-0.15) -- (3.55,2.45) node[above=-1pt, font=\small] {$E$};
+  \draw[dotted, line width=0.5pt, black!60] (5.90,0) -- (5.90,2.30);
+  \node[below=-1pt, font=\scriptsize] at (3.55,0) {$0$};
+  \node[below=-1pt, font=\scriptsize] at (5.90,0) {$L_y$};
+
+  \foreach \yc in {4.05, 4.50, 4.95, 5.40} {
+    \draw[line width=0.7pt, black!75, smooth, samples=40, domain={\yc-0.34}:{\yc+0.34}]
+      plot (\x, {8.5*(\x-\yc)*(\x-\yc)});
+  }
+  \draw[dashed, line width=0.6pt, black!70] (3.55,0.48) -- (5.90,0.48);
+  \node[font=\scriptsize] at (4.88,1.65) {$E_n = \hbar\omega_c\left(n+\tfrac{1}{2}\right)$};
+  \node[font=\scriptsize] at (4.88,1.22) {$N \approx \Phi/\Phi_0$};
+\end{tikzpicture}
+\end{document}

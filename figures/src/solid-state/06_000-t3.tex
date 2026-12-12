@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\small}
+]
+  % Shifted Fermi sphere (2D cross section in kx-ky)
+  % Equilibrium sphere centered at (0,0) radius 1.55 (dashed)
+  % Shifted sphere centered at (-0.42, 0) radius 1.55 (solid)
+  \def\R{1.55}
+  \def\dk{-0.52}
+
+  % Shade shifted circle minus original circle approximately by filling shifted black!12 and original white, then redraw axes?
+  % Even cleaner: fill shifted disk black!15, fill equilibrium disk white, draw dashed original circle and solid shifted circle!
+  % Wait: the unoccupied crescent on the right also contrasts nicely if we only draw shifted solid & original dashed and shade the occupied excess on left.
+  \begin{scope}
+    \clip (\dk,0) circle[radius=\R];
+    \fill[black!15] (-2.5,-2) rectangle (0.2,2);
+    \fill[white] (0,0) circle[radius=\R];
+  \end{scope}
+
+  \draw[line width=0.6pt, dashed] (0,0) circle[radius=\R];
+  \draw[line width=0.9pt] (\dk,0) circle[radius=\R];
+
+  % Axes
+  \draw[axis] (-2.35,0) -- (2.35,0) node[right, lbl] {$k_x$};
+  \draw[axis] (0,-2.05) -- (0,2.05) node[above, lbl] {$k_y$};
+  \node[below right, lbl] at (0,0) {$O$};
+
+  % Shift arrow delta k
+  \draw[-{Stealth[length=3.5pt]}, line width=0.8pt] (0,0.22) -- (\dk,0.22);
+  \node[above left, lbl] at (-0.06,0.22) {$\delta k_x$};
+
+  % Radius k_F
+  \draw[-{Stealth[length=3.5pt]}, line width=0.45pt] (0,0) -- (52:\R)
+    node[midway, right, lbl] {$k_{\mathrm{F}}$};
+
+  % Electric field arrow above
+  \draw[-{Stealth[length=4.5pt]}, line width=0.8pt] (0.5,1.85) -- (1.85,1.85)
+    node[midway, above, lbl] {$\mathcal{E}$};
+\end{tikzpicture}
+\end{document}

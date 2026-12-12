@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes for Fermi golden rule sinc^2 resonance peak
+  \draw[->, line width=0.4pt] (-2.85,0) -- (2.95,0) node[right=-1pt, font=\small] {$\omega_{fi}$};
+  \draw[->, line width=0.4pt] (0,-0.20) -- (0,2.55) node[above=-1pt, font=\small] {$F(\omega_{fi}, t)$};
+  \node[below=-1pt, font=\scriptsize] at (0,0) {$0$};
+
+  % Shorter time t_1 (wider, lower dashed peak): 0.72 * (sin(2.0 x)/(2.0 x))^2
+  \draw[dashed, line width=0.8pt, smooth, samples=90, domain=-2.50:-0.05]
+    plot (\x, {0.72*(sin(deg(2.0*\x))/(2.0*\x))^2});
+  \draw[dashed, line width=0.8pt, smooth, samples=90, domain=0.05:2.50]
+    plot (\x, {0.72*(sin(deg(2.0*\x))/(2.0*\x))^2});
+  \draw[dashed, line width=0.8pt, smooth, samples=11, domain=-0.05:0.05]
+    plot (\x, {0.72*(1 - (2.0*\x)^2/6)^2});
+  \node[above right=0pt, font=\scriptsize] at (0.55,0.52) {$t_1$};
+
+  % Longer time t_2 > t_1 (taller, narrower solid peak): 2.10 * (sin(4.2 x)/(4.2 x))^2
+  \draw[line width=1.05pt, smooth, samples=100, domain=-2.50:-0.04]
+    plot (\x, {2.10*(sin(deg(4.2*\x))/(4.2*\x))^2});
+  \draw[line width=1.05pt, smooth, samples=100, domain=0.04:2.50]
+    plot (\x, {2.10*(sin(deg(4.2*\x))/(4.2*\x))^2});
+  \draw[line width=1.05pt, smooth, samples=11, domain=-0.04:0.04]
+    plot (\x, {2.10*(1 - (4.2*\x)^2/6)^2});
+  \node[right=2pt, font=\scriptsize] at (0.28,1.82) {$t_2 > t_1$};
+
+  \node[right=2pt, font=\scriptsize] at (0.85,1.25) {$t \to \infty:\; 2\pi t\,\delta(\omega_{fi})$};
+\end{tikzpicture}
+\end{document}

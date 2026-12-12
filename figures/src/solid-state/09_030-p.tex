@@ -1,0 +1,41 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  arr/.style={-{Stealth[length=3.8pt]}, line width=0.8pt},
+  lbl/.style={font=\small}
+]
+  % x-axis at bottom
+  \draw[axis] (0,-0.22) -- (4.7,-0.22) node[right, lbl] {$x$};
+  \node[below, lbl] at (0.55,-0.24) {$O$};
+
+  % Positive ion background slab: [0.55, 3.65] x [0.75, 2.45]
+  \fill[black!10] (0.55, 0.75) rectangle (3.65, 2.45);
+  % Left exposed positive layer [0.55, 1.00]
+  \fill[black!22] (0.55, 0.75) rectangle (1.00, 2.45);
+  \draw[line width=0.75pt] (0.55, 0.75) rectangle (3.65, 2.45);
+
+  % Displaced electron gas: [1.00, 4.10] x [0.68, 2.52]
+  \draw[dashed, line width=0.9pt] (1.00, 0.68) rectangle (4.10, 2.52);
+
+  % Surface charge labels at top of strips
+  \node[lbl] at (0.775, 1.60) {$+$};
+  \node[lbl] at (3.875, 1.60) {$-$};
+  \node[above, lbl] at (0.775, 2.48) {\scriptsize $+en_0 u$};
+  \node[above, lbl] at (3.875, 2.53) {\scriptsize $-en_0 u$};
+
+  % Displacement u arrow clearly above +en_0 u
+  \draw[arr] (0.55, 3.00) -- (1.00, 3.00);
+  \node[above, lbl] at (0.775, 3.02) {$u$};
+
+  % Labels inside overlapping slab
+  \node[lbl] at (2.32, 1.98) {$+en_0,\,-en_0$};
+  \draw[arr] (1.65, 1.25) -- (3.00, 1.25) node[midway, below=1pt, lbl] {$\boldsymbol{\mathcal{E}}$};
+
+  % Slab thickness d below with plenty of clearance above x-axis
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.55pt] (0.55, 0.38) -- (3.65, 0.38)
+    node[midway, below=1pt, lbl] {$d$};
+\end{tikzpicture}
+\end{document}

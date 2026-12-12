@@ -1,0 +1,50 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  band/.style={line width=0.85pt},
+  lvl/.style={dashed, line width=0.65pt},
+  arr/.style={-{Stealth[length=3.5pt]}, line width=0.6pt},
+  lbl/.style={font=\small}
+]
+  % --- (a) n-type: donor level E_D just below E_c ---
+  \begin{scope}[shift={(0,0)}]
+    \node[lbl] at (1.15, -0.45) {$\mathrm{(a)}$};
+    % Conduction & valence regions
+    \fill[black!10] (0,1.80) rectangle (2.3,2.20);
+    \fill[black!10] (0,0.0) rectangle (2.3,0.40);
+    \draw[band] (0,1.80) -- (2.3,1.80) node[right, lbl] {$E_{\mathrm{c}}$};
+    \draw[band] (0,0.40) -- (2.3,0.40) node[right, lbl] {$E_{\mathrm{v}}$};
+
+    % Donor level E_D
+    \draw[lvl] (0.20,1.32) -- (2.10,1.32);
+    \node[left, lbl] at (0.17,1.32) {$E_{\mathrm{D}}$};
+
+    % Electron excitation arrow from E_D to E_c
+    \fill (0.85,1.32) circle[radius=1.8pt];
+    \draw[arr] (0.85,1.36) -- (0.85,1.76);
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.45pt] (1.45,1.32) -- (1.45,1.80)
+      node[midway, right=1pt, lbl] {$E_{\mathrm{d}}$};
+  \end{scope}
+
+  % --- (b) p-type: acceptor level E_A just above E_v ---
+  \begin{scope}[shift={(3.25,0)}]
+    \node[lbl] at (1.15, -0.45) {$\mathrm{(b)}$};
+    \fill[black!10] (0,1.80) rectangle (2.3,2.20);
+    \fill[black!10] (0,0.0) rectangle (2.3,0.40);
+    \draw[band] (0,1.80) -- (2.3,1.80) node[right, lbl] {$E_{\mathrm{c}}$};
+    \draw[band] (0,0.40) -- (2.3,0.40) node[right, lbl] {$E_{\mathrm{v}}$};
+
+    % Acceptor level E_A
+    \draw[lvl] (0.20,0.88) -- (2.10,0.88);
+    \node[left, lbl] at (0.17,0.88) {$E_{\mathrm{A}}$};
+
+    % Electron excitation from E_v to E_A (creating hole in E_v)
+    \draw[fill=white, line width=0.65pt] (0.85,0.40) circle[radius=1.9pt];
+    \draw[arr] (0.85,0.45) -- (0.85,0.84);
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.45pt] (1.45,0.40) -- (1.45,0.88)
+      node[midway, right=1pt, lbl] {$E_{\mathrm{a}}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

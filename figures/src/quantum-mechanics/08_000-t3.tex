@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Hydrogen degenerate energy levels (n=1,2,3)
+  \draw[->, line width=0.4pt] (-0.25,0) -- (-0.25,2.75) node[above=-1pt, font=\small] {$E$};
+  \draw[dashed, line width=0.5pt, black!55] (-0.25,2.45) -- (2.55,2.45);
+  \node[left=1pt, font=\scriptsize] at (-0.25,2.45) {$0$};
+
+  % n=1: 1s
+  \draw[line width=1.0pt] (0.05,0.35) -- (0.75,0.35);
+  \node[left=1pt, font=\scriptsize] at (-0.25,0.35) {$E_1$};
+  \node[below=-1pt, font=\scriptsize] at (0.40,0.33) {$1s$};
+
+  % n=2: 2s, 2p degenerate
+  \draw[line width=1.0pt] (0.05,1.55) -- (0.75,1.55);
+  \draw[line width=1.0pt] (0.95,1.55) -- (1.65,1.55);
+  \node[left=1pt, font=\scriptsize] at (-0.25,1.55) {$E_2$};
+  \node[below=-1pt, font=\scriptsize] at (0.40,1.53) {$2s$};
+  \node[below=-1pt, font=\scriptsize] at (1.30,1.53) {$2p$};
+
+  % n=3: 3s, 3p, 3d degenerate
+  \draw[line width=1.0pt] (0.05,2.10) -- (0.75,2.10);
+  \draw[line width=1.0pt] (0.95,2.10) -- (1.65,2.10);
+  \draw[line width=1.0pt] (1.85,2.10) -- (2.55,2.10);
+  \node[left=1pt, font=\scriptsize] at (-0.25,2.10) {$E_3$};
+  \node[below=-1pt, font=\scriptsize] at (0.40,2.08) {$3s$};
+  \node[below=-1pt, font=\scriptsize] at (1.30,2.08) {$3p$};
+  \node[below=-1pt, font=\scriptsize] at (2.20,2.08) {$3d$};
+
+  % Right: Spin-orbit splitting of 2p (l=1)
+  \draw[line width=1.0pt] (3.20,1.35) -- (4.05,1.35);
+  \node[above=1pt, font=\scriptsize] at (3.62,1.35) {$2p\,(l=1)$};
+
+  \draw[dashed, line width=0.5pt, black!60] (4.05,1.35) -- (4.70,1.80);
+  \draw[dashed, line width=0.5pt, black!60] (4.05,1.35) -- (4.70,0.45);
+
+  \draw[line width=1.0pt] (4.70,1.80) -- (5.55,1.80);
+  \node[right=2pt, font=\scriptsize] at (5.55,1.80) {$j=\tfrac{3}{2}\,(+\tfrac{1}{2}\hbar^2\zeta)$};
+
+  \draw[line width=1.0pt] (4.70,0.45) -- (5.55,0.45);
+  \node[right=2pt, font=\scriptsize] at (5.55,0.45) {$j=\tfrac{1}{2}\,(-\hbar^2\zeta)$};
+
+  \draw[dotted, line width=0.45pt, black!55] (4.05,1.35) -- (5.55,1.35);
+\end{tikzpicture}
+\end{document}

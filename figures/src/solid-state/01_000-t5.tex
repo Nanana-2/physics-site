@@ -1,0 +1,56 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  vec/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  \def\b{1.85}
+
+  % 1st Brillouin Zone shaded
+  \fill[black!12] (-0.5*\b,-0.5*\b) rectangle (0.5*\b,0.5*\b);
+  \draw[line width=0.85pt] (-0.5*\b,-0.5*\b) rectangle (0.5*\b,0.5*\b);
+
+  % Bisector dashed extensions
+  \draw[dashed, line width=0.45pt] (0.5*\b,-1.35) -- (0.5*\b,1.35);
+  \draw[dashed, line width=0.45pt] (-0.5*\b,-1.35) -- (-0.5*\b,1.35);
+  \draw[dashed, line width=0.45pt] (-1.35,0.5*\b) -- (1.35,0.5*\b);
+  \draw[dashed, line width=0.45pt] (-1.35,-0.5*\b) -- (1.35,-0.5*\b);
+
+  % Axes
+  \draw[axis] (-1.65,0) -- (3.05,0) node[right, lbl] {$k_x$};
+  \draw[axis] (0,-1.55) -- (0,2.45) node[above, lbl] {$k_y$};
+
+  % Reciprocal lattice points
+  \foreach \i in {-1,0,1} {
+    \foreach \j in {-1,0,1} {
+      \ifnum\i<2
+        \fill ({\i*\b}, {\j*\b}) circle[radius=1.7pt];
+      \fi
+    }
+  }
+  % Extra point at (1,0) highlighted, plus label Gamma at origin
+  \node[below left, lbl] at (0,0) {$\Gamma$};
+
+  % G vector
+  \draw[vec] (0,0) -- (\b,0) node[midway, below, lbl] {$\boldsymbol{G}$};
+
+  % Outside wavevector k and folded k' = k - G
+  \coordinate (Kout) at (2.40, 0.42);
+  \coordinate (Kin)  at ({2.40-\b}, 0.42);
+
+  \draw[dashed, -{Stealth[length=4pt]}, line width=0.6pt] (0,0) -- (Kout)
+    node[above right, lbl] {$\boldsymbol{k}$};
+  \draw[vec] (0,0) -- (Kin);
+  \node[above, lbl] at (0.50,0.44) {$\boldsymbol{k}'$};
+
+  % Folding shift -G
+  \draw[-{Stealth[length=4pt]}, line width=0.75pt] (Kout) -- (Kin)
+    node[midway, above, lbl] {$-\boldsymbol{G}$};
+
+  \fill (Kout) circle[radius=1.7pt];
+  \fill (Kin) circle[radius=1.7pt];
+\end{tikzpicture}
+\end{document}

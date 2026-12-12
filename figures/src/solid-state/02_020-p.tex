@@ -1,0 +1,77 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  ionp/.style={draw, line width=0.5pt, fill=white, circle, inner sep=0pt, minimum size=6.5pt},
+  ionm/.style={draw, line width=0.5pt, fill=black, circle, inner sep=0pt, minimum size=6.5pt},
+  edge/.style={line width=0.5pt},
+  back/.style={line width=0.4pt, dashed},
+  lbl/.style={font=\small}
+]
+  % 3D isometric-like NaCl conventional cell (side 2R)
+  % Front face: (0,0) to (2.6,2.6), depth offset (+0.95,+0.75)
+  \def\L{2.6}
+  \def\dx{0.95}
+  \def\dy{0.75}
+
+  % Back edges
+  \draw[back] (\dx,\dy) -- (\L+\dx,\dy);
+  \draw[back] (\dx,\dy) -- (\dx,\L+\dy);
+  \draw[back] (0,0) -- (\dx,\dy);
+
+  % Visible outer box edges
+  \draw[edge] (0,0) rectangle (\L,\L);
+  \draw[edge] (0,\L) -- (\dx,\L+\dy) -- (\L+\dx,\L+\dy) -- (\L,\L);
+  \draw[edge] (\L,0) -- (\L+\dx,\dy) -- (\L+\dx,\L+\dy);
+
+  % Light internal grid on front face
+  \draw[line width=0.35pt, black!40] (\L/2,0) -- (\L/2,\L);
+  \draw[line width=0.35pt, black!40] (0,\L/2) -- (\L,\L/2);
+
+  % Back layer (k=2) - reduced set for clarity
+  \node[ionp] at (\dx,\dy) {};
+  \node[ionm] at (\L/2+\dx,\dy) {};
+  \node[ionp] at (\L+\dx,\dy) {};
+  \node[ionm] at (\dx,\L/2+\dy) {};
+  \node[ionp] at (\L/2+\dx,\L/2+\dy) {};
+  \node[ionm] at (\L+\dx,\L/2+\dy) {};
+  \node[ionp] at (\dx,\L+\dy) {};
+  \node[ionm] at (\L/2+\dx,\L+\dy) {};
+  \node[ionp] at (\L+\dx,\L+\dy) {};
+
+  % Middle layer (k=1) corners/edges
+  \node[ionm] at (\dx/2,\dy/2) {};
+  \node[ionp] at (\L/2+\dx/2,\dy/2) {};
+  \node[ionm] at (\L+\dx/2,\dy/2) {};
+  \node[ionp] at (\dx/2,\L/2+\dy/2) {};
+  \node[ionm] at (\L/2+\dx/2,\L/2+\dy/2) {};
+  \node[ionp] at (\L+\dx/2,\L/2+\dy/2) {};
+  \node[ionm] at (\dx/2,\L+\dy/2) {};
+  \node[ionp] at (\L/2+\dx/2,\L+\dy/2) {};
+  \node[ionm] at (\L+\dx/2,\L+\dy/2) {};
+
+  % Front layer (k=0)
+  \node[ionp] at (0,0) {};
+  \node[ionm] at (\L/2,0) {};
+  \node[ionp] at (\L,0) {};
+  \node[ionm] at (0,\L/2) {};
+  \node[ionp] at (\L/2,\L/2) {};
+  \node[ionm] at (\L,\L/2) {};
+  \node[ionp] at (0,\L) {};
+  \node[ionm] at (\L/2,\L) {};
+  \node[ionp] at (\L,\L) {};
+
+  % Dimension labels: R and 2R
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.45pt]
+    (0,-0.32) -- (\L/2,-0.32) node[midway, below, lbl] {$R$};
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.45pt]
+    (0,-0.75) -- (\L,-0.75) node[midway, below, lbl] {$2R$};
+
+  % Legend
+  \node[ionp] at (4.1,2.2) {};
+  \node[right, lbl] at (4.28,2.2) {$+e$};
+  \node[ionm] at (4.1,1.6) {};
+  \node[right, lbl] at (4.28,1.6) {$-e$};
+\end{tikzpicture}
+\end{document}

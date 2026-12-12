@@ -2,8 +2,8 @@
    1. 背景の帯：問題の図と問題文を横一列に並べた帯を何段か重ね，暗くして画面に止めて置く。
       帯は CSS のアニメーションでゆっくり横に流れる。スクロールや操作には反応しない。
    2. 節の組み立て：見出しとその中身を1つの節にまとめる。PC では見出しを左の列，中身を右の列に置く。
-   帯の上（見出し・分野と難易度のカード）はダークモードの配色で表示する。
-   「何のサイト？」から下は無地の面に載せる。この面はライトモードとダークモードの切り替えに従う。 */
+   帯の上にはヒーロー（サイト名と一行の説明）だけを置く。
+   「分野から選ぶ」から下は無地の面に載せる。この面はライトモードとダークモードの切り替えに従う。 */
 (function () {
   var ringEl = document.querySelector("[data-home-ring]");
   if (!ringEl) return;
@@ -22,7 +22,7 @@
     var kids = Array.prototype.slice.call(inner.children), onSheet = false, box = null, kind = "";
     kids.forEach(function (el) {
       if (el.matches("h1")) return;
-      if (el.matches("h2#about")) onSheet = true;
+      if (el.matches("h2#fields, h2#about")) onSheet = true;
       var k = (onSheet && !el.matches(".home-band")) ? "sheet" : "dark";
       if (!box || k !== kind) {
         box = document.createElement("div"); box.className = k === "sheet" ? "home-sheet" : "home-dark"; kind = k;

@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Symmetric double well potential V(x)
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.8,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (2.8,-0.2) -- (2.8,2.9) node[above] {$V(x)$};
+  \node[below left=-1pt, font=\small] at (2.8,0) {$O$};
+
+  % Smooth double well: V(x) = 0.15 + 0.35*((x-2.8)^2 - 1.55)^2
+  \draw[smooth, samples=90, domain=0.75:4.85]
+    plot (\x, {0.15 + 0.35*((\x-2.8)^2 - 1.55)^2});
+
+  % Lower energy level E_+ (even / symmetric)
+  \draw[dashed, line width=0.45pt, black!55] (1.28,0.68) -- (4.32,0.68);
+  \node[left=2pt, font=\footnotesize] at (1.02,0.68) {$E_+$};
+  \draw[smooth, samples=80, domain=1.28:4.32]
+    plot (\x, {0.68 + 0.36*(exp(-3.4*(\x-1.55)^2) + exp(-3.4*(\x-4.05)^2))});
+  \node[right=2pt, font=\footnotesize] at (4.55,0.75) {$\psi_+$};
+
+  % Higher energy level E_- (odd / antisymmetric)
+  \draw[dashed, line width=0.45pt, black!55] (1.10,1.65) -- (4.50,1.65);
+  \node[left=2pt, font=\footnotesize] at (0.88,1.65) {$E_-$};
+  \draw[smooth, samples=80, domain=1.10:4.50]
+    plot (\x, {1.65 + 0.36*(exp(-3.4*(\x-4.05)^2) - exp(-3.4*(\x-1.55)^2))});
+  \node[right=2pt, font=\footnotesize] at (4.72,1.72) {$\psi_-$};
+\end{tikzpicture}
+\end{document}

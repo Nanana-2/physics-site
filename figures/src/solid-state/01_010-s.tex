@@ -1,0 +1,55 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  edge/.style={line width=0.55pt},
+  back/.style={dashed, line width=0.45pt},
+  vec/.style={-{Stealth[length=4pt]}, line width=0.9pt},
+  axis/.style={-{Stealth[length=3.5pt]}, line width=0.4pt},
+  lbl/.style={font=\small}
+]
+  % Oblique projection: ex=(1,0), ey=(0.45,0.36), ez=(0,1), scale L=2.2
+  \def\L{2.2}
+  \def\yx{0.45}
+  \def\yy{0.36}
+
+  % Main BCC cube [0,a]^3
+  \draw[back] (\L*\yx,\L*\yy) -- (\L+\L*\yx,\L*\yy);
+  \draw[back] (\L*\yx,\L*\yy) -- (\L*\yx,\L+\L*\yy);
+  \draw[back] (0,0) -- (\L*\yx,\L*\yy);
+  \draw[edge] (0,0) rectangle (\L,\L);
+  \draw[edge] (0,\L) -- (\L*\yx,\L+\L*\yy) -- (\L+\L*\yx,\L+\L*\yy) -- (\L,\L);
+  \draw[edge] (\L,0) -- (\L+\L*\yx,\L*\yy) -- (\L+\L*\yx,\L+\L*\yy);
+
+  % Axes
+  \draw[axis] (\L,0) -- (\L+0.55,0) node[right, lbl] {$x$};
+  \draw[axis] (\L*\yx,\L*\yy) -- (\L*\yx+0.42,\L*\yy+0.34) node[right, lbl] {$y$};
+  \draw[axis] (0,\L) -- (0,\L+0.5) node[above, lbl] {$z$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Body center coordinates of adjacent cubes from origin O=(0,0,0):
+  % a1 = (a/2)(-1, 1, 1)  -> (-0.5*L + 0.5*L*yx, 0.5*L + 0.5*L*yy)
+  % a2 = (a/2)(1, -1, 1)  -> ( 0.5*L - 0.5*L*yx, 0.5*L - 0.5*L*yy)
+  % a3 = (a/2)(1, 1, -1)  -> ( 0.5*L + 0.5*L*yx,-0.5*L + 0.5*L*yy)
+  \coordinate (A1) at ({-0.5*\L + 0.5*\L*\yx}, {0.5*\L + 0.5*\L*\yy});
+  \coordinate (A2) at ({0.5*\L - 0.5*\L*\yx}, {0.5*\L - 0.5*\L*\yy});
+  \coordinate (A3) at ({0.5*\L + 0.5*\L*\yx}, {-0.5*\L + 0.5*\L*\yy});
+  \coordinate (C0) at ({0.5*\L + 0.5*\L*\yx}, {0.5*\L + 0.5*\L*\yy});
+
+  % Subtle dotted cube reference for C0
+  \fill[black!50] (C0) circle[radius=1.8pt];
+  \draw[dotted, line width=0.4pt] (0,0) -- (C0);
+
+  % Primitive vectors a1, a2, a3
+  \draw[vec] (0,0) -- (A1) node[left, lbl] {$\boldsymbol{a}_1$};
+  \draw[vec] (0,0) -- (A2);
+  \node[above, lbl] at (A2) {$\boldsymbol{a}_2$};
+  \draw[vec] (0,0) -- (A3) node[below right, lbl] {$\boldsymbol{a}_3$};
+
+  \fill (A1) circle[radius=2pt];
+  \fill (A2) circle[radius=2pt];
+  \fill (A3) circle[radius=2pt];
+  \fill (0,0) circle[radius=2pt];
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.05, line width=0.8pt]
+  % Problem figure 11_055-p: Normal (x<0) / Superconductor (x>0) boundary at x=0
+  \fill[black!12] (-1.9, -0.3) rectangle (0, 1.7);
+  \fill[black!4] (0, -0.3) rectangle (2.6, 1.7);
+  \draw[line width=0.9pt] (0, -0.3) -- (0, 1.75);
+
+  \draw[->, line width=0.45pt] (-2.1, 0) -- (2.95, 0) node[right, font=\small] {$x$};
+  \draw[->, line width=0.45pt] (0, -0.3) -- (0, 2.05) node[above, font=\small] {$\psi(x)$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  \draw[dashed, black!55, line width=0.55pt] (0, 1.25) -- (2.6, 1.25);
+  \node[left, font=\footnotesize] at (-0.04, 1.25) {$\psi_0$};
+  \node[font=\footnotesize] at (-0.95, 0.75) {$x<0$};
+  \node[font=\footnotesize] at ( 1.45, 0.45) {$x>0$};
+  \node[above right, font=\footnotesize] at (1.55, 1.32) {$\psi\to\psi_0$};
+  \node[below right, font=\footnotesize] at (0.08, -0.04) {$\psi(0)=0$};
+\end{tikzpicture}
+\end{document}

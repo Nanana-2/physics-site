@@ -1,0 +1,68 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  ray/.style={-{Stealth[length=4pt]}, line width=0.75pt},
+  lbl/.style={font=\small}
+]
+  \def\d{1.5}
+  \def\th{28}
+  \pgfmathsetmacro{\cth}{cos(\th)}
+  \pgfmathsetmacro{\sth}{sin(\th)}
+  \pgfmathsetmacro{\tth}{tan(\th)}
+
+  % Crystal lattice planes
+  \draw[line width=0.55pt] (0.2,0) -- (5.8,0);
+  \draw[line width=0.55pt] (0.2,-\d) -- (5.8,-\d);
+
+  % Lattice sites
+  \foreach \x in {0.8, 1.8, 2.8, 3.8, 4.8} {
+    \fill (\x,0) circle[radius=1.8pt];
+    \fill (\x,-\d) circle[radius=1.8pt];
+  }
+
+  % Reflection points P=(2.8,0), Q=(2.8,-d)
+  \coordinate (P) at (2.8,0);
+  \coordinate (Q) at (2.8,-\d);
+
+  % Feet of perpendiculars from P onto lower incoming and outgoing rays:
+  % A = Q - d sin(th) * (cos(th), -sin(th))
+  % B = Q + d sin(th) * (cos(th),  sin(th))
+  \coordinate (A) at ({2.8 - \d*\sth*\cth}, {-\d + \d*\sth*\sth});
+  \coordinate (B) at ({2.8 + \d*\sth*\cth}, {-\d + \d*\sth*\sth});
+
+  % Top ray: incoming to P, reflected from P
+  \draw[ray] ({2.8 - 2.3*\cth}, {2.3*\sth}) -- (P);
+  \draw[ray] (P) -- ({2.8 + 2.3*\cth}, {2.3*\sth});
+
+  % Bottom ray: incoming to Q, reflected from Q
+  \draw[line width=0.75pt] ({2.8 - 2.3*\cth}, {-\d + 2.3*\sth}) -- (A);
+  \draw[line width=1.15pt] (A) -- (Q) -- (B);
+  \draw[ray] (B) -- ({2.8 + 2.3*\cth}, {-\d + 2.3*\sth});
+
+  % Perpendicular wavefront drops P-A and P-B
+  \draw[dashed, line width=0.5pt] (P) -- (A);
+  \draw[dashed, line width=0.5pt] (P) -- (B);
+
+  % Right-angle marks at A and B (A->Q is -th, A->P is 90-th; B->Q is 180+th, B->P is 90+th)
+  \draw[line width=0.4pt] (A) ++({-\th}:0.14) -- ++({90-\th}:0.14) -- ++({180-\th}:0.14);
+  \draw[line width=0.4pt] (B) ++({180+\th}:0.14) -- ++({90+\th}:0.14) -- ++({\th}:0.14);
+
+  % Angles theta at P and Q
+  \draw[line width=0.4pt] (P) ++(180:0.65) arc[start angle=180, end angle={180-\th}, radius=0.65];
+  \node[lbl] at ({2.8 - 0.85*cos(\th/2)}, {0.85*sin(\th/2)}) {$\theta$};
+  \draw[line width=0.4pt] (Q) ++(180:0.65) arc[start angle=180, end angle={180-\th}, radius=0.65];
+  \node[lbl] at ({2.8 - 0.85*cos(\th/2)}, {-\d + 0.85*sin(\th/2)}) {$\theta$};
+
+  % Path difference labels d sin(theta) cleanly below bottom plane with thin pointers to A-Q and Q-B
+  \draw[-{Stealth[length=3pt]}, line width=0.45pt] (2.15, -\d - 0.36) -- ({2.8 - 0.55*\d*\sth*\cth}, {-\d + 0.35*\d*\sth*\sth});
+  \node[below, lbl] at (2.10, -\d - 0.36) {$d\sin\theta$};
+  \draw[-{Stealth[length=3pt]}, line width=0.45pt] (3.45, -\d - 0.36) -- ({2.8 + 0.55*\d*\sth*\cth}, {-\d + 0.35*\d*\sth*\sth});
+  \node[below, lbl] at (3.50, -\d - 0.36) {$d\sin\theta$};
+
+  % Plane spacing d on right
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.5pt] (5.45,0) -- (5.45,-\d)
+    node[midway, right, lbl] {$d$};
+\end{tikzpicture}
+\end{document}

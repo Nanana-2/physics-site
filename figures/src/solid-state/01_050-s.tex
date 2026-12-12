@@ -1,0 +1,52 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  vec/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % Triangular reciprocal lattice: b1 = R*(sqrt(3)/2, -1/2), b2 = R*(0, 1)
+  \def\R{1.95}
+  \def\rhex{1.1258} % R / sqrt(3)
+
+  % 1st BZ Hexagon shaded (vertices at 0, 60, 120, 180, 240, 300 deg, radius R/sqrt(3))
+  \fill[black!12] (0:\rhex) -- (60:\rhex) -- (120:\rhex) -- (180:\rhex) -- (240:\rhex) -- (300:\rhex) -- cycle;
+
+  % Nearest 6 reciprocal lattice points at 30, 90, 150, 210, 270, 330 deg
+  \foreach \ang in {30,90,150,210,270,330} {
+    \fill (\ang:\R) circle[radius=1.8pt];
+  }
+
+  % Extended perpendicular bisectors (dashed, compact extensions past vertices)
+  \draw[dashed, line width=0.45pt] (-1.35, 0.5*\R) -- (1.35, 0.5*\R);
+  \draw[dashed, line width=0.45pt] (-1.35,-0.5*\R) -- (1.35,-0.5*\R);
+  \foreach \ang in {30,150,210,330} {
+    \pgfmathsetmacro{\am}{\ang - 30}
+    \pgfmathsetmacro{\ap}{\ang + 30}
+    \draw[dashed, line width=0.45pt]
+      ({\rhex*cos(\am) - 0.35*sin(\ang)}, {\rhex*sin(\am) + 0.35*cos(\ang)}) --
+      ({\rhex*cos(\ap) + 0.35*sin(\ang)}, {\rhex*sin(\ap) - 0.35*cos(\ang)});
+  }
+
+  % Crisp BZ boundary
+  \draw[line width=0.9pt] (0:\rhex) -- (60:\rhex) -- (120:\rhex) -- (180:\rhex) -- (240:\rhex) -- (300:\rhex) -- cycle;
+
+  % Reciprocal lattice basis vectors b1, b2
+  \draw[vec] (0,0) -- (330:\R) node[below right, lbl] {$\boldsymbol{b}_1$};
+  \draw[vec] (0,0) -- (90:\R) node[above, lbl] {$\boldsymbol{b}_2$};
+
+  % High-symmetry points:
+  % Gamma at origin
+  \fill (0,0) circle[radius=2pt];
+  \node[below left, lbl] at (-0.03,-0.03) {$\Gamma$};
+
+  % M at edge midpoint (150 deg edge midpoint, radius R/2)
+  \fill (150:{0.5*\R}) circle[radius=1.6pt];
+  \node[above left, lbl] at (150:{0.5*\R}) {$\mathrm{M}$};
+
+  % K at vertex (60 deg vertex, radius R/sqrt(3))
+  \fill (60:\rhex) circle[radius=1.6pt];
+  \node[above right, lbl, shift={(2pt,2pt)}] at (60:\rhex) {$\mathrm{K}$};
+\end{tikzpicture}
+\end{document}
