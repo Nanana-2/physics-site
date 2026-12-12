@@ -717,6 +717,23 @@ MATH_SUBJECTS = (
     ("12special_functions", "特殊関数・変分法", "bezier-curve", "ガンマ関数・直交多項式・ベッセル関数と変分法"),
     ("13probability_statistics", "確率・統計", "chart-column", "確率分布・極限定理・統計的推定と確率過程の入口"),
 )
+# トップの分野のタイルに載せる代表の問題の図（docs/assets/figures/ からのパス，-light.svg / -dark.svg を付ける前）
+HOME_FIGS = {
+    "01mechanics": "mechanics/05_020-p",
+    "02electromagnetism": "electromagnetism/07_000-t2",
+    "03thermodynamics": "thermodynamics/03_050-p",
+    "04quantum_mechanics": "quantum-mechanics/04_000-t1",
+    "05statistical_mechanics": "statistical-mechanics/06_030-s",
+    "06solid_state": "solid-state/01_020-p",
+    "14calculus": "calculus/04_040-p",
+    "07linear_algebra": "linear-algebra/04_030-p",
+    "08differential_equations": "differential-equations/03_040-s",
+    "09vector_analysis": "vector-analysis/05_010-p",
+    "10integral_transforms": "integral-transforms/01_030-s",
+    "11complex_analysis": "complex-analysis/04_040-p",
+    "12special_functions": "special-functions/01_040-s",
+    "13probability_statistics": "probability-statistics/02_060-s",
+}
 HOME_LEVELS = (("基本", "定期試験に出てくる程度"), ("標準", "院試のベーシックな問題"), ("発展", "やや発展的なトピック"))
 BRAND_DIR = ICON_DIR.parent / "brands"
 
@@ -737,17 +754,24 @@ def _home_heading(title: str, id_: str = "") -> str:
     return f'<h2{id_attr} class="home-head">{title}</h2>'
 
 
-def _subject_tiles(subjects, counts, prefix: str = "") -> str:
-    """分野のタイル（名前・問題数・難易度の割合のバー・説明）。トップと物理数学の一覧で使う。"""
+def _subject_tiles(subjects, counts, prefix: str = "", figs: bool = False) -> str:
+    """分野のタイル（名前・問題数・難易度の割合のバー・説明）。トップと物理数学の一覧で使う。
+    figs=True（トップ）では，名前の上に代表の問題の図を置く。説明は CSS で隠す。"""
     out = ""
     for slug, name, _icon_name, desc in subjects:
+        fig = HOME_FIGS.get(slug) if figs else None
+        thumb = (
+            f'<span class="home-tile__fig">'
+            f'<img class="home-tile__img home-tile__img--light" src="{prefix}assets/figures/{fig}-light.svg" alt="" loading="lazy">'
+            f'<img class="home-tile__img home-tile__img--dark" src="{prefix}assets/figures/{fig}-dark.svg" alt="" loading="lazy"></span>'
+        ) if fig else ""
         c = counts[slug]
         bar = "".join(
             f'<span class="home-bar__seg home-bar__seg--{i}" style="flex:{c[k]}" title="{k} {c[k]}問"></span>'
             for i, k in enumerate(LEVELS, 1)
         )
         out += (
-            f'<a class="home-tile" href="{prefix}{slug}/">'
+            f'<a class="home-tile{" home-tile--fig" if fig else ""}" href="{prefix}{slug}/">{thumb}'
             f'<span class="home-tile__body"><span class="home-tile__name">{name}<span class="home-tile__count">{sum(c.values())}問</span></span>'
             f'<span class="home-bar">{bar}</span><span class="home-tile__desc">{desc}</span></span></a>'
         )
@@ -782,8 +806,8 @@ def _home(html: str, page, config) -> str:
     for m in re.finditer(r'<h2 id="[^"]+">(.*?)</h2>(.*?)(?=<h2 |\Z)', html, re.DOTALL):
         sections[re.sub(r"<[^>]+>", "", m.group(1)).strip()] = m.group(2)
 
-    tiles = _subject_tiles(HOME_SUBJECTS, counts)
-    math_tiles = _subject_tiles(math_subjects, counts)
+    tiles = _subject_tiles(HOME_SUBJECTS, counts, figs=True)
+    math_tiles = _subject_tiles(math_subjects, counts, figs=True)
     legend = _level_legend()
 
     levels = ""
@@ -824,7 +848,7 @@ def _home(html: str, page, config) -> str:
     return (
         _home_heading("分野から選ぶ", "fields")
         + f'<h3 class="home-subhead">物理</h3><div class="home-tiles">{tiles}</div>'
-        + (f'<h3 class="home-subhead">物理数学</h3><div class="home-tiles">{math_tiles}</div>' if math_tiles else "")
+        + (f'<h3 class="home-subhead">物理数学</h3><div class="home-tiles home-tiles--4">{math_tiles}</div>' if math_tiles else "")
         + legend
         # 院試過去問の入口：大学ごとのタイル（略称と年度の範囲）
         + (_home_heading("院試に挑戦", "pastexam") + f'<div class="home-tiles">{exam_tiles}</div>' if exam_tiles else "")
