@@ -2423,3 +2423,41 @@ html { scroll-behavior: smooth; }
     grid-template-areas: "name val" "range range";
   }
 }
+
+/* ==========================================
+   トップの分野のタイル：代表の問題の図を灰色の枠に載せ，その下に名前・問題数・難易度の線を置く。
+   枠は角を丸めず，線も引かない。説明文は出さない（物理数学の一覧ページのタイルは今のまま）
+   ========================================== */
+.md-typeset a.home-tile--fig {
+  display: flex; flex-direction: column; gap: 0; padding: 0;
+  background: none; background-image: none; border-radius: 0;
+}
+[data-md-color-scheme="slate"] .md-typeset a.home-tile--fig { background: none; }
+.md-typeset .home-tile__fig {
+  position: relative; display: block; padding-top: 62.5%;
+  background: #f0f0f0; transition: background-color .2s;
+}
+[data-md-color-scheme="slate"] .md-typeset .home-tile__fig { background: rgba(255, 255, 255, .05); }
+.md-typeset a.home-tile--fig:is(:hover, :focus-visible) .home-tile__fig { background: #e6e6e6; }
+[data-md-color-scheme="slate"] .md-typeset a.home-tile--fig:is(:hover, :focus-visible) .home-tile__fig { background: rgba(255, 255, 255, .09); }
+.md-typeset .home-tile__img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
+.md-typeset .home-tile__img--dark { display: none; filter: grayscale(1); }
+[data-md-color-scheme="slate"] .md-typeset .home-tile__img--light { display: none; }
+[data-md-color-scheme="slate"] .md-typeset .home-tile__img--dark { display: block; }
+.md-typeset .home-tile--fig .home-tile__body { padding-top: .55rem; gap: 0; }
+.md-typeset .home-tile--fig .home-tile__count { font-size: inherit; }
+.md-typeset .home-tile--fig .home-tile__desc { display: none; }
+.md-typeset .home-tiles:has(> .home-tile--fig) { gap: 1.4rem 1rem; }
+/* 分野の欄は文章の節より広く使う。PC では物理を3列，物理数学を4列に並べる */
+.md-typeset .home-sheet .home-sec:has(> :is(#fields, #pastexam)) .home-sec__body { max-width: none; }
+@media (min-width: 1100px) {
+  .home-motion .md-typeset .home-sheet .home-tiles:has(> .home-tile--fig) { grid-template-columns: repeat(3, 1fr); }
+  .home-motion .md-typeset .home-sheet .home-tiles--4:has(> .home-tile--fig) { grid-template-columns: repeat(4, 1fr); gap: 1.2rem .8rem; }
+}
+/* スマホでは2列にして，13分野が縦に長く続かないようにする */
+@media (max-width: 600px) {
+  .md-typeset .home-tiles:has(> .home-tile--fig) { grid-template-columns: 1fr 1fr; gap: 1.1rem .7rem; }
+  /* 名前が長い分野（ベクトル解析など）で折り返さないよう，問題数は名前の下に置く */
+  .md-typeset .home-tile--fig .home-tile__name { flex-direction: column; align-items: flex-start; white-space: nowrap; }
+}
+.md-typeset .home-tile__name--keep { word-break: keep-all; }
