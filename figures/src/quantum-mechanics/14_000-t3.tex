@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left panel: Same parity -> odd integrand -> integral = 0 (Forbidden)
+  \node[font=\scriptsize] at (1.55,2.78) {$P_f P_i = +1$};
+  \draw[->] (0.0,1.15) -- (3.1,1.15) node[right=1pt, font=\scriptsize] {$x$};
+  \draw[->] (1.55,0.25) -- (1.55,2.15) node[above=1pt, font=\scriptsize] {$\psi_f^* x \psi_i$};
+
+  % Odd integrand curve
+  \fill[black!12, domain=1.55:2.85, samples=40] (1.55,1.15) -- plot (\x, {1.15 + 0.95*(\x-1.55)*exp(-1.5*(\x-1.55)*(\x-1.55))}) -- (2.85,1.15) -- cycle;
+  \fill[black!12, domain=0.25:1.55, samples=40] (0.25,1.15) -- plot (\x, {1.15 + 0.95*(\x-1.55)*exp(-1.5*(\x-1.55)*(\x-1.55))}) -- (1.55,1.15) -- cycle;
+  \draw[line width=1.0pt, domain=0.25:2.85, samples=70]
+    plot (\x, {1.15 + 0.95*(\x-1.55)*exp(-1.5*(\x-1.55)*(\x-1.55))});
+
+  \node[font=\scriptsize] at (1.55,-0.02) {$M_{fi} = 0$};
+
+  % Right panel: Opposite parity -> even integrand -> nonzero integral (Allowed)
+  \begin{scope}[xshift=3.85cm]
+    \node[font=\scriptsize] at (1.55,2.78) {$P_f P_i = -1$};
+    \draw[->] (0.0,1.15) -- (3.1,1.15) node[right=1pt, font=\scriptsize] {$x$};
+    \draw[->] (1.55,0.25) -- (1.55,2.15) node[above=1pt, font=\scriptsize] {$\psi_f^* x \psi_i$};
+
+    % Even nonnegative integrand curve
+    \fill[black!12, domain=0.25:2.85, samples=60] (0.25,1.15) -- plot (\x, {1.15 + 1.45*(\x-1.55)*(\x-1.55)*exp(-2.1*(\x-1.55)*(\x-1.55))}) -- (2.85,1.15) -- cycle;
+    \draw[line width=1.0pt, domain=0.25:2.85, samples=70]
+      plot (\x, {1.15 + 1.45*(\x-1.55)*(\x-1.55)*exp(-2.1*(\x-1.55)*(\x-1.55))});
+
+    \node[font=\scriptsize] at (1.55,-0.02) {$M_{fi} \neq 0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

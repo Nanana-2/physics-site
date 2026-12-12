@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: C_2v symmetry elements on water-like geometry
+  \draw[->, line width=0.65pt, black!55] (1.6,0.15) -- (1.6,2.85) node[above=1pt, font=\scriptsize] {$z\ (\hat{C}_2)$};
+  \draw[->, line width=0.65pt, black!55] (0.15,0.65) -- (3.05,0.65) node[right=1pt, font=\scriptsize] {$x$};
+  % y-axis perspective
+  \draw[->, line width=0.65pt, black!55] (1.6,0.65) -- (2.35,1.25) node[above right=-1pt, font=\scriptsize] {$y$};
+
+  % Mirror plane sigma_v (xz plane outline)
+  \draw[dashed, line width=0.7pt, black!60] (0.45,0.35) rectangle (2.75,2.45);
+  \node[font=\scriptsize, anchor=north west] at (0.48,2.42) {$\hat{\sigma}_v$};
+
+  % Mirror plane sigma_v' (yz plane tilted parallelogram)
+  \fill[black!8] (1.15,0.28) -- (2.05,1.02) -- (2.05,2.55) -- (1.15,1.81) -- cycle;
+  \draw[line width=0.6pt, black!60] (1.15,0.28) -- (2.05,1.02) -- (2.05,2.55) -- (1.15,1.81) -- cycle;
+  \node[font=\scriptsize, anchor=south] at (2.05,2.55) {$\hat{\sigma}_v'$};
+
+  % Molecule O and two H atoms in xz plane
+  \draw[line width=1.15pt] (1.6,1.65) -- (0.85,1.05);
+  \draw[line width=1.15pt] (1.6,1.65) -- (2.35,1.05);
+  \filldraw[fill=white, draw=black, line width=0.9pt] (1.6,1.65) circle (4.5pt);
+  \fill (0.85,1.05) circle (3.2pt);
+  \fill (2.35,1.05) circle (3.2pt);
+
+  % C2 rotation arc
+  \draw[->, line width=0.8pt] (1.28,2.15) arc (160:380:0.32 and 0.11);
+
+  % Right: composition cycle (x,y,z) -> (-x,-y,z) -> (-x,y,z)
+  \begin{scope}[xshift=3.85cm]
+    \node[draw, rounded corners=2pt, font=\scriptsize, inner sep=3.5pt] (r0) at (1.35,2.20) {$(x, y, z)$};
+    \node[draw, rounded corners=2pt, font=\scriptsize, inner sep=3.5pt] (r1) at (0.45,0.65) {$(-x, -y, z)$};
+    \node[draw, rounded corners=2pt, font=\scriptsize, inner sep=3.5pt] (r2) at (2.35,0.65) {$(-x, y, z)$};
+
+    \draw[->, line width=0.85pt] (r0) -- (r1) node[midway, left=2pt, font=\scriptsize] {$\hat{C}_2$};
+    \draw[->, line width=0.85pt] (r1) -- (r2) node[midway, below=2pt, font=\scriptsize] {$\hat{\sigma}_v$};
+    \draw[->, line width=0.85pt, dashed] (r0) -- (r2) node[midway, right=2pt, font=\scriptsize] {$\hat{\sigma}_v' = \hat{\sigma}_v\hat{C}_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
