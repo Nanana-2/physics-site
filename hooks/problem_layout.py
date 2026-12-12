@@ -844,14 +844,16 @@ def _home(html: str, page, config) -> str:
             f'<details class="home-news__more"><summary>以前の更新</summary><ul>{"".join(entries[1:])}</ul></details>'
         )
     exam_root = docs / "pastexam"
-    exam_tiles = _exam_tiles(exam_root, "pastexam/", short=True) if exam_root.is_dir() else ""
+    # 院試過去問の入口：正式な名前（東京大学大学院理学系研究科物理学専攻）で，大学が1つのうちは欄の幅いっぱいに置く
+    exam_tiles = _exam_tiles(exam_root, "pastexam/") if exam_root.is_dir() else ""
+    exam_single = " home-tiles--single" if exam_tiles.count('class="home-tile"') == 1 else ""
     return (
         _home_heading("分野から選ぶ", "fields")
         + f'<h3 class="home-subhead">物理</h3><div class="home-tiles">{tiles}</div>'
         + (f'<h3 class="home-subhead">物理数学</h3><div class="home-tiles home-tiles--4">{math_tiles}</div>' if math_tiles else "")
         + legend
         # 院試過去問の入口：大学ごとのタイル（略称と年度の範囲）
-        + (_home_heading("院試に挑戦", "pastexam") + f'<div class="home-tiles">{exam_tiles}</div>' if exam_tiles else "")
+        + (_home_heading("院試に挑戦", "pastexam") + f'<div class="home-tiles{exam_single}">{exam_tiles}</div>' if exam_tiles else "")
         + _home_heading("何のサイト？", "about")
         + sections.get("何のサイト？", "")
         # 背景の帯をもう一度見せる欄：問題を探す・問題用紙をつくる・参考文献一覧への入口（「何のサイト？」を読んだ人がそのまま次へ進めるよう，すぐ後に置く）

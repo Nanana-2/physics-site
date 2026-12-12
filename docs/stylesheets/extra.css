@@ -2449,7 +2449,7 @@ html { scroll-behavior: smooth; }
 .md-typeset .home-tile--fig .home-tile__desc { display: none; }
 .md-typeset .home-tiles:has(> .home-tile--fig) { gap: 1.4rem 1rem; }
 /* 分野の欄は文章の節より広く使う。PC では物理を3列，物理数学を4列に並べる */
-.md-typeset .home-sheet .home-sec:has(> #fields) .home-sec__body { max-width: none; }
+.md-typeset .home-sheet .home-sec:has(> :is(#fields, #pastexam)) .home-sec__body { max-width: none; }
 @media (min-width: 1100px) {
   .home-motion .md-typeset .home-sheet .home-tiles:has(> .home-tile--fig) { grid-template-columns: repeat(3, 1fr); }
   .home-motion .md-typeset .home-sheet .home-tiles--4:has(> .home-tile--fig) { grid-template-columns: repeat(4, 1fr); gap: 1.2rem .8rem; }
