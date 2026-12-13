@@ -2483,3 +2483,6 @@ html { scroll-behavior: smooth; }
 .md-typeset table:not([class]) { --tb-rule: #1f1f1f; border-top: 2px solid var(--tb-rule); border-bottom: 2px solid var(--tb-rule); }
 .md-typeset table:not([class]) thead th { border-bottom: 1px solid var(--tb-rule); }
 [data-md-color-scheme="slate"] .md-typeset table:not([class]) { --tb-rule: #bdbdbd; }
+/* 表は本文の幅の中央に置く（幅からはみ出すときは今までどおり横に動かせる） */
+.md-typeset .md-typeset__scrollwrap { text-align: center; }
+.md-typeset .md-typeset__table { text-align: left; }
