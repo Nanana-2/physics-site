@@ -163,7 +163,7 @@ PDF 原稿（`private/pdf-books/`），これまでの図の TikZ ソース（`o
 
 ### 作る手順
 1. 本文を書く（Antigravity などで作ってよい）。題名と分野の `index.md` のリンクは，あとの点検で直すので仮でよい。
-2. `python3 tools/checks/textbook_check.py --fix docs/<分野>` を流す。題名を `<章名>の基本事項` にし，`index.md` の章のリストの先頭にリンクを置く。ほかに直すところ（リンク切れ，図のファイルがない，「この節の問題」に出てこない章の問題，まとめ箱の見出しの数式，`<` の空白など）は一覧で出る。この点検は PR のたびに GitHub Actions でも流れる。
+2. `python3 tools/checks/textbook_check.py --fix docs/<分野>` を流す。題名を `<章名>の基本事項` にし，`index.md` の章のリストの先頭にリンクを置く。ほかに直すところ（リンク切れ，図のファイルがない，「この節の問題」に出てこない章の問題，まとめ箱の見出しの $ で囲み忘れた数式，`<` の空白など）は一覧で出る。この点検は PR のたびに GitHub Actions でも流れる。
 3. `python3 tools/checks/flag_sentences.py <分野>` で文体を点検する。
 4. `python3 -m mkdocs build` が通ることを確かめる。見た目はフックとスタイルシートが組むので，Markdown 側で見た目のための class や HTML を足さない。
 
@@ -176,7 +176,7 @@ PDF 原稿（`private/pdf-books/`），これまでの図の TikZ ソース（`o
   2. 前提となる基礎知識：`<section class="related related--prereq" aria-label="前提となる基礎知識" markdown>`（物理数学や前章へのリンク。既存の `.related` を流用）。
   3. 本論の各節（`##`）：解説本文・図・まとめ箱（`.tb-box`）・補足（`.rigor-note`）を置き，**話の流れが切れないまとまりごと**に `<div class="textbook-problems" markdown>` で対応する問題リンクを並べる（2段落ごとに機械的に箱と問題リストを挟んでぶつ切りにしない）。
   4. ページ末尾の発展リンク：`<section class="related" aria-label="発展・関連" markdown>` に総合問題・東大理物過去問・他分野への接続を置く。
-- **まとめ箱（`.tb-box`）**: `<div class="tb-box" data-title="見出し" markdown>…</div>` を使います（`tcolorbox` 相当）。標語的な箇条書き（「〜に限られる」「〜で十分である」など）にせず，**式そのものと最小限の条件・記号の説明**を主役にします。章で本当に要の1〜2個に絞り，毎節機械的に置きません。`data-title` には数式を入れません。
+- **まとめ箱（`.tb-box`）**: `<div class="tb-box" data-title="見出し" markdown>…</div>` を使います（`tcolorbox` 相当）。標語的な箇条書き（「〜に限られる」「〜で十分である」など）にせず，**式そのものと最小限の条件・記号の説明**を主役にします。章で本当に要の1〜2個に絞り，毎節機械的に置きません。`data-title` の数式は点群の名前（`$C_{2v}$`）のような短い記号だけにし，`$` で囲みます。
 - **途中計算の振り分けと数式**:
   - スマホ閲覧が多いため，1行に `=` を複数並べたり2式を `\qquad` で横に並べたりせず，`aligned` で1行1段に組みます。
   - 本筋の短い計算・核となる導出は本文に `aligned` でそのまま置きます。

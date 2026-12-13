@@ -2461,3 +2461,25 @@ html { scroll-behavior: smooth; }
   .md-typeset .home-tile--fig .home-tile__name { flex-direction: column; align-items: flex-start; white-space: nowrap; }
 }
 .md-typeset .home-tile__name--keep { word-break: keep-all; }
+
+/* 表：Material の枠・影を外し，文字を本文と同じ大きさにする。罫は上下の太い罫と見出しの下の罫だけ（教科書の表の形） */
+.md-typeset table:not([class]) {
+  font-size: inherit; border: 0; border-radius: 0; box-shadow: none;
+  background: transparent; border-collapse: collapse;
+}
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  border: 0; padding: .45em 1.1em; min-width: 0; vertical-align: middle;
+}
+.md-typeset table:not([class]) tbody tr:hover,
+.md-typeset table:not([class]) tbody tr:hover td { background-color: transparent; box-shadow: none; }
+.md-typeset table:not([class]) th { font-weight: 400; }
+.md-typeset table:not([class]) td strong { font-weight: inherit; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset table:not([class]) th,
+  .md-typeset table:not([class]) td { padding: .45em .75em; }
+}
+.md-typeset table:not([class]) th { white-space: nowrap; }
+.md-typeset table:not([class]) { --tb-rule: #1f1f1f; border-top: 2px solid var(--tb-rule); border-bottom: 2px solid var(--tb-rule); }
+.md-typeset table:not([class]) thead th { border-bottom: 1px solid var(--tb-rule); }
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) { --tb-rule: #bdbdbd; }

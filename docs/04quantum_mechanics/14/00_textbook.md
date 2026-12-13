@@ -82,7 +82,7 @@ $$
 ![C2v点群の対称要素と合成操作の閉性](../../assets/figures/quantum-mechanics/14_000-t1-dark.svg#only-dark)
 </figure>
 
-<div class="tb-box" data-title="群の公理と C_{2v} 点群の積表" markdown>
+<div class="tb-box" data-title="群の公理と $C_{2v}$ 点群の積表" markdown>
 | | $\hat{E}$ | $\hat{C}_2$ | $\hat{\sigma}_v$ | $\hat{\sigma}_v'$ |
 | :---: | :---: | :---: | :---: | :---: |
 | **$\hat{E}$** | $\hat{E}$ | $\hat{C}_2$ | $\hat{\sigma}_v$ | $\hat{\sigma}_v'$ |
