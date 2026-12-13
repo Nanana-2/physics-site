@@ -2462,20 +2462,6 @@ html { scroll-behavior: smooth; }
 }
 .md-typeset .home-tile__name--keep { word-break: keep-all; }
 
-   問題ページの末尾の参考書（参考文献一覧の本を1冊）：関連と同じ左の見出し，右に表紙と題名。
-   文字は関連のリンクと同じ大きさにそろえ，著者と注記は色だけを薄くする
-   ========================================== */
-.md-typeset .related + .related--book { border-top: 0; margin-top: 0; }
-.md-typeset .ad-book { display: grid; grid-template-columns: 3.4rem 1fr; gap: .9rem; align-items: start; padding: .8rem .9rem 1rem; }
-.md-typeset a.ad-book__cover { display: block; border: none; }
-.md-typeset .ad-book__cover img { display: block; width: 100%; height: auto; box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .18); }
-.md-typeset .ad-book__info { min-width: 0; font-size: var(--fs-78); }
-.md-typeset .ad-book__info p { margin: 0; }
-.md-typeset .ad-book .book-meta { margin: 0 0 .5rem; color: var(--md-default-fg-color--light); }
-.md-typeset .ad-book .book-btn { margin-top: 0; }
-.md-typeset .ad-book .ad-book__note { margin: .5rem 0 0; color: var(--md-default-fg-color--light); }
-@media screen and (max-width: 44.9375em) { .md-typeset .ad-book { grid-template-columns: 2.8rem 1fr; gap: .7rem; padding-right: 0; } }
-=======
 /* 表：Material の枠・影を外し，文字を本文と同じ大きさにする。罫は上下の太い罫と見出しの下の罫だけ（教科書の表の形） */
 .md-typeset table:not([class]) {
   font-size: inherit; border: 0; border-radius: 0; box-shadow: none;
@@ -2501,4 +2487,46 @@ html { scroll-behavior: smooth; }
 .md-typeset .md-typeset__scrollwrap { text-align: center; }
 .md-typeset .md-typeset__table { text-align: left; }
 
-/* ===================================
+/* ==========================================
+   トップの「便利な機能」の入口：ガラスの板をやめ，分野の図の枠と同じ薄い灰色の四角にする。
+   角は丸めず，枠線も引かない。名前の右に → を置く。ダークモードでは暗い灰色の四角にする
+   ========================================== */
+.home-motion .md-typeset .home-dark .home-band a.home-tile {
+  border-radius: 0; border: 0; padding: 1.1rem 1.2rem;
+  background: #f6f6f6; color: #1f1f1f;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.home-motion .md-typeset .home-dark .home-band a.home-tile:is(:hover, :focus-visible) { background: #e6e6e6; }
+.home-motion .md-typeset .home-dark .home-band .home-tile__desc { color: #666; }
+.home-motion .md-typeset .home-band .home-tile__name::after { content: "→"; font-weight: 400; }
+[data-md-color-scheme="slate"].home-motion .md-typeset .home-dark .home-band a.home-tile { background: #303030; color: #fff; }
+[data-md-color-scheme="slate"].home-motion .md-typeset .home-dark .home-band a.home-tile:is(:hover, :focus-visible) { background: #3a3a3a; }
+[data-md-color-scheme="slate"].home-motion .md-typeset .home-dark .home-band .home-tile__desc { color: rgba(255, 255, 255, .72); }
+
+/* 「AIの利用について」と「推奨される使い方」は，灰色の地を画面の端まで敷いて1枚の面にする */
+.md-typeset .home-sec:has(> :is(#ai, #usage)) { position: relative; isolation: isolate; }
+.md-typeset .home-sec:has(> :is(#ai, #usage))::before {
+  content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%);
+  top: -2.25rem; bottom: -2.25rem; background: #f6f6f6; z-index: -1;
+}
+[data-md-color-scheme="slate"] .md-typeset .home-sec:has(> :is(#ai, #usage))::before { background: #262626; }
+.md-typeset .home-sec:has(> #ai) { margin-top: 0; padding-top: 2.5rem; }
+.md-typeset .home-sec:has(> #usage) { padding-bottom: 2.5rem; }
+.home-motion .home-sheet:has(#ai) { padding-top: 0; }
+.md-typeset .home-sec:has(> #usage) a.page-links__button { background-color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset .home-sec:has(> #usage) a.page-links__button { background-color: rgba(255, 255, 255, .06); }
+
+/* ==========================================
+   問題ページの末尾の参考書（参考文献一覧の本を1冊）：関連と同じ左の見出し，右に表紙と題名。
+   文字は関連のリンクと同じ大きさにそろえ，著者と注記は色だけを薄くする
+   ========================================== */
+.md-typeset .related + .related--book { border-top: 0; margin-top: 0; }
+.md-typeset .ad-book { display: grid; grid-template-columns: 3.4rem 1fr; gap: .9rem; align-items: start; padding: .8rem .9rem 1rem; }
+.md-typeset a.ad-book__cover { display: block; border: none; }
+.md-typeset .ad-book__cover img { display: block; width: 100%; height: auto; box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .18); }
+.md-typeset .ad-book__info { min-width: 0; font-size: var(--fs-78); }
+.md-typeset .ad-book__info p { margin: 0; }
+.md-typeset .ad-book .book-meta { margin: 0 0 .5rem; color: var(--md-default-fg-color--light); }
+.md-typeset .ad-book .book-btn { margin-top: 0; }
+.md-typeset .ad-book .ad-book__note { margin: .5rem 0 0; color: var(--md-default-fg-color--light); }
+@media screen and (max-width: 44.9375em) { .md-typeset .ad-book { grid-template-columns: 2.8rem 1fr; gap: .7rem; padding-right: 0; } }
