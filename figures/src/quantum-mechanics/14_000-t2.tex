@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Energy axis
+  \draw[->] (0.0,0.0) -- (0.0,2.8) node[above=1pt, font=\scriptsize] {$E$};
+
+  % Spherical SO(3) l=2 level (5-fold degenerate)
+  \node[font=\scriptsize] at (1.25,2.60) {$SO(3)$};
+  \draw[line width=1.15pt] (0.55,1.45) -- (1.95,1.45);
+  \node[font=\scriptsize, above=2pt] at (1.25,1.45) {$d\ (l=2)$};
+  \node[font=\scriptsize, below=2pt] at (1.25,1.45) {$D^{(2)}\ (d=5)$};
+
+  % Branching lines to O crystal field levels
+  \draw[dashed, line width=0.65pt, black!60] (1.95,1.45) -- (3.35,2.05);
+  \draw[dashed, line width=0.65pt, black!60] (1.95,1.45) -- (3.35,0.85);
+
+  % Cubic point group O levels: E (d=2) and T_2 (d=3)
+  \node[font=\scriptsize] at (4.15,2.60) {Group $O$};
+  % E level (2 lines)
+  \draw[line width=1.15pt] (3.35,2.05) -- (4.95,2.05);
+  \node[right=3pt, font=\scriptsize] at (4.95,2.05) {$E\ (d=2)$};
+  \node[below=1pt, font=\scriptsize, black!75] at (4.15,2.05) {$d_{z^2},\,d_{x^2-y^2}$};
+
+  % T_2 level (3-fold)
+  \draw[line width=1.15pt] (3.35,0.85) -- (4.95,0.85);
+  \node[right=3pt, font=\scriptsize] at (4.95,0.85) {$T_2\ (d=3)$};
+  \node[below=1pt, font=\scriptsize, black!75] at (4.15,0.85) {$d_{xy},\,d_{yz},\,d_{zx}$};
+\end{tikzpicture}
+\end{document}
