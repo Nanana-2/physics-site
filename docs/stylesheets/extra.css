@@ -2486,3 +2486,32 @@ html { scroll-behavior: smooth; }
 /* 表は本文の幅の中央に置く（幅からはみ出すときは今までどおり横に動かせる） */
 .md-typeset .md-typeset__scrollwrap { text-align: center; }
 .md-typeset .md-typeset__table { text-align: left; }
+
+/* ==========================================
+   トップの「便利な機能」の入口：ガラスの板をやめ，分野の図の枠と同じ薄い灰色の四角にする。
+   角は丸めず，枠線も引かない。名前の右に → を置く。ダークモードでは暗い灰色の四角にする
+   ========================================== */
+.home-motion .md-typeset .home-dark .home-band a.home-tile {
+  border-radius: 0; border: 0; padding: 1.1rem 1.2rem;
+  background: #f6f6f6; color: #1f1f1f;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.home-motion .md-typeset .home-dark .home-band a.home-tile:is(:hover, :focus-visible) { background: #e6e6e6; }
+.home-motion .md-typeset .home-dark .home-band .home-tile__desc { color: #666; }
+.home-motion .md-typeset .home-band .home-tile__name::after { content: "→"; font-weight: 400; }
+[data-md-color-scheme="slate"].home-motion .md-typeset .home-dark .home-band a.home-tile { background: #303030; color: #fff; }
+[data-md-color-scheme="slate"].home-motion .md-typeset .home-dark .home-band a.home-tile:is(:hover, :focus-visible) { background: #3a3a3a; }
+[data-md-color-scheme="slate"].home-motion .md-typeset .home-dark .home-band .home-tile__desc { color: rgba(255, 255, 255, .72); }
+
+/* 「AIの利用について」と「推奨される使い方」は，灰色の地を画面の端まで敷いて1枚の面にする */
+.md-typeset .home-sec:has(> :is(#ai, #usage)) { position: relative; isolation: isolate; }
+.md-typeset .home-sec:has(> :is(#ai, #usage))::before {
+  content: ""; position: absolute; left: 50%; width: 100vw; transform: translateX(-50%);
+  top: -2.25rem; bottom: -2.25rem; background: #f6f6f6; z-index: -1;
+}
+[data-md-color-scheme="slate"] .md-typeset .home-sec:has(> :is(#ai, #usage))::before { background: #262626; }
+.md-typeset .home-sec:has(> #ai) { margin-top: 0; padding-top: 2.5rem; }
+.md-typeset .home-sec:has(> #usage) { padding-bottom: 2.5rem; }
+.home-motion .home-sheet:has(#ai) { padding-top: 0; }
+.md-typeset .home-sec:has(> #usage) a.page-links__button { background-color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset .home-sec:has(> #usage) a.page-links__button { background-color: rgba(255, 255, 255, .06); }
