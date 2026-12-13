@@ -127,8 +127,11 @@ def check_page(md: Path, fix: bool, widgets: set) -> list:
         t = re.search(r'data-title="([^"]*)"', m.group(1))
         if not t:
             issues.append("まとめ箱に `data-title` がない")
-        elif "$" in t.group(1) or "\\" in t.group(1):
-            issues.append(f"まとめ箱の見出しに数式がある：{t.group(1)}")
+        else:
+            # 見出しの数式は $...$ で囲む（フックが MathJax で組む）。囲み忘れの TeX は生のまま出る
+            outside = re.sub(r"\$[^$]+\$", "", t.group(1))
+            if re.search(r"[\\_^{}$]", outside):
+                issues.append(f"まとめ箱の見出しの数式が $ で囲まれていない：{t.group(1)}")
 
     # 補足の見出し
     for m in re.finditer(r'<aside class="rigor-note"([^>]*)>', text):

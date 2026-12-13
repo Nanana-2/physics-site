@@ -414,7 +414,9 @@ def _textbook(html: str, page, config) -> str:
                 body = src[m.end():i - 6].strip()
                 t = re.search(r'data-title="([^"]+)"', attrs)
                 title = t.group(1) if t else "まとめ"
-                out.append(f'<section class="tb-box"><p class="tb-box__title">{title}</p><div class="tb-box__body">{body}</div></section>')
+                # 見出しの $...$ は本文と同じく MathJax で組む（点群の名前 $C_{2v}$ など）
+                title = re.sub(r'\$([^$]+)\$', r'<span class="arithmatex">\\(\1\\)</span>', title)
+                out.append(f'<section class="tb-box"><p class="tb-box__title"><span>{title}</span></p><div class="tb-box__body">{body}</div></section>')
                 pos = i
             else:
                 out.append(m.group(0))
