@@ -346,13 +346,22 @@ def _related_html(page, config) -> str:
 
 # ---- 参考書：参考文献一覧（docs/books.md）の本を，同じ分野の問題ページの末尾に1冊ずつ出す ----
 # 本の題名・著者・表紙・リンクは books.md のものをそのまま使う。紹介文は出さない。
-# 過去問のページには出さない（収益につながるものを置かない決まり）。
+# 過去問のページには出さない（収益につながるものを置かない決まり）。参考文献一覧に欄がない分野にも出ない。
 BOOK_SECTIONS = {
     "01mechanics": "力学",
     "02electromagnetism": "電磁気学",
     "03thermodynamics": "熱力学",
     "04quantum_mechanics": "量子力学",
     "05statistical_mechanics": "統計力学",
+    "06solid_state": "物性物理学",
+    "14calculus": "微積分",
+    "07linear_algebra": "線形代数",
+    "08differential_equations": "微分方程式",
+    "09vector_analysis": "ベクトル解析",
+    "10integral_transforms": "積分変換",
+    "11complex_analysis": "複素関数",
+    "12special_functions": "特殊関数・変分法",
+    "13probability_statistics": "確率・統計",
 }
 
 

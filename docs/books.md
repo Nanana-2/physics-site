@@ -376,6 +376,47 @@ hero_image: assets/images/tag.jpg
 
 </div>
 
+## 線形代数
+
+<div class="grid cards book-grid book-grid--text-only" markdown>
+
+<div class="book-card">
+  <div class="book-cover">
+    <img src="https://m.media-amazon.com/images/I/61FlBLl-cIL._SL500_.jpg" alt="教科書カバー">
+  </div>
+  <div class="book-info">
+    <h3>線形代数キャンパス・ゼミ 改訂12</h3>
+    <p class="book-meta">馬場敬之 著</p>
+    <p>大学入学時に一番最初に買った参考書。そこそこわかりやすい。院試における線形代数は大体レイリー商や二次形式への変換，対角化，n乗の計算が頻出⋯というかほぼこの分野しか出ないかつこれらの計算はすべてまとまっているので院試対策という観点ではこの１冊で足りると思う。他の参考書の話でも言及しているけどマセマはとにかく「最低限合格点を取りたい」という層に最適化されすぎていて凄いと思う。賛否はあるが個人的には賛成の立場。</p>
+    <a href="https://www.amazon.co.jp/dp/4866153423/ref=nosim?tag=antorast-22" target="_blank" rel="noopener sponsored" class="book-btn">
+      Amazonでみる
+    </a>
+  </div>
+</div>
+
+</div>
+
+
+## 微分方程式
+
+<div class="grid cards book-grid book-grid--text-only" markdown>
+
+<div class="book-card">
+  <div class="book-cover">
+    <img src="https://m.media-amazon.com/images/I/6139lUm3tuL._SL500_.jpg" alt="教科書カバー">
+  </div>
+  <div class="book-info">
+    <h3>常微分方程式キャンパス・ゼミ 改訂11</h3>
+    <p class="book-meta">馬場敬之 著</p>
+    <p>マセマは結構賛否両論ある参考書ですが，こと物理系の数学の試験対策という観点からは非常に良い参考書だと思っている。定期試験＋αくらいの内容が確実にカバーされているので使い勝手が非常に良いです。院試もこれで足りる。</p>
+    <a href="https://www.amazon.co.jp/dp/4866153520/ref=nosim?tag=antorast-22" target="_blank" rel="noopener sponsored" class="book-btn">
+      Amazonでみる
+    </a>
+  </div>
+</div>
+
+</div>
+
 ## その他
 
 <div class="grid cards book-grid book-grid--text-only" markdown>
