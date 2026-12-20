@@ -2535,10 +2535,22 @@ html { scroll-behavior: smooth; }
 .md-typeset .book-pick__card p { margin: 0 0 .5rem; }
 .md-typeset .book-pick__card p.book-pick__title { margin: 0; font-weight: 500; }
 .md-typeset .book-pick__card p.book-meta { margin: 0 0 .7rem; color: var(--md-default-fg-color--light); }
-.md-typeset .book-pick .book-btn { margin-top: .3rem; }
+.md-typeset .book-pick__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+.md-typeset .book-pick .book-btn { margin-top: 0; }
+/* 参考文献一覧へ：Amazonでみると同じ大きさで，地を白にする */
+.md-typeset a.book-pick__more {
+  display: inline-flex; align-items: center; gap: .4em; padding: .35rem .9rem; border: none;
+  background: #fff; color: var(--md-typeset-color); font-size: var(--fs-68); font-weight: 500;
+}
+.md-typeset a.book-pick__more::after { content: "→"; }
+.md-typeset a.book-pick__more:is(:hover, :focus-visible) { background: #e6e6e6; color: var(--md-typeset-color); }
+[data-md-color-scheme="slate"] .md-typeset a.book-pick__more { background: rgba(255, 255, 255, .08); }
+[data-md-color-scheme="slate"] .md-typeset a.book-pick__more:is(:hover, :focus-visible) { background: rgba(255, 255, 255, .14); }
 /* スマホ：表紙の右に題名と著者，紹介文は箱の幅いっぱいに流す */
 @media screen and (max-width: 44.9375em) {
   .md-typeset .book-pick__box { padding: 1rem .9rem 1.1rem; }
   .md-typeset .book-pick__card { grid-template-columns: 4rem 1fr; grid-template-rows: auto auto; grid-template-areas: "cover head" "body body"; column-gap: .9rem; }
   .md-typeset .book-pick__body { margin-top: .9rem; }
+  .md-typeset .book-pick__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  .md-typeset .book-pick__actions > a { justify-content: center; padding: .45rem .3rem; white-space: nowrap; }
 }

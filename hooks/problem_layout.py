@@ -388,6 +388,7 @@ def _book_html(page, config) -> str:
     if not books:
         return ""
     shown = (int(m.group(2).replace("_", "")) // 10) % len(books)
+    books_href = posixpath.relpath("books", page.url.rstrip("/")) + "/"
     cards = []
     for i, (img, title, meta, href, text_ps) in enumerate(books):
         meta_html = f'<p class="book-meta">{meta}</p>' if meta else ""
@@ -397,7 +398,8 @@ def _book_html(page, config) -> str:
             f'<a class="book-pick__cover" href="{href}" target="_blank" rel="noopener sponsored"><img src="{img}" alt="{title}の表紙" loading="lazy"></a>'
             f'<div class="book-pick__head"><p class="book-pick__title">{title}</p>{meta_html}</div>'
             f'<div class="book-pick__body">{body}'
-            f'<a class="book-btn" href="{href}" target="_blank" rel="noopener sponsored">Amazonでみる</a></div></div>'
+            f'<div class="book-pick__actions"><a class="book-btn" href="{href}" target="_blank" rel="noopener sponsored">Amazonでみる</a>'
+            f'<a class="book-pick__more" href="{books_href}">参考文献一覧</a></div></div></div>'
         )
     return (
         '<section class="book-pick" aria-label="参考書紹介">'
