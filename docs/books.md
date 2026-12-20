@@ -376,6 +376,28 @@ hero_image: assets/images/tag.jpg
 
 </div>
 
+## 物性物理学
+
+<div class="grid cards book-grid book-grid--text-only" markdown>
+
+<div class="book-card">
+  <div class="book-cover">
+    <img src="https://m.media-amazon.com/images/I/81Emv2WxbNL._SL500_.jpg" alt="教科書カバー">
+  </div>
+  <div class="book-info">
+    <h3>初歩から学ぶ固体物理学</h3>
+    <p class="book-meta">矢口裕之 著｜KS物理専門書</p>
+    <p>中々わかりやすい教科書が少ない分野ではあるが，個人的に一番オススメしたいのがこれ。ここで扱っている内容の殆どを網羅している。</p>
+    <p>図がいっぱいあるのとレイアウトが見やすい。行間も埋まっているという学生観点とてもありがたい教科書。講義と並行して読んでいた。</p>
+    <a href="https://www.amazon.co.jp/dp/B06XZM46FQ/ref=nosim?tag=antorast-22" target="_blank" rel="noopener sponsored" class="book-btn">
+      Amazonでみる
+    </a>
+  </div>
+</div>
+
+</div>
+
+
 ## 線形代数
 
 <div class="grid cards book-grid book-grid--text-only" markdown>
@@ -387,7 +409,9 @@ hero_image: assets/images/tag.jpg
   <div class="book-info">
     <h3>線形代数キャンパス・ゼミ 改訂12</h3>
     <p class="book-meta">馬場敬之 著</p>
-    <p>大学入学時に一番最初に買った参考書。そこそこわかりやすい。院試における線形代数は大体レイリー商や二次形式への変換，対角化，n乗の計算が頻出⋯というかほぼこの分野しか出ないかつこれらの計算はすべてまとまっているので院試対策という観点ではこの１冊で足りると思う。他の参考書の話でも言及しているけどマセマはとにかく「最低限合格点を取りたい」という層に最適化されすぎていて凄いと思う。賛否はあるが個人的には賛成の立場。</p>
+    <p>大学入学時に一番最初に買った参考書。そこそこわかりやすい。</p>
+    <p>院試における線形代数は大体レイリー商や二次形式への変換，対角化，n乗の計算が頻出⋯というかほぼこの分野しか出ないかつこれらの計算はすべてまとまっているので院試対策という観点ではこの１冊で足りると思う。</p>
+    <p>他の参考書の話でも言及しているけどマセマはとにかく「最低限合格点を取りたい」という層に最適化されすぎていて凄いと思う。賛否はあるが個人的には賛成の立場。</p>
     <a href="https://www.amazon.co.jp/dp/4866153423/ref=nosim?tag=antorast-22" target="_blank" rel="noopener sponsored" class="book-btn">
       Amazonでみる
     </a>
@@ -416,6 +440,29 @@ hero_image: assets/images/tag.jpg
 </div>
 
 </div>
+
+## 複素関数
+
+<div class="grid cards book-grid book-grid--text-only" markdown>
+
+<div class="book-card">
+  <div class="book-cover">
+    <img src="https://m.media-amazon.com/images/I/61cK3uvwSIL._SL500_.jpg" alt="教科書カバー">
+  </div>
+  <div class="book-info">
+    <h3>弱点克服 大学生の複素関数</h3>
+    <p class="book-meta">江川博康 著</p>
+    <p>複素関数の問題集。手を動かして主要な話題を計算できるようになりたい方にオススメ。</p>
+    <p>弱点克服という名前からは苦手な方がこれに取り組むことによって普通くらいのレベルに持っていくことが出来るようなイメージを想起させるが，実態は複素関数についてかなりアドバンストな内容まで扱っておりすべて取り組んだ暁には克服を超えてゴリラになれるような印象を受けた。</p>
+    <p>尚進めておいて気は引けるがすべて解ききる前に挫折したのでゴリラにはなれなかった。無念。（物理系の）院試で基本これに載っていない話題はないと思う。B3のときにお世話になりました。</p>
+    <a href="https://www.amazon.co.jp/dp/4489023340/ref=nosim?tag=antorast-22" target="_blank" rel="noopener sponsored" class="book-btn">
+      Amazonでみる
+    </a>
+  </div>
+</div>
+
+</div>
+
 
 ## その他
 
