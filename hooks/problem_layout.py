@@ -368,40 +368,54 @@ def _book_list(docs: Path) -> dict:
             title = re.search(r"<h3>(.*?)</h3>", card, re.DOTALL)
             meta = re.search(r'<p class="book-meta">(.*?)</p>', card, re.DOTALL)
             link = re.search(r'<a href="([^"]+)"[^>]*class="book-btn"', card)
+            # 紹介文：参考文献一覧の段落をそのまま使う（著者の行は除く）
+            text_ps = re.findall(r"<p>(.*?)</p>", card, re.DOTALL)
             if img and title and link:
                 books.setdefault(name, []).append(
-                    (img.group(1), title.group(1).strip(), meta.group(1).strip() if meta else "", link.group(1))
+                    (img.group(1), title.group(1).strip(), meta.group(1).strip() if meta else "", link.group(1), text_ps)
                 )
     _related_cache["books"] = books
     return books
 
 
 def _book_html(page, config) -> str:
+    """参考文献一覧の同じ分野の本を，紹介文ごと1冊出す。全部の本を書き出しておき，
+    javascripts/book-pick.js が開くたびにランダムに1冊を見せる（JS がないときは問題の番号で決まる1冊）。"""
     m = re.match(r"(\d\d[a-z_]+)/\d\d/(\d\d_\d\d\d)\.md$", page.file.src_uri)
     if not m or m.group(1) not in BOOK_SECTIONS or page.meta.get("type") == "textbook":
         return ""
     books = _book_list(Path(config["docs_dir"])).get(BOOK_SECTIONS[m.group(1)], [])
     if not books:
         return ""
-    # ページごとに決まった1冊（同じページを開き直しても変わらない）。章の中で順に入れ替わる
-    number = int(m.group(2).replace("_", "")) // 10
-    img, title, meta, href = books[number % len(books)]
-    meta_html = f'<p class="book-meta">{meta}</p>' if meta else ""
+    shown = (int(m.group(2).replace("_", "")) // 10) % len(books)
+    cards = []
+    for i, (img, title, meta, href, text_ps) in enumerate(books):
+        meta_html = f'<p class="book-meta">{meta}</p>' if meta else ""
+        body = "".join(f"<p>{t.strip()}</p>" for t in text_ps)
+        cards.append(
+            f'<div class="book-pick__card"{"" if i == shown else " hidden"}>'
+            f'<a class="book-pick__cover" href="{href}" target="_blank" rel="noopener sponsored"><img src="{img}" alt="{title}の表紙" loading="lazy"></a>'
+            f'<div class="book-pick__head"><p class="book-pick__title">{title}</p>{meta_html}</div>'
+            f'<div class="book-pick__body">{body}'
+            f'<a class="book-btn" href="{href}" target="_blank" rel="noopener sponsored">Amazonでみる</a></div></div>'
+        )
     return (
-        '<section class="related related--book" aria-label="参考書">'
-        f'<span class="related__label"><span class="related__icon" aria-hidden="true">{_icon("book-open")}</span>参考書</span>'
-        '<div class="ad-book">'
-        f'<a class="ad-book__cover" href="{href}" target="_blank" rel="noopener sponsored"><img src="{img}" alt="{title}の表紙" loading="lazy"></a>'
-        f'<div class="ad-book__info"><p class="ad-book__title">{title}</p>{meta_html}'
-        f'<a class="book-btn" href="{href}" target="_blank" rel="noopener sponsored">Amazonでみる</a>'
-        '<p class="ad-book__note">Amazon アソシエイトのリンクです。</p></div>'
-        "</div></section>"
+        '<section class="book-pick" aria-label="参考書紹介">'
+        '<p class="tb-prereq__label">参考書紹介（Amazon アソシエイト）</p>'
+        f'<div class="book-pick__box">{"".join(cards)}</div></section>'
     )
 
 
 def on_post_page(output, page, config):
-    # 参考書は関連の下，問題を印刷する・参考文献一覧のボタンの上
-    related = _related_html(page, config) + _book_html(page, config)
+    # 参考書紹介は，問題を印刷する・参考文献一覧のボタンの下（ページの最後）に置く
+    book = _book_html(page, config)
+    if book:
+        nav_at = output.find('<nav class="page-links')
+        end = output.find("</nav>", nav_at) if nav_at >= 0 else -1
+        if end >= 0:
+            end += len("</nav>")
+            output = output[:end] + book + output[end:]
+    related = _related_html(page, config)
     if related:
         # 次の問題とこの章の問題の下（参考文献一覧の上）に置く
         # 過去問のページには参考文献の欄がないので，共有ボタンの上に置く
