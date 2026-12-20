@@ -389,7 +389,7 @@ hero_image: assets/images/tag.jpg
     <p class="book-meta">矢口裕之 著｜KS物理専門書</p>
     <p>中々わかりやすい教科書が少ない分野ではあるが，個人的に一番オススメしたいのがこれ。ここで扱っている内容の殆どを網羅している。</p>
     <p>図がいっぱいあるのとレイアウトが見やすい。行間も埋まっているという学生観点とてもありがたい教科書。講義と並行して読んでいた。</p>
-    <a href="https://www.amazon.co.jp/dp/B06XZM46FQ/ref=nosim?tag=antorast-22" target="_blank" rel="noopener sponsored" class="book-btn">
+    <a href="https://www.amazon.co.jp/dp/4061532944/ref=nosim?tag=antorast-22" target="_blank" rel="noopener sponsored" class="book-btn">
       Amazonでみる
     </a>
   </div>
