@@ -381,13 +381,14 @@ def _book_list(docs: Path) -> dict:
 def _book_html(page, config) -> str:
     """参考文献一覧の同じ分野の本を，紹介文ごと1冊出す。全部の本を書き出しておき，
     javascripts/book-pick.js が開くたびにランダムに1冊を見せる（JS がないときは問題の番号で決まる1冊）。"""
-    m = re.match(r"(\d\d[a-z_]+)/\d\d/(\d\d_\d\d\d)\.md$", page.file.src_uri)
+    # 問題ページと，分野の一覧ページ（目次の下）に出す
+    m = re.match(r"(\d\d[a-z_]+)/(?:\d\d/(\d\d_\d\d\d)|index)\.md$", page.file.src_uri)
     if not m or m.group(1) not in BOOK_SECTIONS or page.meta.get("type") == "textbook":
         return ""
     books = _book_list(Path(config["docs_dir"])).get(BOOK_SECTIONS[m.group(1)], [])
     if not books:
         return ""
-    shown = (int(m.group(2).replace("_", "")) // 10) % len(books)
+    shown = (int(m.group(2).replace("_", "")) // 10) % len(books) if m.group(2) else 0
     books_href = posixpath.relpath("books", page.url.rstrip("/")) + "/"
     cards = []
     for i, (img, title, meta, href, text_ps) in enumerate(books):
@@ -403,14 +404,14 @@ def _book_html(page, config) -> str:
         )
     return (
         '<section class="book-pick" aria-label="参考書紹介">'
-        '<p class="tb-prereq__label">参考書紹介（Amazon アソシエイト）</p>'
+        '<p class="tb-prereq__label">参考書紹介（Amazonアソシエイト）</p>'
         f'<div class="book-pick__box">{"".join(cards)}</div></section>'
     )
 
 
 def on_post_page(output, page, config):
     # 参考書紹介は，問題を印刷する・参考文献一覧のボタンの下（ページの最後）に置く
-    book = _book_html(page, config)
+    book = "" if page.file.src_uri.endswith("index.md") else _book_html(page, config)
     if book:
         nav_at = output.find('<nav class="page-links')
         end = output.find("</nav>", nav_at) if nav_at >= 0 else -1
@@ -617,7 +618,9 @@ def _subject_index(html, page, config):
         '<a class="page-links__button page-links__button--books" href="../books/">'
         '<span class="page-links__label">参考文献一覧</span><span class="page-links__arrow" aria-hidden="true">→</span></a></nav>'
     )
-    return html[: grid.start()] + '<div class="toc">' + nav + "".join(sections) + "</div>" + exam + html[grid.end() :]
+    # 参考書紹介（物理5分野だけ）は目次の下，最初の章の上に置く
+    book = _book_html(page, config)
+    return html[: grid.start()] + '<div class="toc">' + nav + book + "".join(sections) + "</div>" + exam + html[grid.end() :]
 
 
 # ---- 過去問の大学のページ：年度ごとに大問を並べる（年度の目次を先に置く）。中身は同じフォルダのページのフロントマターから作る ----

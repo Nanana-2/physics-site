@@ -2554,3 +2554,8 @@ html { scroll-behavior: smooth; }
   .md-typeset .book-pick__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
   .md-typeset .book-pick__actions > a { justify-content: center; padding: .45rem .3rem; white-space: nowrap; }
 }
+/* 分野の一覧ページ：目次の下に置き，PC では章の問題の行と同じ右の列にそろえる */
+.md-typeset .toc > .book-pick { margin: 2.4rem 0 0; }
+@media (min-width: 1100px) { .md-typeset .toc > .book-pick { margin: 3.2rem 0 0 17rem; } }
+/* スマホ：参考書紹介の吹き出しが2行に折れないよう，字間と左右の余白だけを詰める */
+@media screen and (max-width: 44.9375em) { .md-typeset .book-pick > p.tb-prereq__label { padding-left: .6rem; padding-right: .6rem; letter-spacing: 0; white-space: nowrap; } }
