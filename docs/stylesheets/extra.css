@@ -2515,3 +2515,47 @@ html { scroll-behavior: smooth; }
 .home-motion .home-sheet:has(#ai) { padding-top: 0; }
 .md-typeset .home-sec:has(> #usage) a.page-links__button { background-color: #fff; }
 [data-md-color-scheme="slate"] .md-typeset .home-sec:has(> #usage) a.page-links__button { background-color: rgba(255, 255, 255, .06); }
+
+/* ==========================================
+   問題ページの最後の参考書紹介：参考文献一覧の同じ分野の本を紹介文ごと1冊。
+   見出しは基本事項の「前提となる知識」と同じ吹き出し，本は灰色の地の箱に置く（枠線は引かない）
+   ========================================== */
+.md-typeset .book-pick { margin: 2.4rem 0 0; }
+.md-typeset .book-pick__box { padding: 1.5rem 1.6rem 1.6rem; background: #f6f6f6; }
+[data-md-color-scheme="slate"] .md-typeset .book-pick__box { background: rgba(255, 255, 255, .035); }
+.md-typeset .book-pick__card {
+  display: grid; grid-template-columns: 5.2rem 1fr; grid-template-rows: auto 1fr;
+  grid-template-areas: "cover head" "cover body"; column-gap: 1.1rem; align-items: start;
+}
+.md-typeset .book-pick__card[hidden] { display: none; }
+.md-typeset a.book-pick__cover { grid-area: cover; display: block; margin-top: .2rem; border: none; }
+.md-typeset .book-pick__cover img { display: block; width: 100%; height: auto; box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .18); }
+.md-typeset .book-pick__head { grid-area: head; min-width: 0; }
+.md-typeset .book-pick__body { grid-area: body; min-width: 0; }
+.md-typeset .book-pick__card p { margin: 0 0 .8rem; }
+.md-typeset .book-pick__card p.book-pick__title { margin: 0; font-weight: 500; }
+.md-typeset .book-pick__card p.book-meta { margin: 0 0 .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .book-pick__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .3rem; }
+.md-typeset .book-pick .book-btn { margin-top: 0; }
+/* 参考文献一覧へ：Amazonでみると同じ大きさで，地を白にする */
+.md-typeset a.book-pick__more {
+  display: inline-flex; align-items: center; gap: .4em; padding: .35rem .9rem; border: none;
+  background: #fff; color: var(--md-typeset-color); font-size: var(--fs-68); font-weight: 500;
+}
+.md-typeset a.book-pick__more::after { content: "→"; }
+.md-typeset a.book-pick__more:is(:hover, :focus-visible) { background: #e6e6e6; color: var(--md-typeset-color); }
+[data-md-color-scheme="slate"] .md-typeset a.book-pick__more { background: rgba(255, 255, 255, .08); }
+[data-md-color-scheme="slate"] .md-typeset a.book-pick__more:is(:hover, :focus-visible) { background: rgba(255, 255, 255, .14); }
+/* スマホ：表紙の右に題名と著者，紹介文は箱の幅いっぱいに流す */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .book-pick__box { padding: 1.4rem 1.3rem 1.5rem; }
+  .md-typeset .book-pick__card { grid-template-columns: 4rem 1fr; grid-template-rows: auto auto; grid-template-areas: "cover head" "body body"; column-gap: .9rem; }
+  .md-typeset .book-pick__body { margin-top: 1.2rem; }
+  .md-typeset .book-pick__actions { display: grid; grid-template-columns: 1fr; gap: .5rem; margin-top: .6rem; }
+  .md-typeset .book-pick__actions > a { justify-content: center; padding: .55rem .9rem; }
+}
+/* 分野の一覧ページ：目次の下に置き，PC では章の問題の行と同じ右の列にそろえる */
+.md-typeset .toc > .book-pick { margin: 2.4rem 0 0; }
+@media (min-width: 1100px) { .md-typeset .toc > .book-pick { margin: 3.2rem 0 0 17rem; } }
+/* スマホ：参考書紹介の吹き出しが2行に折れないよう，字間と左右の余白だけを詰める */
+@media screen and (max-width: 44.9375em) { .md-typeset .book-pick > p.tb-prereq__label { padding-left: .6rem; padding-right: .6rem; letter-spacing: 0; white-space: nowrap; } }
