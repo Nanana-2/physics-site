@@ -1,0 +1,47 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  edge/.style={line width=0.95pt},
+  spin/.style={-{Stealth[length=3.5pt]}, line width=0.7pt},
+  lbl/.style={font=\small}
+]
+  % --- (a) Chiral edge mode (one-way across gap) ---
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!12] (-1.2, 1.15) rectangle (1.2, 1.70);
+    \fill[black!12] (-1.2,-1.15) rectangle (1.2,-0.60);
+    \draw[line width=0.55pt] (-1.2, 1.15) -- (1.2, 1.15);
+    \draw[line width=0.55pt] (-1.2,-0.60) -- (1.2,-0.60);
+
+    \draw[axis] (-1.3, 0.275) -- (1.45, 0.275) node[right, lbl] {$k$};
+    \draw[axis] (0,-1.15) -- (0, 1.95) node[above, lbl] {$E$};
+
+    % Single chiral mode crossing gap
+    \draw[edge] (-0.95, -0.60) -- (0.95, 1.15);
+    \node[lbl] at (0, -1.55) {$\mathrm{(a)}$};
+  \end{scope}
+
+  % --- (b) Helical modes (Kramers pair with spin-momentum locking) ---
+  \begin{scope}[shift={(3.45,0)}]
+    \fill[black!12] (-1.2, 1.15) rectangle (1.2, 1.70);
+    \fill[black!12] (-1.2,-1.15) rectangle (1.2,-0.60);
+    \draw[line width=0.55pt] (-1.2, 1.15) -- (1.2, 1.15);
+    \draw[line width=0.55pt] (-1.2,-0.60) -- (1.2,-0.60);
+
+    \draw[axis] (-1.3, 0.275) -- (1.45, 0.275) node[right, lbl] {$k$};
+    \draw[axis] (0,-1.15) -- (0, 1.95) node[above, lbl] {$E$};
+
+    % Counter-propagating Dirac modes crossing at k=0
+    \draw[edge] (-0.95, -0.60) -- (0.95, 1.15);
+    \draw[edge] (-0.95,  1.15) -- (0.95,-0.60);
+
+    % Opposite spin markers placed cleanly above/outside branches
+    \draw[spin] ( 0.72, 0.62) -- ( 0.72, 0.96);
+    \draw[spin] (-0.72, 0.96) -- (-0.72, 0.62);
+
+    \node[lbl] at (0, -1.55) {$\mathrm{(b)}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
