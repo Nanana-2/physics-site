@@ -1,0 +1,49 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Chemical potential y_mu = 2.05, unshifted bottom y_0 = 0.72, shift delta = 0.42
+  % Right (+) bottom = 0.30; Left (-) bottom = 1.14
+  % Shaded filled bands up to y = 2.05:
+  % Left: D_-(E) -> x = -1.15 * sqrt(y - 1.14)
+  % Right: D_+(E) -> x = +1.15 * sqrt(y - 0.30)
+  \fill[black!15]
+    (0, 1.14)
+    -- plot[domain=1.14:2.05, samples=40] ({-1.15*sqrt(\x - 1.14)}, \x)
+    -- plot[domain=2.05:0.30, samples=50] ({1.15*sqrt(\x - 0.30)}, \x)
+    -- (0, 0.30) -- cycle;
+
+  % Axes
+  \draw[axis] (0,0.05) -- (0,3.15) node[above, lbl] {$E$};
+  \draw[dashed, line width=0.5pt] (-2.05, 2.05) -- (2.05, 2.05) node[right, lbl] {$\mu$};
+  \draw[dotted, line width=0.45pt] (-1.95, 0.72) -- (1.95, 0.72);
+
+  % Curves
+  \draw[curve, domain=1.14:2.85, samples=60]
+    plot ({-1.15*sqrt(\x - 1.14)}, \x);
+  \draw[curve, domain=0.30:2.55, samples=70]
+    plot ({1.15*sqrt(\x - 0.30)}, \x);
+
+  % Horizontal tick markers on E-axis
+  \draw[line width=0.45pt] (-0.08, 1.14) -- (0.08, 1.14);
+  \draw[line width=0.45pt] (-0.08, 0.30) -- (0.08, 0.30);
+
+  % Math-only band labels
+  \node[lbl] at (-0.82, 2.70) {$D_-(E)$};
+  \node[lbl] at ( 0.85, 2.70) {$D_+(E)$};
+
+  % Clean inward arrows for Zeeman split +/- mu_B B without colliding arrowheads
+  \draw[-{Stealth[length=3pt]}, line width=0.5pt] (-1.58, 1.44) -- (-1.58, 1.15);
+  \draw[-{Stealth[length=3pt]}, line width=0.5pt] (-1.58, 0.42) -- (-1.58, 0.71);
+  \node[left, lbl] at (-1.62, 0.93) {$\mu_{\mathrm{B}}B$};
+
+  \draw[-{Stealth[length=3pt]}, line width=0.5pt] (1.62, 1.02) -- (1.62, 0.73);
+  \draw[-{Stealth[length=3pt]}, line width=0.5pt] (1.62, 0.00) -- (1.62, 0.29);
+  \node[right, lbl] at (1.66, 0.51) {$\mu_{\mathrm{B}}B$};
+\end{tikzpicture}
+\end{document}

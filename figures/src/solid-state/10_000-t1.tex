@@ -1,0 +1,37 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  spin/.style={-{Stealth[length=4pt]}, line width=0.85pt},
+  lbl/.style={font=\small}
+]
+  % (a) Paramagnet (disordered)
+  \node[lbl] at (0.2, 2.35) {$\mathrm{(a)}$};
+  \foreach \x/\ang in {0.95/55, 1.65/-125, 2.35/15, 3.05/145, 3.75/-55, 4.45/85} {
+    \fill (\x, 2.35) circle[radius=1.5pt];
+    \draw[spin] (\x, 2.35) ++(\ang:-0.24) -- ++(\ang:0.52);
+  }
+  \node[right, lbl] at (4.95, 2.35) {$B = 0,\;T > 0$};
+
+  % (b) Ferromagnet (all aligned up)
+  \node[lbl] at (0.2, 1.25) {$\mathrm{(b)}$};
+  \foreach \x in {0.95, 1.65, 2.35, 3.05, 3.75, 4.45} {
+    \fill (\x, 1.25) circle[radius=1.5pt];
+    \draw[spin] (\x, 1.00) -- (\x, 1.54);
+  }
+  \node[right, lbl] at (4.95, 1.25) {$T < T_{\mathrm{C}}$};
+
+  % (c) Antiferromagnet (alternating sublattices)
+  \node[lbl] at (0.2, 0.15) {$\mathrm{(c)}$};
+  \foreach \x in {0.95, 2.35, 3.75} {
+    \fill (\x, 0.15) circle[radius=1.5pt];
+    \draw[spin] (\x, -0.10) -- (\x, 0.44);
+  }
+  \foreach \x in {1.65, 3.05, 4.45} {
+    \fill (\x, 0.15) circle[radius=1.5pt];
+    \draw[spin] (\x, 0.40) -- (\x, -0.14);
+  }
+  \node[right, lbl] at (4.95, 0.15) {$T < T_{\mathrm{N}}$};
+\end{tikzpicture}
+\end{document}
