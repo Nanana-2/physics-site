@@ -10,8 +10,8 @@
 
   \draw[dashed, black!50, line width=0.55pt] (-2.7, 1.1) -- (2.7, 1.1);
   \draw[dashed, black!50, line width=0.55pt] (-2.7,-1.1) -- (2.7,-1.1);
-  \node[left, font=\footnotesize] at (-0.05, 1.1) {$+m_0$};
-  \node[right, font=\footnotesize] at (0.05,-1.1) {$-m_0$};
+  \node[above, font=\footnotesize] at (-1.95, 1.12) {$+m_0$};
+  \node[below, font=\footnotesize] at ( 1.95,-1.12) {$-m_0$};
 
   \draw[line width=1.15pt, smooth, samples=100, domain=-2.7:2.7]
     plot (\x, {1.1*tanh(1.5*\x)});

@@ -17,10 +17,10 @@
   \draw[dashed, black!70, line width=0.85pt] (0.2, 2.05) -- (5.2, 2.05) node[right, font=\small] {$E_{\mathrm{F}}$};
 
   % Landau levels n = 0, 1, 2
-  \foreach \n/\Eb in {0/0.65, 1/1.45, 2/2.25} {
+  \foreach \n/\Eb/\dy in {0/0.65/-0.22, 1/1.45/-0.22, 2/2.25/0.22} {
     \draw[line width=1.1pt, smooth, samples=80, domain=0.58:4.62]
       plot (\x, {\Eb + 0.55*exp(-3.4*(\x-0.58)) + 0.55*exp(-3.4*(4.62-\x))});
-    \node[font=\footnotesize] at (2.6, \Eb-0.2) {$n=\n$};
+    \node[font=\footnotesize] at (2.6, \Eb+\dy) {$n=\n$};
   }
 
   % Crossing markers for n=0,1 at both edges and chiral direction indicators
@@ -29,7 +29,7 @@
   \fill (4.22, 2.05) circle (2.0pt);
   \fill (4.49, 2.05) circle (2.0pt);
 
-  \node[above, font=\footnotesize] at (0.85, 2.55) {$v_y<0$};
-  \node[above, font=\footnotesize] at (4.35, 2.55) {$v_y>0$};
+  \node[above, font=\footnotesize] at (1.28, 2.66) {$v_y<0$};
+  \node[above, font=\footnotesize] at (3.92, 2.66) {$v_y>0$};
 \end{tikzpicture}
 \end{document}

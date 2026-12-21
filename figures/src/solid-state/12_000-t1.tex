@@ -1,0 +1,47 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  orb/.style={-{Stealth[length=3.2pt]}, line width=0.65pt},
+  edgearr/.style={-{Stealth[length=4pt]}, line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % --- (a) Trivial insulator C = 0: closed bulk loops, no edge transport ---
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!10] (0,0) rectangle (2.5, 1.85);
+    \draw[line width=0.75pt] (0,0) rectangle (2.5, 1.85);
+
+    % Localized closed bulk loops (CW)
+    \foreach \cx/\cy in {0.65/1.30, 1.85/1.30, 0.65/0.55, 1.85/0.55} {
+      \draw[orb] (\cx-0.22, \cy) arc[start angle=180, end angle=-170, radius=0.22];
+    }
+
+    \node[lbl] at (1.25, 2.12) {$C = 0$};
+    \node[lbl] at (1.25, -0.35) {$\mathrm{(a)}$};
+  \end{scope}
+
+  % --- (b) Chern / QHE phase C = 1: bulk localized loops + skipping chiral edge mode ---
+  \begin{scope}[shift={(3.25,0)}]
+    \fill[black!10] (0,0) rectangle (2.5, 1.85);
+    \draw[line width=0.75pt] (0,0) rectangle (2.5, 1.85);
+
+    % Bulk localized cyclotron loops (CW)
+    \draw[orb] (0.95-0.22, 0.925) arc[start angle=180, end angle=-170, radius=0.22];
+    \draw[orb] (1.60-0.22, 0.925) arc[start angle=180, end angle=-170, radius=0.22];
+
+    % Skipping orbits along top & bottom edges forming unidirectional edge current
+    % Bottom edge: left -> right
+    \draw[edgearr] (0.35, 0.00) arc[start angle=180, end angle=0, radius=0.30];
+    \draw[edgearr] (0.95, 0.00) arc[start angle=180, end angle=0, radius=0.30];
+    \draw[edgearr] (1.55, 0.00) arc[start angle=180, end angle=0, radius=0.30];
+    % Top edge: right -> left
+    \draw[edgearr] (2.15, 1.85) arc[start angle=0, end angle=-180, radius=0.30];
+    \draw[edgearr] (1.55, 1.85) arc[start angle=0, end angle=-180, radius=0.30];
+    \draw[edgearr] (0.95, 1.85) arc[start angle=0, end angle=-180, radius=0.30];
+
+    \node[lbl] at (1.25, 2.12) {$C = 1$};
+    \node[lbl] at (1.25, -0.35) {$\mathrm{(b)}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
