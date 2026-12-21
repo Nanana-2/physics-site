@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Energy axis cleanly left of level labels
+  \draw[->] (0.0,-1.85) -- (0.0,1.95) node[above=1pt, font=\scriptsize] {$E$};
+  \draw[dashed, line width=0.45pt, black!40] (0.0,0.0) -- (0.85,0.0);
+  \draw[dashed, line width=0.45pt, black!40] (2.55,0.0) -- (5.5,0.0);
+
+  % E = +mc^2 level (2 spin states)
+  \draw[line width=1.15pt] (1.05,1.05) -- (2.55,1.05);
+  \node[left=2pt, font=\scriptsize] at (1.02,1.05) {$+mc^2$};
+  \draw[->, line width=0.9pt] (1.50,0.82) -- (1.50,1.28);
+  \draw[->, line width=0.9pt] (2.10,1.28) -- (2.10,0.82);
+  \node[right=3pt, font=\scriptsize] at (2.58,1.05) {$\Psi_0^{(1)},\,\Psi_0^{(2)}\ (s = \tfrac{1}{2})$};
+
+  % 2mc^2 gap arrow cleanly centered
+  \draw[<->, line width=0.7pt, black!70] (1.35,-0.75) -- (1.35,0.75) node[midway, right=3pt, font=\scriptsize] {$2mc^2$};
+
+  % E = -mc^2 level (2 negative-energy states)
+  \draw[line width=1.15pt, dashed] (1.05,-1.05) -- (2.55,-1.05);
+  \node[left=2pt, font=\scriptsize] at (1.02,-1.05) {$-mc^2$};
+  \draw[->, line width=0.9pt] (1.50,-1.28) -- (1.50,-0.82);
+  \draw[->, line width=0.9pt] (2.10,-0.82) -- (2.10,-1.28);
+  \node[right=3pt, font=\scriptsize] at (2.58,-1.05) {$\Psi_0^{(3)},\,\Psi_0^{(4)}\ (E < 0)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes
+  \draw[->] (-2.4,0.0) -- (2.5,0.0) node[right=1pt, font=\scriptsize] {$p$};
+  \draw[->] (0.0,-2.05) -- (0.0,2.15) node[above=1pt, font=\scriptsize] {$E$};
+
+  % Mass gap shaded band -mc^2 < E < +mc^2
+  \fill[black!8] (-2.25,-0.75) rectangle (2.25,0.75);
+  \draw[dashed, line width=0.55pt, black!55] (-2.25,0.75) -- (2.25,0.75);
+  \draw[dashed, line width=0.55pt, black!55] (-2.25,-0.75) -- (2.25,-0.75);
+
+  % Light cone asymptotes E = +/- pc
+  \draw[dotted, line width=0.6pt, black!55] (-2.0,-2.0) -- (2.0,2.0);
+  \draw[dotted, line width=0.6pt, black!55] (-2.0,2.0) -- (2.0,-2.0);
+
+  % Positive energy hyperbola E = +sqrt(p^2 + m^2) with m=0.75
+  \draw[line width=1.15pt, domain=-1.85:1.85, samples=60]
+    plot (\x, {sqrt(\x*\x + 0.75*0.75)});
+  % Negative energy hyperbola
+  \draw[line width=1.15pt, dashed, domain=-1.85:1.85, samples=60]
+    plot (\x, {-sqrt(\x*\x + 0.75*0.75)});
+
+  % Labels cleanly placed outside curves
+  \node[font=\scriptsize, anchor=west] at (0.12,0.92) {$+mc^2$};
+  \node[font=\scriptsize, anchor=west] at (0.12,-0.94) {$-mc^2$};
+  \node[font=\scriptsize, anchor=west] at (1.88,1.98) {$E > 0\ (\rho > 0)$};
+  \node[font=\scriptsize, anchor=west] at (1.88,-1.98) {$E < 0\ (\rho < 0)$};
+\end{tikzpicture}
+\end{document}

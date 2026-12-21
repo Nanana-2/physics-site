@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left panel: Right-handed psi_R (S parallel to p, h = +1/2)
+  \node[font=\scriptsize] at (1.5,2.30) {$\psi_{\text{R}}\ (h = +\tfrac{1}{2})$};
+  \filldraw[fill=black!12, draw=black, line width=0.9pt] (1.5,1.15) circle (5pt);
+  \draw[->, line width=1.1pt] (1.72,1.15) -- (2.95,1.15) node[right=2pt, font=\scriptsize] {$\boldsymbol{p}$};
+  \draw[->, line width=0.9pt, dashed] (1.72,1.62) -- (2.72,1.62) node[above=1pt, font=\scriptsize] {$\boldsymbol{S}$};
+  \draw[->, line width=0.65pt] (2.25,0.93) arc (-115:115:0.12 and 0.22);
+  \node[font=\scriptsize] at (1.5,0.28) {$\boldsymbol{\sigma}\cdot\hat{\boldsymbol{p}}_{\text{unit}} = +1$};
+
+  % Right panel: Left-handed psi_L (S antiparallel to p, h = -1/2)
+  \begin{scope}[xshift=4.1cm]
+    \node[font=\scriptsize] at (1.5,2.30) {$\psi_{\text{L}}\ (h = -\tfrac{1}{2})$};
+    \filldraw[fill=black!12, draw=black, line width=0.9pt] (1.5,1.15) circle (5pt);
+    \draw[->, line width=1.1pt] (1.72,1.15) -- (2.95,1.15) node[right=2pt, font=\scriptsize] {$\boldsymbol{p}$};
+    \draw[->, line width=0.9pt, dashed] (1.28,1.62) -- (0.28,1.62) node[above=1pt, font=\scriptsize] {$\boldsymbol{S}$};
+    \draw[->, line width=0.65pt] (2.25,1.37) arc (115:-115:0.12 and 0.22);
+    \node[font=\scriptsize] at (1.5,0.28) {$\boldsymbol{\sigma}\cdot\hat{\boldsymbol{p}}_{\text{unit}} = -1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
