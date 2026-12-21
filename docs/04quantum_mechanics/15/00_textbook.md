@@ -257,6 +257,6 @@ $$
 <ul class="related__list" markdown>
 <li markdown>[第7章 スピンと2準位系](../07/00_textbook.md){ .related__link }</li>
 <li markdown>[第9章 電磁場中の荷電粒子](../09/00_textbook.md){ .related__link }</li>
-<li markdown>[第16章 場の量子論入口](../16/16_010.md){ .related__link }</li>
+<li markdown>[第16章 場の量子論入口](../16/00_textbook.md){ .related__link }</li>
 </ul>
 </section>

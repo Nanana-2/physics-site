@@ -245,7 +245,7 @@ $$
 <section class="related" aria-label="発展・関連" markdown>
 <span class="related__label">発展</span>
 <ul class="related__list" markdown>
-<li markdown>[第16章 場の量子論入口](../16/16_010.md){ .related__link }</li>
+<li markdown>[第16章 場の量子論入口](../16/00_textbook.md){ .related__link }</li>
 <li markdown>[共振器の中の原子と光子【量子力学・総合問題】](../17/17_910.md){ .related__link }</li>
 </ul>
 </section>

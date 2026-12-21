@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left panel: Real scalar field phi(r) in box V
+  \draw[line width=0.8pt] (0.2,0.5) rectangle (2.6,2.1);
+  \draw[line width=1.0pt, domain=0.35:2.45, samples=60]
+    plot (\x, {1.30 + 0.48*sin((\x - 0.35)*360/2.1)});
+  \node[font=\scriptsize] at (1.40,2.40) {Field $\hat{\phi}(\boldsymbol{r}),\,\hat{\pi}(\boldsymbol{r})$};
+  \node[font=\scriptsize] at (1.40,0.20) {$[\hat{\phi}(\boldsymbol{r}), \hat{\pi}(\boldsymbol{r}')] = i\hbar\delta(\boldsymbol{r}-\boldsymbol{r}')$};
+
+  % Fourier arrow
+  \draw[->, line width=0.9pt] (2.85,1.30) -- (3.85,1.30) node[midway, above=2pt, font=\scriptsize] {Fourier};
+
+  % Right panel: Relativistic mode oscillator ladder
+  \begin{scope}[xshift=4.15cm]
+    \draw[->] (0.2,0.4) -- (0.2,2.45) node[above=1pt, font=\scriptsize] {$E$};
+    \foreach \n/\y in {0/0.65, 1/1.25, 2/1.85} {
+      \draw[line width=1.0pt] (0.55,\y) -- (1.85,\y);
+      \node[right=2pt, font=\scriptsize] at (1.85,\y) {$|n_{\boldsymbol{k}}=\n\rangle$};
+    }
+    \draw[->, line width=0.8pt] (1.05,0.68) -- (1.05,1.22) node[midway, right=2pt, font=\scriptsize] {$\hat{a}_{\boldsymbol{k}}^\dagger$};
+    \node[font=\scriptsize] at (1.45,0.18) {$\hbar\omega_{\boldsymbol{k}} = \sqrt{(\hbar c\boldsymbol{k})^2 + (mc^2)^2}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
