@@ -4,11 +4,11 @@ type: textbook
 
 # 場の量子論入口の基本事項
 
-これまでの章では主に1個の粒子に対する波動関数 $\psi(\boldsymbol{r}, t)$ を扱ってきましたが，実際の物質や高エネルギーの衝突では多数の同種粒子が同時に運動し，粒子が生成したり消滅したりします。
+これまでの章で扱ってきた量子力学では，粒子そのものが主役であり，粒子の座標や運動量を演算子にして波動関数 $\psi(\boldsymbol{r}, t)$ を解いてきました。しかしこの見方では，多粒子系の対称化が粒子数 $N$ とともに急速に複雑になるうえ，第15章で現れた粒子の生成や消滅のように $N$ 自体が変化する過程をそのまま扱えません。
 
-粒子に番号を付けて多体の波動関数 $\psi(\boldsymbol{r}_1, \dots, \boldsymbol{r}_N)$ を書く方法では，粒子数 $N$ が増えるほど対称化や反対称化の処理が急激に重くなるうえ，そもそも粒子数 $N$ が途中で変わる現象を表せません。
+この壁を乗り越える考え方が**場の量子論**です。そこでは空間に広がった**場**そのものを基本的な実体として量子化し，私たちが粒子として観測するものは，その場の振動モードが量子化された励起の単位として現れます。
 
-そこでどの粒子がどこにいるかではなく，各状態に何個の粒子が入っているかへ視点を移し，さらに場そのものを演算子として量子化する枠組みが必要になります。この章では**フォック空間**と**生成消滅演算子**から出発し，演算子の**第二量子化**を経て場そのものを量子化する見方へ進みます。
+第13章で電磁波のモードの励起を光子とみなしたように，電子やスカラー粒子も場の励起として扱えば，粒子数が増減する過程を自然な数式に載せられます。この章では**フォック空間**と**第二量子化**の準備を経て，実スカラー場の量子化へ進みます。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -21,13 +21,17 @@ type: textbook
 
 ## フォック空間と生成消滅演算子
 
-同種粒子は原理的に区別できないため，1粒子状態の正規直交完全系 $|1\rangle, |2\rangle, \dots, |k\rangle, \dots$ を1組選べば，多粒子状態は各状態に入る粒子の個数 $n_1, n_2, \dots, n_k, \dots$ を並べた基底 $|n_1, n_2, \dots, n_k, \dots\rangle$ だけで指定できます。
+場と粒子の対応を見る前に，粒子数が $0, 1, 2, \dots$ と変化できる多粒子系の状態空間をどう表すかを整理します。これは直ちに場そのものを導入する話ではなく，まずは同種粒子の数え方を組み替える準備です。
 
-粒子が1個もない**真空状態** $|0\rangle$ ではすべての $k$ で $n_k = 0$ であり，粒子数の異なる状態もまとめて同じ空間の上で扱えます。このように粒子数 $0, 1, 2, \dots$ のヒルベルト空間をすべて足し合わせた空間を**フォック空間**，各状態の粒子数を並べる記法を**占有数表示**とよびます。
+従来の書き方で $N$ 個の同種粒子を表すには，位置 $\boldsymbol{r}_1, \dots, \boldsymbol{r}_N$ を並べて対称化や反対称化の和をとる必要があり，粒子数 $N$ ごとに別のヒルベルト空間 $\mathcal{H}_N$ を使わなければなりません。しかし同種粒子は原理的に区別できないため，個々の粒子に番号を振ってどの粒子がどの状態にあるかを問う必要はありません。
 
-たとえばボソン系で状態 $|1\rangle$ に2個，状態 $|3\rangle$ に1個の粒子がある状態は $|2, 0, 1, 0, \dots\rangle$ と表され，全粒子数演算子 $\hat{N} = \sum_k \hat{n}_k$ を作用させると固有値 $N = 2 + 1 = 3$ が得られます。
+そこで1粒子状態の正規直交完全系 $|1\rangle, |2\rangle, \dots, |k\rangle, \dots$ を1組選び，各状態 $k$ に粒子が何個入っているかという占有数 $n_1, n_2, \dots, n_k, \dots$ だけを並べた基底 $|n_1, n_2, \dots, n_k, \dots\rangle$ をとります。この表し方を**占有数表示**とよびます。
 
-フォック空間の上で粒子数を増減させるには，状態 $k$ に粒子を1個加える生成演算子と1個取り去る消滅演算子を導入し，粒子の統計性に応じた交換関係を課します。
+どの状態にも粒子が入っていない**真空状態** $|0\rangle$ ではすべての $k$ で $n_k = 0$ です。粒子数 $0, 1, 2, \dots$ の空間 $\mathcal{H}_0, \mathcal{H}_1, \mathcal{H}_2, \dots$ を直和 $\mathcal{F} = \mathcal{H}_0 \oplus \mathcal{H}_1 \oplus \mathcal{H}_2 \oplus \dots$ でひとまとめにした空間を**フォック空間**といい，のちに量子化された場の励起状態の集まりもまさにこの空間をなします。
+
+たとえばボソン系で状態 $|1\rangle$ に2個，状態 $|3\rangle$ に1個の粒子がある多粒子状態は $|2, 0, 1, 0, \dots\rangle$ と書けます。全粒子数演算子 $\hat{N} = \sum_k \hat{n}_k$ を作用させると各状態の粒子数が足し合わされ，固有値 $N = 2 + 1 = 3$ が得られます。
+
+フォック空間の中で粒子数の異なる状態どうしをつなぐのが，状態 $k$ の粒子を1個増やす生成演算子と1個減らす消滅演算子です。粒子の統計性に応じて，これらの演算子に異なる代数を課します。
 
 ボソン系では交換関係 $[\hat{a}_i, \hat{a}_j^\dagger] = \delta_{ij}$ と $[\hat{a}_i, \hat{a}_j] = [\hat{a}_i^\dagger, \hat{a}_j^\dagger] = 0$ を課します。状態 $k$ の粒子数演算子を $\hat{n}_k = \hat{a}_k^\dagger\hat{a}_k$ とおくと，$\hat{a}_k\hat{a}_k^\dagger = \hat{n}_k + 1$ が成り立つため，生成演算子を掛けた後の粒子数は次のように $1$ だけ増えます。
 
@@ -71,7 +75,7 @@ $$
 
 ## 一体演算子と二体相互作用の第二量子化
 
-続いて，運動エネルギーやポテンシャルのように粒子の座標で表されていた演算子を，フォック空間上の生成消滅演算子だけで書き換える**第二量子化**を行います。
+フォック空間を用意できたら，粒子の座標で表されていたハミルトニアンや物理量を生成消滅演算子だけで書き換えます。この書き換えを**第二量子化**とよびます。
 
 1粒子空間の演算子 $\hat{f}$ を多粒子系へ拡張した**一体演算子** $\hat{F}$ は，粒子を状態 $|j\rangle$ から消して $|i\rangle$ へ移す演算子に行列要素 $f_{ij} = \langle i|\hat{f}|j\rangle$ を掛けて足し合わせた形で表されます。
 
@@ -81,7 +85,7 @@ $$
 
 この式が元の1体演算子と同じ働きをすることを，2つの具体例で確かめます。まず相互作用のない系の一粒子ハミルトニアン $\hat{h}$ の固有状態 $\hat{h}|i\rangle = \varepsilon_i|i\rangle$ を基底にとると，行列要素は $h_{ij} = \varepsilon_j\langle i|j\rangle = \varepsilon_j\delta_{ij}$ となります。
 
-これを上の定義式に代入して $j$ の和をとると，多粒子ハミルトニアンが粒子数 $N$ に依らない1つの式へまとまります。
+これを上の定義式に代入して $j$ の和をとると，多粒子ハミルトニアンが粒子数 $N$ に依らない1つの式へまとまり，任意の占有数状態 $|n_1, n_2, \dots\rangle$ に対して1粒子エネルギーの総和 $\sum_i \varepsilon_i n_i$ を返します。
 
 $$
 \hat{H} = \sum_{i, j}\varepsilon_j\delta_{ij}\hat{a}_i^\dagger\hat{a}_j = \sum_{i}\varepsilon_i\hat{a}_i^\dagger\hat{a}_i
@@ -105,9 +109,9 @@ $$
 
 右側の消滅演算子の並びが $\hat{a}_k\hat{a}_l$ ではなく逆順の $\hat{a}_l\hat{a}_k$ になっているのは，フェルミオンの2粒子状態 $|k, l\rangle = \hat{a}_k^\dagger\hat{a}_l^\dagger|0\rangle$ に作用させたときに $\hat{a}_l\hat{a}_k\hat{a}_k^\dagger\hat{a}_l^\dagger|0\rangle = +|0\rangle$ となり，入れ替えによるマイナス符号が出ないように揃えるためです。
 
-ここで基底を離散状態 $|i\rangle$ から連続な位置固有状態 $|\boldsymbol{r}\rangle$ へ取り替え，$\hat{a}_i \to \hat{\psi}(\boldsymbol{r})$ とおいた**場演算子**で二体ポテンシャル $v(\boldsymbol{r}_1 - \boldsymbol{r}_2)$ を書き直してみます。
+ここで基底を離散状態 $|i\rangle$ から位置固有状態 $|\boldsymbol{r}\rangle$ へ移し，位置 $\boldsymbol{r}$ に粒子を消滅・生成させる**場演算子** $\hat{\psi}(\boldsymbol{r}) = \sum_i \phi_i(\boldsymbol{r})\hat{a}_i$ と $\hat{\psi}^\dagger(\boldsymbol{r})$ を導入します。完全性関係より交換関係 $[\hat{\psi}(\boldsymbol{r}), \hat{\psi}^\dagger(\boldsymbol{r}')]_\mp = \delta(\boldsymbol{r} - \boldsymbol{r}')$ が成り立ち，$\hat{\psi}^\dagger(\boldsymbol{r})\hat{\psi}(\boldsymbol{r})$ は位置 $\boldsymbol{r}$ の粒子数密度演算子を表します。
 
-位置表示の行列要素は $\hat{v}|\boldsymbol{r}_3, \boldsymbol{r}_4\rangle = v(\boldsymbol{r}_3 - \boldsymbol{r}_4)|\boldsymbol{r}_3, \boldsymbol{r}_4\rangle$ より $v_{\boldsymbol{r}_1\boldsymbol{r}_2\boldsymbol{r}_3\boldsymbol{r}_4} = v(\boldsymbol{r}_3 - \boldsymbol{r}_4)\delta(\boldsymbol{r}_1 - \boldsymbol{r}_3)\delta(\boldsymbol{r}_2 - \boldsymbol{r}_4)$ となります。これを連続空間の4重積分に代入して $\boldsymbol{r}_1, \boldsymbol{r}_2$ で積分し，変数を $\boldsymbol{r}_3 \to \boldsymbol{r}$，$\boldsymbol{r}_4 \to \boldsymbol{r}'$ と書き改めると次の表示が得られます。
+二体ポテンシャル $v(\boldsymbol{r}_1 - \boldsymbol{r}_2)$ の位置表示行列要素は $\hat{v}|\boldsymbol{r}_3, \boldsymbol{r}_4\rangle = v(\boldsymbol{r}_3 - \boldsymbol{r}_4)|\boldsymbol{r}_3, \boldsymbol{r}_4\rangle$ より $v_{\boldsymbol{r}_1\boldsymbol{r}_2\boldsymbol{r}_3\boldsymbol{r}_4} = v(\boldsymbol{r}_3 - \boldsymbol{r}_4)\delta(\boldsymbol{r}_1 - \boldsymbol{r}_3)\delta(\boldsymbol{r}_2 - \boldsymbol{r}_4)$ となります。これを連続空間の4重積分に代入して $\boldsymbol{r}_1, \boldsymbol{r}_2$ で積分し，変数を $\boldsymbol{r}_3 \to \boldsymbol{r}$，$\boldsymbol{r}_4 \to \boldsymbol{r}'$ と書き改めると次の表示が得られます。
 
 $$
 \hat{V} = \frac{1}{2}\int d\boldsymbol{r}\,d\boldsymbol{r}'\,v(\boldsymbol{r} - \boldsymbol{r}')\hat{\psi}^\dagger(\boldsymbol{r})\hat{\psi}^\dagger(\boldsymbol{r}')\hat{\psi}(\boldsymbol{r}')\hat{\psi}(\boldsymbol{r})
@@ -137,9 +141,9 @@ $$
 
 ## 実スカラー場の量子化と粒子像
 
-ここまでは固定数の粒子を出発点にして演算子を書き換えてきましたが，相対論的な場の量子論では最初から空間の各点に定義された**場そのもの**を正準量子化します。
+前節の場演算子 $\hat{\psi}(\boldsymbol{r})$ は非相対論的多体系を空間上の場として書き直したもので，消滅演算子だけを含む非エルミートな演算子でした。ここからは視点をさらに進め，最初から空間に広がる古典場そのものを正準量子化することで，相対論的粒子がどう現れるかを見ていきます。
 
-第15章のクライン・ゴルドン方程式に対応する自由な実スカラー場 $\hat{\phi}(\boldsymbol{r})$ とその共役運動量場 $\hat{\pi}(\boldsymbol{r})$ を考えます。粒子を位置座標と運動量で量子化したのと同じように，空間の各点 $\boldsymbol{r}$ を自由度とみなして同時刻正準交換関係を課します。
+第15章のクライン・ゴルドン方程式に対応する自由な実スカラー場 $\hat{\phi}(\boldsymbol{r})$ とその共役運動量場 $\hat{\pi}(\boldsymbol{r})$ を考えます。粒子を座標と運動量で量子化したのと同じように，空間の各点 $\boldsymbol{r}$ を自由度とみなして同時刻正準交換関係を課します。
 
 $$
 [\hat{\phi}(\boldsymbol{r}), \hat{\pi}(\boldsymbol{r}')] = i\hbar\delta(\boldsymbol{r} - \boldsymbol{r}'), \qquad [\hat{\phi}(\boldsymbol{r}), \hat{\phi}(\boldsymbol{r}')] = [\hat{\pi}(\boldsymbol{r}), \hat{\pi}(\boldsymbol{r}')] = 0
@@ -151,13 +155,22 @@ $$
 \hat{\mathcal{H}} = \frac{1}{2}\hat{\pi}^2 + \frac{1}{2}c^2(\boldsymbol{\nabla}\hat{\phi})^2 + \frac{1}{2}\left(\frac{mc^2}{\hbar}\right)^2\hat{\phi}^2
 $$
 
-第13章の電磁場と同様に，体積 $V$ の周期箱の中で $\omega_{\boldsymbol{k}} = \sqrt{c^2\boldsymbol{k}^2 + (mc^2/\hbar)^2}$ として場をフーリエ展開します。
+実スカラー場はエルミート条件 $\hat{\phi}^\dagger = \hat{\phi}$ を満たすため，第13章の電磁場と同様に，体積 $V$ の周期箱の中で $\omega_{\boldsymbol{k}} = \sqrt{c^2\boldsymbol{k}^2 + (mc^2/\hbar)^2}$ として消滅演算子 $\hat{a}_{\boldsymbol{k}}$ と生成演算子 $\hat{a}_{\boldsymbol{k}}^\dagger$ が対になるフーリエ展開を行います。
 
 $$
 \hat{\phi}(\boldsymbol{r}) = \sum_{\boldsymbol{k}}\sqrt{\frac{\hbar}{2V\omega_{\boldsymbol{k}}}}\left(\hat{a}_{\boldsymbol{k}}e^{i\boldsymbol{k}\cdot\boldsymbol{r}} + \hat{a}_{\boldsymbol{k}}^\dagger e^{-i\boldsymbol{k}\cdot\boldsymbol{r}}\right), \qquad \hat{\pi}(\boldsymbol{r}) = \sum_{\boldsymbol{k}}(-i)\sqrt{\frac{\hbar\omega_{\boldsymbol{k}}}{2V}}\left(\hat{a}_{\boldsymbol{k}}e^{i\boldsymbol{k}\cdot\boldsymbol{r}} - \hat{a}_{\boldsymbol{k}}^\dagger e^{-i\boldsymbol{k}\cdot\boldsymbol{r}}\right)
 $$
 
-これを空間積分 $\hat{H} = \int_V d^3r\,\hat{\mathcal{H}}$ に代入すると，$\int_V d^3r\,\hat{\pi}^2/2$ の計算で現れる $-\hat{a}_{\boldsymbol{k}}\hat{a}_{-\boldsymbol{k}} - \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{-\boldsymbol{k}}^\dagger$ が，勾配項と質量項の和から出る $+\hat{a}_{\boldsymbol{k}}\hat{a}_{-\boldsymbol{k}} + \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{-\boldsymbol{k}}^\dagger$ とちょうど打ち消し合い，各モードの対角成分だけが残ります。
+これを全ハミルトニアンへ代入して空間積分 $\int_V d^3r\,e^{i(\boldsymbol{k}+\boldsymbol{k}')\cdot\boldsymbol{r}} = V\delta_{\boldsymbol{k},-\boldsymbol{k}'}$ を使うと，運動量項と場の勾配・質量項はそれぞれ次のように計算できます。
+
+$$
+\begin{aligned}
+\frac{1}{2}\int_V d^3r\,\hat{\pi}^2 &= \sum_{\boldsymbol{k}}\frac{1}{4}\hbar\omega_{\boldsymbol{k}}\left(-\hat{a}_{\boldsymbol{k}}\hat{a}_{-\boldsymbol{k}} + \hat{a}_{\boldsymbol{k}}\hat{a}_{\boldsymbol{k}}^\dagger + \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{\boldsymbol{k}} - \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{-\boldsymbol{k}}^\dagger\right) \\
+\frac{1}{2}\int_V d^3r\left[c^2(\boldsymbol{\nabla}\hat{\phi})^2 + \left(\frac{mc^2}{\hbar}\right)^2\hat{\phi}^2\right] &= \sum_{\boldsymbol{k}}\frac{1}{4}\hbar\omega_{\boldsymbol{k}}\left(+\hat{a}_{\boldsymbol{k}}\hat{a}_{-\boldsymbol{k}} + \hat{a}_{\boldsymbol{k}}\hat{a}_{\boldsymbol{k}}^\dagger + \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{\boldsymbol{k}} + \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{-\boldsymbol{k}}^\dagger\right)
+\end{aligned}
+$$
+
+両者を足し合わせると $-\hat{a}_{\boldsymbol{k}}\hat{a}_{-\boldsymbol{k}} - \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{-\boldsymbol{k}}^\dagger$ と $+\hat{a}_{\boldsymbol{k}}\hat{a}_{-\boldsymbol{k}} + \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{-\boldsymbol{k}}^\dagger$ がちょうど打ち消し合い，各モードの対角成分だけが独立な和として残ります。
 
 $$
 \hat{H} = \sum_{\boldsymbol{k}}\frac{1}{2}\hbar\omega_{\boldsymbol{k}}\left(\hat{a}_{\boldsymbol{k}}\hat{a}_{\boldsymbol{k}}^\dagger + \hat{a}_{\boldsymbol{k}}^\dagger\hat{a}_{\boldsymbol{k}}\right)
@@ -193,7 +206,7 @@ $$
 \hat{H} = \sum_{\boldsymbol{k}}\hbar\omega_{\boldsymbol{k}}\left(\hat{n}_{\boldsymbol{k}} + \frac{1}{2}\right)
 $$
 
-各モード $\boldsymbol{k}$ のエネルギーは相対論的分散関係 $\hbar\omega_{\boldsymbol{k}} = \sqrt{(\hbar c\boldsymbol{k})^2 + (mc^2)^2}$ をもつ粒子のエネルギーに一致するため，場 $\hat{\phi}(\boldsymbol{r})$ のモード励起1個が運動量 $\hbar\boldsymbol{k}$，質量 $m$ の**粒子**として観測されます。
+各モード $\boldsymbol{k}$ の励起エネルギー $\hbar\omega_{\boldsymbol{k}} = \sqrt{(\hbar c\boldsymbol{k})^2 + (mc^2)^2} > 0$ はすべて正であり，第15章の1粒子クライン・ゴルドン方程式で問題になった負エネルギーへの落ち込みは現れません。場 $\hat{\phi}(\boldsymbol{r})$ のモード励起1個が運動量 $\hbar\boldsymbol{k}$，質量 $m$ の**粒子**に対応し，真空に $\hat{a}_{\boldsymbol{k}}^\dagger$ を作用させたフォック空間の状態が粒子の多体状態を表します。
 
 なお定数項の和 $\sum_{\boldsymbol{k}}\dfrac{1}{2}\hbar\omega_{\boldsymbol{k}}$ はモードが無限にあるために発散しますが，エネルギーの基準を真空エネルギーにとり，生成演算子を常に左へ並べる**正規順序**で零点エネルギーを取り除けば，すべての励起エネルギーが $\sum_{\boldsymbol{k}}\hbar\omega_{\boldsymbol{k}}\hat{n}_{\boldsymbol{k}}$ として有限に求まります。
 
