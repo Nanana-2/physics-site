@@ -4,11 +4,11 @@ type: textbook
 
 # 相対論的量子力学の基本事項
 
-第1章で導入したシュレーディンガー方程式は非相対論的なエネルギー関係 $E = \dfrac{\boldsymbol{p}^2}{2m}$ に基づいているため，光速 $c$ に近い速さで動く粒子や高エネルギーの衝突には使えません。
+第1章から第14章までは，原子や結晶の中の電子のように光速 $c$ に比べて十分ゆっくり動く粒子を，非相対論的なシュレーディンガー方程式で扱ってきました。そこではエネルギー $E = \dfrac{\boldsymbol{p}^2}{2m}$ が運動量の2次式であるため，時間に1階・空間に2階という非対称な形の方程式が成り立っています。
 
-特殊相対性理論のエネルギーと運動量の関係式 $E^2 = \boldsymbol{p}^2 c^2 + m^2 c^4$ をそのまま演算子へ置き換えると**クライン・ゴルドン方程式**が得られますが，時間について2階微分となるため保存密度が負になり得るという困難に突き当たります。
+ところが粒子が光速に近づくと，時間と空間を対等に扱う特殊相対性理論の要請から，エネルギーと運動量の関係式 $E^2 = \boldsymbol{p}^2 c^2 + m^2 c^4$ を満たす波動方程式が必要になります。さらに静止エネルギー $mc^2$ 以上の高エネルギーでは粒子の生成や消滅も起こり得るため，1粒子の波動関数という前提そのものが問い直されます。
 
-これを解決するためにディラックが時間と空間について1階の**ディラック方程式**を組み立てたところ，粒子の**スピン** $1/2$ や電子の磁気モーメントの $g$ 因子 $g = 2$，さらには反粒子の存在や質量ゼロ粒子の**ワイル方程式**までが自然に導かれました。
+この章では相対論的量子力学の入口として**クライン・ゴルドン方程式**と**ディラック方程式**を導き，相対論の要請から粒子の**スピン**や反粒子，さらに質量ゼロの極限の性質がどのように現れるかを見ていきます。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -222,14 +222,16 @@ $$
 i\hbar\frac{\partial\psi_{\text{R}}}{\partial t} = c(\boldsymbol{\sigma}\cdot\hat{\boldsymbol{p}})\psi_{\text{R}}, \qquad i\hbar\frac{\partial\psi_{\text{L}}}{\partial t} = -c(\boldsymbol{\sigma}\cdot\hat{\boldsymbol{p}})\psi_{\text{L}}
 $$
 
-これらに正エネルギー $E = c|\boldsymbol{p}|$ の平面波 $\psi_{\text{R},\text{L}} \propto e^{-i(Et - \boldsymbol{p}\cdot\boldsymbol{r})/\hbar}$ を代入すると，それぞれ $c|\boldsymbol{p}|\psi_{\text{R}} = c(\boldsymbol{\sigma}\cdot\boldsymbol{p})\psi_{\text{R}}$ と $c|\boldsymbol{p}|\psi_{\text{L}} = -c(\boldsymbol{\sigma}\cdot\boldsymbol{p})\psi_{\text{L}}$ を満たします。両辺を $c|\boldsymbol{p}|$ で割り $\dfrac{1}{2}$ を掛けると，運動方向 $\hat{\boldsymbol{p}}_{\text{unit}} = \dfrac{\boldsymbol{p}}{|\boldsymbol{p}|}$ へのスピン射影すなわち**ヘリシティ** $h = \dfrac{\hat{\boldsymbol{S}}\cdot\hat{\boldsymbol{p}}_{\text{unit}}}{\hbar}$ の固有値が定まります。
+質量のある粒子なら静止系に移って固定した $z$ 軸に対するスピン成分 $S_z$ で状態を分けられますが，質量ゼロの粒子は常に光速 $c$ で進むため静止系が存在しません。そこで外部の座標軸の代わりに，粒子自身の運動方向の単位ベクトル $\hat{\boldsymbol{p}}_{\text{unit}} = \dfrac{\boldsymbol{p}}{|\boldsymbol{p}|}$ に沿ったスピン成分を基準に選びます。
+
+スピン $\hat{\boldsymbol{S}} = \dfrac{\hbar}{2}\boldsymbol{\sigma}$ を進行方向 $\hat{\boldsymbol{p}}_{\text{unit}}$ へ射影して $\hbar$ で割った無次元量 $h = \dfrac{\hat{\boldsymbol{S}}\cdot\hat{\boldsymbol{p}}_{\text{unit}}}{\hbar} = \dfrac{1}{2}\boldsymbol{\sigma}\cdot\hat{\boldsymbol{p}}_{\text{unit}}$ を**ヘリシティ**とよびます。進行方向を向く右ねじの回転が $h = +\dfrac{1}{2}$，逆向きの左ねじの回転が $h = -\dfrac{1}{2}$ です。
+
+ワイル方程式に正エネルギー $E = c|\boldsymbol{p}|$ の平面波 $\psi_{\text{R},\text{L}} \propto e^{-i(Et - \boldsymbol{p}\cdot\boldsymbol{r})/\hbar}$ を代入すると，右巻き成分は $c|\boldsymbol{p}|\psi_{\text{R}} = c(\boldsymbol{\sigma}\cdot\boldsymbol{p})\psi_{\text{R}}$，左巻き成分は $c|\boldsymbol{p}|\psi_{\text{L}} = -c(\boldsymbol{\sigma}\cdot\boldsymbol{p})\psi_{\text{L}}$ を満たします。両辺を $c|\boldsymbol{p}|$ で割り $\dfrac{1}{2}$ を掛けると，$\psi_{\text{R}}$ と $\psi_{\text{L}}$ がそれぞれヘリシティ $+\dfrac{1}{2}$ と $-\dfrac{1}{2}$ の固有状態になることが確かめられます。
 
 <figure class="problem-figure" markdown>
 ![ワイル粒子における右巻き成分と左巻き成分の運動量とスピンの向き](../../assets/figures/quantum-mechanics/15_000-t3-light.svg#only-light)
 ![ワイル粒子における右巻き成分と左巻き成分の運動量とスピンの向き](../../assets/figures/quantum-mechanics/15_000-t3-dark.svg#only-dark)
 </figure>
-
-質量ゼロの粒子は光速で進むため静止系を選べず，静止系の $S_z$ ではなく運動方向に沿ったスピンの向きで分類されます。
 
 <div class="tb-box" data-title="ワイル方程式とヘリシティ固有値" markdown>
 $$
