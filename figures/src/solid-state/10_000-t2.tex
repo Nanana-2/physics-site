@@ -1,0 +1,42 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  % Axes: T from -1.55 to 4.9, 1/chi from 0 to 2.55
+  \draw[axis] (-1.55,0) -- (4.95,0) node[right, lbl] {$T$};
+  \draw[axis] (0,0) -- (0,2.50) node[above, lbl] {$1/\chi$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Characteristic temperatures: -T_N = -1.15, T_N = 1.15, T_C = 1.90
+  \draw[line width=0.4pt] (-1.15,-0.05) -- (-1.15,0.05);
+  \node[below, lbl] at (-1.15,-0.04) {$-T_{\mathrm{N}}$};
+  \draw[line width=0.4pt] (1.15,-0.05) -- (1.15,0.05);
+  \node[below, lbl] at (1.15,-0.04) {$T_{\mathrm{N}}$};
+  \draw[line width=0.4pt] (1.90,-0.05) -- (1.90,0.05);
+  \node[below, lbl] at (1.90,-0.04) {$T_{\mathrm{C}}$};
+
+  % Slope m = 0.36
+  % 1) Paramagnet (theta = 0): dashed line from (0,0) to (4.5, 1.62)
+  \draw[curve, dashed] (0,0) -- (4.50, 1.62);
+  \node[lbl] at (3.20, 0.90) {$\theta = 0$};
+
+  % 2) Ferromagnet (theta = T_C = 1.90): solid line from (1.90, 0) to (4.65, 0.99)
+  \draw[curve] (1.90, 0) -- (4.65, 0.99);
+  \node[right, lbl] at (3.65, 0.45) {$\theta = T_{\mathrm{C}}$};
+
+  % 3) Antiferromagnet (theta = -T_N = -1.15):
+  %    dotted extrapolation (-1.15, 0) -> (1.15, 0.828)
+  %    solid CW line (1.15, 0.828) -> (4.30, 1.962)
+  %    solid ordered curve for T < T_N: rises smoothly from cusp at (1.15, 0.828)
+  \draw[dotted, line width=0.65pt] (-1.15, 0) -- (1.15, 0.828);
+  \draw[curve] (1.15, 0.828) -- (4.30, 1.962);
+  \draw[curve] (0.08, 1.68) .. controls (0.55, 1.12) and (0.90, 0.92) .. (1.15, 0.828);
+  \draw[dashed, line width=0.4pt] (1.15, 0) -- (1.15, 0.828);
+  \node[lbl] at (2.85, 1.82) {$\theta = -T_{\mathrm{N}}$};
+\end{tikzpicture}
+\end{document}

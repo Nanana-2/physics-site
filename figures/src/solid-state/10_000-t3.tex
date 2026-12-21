@@ -1,0 +1,23 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\small}
+]
+  \draw[axis] (0,0) -- (4.65,0) node[right, lbl] {$k$};
+  \draw[axis] (0,0) -- (0,2.55) node[above, lbl] {$\hbar\omega$};
+  \node[below left, lbl] at (0,0) {$O$};
+
+  % Linear acoustic phonon (dashed): slope 0.56
+  \draw[curve, dashed] (0,0) -- (3.85, 2.156);
+  \node[lbl] at (2.05, 1.52) {$\propto k$};
+
+  % Quadratic ferromagnetic magnon (solid): 0.16*x^2
+  \draw[curve, domain=0.0:3.75, samples=60]
+    plot (\x, {0.16*\x*\x});
+  \node[right, lbl] at (3.25, 1.48) {$\propto k^2$};
+\end{tikzpicture}
+\end{document}
