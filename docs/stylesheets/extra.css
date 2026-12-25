@@ -2567,3 +2567,21 @@ html { scroll-behavior: smooth; }
 .home-motion .home-fieldsdark .md-typeset a.home-tile--fig:is(:hover, :focus-visible) .home-tile__fig { background: #303030; }
 .home-motion .home-fieldsdark .md-typeset a.home-tile:not(.home-tile--fig) { background: #262626; }
 .home-motion .home-fieldsdark .md-typeset a.home-tile:not(.home-tile--fig):is(:hover, :focus-visible) { background: #303030; }
+
+/* ==========================================
+   トップの「何のサイト？」から運営者情報まで：分野の欄と同じ暗い面に続ける（2026-12-25 に無地の面から変更）。
+   ヒーローの題名と説明は中央にそろえる
+   ========================================== */
+.home-motion .home-hero__inner { text-align: center !important; }
+.home-motion .home-hero__lead { margin-left: auto; margin-right: auto; text-align: center; }
+@media screen and (min-width: 76.25em) { .home-motion .home-hero__title--wordmark img { margin-left: 0; } }
+.home-motion .md-typeset .home-fieldsdark .home-sec:has(> :is(#ai, #usage))::before { background: rgba(255, 255, 255, .04); }
+.home-motion .md-typeset .home-fieldsdark .home-sec:has(> #usage) a.page-links__button { background-color: rgba(255, 255, 255, .06); }
+.home-motion .md-typeset .home-fieldsdark .home-band { padding: 0; }
+@media (min-width: 1100px) { .home-motion .md-typeset .home-fieldsdark .home-band .home-tiles { grid-template-columns: repeat(3, 1fr); } }
+.home-motion .md-typeset .home-fieldsdark .home-band a.home-tile { border-radius: 0; border: 0; padding: 1.1rem 1.2rem; background: #262626; color: #fff; }
+.home-motion .md-typeset .home-fieldsdark .home-band a.home-tile:is(:hover, :focus-visible) { background: #303030; }
+.home-motion .md-typeset .home-fieldsdark .home-band .home-tile__desc { color: rgba(255, 255, 255, .72); }
+.home-motion .md-typeset .home-fieldsdark .home-band .home-sec:first-child { margin-top: 4.5rem; }
+.home-motion .md-typeset .home-fieldsdark .home-sec:has(> #ai) { margin-top: 6.75rem; }
+.home-motion .md-typeset .home-fieldsdark .owner__heading { color: #fff; }
