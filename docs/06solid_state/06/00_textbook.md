@@ -4,11 +4,9 @@ type: textbook
 
 # 自由電子模型の基本事項
 
-第5章までは，結晶をつくる原子核の揺れであるフォノンが固体の比熱を担う仕組みを見ました。ところが金属では，原子から離れた価電子が結晶全体を自由に動き回っています。
+第5章までは，結晶をつくる原子の並びと格子振動の性質を見てきました。ここからは，結晶の中を動き回る**電子**の振る舞いに目を向けます。
 
-まず古典力学と統計力学のままで金属中の電子を箱の中の理想気体とみなしてみると，オームの法則や光の反射はよく表すことができます。しかし同じ古典気体の計算を比熱に当てはめると，電子が $\dfrac{3}{2}k_{\mathrm{B}}$ の比熱をもつはずなのに実験ではそれだけの寄与が見当たらず，実験値と大きく食い違ってしまいます。
-
-この食い違いを解消するために量子力学の**パウリの排他原理**を取り入れると，電子比熱が小さく $T$ に比例する理由だけでなく，金属の硬さや電気伝導が成り立つ仕組みまで同じ枠組みで説明できるようになります。
+金属の中では，各原子の価電子が特定の原子から離れて結晶全体の中を自由に動き回ります。この単純な自由電子の集まりを考えるだけでも，オームの法則や光の反射，金属に特有の低い比熱といった性質を定量的に追うことができます。この章では，古典的なドルーデ模型の到達点と限界を確認したうえで，量子統計を取り入れたフェルミ気体によって金属の基本性質を整理します。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -20,67 +18,50 @@ type: textbook
 </ul>
 </section>
 
-## 古典自由電子模型で説明できることと限界
+## 金属中の古典電子気体とドルーデ模型
 
-最初は量子力学を使わずに，金属の性質がどこまで古典論で追えるかを確かめてみます。金属中の伝導電子を，数密度 $n$・電荷 $-e$・質量 $m$ をもち結晶中を走り回る古典粒子の集まりとみなします。
+電子の発見直後に提案された**ドルーデ模型**では，金属内の伝導電子を格子イオンの間を飛び回る古典的な気体とみなします。電子は平均して時間 $\tau$ に 1 回だけ格子欠陥や熱振動によって散乱され，そのたびに熱運動の向きがばらばらになると仮定します。
 
-外から電場 $\boldsymbol{\mathcal{E}}$ や磁束密度 $\boldsymbol{B}$ をかけると，電子はローレンツ力を受けて加速します。同時に結晶格子や不純物との衝突で運動量を失うため，平均の速度 $\boldsymbol{v}$ には緩和時間 $\tau$ で速度に比例する摩擦力がはたらくと考えます。これが**ドルーデ模型**の運動方程式です。
-
-$$
-m\frac{\mathrm{d}\boldsymbol{v}}{\mathrm{d}t} = q\left(\boldsymbol{\mathcal{E}} + \boldsymbol{v}\times\boldsymbol{B}\right) - \frac{m}{\tau}\boldsymbol{v}
-$$
-
-ここで電子なら $q = -e$ です。まず磁場がなく $x$ 方向に一様な直流電場 $\mathcal{E}$ をかけた定常状態 $\dfrac{\mathrm{d}v}{\mathrm{d}t} = 0$ を計算してみます。
+この散乱による抵抗力を平均速度に比例する摩擦項で表すと，電場 $\boldsymbol{\mathcal{E}}$ と磁束密度 $\boldsymbol{B}$ のもとで電子が従う平均の運動方程式が得られます。
 
 $$
-\begin{aligned}
-0 &= -e\mathcal{E} - \frac{m}{\tau}v_{\mathrm{d}} \\
-v_{\mathrm{d}} &= -\frac{e\tau\mathcal{E}}{m}
-\end{aligned}
+m\left(\frac{d\boldsymbol{v}}{dt} + \frac{\boldsymbol{v}}{\tau}\right) = -e(\boldsymbol{\mathcal{E}} + \boldsymbol{v}\times\boldsymbol{B})
 $$
 
-この一定の速さに達した速度 $v_{\mathrm{d}}$ を**ドリフト速度**といいます。電流密度は $j = -nev_{\mathrm{d}}$ なので，代入するとオームの法則 $j = \sigma_0\mathcal{E}$ が現れ，直流電気伝導度 $\sigma_0$ が求まります。
+一様な直流電場 $\boldsymbol{\mathcal{E}}$ だけを加えた定常状態 $d\boldsymbol{v}/dt = \boldsymbol{0}$ では，電子は一定の平均速度である**ドリフト速度** $\boldsymbol{v}_{\mathrm{d}} = -\dfrac{e\tau}{m}\boldsymbol{\mathcal{E}}$ を保ちます。電子の数密度を $n$ とすると電流密度は $\boldsymbol{j} = -ne\boldsymbol{v}_{\mathrm{d}} = \sigma_0\boldsymbol{\mathcal{E}}$ となり，オームの法則が現れます。
+
+ここに磁場 $\boldsymbol{B}$ を電流と垂直に加えると，電子はローレンツ力を受けて試料の横方向へ押され，側面に電荷が溜まって電場が生まれます。これが**ホール効果**です。横方向の力が釣り合う定常状態では，電流密度と横電場の比から**ホール係数** $R_{\mathrm{H}}$ が求まり，電子の符号に応じて負の値をとります。
 
 $$
-j = -ne\left(-\frac{e\tau\mathcal{E}}{m}\right) = \frac{ne^2\tau}{m}\mathcal{E} \implies \sigma_0 = \frac{ne^2\tau}{m}
+R_{\mathrm{H}} = -\frac{1}{ne}
 $$
 
-さらに磁場 $\boldsymbol{B} = B\boldsymbol{e}_z$ を加えて $y$ 方向に電流が流れない条件 $v_y = 0$ を課すと，ローレンツ力を打ち消す横電場 $\mathcal{E}_y = v_x B$ が生じます。これが**ホール効果**であり，ホール係数 $R_{\mathrm{H}} = \dfrac{\mathcal{E}_y}{j_x B} = \dfrac{1}{nq}$ からキャリアの符号と数密度 $n$ を求めることができます。
-
-同じ方程式を時間変化する光や交流電場 $\mathcal{E} \propto e^{-i\omega t}$ に当てはめると，光学的な性質も計算できます。$\dfrac{\mathrm{d}}{\mathrm{d}t} \to -i\omega$ とおいて解き，変位電流 $-i\omega\varepsilon_0\mathcal{E}$ と足し合わせると，比誘電関数 $\varepsilon_{\mathrm{r}}(\omega)$ が求まります。
+一方，角振動数 $\omega$ の交流電場 $\boldsymbol{\mathcal{E}}(t) \propto e^{-i\omega t}$ を加えると，時間微分が $-i\omega$ に置き換わるため交流電気伝導度は $\sigma(\omega) = \dfrac{\sigma_0}{1 - i\omega\tau}$ になります。マクスウェル方程式の電流項へ組み込むと，散乱を無視できる高い振動数 $\omega\tau \gg 1$ において金属の比誘電関数は次の形になります。
 
 $$
-\begin{aligned}
-\sigma(\omega) &= \frac{\sigma_0}{1 - i\omega\tau} \\
-\varepsilon_{\mathrm{r}}(\omega) &= 1 + \frac{i\sigma(\omega)}{\varepsilon_0\omega} \approx 1 - \frac{\omega_{\mathrm{p}}^{\,2}}{\omega^2}
-\end{aligned}
+\varepsilon_{\mathrm{r}}(\omega) = 1 - \frac{\omega_{\mathrm{p}}^{\,2}}{\omega^2}
 $$
 
-2つ目の近似は高周波極限 $\omega\tau \gg 1$ をとったものです。ここで現れる $\omega_{\mathrm{p}} = \sqrt{\dfrac{ne^2}{\varepsilon_0 m}}$ を**プラズマ角振動数**といいます。
+ここで $\omega_{\mathrm{p}} = \sqrt{\dfrac{ne^2}{\varepsilon_0 m}}$ を**プラズマ角振動数**といいます。下の図のように $\omega < \omega_{\mathrm{p}}$ の領域では $\varepsilon_{\mathrm{r}}(\omega) < 0$ となるため電磁波は金属の内部へ進めず表面で全反射されますが，紫外域の $\omega > \omega_{\mathrm{p}}$ に達すると $\varepsilon_{\mathrm{r}}(\omega) > 0$ に転じて金属は光を通すようになります。
 
 <figure class="problem-figure" markdown>
 ![プラズマ角振動数の前後における比誘電関数の符号変化](../../assets/figures/solid-state/06_000-t2-light.svg#only-light)
 ![プラズマ角振動数の前後における比誘電関数の符号変化](../../assets/figures/solid-state/06_000-t2-dark.svg#only-dark)
 </figure>
 
-上の図のように，$\omega < \omega_{\mathrm{p}}$ の領域では $\varepsilon_{\mathrm{r}}(\omega) < 0$ となるため電磁波が金属の内部へ進めず全反射されます。一方，$\omega > \omega_{\mathrm{p}}$ の高い振動数では $\varepsilon_{\mathrm{r}}(\omega) > 0$ に転じて透過するため，金属が可視光を反射して紫外線で透明になる性質は古典論の範囲で説明できます。
-
-<div class="tb-box" data-title="ドルーデ模型の伝導度とプラズマ角振動数" markdown>
+<div class="tb-box" data-title="ドルーデ模型の基本式" markdown>
 $$
 \begin{aligned}
 \sigma_0 &= \frac{ne^2\tau}{m} \\
-R_{\mathrm{H}} &= \frac{1}{nq} \\
-\sigma(\omega) &= \frac{\sigma_0}{1 - i\omega\tau} \\
-\omega_{\mathrm{p}} &= \sqrt{\frac{ne^2}{\varepsilon_0 m}}
+R_{\mathrm{H}} &= -\frac{1}{ne} \\
+\varepsilon_{\mathrm{r}}(\omega) &= 1 - \frac{\omega_{\mathrm{p}}^{\,2}}{\omega^2}
 \end{aligned}
 $$
+
+プラズマ角振動数は $\omega_{\mathrm{p}} = \sqrt{\dfrac{ne^2}{\varepsilon_0 m}}$ で与えられます。
 </div>
 
-ところが同じ古典模型を**熱と比熱**の計算に使うと，実験との大きなずれが現れます。
-
-古典統計力学のエネルギー等分配則によれば，自由に動く $N$ 個の電子の内部エネルギーは $U_{\mathrm{cl}} = \dfrac{3}{2}N k_{\mathrm{B}}T$ であり，温度によらない電子比熱 $C_{\mathrm{el,cl}} = \dfrac{3}{2}N k_{\mathrm{B}}$ をもつはずです。これは室温で格子比熱 $3N k_{\mathrm{B}}$ の半分にあたる大きさですが，実際の金属を測ると電子の比熱は室温付近ではその $100$ 分の $1$ 程度しか見えず，しかも温度 $T$ に比例して $0$ へ向かいます。
-
-さらに，なぜいくつかの金属ではホール係数 $R_{\mathrm{H}}$ が負ではなく正になるのかも古典電子気体では説明できません。まずは古典模型の基本を次の3題で確かめ，次の節から量子力学を取り入れてこの食い違いの理由を調べます。
+ドルーデ模型はこのように電気伝導や光学応答を見事に説明しました。しかし古典気体として電子を扱うと，1 原子あたり自由電子 1 個の金属でも室温で電子による定積比熱 $C_V = \dfrac{3}{2}Nk_{\mathrm{B}}$ が格子比熱 $3Nk_{\mathrm{B}}$ に上乗せされるはずですが，実際にはその $1\%$ 未満しか観測されません。さらにアルミニウムなどの一部の金属では，ホール係数 $R_{\mathrm{H}}$ が負ではなく正になるという謎も残ります。
 
 <div class="textbook-problems" markdown>
 - [ドルーデ模型と電気伝導度](06_040.md)
@@ -88,85 +69,42 @@ $$
 - [交流伝導度とプラズマ周波数](06_060.md)
 </div>
 
-## 量子力学とパウリの排他原理によるフェルミ球
+## 絶対零度の自由電子気体とフェルミ球
 
-古典論のずれを解消するため，電子を箱の中の量子力学的な粒子として扱い直してみます。一辺 $L$・体積 $V = L^3$ の立方体の箱に $N$ 個の自由電子を閉じ込め，各方向に周期 $L$ の周期境界条件を課します。
+電子比熱の謎を解く鍵は，電子が**パウリの排他原理**に従うフェルミ粒子である点にあります。一辺 $L$，体積 $V = L^3$ の立方体の箱の中に $N$ 個の自由電子を入れ，周期境界条件を課すと，許される波数ベクトルは成分ごとに $\dfrac{2\pi}{L}$ 間隔の格子点上に並びます。
 
-ポテンシャルが $0$ の箱の中では，定常状態のシュレーディンガー方程式 $-\dfrac{\hbar^2}{2m}\nabla^2\psi = E\psi$ の解は平面波 $\psi(\boldsymbol{r}) = \dfrac{1}{\sqrt{V}}e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$ になります。境界条件 $e^{ik_x L} = e^{ik_y L} = e^{ik_z L} = 1$ から，許される波数ベクトル $\boldsymbol{k}$ とエネルギー $E$ は整数 $(n_x, n_y, n_z)$ を用いて次で決まります。
+各波数 $\boldsymbol{k}$ の状態には上向きと下向きのスピンで 2 個の電子しか入れないため，絶対零度 $T = 0$ の電子は原点 $\boldsymbol{k} = \boldsymbol{0}$ を中心にエネルギー $E(\boldsymbol{k}) = \dfrac{\hbar^2 k^2}{2m}$ の低い状態から順に詰まっていきます。その結果，波数空間には半径 $k_{\mathrm{F}}$ の**フェルミ球**ができます。全電子数 $N$ を数え上げると，**フェルミ波数** $k_{\mathrm{F}}$ は電子の数密度 $n = N/V$ だけで決まります。
 
+$$
+k_{\mathrm{F}} = (3\pi^2 n)^{1/3}
+$$
+
+フェルミ球の表面に対応する最高占有エネルギー $E_{\mathrm{F}} = \dfrac{\hbar^2 k_{\mathrm{F}}^{\,2}}{2m}$ を**フェルミエネルギー**といい，温度に換算した $T_{\mathrm{F}} = \dfrac{E_{\mathrm{F}}}{k_{\mathrm{B}}}$ を**フェルミ温度**といいます。たとえば典型的な金属であるナトリウムでは $n \approx 2.65 \times 10^{28}\ \mathrm{m^{-3}}$ から $E_{\mathrm{F}} \approx 3.2\ \mathrm{eV}$，$T_{\mathrm{F}} \approx 3.8 \times 10^4\ \mathrm{K}$ となり，融点をはるかに超える高いエネルギースケールをもちます。
+
+絶対零度であっても，電子は最低準位に固まることができず高い運動エネルギーをもちます。波数空間の球内を積分すると全運動エネルギー $E_0 = \dfrac{3}{5}NE_{\mathrm{F}}$ が得られ，体積微分 $p = -\dfrac{\partial E_0}{\partial V}$ から有限の**縮退圧**と**体積弾性率** $B = -V\dfrac{\partial p}{\partial V}$ が生じます。
+
+$$
+p = \frac{2}{5}nE_{\mathrm{F}}
+$$
+
+さらに，エネルギー $E$ と $E + dE$ の間にある状態数を表す**状態密度** $D(E)$ を用いると，今後の熱力学や磁性の計算が見通しよくなります。3 次元の自由電子では $D(E) \propto E^{1/2}$ となり，フェルミ面上の値だけで整理すると $D(E_{\mathrm{F}}) = \dfrac{3N}{2E_{\mathrm{F}}}$ の簡潔な関係が得られます。
+
+<aside class="rigor-note" data-summary="次元ごとの自由電子の状態密度 $D(E)$" markdown>
+スピン縮退 2 を含めた自由電子の状態密度 $D(E)$ は，空間の次元 $d$ によってエネルギー依存性が変わります。3 次元では $D(E) \propto E^{1/2}$，2 次元ではエネルギーによらない定数 $D(E) = \dfrac{mL^2}{\pi\hbar^2}$，1 次元では $D(E) \propto E^{-1/2}$ になります。とくにフェルミエネルギー $E_{\mathrm{F}}$ での値は，どの次元でも全電子数 $N$ を用いて $D(E_{\mathrm{F}}) = \dfrac{d\,N}{2E_{\mathrm{F}}}$ と統一して書くことができます。
+</aside>
+
+<div class="tb-box" data-title="絶対零度の自由電子気体" markdown>
 $$
 \begin{aligned}
-\boldsymbol{k} &= \frac{2\pi}{L}(n_x, n_y, n_z) \\
-E &= \frac{\hbar^2 k^2}{2m}
-\end{aligned}
-$$
-
-ここで波数空間には体積 $\left(\dfrac{2\pi}{L}\right)^3$ ごとに1つの状態が並びます。古典粒子であれば絶対零度 $T = 0$ ですべての電子がエネルギー $0$ の静止状態 $k = 0$ に落ち込みますが，電子はフェルミ粒子なので同じ量子状態に2個以上入ることができません。**パウリの排他原理**によって，1つの $\boldsymbol{k}$ にスピン上向きと下向きの2個ずつ，エネルギーの低い状態から順に詰まっていきます。
-
-その結果，絶対零度では原点を中心とする半径 $k_{\mathrm{F}}$ の球の内部がすべて占有されます。この球を**フェルミ球**，境界の面を**フェルミ面**，表面のエネルギー $E_{\mathrm{F}} = \dfrac{\hbar^2 k_{\mathrm{F}}^{\,2}}{2m}$ を**フェルミエネルギー**といいます。
-
-球の体積を1状態あたりの体積で割り，スピンの $2$ を掛けて全電子数 $N$ と等しいとおけば，$k_{\mathrm{F}}$ が数密度 $n = N/V$ だけで決まります。
-
-$$
-\begin{aligned}
-N &= 2\cdot\frac{\frac{4}{3}\pi k_{\mathrm{F}}^{\,3}}{(2\pi/L)^3} = \frac{V k_{\mathrm{F}}^{\,3}}{3\pi^2} \\
-k_{\mathrm{F}} &= \left(3\pi^2 n\right)^{1/3}
-\end{aligned}
-$$
-
-実際の金属の数密度でどれほどの大きさになるかを計算してみると，古典論が合わなかった理由が見えてきます。たとえばナトリウムでは $n = 2.65 \times 10^{28}\ \mathrm{m^{-3}}$ より $E_{\mathrm{F}} \approx 3.24\ \mathrm{eV}$ となり，これを温度に換算した**フェルミ温度** $T_{\mathrm{F}} = \dfrac{E_{\mathrm{F}}}{k_{\mathrm{B}}}$ は約 $3.8 \times 10^4\ \mathrm{K}$ になります。
-
-室温 $T \approx 300\ \mathrm{K}$ はフェルミ温度より $100$ 倍以上も低いため，室温の金属の電子は古典気体とは異なり，ほぼ絶対零度に近い強く縮退した状態にあることがわかります。
-
-この基底状態から，金属の硬さに関わる圧力も求めることができます。波数 $k$ から $k + \mathrm{d}k$ の球殻にある状態数 $\dfrac{Vk^2}{\pi^2}\,\mathrm{d}k$ にエネルギー $\dfrac{\hbar^2 k^2}{2m}$ を掛けて $k_{\mathrm{F}}$ まで積分すると，全エネルギー $E_0$ が求まります。
-
-$$
-E_0 = \int_0^{k_{\mathrm{F}}} \frac{\hbar^2 k^2}{2m}\cdot\frac{V k^2}{\pi^2}\,\mathrm{d}k = \frac{V\hbar^2 k_{\mathrm{F}}^{\,5}}{10\pi^2 m} = \frac{3}{5}N E_{\mathrm{F}}
-$$
-
-箱の体積 $V$ を縮めると $k_{\mathrm{F}} = (3\pi^2 N/V)^{1/3} \propto V^{-1/3}$ に従って $E_{\mathrm{F}} \propto V^{-2/3}$ が上がります。そのため絶対零度であっても電子気体を押し縮めるのに仕事が要り，正の**縮退圧** $p$ と体積弾性率 $B$ が生まれます。
-
-$$
-\begin{aligned}
-p &= -\left(\frac{\partial E_0}{\partial V}\right)_N = \frac{2}{5}n E_{\mathrm{F}} \\
-B &= -V\left(\frac{\partial p}{\partial V}\right)_N = \frac{2}{3}n E_{\mathrm{F}}
-\end{aligned}
-$$
-
-さらに有限温度の議論へ進む準備として，エネルギー $E$ と $E + \mathrm{d}E$ の間の状態数を表す**状態密度** $D(E)$ も数えておきます。エネルギー $E$ 以下の状態総数 $\mathcal{N}(E)$ は，どの空間次元 $d = 1, 2, 3$ でも波数の次元から $\mathcal{N}(E) \propto k^d \propto E^{d/2}$ に比例します。これを $E$ で微分し，$\mathcal{N}(E_{\mathrm{F}}) = N$ を用いると，次元ごとの詳しい定数を消した共通の表式が得られます。
-
-$$
-D(E) = \frac{\mathrm{d}\mathcal{N}}{\mathrm{d}E} = \frac{d}{2}\frac{\mathcal{N}(E)}{E} \implies D(E_{\mathrm{F}}) = \frac{dN}{2E_{\mathrm{F}}}
-$$
-
-<div class="tb-box" data-title="フェルミ球・縮退圧・状態密度" markdown>
-数密度 $n = N/V$ の3次元自由電子気体では，絶対零度の量とフェルミエネルギーでの状態密度が次で与えられます。
-
-$$
-\begin{aligned}
-k_{\mathrm{F}} &= \left(3\pi^2 n\right)^{1/3} \\
+k_{\mathrm{F}} &= (3\pi^2 n)^{1/3} \\
 E_0 &= \frac{3}{5}N E_{\mathrm{F}} \\
 p &= \frac{2}{5}n E_{\mathrm{F}} \\
 D(E_{\mathrm{F}}) &= \frac{3N}{2E_{\mathrm{F}}}
 \end{aligned}
 $$
+
+体積弾性率は $B = \dfrac{5}{3}p = \dfrac{2}{3}nE_{\mathrm{F}}$ となります。
 </div>
-
-<aside class="rigor-note" data-summary="1次元・2次元・3次元の状態密度 D(E) の違いを比べる" markdown>
-各次元で $\mathcal{N}(E)$ を数えて $E$ で微分すると，状態密度のエネルギー依存性が次のように変わります。
-
-$$
-\begin{aligned}
-\text{3D}:\quad D(E) &= \frac{V}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{E} \\
-\text{2D}:\quad D(E) &= \frac{Am}{\pi\hbar^2} \\
-\text{1D}:\quad D(E) &= \frac{L}{\pi\hbar}\sqrt{\frac{2m}{E}}
-\end{aligned}
-$$
-
-3次元では $D(E)$ が $\sqrt{E}$ で増え，2次元ではエネルギーによらない定数，1次元では $1/\sqrt{E}$ で減ります。この傾きの符号の違いが，有限温度での化学ポテンシャル $\mu(T)$ の動き方を決めます。
-</aside>
-
-箱の境界条件からのフェルミ波数・縮退圧・各次元の状態密度の導出は，次の3題で実際に手を動かして確かめます。
 
 <div class="textbook-problems" markdown>
 - [箱の中の自由電子とフェルミ波数](06_010.md)
@@ -174,102 +112,59 @@ $$
 - [状態密度とフェルミエネルギー](06_020.md)
 </div>
 
-## ゾンマーフェルト展開による電子比熱と電気伝導の説明
+## 有限温度の電子比熱とゾンマーフェルト展開
 
-続いて，電子の比熱がなぜ古典値の約 $100$ 分の $1$ しか出ないのかを，$k_{\mathrm{B}}T \ll E_{\mathrm{F}}$ を満たす有限温度 $T > 0$ の計算で調べます。
-
-温度を上げても，フェルミ面のずっと下にある電子はすぐ上の状態が別の電子でふさがっているため，熱エネルギー $\sim k_{\mathrm{B}}T$ を受け取ることができません。下の図のように，フェルミ・ディラック分布 $f(E) = \dfrac{1}{e^{(E - \mu)/k_{\mathrm{B}}T} + 1}$ が $T = 0$ の階段からなまって変化できるのは，化学ポテンシャル $\mu \approx E_{\mathrm{F}}$ のまわり幅 $\sim k_{\mathrm{B}}T$ の殻にいる電子だけです。
+ナトリウムの例で見たように，金属中の電子は室温 $T \approx 300\ \mathrm{K}$ でも $T \ll T_{\mathrm{F}}$ の強い縮退状態にあります。温度を $0$ から $T$ へ上げても，フェルミ分布 $f(E) = \dfrac{1}{e^{(E - \mu)/(k_{\mathrm{B}}T)} + 1}$ が変化するのはフェルミ面付近の幅 $k_{\mathrm{B}}T$ の領域だけです。
 
 <figure class="problem-figure" markdown>
 ![フェルミ・ディラック分布の熱による変化](../../assets/figures/solid-state/06_000-t1-light.svg#only-light)
 ![フェルミ・ディラック分布の熱による変化](../../assets/figures/solid-state/06_000-t1-dark.svg#only-dark)
 </figure>
 
-まず定性的に見ると，全電子 $N$ 個のうち熱励起に参加できる割合は約 $\dfrac{T}{T_{\mathrm{F}}}$ であり，それぞれが約 $k_{\mathrm{B}}T$ のエネルギーを得るため，電子比熱は $C_{\mathrm{el}} \sim N k_{\mathrm{B}}\dfrac{T}{T_{\mathrm{F}}}$ と室温で古典値の $100$ 分の $1$ 程度に抑えられます。
+フェルミ海の奥深くにある電子はすぐ上の状態がすべて埋まっているため，熱エネルギーを受け取ることができません。励起に参加できるのは全電子 $N$ 個のうちおよそ $\dfrac{T}{T_{\mathrm{F}}}$ の割合だけで，それぞれが約 $k_{\mathrm{B}}T$ のエネルギーを得るため，電子比熱は $C_{\mathrm{el}} \sim N k_{\mathrm{B}}\dfrac{T}{T_{\mathrm{F}}}$ 程度に小さくなります。室温では $T/T_{\mathrm{F}} \sim 10^{-2}$ なので，これが古典値より 2 桁小さい理由です。
 
-これを正確に計算するために，滑らかな関数 $H(E)$ にフェルミ分布 $f(E)$ を掛けた積分を $T^2$ の項まで展開する**ゾンマーフェルト展開**を行います。原始関数 $K(E)$ を導入して部分積分すると，$K(0) = 0$ と $f(\infty) = 0$ より境界項が消えて次の形になります。
+この見積もりを厳密にする計算手法が**ゾンマーフェルト展開**です。任意の滑らかな関数 $H(E)$ とフェルミ分布の積の積分を $k_{\mathrm{B}}T \ll \mu$ のもとで展開すると，$E = \mu$ での微係数に比例する $T^2$ の補正項が系統的に現れます。全粒子数 $N$ が保存される条件から化学ポテンシャル $\mu(T)$ は高温側へ行くにつれてわずかに下がり，内部エネルギー $U(T)$ には $D(E_{\mathrm{F}})(k_{\mathrm{B}}T)^2$ に比例する熱励起項が加わります。
 
-$$
-\begin{aligned}
-K(E) &= \int_0^E H(E')\,\mathrm{d}E' \\
-\int_0^\infty H(E) f(E)\,\mathrm{d}E &= \int_0^\infty K(E)\left(-\frac{\partial f}{\partial E}\right)\mathrm{d}E
-\end{aligned}
-$$
+<aside class="rigor-note" data-summary="ゾンマーフェルト展開における $(k_{\mathrm{B}}T)^2$ 項のしくみ" markdown>
+状態密度 $D(E)$ がエネルギーとともに増える 3 次元では，化学ポテンシャル $\mu$ より上の空いた状態数が下の占有状態数より多いため，粒子数一定を保つと $\mu(T) \approx E_{\mathrm{F}}\left[1 - \dfrac{\pi^2}{12}\left(\dfrac{T}{T_{\mathrm{F}}}\right)^2\right]$ のように下がります。一方，内部エネルギー $U(T) = \displaystyle\int_0^\infty E\,D(E)f(E)\,dE$ を展開すると，$\mu(T)$ の低下に伴う項と熱分布の広がりによる項のうち $D'(E_{\mathrm{F}})$ に比例する部分が打ち消し合い，フェルミ面の状態密度 $D(E_{\mathrm{F}})$ だけで決まる $\Delta U = \dfrac{\pi^2}{6}D(E_{\mathrm{F}})(k_{\mathrm{B}}T)^2$ が残ります。
+</aside>
 
-ここで $-\dfrac{\partial f}{\partial E}$ は $E = \mu$ のまわりにだけ山をもつ偶関数です。下限を $-\infty$ に広げ，$x = \dfrac{E - \mu}{k_{\mathrm{B}}T}$ とおいて $K(E)$ を $\mu$ のまわりで2次まで展開すると，奇関数の1次項は積分で $0$ になります。2次の項に現れる標準積分を用いると，展開公式が得られます。
+その結果，自由電子気体の定積電子比熱 $C_{\mathrm{el}} = \dfrac{\partial U}{\partial T}$ は温度 $T$ に比例します。
 
 $$
-\begin{aligned}
-\int_{-\infty}^\infty \frac{x^2 e^x}{(e^x + 1)^2}\,\mathrm{d}x &= \frac{\pi^2}{3} \\
-\int_0^\infty H(E) f(E)\,\mathrm{d}E &\approx \int_0^\mu H(E)\,\mathrm{d}E + \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2 H'(\mu)
-\end{aligned}
+C_{\mathrm{el}} = \frac{\pi^2}{3}k_{\mathrm{B}}^{\,2} D(E_{\mathrm{F}})T = \frac{\pi^2}{2}N k_{\mathrm{B}}\frac{T}{T_{\mathrm{F}}}
 $$
 
-まず全電子数 $N$ の積分に $H = D$ としてこの公式を当てはめ，絶対零度の電子数と等しいとおきます。微小なずれ $\mu - E_{\mathrm{F}}$ について整理すると，化学ポテンシャルの温度変化が求まります。
+実際の金属を極低温まで冷やすと，第5章の格子振動による比熱 $A T^3$ と電子比熱 $\gamma T$ が同じ程度の大きさになります。したがって全比熱は $C_V = \gamma T + A T^3$ となり，$C_V/T$ を $T^2$ に対してプロットした直線の切片から電子比熱係数 $\gamma$，傾きからデバイ温度を実験的に分離することができます。
 
-$$
-\begin{aligned}
-D(E_{\mathrm{F}})(\mu - E_{\mathrm{F}}) + \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2 D'(E_{\mathrm{F}}) &\approx 0 \\
-\mu(T) &\approx E_{\mathrm{F}} - \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2\frac{D'(E_{\mathrm{F}})}{D(E_{\mathrm{F}})}
-\end{aligned}
-$$
-
-3次元では $D(E) \propto \sqrt{E}$ より $\dfrac{D'(E_{\mathrm{F}})}{D(E_{\mathrm{F}})} = \dfrac{1}{2E_{\mathrm{F}}}$ なので，$\mu(T) \approx E_{\mathrm{F}}\left[1 - \dfrac{\pi^2}{12}\left(\dfrac{T}{T_{\mathrm{F}}}\right)^2\right]$ となります。温度が上がると状態密度が大きい高エネルギー側へ電子が逃げる分を補うように，$\mu$ がわずかに下がります。
-
-続いて内部エネルギー $U(T)$ の積分に $H = E D$ として当てはめると，先ほど求めた $\mu - E_{\mathrm{F}}$ の項と $D'(E_{\mathrm{F}})$ の項が逆符号になって打ち消し合います。
-
-$$
-\begin{aligned}
-U(T) &\approx E_0 + E_{\mathrm{F}} D(E_{\mathrm{F}})(\mu - E_{\mathrm{F}}) + \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2\left[D(E_{\mathrm{F}}) + E_{\mathrm{F}} D'(E_{\mathrm{F}})\right] \\
-&= E_0 + \frac{\pi^2}{6}D(E_{\mathrm{F}})(k_{\mathrm{B}}T)^2
-\end{aligned}
-$$
-
-これを温度 $T$ で微分すると，電子比熱 $C_{\mathrm{el}} = \gamma T$ が得られます。3次元の $D(E_{\mathrm{F}}) = \dfrac{3N}{2E_{\mathrm{F}}}$ を代入すれば，定性的な見積もりと同じく $T/T_{\mathrm{F}}$ に比例する結果になり，第5章の格子比熱 $\beta T^3$ と合わせて $C/T = \gamma + \beta T^2$ から実験的にも分離できます。
-
-$$
-C_{\mathrm{el}} = \gamma T = \frac{\pi^2}{3}k_{\mathrm{B}}^{\,2} D(E_{\mathrm{F}}) T = \frac{\pi^2}{2}N k_{\mathrm{B}}\frac{T}{T_{\mathrm{F}}}
-$$
-
-さらにエントロピー $S(T) = \gamma T$ とヘルムホルツ自由エネルギー $F(T) = E_0 - \dfrac{1}{2}\gamma T^2$ を計算すれば，有限温度の圧力 $p(T)$ も続けて求めることができます。
-
-$$
-p(T) = -\left(\frac{\partial F}{\partial V}\right)_T \approx p_0\left[1 + \frac{5\pi^2}{12}\left(\frac{T}{T_{\mathrm{F}}}\right)^2\right]
-$$
-
-<div class="tb-box" data-title="ゾンマーフェルト展開と低温の電子熱力学" markdown>
-$$
-\begin{aligned}
-\int_0^\infty H(E) f(E)\,\mathrm{d}E &\approx \int_0^\mu H(E)\,\mathrm{d}E + \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2 H'(\mu) \\
-\mu(T) &\approx E_{\mathrm{F}} - \frac{\pi^2}{6}(k_{\mathrm{B}}T)^2\frac{D'(E_{\mathrm{F}})}{D(E_{\mathrm{F}})} \\
-C_{\mathrm{el}} &= \frac{\pi^2}{3}k_{\mathrm{B}}^{\,2} D(E_{\mathrm{F}}) T \\
-F(T) &\approx E_0 - \frac{1}{2}\gamma T^2
-\end{aligned}
-$$
-</div>
-
-なお，パウリの排他原理によってほとんどの電子がフェルミ海の奥にあっても，第1節のドルーデ模型で全電子密度 $n$ を用いた電気伝導度 $\sigma_0 = \dfrac{ne^2\tau}{m}$ が成り立つ理由は波数空間を見ると確かめることができます。一様な電場 $\mathcal{E}$ がかかると，運動方程式 $\hbar\dot{\boldsymbol{k}} = -e\boldsymbol{\mathcal{E}}$ に従ってフェルミ球全体が波数空間の中で $\delta k_x = -\dfrac{e\mathcal{E}\tau}{\hbar}$ だけわずかにずれます。
+ここで 1 つの素朴な疑問が残ります。比熱に参加するのがフェルミ面付近のわずかな電子だけであるなら，なぜ第1節のドルーデ模型の電気伝導度 $\sigma_0 = \dfrac{ne^2\tau}{m}$ には全電子密度 $n$ が現れるのでしょうか。
 
 <figure class="problem-figure" markdown>
 ![電場によるフェルミ球のわずかな移動](../../assets/figures/solid-state/06_000-t3-light.svg#only-light)
 ![電場によるフェルミ球のわずかな移動](../../assets/figures/solid-state/06_000-t3-dark.svg#only-dark)
 </figure>
 
-フェルミ球の内部では $+k_x$ と $-k_x$ の電子が対になって電流を打ち消し合うため，正味の電流を運んでいるのはフェルミ面の端にある一部の電子だけです。ところがその一部の電子は大きなフェルミ速度 $v_{\mathrm{F}}$ で動くため，全体の寄与を足し合わせると，全電子数 $n$ がそろって小さなドリフト速度 $v_{\mathrm{d}}$ で動く場合と同じ電流密度 $j = \sigma_0\mathcal{E}$ になります。
+上の図のように電場 $\boldsymbol{\mathcal{E}}$ をかけると，定常状態ではフェルミ球全体が波数空間でわずかに $\delta k_x = -\dfrac{e\mathcal{E}\tau}{\hbar}$ だけずれます。内側では $+\boldsymbol{k}$ と $-\boldsymbol{k}$ の電子が対になって電流を打ち消し合うため，正味の電流を運んでいるのは確かにフェルミ面の端にあるごく一部の電子だけです。ところがその一部の電子は大きなフェルミ速度 $v_{\mathrm{F}}$ で動いているため，割合 $\dfrac{v_{\mathrm{d}}}{v_{\mathrm{F}}}$ に速度 $v_{\mathrm{F}}$ を掛けると $v_{\mathrm{F}}$ が打ち消し合い，結果として全電子数 $n$ にドリフト速度 $v_{\mathrm{d}}$ を掛けた古典式と同じ $\boldsymbol{j} = -ne\boldsymbol{v}_{\mathrm{d}}$ が成り立ちます。
 
-<aside class="rigor-note" data-summary="フェルミ面のわずかな移動が全電子のドリフト電流に等しい理由" markdown>
-フェルミ面の右端と左端のずれを平均すると，フェルミ速度 $v_{\mathrm{F}} = \dfrac{\hbar k_{\mathrm{F}}}{m}$ で動く電子の割合はおよそ $\dfrac{|\delta k_x|}{k_{\mathrm{F}}} = \dfrac{v_{\mathrm{d}}}{v_{\mathrm{F}}}$ です。したがって正味の電流密度は $j \sim n e v_{\mathrm{F}} \cdot \dfrac{v_{\mathrm{d}}}{v_{\mathrm{F}}} = n e v_{\mathrm{d}}$ となり，見かけ上は全電子 $n$ 個がドリフト速度 $v_{\mathrm{d}}$ で運ぶ式と一致します。
-</aside>
+<div class="tb-box" data-title="有限温度の自由電子気体" markdown>
+$$
+\begin{aligned}
+\mu(T) &\approx E_{\mathrm{F}}\left[1 - \frac{\pi^2}{12}\left(\frac{T}{T_{\mathrm{F}}}\right)^2\right] \\
+C_{\mathrm{el}} &= \frac{\pi^2}{3}k_{\mathrm{B}}^{\,2} D(E_{\mathrm{F}})T = \gamma T \\
+\frac{C_V}{T} &= \gamma + A T^2
+\end{aligned}
+$$
 
-こうして自由電子模型に量子論を組み合わせることで，電子比熱・縮退圧・電気伝導・光学反射を一つのモデルで整理できました。ただしまだ一様な箱を考えているため，なぜ銅は金属でシリコンやダイヤモンドは絶縁体・半導体になるのか，なぜ正孔のように $R_{\mathrm{H}} > 0$ の物質があるのかまでは答えられません。次の第7章では結晶の原子核がつくる**周期ポテンシャル**を取り入れ，物質が金属と絶縁体に分かれる仕組みを見ていきます。
-
-ゾンマーフェルト展開の導出と低温熱力学，そして実験データから電子とフォノンの比熱を分ける方法は，次の3題で確かめることができます。
+極低温の比熱では $C_V/T$ を $T^2$ に対してプロットすることで電子の寄与 $\gamma$ と格子の寄与 $A$ を分けることができます。
+</div>
 
 <div class="textbook-problems" markdown>
 - [電子比熱とゾンマーフェルト展開](06_030.md)
 - [自由電子気体の低温熱力学](06_035.md)
 - [金属の比熱：電子とフォノンの分離](06_070.md)
 </div>
+
+ここまで電子が自由空間を動く模型を見てきましたが，実際の結晶にあるイオンの周期ポテンシャルを取り入れると，物質が金属になるか絶縁体になるかの違いや正のホール係数の謎が見えてきます。続く第7章では，周期ポテンシャルによって生まれるエネルギーバンドの基本を学びます。
 
 <section class="related" aria-label="発展・関連" markdown>
 <span class="related__label">発展</span>

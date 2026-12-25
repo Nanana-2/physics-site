@@ -21,7 +21,7 @@ type: textbook
 
 ## ゼロ抵抗とマイスナー効果
 
-電気抵抗が完全にゼロである仮想的な金属を**完全導体**といいます。散乱がないため電子の運動方程式は $m\dfrac{\mathrm{d}\boldsymbol{v}}{\mathrm{d}t} = -e\boldsymbol{\mathcal{E}}$ となり，電流密度 $\boldsymbol{j} = -ne\boldsymbol{v}$ を時間で微分すると次の関係が得られます。
+電気抵抗が完全にゼロである仮想的な金属を**完全導体**といいます。散乱がないため電子の運動方程式は $m\dfrac{d\boldsymbol{v}}{dt} = -e\boldsymbol{\mathcal{E}}$ となり，電流密度 $\boldsymbol{j} = -ne\boldsymbol{v}$ を時間で微分すると次の関係が得られます。
 
 $$
 \frac{\partial\boldsymbol{j}}{\partial t} = \frac{ne^2}{m}\boldsymbol{\mathcal{E}}
@@ -62,7 +62,7 @@ $$
 
 ## 転移の熱力学と臨界磁場
 
-マイスナー状態が熱力学的な平衡状態であることから，第1種超伝導体の相転移には熱力学をそのまま使うことができます。磁場 $H$ のもとでの単位体積あたりのギブズ自由エネルギーは $\mathrm{d}G = -S\,\mathrm{d}T - \mu_0 M\,\mathrm{d}H$ を満たします。
+マイスナー状態が熱力学的な平衡状態であることから，第1種超伝導体の相転移には熱力学をそのまま使うことができます。磁場 $H$ のもとでの単位体積あたりのギブズ自由エネルギーは $dG = -S\,dT - \mu_0 M\,dH$ を満たします。
 
 超伝導状態では完全反磁性 $M = -H$ が成り立つため，零磁場から $H$ まで積分すると自由エネルギーは常伝導状態より $\dfrac{\mu_0 H^2}{2}$ だけ上昇します。この上昇分が零磁場でのエネルギー利得である凝縮エネルギー密度に追いつく磁場が**臨界磁場** $H_{\mathrm{c}}(T)$ であり，$H > H_{\mathrm{c}}(T)$ で超伝導状態は壊れます。
 
@@ -70,10 +70,10 @@ $$
 G_{\mathrm{n}}(T) - G_{\mathrm{s}}(T,0) = \frac{\mu_0 H_{\mathrm{c}}(T)^2}{2}
 $$
 
-この式を温度 $T$ で1回微分すると，両相のエントロピー差 $S_{\mathrm{n}} - S_{\mathrm{s}} = -\mu_0 H_{\mathrm{c}}\dfrac{\mathrm{d}H_{\mathrm{c}}}{\mathrm{d}T}$ が得られます。磁場中では転移に潜熱 $L = T(S_{\mathrm{n}} - S_{\mathrm{s}}) > 0$ が伴う1次相転移になりますが，磁場がない $T = T_{\mathrm{c}}$ では $H_{\mathrm{c}}(T_{\mathrm{c}}) = 0$ のため潜熱がゼロの2次相転移になります。さらに $T$ でもう1度微分すると $T = T_{\mathrm{c}}$ における熱容量の跳び（**ラトガースの関係式**）が導かれます。
+この式を温度 $T$ で1回微分すると，両相のエントロピー差 $S_{\mathrm{n}} - S_{\mathrm{s}} = -\mu_0 H_{\mathrm{c}}\dfrac{dH_{\mathrm{c}}}{dT}$ が得られます。磁場中では転移に潜熱 $L = T(S_{\mathrm{n}} - S_{\mathrm{s}}) > 0$ が伴う1次相転移になりますが，磁場がない $T = T_{\mathrm{c}}$ では $H_{\mathrm{c}}(T_{\mathrm{c}}) = 0$ のため潜熱がゼロの2次相転移になります。さらに $T$ でもう1度微分すると，$T = T_{\mathrm{c}}$ における熱容量の跳びを表す**ラトガースの関係式**が導かれます。
 
 $$
-\Delta C = C_{\mathrm{s}} - C_{\mathrm{n}} = \mu_0 T_{\mathrm{c}}\left(\frac{\mathrm{d}H_{\mathrm{c}}}{\mathrm{d}T}\right)_{T=T_{\mathrm{c}}}^2
+\Delta C = C_{\mathrm{s}} - C_{\mathrm{n}} = \mu_0 T_{\mathrm{c}}\left(\frac{dH_{\mathrm{c}}}{dT}\right)_{T=T_{\mathrm{c}}}^2
 $$
 
 <div class="textbook-problems" markdown>
@@ -94,10 +94,13 @@ $$
 \boldsymbol{j} = \frac{qn_{\mathrm{s}}}{m^*}\left(\hbar\nabla\theta - q\boldsymbol{A}\right)
 $$
 
-リング状の超伝導体の内部の深い場所を通る閉曲線 $C$ の上では $\boldsymbol{j} = \boldsymbol{0}$ となるため，$\boldsymbol{A} = \dfrac{\hbar}{q}\nabla\theta$ が成り立ちます。波動関数が1周して元に戻ったとき同じ値になる一価性から，整数 $N$ を用いて位相の一周積分は次のように制限されます。
+リング状の超伝導体の内部の深い場所を通る閉曲線 $C$ の上では $\boldsymbol{j} = \boldsymbol{0}$ となるため，$\boldsymbol{A} = \dfrac{\hbar}{q}\nabla\theta$ が成り立ちます。波動関数が1周して元に戻ったとき同じ値になる一価性から，整数 $N$ を用いて位相の一周積分は $2\pi N$ に制限され，磁束の条件が得られます。
 
 $$
-\oint_C \nabla\theta\cdot\mathrm{d}\boldsymbol{l} = 2\pi N, \qquad \Phi = \oint_C \boldsymbol{A}\cdot\mathrm{d}\boldsymbol{l} = N\Phi_0
+\begin{aligned}
+\oint_C \nabla\theta\cdot d\boldsymbol{l} &= 2\pi N \\
+\Phi = \oint_C \boldsymbol{A}\cdot d\boldsymbol{l} &= N\Phi_0
+\end{aligned}
 $$
 
 その結果，リングの穴を貫く磁束 $\Phi$ は**磁束量子** $\Phi_0 = \dfrac{h}{2e}$ の整数倍に量子化されます。
@@ -108,7 +111,7 @@ $$
 
 ## ギンツブルグ・ランダウ理論と第1種・第2種超伝導体
 
-転移温度 $T_{\mathrm{c}}$ の近くでは巨視的波動関数 $\psi(\boldsymbol{r})$ が小さくなるため，これを秩序変数とみなして自由エネルギー密度を $|\psi|^2$ と空間微分のべき級数で展開できます。この現象論を**ギンツブルグ・ランダウ理論**（**GL 理論**）といいます。
+転移温度 $T_{\mathrm{c}}$ の近くでは巨視的波動関数 $\psi(\boldsymbol{r})$ が小さくなるため，これを秩序変数とみなして自由エネルギー密度を $|\psi|^2$ と空間微分のべき級数で展開できます。この現象論を**ギンツブルグ・ランダウ理論**，略して **GL 理論** といいます。
 
 $$
 f_{\mathrm{s}} = f_{\mathrm{n}} + \alpha|\psi|^2 + \frac{\beta}{2}|\psi|^4 + \frac{1}{2m^*}\left|(-i\hbar\nabla - q\boldsymbol{A})\psi\right|^2
@@ -153,13 +156,18 @@ $$
 $$
 \begin{aligned}
 I &= I_{\mathrm{c}}\sin\delta \\
-\frac{\mathrm{d}\delta}{\mathrm{d}t} &= \frac{2eV}{\hbar} \\
+\frac{d\delta}{dt} &= \frac{2eV}{\hbar} \\
 f &= \frac{2e|V_0|}{h}
 \end{aligned}
 $$
 </div>
 
-さらに2つのジョセフソン接合を並列につないで超伝導リングを作ると，リングの穴を貫く磁束 $\Phi$ によって2つの接合の位相差の差が固定されます。その結果，素子全体に流せる最大超伝導電流が $I_{\max} = 2I_{\mathrm{c}}\left|\cos\dfrac{\pi\Phi}{\Phi_0}\right|$ のように磁束量子 $\Phi_0$ を周期として振動し，微小な磁場を測る**直流 SQUID** の原理になります。
+さらに2つのジョセフソン接合を並列につないで超伝導リングを作ると，リングの穴を貫く磁束 $\Phi$ によって2つの接合の位相差の差が固定されます。その結果，下の図のように素子全体に流すことのできる最大超伝導電流が $I_{\max} = 2I_{\mathrm{c}}\left|\cos\dfrac{\pi\Phi}{\Phi_0}\right|$ の形で磁束量子 $\Phi_0$ を周期として振動し，微小な磁場を測る**直流 SQUID** の原理になります。
+
+<figure class="problem-figure" markdown>
+![直流SQUIDの構成と臨界電流の磁束依存性](../../assets/figures/solid-state/11_000-t3-light.svg#only-light)
+![直流SQUIDの構成と臨界電流の磁束依存性](../../assets/figures/solid-state/11_000-t3-dark.svg#only-dark)
+</figure>
 
 <div class="textbook-problems" markdown>
 - [ジョセフソン効果の入口](11_060.md)

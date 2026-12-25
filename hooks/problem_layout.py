@@ -49,9 +49,16 @@ def _level_from_tags(tags) -> int:
     return next((LEVELS[tag] for tag in tags or [] if tag in LEVELS), 0)
 
 
-def _stars_html(level: int, cls: str, on: str = "★", off: str = "☆") -> str:
+def _is_minor(meta) -> bool:
+    # フロントマターの importance: 補足 の問題は，星を灰色にする（重要度の区別。星の数は難易度のまま）
+    return str((meta or {}).get("importance") or "").strip() == "補足"
+
+
+def _stars_html(level: int, cls: str, on: str = "★", off: str = "☆", minor: bool = False) -> str:
     if not level:
         return ""
+    if minor:
+        cls += " stars--minor"
     return (
         f'<span class="{cls}" aria-label="難易度 {level}/3">'
         f'<span class="on">{on * level}</span><span class="off">{off * (3 - level)}</span></span>'
@@ -74,7 +81,7 @@ def _stars(meta) -> str:
         return ""
     on, off = ("†", "†") if exam else ("★", "☆")
     return (
-        f'<span class="problem-stars{" problem-stars--exam" if exam else ""}" aria-label="難易度 {level}/3">'
+        f'<span class="problem-stars{" problem-stars--exam" if exam else ""}{" stars--minor" if _is_minor(meta) else ""}" aria-label="難易度 {level}/3">'
         f'<span class="problem-stars__on">{on * level}</span>'
         f'<span class="problem-stars__off">{off * (3 - level)}</span></span>'
     )
@@ -603,7 +610,7 @@ def _subject_index(html, page, config):
                 prob_i += 1
                 rows += (
                     f'<a class="toc-row" href="{href}"><span class="toc-row__num">{number}-{prob_i}</span>'
-                    f'<span class="toc-row__title">{name}</span>{_stars_html(_level(md_path), "toc-row__stars")}</a>'
+                    f'<span class="toc-row__title">{name}</span>{_stars_html(_level(md_path), "toc-row__stars", minor=_is_minor(_front_matter(md_path)))}</a>'
                 )
         sections.append(
             f'<section class="toc-chapter" id="ch{number}"><h2 class="toc-chapter__head"><span class="toc-chapter__no">{number}</span>'
@@ -950,20 +957,20 @@ def _home(html: str, page, config) -> str:
         + legend
         # 院試過去問の入口：大学ごとのタイル（略称と年度の範囲）
         + (_home_heading("院試に挑戦", "pastexam") + f'<div class="home-tiles{exam_single}">{exam_tiles}</div>' if exam_tiles else "")
-        + _home_heading("何のサイト？", "about")
-        + sections.get("何のサイト？", "")
-        # 背景の帯をもう一度見せる欄：問題を探す・問題用紙をつくる・参考文献一覧への入口（「何のサイト？」を読んだ人がそのまま次へ進めるよう，すぐ後に置く）
-        + '<div class="home-band"><section class="home-sec">' + _home_heading("便利な機能", "tools") + '<div class="home-sec__body"><div class="home-tiles">'
+        # 便利な機能：問題を探す・問題を印刷する・参考文献一覧への入口。分野・院試と並べて，サイトの入口を上にまとめる
+        + _home_heading("便利な機能", "tools") + '<div class="home-tiles home-tools">'
         '<a class="home-tile" href="tags/"><span class="home-tile__body"><span class="home-tile__name">問題を探す</span>'
         '<span class="home-tile__desc">キーワードと難易度で，すべての分野から問題を絞り込みます。</span></span></a>'
         '<a class="home-tile" href="exam/"><span class="home-tile__body"><span class="home-tile__name">問題を印刷する</span>'
         '<span class="home-tile__desc">好きな問題を選んで，試験の形式で印刷します。</span></span></a>'
         '<a class="home-tile" href="books/"><span class="home-tile__body"><span class="home-tile__name">参考文献一覧</span>'
         '<span class="home-tile__desc">このサイトを作るにあたって参照した教科書を紹介します。</span></span></a>'
-        '</div></div></section></div>'
-        + _home_heading("AIの利用について", "ai")
-        + sections.get("AIの利用について", "")
-        + _home_heading("推奨される使い方", "usage")
+        '</div>'
+        # 「何のサイト？」「AIの利用について」「推奨される使い方」は「このサイトについて」1つの節にまとめ，小見出しで分ける
+        + _home_heading("このサイトについて", "about")
+        + '<h3 class="home-minihead" id="what">何のサイト？</h3>' + sections.get("何のサイト？", "")
+        + '<h3 class="home-minihead" id="ai">AIの利用について</h3>' + sections.get("AIの利用について", "")
+        + '<h3 class="home-minihead" id="usage">推奨される使い方</h3>'
         + f'<div class="home-promise">{sections.get("推奨される使い方", "")}</div>'
         + (_home_heading("更新履歴", "news") + f'<div class="home-news">{news}</div>' if news else "")
     )

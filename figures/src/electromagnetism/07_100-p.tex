@@ -1,0 +1,40 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  fld/.style={-{Stealth[length=3.5pt]}, line width=0.75pt},
+  lbl/.style={font=\small}
+]
+  % Outer conductor wall (annulus between R_b=1.60 and R_out=1.90)
+  \fill[black!15, even odd rule] (0,0) circle[radius=1.90] (0,0) circle[radius=1.60];
+  \draw[line width=0.75pt] (0,0) circle[radius=1.90];
+  \draw[line width=0.75pt] (0,0) circle[radius=1.60];
+
+  % Inner conductor (radius R_a = 0.56)
+  \fill[black!22] (0,0) circle[radius=0.56];
+  \draw[line width=0.75pt] (0,0) circle[radius=0.56];
+
+  % Center O and radii a, b
+  \fill (0,0) circle[radius=1.3pt];
+  \node[above left=0.5pt, lbl] at (0,0) {$O$};
+  \draw[line width=0.5pt] (0,0) -- (225:0.56) node[pos=0.62, right=2pt, lbl] {$a$};
+  \draw[line width=0.5pt] (0,0) -- (-42:1.60) node[pos=0.82, above right=-1pt, lbl] {$b$};
+
+  % Radial E_r arrows (at 45, 135, -135, -45? Avoid overlapping radii labels -> 90, 0, -90, 180)
+  \foreach \ang in {0, 90, 180, 270} {
+    \draw[fld] (\ang:0.56) -- (\ang:1.54);
+  }
+  \node[above right=1pt, lbl] at (0:1.05) {$\boldsymbol{E}$};
+
+  % Azimuthal B_phi dashed circle with arrow at radius 1.05
+  \draw[dashed, line width=0.7pt, -{Stealth[length=4pt]}] (15:1.05) arc[start angle=15, end angle=355, radius=1.05];
+  \node[above left, lbl] at (130:1.08) {$\boldsymbol{B}$};
+
+  % +z direction symbol outside top-right
+  \draw[line width=0.6pt] (2.15, 1.55) circle[radius=4.5pt];
+  \fill (2.15, 1.55) circle[radius=1.2pt];
+  \node[right=2pt, lbl] at (2.25, 1.55) {$z$};
+\end{tikzpicture}
+\end{document}

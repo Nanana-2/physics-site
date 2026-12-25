@@ -26,10 +26,10 @@ type: textbook
 ![ブラッグ反射における隣り合う格子面からの光路差](../../assets/figures/solid-state/03_000-t1-dark.svg#only-dark)
 </figure>
 
-すべての格子面からの反射波が同位相で強め合うには，隣り合う面の経路差 $2d\sin\theta$ が波長 $\lambda$ の整数倍になる必要があります。これを**ブラッグ条件**といいます。
+すべての格子面からの反射波が同位相で強め合うには，自然数 $n = 1, 2, 3, \ldots$ を用いて，隣り合う面の経路差 $2d\sin\theta$ が波長 $\lambda$ の $n$ 倍になる必要があります。これを**ブラッグ条件**といいます。
 
 $$
-2d\sin\theta = n\lambda \qquad (n = 1, 2, 3, \ldots)
+2d\sin\theta = n\lambda
 $$
 
 ここで $\sin\theta \le 1$ であるため，1次の反射であっても $\lambda \le 2d$ を満たす短い波長でなければ回折は起きません。これが可視光ではなくX線や熱中性子線を用いる理由です。
@@ -42,7 +42,7 @@ $$
 
 各項の位相がそろって強い散乱を起こすには，すべての格子点 $\boldsymbol{R}$ に対して $e^{-i\Delta\boldsymbol{k}\cdot\boldsymbol{R}} = 1$ が成り立つ必要があります。これは第1章で見た通り，$\Delta\boldsymbol{k}$ が**逆格子ベクトル** $\boldsymbol{G}$ に一致する条件にほかなりません。この関係 $\Delta\boldsymbol{k} = \boldsymbol{G}$ を**ラウエ条件**といいます。
 
-X線回折は原子の重心を変えない弾性散乱なので，$|\boldsymbol{k}'| = |\boldsymbol{k}| = k_0 = \dfrac{2\pi}{\lambda}$ が保たれます。これを $\boldsymbol{k}' = \boldsymbol{k} + \boldsymbol{G}$ に代入して整理すると，回折が起こる波数 $\boldsymbol{k}$ の幾何学的な条件が得られます。
+X線回折は原子の重心を変えない弾性散乱なので，$|\boldsymbol{k}'| = |\boldsymbol{k}| = k_0 = \dfrac{2\pi}{\lambda}$ が保たれます。これを $\boldsymbol{k}' = \boldsymbol{k} + \boldsymbol{G}$ に代入して整理すると，回折が起こる波数 $\boldsymbol{k}$ の図形的な条件が得られます。
 
 $$
 |\boldsymbol{k} + \boldsymbol{G}|^2 = |\boldsymbol{k}|^2 \iff 2\boldsymbol{k}\cdot\boldsymbol{G} + |\boldsymbol{G}|^2 = 0
@@ -65,8 +65,6 @@ $$
 
 弾性散乱のもとで回折が生じるには，原点以外の最短の逆格子ベクトルの大きさ $G_{\min}$ が $G_{\min} \le \dfrac{4\pi}{\lambda}$ を満たす必要があります。
 </div>
-
-ブラッグ条件とラウエ条件の対応，およびエバルト球を用いた波長条件の計算は次の2題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [ブラッグ条件](03_010.md)
@@ -106,8 +104,6 @@ $$
 
 多結晶の粉末試料に単色X線を当てると，あらゆる向きの微結晶が同時に混ざっているため，$\sin^2\theta = \dfrac{\lambda^2}{4a^2}(h^2 + k^2 + l^2)$ を満たす円錐状の回折リングが観測されます。第1ピークに対する $\sin^2\theta$ の比を消滅則と比べることで，未知の粉末試料の格子型と格子定数 $a$ を一度に決めることができます。
 
-消滅則の計算と粉末回折パターンの解析は，次の2題で実際に手を動かして確かめます。
-
 <div class="textbook-problems" markdown>
 - [構造因子と消滅則](03_030.md)
 - [粉末回折パターンの指数付け](03_050.md)
@@ -130,7 +126,7 @@ $$
 ![原子内の電子雲による散乱角ごとの干渉と原子形状因子](../../assets/figures/solid-state/03_000-t3-dark.svg#only-dark)
 </figure>
 
-$G$ が小さい領域で $\dfrac{\sin(Gr)}{Gr} \simeq 1 - \dfrac{G^2 r^2}{6}$ と展開すると，減衰の速さは電子雲の平均二乗半径 $\langle r^2\rangle$ に比例することがわかります。球対称な原子の形状因子と水素原子 1s 状態の具体例は，次の問題で計算して確かめます。
+$G$ が小さい領域で $\dfrac{\sin(Gr)}{Gr} \simeq 1 - \dfrac{G^2 r^2}{6}$ と展開すると，減衰の速さは電子雲の平均二乗半径 $\langle r^2\rangle$ に比例することがわかります。
 
 <div class="textbook-problems" markdown>
 - [原子形状因子](03_040.md)
@@ -151,8 +147,6 @@ $$
 <aside class="rigor-note" data-summary="X線回折の強度を決める3つの因子の役割" markdown>
 実空間の配置から観測されるブラッグ反射の強度 $I(\boldsymbol{G})$ は，単位胞内の原子の干渉を表す構造因子 $S_{hkl}$，個々の原子の電子雲の広がりを表す原子形状因子 $f(G)$，および格子振動による減衰を表すデバイ・ワラー因子 $\exp\!\left(-\dfrac{1}{3}G^2\langle u^2\rangle\right)$ を組み合わせて決まります。実験の回折図形を解析するときは，ピークの角度から逆格子と格子定数を読み取り，ピークの欠如と強さから基底原子の配置や熱振動の大きさを調べます。
 </aside>
-
-ガウス積分と古典・量子調和振動子を用いたデバイ・ワラー因子の導出は，次の問題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [回折強度と温度：デバイ・ワラー因子](03_060.md)

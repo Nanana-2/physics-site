@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  patharrow/.style={line width=0.95pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}},
+  lbl/.style={font=\footnotesize}
+]
+  % Path independence of reversible entropy integral and irreversible path replacement
+  \draw[axis] (0,0) -- (4.8,0) node[right, font=\small] {$V$};
+  \draw[axis] (0,0) -- (0,3.2) node[above, font=\small] {$T$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  \coordinate (A) at (1.0, 1.0);
+  \coordinate (B) at (3.8, 2.35);
+
+  % Reversible path C1 (upper)
+  \draw[patharrow] (A) .. controls (1.5, 2.25) and (2.7, 2.65) .. (B);
+  \node[above left, lbl] at (2.1, 2.30) {$C_1$};
+
+  % Reversible path C2 (lower)
+  \draw[patharrow] (A) .. controls (2.2, 0.85) and (3.2, 1.25) .. (B);
+  \node[below right, lbl] at (2.6, 1.12) {$C_2$};
+
+  % Irreversible path (middle dashed)
+  \draw[patharrow, dashed, black!65] (A) -- (B);
+  \node[above left=-2pt, lbl] at (2.55, 1.72) {$\mathrm{irr}$};
+
+  \fill (A) circle (1.8pt) node[below left=-1pt, lbl] {$\mathrm{A}$};
+  \fill (B) circle (1.8pt) node[above right=-1pt, lbl] {$\mathrm{B}$};
+\end{tikzpicture}
+\end{document}

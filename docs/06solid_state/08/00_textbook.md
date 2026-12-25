@@ -23,15 +23,19 @@ type: textbook
 半導体の電子物性を決めるのは，主に伝導帯の底 $E_{\mathrm{c}}$ の近くと価電子帯の頂上 $E_{\mathrm{v}}$ の近くにあるキャリアです。それぞれの極値まわりでバンドを放物線で近似し，電子の有効質量 $m_{\mathrm{e}} > 0$ と正孔の有効質量 $m_{\mathrm{h}} > 0$ を用いてエネルギーを次のように表します。
 
 $$
-E_{\mathrm{c}}(\boldsymbol{k}) = E_{\mathrm{c}} + \frac{\hbar^2 k^2}{2m_{\mathrm{e}}},\qquad
-E_{\mathrm{v}}(\boldsymbol{k}) = E_{\mathrm{v}} - \frac{\hbar^2 k^2}{2m_{\mathrm{h}}}
+\begin{aligned}
+E_{\mathrm{c}}(\boldsymbol{k}) &= E_{\mathrm{c}} + \frac{\hbar^2 k^2}{2m_{\mathrm{e}}} \\
+E_{\mathrm{v}}(\boldsymbol{k}) &= E_{\mathrm{v}} - \frac{\hbar^2 k^2}{2m_{\mathrm{h}}}
+\end{aligned}
 $$
 
 化学ポテンシャル $\mu$ がバンドギャップの内側にあり，$E_{\mathrm{c}} - \mu \gg k_{\mathrm{B}}T$ および $\mu - E_{\mathrm{v}} \gg k_{\mathrm{B}}T$ を満たす非縮退の領域では，フェルミ分布をボルツマン因子で近似することができます。各状態密度に分布関数を掛けて積分すると，伝導電子密度 $n$ と正孔密度 $p$ が得られます。
 
 $$
-n = N_{\mathrm{c}}e^{-(E_{\mathrm{c}} - \mu)/(k_{\mathrm{B}}T)},\qquad
-p = N_{\mathrm{v}}e^{-(\mu - E_{\mathrm{v}})/(k_{\mathrm{B}}T)}
+\begin{aligned}
+n &= N_{\mathrm{c}}e^{-(E_{\mathrm{c}} - \mu)/(k_{\mathrm{B}}T)} \\
+p &= N_{\mathrm{v}}e^{-(\mu - E_{\mathrm{v}})/(k_{\mathrm{B}}T)}
+\end{aligned}
 $$
 
 $N_{\mathrm{c}} = 2\left(\dfrac{m_{\mathrm{e}}k_{\mathrm{B}}T}{2\pi\hbar^2}\right)^{3/2}$ および $N_{\mathrm{v}} = 2\left(\dfrac{m_{\mathrm{h}}k_{\mathrm{B}}T}{2\pi\hbar^2}\right)^{3/2}$ はそれぞれ伝導帯と価電子帯の有効状態密度です。2つの式の積 $np$ をとると化学ポテンシャル $\mu$ が消え，$E_{\mathrm{g}} = E_{\mathrm{c}} - E_{\mathrm{v}}$ だけを用いた関係が得られます。
@@ -45,7 +49,8 @@ $$
 <div class="tb-box" data-title="真性半導体のキャリア密度と質量作用の法則" markdown>
 $$
 \begin{aligned}
-n &= N_{\mathrm{c}}e^{-(E_{\mathrm{c}} - \mu)/(k_{\mathrm{B}}T)}, \qquad p = N_{\mathrm{v}}e^{-(\mu - E_{\mathrm{v}})/(k_{\mathrm{B}}T)} \\
+n &= N_{\mathrm{c}}e^{-(E_{\mathrm{c}} - \mu)/(k_{\mathrm{B}}T)} \\
+p &= N_{\mathrm{v}}e^{-(\mu - E_{\mathrm{v}})/(k_{\mathrm{B}}T)} \\
 np &= N_{\mathrm{c}}N_{\mathrm{v}}e^{-E_{\mathrm{g}}/(k_{\mathrm{B}}T)} = n_{\mathrm{i}}^{\,2} \\
 n_{\mathrm{i}} &= 2\left(\frac{k_{\mathrm{B}}T}{2\pi\hbar^2}\right)^{3/2}(m_{\mathrm{e}}m_{\mathrm{h}})^{3/4}e^{-E_{\mathrm{g}}/(2k_{\mathrm{B}}T)}
 \end{aligned}
@@ -53,8 +58,6 @@ $$
 
 非縮退領域では $\mu$ の位置によらず積 $np$ が温度とバンドギャップ $E_{\mathrm{g}}$ だけで決まります。
 </div>
-
-状態密度の積分と質量作用の法則の導出は，次の問題で計算して確かめます。
 
 <div class="textbook-problems" markdown>
 - [真性半導体のキャリア密度](08_010.md)
@@ -66,7 +69,7 @@ $$
 
 たとえば4価のケイ素に5価のリンなどを混ぜると，共有結合に使われなかった余分な電子が $+e$ の不純物イオンに緩く束縛されます。この電子は有効質量 $m^*$ と結晶の比誘電率 $\varepsilon_{\mathrm{r}}$ を取り入れた水素原子のモデルで表すことができ，束縛半径はボーア半径よりずっと大きい $a_{\mathrm{d}} = \varepsilon_{\mathrm{r}}\dfrac{m}{m^*}a_{\mathrm{B}}$ になり，束縛エネルギー $E_{\mathrm{d}} = \dfrac{m^*}{m\varepsilon_{\mathrm{r}}^{\,2}}\,\mathrm{Ry}$ はバンドギャップに比べて十分小さくなります。
 
-そのため下の図 (a) のように伝導帯のすぐ下 $E_{\mathrm{D}} = E_{\mathrm{c}} - E_{\mathrm{d}}$ に**ドナー準位**ができ，電子が容易に伝導帯へ飛び出す **n 型半導体** が得られます。同様に3価のホウ素などを加えると価電子帯のすぐ上 $E_{\mathrm{A}} = E_{\mathrm{v}} + E_{\mathrm{a}}$ に**アクセプター準位**ができ，図 (b) のように価電子帯から電子を受け取って正孔をつくる **p 型半導体** になります。
+そのため下の図の (a) のように伝導帯のすぐ下 $E_{\mathrm{D}} = E_{\mathrm{c}} - E_{\mathrm{d}}$ に**ドナー準位**ができ，電子が容易に伝導帯へ飛び出す **n 型半導体** が得られます。同様に3価のホウ素などを加えると価電子帯のすぐ上 $E_{\mathrm{A}} = E_{\mathrm{v}} + E_{\mathrm{a}}$ に**アクセプター準位**ができ，図 (b) のように価電子帯から電子を受け取って正孔をつくる **p 型半導体** になります。
 
 <figure class="problem-figure" markdown>
 ![ドナー準位とアクセプター準位のエネルギー配置](../../assets/figures/solid-state/08_000-t1-light.svg#only-light)
@@ -74,8 +77,6 @@ $$
 </figure>
 
 n 型半導体の電子密度 $n$ と化学ポテンシャル $\mu$ の温度変化は，スピンの2重縮退と電子間反発を反映した係数 $1/2$ をもつドナー準位の占有確率 $P_{\mathrm{d}}$ と，電気的中性条件 $n = p + N_{\mathrm{D}}(1 - P_{\mathrm{d}})$ から求まります。温度を上げていくと，ドナーが部分的に電離する低温領域から，ほぼすべてのドナーが電離して $n \approx N_{\mathrm{D}}$ が一定に保たれる出払い領域を経て，真性励起 $n_{\mathrm{i}}$ が上回る高温の真性領域へと移っていきます。
-
-ドナー準位の変分法による見積もりと，不純物半導体のフェルミ準位の温度変化は次の3題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [ドナー準位と水素原子模型](08_020.md)
@@ -92,8 +93,6 @@ $$
 $$
 
 第6章の金属ではキャリア密度 $n$ がほぼ一定で緩和時間 $\tau$ が温度上昇とともに短くなるため電気伝導度は下がりますが，真性半導体ではキャリア密度 $n_{\mathrm{i}} \propto e^{-E_{\mathrm{g}}/(2k_{\mathrm{B}}T)}$ が指数関数的に増えるため，温度とともに電気伝導度が大きく上昇します。また質量作用の法則 $np = n_{\mathrm{i}}^2$ を使うと，不純物を加えても $\sigma$ が最小になる条件を求めることができます。
-
-移動度と電気伝導度の計算は，次の問題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [移動度と伝導度](08_040.md)
@@ -122,16 +121,15 @@ p 型半導体と n 型半導体を1つの結晶中で接合したものが **pn
 <div class="tb-box" data-title="pn 接合と光学遷移のまとめ" markdown>
 $$
 \begin{aligned}
-V_{\mathrm{bi}} &= \frac{k_{\mathrm{B}}T}{e}\ln\frac{N_{\mathrm{A}}N_{\mathrm{D}}}{n_{\mathrm{i}}^{\,2}}, \qquad C = \frac{\varepsilon}{W(V)} \\
-W(V) &= \sqrt{\frac{2\varepsilon(V_{\mathrm{bi}} + V)}{e}\cdot\frac{N_{\mathrm{A}} + N_{\mathrm{D}}}{N_{\mathrm{A}}N_{\mathrm{D}}}}
+V_{\mathrm{bi}} &= \frac{k_{\mathrm{B}}T}{e}\ln\frac{N_{\mathrm{A}}N_{\mathrm{D}}}{n_{\mathrm{i}}^{\,2}} \\
+W(V) &= \sqrt{\frac{2\varepsilon(V_{\mathrm{bi}} + V)}{e}\cdot\frac{N_{\mathrm{A}} + N_{\mathrm{D}}}{N_{\mathrm{A}}N_{\mathrm{D}}}} \\
+C &= \frac{\varepsilon}{W(V)}
 \end{aligned}
 $$
 
 - 直接遷移の吸収端では $\alpha \propto (\hbar\omega - E_{\mathrm{g}})^{1/2}$ となります。
 - 間接遷移ではフォノンの吸収・放出に伴い $\alpha \propto (\hbar\omega - E_{\mathrm{g}} \pm \hbar\Omega)^2$ となります。
 </div>
-
-pn 接合の静電ポテンシャルと接合容量の解析，および直接・間接遷移の吸収端の計算は次の3題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [pn 接合の空乏層](08_050.md)

@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize},
+  looparrow/.style={line width=0.95pt, postaction={decorate},
+    decoration={markings, mark=at position 0.20 with {\arrow{Stealth}}, mark=at position 0.70 with {\arrow{Stealth}}}}
+]
+  % Textbook 12_000-t3: Winding number in SSH model z(k) = v + w e^{ika}
+  % --- (a) Trivial phase v > w: nu = 0 ---
+  \begin{scope}[shift={(0,0)}]
+    \draw[axis] (-0.55,0) -- (2.35,0) node[right, lbl] {$d_x$};
+    \draw[axis] (0,-1.35) -- (0,1.45) node[above, lbl] {$d_y$};
+    \node[below left=-1pt, lbl] at (0,0) {$O$};
+    \fill (0,0) circle (1.5pt);
+
+    % Center (v,0) = (1.30,0), radius w = 0.72
+    \fill (1.30,0) circle (1.4pt);
+    \node[below, lbl] at (1.30,-0.04) {$v$};
+    \draw[looparrow] (1.30,0) circle (0.72);
+    \draw[->, line width=0.55pt] (1.30,0) -- ({1.30+0.72*cos(-35)},{0.72*sin(-35)});
+    \node[below left=-2pt, lbl] at ({1.30+0.42*cos(-35)},{0.42*sin(-35)}) {$w$};
+
+    \node[lbl] at (0.95,-1.75) {$\mathrm{(a)}\ v > w\ (\nu = 0)$};
+  \end{scope}
+
+  % --- (b) Topological phase v < w: nu = 1 ---
+  \begin{scope}[shift={(3.95,0)}]
+    \draw[axis] (-0.95,0) -- (2.20,0) node[right, lbl] {$d_x$};
+    \draw[axis] (0,-1.35) -- (0,1.45) node[above, lbl] {$d_y$};
+    \node[below left=-1pt, lbl] at (0,0) {$O$};
+    \fill (0,0) circle (1.5pt);
+
+    % Center (v,0) = (0.55,0), radius w = 1.15
+    \fill (0.55,0) circle (1.4pt);
+    \node[below, lbl] at (0.55,-0.04) {$v$};
+    \draw[looparrow] (0.55,0) circle (1.15);
+    \draw[->, line width=0.55pt] (0.55,0) -- ({0.55+1.15*cos(-35)},{1.15*sin(-35)});
+    \node[below left=-2pt, lbl] at ({0.55+0.62*cos(-35)},{0.62*sin(-35)}) {$w$};
+
+    \node[lbl] at (0.65,-1.75) {$\mathrm{(b)}\ v < w\ (\nu = 1)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
