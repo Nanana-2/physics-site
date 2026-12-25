@@ -4,9 +4,9 @@ type: textbook
 
 # クーロンの法則とガウスの法則の基本事項
 
-高校の物理では，点電荷のまわりの電場や平行板コンデンサーなど，限られた形の電荷分布を公式で扱いました。大学では，空間の任意の場所に広がった電荷から電場を求める一般的な手順を用意します。
+高校の物理では，点電荷のまわりの電場や平行板コンデンサーなど，限られた形の電荷分布を公式で扱いました。大学では，空間に広がった任意の電荷分布から電場と電位を求める一般的な枠組みを用意します。
 
-最初に基準となるのはクーロンの法則ですが，広がった電荷に対して毎回そのまま積分を計算すると手間がかかります。そこで対称性のよい問題を簡単に解ける**ガウスの法則**と，微分方程式から電位を決める**ポアソン方程式**へと見方を広げていきます。
+出発点はクーロンの法則ですが，広がった電荷に対して毎回ベクトル積分を直接計算すると手間がかかります。この章では，**ガウスの法則**と**ポアソン方程式**へと見方を広げながら，静電場を扱う基本道具を整理します。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -17,25 +17,29 @@ type: textbook
 </ul>
 </section>
 
-## クーロンの法則と重ね合わせの原理
+## クーロンの法則と静電ポテンシャル
 
-位置 $\boldsymbol{r}'$ にある点電荷 $q$ が，位置 $\boldsymbol{r}$ につくる電場 $\boldsymbol{E}(\boldsymbol{r})$ はクーロンの法則で与えられます。
+位置 $\boldsymbol{r}'$ にある点電荷 $q$ が位置 $\boldsymbol{r}$ につくる電場 $\boldsymbol{E}(\boldsymbol{r})$ は，クーロンの法則で与えられます。
 
 $$
 \boldsymbol{E}(\boldsymbol{r}) = \frac{q}{4\pi\varepsilon_0}\frac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}
 $$
 
-複数の点電荷があるとき，全体の電場はそれぞれの電荷が単独でつくる電場のベクトル和になります。この性質を**重ね合わせの原理**といいます。
+複数の電荷があるとき，全体の電場は各電荷がつくる電場のベクトル和になります。この性質を**重ね合わせの原理**といいます。
 
-電荷が体積密度 $\rho(\boldsymbol{r}')$ で連続に分布しているときは，微小体積 $dV'$ に含まれる電荷 $\rho(\boldsymbol{r}')\,dV'$ を点電荷とみなして空間全体で積分します。
+電荷が体積密度 $\rho(\boldsymbol{r}')$ で連続に分布しているときは，微小体積 $dV'$ の電荷 $\rho(\boldsymbol{r}')\,dV'$ を点電荷とみなして空間全体で積分します。
 
 $$
 \boldsymbol{E}(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\int_V \rho(\boldsymbol{r}')\frac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}\,dV'
 $$
 
-電場は3つの成分をもつベクトルですが，静電場ではどの経路で運んでも仕事が変わらないため，スカラー量である**電位** $\phi(\boldsymbol{r})$ を導入できます。
+ここで距離の逆数の勾配を計算すると，$\nabla\left(\dfrac{1}{|\boldsymbol{r} - \boldsymbol{r}'|}\right) = -\dfrac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}$ となります。これを用いると電場はスカラー関数である**電位** $\phi(\boldsymbol{r})$ の勾配 $\boldsymbol{E} = -\nabla\phi$ として書くことができます。
 
-$\boldsymbol{E} = -\nabla\phi$ と書けるため，先にスカラー積分で $\phi(\boldsymbol{r})$ を求めてあとから微分するほうが計算しやすくなります。
+$$
+\phi(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\int_V \frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|}\,dV'
+$$
+
+静電場では $\boldsymbol{E} = -\nabla\phi$ が成り立つため，回転をとるとつねに $\nabla \times \boldsymbol{E} = \boldsymbol{0}$ です。まずスカラー積分である $\phi(\boldsymbol{r})$ を求めてあとから微分するほうが，3成分のベクトル積分より見通しがよくなります。
 
 <div class="tb-box" data-title="連続分布の電場と電位" markdown>
 $$
@@ -44,6 +48,8 @@ $$
 \phi(\boldsymbol{r}) &= \frac{1}{4\pi\varepsilon_0}\int_V \frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|}\,dV'
 \end{aligned}
 $$
+
+静電場はつねに $\nabla \times \boldsymbol{E} = \boldsymbol{0}$ を満たします。
 </div>
 
 <div class="textbook-problems" markdown>
@@ -53,9 +59,7 @@ $$
 
 ## ガウスの法則
 
-クーロンの法則を直接積分する方法はいつでも使えますが，3次元のベクトル積分は計算量が多くなりがちです。球や円柱や平面のように対称性が高い系では，電気力線の本数を数える**ガウスの法則**を使うと積分が簡単な掛け算に変わります。
-
-閉曲面 $S$ を貫く電場の面積分を電束といいます。$S$ の内部に含まれる全電荷を $Q_{\mathrm{in}}$ とすると，次の関係が成り立ちます。
+球や円柱，無限平面のように対称性が高い系では，閉曲面 $S$ を貫く電束と内部の全電荷 $Q_{\mathrm{in}}$ を結ぶ**ガウスの法則**を使うと計算が大きく簡単になります。
 
 $$
 \int_S \boldsymbol{E}\cdot d\boldsymbol{S} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
@@ -68,7 +72,7 @@ $$
 ![点電荷を囲む球面のガウス面](../../assets/figures/electromagnetism/01_000-t1-dark.svg#only-dark)
 </figure>
 
-そのため内積 $\boldsymbol{E}\cdot d\boldsymbol{S} = E(r)\,dS$ となり，定数 $E(r)$ を積分の外へ出すことができます。
+そのため内積が $\boldsymbol{E}\cdot d\boldsymbol{S} = E(r)\,dS$ になり，定数 $E(r)$ を積分の外へ出すことができます。
 
 $$
 \begin{aligned}
@@ -77,11 +81,9 @@ $$
 \end{aligned}
 $$
 
-これを $q/\varepsilon_0$ と等しいとおけば，$E(r) = \dfrac{q}{4\pi\varepsilon_0 r^2}$ がそのまま出てきます。
+これを $\dfrac{q}{\varepsilon_0}$ と等しいとおくと，$E(r) = \dfrac{q}{4\pi\varepsilon_0 r^2}$ が得られます。ガウスの法則自体は対称性のない場合にもつねに成り立ちますが，電場 $E$ を積分の外へ出すことができるのは対称な閉曲面を選べるときだけです。
 
-ガウスの法則自体は対称性のない場合にも常に成り立ちますが，電場 $E$ を積分の外へ出せるのは対称な閉曲面を選べるときに限られます。
-
-<div class="tb-box" data-title="ガウスの法則（積分形・微分形）" markdown>
+<div class="tb-box" data-title="ガウスの法則の積分形と微分形" markdown>
 $$
 \begin{aligned}
 \int_S \boldsymbol{E}\cdot d\boldsymbol{S} &= \frac{Q_{\mathrm{in}}}{\varepsilon_0} \\
@@ -98,7 +100,7 @@ $$
 
 ## ポアソン方程式と境界条件
 
-ガウスの法則の左辺にベクトル解析の発散定理を当てはめると，各点ごとの微分関係である微分形が得られます。
+ガウスの法則の左辺に発散定理を使うと，空間の各点で成り立つ微分形が得られます。
 
 $$
 \begin{aligned}
@@ -107,24 +109,20 @@ $$
 \end{aligned}
 $$
 
-任意の領域 $V$ で成り立つため被積分関数が $0$ になり，$\nabla\cdot\boldsymbol{E} = \dfrac{\rho}{\varepsilon_0}$ が導かれます。
-
-ここに $\boldsymbol{E} = -\nabla\phi$ を代入すると，電位 $\phi$ が満たす**ポアソン方程式**になります。
+任意の領域 $V$ で成り立つため被積分関数が $0$ になり，$\nabla\cdot\boldsymbol{E} = \dfrac{\rho}{\varepsilon_0}$ が導かれます。これに $\boldsymbol{E} = -\nabla\phi$ を代入すると，電位 $\phi$ が満たす**ポアソン方程式**になります。
 
 $$
 \nabla^2\phi = -\frac{\rho}{\varepsilon_0}
 $$
 
-電荷のない空間 $\rho = 0$ では右辺が $0$ となり，**ラプラス方程式** $\nabla^2\phi = 0$ とよばれます。
+電荷のない空間 $\rho = 0$ では右辺が $0$ になり，**ラプラス方程式** $\nabla^2\phi = 0$ とよばれます。全空間の電荷分布がわかっていなくても，導体の表面などで電位の境界条件を与えれば，この偏微分方程式から電位が一意に定まります。
 
-空間全体での電荷が最初からわかっていなくても，導体の表面などで電位の値を与えておけば，この偏微分方程式を解いて電位を決めることができます。
-
-面密度 $\sigma$ で電荷が分布する面をまたぐときは，その面を挟む薄い円柱にガウスの法則を使い，垂直成分が $\dfrac{\sigma}{\varepsilon_0}$ だけ跳ぶ境界条件を出します。
+面密度 $\sigma$ の電荷が分布する面をまたぐときは，その面を挟むごく薄い円柱にガウスの法則を使い，垂直成分が $\dfrac{\sigma}{\varepsilon_0}$ だけ跳ぶ境界条件を得ます。一方，接線成分は $\nabla \times \boldsymbol{E} = \boldsymbol{0}$ を薄い長方形の閉路で積分することで連続になります。
 
 <aside class="rigor-note" data-summary="面電荷をまたぐときの電場の境界条件を確認する" markdown>
-面電荷 $\sigma$ がのった面に垂直な向きを $\boldsymbol{n}$ とし，面の両側の電場を $\boldsymbol{E}_1$，$\boldsymbol{E}_2$ とします。
+面電荷 $\sigma$ がのった面の法線ベクトルを $\boldsymbol{n}$ とし，面の両側の電場を $\boldsymbol{E}_1$，$\boldsymbol{E}_2$ とします。
 
-面を挟む面積 $\Delta S$ で高さがごく薄い円柱のガウス面を考えると，側面の寄与は高さを $0$ に近づけると消えます。上面と下面の寄与だけが残るため，
+面積 $\Delta S$ で高さがごく薄い円柱のガウス面を考えると，側面の寄与は高さを $0$ に近づけると消えます。上面と下面だけが残るため，次の関係が得られます。
 
 $$
 \begin{aligned}
@@ -133,14 +131,15 @@ E_{2n} - E_{1n} &= \frac{\sigma}{\varepsilon_0}
 \end{aligned}
 $$
 
-が得られます。一方，接線成分は静電場の渦なし条件 $\nabla\times\boldsymbol{E} = \boldsymbol{0}$ から連続になります。
+同じように面をまたぐ薄い長方形の閉路で $\oint \boldsymbol{E}\cdot d\boldsymbol{r} = 0$ を計算すると，接線成分の連続性 $E_{2t} = E_{1t}$ が得られます。
 </aside>
 
 <div class="tb-box" data-title="ポアソン方程式と境界条件" markdown>
 $$
 \begin{aligned}
 \nabla^2\phi &= -\frac{\rho}{\varepsilon_0} \\
-E_{2n} - E_{1n} &= \frac{\sigma}{\varepsilon_0}
+E_{2n} - E_{1n} &= \frac{\sigma}{\varepsilon_0} \\
+E_{2t} &= E_{1t}
 \end{aligned}
 $$
 
@@ -152,9 +151,12 @@ $$
 - [静電場の境界条件](01_070.md)
 </div>
 
+これで真空中の固定された電荷がつくる静電場の基本法則がそろいました。続く第2章では，内部の電子が自由に動いて電荷が再配置される導体とコンデンサーを整理します。
+
 <section class="related" aria-label="発展・関連" markdown>
 <span class="related__label">発展</span>
 <ul class="related__list" markdown>
+<li markdown>[第2章 導体・静電遮蔽・コンデンサー](../02/00_textbook.md){ .related__link }</li>
 <li markdown>[ラプラス方程式の変数分離【電磁気学】](../08/08_010.md){ .related__link }</li>
 <li markdown>[東大理物 令和7年度 第3問：ポアソン方程式の一意性と導体前の電気双極子【院試過去問】](../../pastexam/todai-ributsu/R7_3.md){ .related__link }</li>
 </ul>

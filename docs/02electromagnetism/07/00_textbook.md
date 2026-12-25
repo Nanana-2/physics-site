@@ -6,7 +6,7 @@ type: textbook
 
 第6章で，時間変化する磁場が電場をつくることを見ました。逆に，時間変化する電場もまた新しい磁場をつくり出します。
 
-この章では，アンペールの法則を修正する**変位電流**を導入して電磁気学の基本方程式である**マクスウェル方程式**を完成させます。そこから空間を伝わる**電磁波**とエネルギーの流れを表す**ポインティングベクトル**，媒質や導体中の振る舞いまで一気に導きます。
+この章では，アンペールの法則を補う**変位電流**を導入して**マクスウェル方程式**を完成させます。そこから空間を伝わる**電磁波**とエネルギー流の**ポインティングベクトル**，媒質や導体中の振る舞いまでを導きます。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -19,22 +19,24 @@ type: textbook
 
 ## 変位電流とマクスウェル方程式
 
-定常電流のアンペールの法則 $\nabla\times\boldsymbol{B} = \mu_0\boldsymbol{j}$ の両辺で発散をとると，左辺は恒等的に $0$ である一方，右辺は連続の式から $\nabla\cdot\boldsymbol{j} = -\dfrac{\partial\rho}{\partial t}$ となるため電荷が変化するときに矛盾が生じます。
+定常電流のアンペールの法則 $\nabla \times \boldsymbol{B} = \mu_0\boldsymbol{j}$ の両辺で発散をとります。左辺は恒等的に $0$ ですが，右辺は連続の式から $\nabla\cdot\boldsymbol{j} = -\dfrac{\partial\rho}{\partial t}$ となり，電荷密度が時間変化するときに矛盾します。
 
-たとえばコンデンサーを充電している途中の導線の周りに閉曲線 $C$ をとります。
-
-$C$ を張る面として導線が貫く平らな面 $S_1$ を選べば通過電流は $I$ です。ところが極板の間を通る袋状の面 $S_2$ を選ぶと，導線が貫かないため電流は $0$ になってしまいます。
+コンデンサーの充電中の導線のまわりに閉曲線 $C$ をとると，この矛盾がはっきり見えます。導線が貫く平らな面 $S_1$ では通過電流が $I$ ですが，極板の間を通る袋状の面 $S_2$ では導線が貫かず電流が $0$ になります。
 
 <figure class="problem-figure" markdown>
 ![充電中のコンデンサーと変位電流が貫く2つの曲面](../../assets/figures/electromagnetism/07_000-t1-light.svg#only-light)
 ![充電中のコンデンサーと変位電流が貫く2つの曲面](../../assets/figures/electromagnetism/07_000-t1-dark.svg#only-dark)
 </figure>
 
-しかし極板の間では電場 $\boldsymbol{E}$ が時間とともに強まっています。そこでガウスの法則 $\nabla\cdot\boldsymbol{E} = \rho/\varepsilon_0$ を使って $\dfrac{\partial\rho}{\partial t} = \nabla\cdot\left(\varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}\right)$ と書き換えると，連続の式は $\nabla\cdot\left(\boldsymbol{j} + \varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}\right) = 0$ になります。
+しかし極板の間では電場 $\boldsymbol{E}$ が時間とともに強まっています。ガウスの法則 $\nabla\cdot\boldsymbol{E} = \dfrac{\rho}{\varepsilon_0}$ を用いて $\dfrac{\partial\rho}{\partial t} = \nabla\cdot\left(\varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}\right)$ と書き換えると，連続の式は次の形になります。
 
-この付加項 $\boldsymbol{j}_d \equiv \varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}$ を**変位電流密度**といいます。面 $S_2$ でも極板間の電束の時間変化が導線の電流 $I$ に等しい変位電流を与えるため，どちらの面を選んでも同じ磁場が得られます。
+$$
+\nabla\cdot\left(\boldsymbol{j} + \varepsilon_0\frac{\partial\boldsymbol{E}}{\partial t}\right) = 0
+$$
 
-変位電流を加えたアンペール・マクスウェルの法則をこれまでの3本と合わせることで，電磁気学のすべてを支配する4本の**マクスウェル方程式**が完成します。
+付加項 $\boldsymbol{j}_d \equiv \varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}$ を**変位電流密度**といいます。面 $S_2$ でも極板間の電束の時間変化が導線の電流 $I$ と等しい変位電流を与えるため，どちらの面でも同じ磁場が得られます。
+
+変位電流を加えたアンペール・マクスウェルの法則をこれまでの3本と合わせると，電磁気学の基本方程式である4本の**マクスウェル方程式**がそろいます。
 
 <div class="tb-box" data-title="真空中のマクスウェル方程式" markdown>
 $$
@@ -52,36 +54,37 @@ $$
 - [真空中のマクスウェル方程式](07_020.md)
 </div>
 
-## 電磁波・ポインティングベクトル・媒質中の伝播
+## 電磁波とポインティングベクトル
 
-電荷も電流もない $\rho = 0$，$\boldsymbol{j} = \boldsymbol{0}$ の真空中でファラデーの法則の回転をとり，アンペール・マクスウェルの法則を代入します。ベクトル三重積と $\nabla\cdot\boldsymbol{E} = 0$ を用いると，電場と磁場それぞれが波動方程式を満たすことが導かれます。
+電荷も電流もない真空中で，ファラデーの法則の回転をとってアンペール・マクスウェルの法則を代入します。
+
+$$
+\nabla \times (\nabla \times \boldsymbol{E}) = -\frac{\partial}{\partial t}(\nabla \times \boldsymbol{B}) = -\varepsilon_0\mu_0\frac{\partial^2\boldsymbol{E}}{\partial t^2}
+$$
+
+左辺にベクトル恒等式 $\nabla \times (\nabla \times \boldsymbol{E}) = \nabla(\nabla\cdot\boldsymbol{E}) - \nabla^2\boldsymbol{E}$ と $\nabla\cdot\boldsymbol{E} = 0$ を用いると，電場の波動方程式が得られます。磁場 $\boldsymbol{B}$ も同じ形の式を満たします。
 
 $$
 \nabla^2\boldsymbol{E} - \varepsilon_0\mu_0\frac{\partial^2\boldsymbol{E}}{\partial t^2} = \boldsymbol{0}
 $$
 
-この波動方程式から決まる波の速さ $c = \dfrac{1}{\sqrt{\varepsilon_0\mu_0}}$ は真空中の光速と完全に一致します。すなわち光とは電場と磁場が互いに相手を生み出しながら空間を伝わる**電磁波**です。
+この波の速さ $c = \dfrac{1}{\sqrt{\varepsilon_0\mu_0}}$ は真空中の光速に一致します。光は電場と磁場が互いに相手を生み出しながら空間を伝わる**電磁波**です。
 
-$+z$ 方向に伝わる平面電磁波では，$\boldsymbol{E}$ と $\boldsymbol{B}$ はともに進行方向に垂直な**横波**であり，互いに直交しながら $B = E/c$ の比を保って同位相で振動します。
+平面波 $\boldsymbol{E} = \boldsymbol{E}_0 e^{i(\boldsymbol{k}\cdot\boldsymbol{r} - \omega t)}$，$\boldsymbol{B} = \boldsymbol{B}_0 e^{i(\boldsymbol{k}\cdot\boldsymbol{r} - \omega t)}$ をマクスウェル方程式へ代入すると，$\boldsymbol{k}\cdot\boldsymbol{E}_0 = 0$，$\boldsymbol{k}\cdot\boldsymbol{B}_0 = 0$，$\boldsymbol{k} \times \boldsymbol{E}_0 = \omega\boldsymbol{B}_0$ が出ます。すなわち $\boldsymbol{E}$ と $\boldsymbol{B}$ は進行方向に垂直な**横波**であり，互いに直交して $B = \dfrac{E}{c}$ の比で同位相に振動します。
 
 <figure class="problem-figure" markdown>
 ![平面電磁波における電場・磁場とポインティングベクトルの向き](../../assets/figures/electromagnetism/07_000-t2-light.svg#only-light)
 ![平面電磁波における電場・磁場とポインティングベクトルの向き](../../assets/figures/electromagnetism/07_000-t2-dark.svg#only-dark)
 </figure>
 
-電磁場が運ぶエネルギーの流れは単位面積・単位時間あたりのフラックスである**ポインティングベクトル** $\boldsymbol{S} = \dfrac{\boldsymbol{E}\times\boldsymbol{B}}{\mu_0}$ で表されます。平面波ではエネルギー密度 $u = \dfrac{1}{2}\varepsilon_0 E^2 + \dfrac{B^2}{2\mu_0}$ が光速 $c$ で進行方向へ流れ，$S = cu$ が成り立ちます。
-
-誘電率 $\varepsilon$，透磁率 $\mu$ の絶縁体中では $\varepsilon_0, \mu_0$ が $\varepsilon, \mu$ に置き換わり，電磁波の速さは $v = \dfrac{1}{\sqrt{\mu\varepsilon}}$ へ遅くなります。屈折率は $n = c/v = \sqrt{\varepsilon_r\mu_r}$ です。
-
-一方，電気伝導率 $\sigma$ が十分大きく $\sigma \gg \varepsilon\omega$ を満たす良導体の中では電流のジュール熱により波が急速に減衰します。電場の振幅が $1/e$ に落ちる深さを**表皮深さ** $\delta = \sqrt{\dfrac{2}{\mu\sigma\omega}}$ といい，高周波ほど電流や電磁波が表面の薄い層に集中する**表皮効果**が現れます。
+電磁場が運ぶ単位面積・単位時間あたりのエネルギー流は**ポインティングベクトル** $\boldsymbol{S} = \dfrac{\boldsymbol{E} \times \boldsymbol{B}}{\mu_0}$ で表すことができます。平面波ではエネルギー密度 $u = \dfrac{1}{2}\varepsilon_0 E^2 + \dfrac{B^2}{2\mu_0}$ が速さ $c$ で進行方向へ進み，$S = cu$ が成り立ちます。
 
 <div class="tb-box" data-title="電磁波とポインティングベクトル" markdown>
 $$
 \begin{aligned}
 c &= \frac{1}{\sqrt{\varepsilon_0\mu_0}} \\
 \boldsymbol{S} &= \frac{\boldsymbol{E}\times\boldsymbol{B}}{\mu_0} \\
-u &= \frac{1}{2}\varepsilon_0 E^2 + \frac{B^2}{2\mu_0} \\
-\delta &= \sqrt{\frac{2}{\mu\sigma\omega}}
+u &= \frac{1}{2}\varepsilon_0 E^2 + \frac{B^2}{2\mu_0}
 \end{aligned}
 $$
 </div>
@@ -90,9 +93,28 @@ $$
 - [電磁波の波動方程式](07_030.md)
 - [平面電磁波の性質](07_040.md)
 - [ポインティングベクトルとエネルギー流](07_050.md)
+</div>
+
+## 媒質・導体中の電磁波と表皮効果
+
+誘電率 $\varepsilon$，透磁率 $\mu$ の絶縁体中では $\varepsilon_0, \mu_0$ が $\varepsilon, \mu$ に置き換わります。そのため電磁波の速さは $v = \dfrac{1}{\sqrt{\mu\varepsilon}}$ になり，屈折率は $n = \dfrac{c}{v} = \sqrt{\varepsilon_r\mu_r}$ です。
+
+一方，電気伝導率 $\sigma$ をもつ導体中では電流 $\boldsymbol{j} = \sigma\boldsymbol{E}$ が流れます。角振動数 $\omega$ の波に対して $\sigma \gg \varepsilon\omega$ が成り立つ良導体では変位電流より伝導電流がはるかに大きいため，波動方程式は拡散型の式に近づきます。
+
+$$
+\nabla^2\boldsymbol{E} \simeq \mu\sigma\frac{\partial\boldsymbol{E}}{\partial t}
+$$
+
+$z$ 方向へ進む波 $e^{i(kz - \omega t)}$ を代入すると $k^2 = i\mu\sigma\omega$ が得られます。減衰する側の根をとると $k = \dfrac{1 + i}{\delta}$ となり，電場の振幅は $e^{-z/\delta}$ で減衰します。
+
+ここで $\delta = \sqrt{\dfrac{2}{\mu\sigma\omega}}$ を**表皮深さ**といいます。周波数 $\omega$ が高いほど $\delta$ が薄くなり，電流や電磁波が導体の表面に集中する**表皮効果**が現れます。
+
+<div class="textbook-problems" markdown>
 - [媒質中の電磁波](07_060.md)
 - [導体中の電磁波と表皮効果](07_070.md)
 </div>
+
+これでマクスウェル方程式と電磁波の基本が一通りそろいました。続く第8章では，境界値問題や多重極展開，さらに電磁場の運動量と遅延ポテンシャルによる放射を整理します。
 
 <section class="related" aria-label="発展・関連" markdown>
 <span class="related__label">発展</span>
