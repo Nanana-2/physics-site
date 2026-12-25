@@ -49,9 +49,16 @@ def _level_from_tags(tags) -> int:
     return next((LEVELS[tag] for tag in tags or [] if tag in LEVELS), 0)
 
 
-def _stars_html(level: int, cls: str, on: str = "★", off: str = "☆") -> str:
+def _is_minor(meta) -> bool:
+    # フロントマターの importance: 補足 の問題は，星を灰色にする（重要度の区別。星の数は難易度のまま）
+    return str((meta or {}).get("importance") or "").strip() == "補足"
+
+
+def _stars_html(level: int, cls: str, on: str = "★", off: str = "☆", minor: bool = False) -> str:
     if not level:
         return ""
+    if minor:
+        cls += " stars--minor"
     return (
         f'<span class="{cls}" aria-label="難易度 {level}/3">'
         f'<span class="on">{on * level}</span><span class="off">{off * (3 - level)}</span></span>'
@@ -74,7 +81,7 @@ def _stars(meta) -> str:
         return ""
     on, off = ("†", "†") if exam else ("★", "☆")
     return (
-        f'<span class="problem-stars{" problem-stars--exam" if exam else ""}" aria-label="難易度 {level}/3">'
+        f'<span class="problem-stars{" problem-stars--exam" if exam else ""}{" stars--minor" if _is_minor(meta) else ""}" aria-label="難易度 {level}/3">'
         f'<span class="problem-stars__on">{on * level}</span>'
         f'<span class="problem-stars__off">{off * (3 - level)}</span></span>'
     )
@@ -603,7 +610,7 @@ def _subject_index(html, page, config):
                 prob_i += 1
                 rows += (
                     f'<a class="toc-row" href="{href}"><span class="toc-row__num">{number}-{prob_i}</span>'
-                    f'<span class="toc-row__title">{name}</span>{_stars_html(_level(md_path), "toc-row__stars")}</a>'
+                    f'<span class="toc-row__title">{name}</span>{_stars_html(_level(md_path), "toc-row__stars", minor=_is_minor(_front_matter(md_path)))}</a>'
                 )
         sections.append(
             f'<section class="toc-chapter" id="ch{number}"><h2 class="toc-chapter__head"><span class="toc-chapter__no">{number}</span>'
