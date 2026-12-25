@@ -160,6 +160,7 @@ PDF 原稿（`private/pdf-books/`），これまでの図の TikZ ソース（`o
 - 題名は `<章名>の基本事項`（例：`仕事とエネルギー保存則の基本事項`）。章名が「基本」で終わるときは重ねない（`運動方程式と力学の基本事項`）。各分野の `index.md` では，その章のリストの先頭に `* [<題名>](<章>/00_textbook.md)` を置きます。
 - 検索・印刷用インデックス（`hooks/problem_index.py`）では `type: textbook` を除外します。一覧・サイドバー・スマホ用章リスト（`hooks/problem_layout.py`，`overrides/partials/side-chapters.html`，`overrides/main.html`）でも `type: textbook` は番号の代わりにアイコンを置いて並べ，続く演習問題の番号（`1-1`，`1-2`…）がずれないようにしています。
 - OGP 画像（`overrides/main.html`）は問題ごとのカードではなく共通画像（`assets/og/default.jpg`）を使います。
+- 基本事項のページの下の前後ボタンは，同じ分野の前の章・次の章の基本事項へつなぎます（`overrides/main.html`）。前後に基本事項がないときは前後の問題を出します。参考書紹介は問題ページと同じくボタンの下に出ます。
 
 ### 作る手順
 1. 本文を書く（Antigravity などで作ってよい）。題名と分野の `index.md` のリンクは，あとの点検で直すので仮でよい。

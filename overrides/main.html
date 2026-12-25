@@ -291,7 +291,7 @@
     {% if path_parts | length == 3 and path_parts[0] in subject_links %}
       {% set subject = subject_links[path_parts[0]] %}
       {# 前後の問題（同じ分野のページのときだけ出す）と，その難易度の★ #}
-      {% macro side(target, label, cls) %}
+      {% macro side(target, label, cls, tb_label='') %}
         {% set parts = target.file.src_uri.split('/') if target and target.file else [] %}
         {% if parts | length == 3 and parts[0] == path_parts[0] %}
           {% set is_tb = target.meta and target.meta.type == 'textbook' %}
@@ -299,10 +299,10 @@
           {% for tag in target.meta.tags or [] %}{% if tag in levels %}{% set level.n = levels[tag] %}{% endif %}{% endfor %}
           <a class="page-nav__side {{ cls }}" href="{{ target.url | url }}">
             {% if 'next' in cls %}
-              {% set next_label = '基本事項へ' if is_tb else '次の問題' %}
+              {% set next_label = tb_label or ('基本事項へ' if is_tb else '次の問題') %}
               <span class="page-nav__dir"><span class="page-nav__arrow page-nav__arrow--in" aria-hidden="true">→</span>{{ next_label }}<span class="page-nav__arrow page-nav__arrow--out" aria-hidden="true">→</span></span>
             {% else %}
-              <span class="page-nav__dir">{{ '← この章の基本事項' if is_tb else label }}</span>
+              <span class="page-nav__dir">{{ tb_label or ('← この章の基本事項' if is_tb else label) }}</span>
             {% endif %}
             <span class="page-nav__title">{{ target.title }}</span>
             {% if level.n %}
@@ -313,14 +313,38 @@
           <span class="page-nav__side page-nav__side--empty {{ cls }}"></span>
         {% endif %}
       {% endmacro %}
-      <nav class="page-nav" aria-label="前後の問題">
-        {{ side(page.previous_page, '← 前の問題', '') }}
+      {#- 基本事項のページでは，前後を同じ分野の前の章・次の章の基本事項にする（基本事項だけを続けて読めるように） -#}
+      {% set tb = namespace(prev=none, next=none, seen=false) %}
+      {% set is_textbook = page.meta and page.meta.type == 'textbook' %}
+      {% if is_textbook and page.parent and page.parent.parent %}
+        {% for ch in page.parent.parent.children %}
+          {% for item in (ch.children or []) %}
+            {% if item.meta and item.meta.type == 'textbook' %}
+              {% if item.url == page.url %}{% set tb.seen = true %}
+              {% elif not tb.seen %}{% set tb.prev = item %}
+              {% elif tb.next is none %}{% set tb.next = item %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% endif %}
+      <nav class="page-nav" aria-label="{{ '前後の章の基本事項' if is_textbook else '前後の問題' }}">
+        {#- 前後に基本事項がないとき（分野の最初・最後）は，これまでどおり前後の問題を出す -#}
+        {% if is_textbook and tb.prev %}
+          {{ side(tb.prev, '', '', '← 前の章') }}
+        {% else %}
+          {{ side(page.previous_page, '← 前の問題', '') }}
+        {% endif %}
         {#- スマホでは，一覧へのボタンに分野の名前も書く（章の題名は下の章の問題の一覧の見出しに置く） -#}
         <div class="page-nav__hub">
           <a class="page-nav__home" href="{{ '' | url }}"><span>トップへ</span></a>
           <a class="page-nav__list" href="{{ subject[1] | url }}"><span><span class="page-nav__subject">{{ subject[0] }}の</span>一覧へ</span></a>
         </div>
-        {{ side(page.next_page, '次の問題 →', 'page-nav__side--next') }}
+        {% if is_textbook and tb.next %}
+          {{ side(tb.next, '', 'page-nav__side--next', '次の章') }}
+        {% else %}
+          {{ side(page.next_page, '次の問題 →', 'page-nav__side--next') }}
+        {% endif %}
       </nav>
       {#- この章の問題：PC は右のサイドバーに同じ一覧があるので，サイドバーが出ない幅（スマホ・タブレット）だけで見せる -#}
       {% set chapter = page.parent %}
