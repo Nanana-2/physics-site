@@ -4,9 +4,9 @@ type: textbook
 
 # 揺らぎと応答の基本事項
 
-ここまでの章では，エネルギーや粒子数，磁化といった巨視的な物理量の**平均値**を計算してきました。では，実際の系ではそれらの量がいつも平均値にぴったり貼り付いているのでしょうか。熱浴とエネルギーや粒子をやり取りする限り，微視的にはつねにわずかな増減，すなわち**揺らぎ**が生じています。
+ここまでの章では，エネルギーや粒子数，磁化といった巨視的な物理量の**平均値**を計算してきました。実際の物質は熱浴とエネルギーや粒子をやり取りしているため，微視的にはつねにわずかな増減，すなわち**揺らぎ**が生じています。
 
-揺らぎの大きさを調べてみると，単なる誤差として捨てられる量ではないことがわかります。熱容量や圧縮率，磁化率といった外から変化を加えたときに系がどれだけ反応するかを表す**応答係数**と，揺らぎの分散が厳密な等式で結ばれているからです。この章では，平均値のまわりでの揺らぎを定量的に扱い，相転移の予兆となる**相関関数**までを整理します。
+通常の巨視的な熱平衡状態では，この揺らぎは平均値に比べてごくわずかであり，平均値だけを追いかければ熱力学が成り立ちます。それでも揺らぎをわざわざ調べるのは，そこに見えてくる情報が多いからです。外場を加えて測らなくても平衡状態の揺らぎから熱容量や磁化率などの**応答係数**や安定性条件がそのまま読み取れますし，相転移の近くでは揺らぎが巨視的な規模まで膨らみます。さらに，熱平衡のまわりで生じる小さな揺らぎは，そのまま拡散や緩和といった**非平衡現象**の入口でもあります。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -25,7 +25,7 @@ type: textbook
 ![カノニカル系におけるエネルギー交換とグランドカノニカル系におけるエネルギー・粒子数交換の模式図](../../assets/figures/statistical-mechanics/09_000-t4-dark.svg#only-dark)
 </figure>
 
-分配関数 $Z(\beta) = \displaystyle\sum_s e^{-\beta E_s}$ を $\beta = \dfrac{1}{k_{\mathrm{B}}T}$ で2回微分すると，エネルギーの平均値 $\langle E\rangle$ と分散 $\langle(\Delta E)^2\rangle = \langle E^2\rangle - \langle E\rangle^2$ がそのまま出てきます。
+分配関数 $Z(\beta) = \displaystyle\sum_s e^{-\beta E_s}$ を $\beta = \dfrac{1}{k_{\mathrm{B}}T}$ で微分すると平均エネルギー $\langle E\rangle$ が得られますが，もう1回微分すると分散 $\langle(\Delta E)^2\rangle = \langle E^2\rangle - \langle E\rangle^2$ がそのまま現れます。
 
 $$
 \begin{aligned}
@@ -34,21 +34,19 @@ $$
 \end{aligned}
 $$
 
-ここで $\dfrac{\partial}{\partial\beta} = -k_{\mathrm{B}}T^2\dfrac{\partial}{\partial T}$ を使うと，右辺に定積熱容量 $C_V = \left(\dfrac{\partial\langle E\rangle}{\partial T}\right)_{V, N}$ が現れます。
+ここで $\dfrac{\partial}{\partial\beta} = -k_{\mathrm{B}}T^2\dfrac{\partial}{\partial T}$ を使うと，右辺に定積熱容量 $C_V = \left(\dfrac{\partial\langle E\rangle}{\partial T}\right)_{V, N}$ が顔を出します。
 
 $$
 \langle (\Delta E)^2 \rangle = k_{\mathrm{B}}T^2 C_V
 $$
 
-この等式は2つの重要な事実を教えてくれます。1つ目は，左辺が分散で必ず $0$ 以上なので，$C_V \ge 0$ という熱力学の安定性条件が統計力学から自動的に導かれることです。
-
-2つ目は，相対的な揺らぎの大きさです。示量変数である $\langle E\rangle$ と $C_V$ はどちらも粒子数 $N$ に比例するため，相対標準偏差は次のように小さくなります。
+この式からまずわかるのは，通常の熱平衡で平均値だけの熱力学が成り立つ理由です。示量変数である $\langle E\rangle$ と $C_V$ はどちらも粒子数 $N$ に比例するため，エネルギーの相対的な揺らぎは次の大きさになります。
 
 $$
 \frac{\sqrt{\langle(\Delta E)^2\rangle}}{\langle E\rangle} = \frac{\sqrt{k_{\mathrm{B}}T^2 C_V}}{\langle E\rangle} \propto \frac{1}{\sqrt{N}}
 $$
 
-アボガドロ数 $N \sim 10^{23}$ 程度の巨視的な物質では，相対揺らぎは $10^{-11}$ ほどにすぎません。だからこそ，エネルギーが厳密には一定でないカノニカル分布でも，ミクロカノニカル分布と同じ鋭い平均値が観測され，熱力学が精密に成り立ちます。
+アボガドロ数 $N \sim 10^{23}$ 程度の巨視的な物質では，相対揺らぎは $10^{-11}$ ほどにすぎません。だからこそ，エネルギーが厳密には一定でないカノニカル分布でも，ミクロカノニカル分布と同じ鋭い平均値が観測されます。同時に，分散は定義から必ず $0$ 以上なので，$C_V \ge 0$ という熱力学の安定性条件が統計力学から自動的に導かれます。
 
 <figure class="problem-figure" markdown>
 ![粒子数Nが大きくなるにつれてエネルギーの相対揺らぎが1/sqrt(N)で鋭くなる様子](../../assets/figures/statistical-mechanics/09_000-t1-light.svg#only-light)
@@ -64,7 +62,7 @@ $$
 \end{aligned}
 $$
 
-右辺の $\left(\dfrac{\partial\langle N\rangle}{\partial\mu}\right)_{T, V}$ は等温圧縮率 $\kappa_T = -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial p}\right)_{T, N}$ に比例するため，粒子数が大きく揺らぐところほど気体や液体は外から圧縮しやすくなります。こちらも通常の状態では $\dfrac{\sqrt{\langle(\Delta N)^2\rangle}}{\langle N\rangle} \propto \dfrac{1}{\sqrt{N}}$ に従って非常に小さくなります。
+右辺の $\left(\dfrac{\partial\langle N\rangle}{\partial\mu}\right)_{T, V}$ は等温圧縮率 $\kappa_T = -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial p}\right)_{T, N}$ に比例します。粒子数が揺らぎやすい状態ほど外から押したときに縮みやすく，通常の相ではこちらも相対揺らぎが $\dfrac{1}{\sqrt{N}}$ で非常に小さくなります。
 
 <div class="tb-box" data-title="エネルギーと粒子数の揺らぎ" markdown>
 $$
@@ -99,7 +97,7 @@ $$
 \chi = \frac{\langle (\Delta M)^2 \rangle}{k_{\mathrm{B}}T}
 $$
 
-とりわけ $B \to 0$ の極限では，**外場をかけたときの応答**である零磁場磁化率 $\chi_0$ が，**外場ゼロの熱平衡における自発的な揺らぎ** $\langle(\Delta M)^2\rangle_0$ だけで決まります。
+とりわけ $B \to 0$ の極限では，外場をかけたときの応答である零磁場磁化率 $\chi_0$ が，外場ゼロの熱平衡における自発的な揺らぎ $\langle(\Delta M)^2\rangle_0$ だけで決まります。
 
 <figure class="problem-figure" markdown>
 ![外場Bに対する磁化の傾きである磁化率とゼロ磁場での磁化揺らぎの関係](../../assets/figures/statistical-mechanics/09_000-t2-light.svg#only-light)
@@ -108,7 +106,7 @@ $$
 
 たとえば互いに独立なスピン $1/2$ が $N$ 個あり，各スピンの磁気モーメントが $\mu_0$ のとき，零磁場では $\langle s_i\rangle = 0$ かつ $i \neq j$ で $\langle s_i s_j\rangle = 0$ となるため，分散は $\langle M^2\rangle_0 = N\mu_0^2$ になります。この値を上の式へ代入するだけで，$\chi_0 = \dfrac{N\mu_0^2}{k_{\mathrm{B}}T}$ というキュリーの法則が磁場をかけた分配関数を解かずに得られます。
 
-このように平衡状態の揺らぎと外場への応答や散逸が同じ比率で結ばれる構造を一般に**揺動散逸関係**といいます。第11章で扱うブラウン運動でも，ランダムな力による揺らぎと流体による摩擦がまったく同じ機構で結び付くことを学びます。
+外から小さな力を加えたときに系がどれだけ動くかという性質が，外力ゼロのときに熱運動でどれだけ揺らいでいるかと同じ量で決まるというこの対応を**揺動散逸関係**といいます。平衡状態のまわりで自発的に起きる揺らぎは，外からの擾乱に対して系がどう応答しどう元の状態へ戻るかという非平衡の振る舞いの種そのものです。第11章のブラウン運動では，ランダムな力による揺らぎと流体による摩擦がまったく同じ機構で結び付いている様子をさらに具体的に見ます。
 
 <div class="tb-box" data-title="磁化揺らぎと磁化率の関係" markdown>
 $$
@@ -147,7 +145,7 @@ $$
 \langle (\Delta M)^2 \rangle = \mu_0^2 \sum_{\boldsymbol{r}_1, \boldsymbol{r}_2} G(\boldsymbol{r}_1, \boldsymbol{r}_2)
 $$
 
-したがって相関長 $\xi$ が通常の微視的な大きさのあいだは，和はほぼ粒子数 $N$ 倍に収まります。ところが温度が**相転移点 $T_c$** に近づくと，遠く離れたスピンどうしまで一斉にそろい始めて $\xi \to \infty$ と発散し，それに伴って磁化率 $\chi$ や揺らぎが異常に大きくなります。
+したがって相関長 $\xi$ が通常の微視的な大きさのあいだは，和はほぼ粒子数 $N$ 倍に収まります。ところが温度が**相転移点 $T_c$** に近づくと，遠く離れたスピンどうしまで一斉にそろい始めて $\xi \to \infty$ と発散します。すると揺らぎはもはや $\dfrac{1}{\sqrt{N}}$ で無視できる小さな雑音ではなくなり，磁化率 $\chi$ や応答が異常に大きくなって系全体の状態が切り替わる引き金になります。
 
 <figure class="problem-figure" markdown>
 ![高温相での指数減衰する相関関数と転移温度付近で相関長が伸びる様子](../../assets/figures/statistical-mechanics/09_000-t3-light.svg#only-light)
@@ -158,7 +156,7 @@ $$
 - [相関関数](09_050.md)
 </div>
 
-ここまでで，揺らぎが単なる雑音ではなく応答係数や空間相関を通じて物質の性質を映す鏡になっていることがわかりました。続く第10章では，相関長が発散し物質の状態が劇的に切り替わる**相転移**と，それを最も簡潔に表す**イジング模型**を扱います。
+相関長が伸びて揺らぎが系全体へ広がった先で起こるのが，物質の状態そのものが劇的に切り替わる**相転移**です。続く第10章では，統計力学の最も魅力的な題材である相転移を，強磁性の最小模型である**イジング模型**を手がかりに解きほぐしていきます。
 
 <section class="related" aria-label="発展・関連" markdown>
 <span class="related__label">発展</span>
