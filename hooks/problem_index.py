@@ -190,6 +190,9 @@ def on_post_build(config, **kwargs):
                         "searchText": _question_text(markdown),
                     }
                 )
+                # 補足の問題（importance: 補足）は星を灰色にするので印を付ける
+                if str(metadata.get("importance") or "").strip() == "補足":
+                    problems[-1]["minor"] = True
 
     output = site_dir / "problem-index.json"
     output.write_text(

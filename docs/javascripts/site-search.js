@@ -51,7 +51,7 @@
         hits.slice(0, MAX).map((p) => {
           const level = LEVELS[p.difficulty] || 0;
           const href = new URL(form.dataset.indexUrl.replace(/problem-index\.json$/, "") + p.url, window.location.href).href;
-          return `<a class="site-search__item" role="option" href="${escapeHtml(href)}"><span class="site-search__num">${p.label}</span><span class="site-search__text"><span class="site-search__title">${escapeHtml(p.title)}</span><span class="site-search__where">${escapeHtml(p.subject)} › ${escapeHtml(p.chapterName)}</span></span><span class="site-search__stars"><span class="on">${"★".repeat(level)}</span><span class="off">${"☆".repeat(3 - level)}</span></span></a>`;
+          return `<a class="site-search__item" role="option" href="${escapeHtml(href)}"><span class="site-search__num">${p.label}</span><span class="site-search__text"><span class="site-search__title">${escapeHtml(p.title)}</span><span class="site-search__where">${escapeHtml(p.subject)} › ${escapeHtml(p.chapterName)}</span></span><span class="site-search__stars${p.minor ? " stars--minor" : ""}"><span class="on">${"★".repeat(level)}</span><span class="off">${"☆".repeat(3 - level)}</span></span></a>`;
         }).join("") +
         (hits.length
           ? `<a class="site-search__item site-search__all" role="option" href="${escapeHtml(finder.href)}">すべての結果を見る（${hits.length}問） →</a>`
