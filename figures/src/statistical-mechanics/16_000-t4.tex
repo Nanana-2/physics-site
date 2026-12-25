@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Left: Composite unitary evolution S + E
+  \draw[line width=0.85pt, rounded corners=5pt] (0,0) rectangle (2.75,1.85);
+  \node[font=\scriptsize, anchor=south] at (1.375,1.89) {unitary $\hat{U}(t)$ on $S + E$};
+  \fill[black!12] (0.30,0.62) rectangle (1.15,1.25);
+  \draw[line width=0.75pt] (0.30,0.62) rectangle (1.15,1.25);
+  \node[font=\small] at (0.725,0.935) {$S$};
+  \fill[black!12] (1.60,0.62) rectangle (2.45,1.25);
+  \draw[line width=0.75pt] (1.60,0.62) rectangle (2.45,1.25);
+  \node[font=\small] at (2.025,0.935) {$E$};
+  \draw[<->, line width=0.7pt] (1.18,0.935) -- (1.57,0.935);
+  \node[font=\scriptsize, anchor=north] at (1.375,-0.08) {$\rho_S(0) \otimes |e_0\rangle\langle e_0|$};
+
+  % Partial trace arrow
+  \draw[->, line width=0.9pt] (2.92,0.925) -- (4.02,0.925) node[midway, above, font=\scriptsize] {$\mathrm{Tr}_E$};
+
+  % Right: Open system S (non-unitary)
+  \fill[black!18] (4.20,0.52) rectangle (5.40,1.33);
+  \draw[line width=0.9pt, dashed] (4.20,0.52) rectangle (5.40,1.33);
+  \node[font=\small] at (4.80,0.925) {$S$};
+  \node[font=\scriptsize, anchor=south] at (4.80,1.89) {non-unitary};
+  \node[font=\scriptsize, anchor=north] at (4.80,-0.08) {Kraus / Lindblad};
+\end{tikzpicture}
+\end{document}

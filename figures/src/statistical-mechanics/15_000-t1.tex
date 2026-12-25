@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: p in [0, 1] mapped to x = 4.2*p
+  \draw[->] (0,0) -- (4.75,0) node[right, font=\scriptsize] {$p$};
+  \draw[->] (0,0) -- (0,2.35) node[above, font=\scriptsize] {$H(p)$};
+  \node[below left, font=\scriptsize] at (0,0) {$0$};
+
+  % H(p) = -p ln p - (1-p) ln(1-p), scaled so ln 2 = 0.6931 -> 1.85 cm
+  \draw[line width=1.0pt, domain=0.008:0.992, samples=120]
+    plot ({4.2*\x}, {(1.85/0.69315)*(-\x*ln(\x) - (1-\x)*ln(1-\x))});
+
+  % Peak marker at p = 0.5
+  \draw[densely dashed, line width=0.4pt] (2.1,0) -- (2.1,1.85) -- (0,1.85);
+  \fill (2.1,1.85) circle (1.5pt);
+  \node[left, font=\scriptsize] at (0,1.85) {$\ln 2$};
+  \node[below, font=\scriptsize] at (2.1,-0.04) {$1/2$};
+  \node[below, font=\scriptsize] at (4.2,-0.04) {$1$};
+\end{tikzpicture}
+\end{document}

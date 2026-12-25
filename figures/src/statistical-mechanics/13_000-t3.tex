@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: radial R in [0, 3.8] mapped to x = 1.2*R
+  \draw[->] (0,0) -- (4.85,0) node[right, font=\scriptsize] {$R$};
+  \draw[->] (0,-1.45) -- (0,1.75) node[above, font=\scriptsize] {$W(R),\; Q(R)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Wigner |n=1>: proportional to (R^2 - 1)*exp(-R^2), normalized to -1.15 at R=0
+  \draw[line width=1.0pt, domain=0:3.6, samples=120]
+    plot ({1.2*\x}, {1.15*(\x*\x - 1)*exp(-0.75*\x*\x)});
+
+  % Husimi Q |n=1>: proportional to R^2 * exp(-R^2/2), always >= 0
+  \draw[line width=0.9pt, dashed, domain=0:3.6, samples=120]
+    plot ({1.2*\x}, {1.35*\x*\x*exp(-0.55*\x*\x)});
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (1.85,1.22) {Husimi $Q \ge 0$};
+  \draw[line width=0.35pt] (1.81,1.18) -- (1.62,0.90);
+  \node[font=\scriptsize, anchor=west] at (0.65,-0.98) {Wigner $W < 0$};
+  \draw[line width=0.35pt] (0.61,-0.94) -- (0.34,-0.88);
+\end{tikzpicture}
+\end{document}

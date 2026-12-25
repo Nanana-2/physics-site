@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (-2.1,0) -- (2.35,0) node[right, font=\scriptsize] {$x$};
+  \draw[->] (0,-1.75) -- (0,1.95) node[above, font=\scriptsize] {$p$};
+
+  % Wigner contour ellipses (Gaussian)
+  \fill[black!10] (0,0) ellipse (1.35 and 0.92);
+  \draw[line width=0.6pt] (0,0) ellipse (1.35 and 0.92);
+  \fill[black!22] (0,0) ellipse (0.88 and 0.60);
+  \draw[line width=0.7pt] (0,0) ellipse (0.88 and 0.60);
+  \fill[black!35] (0,0) ellipse (0.44 and 0.30);
+  \draw[line width=0.75pt] (0,0) ellipse (0.44 and 0.30);
+  \node[font=\scriptsize, anchor=south west] at (0.95,0.68) {$W(x, p)$};
+
+  % Bottom marginal projection: |psi(x)|^2
+  \draw[line width=0.9pt, domain=-1.95:1.95, samples=80]
+    plot (\x, {-1.65 + 0.62*exp(-(\x*\x)/(2*0.65*0.65))});
+  \node[font=\scriptsize, anchor=west] at (1.32,-1.35) {$|\psi(x)|^2$};
+
+  % Left marginal projection: |tilde{psi}(p)|^2
+  \draw[line width=0.9pt, domain=-1.45:1.45, samples=80]
+    plot ({-1.95 + 0.56*exp(-(\x*\x)/(2*0.44*0.44))}, \x);
+  \node[font=\scriptsize, anchor=south] at (-1.75,1.50) {$|\tilde{\psi}(p)|^2$};
+
+  % Dashed integration guide lines
+  \draw[densely dotted, line width=0.35pt] (0,-0.92) -- (0,-1.05);
+  \draw[densely dotted, line width=0.35pt] (-1.35,0) -- (-1.42,0);
+\end{tikzpicture}
+\end{document}

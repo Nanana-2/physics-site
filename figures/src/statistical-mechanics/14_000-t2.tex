@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: n = 0..10 mapped to x = 0.44*n
+  \draw[->] (0,0) -- (5.05,0) node[right, font=\scriptsize] {$n$};
+  \draw[->] (0,0) -- (0,2.35) node[above, font=\scriptsize] {$P_n$};
+  \node[below left, font=\scriptsize] at (0,0) {$0$};
+
+  % Poisson bars for mean |alpha|^2 = 4.0 (scaled height * 9.0, peak at n=3,4 is 0.1954 -> 1.76)
+  \foreach \n/\h in {0/0.165, 1/0.659, 2/1.319, 3/1.758, 4/1.758, 5/1.407, 6/0.938, 7/0.536, 8/0.268, 9/0.119, 10/0.048} {
+    \fill[black!30] ({0.44*\n - 0.11}, 0) rectangle ({0.44*\n + 0.11}, \h);
+    \draw[line width=0.5pt] ({0.44*\n - 0.11}, 0) rectangle ({0.44*\n + 0.11}, \h);
+  }
+
+  % Mean marker |alpha|^2 = 4
+  \draw[densely dashed, line width=0.45pt] (1.76,0) -- (1.76,2.05);
+  \node[above, font=\scriptsize] at (1.76,2.06) {$\langle\hat{N}\rangle = |\alpha|^2$};
+
+  % Width marker Delta N = |alpha|
+  \draw[<->, line width=0.45pt] (0.88,1.02) -- (2.64,1.02);
+  \node[font=\scriptsize, anchor=west, fill=white, inner sep=1pt] at (2.85,1.38) {$\Delta N = |\alpha|$};
+  \draw[line width=0.35pt] (2.82,1.35) -- (2.42,1.06);
+
+  % X ticks
+  \node[below, font=\scriptsize] at (0.88,-0.04) {$2$};
+  \node[below, font=\scriptsize] at (1.76,-0.04) {$4$};
+  \node[below, font=\scriptsize] at (2.64,-0.04) {$6$};
+  \node[below, font=\scriptsize] at (3.52,-0.04) {$8$};
+  \node[below, font=\scriptsize] at (4.40,-0.04) {$10$};
+\end{tikzpicture}
+\end{document}

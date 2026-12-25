@@ -169,7 +169,7 @@ $$
 <section class="related" aria-label="発展・関連" markdown>
 <span class="related__label">発展</span>
 <ul class="related__list" markdown>
-<li markdown>[第13章 位相空間表示とウィグナー関数](../13/13_010.md){ .related__link }</li>
-<li markdown>[第15章 密度行列のエントロピー](../15/15_010.md){ .related__link }</li>
+<li markdown>[第13章 位相空間表示](../13/00_textbook.md){ .related__link }</li>
+<li markdown>[第15章 情報と熱力学](../15/00_textbook.md){ .related__link }</li>
 </ul>
 </section>

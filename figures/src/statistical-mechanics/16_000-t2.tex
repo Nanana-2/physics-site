@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Horizontal number line for S_CHSH in [0, 3.6] mapped to x = 1.45*S
+  \fill[black!10] (0,0.0) rectangle (2.90,0.42);
+  \fill[black!25] (2.90,0.0) rectangle (4.10,0.42);
+  \draw[->] (0,0) -- (5.55,0) node[right, font=\scriptsize] {$S_{\mathrm{CHSH}}$};
+
+  % Vertical limit lines
+  \draw[line width=0.95pt] (2.90,-0.08) -- (2.90,0.95);
+  \draw[line width=0.95pt, dashed] (4.10,-0.08) -- (4.10,0.95);
+
+  % Ticks
+  \node[below, font=\scriptsize] at (0,-0.06) {$0$};
+  \node[below, font=\scriptsize] at (2.90,-0.06) {$2$};
+  \node[below, font=\scriptsize] at (4.10,-0.06) {$2\sqrt{2}$};
+
+  % Region labels
+  \node[font=\scriptsize, anchor=center] at (1.45,0.21) {classical};
+  \node[font=\scriptsize, anchor=center] at (3.50,0.21) {quantum};
+  \node[font=\scriptsize, anchor=south east] at (2.88,0.98) {local realism};
+  \node[font=\scriptsize, anchor=south west] at (4.06,0.98) {Tsirelson};
+  \node[font=\scriptsize, anchor=center] at (4.82,0.21) {forbidden};
+\end{tikzpicture}
+\end{document}

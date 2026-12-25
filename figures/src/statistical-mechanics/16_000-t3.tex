@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Outer set: all bipartite states
+  \draw[line width=0.9pt, rounded corners=6pt] (0,0) rectangle (5.6,2.1);
+  \node[font=\scriptsize, anchor=north east] at (5.45,1.98) {entangled};
+
+  % Middle set: separable states
+  \fill[black!10, rounded corners=5pt] (0.2,0.2) rectangle (3.85,1.9);
+  \draw[line width=0.75pt, rounded corners=5pt] (0.2,0.2) rectangle (3.85,1.9);
+  \node[font=\scriptsize, anchor=north east] at (3.72,1.78) {separable};
+  \node[font=\scriptsize, anchor=south] at (2.025,0.26) {$\sum p_k \rho_A^{(k)} \otimes \rho_B^{(k)}$};
+
+  % Inner set: product states
+  \fill[white, rounded corners=4pt] (0.4,0.82) rectangle (2.15,1.70);
+  \draw[line width=0.7pt, rounded corners=4pt] (0.4,0.82) rectangle (2.15,1.70);
+  \node[font=\scriptsize] at (1.275,1.40) {product};
+  \node[font=\scriptsize] at (1.275,1.08) {$\rho_A \otimes \rho_B$};
+
+  % Example entangled state label
+  \node[font=\scriptsize] at (4.72,0.95) {$|\Phi^\pm\rangle, |\Psi^\pm\rangle$};
+\end{tikzpicture}
+\end{document}

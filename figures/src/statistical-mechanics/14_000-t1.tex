@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Harmonic potential parabola
+  \draw[line width=0.85pt, domain=-1.92:1.92, samples=80]
+    plot (\x, {0.72*\x*\x});
+  \node[font=\scriptsize, above] at (1.92,2.68) {$V(x)$};
+
+  % Equally spaced energy levels n=0,1,2,3
+  \draw[line width=0.8pt] (-0.58,0.24) -- (0.58,0.24) node[right, font=\scriptsize] {$|0\rangle$};
+  \draw[line width=0.8pt] (-1.00,0.72) -- (1.00,0.72) node[right, font=\scriptsize] {$|1\rangle$};
+  \draw[line width=0.8pt] (-1.29,1.20) -- (1.29,1.20) node[right, font=\scriptsize] {$|2\rangle$};
+  \draw[line width=0.8pt] (-1.53,1.68) -- (1.53,1.68) node[right, font=\scriptsize] {$|3\rangle$};
+
+  % Left energy labels
+  \node[left, font=\scriptsize] at (-0.65,0.24) {$\frac{1}{2}\hbar\omega$};
+  \node[left, font=\scriptsize] at (-1.08,0.72) {$\frac{3}{2}\hbar\omega$};
+  \node[left, font=\scriptsize] at (-1.36,1.20) {$\frac{5}{2}\hbar\omega$};
+
+  % Ladder arrows between |1> and |2>
+  \draw[->, line width=0.8pt] (-0.28,0.74) -- (-0.28,1.18) node[midway, left, font=\scriptsize] {$\hat{a}^\dagger$};
+  \draw[->, line width=0.8pt] (0.28,1.18) -- (0.28,0.74) node[midway, right, font=\scriptsize] {$\hat{a}$};
+
+  % Level spacing indicator
+  \draw[<->, line width=0.45pt] (2.05,1.20) -- (2.05,1.68) node[midway, right, font=\scriptsize] {$\hbar\omega$};
+\end{tikzpicture}
+\end{document}

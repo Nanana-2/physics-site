@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Left panel: Wigner (sharp + negative)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (-1.15,0) -- (1.35,0) node[right, font=\scriptsize] {$x$};
+    \draw[->] (0,-0.65) -- (0,1.45) node[above, font=\scriptsize] {$W$};
+    \draw[line width=0.95pt, domain=-1.05:1.05, samples=100]
+      plot (\x, {1.05*exp(-3.2*\x*\x)*cos(deg(6.2*\x))});
+    \node[font=\scriptsize, anchor=north] at (0.0,-0.75) {sharp, can be $< 0$};
+  \end{scope}
+
+  % Convolution arrow
+  \draw[->, line width=0.85pt] (1.62,0.42) -- (2.98,0.42) node[midway, above, font=\scriptsize] {Gaussian} node[midway, below, font=\scriptsize] {smooth};
+
+  % Right panel: Husimi Q (broad, >= 0)
+  \begin{scope}[shift={(4.45,0)}]
+    \draw[->] (-1.15,0) -- (1.35,0) node[right, font=\scriptsize] {$x$};
+    \draw[->] (0,-0.65) -- (0,1.45) node[above, font=\scriptsize] {$Q$};
+    \draw[line width=0.95pt, domain=-1.05:1.05, samples=80]
+      plot (\x, {0.82*exp(-2.1*\x*\x)});
+    \node[font=\scriptsize, anchor=north] at (0.0,-0.75) {broad, always $\ge 0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
