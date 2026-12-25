@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: v in [0, 3.2] scaled by 1.55
+  \draw[->] (0,0) -- (5.25,0) node[right, font=\scriptsize] {$v$};
+  \draw[->] (0,0) -- (0,2.75) node[above, font=\scriptsize] {$f(v)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Curve: x = v/v0 where v_p = 1.0 (x=1.55), v_bar = 1.128 (x=1.75), v_rms = 1.225 (x=1.90)
+  % Use wider spacing visually: let v_p = 1.4, v_bar = 1.58? Better: stretch x by 2.0 -> 1.0=2.0, 1.128=2.26, 1.225=2.45
+  % Actually exact scaling with 1.85 gives clear separation: 1.85, 2.09, 2.27
+  \draw[line width=1.0pt, domain=0:2.65, samples=120]
+    plot ({1.85*\x}, {2.2*(\x*\x)*exp(-\x*\x + 1)});
+
+  % Vertical dashed lines at v_p = 1.0, v_bar = 1.128, v_rms = 1.225
+  \draw[densely dashed, line width=0.4pt] (1.85,0) -- (1.85,2.20);
+  \draw[densely dashed, line width=0.4pt] (2.087,0) -- (2.087,{2.2*(1.128^2)*exp(-1.128^2+1)});
+  \draw[densely dashed, line width=0.4pt] (2.266,0) -- (2.266,{2.2*(1.225^2)*exp(-1.225^2+1)});
+
+  % Labels with small stagger so zero overlap
+  \node[font=\scriptsize, below] at (1.70,-0.06) {$v_p$};
+  \node[font=\scriptsize, below] at (2.10,-0.06) {$\bar{v}$};
+  \node[font=\scriptsize, below] at (2.56,-0.06) {$v_{\mathrm{rms}}$};
+
+  \draw (1.85,0) -- (1.85,-0.07);
+  \draw (2.087,0) -- (2.087,-0.07);
+  \draw (2.266,0) -- (2.266,-0.07);
+
+  % Order annotation
+  \node[font=\scriptsize] at (3.65,1.85) {$v_p < \bar{v} < v_{\mathrm{rms}}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Vertical energy axis in center
+  \draw[->] (0,-0.15) -- (0,2.90) node[above, font=\scriptsize] {$\epsilon$};
+
+  % Horizontal eps_F line
+  \draw[densely dashed, line width=0.5pt] (-2.65,1.68) -- (2.65,1.68);
+  \node[above, font=\scriptsize, fill=white, inner sep=1pt] at (0,1.68) {$\epsilon_F$};
+
+  % B=0 reference baseline
+  \draw[densely dotted, line width=0.45pt] (-2.65,0.28) -- (2.65,0.28);
+
+  % Left side: D_+(eps) shifted DOWN by mu_B B = 0.28
+  \fill[black!12] (-0.02,0.0) -- plot[domain=0.0:1.68, samples=40] ({-1.25*sqrt(\x)}, \x) -- (-0.02,1.68) -- cycle;
+  \draw[line width=0.95pt] plot[domain=0.0:2.30, samples=60] ({-1.25*sqrt(\x)}, \x);
+  \node[font=\scriptsize, anchor=south] at (-1.85,2.38) {$D_+(\epsilon)$};
+  \draw[->] (-2.30,0.28) -- (-2.30,0.0);
+  \node[left, font=\scriptsize] at (-2.30,0.14) {$\mu_{\mathrm{B}}B$};
+
+  % Right side: D_-(eps) shifted UP by mu_B B = 0.28
+  \fill[black!12] (0.02,0.56) -- plot[domain=0.56:1.68, samples=40] ({1.25*sqrt(\x-0.56)}, \x) -- (0.02,1.68) -- cycle;
+  \draw[line width=0.95pt] plot[domain=0.56:2.30, samples=60] ({1.25*sqrt(\x-0.56)}, \x);
+  \node[font=\scriptsize, anchor=south] at (1.85,2.38) {$D_-(\epsilon)$};
+  \draw[->] (2.30,0.28) -- (2.30,0.56);
+  \node[right, font=\scriptsize] at (2.30,0.42) {$\mu_{\mathrm{B}}B$};
+
+  % Excess slice annotation (flipped from - to +)
+  \node[font=\scriptsize, anchor=north] at (-1.10,-0.12) {excess $N_+$};
+  \node[font=\scriptsize, anchor=north] at (1.10,-0.12) {fewer $N_-$};
+
+  % Base axis line
+  \draw (-2.65,0) -- (2.65,0);
+\end{tikzpicture}
+\end{document}

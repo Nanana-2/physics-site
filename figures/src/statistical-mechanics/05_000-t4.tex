@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.25,0) node[right, font=\scriptsize] {$r$};
+  \draw[->] (0,-1.35) -- (0,2.2) node[above, font=\scriptsize] {$\phi(r)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Lennard-Jones-like potential: 4*((1/r)^12 - (1/r)^6), scaled so r_min = 1.65 cm, depth = -0.95
+  % x = r/sigma * 1.45 -> r/sigma from 0.94 to 3.2
+  \draw[line width=1.0pt, domain=0.955:3.1, samples=140]
+    plot ({1.45*\x}, {0.95*4*((1/\x)^12 - (1/\x)^6)});
+
+  % Mark sigma where phi = 0
+  \fill (1.45,0) circle (1.3pt);
+  \node[below left, font=\scriptsize] at (1.45,0) {$\sigma$};
+
+  % Mark minimum depth -epsilon
+  \draw[densely dashed, line width=0.35pt] (0,-0.95) -- (1.627,-0.95);
+  \node[left, font=\scriptsize] at (0,-0.95) {$-\epsilon$};
+
+  % Region labels
+  \node[font=\scriptsize, align=center] at (0.68,1.32) {$f(r)$\\[-1pt]$\simeq -1$};
+  \node[font=\scriptsize, anchor=west] at (2.45,-0.55) {$f(r) > 0$};
+\end{tikzpicture}
+\end{document}

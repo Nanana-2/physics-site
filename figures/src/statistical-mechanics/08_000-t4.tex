@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.15,0) node[right, font=\scriptsize] {$\nu$};
+  \draw[->] (0,0) -- (0,2.55) node[above, font=\scriptsize] {$D(\nu)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Shaded area up to nu_D = 3.2 cm (area = 3N)
+  \fill[black!12, domain=0:3.2, samples=80]
+    (0,0) -- plot (\x, {0.19*\x*\x}) -- (3.2,0) -- cycle;
+
+  % Parabola D(nu) proportional to nu^2
+  \draw[line width=1.0pt, domain=0:3.2, samples=80]
+    plot (\x, {0.19*\x*\x});
+  % Vertical cutoff at nu_D
+  \draw[line width=1.0pt] (3.2,0) -- (3.2,{0.19*3.2*3.2});
+  % Zero beyond nu_D
+  \draw[line width=1.0pt] (3.2,0) -- (4.75,0);
+
+  % Dashed continuation for real comparison
+  \draw[densely dotted, line width=0.6pt, domain=3.2:3.62, samples=30]
+    plot (\x, {0.19*\x*\x});
+
+  % Labels
+  \node[below, font=\scriptsize] at (3.2,-0.04) {$\nu_D$};
+  \node[font=\scriptsize] at (2.42,0.40) {$\text{area} = 3N$};
+  \node[font=\scriptsize, anchor=east] at (1.95,1.58) {$D(\nu) \propto \nu^2$};
+  \draw[line width=0.35pt] (1.98,1.50) -- (2.52,1.22);
+\end{tikzpicture}
+\end{document}

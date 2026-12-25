@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: eps from 0 to 5.0, eps_F at 2.6
+  \draw[->] (0,0) -- (5.2,0) node[right, font=\scriptsize] {$\epsilon$};
+  \draw[->] (0,0) -- (0,2.55) node[above, font=\scriptsize] {$f(\epsilon)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+  \draw (0,1.95) -- (-0.08,1.95) node[left, font=\scriptsize] {$1$};
+
+  % T = 0 step function (solid)
+  \draw[line width=1.0pt] (0,1.95) -- (2.6,1.95) -- (2.6,0) -- (4.85,0);
+
+  % Finite low T (dashed): 1 / (exp((x-2.6)/0.22) + 1), safe domain [1.1, 4.1]
+  \draw[line width=0.9pt, dashed] (0.05,1.948) -- (1.1,1.948);
+  \draw[line width=0.9pt, dashed, domain=1.1:4.1, samples=120]
+    plot (\x, {1.95/(exp((\x-2.6)/0.22)+1)});
+  \draw[line width=0.9pt, dashed] (4.1,0.002) -- (4.85,0.002);
+
+  % Markers
+  \node[below, font=\scriptsize] at (2.6,-0.04) {$\epsilon_F$};
+  \node[left, font=\scriptsize] at (-0.04,0.975) {$1/2$};
+  \draw[densely dotted, line width=0.35pt] (0,0.975) -- (2.6,0.975);
+  \fill (2.6,0.975) circle (1.4pt);
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (0.65,1.55) {$T = 0$};
+  \node[font=\scriptsize, anchor=west] at (3.25,0.65) {$0 < T \ll T_F$};
+  \draw[line width=0.35pt] (3.22,0.62) -- (2.88,0.44);
+\end{tikzpicture}
+\end{document}
