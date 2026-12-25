@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.05,0) -- (5.15,0) node[right=-1pt, font=\small] {$x$};
+  \draw[->, line width=0.4pt] (0.40,-0.15) -- (0.40,2.55) node[above=-1pt, font=\small] {$V(x)$};
+  \node[below left=1pt, font=\footnotesize] at (0.40,0) {$O$};
+
+  % Left wall (x = 0) and new right wall (x = 2L)
+  \fill[black!12] (0.18,0) rectangle (0.40,2.20);
+  \fill[black!12] (4.40,0) rectangle (4.62,2.20);
+  \draw[line width=1.1pt] (0.40,2.20) -- (0.40,0) -- (4.40,0) -- (4.40,2.20);
+
+  % Initial right wall (x = L) dashed
+  \draw[dashed, line width=0.8pt, black!65] (2.40,0) -- (2.40,2.20);
+  \node[below=2pt, font=\footnotesize] at (2.40,0) {$L$};
+  \node[below=2pt, font=\footnotesize] at (4.40,0) {$2L$};
+
+  % Arrow showing wall shift at t = 0
+  \draw[->, line width=0.8pt] (2.52,1.90) -- (4.28,1.90)
+    node[midway, above=2pt, font=\footnotesize] {$t = 0$};
+
+  % Wavefunction psi_1(x) at t = 0 (confined in 0 < x < L, 0 in L <= x < 2L)
+  \draw[dashed, line width=0.4pt, black!55] (0.40,0.60) -- (4.40,0.60);
+  \draw[smooth, samples=60, domain=0.40:2.40]
+    plot (\x, {0.60 + 0.72*sin(180*(\x-0.40)/2.00)});
+  \draw (2.40,0.60) -- (4.40,0.60);
+  \node[above=2pt, font=\footnotesize] at (1.40,1.32) {$\psi_1(x)$};
+  \node[left=7pt, font=\footnotesize] at (0.40,0.60) {$E_1$};
+\end{tikzpicture}
+\end{document}

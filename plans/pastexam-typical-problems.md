@@ -14,14 +14,11 @@
 | --- | --- | --- | --- | --- |
 | A | 02electromagnetism/07/07_080 | 境界面での垂直入射と反射率 | 標準 | H10_butsuri_2，H26_butsuri_3 |
 | A | 02electromagnetism/07/07_090 | 斜め入射とブルースター角・全反射 | 発展 | H14_butsuri_3，R4_3 |
-| A | 04quantum_mechanics/10/10_090 | ポテンシャルの急な変化と遷移確率 | 標準 | H15_butsuri_1，H29_butsuri_1 |
-| A | 04quantum_mechanics/10/10_100 | ゆっくりした変化と断熱定理 | 発展 | H15_butsuri_1，H30_butsuri_1 |
 | A | 05statistical_mechanics/03/03_080 | 相互作用する2個のスピンの磁化率 | 標準 | H10_butsuri_3，H19_butsuri_2 |
 | A | 05statistical_mechanics/03/03_090 | 三角形に並んだ3個のイジングスピン | 標準 | H23_butsuri_2，H31_butsuri_2 |
 | A | 05statistical_mechanics/03/03_100 | 張力を受ける鎖状分子の長さ | 標準 | H14_butsuri_2，H16_butsuri_2，H22_butsuri_2，H27_butsuri_2，R8_2 |
 | B | 05statistical_mechanics/03/03_110 | 2原子分子の回転の分配関数と比熱 | 標準 | H15_butsuri_9，H24_butsuri_2 |
 | B | 05statistical_mechanics/03/03_120 | オルソ水素とパラ水素 | 発展 | H15_butsuri_9，H24_butsuri_2 |
-| B | 04quantum_mechanics/10/10_110 | 井戸の中の2電子と接触相互作用 | 標準 | H11_butsuri_1，H29_butsuri_1 |
 | B | 02electromagnetism/07/07_100 | 同軸ケーブルを伝わる電磁波 | 標準 | H22_butsuri_3，R2_butsuri_3 |
 | B | 05statistical_mechanics/07/07_070 | 線形分散をもつ電子の低温比熱 | 発展 | H26_butsuri_2，R5_2 |
 | B | 01mechanics/10/10_130 | 電磁場中の荷電粒子のラグランジアン | 標準 | H25_butsuri_3 |
