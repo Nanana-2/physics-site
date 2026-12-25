@@ -171,22 +171,6 @@ $$
 
 双曲線正接 $\tanh u$ は $u \ll 1$ で $u$ に近づき，$u \to \infty$ で $1$ に近づく関数です。そのため落ち始めは自由落下 $v \simeq gt$ に一致し，時間がたつと終端速度 $v_\infty$ へなめらかに近づきます。
 
-<aside class="rigor-note" data-summary="2乗抵抗における短時間展開と位置 x(t) の漸近形を見る" markdown>
-$\tanh u = u - \dfrac{1}{3}u^3 + O(u^5)$ を用いると，落ち始めの速度は次のように展開できます。
-
-$$
-v(t) = gt - \frac{kg^2}{3m}t^3 + O(t^5)
-$$
-
-$t$ の3次の項が抵抗による最初の遅れを表します。また $v(t)$ を $x(0) = 0$ のもとで積分すると，公式 $\displaystyle\int \tanh\theta\,d\theta = \ln\cosh\theta + C$ から位置が求まります。
-
-$$
-x(t) = \frac{v_\infty^2}{g}\ln\cosh\left(\frac{gt}{v_\infty}\right)
-$$
-
-$\cosh u \simeq \dfrac{1}{2}e^u$ となる大きな $t$ では，$x(t) \simeq v_\infty t - \dfrac{v_\infty^2}{g}\ln 2$ の直線に近づきます。
-</aside>
-
 <div class="tb-box" data-title="速度の2乗に比例する抵抗力" markdown>
 $$
 \begin{aligned}
