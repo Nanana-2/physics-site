@@ -41,6 +41,7 @@
       box.appendChild(el);
     });
     if (sheets.length) sheets[sheets.length - 1].classList.add("home-sheet--last");
+    var lastBox = fields[fields.length - 1];
 
     /* 節の組み立て：見出しと，次の見出しまでの中身を section.home-sec にまとめる（共有と運営者情報は入れない） */
     darks.concat(fields, sheets).forEach(function (box) {
@@ -52,6 +53,14 @@
         sec.appendChild(h); sec.appendChild(main);
       });
     });
+
+    /* 更新履歴と運営者情報は，PC では横に並べる（.home-pair。並べ方は extra.css） */
+    var newsSec = document.getElementById("news"), ownerEl = lastBox && lastBox.querySelector(":scope > .owner");
+    if (newsSec && ownerEl) {
+      newsSec = newsSec.closest(".home-sec");
+      var pair = document.createElement("div"); pair.className = "home-pair";
+      newsSec.parentNode.insertBefore(pair, newsSec); pair.appendChild(newsSec); pair.appendChild(ownerEl);
+    }
   }
 
   /* ---------- 背景の帯 ---------- */
