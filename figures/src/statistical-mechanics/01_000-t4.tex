@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.75pt]
+  % Left box: all particles on left (1 microstate)
+  \draw (0,0) rectangle (2.2,1.65);
+  \draw[dashed, line width=0.5pt] (1.1,0) -- (1.1,1.65);
+  \foreach \x/\y in {0.28/0.35, 0.72/0.40, 0.48/0.78, 0.25/1.12, 0.80/1.05, 0.55/1.36} {
+    \fill (\x,\y) circle (2.2pt);
+  }
+  \node[font=\scriptsize, above] at (1.1,1.70) {$n = N$};
+  \node[font=\scriptsize, below] at (1.1,-0.08) {$\Omega = 1$};
+
+  % Right box: half and half (many microstates)
+  \begin{scope}[xshift=3.1cm]
+    \draw (0,0) rectangle (2.2,1.65);
+    \draw[dashed, line width=0.5pt] (1.1,0) -- (1.1,1.65);
+    \foreach \x/\y in {0.32/0.42, 0.78/0.86, 0.40/1.30} {
+      \fill (\x,\y) circle (2.2pt);
+    }
+    \foreach \x/\y in {1.42/0.45, 1.85/0.92, 1.50/1.28} {
+      \fill (\x,\y) circle (2.2pt);
+    }
+    \node[font=\scriptsize, above] at (1.1,1.70) {$n = N/2$};
+    \node[font=\scriptsize, below] at (1.1,-0.08) {$\Omega = \binom{N}{N/2} \gg 1$};
+  \end{scope}
+
+  % Arrow between them
+  \draw[->, line width=0.8pt] (2.35,0.82) -- (2.95,0.82);
+\end{tikzpicture}
+\end{document}

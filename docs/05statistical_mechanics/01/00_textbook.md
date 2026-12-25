@@ -24,6 +24,11 @@ type: textbook
 
 たとえば箱の中を左右に仕切り，気体分子が左側に何個いるかを考えます。分子がすべて左側に集まる巨視的状態に対応する微視的状態は1通りしかありませんが，左右に半分ずつ分かれる巨視的状態には莫大な数の微視的状態が対応します。
 
+<figure class="problem-figure" markdown>
+![左右に分けた箱での微視的状態数の違い](../../assets/figures/statistical-mechanics/01_000-t4-light.svg#only-light)
+![左右に分けた箱での微視的状態数の違い](../../assets/figures/statistical-mechanics/01_000-t4-dark.svg#only-dark)
+</figure>
+
 統計力学では，この微視的状態の集まりに確率を与えて物理量を予測します。ここで最初に抱きやすい疑問は，確率で扱うのになぜ現実の気体の圧力や左右の分子数の比がほとんどふらつかずに決まった値に見えるのか，という点です。
 
 その答えを確かめる道具が，確率分布の**平均**と**分散**です。とりうる値 $x_i$ が確率 $p_i$ で出るとき，期待される中心が平均，そこからの散らばり具合が分散です。
@@ -140,6 +145,11 @@ $$
 $$
 S = k_{\mathrm{B}}\ln\Omega
 $$
+
+<figure class="problem-figure" markdown>
+![独立な系を合わせたときの状態数の積とエントロピーの和](../../assets/figures/statistical-mechanics/01_000-t5-light.svg#only-light)
+![独立な系を合わせたときの状態数の積とエントロピーの和](../../assets/figures/statistical-mechanics/01_000-t5-dark.svg#only-dark)
+</figure>
 
 比例定数 $k_{\mathrm{B}}$ は**ボルツマン定数**です。この定数を入れておくことで，$S$ が熱力学と同じ単位をもち，第2章で計算する理想気体から $pV = Nk_{\mathrm{B}}T$ がそのまま出てくるようになります。
 

@@ -120,6 +120,11 @@ $$
 
 2つ目は，固体表面にある独立な $M$ 個の吸着サイトです。各サイトには粒子が最大1個だけ入ることができ，空のときのエネルギーを $0$，吸着したときのエネルギーを $-\epsilon$ とします。
 
+<figure class="problem-figure" markdown>
+![気体浴と粒子を交換する独立な吸着サイトの模型](../../assets/figures/statistical-mechanics/04_000-t4-light.svg#only-light)
+![気体浴と粒子を交換する独立な吸着サイトの模型](../../assets/figures/statistical-mechanics/04_000-t4-dark.svg#only-dark)
+</figure>
+
 サイトどうしは独立なので，全体の大分配関数は1サイトの大分配関数 $\xi = 1 + e^{\beta(\mu + \epsilon)}$ の $M$ 乗 $\Xi = \xi^M$ に分解します。1サイトあたりの平均占有数は次のように求まります。
 
 $$

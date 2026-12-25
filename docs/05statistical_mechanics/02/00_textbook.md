@@ -92,7 +92,17 @@ $$
 
 もし $\dfrac{1}{N!}$ を入れないと対数の中に $V$ だけが残り，同じ温度と密度の気体を仕切りで分けてから仕切りを抜くだけでエントロピーが増えてしまう矛盾が起きます。これは**ギブズのパラドックス**として知られています。
 
+<figure class="problem-figure" markdown>
+![同じ気体の仕切りを外したときのエントロピーの示量性](../../assets/figures/statistical-mechanics/02_000-t4-light.svg#only-light)
+![同じ気体の仕切りを外したときのエントロピーの示量性](../../assets/figures/statistical-mechanics/02_000-t4-dark.svg#only-dark)
+</figure>
+
 なおミクロカノニカル分布の考え方は気体以外にも使えます。たとえばゴム紐を引き伸ばすと高分子鎖の取りうる折れ曲がり方の数 $\Omega$ が減り，エントロピーが下がります。そのため外から引かなくても状態数の多い縮んだ状態へ戻ろうとする力が生まれ，これがゴムの弾性の正体になります。
+
+<figure class="problem-figure" markdown>
+![折れ曲がった高分子鎖と引き伸ばされた高分子鎖](../../assets/figures/statistical-mechanics/02_000-t5-light.svg#only-light)
+![折れ曲がった高分子鎖と引き伸ばされた高分子鎖](../../assets/figures/statistical-mechanics/02_000-t5-dark.svg#only-dark)
+</figure>
 
 <div class="tb-box" data-title="古典理想気体の状態数とエントロピー" markdown>
 $$

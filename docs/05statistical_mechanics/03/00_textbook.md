@@ -152,7 +152,12 @@ $$
 
 この因子を $-\dfrac{\partial\ln Z}{\partial\beta}$ で微分すると，2乗の項の係数 $a$ によらず $\dfrac{1}{2\beta} = \dfrac{1}{2}k_{\mathrm{B}}T$ だけ平均エネルギーに加わります。このように独立な2乗の項1つにつき $\dfrac{1}{2}k_{\mathrm{B}}T$ が割り当てられる規則を**エネルギー等分配則**といいます。
 
-3次元空間を自由に動く単原子分子なら運動エネルギーに $p_x^2, p_y^2, p_z^2$ の3項があるため，1粒子あたりの平均エネルギーはすぐに $\dfrac{3}{2}k_{\mathrm{B}}T$ とわかるのがこの規則の強みです。
+3次元空間を自由に動く単原子分子なら運動エネルギーに $p_x^2, p_y^2, p_z^2$ の3項があるため，1粒子あたりの平均エネルギーはすぐに $\dfrac{3}{2}k_{\mathrm{B}}T$ とわかるのがこの規則の強みです。なお量子調和振動子のように準位が離散的な系では，低温では熱エネルギーが足りず比熱が $0$ へ落ち込み，高温極限で初めて古典的な等分配則の値 $k_{\mathrm{B}}$ へ近づきます。
+
+<figure class="problem-figure" markdown>
+![1次元量子調和振動子の熱容量と古典極限](../../assets/figures/statistical-mechanics/03_000-t4-light.svg#only-light)
+![1次元量子調和振動子の熱容量と古典極限](../../assets/figures/statistical-mechanics/03_000-t4-dark.svg#only-dark)
+</figure>
 
 <div class="tb-box" data-title="古典分配関数と等分配則" markdown>
 $$
