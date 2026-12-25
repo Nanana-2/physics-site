@@ -306,7 +306,7 @@
             {% endif %}
             <span class="page-nav__title">{{ target.title }}</span>
             {% if level.n %}
-              <span class="page-nav__stars" aria-label="難易度 {{ level.n }}/3"><span class="on">{{ '★' * level.n }}</span><span class="off">{{ '☆' * (3 - level.n) }}</span></span>
+              <span class="page-nav__stars{% if target.meta.importance == '補足' %} stars--minor{% endif %}" aria-label="難易度 {{ level.n }}/3"><span class="on">{{ '★' * level.n }}</span><span class="off">{{ '☆' * (3 - level.n) }}</span></span>
             {% endif %}
           </a>
         {% else %}

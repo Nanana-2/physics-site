@@ -31,7 +31,7 @@
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     const label = (p) => `${Number(p.chapterSlug) || p.chapterSlug}-${Number(p.number.split("_")[1]) / 10}`;
     const LEVELS = { "基本": 1, "標準": 2, "発展": 3 };
-    const stars = (p) => { const n = LEVELS[p.difficulty] || 0; return `<span class="toc-row__stars" aria-label="難易度 ${n}/3"><span class="on">${"★".repeat(n)}</span><span class="off">${"☆".repeat(3 - n)}</span></span>`; };
+    const stars = (p) => { const n = LEVELS[p.difficulty] || 0; return `<span class="toc-row__stars${p.minor ? " stars--minor" : ""}" aria-label="難易度 ${n}/3"><span class="on">${"★".repeat(n)}</span><span class="off">${"☆".repeat(3 - n)}</span></span>`; };
 
     // URL に問題や設定があれば，それを読み込む（共有されたリンク）
     const params = new URLSearchParams(location.search);
