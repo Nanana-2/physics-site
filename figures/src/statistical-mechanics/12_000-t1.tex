@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Left panel: Classical mixture rho_A
+  \draw[line width=0.8pt] (0,0) rectangle (2.6,2.1);
+  \node[font=\scriptsize, anchor=south] at (1.3,2.14) {mixture $\rho_A$};
+  % Matrix visual bars (diagonal only)
+  \fill[black!35] (0.55,1.10) rectangle (1.25,1.80);
+  \fill[black!35] (1.35,0.30) rectangle (2.05,1.00);
+  \draw (0.55,1.10) rectangle (1.25,1.80);
+  \draw (1.35,1.10) rectangle (2.05,1.80);
+  \draw (0.55,0.30) rectangle (1.25,1.00);
+  \draw (1.35,0.30) rectangle (2.05,1.00);
+  \node[font=\scriptsize] at (0.90,1.45) {$\frac{1}{2}$};
+  \node[font=\scriptsize] at (1.70,1.45) {$0$};
+  \node[font=\scriptsize] at (0.90,0.65) {$0$};
+  \node[font=\scriptsize] at (1.70,0.65) {$\frac{1}{2}$};
+  \node[font=\scriptsize, anchor=north] at (1.3,-0.08) {$\langle\sigma_x\rangle = 0,\; \mathrm{Tr}\,\rho_A^2 = \frac{1}{2}$};
+
+  % Right panel: Pure superposition rho_B = |+x><+x|
+  \draw[line width=0.8pt] (3.4,0) rectangle (6.0,2.1);
+  \node[font=\scriptsize, anchor=south] at (4.7,2.14) {superposition $\rho_B$};
+  \fill[black!35] (3.95,1.10) rectangle (4.65,1.80);
+  \fill[black!22] (4.75,1.10) rectangle (5.45,1.80);
+  \fill[black!22] (3.95,0.30) rectangle (4.65,1.00);
+  \fill[black!35] (4.75,0.30) rectangle (5.45,1.00);
+  \draw (3.95,1.10) rectangle (4.65,1.80);
+  \draw (4.75,1.10) rectangle (5.45,1.80);
+  \draw (3.95,0.30) rectangle (4.65,1.00);
+  \draw (4.75,0.30) rectangle (5.45,1.00);
+  \node[font=\scriptsize] at (4.30,1.45) {$\frac{1}{2}$};
+  \node[font=\scriptsize] at (5.10,1.45) {$\frac{1}{2}$};
+  \node[font=\scriptsize] at (4.30,0.65) {$\frac{1}{2}$};
+  \node[font=\scriptsize] at (5.10,0.65) {$\frac{1}{2}$};
+  \node[font=\scriptsize, anchor=north] at (4.7,-0.08) {$\langle\sigma_x\rangle = +1,\; \mathrm{Tr}\,\rho_B^2 = 1$};
+\end{tikzpicture}
+\end{document}

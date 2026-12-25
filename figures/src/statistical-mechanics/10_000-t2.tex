@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Ordered chain (top)
+  \node[font=\scriptsize, anchor=east] at (0.15,1.45) {ordered:};
+  \draw[line width=0.5pt] (0.3,1.45) -- (4.8,1.45);
+  \foreach \x in {0.6,1.15,1.7,2.25,2.8,3.35,3.9,4.45} {
+    \draw[->, line width=0.95pt] (\x,1.18) -- (\x,1.72);
+    \fill (\x,1.45) circle (1.2pt);
+  }
+  \node[font=\scriptsize, anchor=west] at (4.95,1.45) {$E_0$};
+
+  % Chain with one domain wall (bottom)
+  \node[font=\scriptsize, anchor=east] at (0.15,0.25) {1 wall:};
+  \draw[line width=0.5pt] (0.3,0.25) -- (4.8,0.25);
+  \foreach \x in {0.6,1.15,1.7,2.25} {
+    \draw[->, line width=0.95pt] (\x,-0.02) -- (\x,0.52);
+    \fill (\x,0.25) circle (1.2pt);
+  }
+  \foreach \x in {2.8,3.35,3.9,4.45} {
+    \draw[->, line width=0.95pt] (\x,0.52) -- (\x,-0.02);
+    \fill (\x,0.25) circle (1.2pt);
+  }
+  % Dashed domain wall marker
+  \draw[densely dashed, line width=0.8pt] (2.525,-0.25) -- (2.525,0.75);
+  \node[font=\scriptsize, above] at (2.525,0.75) {domain wall};
+  \node[font=\scriptsize, anchor=west] at (4.95,0.25) {$E_0 + 2J$};
+
+  % Entropy note below
+  \node[font=\scriptsize] at (2.55,-0.52) {$\Delta F = 2J - k_{\mathrm{B}}T\ln N < 0 \quad (N \to \infty,\; T > 0)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.05,0) node[right, font=\scriptsize] {$t$};
+  \draw[->] (0,-0.45) -- (0,2.45) node[above, font=\scriptsize] {$v(t)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Mean exponential decay <v(t)> = v(0) e^{-t/tau}, tau = 1.25 cm
+  \draw[line width=1.0pt, domain=0:4.6, samples=100]
+    plot (\x, {2.0*exp(-\x/1.25)});
+  \node[left, font=\scriptsize] at (0,2.0) {$v(0)$};
+
+  % Noisy single trajectory fluctuating around mean decay
+  \draw[line width=0.55pt, black!55] plot coordinates {
+    (0.0,2.0) (0.2,1.62) (0.4,1.68) (0.6,1.12) (0.8,1.26) (1.0,0.82)
+    (1.2,0.96) (1.4,0.48) (1.6,0.72) (1.8,0.34) (2.0,0.56) (2.2,0.22)
+    (2.4,0.44) (2.6,0.06) (2.8,0.32) (3.0,-0.14) (3.2,0.18) (3.4,-0.24)
+    (3.6,0.14) (3.8,-0.16) (4.0,0.22) (4.2,-0.18) (4.4,0.12) (4.6,-0.08)
+  };
+
+  % Relaxation time tau = m/gamma marker
+  \draw[densely dotted, line width=0.4pt] (1.25,0) -- (1.25,0.736) -- (0,0.736);
+  \node[below, font=\scriptsize] at (1.25,-0.04) {$\tau = m/\gamma$};
+  \node[left, font=\scriptsize] at (0,0.736) {$e^{-1}v(0)$};
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (1.85,1.45) {$\langle v(t)\rangle = v(0)e^{-t/\tau}$};
+  \draw[line width=0.35pt] (1.81,1.40) -- (1.05,0.92);
+  \node[font=\scriptsize, anchor=west] at (2.85,0.68) {thermal noise $R(t)$};
+  \draw[line width=0.35pt] (2.81,0.64) -- (2.46,0.39);
+\end{tikzpicture}
+\end{document}

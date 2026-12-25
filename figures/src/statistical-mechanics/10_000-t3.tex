@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: m in [-1.35, 1.35] mapped to x = 1.65*m, y in [-1.3, 1.3] mapped to y = 1.45*y
+  \draw[->] (-2.45,0) -- (2.65,0) node[right, font=\scriptsize] {$m$};
+  \draw[->] (0,-1.85) -- (0,1.95) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Line y = m
+  \draw[line width=0.8pt] (-1.95,-1.71) -- (1.95,1.71);
+  \node[font=\scriptsize, anchor=south east] at (1.92,1.68) {$y = m$};
+
+  % T > T_c: alpha = 0.55 (dashed)
+  \draw[line width=0.85pt, dashed, domain=-1.3:1.3, samples=80]
+    plot ({1.65*\x}, {1.45*tanh(0.55*\x)});
+
+  % T < T_c: alpha = 1.85 (solid)
+  \draw[line width=1.0pt, domain=-1.3:1.3, samples=80]
+    plot ({1.65*\x}, {1.45*tanh(1.85*\x)});
+
+  % Stable intersection points for alpha=1.85: tanh(1.85*0.928) ~ 0.937 -> m0 ~ 0.93
+  \fill (1.535,1.348) circle (1.6pt);
+  \fill (-1.535,-1.348) circle (1.6pt);
+  \draw[densely dotted, line width=0.4pt] (1.535,0) -- (1.535,1.348);
+  \node[below, font=\scriptsize] at (1.535,-0.04) {$m_0$};
+  \draw[densely dotted, line width=0.4pt] (-1.535,0) -- (-1.535,-1.348);
+  \node[above, font=\scriptsize] at (-1.535,0.04) {$-m_0$};
+
+  % Curve labels
+  \node[font=\scriptsize, anchor=west] at (2.18,1.38) {$T < T_c$};
+  \node[font=\scriptsize, anchor=west] at (2.18,0.88) {$T > T_c$};
+\end{tikzpicture}
+\end{document}

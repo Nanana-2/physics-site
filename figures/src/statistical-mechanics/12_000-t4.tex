@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: x = k_B T / eps in [0, 4.5] mapped directly
+  \draw[->] (0,0) -- (5.05,0) node[right, font=\scriptsize] {$k_{\mathrm{B}}T/\epsilon$};
+  \draw[->] (0,-2.15) -- (0,0.45) node[above, font=\scriptsize] {$P_z$};
+  \node[above left, font=\scriptsize] at (0,0) {$O$};
+
+  % Reference line P_z = -1
+  \draw[densely dashed, line width=0.35pt] (0,-1.75) -- (4.55,-1.75);
+  \node[left, font=\scriptsize] at (0,-1.75) {$-1$};
+
+  % Curve P_z = -tanh(1/t), mapped y = 1.75*P_z
+  \draw[line width=1.0pt, domain=0.14:4.5, samples=120]
+    plot (\x, {-1.75*tanh(1/\x)});
+  \draw[line width=1.0pt] (0,-1.75) -- (0.14,-1.75);
+
+  % Annotations
+  \node[font=\scriptsize, anchor=west] at (0.92,-1.52) {pure ground state ($T \to 0$)};
+  \draw[line width=0.35pt] (0.88,-1.52) -- (0.45,-1.66);
+  \node[font=\scriptsize, anchor=west] at (2.15,-0.92) {$P_z = -\tanh(\beta\epsilon)$};
+  \draw[line width=0.35pt] (2.11,-0.88) -- (1.80,-0.88);
+  \node[font=\scriptsize, anchor=south] at (3.75,0.06) {mixed ($T \to \infty$)};
+\end{tikzpicture}
+\end{document}
