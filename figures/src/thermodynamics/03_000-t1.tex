@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, lbl/.style={font=\footnotesize}]
+  % (a) Heat engine vs (b) Refrigerator / Heat pump
+  % --- (a) Heat Engine ---
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!10] (-0.9,2.1) rectangle (0.9,2.65);
+    \draw[line width=0.7pt] (-0.9,2.1) rectangle (0.9,2.65);
+    \node[lbl] at (0,2.375) {$T_{\mathrm{H}}$};
+
+    \draw[line width=0.9pt] (0,1.25) circle (0.38);
+    \draw[->, line width=0.8pt] (0,2.1) -- (0,1.65);
+    \node[left, lbl] at (-0.04,1.88) {$Q_{\mathrm{H}}$};
+
+    \draw[->, line width=0.8pt] (0.38,1.25) -- (1.15,1.25);
+    \node[above, lbl] at (0.78,1.26) {$W$};
+
+    \draw[->, line width=0.8pt] (0,0.85) -- (0,0.40);
+    \node[left, lbl] at (-0.04,0.62) {$Q_{\mathrm{C}}$};
+
+    \fill[black!10] (-0.9,-0.15) rectangle (0.9,0.40);
+    \draw[line width=0.7pt] (-0.9,-0.15) rectangle (0.9,0.40);
+    \node[lbl] at (0,0.125) {$T_{\mathrm{C}}$};
+
+    \node[lbl] at (0,-0.55) {$\mathrm{(a)}$};
+  \end{scope}
+
+  % --- (b) Refrigerator / Heat pump ---
+  \begin{scope}[shift={(3.2,0)}]
+    \fill[black!10] (-0.9,2.1) rectangle (0.9,2.65);
+    \draw[line width=0.7pt] (-0.9,2.1) rectangle (0.9,2.65);
+    \node[lbl] at (0,2.375) {$T_{\mathrm{H}}$};
+
+    \draw[line width=0.9pt] (0,1.25) circle (0.38);
+    \draw[->, line width=0.8pt] (0,1.65) -- (0,2.1);
+    \node[left, lbl] at (-0.04,1.88) {$Q_{\mathrm{H}}$};
+
+    \draw[->, line width=0.8pt] (1.15,1.25) -- (0.38,1.25);
+    \node[above, lbl] at (0.78,1.26) {$W$};
+
+    \draw[->, line width=0.8pt] (0,0.40) -- (0,0.85);
+    \node[left, lbl] at (-0.04,0.62) {$Q_{\mathrm{C}}$};
+
+    \fill[black!10] (-0.9,-0.15) rectangle (0.9,0.40);
+    \draw[line width=0.7pt] (-0.9,-0.15) rectangle (0.9,0.40);
+    \node[lbl] at (0,0.125) {$T_{\mathrm{C}}$};
+
+    \node[lbl] at (0,-0.55) {$\mathrm{(b)}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

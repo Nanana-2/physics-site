@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, lbl/.style={font=\footnotesize}]
+  % Comparison of (a) isochoric heating (W=0) and (b) isobaric heating (W = P \Delta V)
+  % --- (a) Isochoric ---
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!12] (0,0) rectangle (1.6,1.3);
+    \draw[line width=0.9pt] (0,2.2) -- (0,0) -- (1.6,0) -- (1.6,2.2);
+    % Fixed piston
+    \fill[black!30] (0,1.3) rectangle (1.6,1.48);
+    \draw[line width=0.7pt] (0,1.3) -- (1.6,1.3);
+    % Stops fixing piston
+    \fill (0,1.52) rectangle (0.14,1.64);
+    \fill (1.46,1.52) rectangle (1.6,1.64);
+    % Heat arrow from bottom
+    \draw[->, line width=0.8pt] (0.8,-0.55) -- (0.8,-0.06);
+    \node[right, lbl] at (0.86,-0.32) {$Q_V = C_V\Delta T$};
+    \node[lbl] at (0.8,0.65) {$W = 0$};
+    \node[lbl] at (0.8,-0.92) {$\mathrm{(a)}$};
+  \end{scope}
+
+  % --- (b) Isobaric ---
+  \begin{scope}[shift={(3.1,0)}]
+    \fill[black!12] (0,0) rectangle (1.6,1.85);
+    \draw[line width=0.9pt] (0,2.35) -- (0,0) -- (1.6,0) -- (1.6,2.35);
+    % Initial piston level dashed
+    \draw[dashed, line width=0.55pt, black!60] (0,1.3) -- (1.6,1.3);
+    % Raised piston with constant external pressure P
+    \fill[black!30] (0,1.85) rectangle (1.6,2.03);
+    \draw[line width=0.7pt] (0,1.85) -- (1.6,1.85);
+    % Constant pressure arrow down on piston
+    \draw[->, line width=0.65pt] (0.8,2.50) -- (0.8,2.06);
+    \node[right, lbl] at (0.84,2.32) {$P$};
+    % Expansion arrow inside
+    \draw[->, line width=0.65pt] (0.8,1.32) -- (0.8,1.80);
+    \node[lbl] at (0.8,0.70) {$W = P\Delta V$};
+    % Heat arrow from bottom
+    \draw[->, line width=0.8pt] (0.8,-0.55) -- (0.8,-0.06);
+    \node[right, lbl] at (0.86,-0.32) {$Q_P = C_P\Delta T$};
+    \node[lbl] at (0.8,-0.92) {$\mathrm{(b)}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

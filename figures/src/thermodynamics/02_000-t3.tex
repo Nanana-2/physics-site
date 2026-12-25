@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Joule-Thomson inversion curve passing exactly through maxima of isenthalps
+  \draw[axis] (0,0) -- (5.0,0) node[right, font=\small] {$T$};
+  \draw[axis] (0,0) -- (0,3.2) node[above, font=\small] {$P$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Inversion curve: P_inv(x) = 2.65 * (1 - (x - 0.35)^2 / 16.0)
+  % At x=1.5: y=2.431; at x=2.6: y=1.812; at x=3.5: y=1.007
+  \draw[line width=0.6pt, black!60, smooth, samples=60, domain=0.25:3.35]
+    plot (\x, {2.431 - 0.48*(\x - 1.50)^2});
+  \draw[line width=0.6pt, black!60, smooth, samples=60, domain=0.90:4.20]
+    plot (\x, {1.812 - 0.45*(\x - 2.60)^2});
+  \draw[line width=0.6pt, black!60, smooth, samples=60, domain=1.95:4.55]
+    plot (\x, {1.007 - 0.42*(\x - 3.50)^2});
+
+  \draw[dashed, line width=0.95pt, smooth, samples=60, domain=0.35:4.35]
+    plot (\x, {2.65*(1 - (\x - 0.35)^2 / 16.0)});
+
+  \fill (1.50, 2.431) circle (1.3pt);
+  \fill (2.60, 1.812) circle (1.3pt);
+  \fill (3.50, 1.007) circle (1.3pt);
+
+  \node[lbl] at (1.55, 1.25) {$\mu_{\mathrm{J}} > 0$};
+  \node[lbl] at (3.95, 2.25) {$\mu_{\mathrm{J}} < 0$};
+  \node[below, lbl] at (4.35, -0.04) {$T_{\mathrm{i}}$};
+\end{tikzpicture}
+\end{document}

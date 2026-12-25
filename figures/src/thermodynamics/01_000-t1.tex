@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  patharrow/.style={line width=0.95pt, postaction={decorate},
+    decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}},
+  lbl/.style={font=\footnotesize}
+]
+  % Path dependence of work W = \int P dV between states A and B
+  \draw[axis] (0,0) -- (5.0,0) node[right, font=\small] {$V$};
+  \draw[axis] (0,0) -- (0,3.2) node[above, font=\small] {$P$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % State A (1.0, 2.55) and B (4.1, 0.95)
+  \coordinate (A) at (1.0, 2.55);
+  \coordinate (B) at (4.1, 0.95);
+
+  % Shaded area difference between Path 1 (upper) and Path 2 (lower)
+  \fill[black!12]
+    (1.0, 2.55) .. controls (2.5, 2.55) and (3.7, 2.05) .. (4.1, 0.95)
+    .. controls (2.5, 0.95) and (1.4, 1.35) .. (1.0, 2.55) -- cycle;
+
+  % Vertical dashed drops to V_A and V_B
+  \draw[dashed, line width=0.4pt, black!55] (1.0,0) -- (A);
+  \draw[dashed, line width=0.4pt, black!55] (4.1,0) -- (B);
+  \node[below, lbl] at (1.0,-0.04) {$V_{\mathrm{A}}$};
+  \node[below, lbl] at (4.1,-0.04) {$V_{\mathrm{B}}$};
+
+  % Path 1 (upper) and Path 2 (lower)
+  \draw[patharrow] (A) .. controls (2.5, 2.55) and (3.7, 2.05) .. (B);
+  \node[above right, lbl] at (2.75, 2.22) {$C_1$};
+
+  \draw[patharrow, dashed] (A) .. controls (1.4, 1.35) and (2.5, 0.95) .. (B);
+  \node[below left, lbl] at (2.25, 1.15) {$C_2$};
+
+  \fill (A) circle (1.8pt) node[above left=-1pt, lbl] {$\mathrm{A}$};
+  \fill (B) circle (1.8pt) node[right, lbl] {$\mathrm{B}$};
+\end{tikzpicture}
+\end{document}

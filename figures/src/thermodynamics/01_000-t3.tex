@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Second virial coefficient B_2(T) = b - a/(RT) vs T, crossing 0 at T_B
+  \draw[axis] (0,-1.45) -- (0,1.75) node[above, font=\small] {$B_2(T)$};
+  \draw[axis] (0,0) -- (5.0,0) node[right, font=\small] {$T$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Horizontal asymptote B_2 -> b (at y = 1.15)
+  \draw[dashed, line width=0.45pt, black!55] (0,1.15) -- (4.7,1.15);
+  \node[left, lbl] at (-0.04,1.15) {$b$};
+
+  % Curve: y = 1.15 * (1 - 1.55 / x) for x in [0.70, 4.65], crosses 0 at x = 1.55
+  \draw[line width=1.0pt, smooth, samples=90, domain=0.72:4.65]
+    plot (\x, {1.15*(1 - 1.55/\x)});
+
+  \fill (1.55,0) circle (1.6pt);
+  \node[below right=-1pt, lbl] at (1.52,-0.04) {$T_{\mathrm{B}}$};
+\end{tikzpicture}
+\end{document}

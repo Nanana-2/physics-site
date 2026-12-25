@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Van der Waals isotherms (t_r = 1.15, 1.00, 0.85) and Maxwell equal-area construction
+  % Scale: x = 1.35 * v_r, y = 2.0 * p_r
+  \draw[axis] (0,0) -- (5.1,0) node[right, font=\small] {$v$};
+  \draw[axis] (0,0) -- (0,3.3) node[above, font=\small] {$P$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % t_r = 0.85: P_coex = 0.50449 -> y_c = 1.0090
+  \fill[black!15]
+    (0.7470, 1.0090)
+    -- plot[smooth, samples=45, domain=0.55335:1.14535] ({1.35*\x}, {2.0*(8*0.85/(3*\x - 1) - 3/(\x*\x))})
+    -- (1.5462, 1.0090) -- cycle;
+  \fill[black!15]
+    (1.5462, 1.0090)
+    -- plot[smooth, samples=60, domain=1.14535:3.12765] ({1.35*\x}, {2.0*(8*0.85/(3*\x - 1) - 3/(\x*\x))})
+    -- (4.2223, 1.0090) -- cycle;
+
+  % T > T_c isotherm (t_r = 1.15), capped near y ~ 3.05
+  \draw[line width=0.65pt, black!60, smooth, samples=70, domain=0.90:3.5]
+    plot ({1.35*\x}, {2.0*(8*1.15/(3*\x - 1) - 3/(\x*\x))});
+  \node[above right, lbl] at (2.15, 2.40) {$T > T_{\mathrm{c}}$};
+
+  % T = T_c critical isotherm (t_r = 1.00), capped near y ~ 3.05
+  \draw[dashed, line width=0.8pt, smooth, samples=80, domain=0.69:3.5]
+    plot ({1.35*\x}, {2.0*(8*1.0/(3*\x - 1) - 3/(\x*\x))});
+  \fill (1.35, 2.0) circle (1.7pt);
+  \node[above right=-1pt, lbl] at (1.37, 2.00) {$T = T_{\mathrm{c}}$};
+
+  % T < T_c isotherm (t_r = 0.85)
+  \draw[line width=1.0pt, smooth, samples=110, domain=0.50:3.5]
+    plot ({1.35*\x}, {2.0*(8*0.85/(3*\x - 1) - 3/(\x*\x))});
+  \node[below, lbl] at (4.35, 0.72) {$T < T_{\mathrm{c}}$};
+
+  % Maxwell coexistence horizontal tie line
+  \draw[line width=0.95pt] (0.7470, 1.0090) -- (4.2223, 1.0090);
+  \draw[dotted, line width=0.45pt] (0, 1.0090) -- (0.7470, 1.0090);
+  \node[left, lbl] at (-0.04, 1.0090) {$P_{\mathrm{coex}}$};
+
+  % Liquid and gas coexistence volume ticks
+  \draw[dotted, line width=0.45pt] (0.7470, 0) -- (0.7470, 1.0090);
+  \draw[dotted, line width=0.45pt] (4.2223, 0) -- (4.2223, 1.0090);
+  \node[below, lbl] at (0.7470, -0.04) {$v_{\mathrm{l}}$};
+  \node[below, lbl] at (4.2223, -0.04) {$v_{\mathrm{g}}$};
+\end{tikzpicture}
+\end{document}
