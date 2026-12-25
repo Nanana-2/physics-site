@@ -41,6 +41,12 @@ type: textbook
 - 静止および等速直線運動では，各座標軸の成分ごとに力の和が $0$ になります。
 </div>
 
+<aside class="rigor-note" data-summary="大学物理では力をポテンシャルの傾きとベクトル積分で統一する" markdown>
+高校では重力 $mg$ やばねの弾性力 $kx$ を個別の公式として扱いますが，大学力学では位置エネルギー $U(\boldsymbol{r})$ の負の勾配 $\boldsymbol{F} = -\nabla U$ という1本の式にまとまります。1次元では $F = -\dfrac{dU}{dx}$ となり，ばねは $U(x) = \dfrac{1}{2}kx^2$ を微分して $F = -kx$，重力は $U(y) = mgy$ を微分して $F = -mg$ になります。つり合いの位置 $\dfrac{dU}{dx} = 0$ が安定か不安定かも，2階微分 $\dfrac{d^2 U}{dx^2}$ の符号だけで見分けることができます。
+
+浮力も同様で，高校では直方体の上下面の差だけで導きますが，大学では圧力勾配 $\nabla p = (0, 0, -\rho_0 g)$ にガウスの発散定理を用いると，物体の形によらず体積 $V$ だけで $\boldsymbol{F} = -\oint_S p\,\boldsymbol{n}\,dS = -\int_V \nabla p\,dV = (0, 0, \rho_0 V g)$ が一括で導かれます。
+</aside>
+
 <div class="textbook-problems" markdown>
 - [力の合成・分解と斜面のつり合い](02_010.md)
 - [ばねの弾性力と直列・並列接続](02_020.md)
@@ -80,6 +86,10 @@ $$
 3. 各物体の運動方程式を連立して，加速度と束縛力を求めます。
 </div>
 
+<aside class="rigor-note" data-summary="大学（解析力学）では束縛力を出さずに運動方程式を立てる" markdown>
+高校では糸の張力 $T$ や垂直抗力 $N$ を毎回描いてから連立で消去しますが，自由度が増えるとこの作業が急に重くなります。大学の解析力学では，拘束条件を満たす独立な座標 $q$ だけを使って運動エネルギー $K$ と位置エネルギー $U$ を作り，ラグランジアン $L = K - U$ にオイラー・ラグランジュ方程式 $\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}} - \dfrac{\partial L}{\partial q} = 0$ を立てます。すると束縛力を一切登場させずに全体の運動方程式が1本で得られ，逆に束縛力自体を知りたいときはラグランジュ未定乗数法で幾何条件から直接取り出します。
+</aside>
+
 <div class="textbook-problems" markdown>
 - [運動方程式の基本と垂直抗力](02_050.md)
 - [糸と滑車で結ばれた二物体の運動](02_070.md)
@@ -110,8 +120,8 @@ $$
 - [空気抵抗と終端速度の導出](02_140.md)
 </div>
 
-<aside class="rigor-note" data-summary="運動方程式を微分方程式として解く見通しを見る" markdown>
-空気抵抗を受ける落下の運動方程式は，加速度を $a = \dfrac{dv}{dt}$ と書くと $m\dfrac{dv}{dt} = mg - kv$ という1階の微分方程式になります。大学力学ではこの式を変数分離法で積分し，曲線 $v(t) = v_\infty(1 - e^{-kt/m})$ を直接導きます。
+<aside class="rigor-note" data-summary="運動方程式の一般形と変数分離法による積分を見る" markdown>
+大学力学では，運動方程式を質量が時間変化するロケットなどにも使えるように運動量 $\boldsymbol{p} = m\boldsymbol{v}$ の時間微分 $\dfrac{d\boldsymbol{p}}{dt} = \boldsymbol{F}$ として表します。また，空気抵抗を受ける落下の運動方程式は $a = \dfrac{dv}{dt}$ とおくと $m\dfrac{dv}{dt} = mg - kv$ という1階の微分方程式になり，変数分離法で両辺を積分すると曲線 $v(t) = v_\infty(1 - e^{-kt/m})$ が得られます。さらに速い落下では抵抗が $c v^2$ に比例するようになり，同じ微分方程式の手順で双曲線関数 $\tanh$ を含む解が求まります。
 </aside>
 
 <section class="related" aria-label="発展・関連" markdown>
@@ -120,6 +130,8 @@ $$
 <li markdown>[運動方程式と力学の基本事項【力学】](../../01mechanics/02/00_textbook.md){ .related__link }</li>
 <li markdown>[斜面上の束縛運動と摩擦【力学】](../../01mechanics/02/02_010.md){ .related__link }</li>
 <li markdown>[速度比例抵抗を受ける落下【力学】](../../01mechanics/02/02_030.md){ .related__link }</li>
+<li markdown>[二乗抵抗を受ける運動【力学】](../../01mechanics/02/02_040.md){ .related__link }</li>
 <li markdown>[拘束条件つき運動【力学】](../../01mechanics/01/01_060.md){ .related__link }</li>
+<li markdown>[ラグランジュ未定乗数法【力学】](../../01mechanics/10/10_040.md){ .related__link }</li>
 </ul>
 </section>
