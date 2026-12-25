@@ -67,6 +67,12 @@ v^2 - v_0^2 &= 2ax
 $$
 </div>
 
+<aside class="rigor-note" data-summary="大学力学では接線の傾きと面積を微分・積分で定義する" markdown>
+ばねの運動や空気抵抗を受ける落下では加速度が時刻や速度とともに変わるため，傾きが一定の $v\text{-}t$ グラフは使えません。大学力学では瞬間の速度を $v(t) = \dfrac{dx}{dt}$，加速度を $a(t) = \dfrac{dv}{dt} = \dfrac{d^2 x}{dt^2}$ と微分で定義しておき，逆に時間で積分して $v(t) = v(0) + \displaystyle\int_0^t a(t')\,dt'$ と $x(t) = x(0) + \displaystyle\int_0^t v(t')\,dt'$ を計算します。一定の加速度 $a$ を入れればそのまま高校の公式が出てきます。
+
+また，時間を含まない3つ目の式も，合成関数の微分 $a = \dfrac{dv}{dx}\dfrac{dx}{dt} = v\dfrac{dv}{dx} = \dfrac{d}{dx}\left(\dfrac{1}{2}v^2\right)$ を位置 $x$ で積分して一般化でき，これが第4章の運動エネルギーと仕事の定理につながります。
+</aside>
+
 <div class="textbook-problems" markdown>
 - [等速直線運動と変位・速度](01_010.md)
 - [速度の時間変化のグラフと移動距離](01_020.md)
@@ -93,6 +99,10 @@ $$
 地上付近で空気抵抗を無視できるとき，物体には鉛直下向きに一定の大きさ $g$ の重力加速度が働きます。そのため**自由落下**，**鉛直投げ下げ**，**鉛直投げ上げ**はいずれも等加速度直線運動の特別な場合にすぎません。
 
 下向きに軸をとれば加速度は $+g$，上向きに軸をとれば加速度は $-g$ です。最初に軸の正の向きを1つ決めてしまえば，初速度や変位の符号もすべて自動的に決まるため，公式を3種類覚え直す必要はありません。
+
+<aside class="rigor-note" data-summary="相対速度の式はガリレイ変換と慣性系の対称性につながる" markdown>
+時刻 $t$ における観測者 A の位置を $\boldsymbol{r}_A(t)$，物体 B の位置を $\boldsymbol{r}_B(t)$ とすると，相対位置 $\boldsymbol{r}_{AB} = \boldsymbol{r}_B - \boldsymbol{r}_A$ を時間で1回微分して $\boldsymbol{v}_{AB} = \boldsymbol{v}_B - \boldsymbol{v}_A$，もう1回微分して相対加速度 $\boldsymbol{a}_{AB} = \boldsymbol{a}_B - \boldsymbol{a}_A$ が得られます。とくに A が一定の速度 $\boldsymbol{V}$ で等速直線運動しているとき（$\boldsymbol{r}_A = \boldsymbol{V}t$），$\boldsymbol{a}_{AB} = \boldsymbol{a}_B$ となって加速度は変わりません。この座標の変換 $\boldsymbol{r}' = \boldsymbol{r} - \boldsymbol{V}t$ を大学では**ガリレイ変換**といい，等速で動く別の座標系でも運動方程式の形が保たれる根拠になっています。
+</aside>
 
 <div class="textbook-problems" markdown>
 - [相対速度と川を渡る船](01_030.md)
@@ -142,8 +152,8 @@ $$
 - [速度と加速度の微積分による表現](01_120.md)
 </div>
 
-<aside class="rigor-note" data-summary="高校の公式と微積分の関係を見る" markdown>
-ばねの運動や空気抵抗を受ける落下では加速度が時刻や速度とともに変わるため，傾きが一定の $v\text{-}t$ グラフは使えません。大学ではあらかじめ瞬間の速度を時間微分 $v = \dfrac{dx}{dt}$，加速度を $a = \dfrac{dv}{dt} = \dfrac{d^2 x}{dt^2}$ と定義しておき，逆に時間で積分することでどんな加速度の運動でも同じ手順で位置を求められるようにします。
+<aside class="rigor-note" data-summary="座標軸の回転と平面極座標における速度・加速度を見る" markdown>
+斜面への斜方投射で座標軸を角度 $\alpha$ だけ傾けた操作は，大学の線形代数では回転行列による直交座標の回転変換にあたります。直交軸は空間に固定されているため各成分を独立に微分・積分できますが，円運動や惑星運動のように中心からの距離 $r$ と角度 $\theta$ を使う平面極座標では，単位ベクトル $\boldsymbol{e}_r$，$\boldsymbol{e}_\theta$ 自体が時間とともに回転します。そのため大学力学では基底ベクトルの時間微分 $\dfrac{d\boldsymbol{e}_r}{dt} = \dot{\theta}\,\boldsymbol{e}_\theta$，$\dfrac{d\boldsymbol{e}_\theta}{dt} = -\dot{\theta}\,\boldsymbol{e}_r$ を取り入れて速度と加速度を表します。
 </aside>
 
 <section class="related" aria-label="発展・関連" markdown>
@@ -152,6 +162,7 @@ $$
 <li markdown>[運動学と座標系の基本事項【力学】](../../01mechanics/01/00_textbook.md){ .related__link }</li>
 <li markdown>[等加速度運動の一般解【力学】](../../01mechanics/01/01_010.md){ .related__link }</li>
 <li markdown>[相対運動と相対速度【力学】](../../01mechanics/01/01_020.md){ .related__link }</li>
+<li markdown>[極座標における速度と加速度【力学】](../../01mechanics/01/01_030.md){ .related__link }</li>
 <li markdown>[放物運動と到達距離【力学】](../../01mechanics/01/01_050.md){ .related__link }</li>
 </ul>
 </section>
