@@ -344,7 +344,7 @@ def _related_html(page, config) -> str:
     return _related_section("関連", links) if links else ""
 
 
-# ---- 参考書：参考文献一覧（docs/books.md）の本を，同じ分野の問題ページの末尾に1冊ずつ出す ----
+# ---- 参考書：参考文献一覧（docs/books.md）の本を，同じ分野の問題ページ・基本事項のページの末尾に1冊ずつ出す ----
 # 本の題名・著者・表紙・リンクは books.md のものをそのまま使う。紹介文は出さない。
 # 過去問のページには出さない（収益につながるものを置かない決まり）。参考文献一覧に欄がない分野にも出ない。
 BOOK_SECTIONS = {
@@ -390,14 +390,20 @@ def _book_list(docs: Path) -> dict:
 def _book_html(page, config) -> str:
     """参考文献一覧の同じ分野の本を，紹介文ごと1冊出す。全部の本を書き出しておき，
     javascripts/book-pick.js が開くたびにランダムに1冊を見せる（JS がないときは問題の番号で決まる1冊）。"""
-    # 問題ページと，分野の一覧ページ（目次の下）に出す
-    m = re.match(r"(\d\d[a-z_]+)/(?:\d\d/(\d\d_\d\d\d)|index)\.md$", page.file.src_uri)
-    if not m or m.group(1) not in BOOK_SECTIONS or page.meta.get("type") == "textbook":
+    # 問題ページ・基本事項のページと，分野の一覧ページ（目次の下）に出す
+    m = re.match(r"(\d\d[a-z_]+)/(?:(\d\d)/(\d\d_\d\d\d|00_textbook)|index)\.md$", page.file.src_uri)
+    if not m or m.group(1) not in BOOK_SECTIONS:
         return ""
     books = _book_list(Path(config["docs_dir"])).get(BOOK_SECTIONS[m.group(1)], [])
     if not books:
         return ""
-    shown = (int(m.group(2).replace("_", "")) // 10) % len(books) if m.group(2) else 0
+    # JS がないときに見せる1冊：問題は番号，基本事項は章の番号で決める
+    if m.group(3) == "00_textbook":
+        shown = int(m.group(2)) % len(books)
+    elif m.group(3):
+        shown = (int(m.group(3).replace("_", "")) // 10) % len(books)
+    else:
+        shown = 0
     books_href = posixpath.relpath("books", page.url.rstrip("/")) + "/"
     cards = []
     for i, (img, title, meta, href, text_ps) in enumerate(books):
