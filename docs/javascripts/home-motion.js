@@ -1,9 +1,9 @@
 /* トップページの背景と節の組み立て（ほかのページでは何もしない）
    1. 背景の帯：問題の図と問題文を横一列に並べた帯を何段か重ね，暗くして画面に止めて置く。
       帯は CSS のアニメーションでゆっくり横に流れる。スクロールや操作には反応しない。
-   2. 節の組み立て：見出しとその中身を1つの節にまとめる。PC では見出しを左の列，中身を右の列に置く。
-   帯の上にはヒーロー（サイト名と一行の説明）だけを置く。
-   「分野から選ぶ」から下は無地の面に載せる。この面はライトモードとダークモードの切り替えに従う。 */
+   2. 節の組み立て：見出しとその中身を1つの節にまとめる。見出しは中身の上に置き，節は真ん中の1列に並べる。
+   帯の上にはヒーロー（サイト名と一行の説明）を置き，「分野から選ぶ」「院試に挑戦」も帯の上に続ける。
+   「何のサイト？」から下は無地の面に載せる。この面はライトモードとダークモードの切り替えに従う。 */
 (function () {
   var ringEl = document.querySelector("[data-home-ring]");
   if (!ringEl) return;
@@ -15,26 +15,37 @@
   var hero = document.querySelector(".home-hero");
   if (hero) hero.setAttribute("data-md-color-scheme", "slate");
   var inner = document.querySelector(".md-content__inner");
-  /* 「何のサイト？」から下は無地の面にする。ただし .home-band（問題を探す・問題用紙・参考文献一覧の入口）では面を切り，
-     帯をもう一度見せる。darks と sheets はそれぞれのまとまりの一覧 */
-  var darks = [], sheets = [];
+  /* 「分野から選ぶ」と「院試に挑戦」は，ヒーローの背景をそのまま続けた暗い面（.home-fieldsdark）に載せる。
+     この面は，ライトモードでもダークモードの部品で組む（data-md-color-scheme="slate" と，内側の .md-typeset）。
+     「何のサイト？」から下は無地の面にする。ただし .home-band（問題を探す・問題用紙・参考文献一覧の入口）では面を切り，
+     帯をもう一度見せる。darks・fields・sheets はそれぞれのまとまりの一覧（fields は内側の .md-typeset を入れる） */
+  var darks = [], fields = [], sheets = [];
   if (inner) {
-    var kids = Array.prototype.slice.call(inner.children), onSheet = false, box = null, kind = "";
+    var kids = Array.prototype.slice.call(inner.children), zone = "dark", box = null, kind = "";
     kids.forEach(function (el) {
       if (el.matches("h1")) return;
-      if (el.matches("h2#fields, h2#about")) onSheet = true;
-      var k = (onSheet && !el.matches(".home-band")) ? "sheet" : "dark";
+      if (el.matches("h2#fields")) zone = "fields";
+      if (el.matches("h2#about")) zone = "sheet";
+      var k = (zone === "sheet" && el.matches(".home-band")) ? "dark" : zone;
       if (!box || k !== kind) {
-        box = document.createElement("div"); box.className = k === "sheet" ? "home-sheet" : "home-dark"; kind = k;
-        inner.insertBefore(box, el);
-        (k === "sheet" ? sheets : darks).push(box);
+        kind = k;
+        var outer = document.createElement("div");
+        inner.insertBefore(outer, el);
+        if (k === "fields") {
+          outer.className = "home-fieldsdark"; outer.setAttribute("data-md-color-scheme", "slate");
+          box = document.createElement("div"); box.className = "md-typeset"; outer.appendChild(box);
+          fields.push(box);
+        } else {
+          box = outer; box.className = k === "sheet" ? "home-sheet" : "home-dark";
+          (k === "sheet" ? sheets : darks).push(box);
+        }
       }
       box.appendChild(el);
     });
     if (sheets.length) sheets[sheets.length - 1].classList.add("home-sheet--last");
 
     /* 節の組み立て：見出しと，次の見出しまでの中身を section.home-sec にまとめる（共有と運営者情報は入れない） */
-    darks.concat(sheets).forEach(function (box) {
+    darks.concat(fields, sheets).forEach(function (box) {
       Array.prototype.forEach.call(box.querySelectorAll(":scope > h2.home-head"), function (h) {
         var sec = document.createElement("section"), main = document.createElement("div");
         sec.className = "home-sec"; main.className = "home-sec__body";

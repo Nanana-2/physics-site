@@ -1982,24 +1982,19 @@ html { scroll-behavior: smooth; }
 @media (max-width: 600px) { .md-typeset h2.home-head { font-size: 1.3rem; } }
 @media (min-width: 1100px) {
   .home-motion .md-content__inner { max-width: none; margin-left: 0; margin-right: 0; padding-left: .7rem; padding-right: .7rem; }
-  .md-typeset .home-sec { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 3rem; align-items: start; margin-top: 4.5rem; }
+  /* 節は1列。見出しを中身の上に置き，幅 44rem の列を真ん中に並べる（2026-12-25 に見出し左・中身右の2列から変更） */
+  .md-typeset .home-sec { max-width: 44rem; margin: 4.5rem auto 0; }
   .md-typeset .home-sec:first-child { margin-top: 2rem; }
-  .md-typeset .home-sec > h2.home-head, .md-typeset .home-sec:first-child > h2.home-head { position: sticky; top: 8.5rem; margin: 0; }
+  .md-typeset .home-sec > h2.home-head, .md-typeset .home-sec:first-child > h2.home-head { margin: 0 0 1.4rem; }
   /* 見出しの上端と本文の1行目の上端をそろえる（本文の欄の上の余白を消す） */
   .home-motion .md-typeset .home-promise { padding-top: 0; }
   .md-typeset :is(.home-sec__body, .home-promise) > p:first-child { margin-top: 0; }
-  /* 運営者情報も，見出しを左，中身を右に並べる */
-  .home-motion .md-typeset .owner { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 3rem; align-items: start; }
-  .home-motion .md-typeset .owner__heading { margin: 0; }
   .md-typeset .home-sec__body > :first-child { margin-top: 0; }
   /* 分野・難易度・印刷のカードは同じ3列にそろえる */
   .home-motion .md-typeset .home-dark :is(.home-tiles, .home-tiles--single) { grid-template-columns: repeat(3, 1fr); }
-  /* 文章の節は1列にし，読みやすい幅に収める */
-  .md-typeset .home-sheet .home-sec__body { max-width: 40rem; }
-  /* 題名と検索窓は左に寄せ，見出しの列と左端をそろえる */
+  /* 題名は左に寄せ，下の節と同じ幅 44rem の列の左端にそろえる */
   .home-motion .home-hero { padding-left: 0; padding-right: 0; }
-  /* ヘッダーとメニューはほかのページと同じ幅 61rem。題名の左端は最初のタブ（力学）の文字の左端にそろえる */
-  .home-motion .home-hero__inner { max-width: 61rem; margin: 0 auto; padding: 0 .7rem; text-align: left; box-sizing: border-box; }
+  .home-motion .home-hero__inner { max-width: 44rem; margin: 0 auto; padding: 0; text-align: left; box-sizing: border-box; }
   .home-motion .home-hero__title { font-size: 2rem; line-height: 1.35; }
   .home-motion .home-hero__facts { margin-bottom: 2rem; }
   .home-motion .home-search { max-width: 38rem; }
@@ -2020,7 +2015,7 @@ html { scroll-behavior: smooth; }
 .home-motion .home-sheet { padding-bottom: 3rem; }
 /* トップでは共有ボタンを出さず，運営者情報の見出しをトップの節の見出しと同じ大きさにする */
 .home-motion .page-share { display: none; }
-.home-motion .md-typeset .owner { margin: 4.5rem 0 3rem; }
+.home-motion .md-typeset .owner { max-width: 44rem; margin: 4.5rem auto 3rem; }
 .home-motion .md-typeset .owner__heading {
   display: block; margin: 0 0 1.4rem; padding: 0; background: none; color: var(--md-typeset-color);
   font-size: 1.45rem; font-weight: 500; letter-spacing: .08em; line-height: 1.4;
@@ -2175,7 +2170,6 @@ html { scroll-behavior: smooth; }
    ========================================== */
 @media (min-width: 1100px) {
   .md-grid,
-  .home-motion .home-hero__inner,
   .page-hero__inner { max-width: min(61rem, calc(100vw - 8rem)); }
 }
 
@@ -2441,18 +2435,14 @@ html { scroll-behavior: smooth; }
 .md-typeset a.home-tile--fig:is(:hover, :focus-visible) .home-tile__fig { background: #e6e6e6; }
 [data-md-color-scheme="slate"] .md-typeset a.home-tile--fig:is(:hover, :focus-visible) .home-tile__fig { background: rgba(255, 255, 255, .09); }
 .md-typeset .home-tile__img { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain; }
-.md-typeset .home-tile__img--dark { display: none; filter: grayscale(1); }
-[data-md-color-scheme="slate"] .md-typeset .home-tile__img--light { display: none; }
-[data-md-color-scheme="slate"] .md-typeset .home-tile__img--dark { display: block; }
 .md-typeset .home-tile--fig .home-tile__body { padding-top: .55rem; gap: 0; }
 .md-typeset .home-tile--fig .home-tile__count { font-size: inherit; }
 .md-typeset .home-tile--fig .home-tile__desc { display: none; }
 .md-typeset .home-tiles:has(> .home-tile--fig) { gap: 1.4rem 1rem; }
 /* 分野の欄は文章の節より広く使う。PC では物理を3列，物理数学を4列に並べる */
-.md-typeset .home-sheet .home-sec:has(> :is(#fields, #pastexam)) .home-sec__body { max-width: none; }
 @media (min-width: 1100px) {
-  .home-motion .md-typeset .home-sheet .home-tiles:has(> .home-tile--fig) { grid-template-columns: repeat(3, 1fr); }
-  .home-motion .md-typeset .home-sheet .home-tiles--4:has(> .home-tile--fig) { grid-template-columns: repeat(4, 1fr); gap: 1.2rem .8rem; }
+  .home-motion .md-typeset .home-fieldsdark .home-tiles:has(> .home-tile--fig) { grid-template-columns: repeat(3, 1fr); }
+  .home-motion .md-typeset .home-fieldsdark .home-tiles--4:has(> .home-tile--fig) { grid-template-columns: repeat(4, 1fr); gap: 1.2rem .8rem; }
 }
 /* スマホでは2列にして，13分野が縦に長く続かないようにする */
 @media (max-width: 600px) {
@@ -2559,3 +2549,21 @@ html { scroll-behavior: smooth; }
 @media (min-width: 1100px) { .md-typeset .toc > .book-pick { margin: 3.2rem 0 0 17rem; } }
 /* スマホ：参考書紹介の吹き出しが2行に折れないよう，字間と左右の余白だけを詰める */
 @media screen and (max-width: 44.9375em) { .md-typeset .book-pick > p.tb-prereq__label { padding-left: .6rem; padding-right: .6rem; letter-spacing: 0; white-space: nowrap; } }
+
+/* ==========================================
+   トップの「分野から選ぶ」「院試に挑戦」：ヒーローの背景（流れる図の帯）をそのまま続けた暗い面に載せる。
+   帯は上から少しずつ暗くし，図の枠と院試の箱は帯が透けない暗い灰色にする。どちらのモードでも暗い面
+   （home-motion.js が data-md-color-scheme="slate" を付ける）。図の注目する線は黄色（tools/figures/home_highlight.py）
+   ========================================== */
+.home-fieldsdark { position: relative; z-index: 1; isolation: isolate; padding: 1rem 0 4.5rem; }
+.home-fieldsdark::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
+  background: linear-gradient(rgba(12, 12, 12, 0), rgba(12, 12, 12, .6) 14rem);
+}
+.home-fieldsdark .md-typeset { color: #fff; }
+.md-typeset .home-fieldsdark h2.home-head { color: #fff; }
+.home-motion .home-fieldsdark + .home-sheet { margin-top: 0; padding-top: 1rem; }
+.home-motion .home-fieldsdark .md-typeset .home-tile__fig { background: #262626; }
+.home-motion .home-fieldsdark .md-typeset a.home-tile--fig:is(:hover, :focus-visible) .home-tile__fig { background: #303030; }
+.home-motion .home-fieldsdark .md-typeset a.home-tile:not(.home-tile--fig) { background: #262626; }
+.home-motion .home-fieldsdark .md-typeset a.home-tile:not(.home-tile--fig):is(:hover, :focus-visible) { background: #303030; }
