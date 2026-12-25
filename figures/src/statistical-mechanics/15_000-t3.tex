@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Outer rectangle representing joint entropy H(X, Y)
+  \draw[densely dashed, line width=0.5pt, rounded corners=4pt] (-2.25,-1.28) rectangle (2.25,1.28);
+  \node[font=\scriptsize, anchor=south west] at (-2.20,1.30) {$H(X, Y)$};
+
+  % Intersection shading via clip
+  \begin{scope}
+    \clip (-0.56,0) circle (1.08);
+    \fill[black!22] (0.56,0) circle (1.08);
+  \end{scope}
+
+  % Circle X and Circle Y outlines
+  \draw[line width=0.9pt] (-0.56,0) circle (1.08);
+  \draw[line width=0.9pt] (0.56,0) circle (1.08);
+
+  % Labels
+  \node[font=\scriptsize] at (-1.10,0.0) {$H(X|Y)$};
+  \node[font=\scriptsize] at (1.10,0.0) {$H(Y|X)$};
+  \node[font=\scriptsize] at (0.0,0.0) {$I(X;Y)$};
+  \node[font=\scriptsize, anchor=south] at (-0.98,1.08) {$H(X)$};
+  \node[font=\scriptsize, anchor=south] at (0.98,1.08) {$H(Y)$};
+\end{tikzpicture}
+\end{document}

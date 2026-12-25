@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Panel 1: Insert partition
+  \begin{scope}[shift={(0,0)}]
+    \draw[line width=0.85pt] (0,0) rectangle (1.6,1.1);
+    \draw[line width=0.75pt, densely dashed] (0.8,0) -- (0.8,1.1);
+    \fill (0.38,0.58) circle (2.2pt);
+    \node[font=\scriptsize, anchor=south] at (0.8,1.14) {1. partition};
+    \node[font=\scriptsize, anchor=north] at (0.8,-0.06) {$V/2 \mid V/2$};
+  \end{scope}
+
+  \draw[->, line width=0.75pt] (1.72,0.55) -- (2.10,0.55);
+
+  % Panel 2: Measure left or right (1 bit)
+  \begin{scope}[shift={(2.22,0)}]
+    \draw[line width=0.85pt] (0,0) rectangle (1.6,1.1);
+    \fill[black!12] (0,0) rectangle (0.8,1.1);
+    \draw[line width=0.85pt] (0.8,0) -- (0.8,1.1);
+    \fill (0.38,0.58) circle (2.2pt);
+    \node[font=\scriptsize, anchor=south] at (0.8,1.14) {2. measure};
+    \node[font=\scriptsize, anchor=north] at (0.8,-0.06) {1 bit (L/R)};
+  \end{scope}
+
+  \draw[->, line width=0.75pt] (3.94,0.55) -- (4.32,0.55);
+
+  % Panel 3: Isothermal expansion extracting k_B T ln 2
+  \begin{scope}[shift={(4.44,0)}]
+    \draw[line width=0.85pt] (0,0) rectangle (1.6,1.1);
+    \draw[line width=0.85pt] (1.05,0) -- (1.05,1.1);
+    \draw[->, line width=0.7pt] (0.72,0.55) -- (1.00,0.55);
+    \fill (0.42,0.42) circle (2.2pt);
+    \node[font=\scriptsize, anchor=south] at (0.8,1.14) {3. expand};
+    \node[font=\scriptsize, anchor=north] at (0.8,-0.06) {$W = k_{\mathrm{B}}T\ln 2$};
+  \end{scope}
+
+  % Landauer erasure note
+  \node[font=\scriptsize, anchor=north] at (3.02,-0.55) {memory erasure: $Q_{\mathrm{erase}} \ge k_{\mathrm{B}}T\ln 2$};
+\end{tikzpicture}
+\end{document}

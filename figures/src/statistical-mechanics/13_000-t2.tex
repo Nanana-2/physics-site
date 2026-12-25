@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: p slice at x=0 showing oscillatory W(0, p) with negative regions
+  \draw[->] (-2.65,0) -- (2.85,0) node[right, font=\scriptsize] {$p$};
+  \draw[->] (0,-1.25) -- (0,1.75) node[above, font=\scriptsize] {$W(0, p)$};
+
+  % Shade negative region lightly
+  \fill[black!15, domain=-2.5:2.5, samples=160]
+    plot (\x, {min(0, 1.32*exp(-\x*\x/(2*1.05*1.05))*cos(deg(3.2*\x)))}) -- (2.5,0) -- (-2.5,0) -- cycle;
+
+  % Curve W(0, p) ~ exp(-p^2/(2s^2)) cos(k p)
+  \draw[line width=0.95pt, domain=-2.5:2.5, samples=160]
+    plot (\x, {1.32*exp(-\x*\x/(2*1.05*1.05))*cos(deg(3.2*\x))});
+
+  % Negative region annotation
+  \node[font=\scriptsize, anchor=north west] at (0.14,-0.92) {$W < 0$ (non-classical)};
+  \draw[line width=0.35pt] (0.98,-0.88) -- (0.98,-0.68);
+\end{tikzpicture}
+\end{document}

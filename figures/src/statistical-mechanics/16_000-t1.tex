@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: theta in [0, pi/2] mapped to x = 4.2 * (theta / (pi/2))
+  \draw[->] (0,0) -- (4.75,0) node[right, font=\scriptsize] {$\theta$};
+  \draw[->] (0,0) -- (0,2.35) node[above, font=\scriptsize] {$S(\rho_A)/k_{\mathrm{B}}$};
+  \node[below left, font=\scriptsize] at (0,0) {$0$};
+
+  % E(theta) = -cos^2 ln cos^2 - sin^2 ln sin^2, peak ln 2 = 0.69315 -> 1.85 cm
+  \draw[line width=1.0pt, domain=0.04:0.96, samples=120]
+    plot ({4.2*\x}, {(1.85/0.69315)*(-((cos(deg(1.5708*\x)))^2)*ln((cos(deg(1.5708*\x)))^2) - ((sin(deg(1.5708*\x)))^2)*ln((sin(deg(1.5708*\x)))^2))});
+  % Clean endpoints at (0,0) and (4.2,0)
+  \draw[line width=1.0pt] (0,0) -- ({4.2*0.04}, 0.04);
+  \draw[line width=1.0pt] ({4.2*0.96}, 0.04) -- (4.2,0);
+
+  % Peak marker at theta = pi/4 (Bell state)
+  \draw[densely dashed, line width=0.4pt] (2.1,0) -- (2.1,1.85) -- (0,1.85);
+  \fill (2.1,1.85) circle (1.5pt);
+  \node[left, font=\scriptsize] at (0,1.85) {$\ln 2$};
+  \node[below, font=\scriptsize] at (2.1,-0.06) {$\pi/4$};
+  \node[below, font=\scriptsize] at (4.2,-0.06) {$\pi/2$};
+  \node[above, font=\scriptsize] at (2.1,1.90) {Bell state};
+\end{tikzpicture}
+\end{document}

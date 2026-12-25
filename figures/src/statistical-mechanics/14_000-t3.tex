@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (-2.15,0) -- (2.35,0) node[right, font=\scriptsize] {$X$};
+  \draw[->] (0,-1.85) -- (0,2.05) node[above, font=\scriptsize] {$P$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Circular classical trajectory radius 1.35
+  \draw[densely dashed, line width=0.45pt] (0,0) circle (1.35);
+
+  % Coherent state at t=0 (angle 50 deg)
+  \fill[black!18] ({1.35*cos(50)},{1.35*sin(50)}) circle (0.34);
+  \draw[line width=0.85pt] ({1.35*cos(50)},{1.35*sin(50)}) circle (0.34);
+  \fill ({1.35*cos(50)},{1.35*sin(50)}) circle (1.3pt);
+  \draw[->, line width=0.6pt] (0,0) -- ({1.35*cos(50)},{1.35*sin(50)});
+  \node[font=\scriptsize, anchor=south west] at (1.05,1.22) {$|\alpha_0\rangle$};
+
+  % Coherent state at t > 0 (angle -25 deg, clockwise!)
+  \fill[black!10] ({1.35*cos(-25)},{1.35*sin(-25)}) circle (0.34);
+  \draw[line width=0.85pt, densely dashed] ({1.35*cos(-25)},{1.35*sin(-25)}) circle (0.34);
+  \fill ({1.35*cos(-25)},{1.35*sin(-25)}) circle (1.3pt);
+  \draw[->, line width=0.6pt] (0,0) -- ({1.35*cos(-25)},{1.35*sin(-25)});
+  \node[font=\scriptsize, anchor=north west] at (1.32,-0.80) {$|\alpha_0 e^{-i\omega t}\rangle$};
+
+  % Clockwise rotation arc angle omega t
+  \draw[->, line width=0.7pt] ({0.62*cos(44)},{0.62*sin(44)}) arc (44:-19:0.62);
+  \node[font=\scriptsize, anchor=west] at (0.64,0.16) {$\omega t$};
+\end{tikzpicture}
+\end{document}

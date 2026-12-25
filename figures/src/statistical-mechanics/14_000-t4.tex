@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (-2.05,0) -- (2.25,0) node[right, font=\scriptsize] {$X$};
+  \draw[->] (0,-2.05) -- (0,2.25) node[above, font=\scriptsize] {$P$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Vacuum circle (radius 0.95)
+  \draw[line width=0.85pt, dashed] (0,0) circle (0.95);
+
+  % Squeezed vacuum ellipse (same area: rx = 0.95/1.75 = 0.543, ry = 0.95*1.75 = 1.662)
+  \fill[black!12] (0,0) ellipse (0.543 and 1.662);
+  \draw[line width=1.0pt] (0,0) ellipse (0.543 and 1.662);
+
+  % Re-draw axes lightly inside fill without extra arrowheads
+  \draw (-0.60,0) -- (0.60,0);
+  \draw (0,-1.72) -- (0,1.72);
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (1.02,0.88) {vacuum $|0\rangle$};
+  \draw[line width=0.35pt] (0.98,0.84) -- (0.72,0.62);
+
+  \node[font=\scriptsize, anchor=west] at (0.66,1.52) {squeezed ($r > 0$)};
+  \draw[line width=0.35pt] (0.62,1.48) -- (0.34,1.32);
+
+  % Delta X half-width indicator
+  \draw[<->, line width=0.45pt] (0.0,-1.88) -- (0.543,-1.88);
+  \node[font=\scriptsize, anchor=west, fill=white, inner sep=1pt] at (0.60,-1.88) {$\Delta X = e^{-r}/\sqrt{2}$};
+\end{tikzpicture}
+\end{document}
