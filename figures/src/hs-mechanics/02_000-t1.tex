@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Slope angle alpha = 28 deg
+  \def\ang{28}
+  \draw[line width=0.6pt] (-0.3,0) -- (5.2,0);
+  \fill[black!10] (0,0) -- (4.8,0) -- (4.8,{4.8*tan(\ang)}) -- cycle;
+  \draw[line width=0.7pt] (0,0) -- (4.8,{4.8*tan(\ang)});
+  \draw[line width=0.5pt] (0.9,0) arc (0:\ang:0.9);
+  \node[font=\small] at (1.18,0.28) {$\theta$};
+
+  % Block centered at s=2.95 along slope
+  \begin{scope}[shift={({2.95*cos(\ang)},{2.95*sin(\ang)})}, rotate=\ang]
+    \fill[black!15] (-0.45,0) rectangle (0.45,0.55);
+    \draw[line width=0.7pt] (-0.45,0) rectangle (0.45,0.55);
+
+    % Normal force N
+    \draw[->] (0,0.275) -- (0,1.5);
+    \node[above left=-1pt] at (0,1.48) {$N$};
+
+    % Friction f up the slope
+    \draw[->] (0,0.06) -- (1.15,0.06);
+    \node[above right=-1pt] at (1.05,0.08) {$f$};
+
+    % Gravity components (dashed)
+    \draw[->, dashed, line width=0.75pt] (0,0.275) -- (-0.80,0.275);
+    \node[above left=-2pt, font=\small] at (-0.80,0.28) {$mg\sin\theta$};
+    \draw[->, dashed, line width=0.75pt] (0,0.275) -- (0,-0.98);
+    \node[below right=-2pt, font=\small] at (0.04,-0.88) {$mg\cos\theta$};
+
+    % Vertical gravity mg
+    \draw[->] (0,0.275) -- ({-1.28*sin(\ang)},{0.275-1.28*cos(\ang)});
+    \draw[dashed, line width=0.4pt] (-0.80,0.275) -- ({-0.80},{0.275-1.28*cos(\ang)});
+    \draw[dashed, line width=0.4pt] (0,-0.98) -- ({-1.28*sin(\ang)},{-0.98});
+    \node[left=1pt] at ({-1.28*sin(\ang)},{0.275-1.28*cos(\ang)+0.05}) {$mg$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

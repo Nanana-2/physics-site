@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\ang{30}
+  \draw[line width=0.6pt] (-0.3,0) -- (5.0,0);
+  \fill[black!10] (0,0) -- (4.5,0) -- (4.5,{4.5*tan(\ang)}) -- cycle;
+  \draw[line width=0.7pt] (0,0) -- (4.5,{4.5*tan(\ang)});
+  \draw[line width=0.5pt] (0.85,0) arc (0:\ang:0.85);
+  \node[font=\small] at (1.12,0.26) {$\theta$};
+
+  % Post at top of slope
+  \draw[line width=1.1pt] (4.5,{4.5*tan(\ang)}) -- (4.5,{4.5*tan(\ang)+0.65});
+
+  % Block and string
+  \begin{scope}[shift={({2.2*cos(\ang)},{2.2*sin(\ang)})}, rotate=\ang]
+    \fill[black!15] (-0.42,0) rectangle (0.42,0.52);
+    \draw[line width=0.7pt] (-0.42,0) rectangle (0.42,0.52);
+    \node at (0,0.26) {$m$};
+    \draw[line width=0.75pt] (0.42,0.26) -- (2.3,0.26);
+  \end{scope}
+
+  \draw[->] (0.7,2.4) -- (0.7,1.65);
+  \node[right] at (0.7,2.02) {$g$};
+\end{tikzpicture}
+\end{document}

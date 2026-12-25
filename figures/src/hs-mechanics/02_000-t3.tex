@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (5.2,0) node[right] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.7) node[above] {$v$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Asymptote v_inf = 2.0
+  \draw[dashed, line width=0.55pt] (0,2.0) -- (4.9,2.0);
+  \node[left] at (0,2.0) {$v_\infty$};
+
+  % Curve v(t) = 2.0 * (1 - exp(-t/1.2))
+  \draw[smooth, samples=60, domain=0:4.7]
+    plot (\x, {2.0*(1 - exp(-\x/1.2))});
+\end{tikzpicture}
+\end{document}

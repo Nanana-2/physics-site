@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.7pt] (-0.2,0) -- (5.0,0);
+
+  % Force F pushing A
+  \draw[->] (0.3,0.45) -- (1.4,0.45);
+  \node[above] at (0.85,0.48) {$F$};
+
+  % Block A
+  \fill[black!15] (1.4,0) rectangle (2.6,0.9);
+  \draw[line width=0.7pt] (1.4,0) rectangle (2.6,0.9);
+  \node at (2.0,0.45) {$\mathrm{A}\,(m_1)$};
+
+  % Block B in contact
+  \fill[black!15] (2.6,0) rectangle (3.6,0.9);
+  \draw[line width=0.7pt] (2.6,0) rectangle (3.6,0.9);
+  \node at (3.1,0.45) {$\mathrm{B}\,(m_2)$};
+
+  \node[font=\small] at (4.2,0.45) {$\mu'$};
+\end{tikzpicture}
+\end{document}
