@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (-2.75,0) -- (2.95,0) node[right, font=\scriptsize] {$x$};
+  \draw[->] (0,-0.15) -- (0,2.55) node[above, font=\scriptsize] {$n(x, t)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % t_1 (early, tall & narrow): sigma = 0.35, height = 2.10
+  \draw[line width=1.0pt, domain=-2.5:2.5, samples=120]
+    plot (\x, {2.10*exp(-\x*\x/(2*0.35*0.35))});
+
+  % t_2 (middle): sigma = 0.65, height = 1.13
+  \draw[line width=0.85pt, dashed, domain=-2.6:2.6, samples=120]
+    plot (\x, {1.13*exp(-\x*\x/(2*0.65*0.65))});
+
+  % t_3 (late, wide & low): sigma = 1.15, height = 0.64
+  \draw[line width=0.8pt, densely dotted, domain=-2.65:2.65, samples=120]
+    plot (\x, {0.64*exp(-\x*\x/(2*1.15*1.15))});
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (0.38,2.05) {$t_1$};
+  \node[font=\scriptsize, anchor=west] at (0.95,1.02) {$t_2$};
+  \node[font=\scriptsize, anchor=west] at (1.58,0.48) {$t_3$};
+  \node[font=\scriptsize, anchor=east] at (-1.15,1.88) {$t_1 < t_2 < t_3$};
+\end{tikzpicture}
+\end{document}

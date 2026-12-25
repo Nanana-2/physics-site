@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Left: Composite entangled pure state AB
+  \draw[line width=0.85pt, rounded corners=4pt] (0,0) rectangle (2.6,1.7);
+  \fill[black!10] (0.28,0.55) rectangle (1.02,1.15);
+  \draw[line width=0.7pt] (0.28,0.55) rectangle (1.02,1.15);
+  \node[font=\small] at (0.65,0.85) {$A$};
+  \fill[black!10] (1.58,0.55) rectangle (2.32,1.15);
+  \draw[line width=0.7pt] (1.58,0.55) rectangle (2.32,1.15);
+  \node[font=\small] at (1.95,0.85) {$B$};
+  % Wavy/double entanglement link
+  \draw[line width=0.75pt] (1.02,0.92) -- (1.58,0.92);
+  \draw[line width=0.75pt] (1.02,0.78) -- (1.58,0.78);
+  \node[font=\scriptsize, anchor=south] at (1.3,1.74) {pure $|\Psi\rangle_{AB}$};
+  \node[font=\scriptsize, anchor=north] at (1.3,-0.08) {$\mathrm{Tr}(\rho^2) = 1$};
+
+  % Partial trace arrow
+  \draw[->, line width=0.9pt] (2.78,0.85) -- (4.05,0.85) node[midway, above, font=\scriptsize] {$\mathrm{Tr}_B$};
+
+  % Right: Reduced mixed state A
+  \fill[black!18] (4.25,0.45) rectangle (5.45,1.25);
+  \draw[line width=0.9pt, dashed] (4.25,0.45) rectangle (5.45,1.25);
+  \node[font=\small] at (4.85,0.85) {$A$};
+  \node[font=\scriptsize, anchor=south] at (4.85,1.74) {mixed $\rho_A = \frac{1}{2}I_A$};
+  \node[font=\scriptsize, anchor=north] at (4.85,-0.08) {$\mathrm{Tr}(\rho_A^2) = \frac{1}{2}$};
+\end{tikzpicture}
+\end{document}

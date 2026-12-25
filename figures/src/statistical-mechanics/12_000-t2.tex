@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Filled interior for mixed states
+  \fill[black!10] (0,0) circle (1.45);
+  % Surface circle for pure states
+  \draw[line width=1.0pt] (0,0) circle (1.45);
+
+  % Axes
+  \draw[->] (-1.95,0) -- (2.05,0) node[right, font=\scriptsize] {$P_x$};
+  \draw[->] (0,-1.85) -- (0,1.95) node[above, font=\scriptsize] {$P_z$};
+
+  % Pure state point on surface
+  \fill (1.025,1.025) circle (1.6pt);
+  \draw[->, line width=0.8pt] (0,0) -- (0.99,0.99);
+  \node[font=\scriptsize, anchor=west] at (1.15,1.22) {pure: $|\boldsymbol{P}| = 1$};
+
+  % Mixed state point inside
+  \fill (-0.62,0.50) circle (1.6pt);
+  \draw[->, line width=0.8pt] (0,0) -- (-0.59,0.47);
+  \node[font=\scriptsize, anchor=east] at (-1.52,0.82) {mixed: $|\boldsymbol{P}| < 1$};
+  \draw[line width=0.35pt] (-1.48,0.78) -- (-0.68,0.53);
+
+  % Center maximally mixed state
+  \fill (0,0) circle (1.8pt);
+  \node[font=\scriptsize, anchor=north west, fill=black!10, inner sep=1pt] at (0.08,-0.08) {$\rho = I/2$};
+
+  % Pole labels
+  \node[font=\scriptsize, fill=white, inner sep=1pt, anchor=south west] at (0.06,1.49) {$|+\rangle$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north west] at (0.06,-1.49) {$|-\rangle$};
+\end{tikzpicture}
+\end{document}

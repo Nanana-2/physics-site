@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (-0.15,0) -- (4.85,0) node[right, font=\scriptsize] {$B$};
+  \draw[->] (0,-0.15) -- (0,2.75) node[above, font=\scriptsize] {$\langle M \rangle$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Steep response curve (large fluctuation)
+  \draw[line width=1.0pt, domain=0:4.2, samples=80]
+    plot (\x, {1.75*tanh(0.85*\x)});
+  % Tangent at B=0: slope = 1.75 * 0.85 = 1.4875
+  \draw[densely dashed, line width=0.5pt] (0,0) -- (1.42,2.11);
+
+  % Gentle response curve (small fluctuation)
+  \draw[line width=0.85pt, dashed, domain=0:4.2, samples=80]
+    plot (\x, {1.65*tanh(0.28*\x)});
+
+  % Slope label
+  \node[font=\scriptsize, anchor=west] at (1.38,2.34) {slope $= \chi_0 = \dfrac{\langle(\Delta M)^2\rangle_0}{k_{\mathrm{B}}T}$};
+
+  % Labels for the two curves
+  \node[font=\scriptsize, anchor=west] at (2.82,1.94) {large $\langle(\Delta M)^2\rangle_0$};
+  \node[font=\scriptsize, anchor=west] at (2.78,0.82) {small $\langle(\Delta M)^2\rangle_0$};
+\end{tikzpicture}
+\end{document}

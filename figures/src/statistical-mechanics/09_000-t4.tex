@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Left panel: Canonical (E fluctuates, N fixed)
+  \draw[line width=0.7pt] (0,0) rectangle (2.6,1.9);
+  \fill[black!10] (0.55,0.45) rectangle (2.05,1.45);
+  \draw[line width=0.9pt] (0.55,0.45) rectangle (2.05,1.45);
+  \node[font=\scriptsize] at (1.30,1.08) {system};
+  \node[font=\scriptsize] at (1.30,0.78) {$T, V, N$};
+  \node[font=\scriptsize, anchor=south] at (1.30,1.94) {canonical};
+  \node[font=\scriptsize, anchor=north] at (1.30,-0.08) {$\langle(\Delta E)^2\rangle \leftrightarrow C_V$};
+  % Energy arrow across wall
+  \draw[<->, line width=0.75pt] (1.30,1.32) -- (1.30,1.76);
+  \node[font=\scriptsize, right] at (1.33,1.62) {$E$};
+  \node[font=\scriptsize] at (1.30,0.22) {bath ($T$)};
+
+  % Right panel: Grand canonical (E and N fluctuate)
+  \draw[line width=0.7pt] (3.4,0) rectangle (6.0,1.9);
+  \fill[black!10] (3.95,0.45) rectangle (5.45,1.45);
+  \draw[line width=0.9pt, densely dashed] (3.95,0.45) rectangle (5.45,1.45);
+  \node[font=\scriptsize] at (4.70,1.08) {system};
+  \node[font=\scriptsize] at (4.70,0.78) {$T, V, \mu$};
+  \node[font=\scriptsize, anchor=south] at (4.70,1.94) {grand canonical};
+  \node[font=\scriptsize, anchor=north] at (4.70,-0.08) {$\langle(\Delta N)^2\rangle \leftrightarrow \kappa_T$};
+  % E and N arrows across permeable wall
+  \draw[<->, line width=0.75pt] (4.42,1.32) -- (4.42,1.76);
+  \node[font=\scriptsize, left] at (4.40,1.62) {$E$};
+  \draw[<->, line width=0.75pt] (4.98,1.32) -- (4.98,1.76);
+  \node[font=\scriptsize, right] at (5.00,1.62) {$N$};
+  \node[font=\scriptsize] at (4.70,0.22) {bath ($T, \mu$)};
+\end{tikzpicture}
+\end{document}

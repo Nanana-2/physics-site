@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (-2.45,0) -- (2.55,0) node[right, font=\scriptsize] {$m$};
+  \draw[->] (0,-0.75) -- (0,2.55) node[above, font=\scriptsize] {$F(T, m) - F_0$};
+
+  % T > T_c: 0.7 m^2 + 0.25 m^4 (dashed)
+  \draw[line width=0.85pt, dashed, domain=-1.38:1.38, samples=80]
+    plot ({1.45*\x}, {0.7*\x*\x + 0.25*(\x)*(\x)*(\x)*(\x)});
+
+  % T = T_c: 0.25 m^4 (dotted)
+  \draw[line width=0.85pt, densely dotted, domain=-1.65:1.65, samples=80]
+    plot ({1.45*\x}, {0.25*(\x)*(\x)*(\x)*(\x)});
+
+  % T < T_c: -1.0 m^2 + 0.5 m^4 (solid, minima at m = +/- 1, F = -0.5)
+  \draw[line width=1.0pt, domain=-1.65:1.65, samples=100]
+    plot ({1.45*\x}, {-1.0*\x*\x + 0.5*(\x)*(\x)*(\x)*(\x)});
+
+  % Mark double-well minima
+  \fill (-1.45,-0.5) circle (1.5pt);
+  \fill (1.45,-0.5) circle (1.5pt);
+  \draw[densely dotted, line width=0.35pt] (-1.45,0) -- (-1.45,-0.5);
+  \draw[densely dotted, line width=0.35pt] (1.45,0) -- (1.45,-0.5);
+  \node[above, font=\scriptsize, fill=white, inner sep=1pt] at (-1.45,0.05) {$-m_0$};
+  \node[above, font=\scriptsize, fill=white, inner sep=1pt] at (1.45,0.05) {$+m_0$};
+
+  % Curve labels
+  \node[font=\scriptsize, anchor=west] at (0.38,2.08) {$T > T_c$};
+  \draw[line width=0.35pt] (1.16,1.98) -- (1.68,1.56);
+  \node[font=\scriptsize, anchor=west] at (2.22,1.58) {$T = T_c$};
+  \draw[line width=0.35pt] (2.19,1.52) -- (2.11,1.12);
+  \node[font=\scriptsize, anchor=west] at (2.30,0.68) {$T < T_c$};
+  \draw[line width=0.35pt] (2.26,0.66) -- (2.15,0.44);
+\end{tikzpicture}
+\end{document}

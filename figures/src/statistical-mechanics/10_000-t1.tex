@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Left panel: 1st-order transition (S jumps at T_c)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->] (0,0) -- (2.95,0) node[right, font=\scriptsize] {$T$};
+    \draw[->] (0,0) -- (0,2.25) node[above, font=\scriptsize] {$S$};
+    \draw[densely dashed, line width=0.35pt] (1.4,0) -- (1.4,1.95);
+    \node[below, font=\scriptsize] at (1.4,-0.04) {$T_c$};
+    \draw[line width=1.0pt] plot[smooth] coordinates {(0.15,0.22) (0.7,0.42) (1.4,0.68)};
+    \draw[line width=1.0pt] plot[smooth] coordinates {(1.4,1.48) (2.1,1.70) (2.65,1.86)};
+    \draw[<->, line width=0.6pt] (1.52,0.70) -- (1.52,1.46) node[midway, right, font=\scriptsize] {$\Delta S$};
+    \node[font=\scriptsize, anchor=south] at (1.4,2.08) {1st order};
+  \end{scope}
+
+  % Right panel: 2nd-order transition (C_V jumps at T_c)
+  \begin{scope}[shift={(3.75,0)}]
+    \draw[->] (0,0) -- (2.95,0) node[right, font=\scriptsize] {$T$};
+    \draw[->] (0,0) -- (0,2.25) node[above, font=\scriptsize] {$C_V$};
+    \draw[densely dashed, line width=0.35pt] (1.4,0) -- (1.4,1.95);
+    \node[below, font=\scriptsize] at (1.4,-0.04) {$T_c$};
+    \draw[line width=1.0pt] plot[smooth] coordinates {(0.15,0.25) (0.7,0.65) (1.15,1.18) (1.4,1.58)};
+    \draw[line width=1.0pt] plot[smooth] coordinates {(1.4,0.82) (1.95,0.72) (2.65,0.68)};
+    \draw[<->, line width=0.6pt] (1.52,0.84) -- (1.52,1.56) node[midway, right, font=\scriptsize] {$\Delta C_V$};
+    \node[font=\scriptsize, anchor=south] at (1.4,2.08) {2nd order};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

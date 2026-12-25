@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: x = E / <E> centered at 2.4
+  \draw[->] (0,0) -- (5.05,0) node[right, font=\scriptsize] {$E / \langle E \rangle$};
+  \draw[->] (0,0) -- (0,2.65) node[above, font=\scriptsize] {$P(E/\langle E\rangle)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Vertical mean line at x=2.4
+  \draw[densely dashed, line width=0.35pt] (2.4,0) -- (2.4,2.40);
+  \node[below, font=\scriptsize] at (2.4,-0.04) {$1$};
+
+  % Broad Gaussian (smaller N): sigma = 0.65, height = 0.90
+  \draw[line width=0.85pt, dashed, domain=0.25:4.55, samples=100]
+    plot (\x, {0.90*exp(-((\x-2.4)/0.65)^2/2)});
+
+  % Narrow Gaussian (larger N): sigma = 0.22, height = 2.25
+  \draw[line width=1.0pt, domain=1.45:3.35, samples=100]
+    plot (\x, {2.25*exp(-((\x-2.4)/0.22)^2/2)});
+
+  % Width indicator on narrow peak
+  \draw[<->, line width=0.35pt] (2.10,1.36) -- (2.70,1.36);
+  \node[font=\scriptsize, anchor=west] at (2.82,1.36) {$\propto 1/\sqrt{N}$};
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (2.68,2.10) {large $N$};
+  \node[font=\scriptsize, anchor=east] at (1.68,0.78) {small $N$};
+\end{tikzpicture}
+\end{document}
