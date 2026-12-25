@@ -36,8 +36,6 @@ $$
 固有状態に任意の位相因子 $|u'(\boldsymbol{R})\rangle = e^{-i\chi(\boldsymbol{R})}|u(\boldsymbol{R})\rangle$ を掛けるゲージ変換を行うと，ベリー接続は $\boldsymbol{A}' = \boldsymbol{A} + \nabla_{\boldsymbol{R}}\chi$ と変化します。しかし閉曲線に沿った線積分をとると $\oint_C \nabla_{\boldsymbol{R}}\chi\cdot d\boldsymbol{R} = 2\pi m$ となるため，$\gamma$ は $2\pi$ を法としてゲージ不変になります。さらにベリー曲率 $\boldsymbol{\Omega} = \nabla_{\boldsymbol{R}}\times\boldsymbol{A}$ は勾配の回転が恒等的に 0 であることから完全にゲージ不変な物理量になります。
 </aside>
 
-2準位模型のベリー接続と磁気単極子型のベリー曲率は，次の問題で計算して確かめます。
-
 <div class="textbook-problems" markdown>
 - [ベリー位相とベリー曲率](12_010.md)
 </div>
@@ -53,7 +51,12 @@ H(k) &= d_x(k)\sigma_x + d_y(k)\sigma_y \\
 \end{aligned}
 $$
 
-複素数 $z(k) = v + w e^{ika}$ が原点を囲む $v < w$ の領域では $\nu = 1$ となり，$v > w$ の自明な絶縁体 $\nu = 0$ とはギャップ $E_{\mathrm{g}} = 2|v - w|$ を閉じない限り連続して移り変わることができません。そのため左端に境界を設けて真空側とつなぐと，$v < w$ のときに限りゼロエネルギーに局在した**端状態**が境界に必ず1本現れます。
+下の図のように，複素数 $z(k) = v + w e^{ika}$ が描く円が原点を囲む $v < w$ の領域では $\nu = 1$ となり，$v > w$ の自明な絶縁体 $\nu = 0$ とはギャップ $E_{\mathrm{g}} = 2|v - w|$ を閉じない限り連続して移り変わることができません。そのため左端に境界を設けて真空側とつなぐと，$v < w$ のときに限りゼロエネルギーに局在した**端状態**が境界に必ず1本現れます。
+
+<figure class="problem-figure" markdown>
+![1次元SSH模型の巻き付き数とトポロジカル転移](../../assets/figures/solid-state/12_000-t3-light.svg#only-light)
+![1次元SSH模型の巻き付き数とトポロジカル転移](../../assets/figures/solid-state/12_000-t3-dark.svg#only-dark)
+</figure>
 
 <div class="tb-box" data-title="1次元 SSH 模型のバルク・エッジ対応" markdown>
 $$
@@ -65,8 +68,6 @@ $$
 
 巻き付き数 $\nu = 1$ のとき，半無限鎖の左端には減衰長 $\xi = \dfrac{a}{\ln(w/v)}$ で局在するゼロエネルギー端状態が現れます。
 </div>
-
-SSH 模型のザック位相と半無限鎖の端状態の計算は，次の2題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [SSH模型のバンドとザック位相](12_020.md)
@@ -101,8 +102,6 @@ $$
 境界に現れる一方向端状態の正味の本数 $N_{\mathrm{edge}}$ は，バルクのチャーン数 $C$ に一致します。
 </div>
 
-ディラック質量の反転，2次元チャーン絶縁体の相転移，および量子ホール効果におけるバルク・エッジ対応は次の3題で確かめます。
-
 <div class="textbook-problems" markdown>
 - [ディラック質量の反転と境界状態](12_040.md)
 - [2次元チャーン絶縁体とチャーン数](12_050.md)
@@ -121,8 +120,6 @@ $$
 </figure>
 
 互いに逆向きの運動量 $\boldsymbol{p}$ と $-\boldsymbol{p}$ をもつ状態はスピンが直交するため，非磁性不純物による真後ろへの後方散乱振幅が 0 になります。さらにフェルミ円を1周したときのベリー位相がちょうど $\pi$ になることから弱反局在が生じ，不純物があっても表面の伝導が安定に保たれます。
-
-表面ディラック電子のスピン・運動量ロッキング，後方散乱の禁止，およびベリー位相 $\pi$ の計算は，次の問題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [トポロジカル絶縁体の表面状態](12_070.md)

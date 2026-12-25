@@ -1924,7 +1924,7 @@ html { scroll-behavior: smooth; }
 }
 .home-motion .home-ring::before { content: ""; position: absolute; inset: 0; background: rgba(12, 12, 12, .92); -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1); }
 /* 帯の明るさは，上に重ねた暗い面で一様に落とす（タイルごとに filter を掛けない） */
-.home-motion .home-ring::after { content: ""; position: absolute; inset: 0; background: rgba(12, 12, 12, .84); }
+.home-motion .home-ring::after { content: ""; position: absolute; inset: 0; background: rgba(12, 12, 12, .88); }
 .home-ring__stage { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
 .home-ring.is-ready .home-ring__stage { opacity: 1; }
 .home-ring__row { position: absolute; left: 0; display: flex; width: max-content; animation: home-ring-slide 400s linear infinite; will-change: transform; }
@@ -2567,6 +2567,39 @@ html { scroll-behavior: smooth; }
 .home-motion .home-fieldsdark .md-typeset a.home-tile--fig:is(:hover, :focus-visible) .home-tile__fig { background: #303030; }
 .home-motion .home-fieldsdark .md-typeset a.home-tile:not(.home-tile--fig) { background: #262626; }
 .home-motion .home-fieldsdark .md-typeset a.home-tile:not(.home-tile--fig):is(:hover, :focus-visible) { background: #303030; }
+
+/* ==========================================
+   トップの「便利な機能」から運営者情報まで：分野の欄と同じ暗い面に続け，途中で面の色を変えない（2026-12-25）。
+   「このサイトについて」は小見出しで3つに分け，更新履歴と運営者情報は PC で横に並べる。ヒーローの題名と説明は中央にそろえる
+   ========================================== */
+.home-motion .home-hero__inner { text-align: center !important; }
+.home-motion .home-hero__lead { margin-left: auto; margin-right: auto; text-align: center; }
+@media screen and (min-width: 76.25em) { .home-motion .home-hero__title--wordmark img { margin-left: 0; } }
+/* 帯の図は文字と重なるので，ヒーローより下ではさらに暗くする */
+.home-fieldsdark::before { background: linear-gradient(rgba(12, 12, 12, 0), rgba(12, 12, 12, .75) 14rem); }
+/* 便利な機能の入口：院試の箱と同じ暗い灰色の四角。名前の右に → */
+@media (min-width: 1100px) { .home-motion .md-typeset .home-fieldsdark .home-tools { grid-template-columns: repeat(3, 1fr); } }
+.home-motion .md-typeset .home-fieldsdark .home-tools a.home-tile { border-radius: 0; border: 0; padding: 1.1rem 1.2rem; color: #fff; }
+.home-motion .md-typeset .home-tools .home-tile__name::after { content: "→"; font-weight: 400; }
+.home-motion .md-typeset .home-fieldsdark .home-tools .home-tile__desc { color: rgba(255, 255, 255, .72); }
+/* 「このサイトについて」の小見出し：本文より一回り大きい文字だけで分ける（色は本文と同じ） */
+.md-typeset h3.home-minihead { margin: 2.4rem 0 .8rem; font-size: 1.05rem; font-weight: 500; letter-spacing: .08em; color: #fff; }
+.md-typeset .home-sec__body > h3.home-minihead:first-child { margin-top: 0; }
+.home-motion .md-typeset .home-fieldsdark .home-promise { padding: 0; background: none; border: 0; }
+/* 推奨される使い方の参考文献一覧のボタン：欄の幅いっぱいに伸ばさず，文字の長さに合わせる */
+.home-motion .md-typeset .home-fieldsdark .page-links { align-items: flex-start; }
+.home-motion .md-typeset .home-fieldsdark a.page-links__button { gap: 1.2rem; padding: .55rem 1.1rem; background-color: #262626; }
+.home-motion .md-typeset .home-fieldsdark a.page-links__button:is(:hover, :focus-visible) { background-color: #303030; }
+.home-motion .md-typeset .home-fieldsdark .owner__heading { color: #fff; }
+/* 更新履歴と運営者情報：PC では2列に並べる */
+@media (min-width: 1100px) {
+  .md-typeset .home-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; max-width: 44rem; margin: 4.5rem auto 0; }
+  .md-typeset .home-pair > .home-sec, .home-motion .md-typeset .home-pair > .owner { margin: 0; max-width: none; }
+  .md-typeset .home-pair .owner__card { flex-direction: column; }
+}
+/* 本文の最後とフッターの間：本文の枠の下の余白に背景の帯が透けて見えるので，余白をなくして暗い面をフッターまで続ける */
+.home-motion .md-content__inner { margin-bottom: 0; }
+.home-motion .md-content__inner > .home-fieldsdark:last-child { padding-bottom: 3.5rem; }
 
 /* 補足の問題（フロントマター importance: 補足）：塗りの星を黄色から灰色にする。星の数は難易度のまま */
 .problem-stars.stars--minor .problem-stars__on { color: #a6a6a6; }
