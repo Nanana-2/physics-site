@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Equilateral triangle vertices
+  \coordinate (A) at (2.20, 2.25);
+  \coordinate (B) at (1.05, 0.26);
+  \coordinate (C) at (3.35, 0.26);
+
+  % Interaction bonds (shortened around vertices so spin arrows sit cleanly)
+  \draw[line width=0.8pt, shorten >=7pt, shorten <=7pt] (A) -- (B) node[midway, left=3pt, font=\footnotesize] {$J$};
+  \draw[line width=0.8pt, shorten >=7pt, shorten <=7pt] (A) -- (C) node[midway, right=3pt, font=\footnotesize] {$J$};
+  \draw[line width=0.8pt, shorten >=7pt, shorten <=7pt] (B) -- (C) node[midway, below=2pt, font=\footnotesize] {$J$};
+
+  % Spin arrows at the three vertices (illustrating an example frustrated state)
+  \draw[->, line width=1.0pt] (2.20, 2.02) -- (2.20, 2.48);
+  \node[above=2pt, font=\footnotesize] at (2.20, 2.48) {$\sigma_1$};
+
+  \draw[->, line width=1.0pt] (1.05, 0.03) -- (1.05, 0.49);
+  \node[left=3pt, font=\footnotesize] at (1.05, 0.26) {$\sigma_2$};
+
+  \draw[->, line width=1.0pt] (3.35, 0.49) -- (3.35, 0.03);
+  \node[right=3pt, font=\footnotesize] at (3.35, 0.26) {$\sigma_3$};
+\end{tikzpicture}
+\end{document}
