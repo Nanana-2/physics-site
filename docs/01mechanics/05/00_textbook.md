@@ -28,8 +28,6 @@ $$
 
 単振り子のように復元力に $\sin\theta$ が入る非線形な系でも，振れ角 $\theta$ が小さければ $\sin\theta \simeq \theta$ と近似できます。このとき運動方程式は $\ddot{\theta} + \dfrac{g}{\ell}\theta = 0$ になり，角振動数 $\omega_0 = \sqrt{\dfrac{g}{\ell}}$ の単振動として扱うことができます。
 
-単振動と単振り子の微小振動の計算は，下の問題で確かめることができます。
-
 <div class="textbook-problems" markdown>
 - [単振動の基本](05_010.md)
 - [単振り子の微小振動](05_020.md)
@@ -60,13 +58,19 @@ $x(t) = e^{\lambda t}$ を代入すると，特性方程式 $\lambda^2 + 2\gamma
 - $\gamma_0 = \omega_0$ の**臨界減衰**：重解になり，$(C_1 + C_2 t)e^{-\gamma_0 t}$ と振動せずに最も速くつり合いの位置へ近づきます。
 - $\gamma_0 > \omega_0$ の**過減衰**：2つの負の実解をもち，抵抗が強いためかえってゆっくりつり合いの位置へ近づきます。
 
-また力学的エネルギー $E = \dfrac{1}{2}m\dot{x}^2 + \dfrac{1}{2}kx^2$ の時間微分をとって運動方程式を使うと，抵抗力の仕事率だけエネルギーが減る関係が現れます。
+力学的エネルギー $E = \dfrac{1}{2}m\dot{x}^2 + \dfrac{1}{2}kx^2$ の時間微分をとって運動方程式を使うと，抵抗力の仕事率だけエネルギーが減る関係が現れます。
 
 $$
 \frac{dE}{dt} = \dot{x}(m\ddot{x} + kx) = -\gamma\dot{x}^2 \le 0
 $$
 
-減衰が非常に弱い $\gamma_0 \ll \omega_0$ の場合，1周期で平均すると力学的エネルギーは $e^{-2\gamma_0 t}$ に比例して減衰します。
+減衰が非常に弱い $\gamma_0 \ll \omega_0$ の場合，1周期のあいだは振幅 $A(t) = A_0 e^{-\gamma_0 t}$ がほぼ一定とみなせます。このとき1周期平均では運動エネルギーと位置エネルギーがともに $\dfrac{1}{2}E$ になるため，$\langle\dot{x}^2\rangle \simeq \dfrac{\langle E\rangle}{m}$ となり，次の微分方程式が得られます。
+
+$$
+\frac{d\langle E\rangle}{dt} \simeq -\frac{\gamma}{m}\langle E\rangle = -2\gamma_0\langle E\rangle
+$$
+
+したがって1周期平均のエネルギーは $\langle E(t)\rangle \simeq E_0 e^{-2\gamma_0 t}$ と減衰します。振幅が $e^{-\gamma_0 t}$ で減るため，その2乗に比例するエネルギーは2倍の速さで減るという結果と一致します。
 
 <div class="tb-box" data-title="単振動と減衰振動" markdown>
 $$
@@ -78,8 +82,6 @@ $$
 
 $\gamma_0 = 0$ のとき，固有角振動数 $\omega_0 = \sqrt{\dfrac{k}{m}}$ の単振動になります。
 </div>
-
-3通りの減衰振動の解とエネルギー減衰の詳しい計算は，下の問題で確かめることができます。
 
 <div class="textbook-problems" markdown>
 - [減衰振動の分類](05_040.md)
@@ -96,7 +98,19 @@ $$
 \ddot{x} + 2\gamma_0\dot{x} + \omega_0^2 x = f_0\cos\omega t
 $$
 
-右辺を $f_0 e^{i\omega t}$ に置き換えた複素解 $z(t) = \bar{A}e^{i\omega t}$ を代入し，その実部 $x(t) = A\cos(\omega t - \phi)$ をとると計算の見通しがよくなります。振幅 $A(\omega)$ と外力に対する位相の遅れ $\phi$ は次のように求まります。
+右辺を $f_0 e^{i\omega t}$ に置き換えた方程式に複素解 $z(t) = \bar{A}e^{i\omega t}$ を代入すると，微分が $i\omega$ の掛け算に変わります。
+
+$$
+(-\omega^2 + 2i\gamma_0\omega + \omega_0^2)\bar{A} = f_0
+$$
+
+これより複素振幅 $\bar{A}$ が次のように求まります。
+
+$$
+\bar{A} = \frac{f_0}{(\omega_0^2 - \omega^2) + 2i\gamma_0\omega}
+$$
+
+$\bar{A} = A e^{-i\phi}$ と極形式で表して実部 $x(t) = A\cos(\omega t - \phi)$ をとると，振幅 $A(\omega) = |\bar{A}|$ と外力に対する位相の遅れ $\phi$ が次の形に整理されます。
 
 $$
 \begin{aligned}
@@ -113,7 +127,7 @@ $$
 
 振幅のピークが起きる現象を**共鳴**といいます。共鳴の鋭さを表す無次元量が**品質係数** $Q = \dfrac{\omega_0}{2\gamma_0}$ です。
 
-減衰が小さいほど $Q$ は大きくなり，共鳴の山が鋭くなります。同時に1周期あたりに失われるエネルギーの割合も $\dfrac{2\pi}{Q}$ と小さくなります。
+減衰が弱い $\gamma_0 \ll \omega_0$ のとき，自由な減衰振動の1周期 $T \simeq \dfrac{2\pi}{\omega_0}$ あたりに失われるエネルギーの割合は $\dfrac{\Delta E}{E} \simeq 2\gamma_0 T = \dfrac{2\pi}{Q}$ となります。つまり $Q$ が大きい振動子ほどエネルギーが逃げにくく，共鳴の山も鋭く立ち上がります。
 
 <div class="tb-box" data-title="強制振動の定常振幅と $Q$ 値" markdown>
 $$
@@ -125,8 +139,6 @@ $$
 
 減衰が弱いほど $Q$ が大きくなり，共鳴のピークが鋭く立ち上がります。
 </div>
-
-複素振幅を使った定常解の導出や共鳴角振動数，$Q$ 値とエネルギー損失の計算は，下の問題で確かめることができます。
 
 <div class="textbook-problems" markdown>
 - [強制振動と共鳴](05_060.md)
