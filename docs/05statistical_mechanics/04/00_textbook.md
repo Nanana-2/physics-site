@@ -4,9 +4,9 @@ type: textbook
 
 # グランドカノニカル分布の基本事項
 
-第3章のカノニカル分布では，粒子数 $N$ が固定されていました。しかし気体の吸着や化学平衡，さらに後半で学ぶフェルミ気体やボース気体では，粒子数そのものが外部環境とやり取りされて変化します。
+第3章のカノニカル分布では，エネルギー一定の縛りを外したことで計算が大きく簡単になりました。しかし粒子数 $N$ はまだ固定されているため，気体が固体表面に吸着する現象や化学反応，さらに後半で学ぶフェルミ気体やボース気体のように $N$ が変わる場面では扱いにくくなります。
 
-この章では，エネルギーと粒子の両方をやり取りする開いた系を扱う**グランドカノニカル分布**を導きます。粒子数の縛りまで外すことで，理想気体や量子統計の計算が大きく簡単になることを見ます。
+特に量子気体では，全粒子数が $\displaystyle\sum_k n_k = N$ になるように各準位の粒子数を足し上げる制限が残ってしまいます。この粒子数一定の縛りまで外し，エネルギーと粒子の両方を外部環境とやり取りする統計集団が**グランドカノニカル分布**，あるいは大正準集団です。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -17,35 +17,41 @@ type: textbook
 </ul>
 </section>
 
-## 粒子数の揺らぎと大分配関数
+## 粒子数の交換と大分配関数
 
-全エネルギー $E_{\mathrm{tot}}$，全粒子数 $N_{\mathrm{tot}}$ の孤立系を，体積 $V$ の小さな系と巨大な外部環境 B に分けます。小さな系が粒子数 $N$，エネルギー $E_r$ の微視的状態 $r$ にあるとき，外部環境には $E_{\mathrm{tot}} - E_r$ と $N_{\mathrm{tot}} - N$ が残ります。
+全エネルギー $E_{\mathrm{tot}}$，全粒子数 $N_{\mathrm{tot}}$ の孤立系を，注目する体積 $V$ の小さな系と，温度 $T$ の巨大な外部環境 B に分けます。小さな系は外部環境とエネルギーだけでなく粒子も自由に出入りさせます。
 
-第2章と同じように外部環境のエントロピー $S_{\mathrm{B}}$ を1次まで展開します。熱力学の関係 $\left(\dfrac{\partial S_{\mathrm{B}}}{\partial E_{\mathrm{B}}}\right)_{V, N_{\mathrm{B}}} = \dfrac{1}{T}$ と $\left(\dfrac{\partial S_{\mathrm{B}}}{\partial N_{\mathrm{B}}}\right)_{E_{\mathrm{B}}, V} = -\dfrac{\mu}{T}$ を用いると，次の式が得られます。
+熱平衡では温度 $T$ がエネルギーの出入りを決めるのと同じように，**化学ポテンシャル** $\mu$ が粒子の出入りを決めます。粒子を1個付け加えたときのエネルギー的なコストにあたる量であり，2つの系が粒子を交換して平衡に達すると $\mu$ が等しくなります。
+
+小さな系が粒子数 $N$，エネルギー $E_r$ の微視的状態 $r$ にあるとき，外部環境にはエネルギー $E_{\mathrm{tot}} - E_r$ と粒子数 $N_{\mathrm{tot}} - N$ が残ります。第2章と同じように外部環境のエントロピー $S_{\mathrm{B}}$ を1次まで展開します。
+
+熱力学の微分関係 $\left(\dfrac{\partial S_{\mathrm{B}}}{\partial E_{\mathrm{B}}}\right)_{V, N_{\mathrm{B}}} = \dfrac{1}{T}$ と $\left(\dfrac{\partial S_{\mathrm{B}}}{\partial N_{\mathrm{B}}}\right)_{E_{\mathrm{B}}, V} = -\dfrac{\mu}{T}$ を用いると，次の式が得られます。
 
 $$
 S_{\mathrm{B}}(E_{\mathrm{tot}} - E_r, N_{\mathrm{tot}} - N) \simeq S_{\mathrm{B}}(E_{\mathrm{tot}}, N_{\mathrm{tot}}) - \frac{E_r - \mu N}{T}
 $$
 
-ここで $\mu$ は**化学ポテンシャル**です。確率 $P_{r, N} \propto \exp(S_{\mathrm{B}}/k_{\mathrm{B}})$ を規格化すると，グランドカノニカル分布の確率と**大分配関数** $\Xi$ が定まります。
+確率 $P_{r, N} \propto \exp\left(\dfrac{S_{\mathrm{B}}}{k_{\mathrm{B}}}\right)$ を全状態と全粒子数 $N = 0, 1, 2, \dots$ にわたって規格化すると，グランドカノニカル分布の確率と**大分配関数** $\Xi$ が定まります。
 
 $$
 P_{r, N} = \frac{e^{-\beta(E_{r, N} - \mu N)}}{\Xi}
 $$
 
 $$
-\Xi(\beta, V, \mu) = \sum_{N=0}^{\infty} \sum_r e^{-\beta(E_{r, N} - \mu N)} = \sum_{N=0}^{\infty} e^{\beta\mu N} Z(N)
+\Xi(T, V, \mu) = \sum_{N=0}^{\infty} \sum_r e^{-\beta(E_{r, N} - \mu N)} = \sum_{N=0}^{\infty} e^{\beta\mu N} Z(N)
 $$
 
-ここで $Z(N)$ は粒子数 $N$ を固定したときのカノニカル分配関数です。$z = e^{\beta\mu}$ を**フガシティ**といい，$\Xi = \displaystyle\sum_{N=0}^{\infty} z^N Z(N)$ のように書くこともあります。
+ここで $Z(N)$ は粒子数を $N$ に固定したカノニカル分配関数です。$z = e^{\beta\mu}$ を**フガシティ**といい，$\Xi = \displaystyle\sum_{N=0}^{\infty} z^N Z(N)$ のように書くこともあります。
 
 <div class="tb-box" data-title="グランドカノニカル分布と大分配関数" markdown>
 $$
 \begin{aligned}
 P_{r, N} &= \frac{e^{-\beta(E_{r, N} - \mu N)}}{\Xi} \\
-\Xi(\beta, V, \mu) &= \sum_{N=0}^{\infty} e^{\beta\mu N} Z(N)
+\Xi(T, V, \mu) &= \sum_{N=0}^{\infty} e^{\beta\mu N} Z(N)
 \end{aligned}
 $$
+
+外部環境との粒子交換を許すことで，粒子数 $N$ を $0$ から $\infty$ まで独立に足し上げることができます。
 </div>
 
 <div class="textbook-problems" markdown>
@@ -55,24 +61,26 @@ $$
 
 ## グランドポテンシャルと粒子数揺らぎ
 
-大分配関数 $\Xi$ を熱力学と結ぶ関数が**グランドポテンシャル** $\Omega(T, V, \mu)$ です。状態数の記号と同じ文字を使いますが，変数が $(T, V, \mu)$ になっている点で見分けます。
+カノニカル分布で $F = -k_{\mathrm{B}}T\ln Z$ が熱力学とつながったのと同じく，グランドカノニカル分布では次の**グランドポテンシャル** $\Omega(T, V, \mu)$ が熱力学への橋渡しになります。状態数の記号と同じ文字を使いますが，変数が $(T, V, \mu)$ になっている点で見分けます。
 
 $$
 \Omega(T, V, \mu) = -k_{\mathrm{B}}T\ln\Xi
 $$
 
-熱力学の全微分 $d\Omega = -S\,dT - p\,dV - N\,d\mu$ から，エントロピー，圧力，平均粒子数を偏微分で求めることができます。また $\Omega$ が体積 $V$ に比例する示量性から，$\Omega = -pV$ すなわち $pV = k_{\mathrm{B}}T\ln\Xi$ が成り立ちます。
+熱力学での全微分は $d\Omega = -S\,dT - p\,dV - N\,d\mu$ です。またエネルギーや粒子数と同じように $\Omega$ も体積 $V$ に比例する示量的な量であるため，一様な系では $\Omega = -pV$ すなわち圧力と直接結びつく式 $pV = k_{\mathrm{B}}T\ln\Xi$ が成り立ちます。
 
-平均粒子数 $\langle N \rangle$ と粒子数の分散 $\langle(\Delta N)^2\rangle$ は，$\ln\Xi$ を $\mu$ で順に微分して求めます。
+実際の問題でよく使う平均粒子数 $\langle N \rangle$ は，$\ln\Xi$ を $\mu$ で1回微分して取り出します。さらにもう1回微分すると，粒子数の分散 $\langle(\Delta N)^2\rangle$ が現れます。
 
 $$
 \begin{aligned}
-\langle N \rangle &= \frac{1}{\beta}\frac{\partial\ln\Xi}{\partial\mu} \\
+\langle N \rangle &= \frac{1}{\beta}\frac{\partial\ln\Xi}{\partial\mu} = -\left(\frac{\partial\Omega}{\partial\mu}\right)_{T, V} \\
 \langle(\Delta N)^2\rangle &= \frac{1}{\beta^2}\frac{\partial^2\ln\Xi}{\partial\mu^2} = \frac{1}{\beta}\left(\frac{\partial\langle N\rangle}{\partial\mu}\right)_{T, V}
 \end{aligned}
 $$
 
-ふつうの系では $\langle(\Delta N)^2\rangle$ も $\langle N\rangle$ に比例するため，相対揺らぎは $\dfrac{1}{\sqrt{\langle N\rangle}}$ で小さくなります。そのため巨視的な系では，カノニカル分布とグランドカノニカル分布は同じ結果を与えます。
+ふつうの系では分散 $\langle(\Delta N)^2\rangle$ も平均粒子数 $\langle N\rangle$ に比例するため，相対揺らぎ $\dfrac{\sqrt{\langle(\Delta N)^2\rangle}}{\langle N\rangle}$ は $\dfrac{1}{\sqrt{\langle N\rangle}}$ で小さくなります。つまり粒子数を揺らしても，巨視的な系ではカノニカル分布やミクロカノニカル分布と同じ熱力学量が得られます。
+
+化学ポテンシャル $\mu$ の値そのものは，最後に $\langle N\rangle = N$ という条件を解くことで決まります。
 
 <div class="tb-box" data-title="グランドポテンシャルと粒子数" markdown>
 $$
@@ -88,27 +96,27 @@ $$
 - [グランドポテンシャルと状態方程式](04_050.md)
 </div>
 
-## 独立系における大分配関数の強み
+## 独立系での計算とラングミュア等温式
 
-大分配関数は，粒子数 $N$ についての和を最後までまとめて計算できるときに特に威力を発揮します。代表的な2つの例を見ます。
+粒子数 $N$ を $0$ から $\infty$ まで足し上げることで計算がいかに楽になるかを，2つの代表的な例で見ます。
 
-1つ目は古典理想気体です。熱的ド・ブロイ波長を $\lambda = \dfrac{h}{\sqrt{2\pi m k_{\mathrm{B}}T}}$ とすると，1粒子分配関数は $Z_1 = \dfrac{V}{\lambda^3}$ であり，$N$ 粒子では不可区別性の因子から $Z(N) = \dfrac{Z_1^N}{N!}$ です。これを大分配関数の定義に代入すると，指数関数のマクローリン展開そのものになります。
+1つ目は古典理想気体です。熱的ド・ブロイ波長を $\lambda = \dfrac{h}{\sqrt{2\pi m k_{\mathrm{B}}T}}$ とすると，1粒子分配関数は $Z_1 = \dfrac{V}{\lambda^3}$ であり，不可区別性の因子を含めると $Z(N) = \dfrac{Z_1^N}{N!}$ です。これを $\Xi$ の定義に代入すると，$N$ についての和がちょうど指数関数のマクローリン展開になります。
 
 $$
 \Xi = \sum_{N=0}^{\infty} \frac{\left(e^{\beta\mu}Z_1\right)^N}{N!} = \exp\left(e^{\beta\mu}\frac{V}{\lambda^3}\right)
 $$
 
-したがって $\ln\Xi = e^{\beta\mu}\dfrac{V}{\lambda^3}$ がそのまま得られます。$\langle N\rangle = \dfrac{1}{\beta}\dfrac{\partial\ln\Xi}{\partial\mu} = \ln\Xi$ となり，$pV = k_{\mathrm{B}}T\ln\Xi$ から状態方程式 $pV = \langle N\rangle k_{\mathrm{B}}T$ が導かれます。
+対数をとると $\ln\Xi = e^{\beta\mu}\dfrac{V}{\lambda^3}$ が得られます。これを $\mu$ で微分すると $\langle N\rangle = \ln\Xi$ になり，$pV = k_{\mathrm{B}}T\ln\Xi$ と比べるだけで理想気体の状態方程式 $pV = \langle N\rangle k_{\mathrm{B}}T$ が導かれます。
 
-2つ目は，固体表面の独立な $M$ 個の吸着サイトです。各サイトに最大1個の粒子が吸着でき，空ならエネルギー $0$，吸着時は $-\epsilon$ とします。
+2つ目は，固体表面にある独立な $M$ 個の吸着サイトです。各サイトには粒子が最大1個だけ入ることができ，空のときのエネルギーを $0$，吸着したときのエネルギーを $-\epsilon$ とします。
 
-1サイトの大分配関数は $\xi = 1 + e^{\beta(\mu + \epsilon)}$ であり，独立な $M$ サイト全体では $\Xi = \xi^M$ に分解します。1サイトあたりの平均占有数は次のように求まります。
+サイトどうしは独立なので，全体の大分配関数は1サイトの大分配関数 $\xi = 1 + e^{\beta(\mu + \epsilon)}$ の $M$ 乗 $\Xi = \xi^M$ に分解します。1サイトあたりの平均占有数は次のように求まります。
 
 $$
 \langle n \rangle = \frac{1}{\beta}\frac{\partial\ln\xi}{\partial\mu} = \frac{e^{\beta(\mu + \epsilon)}}{1 + e^{\beta(\mu + \epsilon)}} = \frac{1}{e^{-\beta(\mu + \epsilon)} + 1}
 $$
 
-気体の圧力 $p$ と $e^{\beta\mu} \propto p$ を結びつけると**ラングミュア等温式**になり，この分数形は第6章のフェルミ・ディラック分布にもそのまま現れます。
+気体の圧力 $p$ と $e^{\beta\mu} \propto p$ を結びつけると，圧力が高くなるほど表面が埋まって $1$ に近づく**ラングミュア等温式**が得られます。そして1状態に最大1個しか入れないときに現れたこの分数形は，第6章のフェルミ・ディラック分布にそのままもう一度現れます。
 
 <div class="textbook-problems" markdown>
 - [理想気体の大分配関数](04_040.md)
@@ -116,7 +124,7 @@ $$
 - [吸着模型とラングミュア等温式 (2)](04_070.md)
 </div>
 
-これで統計力学の3つの統計集団がすべてそろいました。続く第5章では，カノニカル分布を古典理想気体に用いて，マクスウェル速度分布やビリアル展開を整理します。
+これで統計力学の3つの統計集団がすべてそろいました。続く第5章では，カノニカル分布を古典理想気体へ使い，マクスウェル速度分布やビリアル展開を整理します。
 
 <section class="related" aria-label="発展・関連" markdown>
 <span class="related__label">発展</span>
