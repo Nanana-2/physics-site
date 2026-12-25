@@ -811,7 +811,8 @@ MATH_SUBJECTS = (
     ("12special_functions", "特殊関数・変分法", "bezier-curve", "ガンマ関数・直交多項式・ベッセル関数と変分法"),
     ("13probability_statistics", "確率・統計", "chart-column", "確率分布・極限定理・統計的推定と確率過程の入口"),
 )
-# トップの分野のタイルに載せる代表の問題の図（docs/assets/figures/ からのパス，-light.svg / -dark.svg を付ける前）
+# トップの分野のタイルに載せる代表の問題の図（docs/assets/figures/ からのパス，-home.svg を付ける前）。
+# 図を替えたら tools/figures/home_highlight.py の MARK も直して流し直す
 HOME_FIGS = {
     "01mechanics": "mechanics/05_020-p",
     "02electromagnetism": "electromagnetism/07_000-t2",
@@ -854,10 +855,11 @@ def _subject_tiles(subjects, counts, prefix: str = "", figs: bool = False) -> st
     out = ""
     for slug, name, _icon_name, desc in subjects:
         fig = HOME_FIGS.get(slug) if figs else None
+        # トップの分野の欄はどちらのモードでも暗い背景なので，暗い図の注目する線を黄色にした
+        # <図>-home.svg だけを載せる（作り方は tools/figures/home_highlight.py）
         thumb = (
             f'<span class="home-tile__fig">'
-            f'<img class="home-tile__img home-tile__img--light" src="{prefix}assets/figures/{fig}-light.svg" alt="" loading="lazy">'
-            f'<img class="home-tile__img home-tile__img--dark" src="{prefix}assets/figures/{fig}-dark.svg" alt="" loading="lazy"></span>'
+            f'<img class="home-tile__img" src="{prefix}assets/figures/{fig}-home.svg" alt="" loading="lazy"></span>'
         ) if fig else ""
         c = counts[slug]
         bar = "".join(
