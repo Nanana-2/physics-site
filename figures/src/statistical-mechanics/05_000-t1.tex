@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: v in [0, 4.5] mapped x
+  \draw[->] (0,0) -- (5.25,0) node[right, font=\scriptsize] {$v$};
+  \draw[->] (0,0) -- (0,2.75) node[above, font=\scriptsize] {$f(v)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Low T (a = 1.0): 4/sqrt(pi) * v^2 * exp(-v^2), scaled y by 2.5
+  \draw[line width=1.0pt, domain=0:4.2, samples=120]
+    plot (\x, {2.7*\x*\x*exp(-\x*\x)});
+
+  % High T (a = 0.45): 4/sqrt(pi) * a^(3/2) * v^2 * exp(-a*v^2)
+  % Peak scales as sqrt(a) ~ 0.67
+  \draw[line width=0.9pt, dashed, domain=0:4.75, samples=120]
+    plot (\x, {2.7*(0.45^1.5)*\x*\x*exp(-0.45*\x*\x)});
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (1.52,1.65) {low $T$};
+  \draw[line width=0.35pt] (1.50,1.62) -- (1.25,1.25);
+
+  \node[font=\scriptsize, anchor=west] at (2.85,1.02) {high $T$};
+  \draw[line width=0.35pt] (2.82,1.00) -- (2.48,0.68);
+\end{tikzpicture}
+\end{document}

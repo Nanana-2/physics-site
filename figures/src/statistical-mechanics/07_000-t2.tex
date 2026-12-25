@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.2,0) node[right, font=\scriptsize] {$\epsilon$};
+  \draw[->] (0,0) -- (0,2.65) node[above, font=\scriptsize] {$D(\epsilon)f(\epsilon)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Filled sea below eps_F - width (eps_F = 2.85)
+  \fill[black!12, domain=0:2.85, samples=80]
+    (0,0) -- plot (\x, {1.15*sqrt(\x)}) -- (2.85,0) -- cycle;
+
+  % Highlight thin thermally excited strip around eps_F
+  \fill[black!30, domain=2.45:3.25, samples=40]
+    (2.45,0) -- plot (\x, {1.15*sqrt(\x)/(exp((\x-2.85)/0.22)+1)}) -- (3.25,0) -- cycle;
+
+  % Full D(eps) curve (dashed above eps_F)
+  \draw[line width=0.7pt, dashed, domain=0:4.65, samples=120]
+    plot (\x, {1.15*sqrt(\x)});
+
+  % Occupied curve at finite low T
+  \draw[line width=1.0pt, domain=0:4.5, samples=140]
+    plot (\x, {1.15*sqrt(\x)/(exp((\x-2.85)/0.22)+1)});
+
+  % eps_F marker
+  \draw[densely dashed, line width=0.4pt] (2.85,0) -- (2.85,{1.15*sqrt(2.85)});
+  \node[below, font=\scriptsize] at (2.85,-0.04) {$\epsilon_F$};
+
+  % Width arrow ~ kBT
+  \draw[<->, line width=0.5pt] (2.45,2.18) -- (3.25,2.18);
+  \node[above, font=\scriptsize] at (2.85,2.20) {$\sim k_{\mathrm{B}}T$};
+
+  \node[font=\scriptsize, anchor=west] at (3.65,2.05) {$D(\epsilon)$};
+\end{tikzpicture}
+\end{document}

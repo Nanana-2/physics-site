@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: T/T_c in [0, 1.6] mapped to x = 2.8*t
+  \draw[->] (0,0) -- (5.15,0) node[right, font=\scriptsize] {$T/T_c$};
+  \draw[->] (0,0) -- (0,2.65) node[above, font=\scriptsize] {$N_0/N,\; N_{\mathrm{ex}}/N$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Horizontal line y = 1 (at 2.0 cm)
+  \draw[densely dashed, line width=0.35pt] (0,2.0) -- (4.65,2.0);
+  \node[left, font=\scriptsize] at (0,2.0) {$1$};
+
+  % Critical temp T_c marker at t=1 -> x = 2.8
+  \draw[densely dashed, line width=0.4pt] (2.8,0) -- (2.8,2.0);
+  \node[below, font=\scriptsize] at (2.8,-0.04) {$1$};
+
+  % N_0/N = 1 - t^(3/2) for t in [0,1], 0 for t >= 1 (solid)
+  \draw[line width=1.0pt, domain=0:1.0, samples=80]
+    plot ({2.8*\x}, {2.0*(1 - \x^1.5)});
+  \draw[line width=1.0pt] (2.8,0) -- (4.55,0);
+
+  % N_ex/N = t^(3/2) for t in [0,1], 1 for t >= 1 (dashed)
+  \draw[line width=0.9pt, dashed, domain=0:1.0, samples=80]
+    plot ({2.8*\x}, {2.0*(\x^1.5)});
+  \draw[line width=0.9pt, dashed] (2.8,2.0) -- (4.55,2.0);
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (1.08,1.76) {$N_0/N$};
+  \draw[line width=0.35pt] (1.04,1.72) -- (0.84,1.67);
+
+  \node[font=\scriptsize, anchor=east] at (0.98,0.88) {$N_{\mathrm{ex}}/N$};
+  \draw[line width=0.35pt] (1.00,0.82) -- (1.18,0.55);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Left panel: Bosons (n_k = 0, 1, 2, ...)
+  \node[font=\scriptsize] at (1.35,2.45) {Bosons ($n_k = 0,1,2,\dots$)};
+  \foreach \k/\y in {1/0.65, 2/1.30, 3/1.95} {
+    \draw[line width=0.95pt] (0.55,\y) -- (2.15,\y);
+    \node[left=2pt, font=\scriptsize] at (0.52,\y) {$\epsilon_\k$};
+  }
+  \fill (1.05,0.65) circle (3.2pt);
+  \fill (1.65,0.65) circle (3.2pt);
+  \fill (1.35,1.95) circle (3.2pt);
+  \node[font=\scriptsize] at (1.35,0.12) {$(n_1,n_2,n_3) = (2,0,1)$};
+
+  % Right panel: Fermions (n_k = 0, 1)
+  \begin{scope}[xshift=3.8cm]
+    \node[font=\scriptsize] at (1.35,2.45) {Fermions ($n_k = 0,1$)};
+    \foreach \k/\y in {1/0.65, 2/1.30, 3/1.95} {
+      \draw[line width=0.95pt] (0.55,\y) -- (2.15,\y);
+      \node[left=2pt, font=\scriptsize] at (0.52,\y) {$\epsilon_\k$};
+    }
+    \fill (1.35,0.65) circle (3.2pt);
+    \fill (1.35,1.30) circle (3.2pt);
+    \fill (1.35,1.95) circle (3.2pt);
+    \node[font=\scriptsize] at (1.35,0.12) {$(n_1,n_2,n_3) = (1,1,1)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

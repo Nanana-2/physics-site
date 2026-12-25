@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: t = T/T_D from 0 to 1.4 mapped to x = 3.2*t
+  \draw[->] (0,0) -- (5.15,0) node[right, font=\scriptsize] {$T/T_D$};
+  \draw[->] (0,0) -- (0,2.55) node[above, font=\scriptsize] {$C_V/(N k_{\mathrm{B}})$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Dulong-Petit classical limit = 3 (y = 1.95)
+  \draw[densely dotted, line width=0.75pt] (0,1.95) -- (4.65,1.95);
+  \node[left, font=\scriptsize] at (0,1.95) {$3$};
+  \node[font=\scriptsize, above left] at (4.60,1.98) {Dulong--Petit};
+
+  % Einstein model (omega_E = 0.78 omega_D -> u = 0.78/t): 3 * u^2 e^(-u)/(1-e^(-u))^2
+  \draw[line width=0.85pt, dashed, domain=0.08:1.42, samples=120]
+    plot ({3.2*\x}, {1.95*(0.78/\x)^2*exp(-0.78/\x)/((1-exp(-0.78/\x))^2)});
+
+  % Debye model smooth schematic matching T^3 at low T and 3 at high T:
+  % Padé/interpolation: 3 * (t^3) / (t^3 + c) with c = 1/((4*pi^4/5)) = 0.01283? Wait real Debye at t=0.1 is 0.2337, t=0.2 is 1.11? No: 12pi^4/5 = 233.78, /3 = 77.93
+  % Use accurate smooth approximation: C_V/3NkB = 1 - exp(-(3.2*t)^3) is not right; better exact-like:
+  % Real Debye C_V/(3NkB): t=0.05->0.0097, t=0.1->0.0758, t=0.2->0.369, t=0.3->0.608, t=0.5->0.825, t=0.8->0.927, t=1.0->0.952, t=1.4->0.975
+  \draw[line width=1.0pt] plot[smooth] coordinates {
+    (0.00, 0.00) (0.16, 0.019) (0.32, 0.148) (0.48, 0.422) (0.64, 0.720)
+    (0.96, 1.186) (1.28, 1.448) (1.60, 1.609) (2.24, 1.762) (2.88, 1.835)
+    (3.52, 1.874) (4.48, 1.903)
+  };
+
+  % X ticks
+  \draw (1.6,0) -- (1.6,-0.07) node[below, font=\scriptsize] {$0.5$};
+  \draw (3.2,0) -- (3.2,-0.07) node[below, font=\scriptsize] {$1.0$};
+
+  % Labels
+  \node[font=\scriptsize, align=center] at (0.52,1.48) {Debye\\[-1pt]($T^3$)};
+  \draw[line width=0.35pt] (0.55,1.20) -- (0.62,0.72);
+  \node[font=\scriptsize, anchor=west] at (1.50,0.68) {Einstein};
+  \draw[line width=0.35pt] (1.46,0.68) -- (0.76,0.82);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Simple 3D projection of positive octant of a sphere of radius R=2.0
+  % Axes: n_x (down-left), n_y (right), n_z (up)
+  \coordinate (O) at (0,0);
+  \coordinate (X) at (-1.55,-0.92);
+  \coordinate (Y) at (2.45,0);
+  \coordinate (Z) at (0,2.45);
+
+  \coordinate (Rx) at (-1.15,-0.68);
+  \coordinate (Ry) at (1.92,0);
+  \coordinate (Rz) at (0,1.92);
+
+  % Lightly shaded octant faces
+  \fill[black!10] (O) -- (Ry) arc[start angle=0, end angle=90, radius=1.92cm] -- cycle;
+
+  % Arcs on sphere surface
+  \draw[line width=0.9pt] (Ry) arc[start angle=0, end angle=90, radius=1.92cm];
+  \draw[line width=0.9pt] (Rz) to[bend right=25] (Rx);
+  \draw[line width=0.9pt] (Rx) to[bend right=25] (Ry);
+
+  % Dashed inner radius arrow
+  \draw[->, line width=0.7pt, densely dashed] (O) -- (1.05,1.25) node[midway, above left, font=\scriptsize] {$R$};
+
+  % Axes
+  \draw[->] (O) -- (X) node[below left, font=\scriptsize] {$n_x$};
+  \draw[->] (O) -- (Y) node[right, font=\scriptsize] {$n_y$};
+  \draw[->] (O) -- (Z) node[above, font=\scriptsize] {$n_z$};
+  \node[below right, font=\scriptsize] at (O) {$O$};
+
+  % Radius label at tick
+  \node[below, font=\scriptsize] at (Ry) {$R$};
+  \node[left, font=\scriptsize] at (Rz) {$R$};
+\end{tikzpicture}
+\end{document}

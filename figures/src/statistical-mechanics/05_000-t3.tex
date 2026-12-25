@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: z horizontal, n(z)/n0 vertical
+  \draw[->] (0,0) -- (5.15,0) node[right, font=\scriptsize] {$z$};
+  \draw[->] (0,0) -- (0,2.65) node[above, font=\scriptsize] {$n(z)/n_0$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+  \draw (0,2.1) -- (-0.08,2.1) node[left, font=\scriptsize] {$1$};
+
+  % Exponential decay: exp(-z / H) with H = 1.3 cm
+  \draw[line width=1.0pt, domain=0:4.6, samples=100]
+    plot (\x, {2.1*exp(-\x/1.3)});
+
+  % Scale height marker z = H -> y = 2.1/e = 0.773
+  \draw[densely dashed, line width=0.4pt] (1.3,0) -- (1.3,0.773);
+  \draw[densely dashed, line width=0.4pt] (0,0.773) -- (1.3,0.773);
+  \node[below, font=\scriptsize] at (1.3,-0.04) {$k_{\mathrm{B}}T/(mg)$};
+  \node[left, font=\scriptsize] at (-0.04,0.773) {$e^{-1}$};
+  \fill (1.3,0.773) circle (1.4pt);
+
+  % Label
+  \node[font=\scriptsize, anchor=west] at (2.15,1.45) {$e^{-mgz/(k_{\mathrm{B}}T)}$};
+  \draw[line width=0.35pt] (2.12,1.40) -- (1.58,0.68);
+\end{tikzpicture}
+\end{document}

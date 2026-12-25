@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: T/T_F from 0 to 1.2 (mapped to 0..4.5)
+  \draw[->] (0,0) -- (5.15,0) node[right, font=\scriptsize] {$T/T_F$};
+  \draw[->] (0,0) -- (0,2.65) node[above, font=\scriptsize] {$C_V/(N k_{\mathrm{B}})$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Classical line: 3/2 (y = 1.95)
+  \draw[densely dashed, line width=0.75pt] (0,1.95) -- (4.65,1.95);
+  \node[left, font=\scriptsize] at (-0.04,1.95) {$3/2$};
+  \node[font=\scriptsize, above left] at (4.6,1.98) {classical};
+
+  % Low-T linear Fermi curve: pi^2/2 * (T/T_F) -> slope is 4.935!
+  % Use scale T/T_F in [0, 0.4] mapped to x = 11.25 * (T/T_F)? Wait better keep horizontal axis clean: 0.1, 0.2, 0.3
+  % Then at t=0.25, C_V = 1.23 -> y = 1.23*(1.95/1.5) = 1.60
+  \draw (1.5,0) -- (1.5,-0.07) node[below, font=\scriptsize] {$0.1$};
+  \draw (3.0,0) -- (3.0,-0.07) node[below, font=\scriptsize] {$0.2$};
+  \draw (4.5,0) -- (4.5,-0.07) node[below, font=\scriptsize] {$0.3$};
+
+  % Linear slope line: x=1.5 -> t=0.1 -> C=0.493 -> y=0.642; x=3.0 -> y=1.283; x=4.5 -> y=1.925
+  \draw[line width=1.0pt] (0,0) -- (3.85,1.65);
+  \node[font=\scriptsize, anchor=west] at (2.25,0.72) {$\dfrac{\pi^2}{2}\dfrac{T}{T_F}$};
+  \draw[line width=0.35pt] (2.22,0.72) -- (1.78,0.76);
+\end{tikzpicture}
+\end{document}

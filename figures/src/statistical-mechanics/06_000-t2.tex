@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: x = beta(eps - mu) in [-2.0, 3.5] mapped cleanly
+  \draw[->] (-2.1,0) -- (3.85,0) node[right, font=\scriptsize] {$\beta(\epsilon - \mu)$};
+  \draw[->] (0,-0.15) -- (0,2.85) node[above, font=\scriptsize] {$\langle n(\epsilon)\rangle$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Horizontal line y = 1 (scale 1 unit = 0.95 cm)
+  \draw[densely dashed, line width=0.35pt] (-2.0,0.95) -- (3.5,0.95);
+  \node[left, font=\scriptsize, fill=white, inner sep=1pt] at (-0.05,0.95) {$1$};
+
+  % Fermi-Dirac: 1/(exp(x)+1)
+  \draw[line width=1.0pt, domain=-2.0:3.5, samples=120]
+    plot (\x, {0.95/(exp(\x)+1)});
+
+  % Maxwell-Boltzmann: exp(-x) (clip to y <= 2.55 -> x >= -0.99)
+  \draw[line width=0.85pt, densely dotted, domain=-0.95:3.5, samples=120]
+    plot (\x, {0.95*exp(-\x)});
+
+  % Bose-Einstein: 1/(exp(x)-1) (clip to y <= 2.55 -> x >= 0.317)
+  \draw[line width=0.95pt, dashed, domain=0.32:3.5, samples=120]
+    plot (\x, {0.95/(exp(\x)-1)});
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (0.88,2.15) {BE};
+  \draw[line width=0.35pt] (0.84,2.10) -- (0.49,1.51);
+
+  \node[font=\scriptsize, anchor=east] at (-1.20,1.90) {MB};
+  \draw[line width=0.35pt] (-1.16,1.90) -- (-0.69,1.89);
+
+  \node[font=\scriptsize, anchor=east] at (-1.20,0.48) {FD};
+  \draw[line width=0.35pt] (-1.16,0.52) -- (-0.75,0.64);
+\end{tikzpicture}
+\end{document}
