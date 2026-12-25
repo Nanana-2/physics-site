@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.4,0) node[right, font=\scriptsize] {$x = n/N$};
+  \draw[->] (0,0) -- (0,2.85) node[above, font=\scriptsize] {$P(n)/P_{\max}$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Ticks
+  \draw (2.5,0) -- (2.5,-0.08) node[below, font=\scriptsize] {$1/2$};
+  \draw (5.0,0) -- (5.0,-0.08) node[below, font=\scriptsize] {$1$};
+  \draw (0,2.3) -- (-0.08,2.3) node[left, font=\scriptsize] {$1$};
+
+  % Normalized Gaussian envelopes for binomial(N, p=1/2): exp(-2N(x-1/2)^2)
+  % N = 10: exp(-20*(x-0.5)^2)
+  \draw[line width=0.85pt, densely dotted, domain=0:1, samples=120]
+    plot ({5*\x}, {2.3*exp(-20*(\x-0.5)*(\x-0.5))});
+  % N = 40: exp(-80*(x-0.5)^2)
+  \draw[line width=0.85pt, dashed, domain=0.05:0.95, samples=120]
+    plot ({5*\x}, {2.3*exp(-80*(\x-0.5)*(\x-0.5))});
+  % N = 200: exp(-400*(x-0.5)^2)
+  \draw[line width=1.0pt, domain=0.25:0.75, samples=120]
+    plot ({5*\x}, {2.3*exp(-400*(\x-0.5)*(\x-0.5))});
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (3.75,0.65) {$N = 10$};
+  \draw[line width=0.35pt] (3.73,0.65) -- (3.45,0.65);
+
+  \node[font=\scriptsize, anchor=west] at (3.35,1.28) {$N = 40$};
+  \draw[line width=0.35pt] (3.33,1.28) -- (3.00,1.20);
+
+  \node[font=\scriptsize, anchor=west] at (3.02,1.98) {$N = 200$};
+  \draw[line width=0.35pt] (3.00,1.98) -- (2.68,1.95);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  % Subsystem 1
+  \fill[black!10] (0,0.4) rectangle (2.00,1.75);
+  \draw (0,0.4) rectangle (2.00,1.75);
+  \node[font=\scriptsize] at (1.00,1.32) {$\Omega_1$};
+  \node[font=\scriptsize] at (1.00,0.82) {$S_1 = k_{\mathrm{B}}\ln\Omega_1$};
+
+  % Plus / combine symbol
+  \node[font=\small] at (2.35,1.08) {$+$};
+
+  % Subsystem 2
+  \fill[black!10] (2.70,0.4) rectangle (4.70,1.75);
+  \draw (2.70,0.4) rectangle (4.70,1.75);
+  \node[font=\scriptsize] at (3.70,1.32) {$\Omega_2$};
+  \node[font=\scriptsize] at (3.70,0.82) {$S_2 = k_{\mathrm{B}}\ln\Omega_2$};
+
+  % Arrow to composite system
+  \draw[->, line width=0.85pt] (4.84,1.08) -- (5.36,1.08);
+
+  % Combined box
+  \draw[line width=0.9pt] (5.50,0.2) rectangle (7.45,1.95);
+  \node[font=\scriptsize] at (6.475,1.42) {$\Omega = \Omega_1 \Omega_2$};
+  \draw[line width=0.4pt, densely dashed] (5.72,1.08) -- (7.23,1.08);
+  \node[font=\scriptsize] at (6.475,0.72) {$S = S_1 + S_2$};
+\end{tikzpicture}
+\end{document}

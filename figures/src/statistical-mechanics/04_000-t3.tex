@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes: x = beta(mu + eps) from -5 to 5 mapped to [-2.5, 2.5]
+  \draw[->] (-2.75,0) -- (2.95,0) node[right, font=\scriptsize] {$\beta(\mu + \epsilon)$};
+  \draw[->] (0,-0.15) -- (0,2.55) node[above, font=\scriptsize] {$\langle n \rangle$};
+
+  % Asymptote y = 1 (at 1.9 cm)
+  \draw[densely dashed, line width=0.4pt] (-2.6,1.9) -- (2.6,1.9);
+  \node[above left, font=\scriptsize] at (0,1.9) {$1$};
+  \node[left, font=\scriptsize] at (0,0.95) {$1/2$};
+
+  % Fermi-like / Langmuir curve: 1 / (exp(-2*X) + 1) where X in [-2.5, 2.5] -> u = 2*X in [-5, 5]
+  \draw[line width=1.0pt, domain=-2.55:2.55, samples=140]
+    plot (\x, {1.9/(1 + exp(-2*\x))});
+
+  % Midpoint marker
+  \fill (0,0.95) circle (1.5pt);
+
+  % X ticks
+  \draw (-1.5,0) -- (-1.5,-0.07) node[below, font=\scriptsize] {$-3$};
+  \draw (1.5,0) -- (1.5,-0.07) node[below, font=\scriptsize] {$3$};
+  \node[below right, font=\scriptsize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

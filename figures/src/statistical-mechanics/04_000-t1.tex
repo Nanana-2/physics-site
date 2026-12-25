@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  % Outer insulated box (reservoir B)
+  \draw[line width=1.3pt] (0,0) rectangle (6.3,2.85);
+  \draw[line width=0.45pt] (0.12,0.12) rectangle (6.18,2.73);
+
+  % Reservoir labels
+  \node[font=\scriptsize] at (4.55,2.05) {Reservoir $\mathrm{B}$};
+  \node[font=\scriptsize] at (4.55,1.50) {$E_{\mathrm{tot}} - E_r,\; N_{\mathrm{tot}} - N$};
+  \node[font=\scriptsize] at (4.55,0.95) {$T,\; \mu$};
+
+  % Small open system inside
+  \fill[black!12] (0.45,0.68) rectangle (2.05,2.15);
+  \draw[line width=0.85pt, dotted] (0.45,0.68) rectangle (2.05,2.15);
+  \node[font=\scriptsize] at (1.25,1.65) {System};
+  \node[font=\scriptsize] at (1.25,1.15) {$r,\; E_r,\; N$};
+
+  % Exchange arrows for E and N
+  \draw[<->, line width=0.85pt] (1.92,1.68) -- (2.92,1.68);
+  \node[above, font=\scriptsize] at (2.44,1.70) {$E$};
+  \draw[<->, line width=0.85pt] (1.92,1.08) -- (2.92,1.08);
+  \node[above, font=\scriptsize] at (2.44,1.10) {$N$};
+
+  % Condition below
+  \node[below, font=\scriptsize] at (3.15,-0.08) {$E_r \ll E_{\mathrm{tot}},\quad N \ll N_{\mathrm{tot}}$};
+\end{tikzpicture}
+\end{document}

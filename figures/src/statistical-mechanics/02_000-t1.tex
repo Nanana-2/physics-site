@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  % Outer adiabatic wall (thick double frame)
+  \draw[line width=1.3pt] (0,0) rectangle (5.6,2.45);
+  \draw[line width=0.45pt] (0.12,0.12) rectangle (5.48,2.33);
+
+  % Dividing diathermal wall
+  \draw[line width=0.9pt, densely dashed] (2.8,0.12) -- (2.8,2.33);
+
+  % System 1 and System 2 labels
+  \node[font=\scriptsize] at (1.42,1.65) {System $1$};
+  \node[font=\scriptsize] at (1.42,1.18) {$E_1,\; \Omega_1(E_1)$};
+  \node[font=\scriptsize] at (1.42,0.72) {$T_1,\; \beta_1$};
+
+  \node[font=\scriptsize] at (4.18,1.65) {System $2$};
+  \node[font=\scriptsize] at (4.18,1.18) {$E_2,\; \Omega_2(E_2)$};
+  \node[font=\scriptsize] at (4.18,0.72) {$T_2,\; \beta_2$};
+
+  % Heat exchange arrow
+  \draw[->, line width=0.9pt] (3.25,1.88) -- (2.35,1.88);
+  \node[above, font=\scriptsize, fill=white, inner sep=1.2pt] at (2.80,1.96) {$dE_1 > 0$};
+
+  % Total energy caption
+  \node[below, font=\scriptsize] at (2.80,-0.08) {$E_1 + E_2 = E_{\mathrm{tot}} = \mathrm{const.}$};
+\end{tikzpicture}
+\end{document}

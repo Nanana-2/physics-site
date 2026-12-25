@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.2,0) node[right, font=\scriptsize] {$E$};
+  \draw[->] (0,0) -- (0,2.75) node[above, font=\scriptsize] {$e^{-\beta E}$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+  \draw (0,2.2) -- (-0.08,2.2) node[left, font=\scriptsize] {$1$};
+
+  % Low T (large beta): exp(-1.2*E)
+  \draw[line width=1.0pt, domain=0:4.6, samples=100]
+    plot (\x, {2.2*exp(-1.1*\x)});
+  % High T (small beta): exp(-0.35*E)
+  \draw[line width=0.9pt, dashed, domain=0:4.6, samples=100]
+    plot (\x, {2.2*exp(-0.35*\x)});
+
+  % Discrete energy markers
+  \foreach \e/\lbl in {0.8/E_1, 1.8/E_2, 3.0/E_3} {
+    \draw[densely dotted, line width=0.35pt] (\e,0) -- (\e,{2.2*exp(-0.35*\e)});
+    \draw (\e,0) -- (\e,-0.07) node[below, font=\scriptsize] {$\lbl$};
+  }
+
+  % Labels
+  \node[font=\scriptsize, anchor=west] at (2.8,1.35) {high $T$ (small $\beta$)};
+  \draw[line width=0.35pt] (2.78,1.32) -- (2.25,1.02);
+
+  \node[font=\scriptsize, anchor=west, fill=white, inner sep=1.2pt] at (1.58,0.42) {low $T$ (large $\beta$)};
+  \draw[line width=0.35pt] (1.55,0.40) -- (1.36,0.48);
+\end{tikzpicture}
+\end{document}
