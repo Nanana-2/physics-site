@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ground
+  \draw[line width=0.6pt] (-0.3,0) -- (5.3,0);
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Slope at angle alpha = 25 deg
+  \fill[black!10] (0,0) -- (4.8,0) -- (4.8,{4.8*tan(25)}) -- cycle;
+  \draw[line width=0.7pt] (0,0) -- (4.8,{4.8*tan(25)});
+
+  % Angle alpha
+  \draw[line width=0.5pt] (0.85,0) arc (0:25:0.85);
+  \node[font=\small] at (1.1,0.23) {$\alpha$};
+
+  % Axes x' (along slope) and y' (perp to slope)
+  \draw[->, line width=0.4pt] (0,0) -- (5.2,{5.2*tan(25)}) node[right] {$x'$};
+  \draw[->, line width=0.4pt] (0,0) -- (-1.1,{1.1/tan(25)}) node[above] {$y'$};
+
+  % Initial velocity v0 at angle beta above slope (25+33 = 58 deg)
+  \draw[->] (0,0) -- ({1.7*cos(58)},{1.7*sin(58)});
+  \node[above left=-2pt] at ({1.05*cos(58)},{1.05*sin(58)}) {$v_0$};
+
+  % Angle beta
+  \draw[line width=0.5pt] ({0.72*cos(25)},{0.72*sin(25)}) arc (25:58:0.72);
+  \node[font=\small] at ({0.96*cos(41)},{0.96*sin(41)}) {$\beta$};
+
+  % Trajectory in rotated frame: x' = 3.2 u - 0.5*0.9*u^2, y' = 2.0 u - 0.5*2.0*u^2 -> hits y'=0 at u=2.0, x'=4.6? wait: 3.2*2 - 0.45*4 = 4.6 -> in (x,y)
+  \draw[dashed, line width=0.65pt]
+    plot[domain=0:2.0, samples=50]
+    ({(3.0*\x - 0.45*\x*\x)*cos(25) - (1.9*\x - 0.95*\x*\x)*sin(25)},
+     {(3.0*\x - 0.45*\x*\x)*sin(25) + (1.9*\x - 0.95*\x*\x)*cos(25)});
+  \fill ({4.2*cos(25)},{4.2*sin(25)}) circle (1.8pt);
+
+  % Distance L along slope
+  \draw[<->, line width=0.4pt] ({0.22*sin(25)},{-0.22*cos(25)}) -- ({4.2*cos(25)+0.22*sin(25)},{4.2*sin(25)-0.22*cos(25)});
+  \node[below right=-2pt, font=\small] at ({2.3*cos(25)+0.22*sin(25)},{2.3*sin(25)-0.22*cos(25)}) {$L$};
+
+  % Gravity g
+  \draw[->] (4.6,3.2) -- (4.6,2.45);
+  \node[right] at (4.6,2.82) {$g$};
+\end{tikzpicture}
+\end{document}

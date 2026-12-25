@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes (t in [0, 10] scaled 0.45, x in [0, 12] scaled 0.22)
+  \draw[->, line width=0.4pt] (-0.4,0) -- (5.3,0) node[right] {$t\,[\mathrm{s}]$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.2) node[above] {$x\,[\mathrm{m}]$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Coordinates: (4.0, 12) -> (1.8, 2.64), (10, 3.0) -> (4.5, 0.66)
+  \draw (0,0) -- (1.8,2.64) -- (4.5,0.66);
+  \draw[dashed, line width=0.55pt] (0,0) -- (4.5,0.66);
+
+  % Guides
+  \draw[dashed, line width=0.4pt] (1.8,0) -- (1.8,2.64) -- (0,2.64);
+  \draw[dashed, line width=0.4pt] (4.5,0) -- (4.5,0.66) -- (0,0.66);
+
+  \fill (1.8,2.64) circle (1.6pt);
+  \fill (4.5,0.66) circle (1.6pt);
+
+  \node[below] at (1.8,0) {$4.0$};
+  \node[below] at (4.5,0) {$10$};
+  \node[left] at (0,2.64) {$12$};
+  \node[left] at (0,0.66) {$3.0$};
+  \node[above right, font=\small] at (2.8,1.75) {$\bar{v}=0.30\,\mathrm{m/s}$};
+  \draw[->, line width=0.45pt] (3.3,1.68) -- (3.0,0.48);
+\end{tikzpicture}
+\end{document}

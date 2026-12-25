@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (O) at (0,0);
+  \coordinate (V) at (-1.2,2.1);
+  \coordinate (R) at (0,2.1);
+
+  \draw[->, line width=0.4pt] (-1.8,0) -- (1.8,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.7) node[above] {$y$};
+  \node[below left=-1pt] at (O) {$O$};
+
+  % Boat velocity v (upstream at angle theta)
+  \draw[->] (O) -- (V);
+  \node[left] at (-0.65,1.05) {$v$};
+
+  % River flow u
+  \draw[->] (V) -- (R);
+  \node[above] at (-0.6,2.1) {$u$};
+
+  % Resultant velocity sqrt(v^2 - u^2)
+  \draw[->, line width=1.1pt] (O) -- (R);
+  \node[right] at (0.05,1.15) {$\sqrt{v^2-u^2}$};
+
+  % Angle theta
+  \draw[line width=0.5pt] (0,0.65) arc (90:119.7:0.65);
+  \node[font=\small] at (-0.25,0.88) {$\theta$};
+\end{tikzpicture}
+\end{document}

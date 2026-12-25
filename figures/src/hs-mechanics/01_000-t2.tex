@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.2,2.1);
+  \coordinate (B) at (4.8,1.0);
+
+  \fill (O) circle (1.6pt);
+  \node[below left=-1pt] at (O) {$O$};
+
+  % Velocity vectors v_A and v_B
+  \draw[->] (O) -- (A);
+  \node[above left=-1pt] at (1.1,1.1) {$\boldsymbol{v}_A$};
+
+  \draw[->] (O) -- (B);
+  \node[below right=-1pt] at (2.5,0.5) {$\boldsymbol{v}_B$};
+
+  % Relative velocity v_AB = v_B - v_A
+  \draw[->, line width=1.1pt] (A) -- (B);
+  \node[above right=-1pt] at (3.45,1.55) {$\boldsymbol{v}_{AB}=\boldsymbol{v}_B-\boldsymbol{v}_A$};
+\end{tikzpicture}
+\end{document}

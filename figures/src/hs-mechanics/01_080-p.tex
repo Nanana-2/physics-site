@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.7pt] (-1.0,0) -- (2.8,0);
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.3) node[above] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Ball A at O
+  \fill (0,0.08) circle (2.4pt);
+  \node[left=2pt] at (0,0.16) {$\mathrm{A}$};
+  \draw[->] (0,0.14) -- (0,1.15);
+  \node[right] at (0.04,0.75) {$v_0$};
+
+  % Ball B at height h
+  \fill (0,2.6) circle (2.4pt);
+  \node[left=2pt] at (0,2.6) {$\mathrm{B}$};
+  \draw[->, dashed, line width=0.65pt] (0,2.45) -- (0,1.85);
+
+  % Height h
+  \draw[dashed, line width=0.4pt] (0,2.6) -- (1.1,2.6);
+  \draw[<->, line width=0.4pt] (0.95,0) -- (0.95,2.6);
+  \node[right] at (0.95,1.3) {$h$};
+
+  % Gravity g
+  \draw[->] (2.2,2.4) -- (2.2,1.65);
+  \node[right] at (2.2,2.02) {$g$};
+\end{tikzpicture}
+\end{document}

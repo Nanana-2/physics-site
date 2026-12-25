@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.4,0) -- (5.8,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.2) node[above] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Parabolic trajectory y = x - x^2 / 4.8
+  \draw[dashed, line width=0.65pt]
+    plot[domain=0:4.8, samples=60] (\x, {\x - \x*\x/4.8});
+
+  % Initial velocity and its components
+  \draw[->, line width=1.0pt] (0,0) -- (1.7,1.7);
+  \node[above left=-2pt] at (1.0,1.05) {$\boldsymbol{v}_0$};
+
+  \draw[->, line width=0.75pt] (0,0) -- (1.7,0);
+  \node[below] at (0.95,0) {$v_0\cos\theta$};
+
+  \draw[->, line width=0.75pt] (0,0) -- (0,1.7);
+  \node[left] at (0,1.1) {$v_0\sin\theta$};
+
+  \draw[dashed, line width=0.4pt] (1.7,0) -- (1.7,1.7) -- (0,1.7);
+
+  % Angle theta
+  \draw[line width=0.5pt] (0.55,0) arc (0:45:0.55);
+  \node[font=\small] at (0.76,0.28) {$\theta$};
+
+  % Top point velocity
+  \fill (2.4,1.2) circle (1.6pt);
+  \draw[->, line width=0.9pt] (2.4,1.2) -- (3.5,1.2);
+  \node[above] at (3.0,1.22) {$v_x=v_0\cos\theta$};
+
+  % Gravity g
+  \draw[->] (5.1,2.2) -- (5.1,1.4);
+  \node[right] at (5.1,1.8) {$g$};
+\end{tikzpicture}
+\end{document}
