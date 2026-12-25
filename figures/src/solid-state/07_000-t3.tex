@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Textbook 07_000-t3: Band filling in (a) metal, (b) semiconductor, (c) insulator
+  \draw[axis] (-0.25,0.0) -- (-0.25,3.2) node[above, font=\small] {$E$};
+
+  % --- (a) Metal: partially filled band ---
+  \begin{scope}[shift={(0.20,0)}]
+    \fill[black!15] (0,0.2) rectangle (0.95,1.40);
+    \draw[line width=0.65pt] (0,0.2) rectangle (0.95,2.2);
+    \draw[dashed, line width=0.7pt] (-0.12,1.40) -- (1.07,1.40);
+    \node[right, font=\scriptsize] at (1.07,1.40) {$E_{\mathrm{F}}$};
+    \node[lbl] at (0.475,-0.25) {$\mathrm{(a)}$};
+  \end{scope}
+
+  % --- (b) Semiconductor: filled VB, narrow gap E_g, empty CB ---
+  \begin{scope}[shift={(2.45,0)}]
+    \fill[black!15] (0,0.2) rectangle (0.95,1.35);
+    \draw[line width=0.65pt] (0,0.2) rectangle (0.95,1.35);
+    \draw[line width=0.65pt] (0,1.85) rectangle (0.95,2.95);
+    \draw[dashed, line width=0.7pt] (-0.12,1.60) -- (1.07,1.60);
+    \draw[<->, line width=0.45pt] (-0.24,1.35) -- (-0.24,1.85);
+    \node[left, font=\scriptsize] at (-0.24,1.60) {$E_{\mathrm{g}}$};
+    \node[right, font=\scriptsize] at (1.07,1.60) {$E_{\mathrm{F}}$};
+    \node[lbl] at (0.475,-0.25) {$\mathrm{(b)}$};
+  \end{scope}
+
+  % --- (c) Insulator: filled VB, wide gap E_g, empty CB ---
+  \begin{scope}[shift={(4.80,0)}]
+    \fill[black!15] (0,0.2) rectangle (0.95,1.05);
+    \draw[line width=0.65pt] (0,0.2) rectangle (0.95,1.05);
+    \draw[line width=0.65pt] (0,2.25) rectangle (0.95,3.05);
+    \draw[dashed, line width=0.7pt] (-0.12,1.65) -- (1.07,1.65);
+    \draw[<->, line width=0.45pt] (-0.24,1.05) -- (-0.24,2.25);
+    \node[left, font=\scriptsize] at (-0.24,1.65) {$E_{\mathrm{g}}$};
+    \node[right, font=\scriptsize] at (1.07,1.65) {$E_{\mathrm{F}}$};
+    \node[lbl] at (0.475,-0.25) {$\mathrm{(c)}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

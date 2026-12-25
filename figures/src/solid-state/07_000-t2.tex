@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.0, line width=0.9pt]
+  % Textbook 07_000-t2: Band dispersion E(k) = -cos(ka) and effective mass sign (m*>0 vs m*<0)
+  \draw[->, line width=0.4pt] (-2.85,0) -- (2.95,0) node[right, font=\small] {$k$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.75) node[above, font=\small] {$E(k)$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Brillouin zone boundaries at k = +-pi/a (scale: pi/a = 2.2)
+  \def\kp{2.2}
+  \draw[dashed, line width=0.4pt, black!50] (-\kp,0) -- (-\kp,2.35);
+  \draw[dashed, line width=0.4pt, black!50] (\kp,0) -- (\kp,2.35);
+  \node[below, font=\footnotesize] at (-\kp,-0.04) {$-\pi/a$};
+  \node[below, font=\footnotesize] at (\kp,-0.04) {$\pi/a$};
+
+  % Dispersion curve: E(k) = 1.25 - 0.85 * cos(pi*x/kp)
+  \draw[line width=1.05pt, smooth, samples=90, domain=-\kp:\kp]
+    plot (\x, {1.25 - 0.85*cos(deg(pi*\x/\kp))});
+
+  % Curvature signs placed cleanly to avoid axes and curves
+  \draw[<->, line width=0.55pt, black!65] (-0.55,0.20) -- (0.55,0.20);
+  \node[right, font=\footnotesize] at (0.56,0.22) {$m^* > 0$};
+
+  % Empty state (hole) near top k = pi/a
+  \def\ke{1.58}
+  \fill[white] (\ke, {1.25 - 0.85*cos(deg(pi*\ke/\kp))}) circle (2.6pt);
+  \draw[line width=0.8pt] (\ke, {1.25 - 0.85*cos(deg(pi*\ke/\kp))}) circle (2.6pt);
+  \node[left, font=\footnotesize] at (1.38,1.98) {$m^* < 0$};
+  \node[below right=-1pt, font=\footnotesize] at (\ke,1.76) {$k_{\mathrm{e}}$};
+
+  % Inflection point markers (E'' = 0 at k = +-pi/2a)
+  \fill[black!55] (-1.1,1.25) circle (1.5pt);
+  \fill[black!55] (1.1,1.25) circle (1.5pt);
+\end{tikzpicture}
+\end{document}

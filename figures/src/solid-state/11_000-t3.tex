@@ -1,0 +1,52 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Textbook 11_000-t3: (a) DC SQUID loop with Phi and (b) I_max(Phi) = 2 I_c |cos(pi Phi / Phi_0)|
+  % --- (a) Superconducting loop with two junctions ---
+  \begin{scope}[shift={(0,0)}]
+    \draw[line width=0.9pt] (-0.95,0.95) rectangle (0.95,2.45);
+    \fill[black!12] (-1.05,1.56) rectangle (-0.85,1.84);
+    \fill[black!12] (0.85,1.56) rectangle (1.05,1.84);
+    % Junction crosses
+    \draw[line width=0.8pt] (-1.08,1.58) -- (-0.82,1.82);
+    \draw[line width=0.8pt] (-1.08,1.82) -- (-0.82,1.58);
+    \draw[line width=0.8pt] (0.82,1.58) -- (1.08,1.82);
+    \draw[line width=0.8pt] (0.82,1.82) -- (1.08,1.58);
+    % Leads top and bottom
+    \draw[line width=0.9pt] (0,2.45) -- (0,2.95);
+    \draw[line width=0.9pt] (0,0.95) -- (0,0.45);
+    \draw[-{Stealth[length=4pt]}, line width=0.65pt] (0.22,2.95) -- (0.22,2.52);
+    \node[right, lbl] at (0.24,2.75) {$I$};
+    % Flux Phi through loop
+    \draw (0,1.70) circle (4.5pt);
+    \fill (0,1.70) circle (1.3pt);
+    \node[right, lbl] at (0.16,1.70) {$\Phi$};
+    \node[lbl] at (0,-0.15) {$\mathrm{(a)}$};
+  \end{scope}
+
+  % --- (b) Interference pattern I_max(Phi) piecewise per half-period for sharp cusps ---
+  \begin{scope}[shift={(2.15,0.55)}]
+    \draw[axis] (-0.1,0) -- (3.4,0) node[right, font=\small] {$\Phi$};
+    \draw[axis] (0,-0.1) -- (0,2.35) node[above, font=\small] {$I_{\max}$};
+    \node[below left=-1pt, lbl] at (0,0) {$O$};
+    \node[left, lbl] at (-0.04,1.85) {$2I_{\mathrm{c}}$};
+
+    % Period Phi_0 = 1.30: cusps at 0.65, 1.95
+    \draw[line width=0.95pt, smooth, samples=40, domain=0:0.65]
+      plot (\x, {1.85*cos(deg(pi*\x/1.30))});
+    \draw[line width=0.95pt, smooth, samples=60, domain=0.65:1.95]
+      plot (\x, {-1.85*cos(deg(pi*\x/1.30))});
+    \draw[line width=0.95pt, smooth, samples=50, domain=1.95:2.95]
+      plot (\x, {1.85*cos(deg(pi*\x/1.30))});
+
+    \node[below, lbl] at (1.30,-0.04) {$\Phi_0$};
+    \node[below, lbl] at (2.60,-0.04) {$2\Phi_0$};
+    \node[lbl] at (1.6,-0.70) {$\mathrm{(b)}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
