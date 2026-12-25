@@ -2597,3 +2597,6 @@ html { scroll-behavior: smooth; }
   .md-typeset .home-pair > .home-sec, .home-motion .md-typeset .home-pair > .owner { margin: 0; max-width: none; }
   .md-typeset .home-pair .owner__card { flex-direction: column; }
 }
+/* 本文の最後とフッターの間：本文の枠の下の余白に背景の帯が透けて見えるので，余白をなくして暗い面をフッターまで続ける */
+.home-motion .md-content__inner { margin-bottom: 0; }
+.home-motion .md-content__inner > .home-fieldsdark:last-child { padding-bottom: 3.5rem; }
