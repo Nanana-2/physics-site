@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Four quasi-static processes from (V_0, P_0)
+  \draw[axis] (0,0) -- (5.1,0) node[right, font=\small] {$V$};
+  \draw[axis] (0,0) -- (0,3.4) node[above, font=\small] {$P$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Initial state (1.85, 2.2) -> P_0*V_0 = 4.07
+  \def\vzero{1.85}
+  \def\pzero{2.2}
+  \coordinate (S) at (\vzero, \pzero);
+
+  % Isochoric: vertical down
+  \draw[->, line width=0.9pt] (S) -- (\vzero, 0.55);
+  \node[left, lbl] at (\vzero-0.06, 0.85) {$V = \text{const.}$};
+
+  % Isobaric: horizontal right
+  \draw[->, line width=0.9pt] (S) -- (4.55, \pzero);
+  \node[above, lbl] at (3.40, \pzero+0.04) {$P = \text{const.}$};
+
+  % Isothermal: P = 4.07 / V from V=1.85 to 4.55
+  \draw[->, line width=0.9pt, smooth, samples=60, domain=\vzero:4.55]
+    plot (\x, {4.07/\x});
+  \node[above right, lbl] at (3.30, 1.24) {$PV = \text{const.}$};
+
+  % Adiabatic: P = 2.2 * (1.85/V)^(1.65) from V=1.85 to 4.10
+  \draw[->, dashed, line width=0.95pt, smooth, samples=60, domain=\vzero:4.10]
+    plot (\x, {2.2*(1.85/\x)^1.65});
+  \node[below, lbl] at (3.85, 0.50) {$PV^\gamma = \text{const.}$};
+
+  % Reference dashed drops
+  \draw[dotted, line width=0.45pt] (0, \pzero) -- (S);
+  \node[left, lbl] at (-0.04, \pzero) {$P_0$};
+  \node[below, lbl] at (\vzero, -0.04) {$V_0$};
+  \draw[dotted, line width=0.45pt] (\vzero, 0) -- (\vzero, 0.50);
+
+  \fill (S) circle (1.8pt);
+\end{tikzpicture}
+\end{document}

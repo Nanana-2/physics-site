@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, lbl/.style={font=\footnotesize}]
+  % Joule free expansion: (a) before opening valve, (b) after expansion
+  % --- (a) Before ---
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!15] (0,0) rectangle (2.1,1.3);
+    \draw[line width=0.95pt] (0,0) rectangle (4.2,1.3);
+    \draw[line width=0.8pt] (2.1,0) -- (2.1,1.3);
+    % Valve marker at center
+    \fill[white] (2.1,0.65) circle (3.5pt);
+    \draw[line width=0.7pt] (2.1,0.65) circle (3.5pt);
+    \draw[line width=0.7pt] (2.0,0.65) -- (2.2,0.65);
+
+    \node[lbl] at (1.05,0.65) {$V_1,\ T$};
+    \node[lbl] at (3.15,0.65) {$P = 0$};
+    \node[left, lbl] at (-0.1,0.65) {$\mathrm{(a)}$};
+  \end{scope}
+
+  % --- (b) After ---
+  \begin{scope}[shift={(0,-1.95)}]
+    \fill[black!8] (0,0) rectangle (4.2,1.3);
+    \draw[line width=0.95pt] (0,0) rectangle (4.2,1.3);
+    \draw[line width=0.8pt] (2.1,0) -- (2.1,0.42);
+    \draw[line width=0.8pt] (2.1,0.88) -- (2.1,1.3);
+    \draw[->, line width=0.65pt] (1.75,0.65) -- (2.45,0.65);
+
+    \node[lbl] at (1.05,0.65) {$V_2,\ T$};
+    \node[left, lbl] at (-0.1,0.65) {$\mathrm{(b)}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

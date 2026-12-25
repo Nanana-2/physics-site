@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Carnot cycle on P-V diagram: two isotherms and two adiabats
+  \draw[axis] (0,0) -- (5.0,0) node[right, font=\small] {$V$};
+  \draw[axis] (0,0) -- (0,3.4) node[above, font=\small] {$P$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Shaded work area enclosed by cycle
+  \fill[black!12]
+    plot[smooth, samples=35, domain=1.1:2.6] (\x, {3.0/\x})
+    -- plot[smooth, samples=25, domain=2.6:3.7] (\x, {1.154*(2.6/\x)^1.6})
+    -- plot[smooth, samples=35, domain=3.7:1.565] (\x, {2.427/\x})
+    -- plot[smooth, samples=25, domain=1.565:1.1] (\x, {2.727*(1.1/\x)^1.6}) -- cycle;
+
+  % Thin reference isotherms
+  \draw[dotted, line width=0.45pt, domain=0.95:4.3] plot (\x, {3.0/\x});
+  \draw[dotted, line width=0.45pt, domain=0.95:4.3] plot (\x, {2.427/\x});
+  \node[right, lbl] at (4.3, 0.72) {$T_{\mathrm{H}}$};
+  \node[right, lbl] at (4.3, 0.50) {$T_{\mathrm{C}}$};
+
+  % Cycle paths
+  \draw[line width=0.95pt, smooth, samples=40, domain=1.1:2.6] plot (\x, {3.0/\x});
+  \draw[line width=0.95pt, smooth, samples=30, domain=2.6:3.7] plot (\x, {1.154*(2.6/\x)^1.6});
+  \draw[line width=0.95pt, smooth, samples=40, domain=1.565:3.7] plot (\x, {2.427/\x});
+  \draw[line width=0.95pt, smooth, samples=30, domain=1.1:1.565] plot (\x, {2.727*(1.1/\x)^1.6});
+
+  % Midpoint direction arrows
+  \draw[->, line width=0.9pt] (1.80, {3.0/1.80}) -- (1.88, {3.0/1.88});
+  \draw[->, line width=0.9pt] (3.12, {1.154*(2.6/3.12)^1.6}) -- (3.20, {1.154*(2.6/3.20)^1.6});
+  \draw[->, line width=0.9pt] (2.60, {2.427/2.60}) -- (2.52, {2.427/2.52});
+  \draw[->, line width=0.9pt] (1.33, {2.727*(1.1/1.33)^1.6}) -- (1.27, {2.727*(1.1/1.27)^1.6});
+
+  % Heat arrows Q_H (into 1->2) and Q_C (out of 3->4)
+  \draw[->, line width=0.75pt] (2.15,2.30) -- (1.80,1.72);
+  \node[above right=-1pt, lbl] at (2.10,2.25) {$Q_{\mathrm{H}}$};
+  \draw[->, line width=0.75pt] (2.55,0.92) -- (2.32,0.48);
+  \node[below, lbl] at (2.32,0.46) {$Q_{\mathrm{C}}$};
+
+  \node[font=\scriptsize] at (1.95, 1.33) {$W$};
+
+  \fill (1.1,2.727) circle (1.6pt) node[above left=-1pt, lbl] {$1$};
+  \fill (2.6,1.154) circle (1.6pt) node[above right=-1pt, lbl] {$2$};
+  \fill (3.7,0.656) circle (1.6pt) node[below right=-1pt, lbl] {$3$};
+  \fill (1.565,1.551) circle (1.6pt) node[below left=-1pt, lbl] {$4$};
+\end{tikzpicture}
+\end{document}
