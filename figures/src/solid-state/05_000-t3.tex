@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, scale=1.0, line width=0.9pt]
+  % Textbook 05_000-t3: Qualitative phonon thermal conductivity kappa(T)
+  \draw[->, line width=0.4pt] (0,0) -- (5.2,0) node[right, font=\small] {$T$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.0) node[above, font=\small] {$\kappa(T)$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Smooth qualitative curve: peak at x = 1.46, y ~ 2.45
+  \draw[line width=1.05pt, smooth, samples=100, domain=0:4.75]
+    plot (\x, {4.8*(\x)^3 / (1.50 + (\x)^4)});
+
+  % Peak guide line at x = 1.46, y = 2.45
+  \draw[dashed, line width=0.4pt, black!55] (1.46,0) -- (1.46,2.45);
+  \node[below, font=\footnotesize] at (1.46,-0.04) {$T_{\max}$};
+
+  % Cleanly positioned asymptotic labels with zero overlap
+  \node[above, font=\footnotesize] at (0.45,1.82) {$\propto T^3$};
+  \draw[->, line width=0.45pt, black!70] (0.58,1.80) -- (0.88,1.35);
+  \node[below, font=\footnotesize] at (2.45,1.28) {$\propto e^{\Theta_{\mathrm{D}}/(2T)}$};
+  \node[below, font=\footnotesize] at (3.95,0.58) {$\propto T^{-1}$};
+\end{tikzpicture}
+\end{document}

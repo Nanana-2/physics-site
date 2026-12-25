@@ -33,29 +33,20 @@ type: textbook
 
 同じ仕組みを結晶全体について考え，最近接距離 $R$ の関数として全ポテンシャルエネルギー $U(R)$ を書きます。孤立した原子やイオンが無限に離れた状態 $U(\infty) = 0$ を基準として，結晶を組んだときにどれだけエネルギーが下がるかを表す量が**凝集エネルギー**です。
 
-安定な平衡の最近接距離 $R_0$ は，力の釣り合いを表す条件 $U^{\prime}(R_0) = 0$ と，谷の底であることを確かめる条件 $U^{\prime\prime}(R_0) > 0$ から決まります。さらにこの極小のまわりの曲がり方 $U^{\prime\prime}(R_0)$ は，結晶を押し縮めたときの硬さである**体積弾性率** $B$ を与えます。
+安定な平衡の最近接距離 $R_0$ は，力の釣り合いを表す条件 $U'(R_0) = 0$ と，谷の底であることを確かめる条件 $U''(R_0) > 0$ から決まります。さらにこの極小のまわりの曲がり方 $U''(R_0)$ は，結晶を押し縮めたときの硬さである**体積弾性率** $B$ を与えます。
 
-実際，絶対零度での圧力は $p = -\dfrac{\mathrm{d}U}{\mathrm{d}V}$ なので，体積弾性率 $B = -V\dfrac{\mathrm{d}p}{\mathrm{d}V}$ は体積 $V$ についての2階微分になります。体積が $V(R)$ と書けるとき，鎖法則を使って $R$ の微分へ書き直してみます。
-
-$$
-\begin{aligned}
-\frac{\mathrm{d}U}{\mathrm{d}V} &= \frac{1}{V^{\prime}(R)}\frac{\mathrm{d}U}{\mathrm{d}R} \\
-\frac{\mathrm{d}^2U}{\mathrm{d}V^2} &= \frac{1}{\left[V^{\prime}(R)\right]^2}\frac{\mathrm{d}^2U}{\mathrm{d}R^2} + \frac{\mathrm{d}U}{\mathrm{d}R}\cdot\frac{1}{V^{\prime}(R)}\frac{\mathrm{d}}{\mathrm{d}R}\left(\frac{1}{V^{\prime}(R)}\right)
-\end{aligned}
-$$
-
-平衡点 $R = R_0$ では $U^{\prime}(R_0) = 0$ となるため，右辺の第2項は消えてなくなります。その結果，体積弾性率は平衡での曲率 $U^{\prime\prime}(R_0)$ だけに比例する形になります。
+絶対零度での圧力は $p = -\dfrac{dU}{dV}$ なので，体積弾性率 $B = -V\dfrac{dp}{dV} = V\dfrac{d^2U}{dV^2}$ は体積 $V$ についての 2 階微分になります。体積が $V(R)$ と書けるとき，鎖法則で $R$ の微分へ直すと $U'(R_0) = 0$ のため 1 階微分の項は消え，体積弾性率は平衡での曲率 $U''(R_0)$ だけに比例する形になります。
 
 $$
-B = V_0\left.\frac{\mathrm{d}^2U}{\mathrm{d}V^2}\right|_{V_0} = \frac{V_0}{\left[V^{\prime}(R_0)\right]^2}\left.\frac{\mathrm{d}^2U}{\mathrm{d}R^2}\right|_{R_0}
+B = V_0\left.\frac{d^2U}{dV^2}\right|_{V_0} = \frac{V_0}{\left[V'(R_0)\right]^2}\left.\frac{d^2U}{dR^2}\right|_{R_0}
 $$
 
 <div class="tb-box" data-title="平衡距離と体積弾性率" markdown>
 $$
 \begin{aligned}
-\left.\frac{\mathrm{d}U}{\mathrm{d}R}\right|_{R_0} &= 0 \\
-\left.\frac{\mathrm{d}^2U}{\mathrm{d}R^2}\right|_{R_0} &> 0 \\
-B = -V\frac{\mathrm{d}p}{\mathrm{d}V} &= \frac{V_0}{\left[V^{\prime}(R_0)\right]^2}\left.\frac{\mathrm{d}^2U}{\mathrm{d}R^2}\right|_{R_0}
+\left.\frac{dU}{dR}\right|_{R_0} &= 0 \\
+\left.\frac{d^2U}{dR^2}\right|_{R_0} &> 0 \\
+B = -V\frac{dp}{dV} &= \frac{V_0}{\left[V'(R_0)\right]^2}\left.\frac{d^2U}{dR^2}\right|_{R_0}
 \end{aligned}
 $$
 </div>
@@ -83,7 +74,7 @@ $$
 
 $$
 \begin{aligned}
-U_{\mathrm{C}}/N &= \sum_{m=1}^{\infty} 2\cdot\frac{(-1)^m e^2}{4\pi\varepsilon_0\,mr} \\
+\frac{U_{\mathrm{C}}}{N} &= \sum_{m=1}^{\infty} 2\cdot\frac{(-1)^m e^2}{4\pi\varepsilon_0\,mr} \\
 &= -\frac{e^2}{4\pi\varepsilon_0 r}\cdot 2\sum_{m=1}^{\infty}\frac{(-1)^{m+1}}{m} = -\frac{2\ln 2\cdot e^2}{4\pi\varepsilon_0 r}
 \end{aligned}
 $$
@@ -95,16 +86,7 @@ $$
 ![1次元イオン鎖の距離の並びと2次元エヴジェン法の中性セル](../../assets/figures/solid-state/02_000-t4-dark.svg#only-dark)
 </figure>
 
-これに最近接間の短距離斥力 $C/r^n$ や指数関数 $\lambda e^{-R/\rho}$ を加えると，つり合いの条件 $U^{\prime}(R_0) = 0$ から斥力の係数 $\lambda e^{-R_0/\rho}$ を消すことができます。
-
-$$
-\begin{aligned}
-\left.\frac{\mathrm{d}U}{\mathrm{d}R}\right|_{R_0} &= N\left(-\frac{z\lambda}{\rho}e^{-R_0/\rho} + \frac{\alpha e^2}{4\pi\varepsilon_0 R_0^{\,2}}\right) = 0 \\
-z\lambda e^{-R_0/\rho} &= \frac{\rho\,\alpha e^2}{4\pi\varepsilon_0 R_0^{\,2}}
-\end{aligned}
-$$
-
-この関係を体積弾性率 $B$ の表式へ入れると，未知の定数 $\lambda$ が消えて $B$ が $R_0$ と斥力の到達距離 $\rho$ だけで書けます。そのため実測の $R_0$ と $B$ から，電子雲の反発の届く長さ $\rho$ を逆算できます。
+これに最近接間の短距離斥力 $\lambda e^{-R/\rho}$ を加えると，つり合いの条件 $U'(R_0) = 0$ から $z\lambda e^{-R_0/\rho} = \dfrac{\rho\,\alpha e^2}{4\pi\varepsilon_0 R_0^{\,2}}$ が得られ，未知の定数 $\lambda$ を消すことができます。この関係を体積弾性率 $B$ の表式へ入れると $B$ が $R_0$ と斥力の到達距離 $\rho$ だけで書けるため，実測の $R_0$ と $B$ から電子雲の反発の届く長さ $\rho$ を逆算できます。
 
 <aside class="rigor-note" data-summary="3次元のイオン結晶でマーデルング定数を求める際の注意" markdown>
 1次元の交代級数は収束しますが，3次元のクーロン和は足す順番によって値が変わり得る条件収束の級数です。実際の3次元結晶で $\alpha$ を計算するときは，上の図の下段のように辺上の電荷を $1/2$，角の電荷を $1/4$ として隣接セルと分け合い，電気的に中性を保つ殻ごとに和をまとめるエヴジェンの方法などを用います。
@@ -123,19 +105,16 @@ $$
 \phi(r) = 4\varepsilon\left[\left(\frac{\sigma}{r}\right)^{12} - \left(\frac{\sigma}{r}\right)^{6}\right]
 $$
 
-最近接距離 $R$ に対して $j$ 番目の原子までの距離を $p_j R$ と書くと，ここでも全原子の和を無次元の格子和 $A_n$ にまとめることができます。重複を避ける $1/2$ を掛けてつり合い $\mathrm{d}U/\mathrm{d}R = 0$ を解くと，平衡距離と凝集エネルギーが直接求まります。
+最近接距離 $R$ に対して $j$ 番目の原子までの距離を $p_j R$ と書くと，ここでも全原子の和を無次元の格子和 $A_n = \displaystyle\sum_j p_j^{\,-n}$ にまとめることができます。重複を避ける $1/2$ を掛けてつり合い $dU/dR = 0$ を解くと，平衡距離と凝集エネルギーが直接求まります。
 
 $$
 \begin{aligned}
-A_n &= \sum_j p_j^{\,-n} \\
 U(R) &= 2N\varepsilon\left[A_{12}\left(\frac{\sigma}{R}\right)^{12} - A_6\left(\frac{\sigma}{R}\right)^{6}\right] \\
 \left(\frac{\sigma}{R_0}\right)^6 &= \frac{A_6}{2A_{12}} \implies U_0 = -\frac{A_6^{\,2}}{2A_{12}}N\varepsilon
 \end{aligned}
 $$
 
 $r^{-12}$ や $r^{-6}$ はクーロン力より距離とともに急に小さくなるため，面心立方格子の第1近接と第2近接の配位数を数えるだけでも，凝集エネルギーのよい見積もりが得られます。
-
-イオン結晶のマーデルング定数と体積弾性率，およびファンデルワールス結晶の格子和は，次の3題で実際に計算して確かめます。
 
 <div class="textbook-problems" markdown>
 - [イオン結晶の凝集エネルギーとマーデルング定数](02_010.md)
@@ -147,24 +126,7 @@ $r^{-12}$ や $r^{-6}$ はクーロン力より距離とともに急に小さく
 
 ここまでは電子がそれぞれの原子やイオンにとどまる場合を見ました。では電子の波動関数そのものが隣の原子や結晶全体へ広がれるときは，どのようにしてエネルギーが下がるのでしょうか。
 
-まず2つの原子が電子を分け合う**共有結合**を，2つの陽子 A，B のまわりを1個の電子が動く水素分子イオンで確かめてみます。A，B の規格化された 1s 軌道を $\phi_{\mathrm{A}}, \phi_{\mathrm{B}}$ とし，線形結合 $\psi = c_{\mathrm{A}}\phi_{\mathrm{A}} + c_{\mathrm{B}}\phi_{\mathrm{B}}$ を試行関数にとります。
-
-重なり積分を $S$，もとの準位を $\varepsilon_0$，原子間の共鳴積分を $\gamma < 0$ とおくと，エネルギー期待値 $E$ は次の比になります。
-
-$$
-E = \frac{c_{\mathrm{A}}^2\varepsilon_0 + 2c_{\mathrm{A}}c_{\mathrm{B}}\gamma + c_{\mathrm{B}}^2\varepsilon_0}{c_{\mathrm{A}}^2 + 2c_{\mathrm{A}}c_{\mathrm{B}}S + c_{\mathrm{B}}^2}
-$$
-
-分母を払って係数 $c_{\mathrm{A}}, c_{\mathrm{B}}$ でそれぞれ偏微分し，極値の条件 $\dfrac{\partial E}{\partial c_{\mathrm{A}}} = \dfrac{\partial E}{\partial c_{\mathrm{B}}} = 0$ を課すと連立1次方程式が得られます。
-
-$$
-\begin{aligned}
-(\varepsilon_0 - E)c_{\mathrm{A}} + (\gamma - ES)c_{\mathrm{B}} &= 0 \\
-(\gamma - ES)c_{\mathrm{A}} + (\varepsilon_0 - E)c_{\mathrm{B}} &= 0
-\end{aligned}
-$$
-
-自明でない解が存在する条件から係数行列の行列式を $0$ とおくと，$(\varepsilon_0 - E)^2 - (\gamma - ES)^2 = 0$ となり，もとのエネルギー $\varepsilon_0$ が上下2つの準位に分かれます。
+まず2つの原子が電子を分け合う**共有結合**を，2つの陽子 A，B のまわりを1個の電子が動く水素分子イオンで考えてみます。A，B の規格化された 1s 軌道を $\phi_{\mathrm{A}}, \phi_{\mathrm{B}}$ とし，線形結合 $\psi = c_{\mathrm{A}}\phi_{\mathrm{A}} + c_{\mathrm{B}}\phi_{\mathrm{B}}$ を試行関数にとります。重なり積分を $S$，もとの準位を $\varepsilon_0$，原子間の共鳴積分を $\gamma < 0$ とおいてエネルギー期待値 $E$ に関する変分 $\dfrac{\partial E}{\partial c_{\mathrm{A}}} = \dfrac{\partial E}{\partial c_{\mathrm{B}}} = 0$ をとると，もとのエネルギー $\varepsilon_0$ は上下2つの準位に分かれます。
 
 <div class="tb-box" data-title="2原子の結合軌道と反結合軌道" markdown>
 $0 < S < 1$，$\gamma < 0$，$\varepsilon_0 S - \gamma > 0$ のもとで，エネルギーの低い**結合軌道**と高い**反結合軌道**は次の形になります。
@@ -223,14 +185,12 @@ $$
 
 運動エネルギーによる短距離の反発 $\propto 1/r_s^{\,2}$ と静電引力 $\propto -1/r_s$ が競合するため，$E_{\mathrm{tot}} = E_{\mathrm{K}} + E_{\mathrm{C}}$ は有限の半径 $r_s$ で極小をとります。これが自由電子描像から見た金属結合の安定化の仕組みです。
 
-共有結合の変分法による計算と，ウィグナー・ザイツ球のエネルギー見積もりは，次の2題で手を動かして確かめます。
-
 <div class="textbook-problems" markdown>
 - [共有結合と分子軌道](02_040.md)
 - [金属結合の自由電子描像](02_050.md)
 </div>
 
-こうして4種類の結合によって結晶が一定の格子間隔 $R_0$ で保たれることがわかりました。結晶が実際にどのような周期構造を組んでいるかは次の第3章の回折実験で確かめることができ，さらに平衡点 $R_0$ の谷の底で原子が微小に揺れる運動が第4章の格子振動とフォノンへつながっていきます。
+こうして4種類の結合によって結晶が一定の格子間隔 $R_0$ で保たれることがわかりました。結晶が実際にどのような周期構造を組んでいるかは次の第3章の回折実験で調べることができ，さらに平衡点 $R_0$ の谷の底で原子が微小に揺れる運動が第4章の格子振動とフォノンへつながっていきます。
 
 <section class="related" aria-label="発展・関連" markdown>
 <span class="related__label">発展</span>

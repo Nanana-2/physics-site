@@ -54,8 +54,6 @@ $$
 ![最密充填におけるくぼみと積層の違い](../../assets/figures/solid-state/01_000-t3-dark.svg#only-dark)
 </figure>
 
-基本単位胞の扱い，充填率と配位数の計算，および格子と基底の切り分けは次の3題で確かめます。
-
 <div class="textbook-problems" markdown>
 - [ブラベー格子と基本並進ベクトル](01_010.md)
 - [充填率と配位数](01_020.md)
@@ -81,8 +79,6 @@ $Q'$ と $P'$ はどちらも格子点なので，$\boldsymbol{a}'$ は格子並
 3次元の回転操作も，回転軸を $z$ 軸にとった直交座標の表現行列で書くと対角和は $1 + 2\cos\theta$ になります。一方，基本並進ベクトル $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ を基底とした表現行列 $M$ はすべての成分が整数であり，基底を取り換えても対角和は変わらないため $1 + 2\cos\theta \in \mathbb{Z}$ が成り立ちます。よって3次元でも $2\cos\theta$ は整数に限られ，可能な回転対称性は $n = 1, 2, 3, 4, 6$ の5通りだけになります。
 </aside>
 
-行列を用いた証明の詳細は次の問題で計算して確かめます。
-
 <div class="textbook-problems" markdown>
 - [結晶の回転対称性](01_060.md)
 </div>
@@ -97,15 +93,15 @@ $$
 
 周期的な関数を平面波でフーリエ展開すると，$f(\boldsymbol{r}) = \sum_{\boldsymbol{G}} f_{\boldsymbol{G}} e^{i\boldsymbol{G}\cdot\boldsymbol{r}}$ の形になります。この展開が任意の格子ベクトル $\boldsymbol{R}$ の平行移動に対して不変であるためには，すべての項で位相因子が $e^{i\boldsymbol{G}\cdot\boldsymbol{R}} = 1$ を満たす必要があります。
 
-$\boldsymbol{R} = n_1\boldsymbol{a}_1 + n_2\boldsymbol{a}_2 + n_3\boldsymbol{a}_3$ が任意の整数 $n_i$ を動くことから，これは $\boldsymbol{G}\cdot\boldsymbol{a}_i$ がそれぞれ $2\pi$ の整数倍になる条件と同じです。そこで次の直交関係を基準にして逆空間の基底 $\boldsymbol{b}_1, \boldsymbol{b}_2, \boldsymbol{b}_3$ を定めます。
+$\boldsymbol{R} = n_1\boldsymbol{a}_1 + n_2\boldsymbol{a}_2 + n_3\boldsymbol{a}_3$ が任意の整数 $n_i$ を動くことから，これは $\boldsymbol{G}\cdot\boldsymbol{a}_i$ がそれぞれ $2\pi$ の整数倍になる条件と同じです。そこで $i, j = 1, 2, 3$ に対して次の直交関係を基準にして逆空間の基底 $\boldsymbol{b}_1, \boldsymbol{b}_2, \boldsymbol{b}_3$ を定めます。
 
 $$
-\boldsymbol{a}_i \cdot \boldsymbol{b}_j = 2\pi \delta_{ij} \qquad (i, j = 1, 2, 3)
+\boldsymbol{a}_i \cdot \boldsymbol{b}_j = 2\pi \delta_{ij}
 $$
 
 これを用いると，フーリエ展開に許される波数ベクトル $\boldsymbol{G}$ は整数 $h, k, l$ によって $\boldsymbol{G} = h\boldsymbol{b}_1 + k\boldsymbol{b}_2 + l\boldsymbol{b}_3$ と表すことができます。このベクトル $\boldsymbol{G}$ が張る波数空間の格子を**逆格子**といい，$\boldsymbol{b}_1, \boldsymbol{b}_2, \boldsymbol{b}_3$ を逆格子の基本ベクトルといいます。
 
-$\boldsymbol{b}_1$ は $\boldsymbol{a}_2, \boldsymbol{a}_3$ の両方に直交して $\boldsymbol{a}_1\cdot\boldsymbol{b}_1 = 2\pi$ を満たすため，基本単位胞の体積 $V = \boldsymbol{a}_1\cdot(\boldsymbol{a}_2\times\boldsymbol{a}_3)$ を使って外積の形で具体的に構成できます。
+$\boldsymbol{b}_1$ は $\boldsymbol{a}_2, \boldsymbol{a}_3$ の両方に直交して $\boldsymbol{a}_1\cdot\boldsymbol{b}_1 = 2\pi$ を満たすため，基本単位胞の体積 $V = \boldsymbol{a}_1\cdot(\boldsymbol{a}_2\times\boldsymbol{a}_3)$ を使って外積の形で具体的に構成することができます。
 
 <div class="tb-box" data-title="逆格子の基本ベクトルと性質" markdown>
 基本並進ベクトル $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ と基本単位胞の体積 $V = \boldsymbol{a}_1\cdot(\boldsymbol{a}_2\times\boldsymbol{a}_3)$ に対し，逆格子の基本ベクトルは次の式で与えられます。
@@ -177,7 +173,7 @@ $$
 第1ブリルアンゾーンの境界では $|\boldsymbol{k}| = |\boldsymbol{k} - \boldsymbol{G}|$ が成り立ちます。
 </div>
 
-この数え上げは，第4章の格子振動の基準振動数や第6章の自由電子気体の状態数の根拠になります。さらに第7章で1つのエネルギーバンドに入る電子数が $2N$ 個になることも，この結果から導かれます。2次元三角格子のブリルアンゾーンの形と $\boldsymbol{k}$ 点の数え方は，次の問題で確かめます。
+この数え上げは，第4章の格子振動の基準振動数や第6章の自由電子気体の状態数の根拠になります。さらに第7章で1つのエネルギーバンドに入る電子数が $2N$ 個になることも，この結果から導かれます。
 
 <div class="textbook-problems" markdown>
 - [ブリルアンゾーン](01_050.md)

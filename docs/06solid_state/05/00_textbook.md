@@ -36,7 +36,7 @@ $$
 ![デバイ模型とアインシュタイン模型の格子比熱の比較](../../assets/figures/solid-state/05_000-t1-dark.svg#only-dark)
 </figure>
 
-低温 $T \ll \Theta_{\mathrm{D}}$ では熱エネルギー $k_{\mathrm{B}}T$ 程度で励起できるモードだけが寄与し，その割合が $(T/\Theta_{\mathrm{D}})^3$ に比例するため，比熱は**デバイの $T^3$ 則**に従います。逆に高温 $T \gg \Theta_{\mathrm{D}}$ ではすべてのモードが励起され，古典極限の $3Nk_{\mathrm{B}}$ へ滑らかに戻ります。
+低温 $T \ll \Theta_{\mathrm{D}}$ では熱エネルギー $k_{\mathrm{B}}T$ 程度で励起できるモードだけが寄与し，その割合が $(T/\Theta_{\mathrm{D}})^3$ に比例するため，比熱は**デバイの $T^3$ 則**に従います。逆に高温 $T \gg \Theta_{\mathrm{D}}$ ではすべてのモードが励起され，古典極限の $3Nk_{\mathrm{B}}$ へ滑らかに近づきます。
 
 <div class="tb-box" data-title="格子比熱の代表的な模型" markdown>
 $x = \Theta_{\mathrm{E}}/T$，$\Theta_{\mathrm{D}} = \hbar\omega_{\mathrm{D}}/k_{\mathrm{B}}$ とおくと，各模型の定積比熱は次の式で表されます。
@@ -45,14 +45,12 @@ $$
 \begin{aligned}
 C_V^{\mathrm{DP}} &= 3Nk_{\mathrm{B}} \\
 C_V^{\mathrm{E}} &= 3Nk_{\mathrm{B}}\frac{x^2 e^x}{(e^x - 1)^2} \\
-C_V^{\mathrm{D}} &\approx \frac{12\pi^4}{5}Nk_{\mathrm{B}}\left(\frac{T}{\Theta_{\mathrm{D}}}\right)^3 \qquad (T \ll \Theta_{\mathrm{D}})
+C_V^{\mathrm{D}} &\approx \frac{12\pi^4}{5}Nk_{\mathrm{B}}\left(\frac{T}{\Theta_{\mathrm{D}}}\right)^3
 \end{aligned}
 $$
 
-$d$ 次元結晶で線形分散 $\omega = vk$ をとるときは状態密度が $\omega^{d-1}$ に比例し，低温比熱は $T^d$ に比例します。
+ただし $C_V^{\mathrm{D}}$ の表式は $T \ll \Theta_{\mathrm{D}}$ の低温極限です。$d$ 次元結晶で線形分散 $\omega = vk$ をとるときは状態密度が $\omega^{d-1}$ に比例し，低温比熱は $T^d$ に比例します。
 </div>
-
-古典極限からの量子補正，アインシュタイン模型，デバイ模型，さらに2次元系でのべき乗則の違いは次の4題で計算して確かめます。
 
 <div class="textbook-problems" markdown>
 - [デュロン・プティの法則](05_010.md)
@@ -65,9 +63,9 @@ $d$ 次元結晶で線形分散 $\omega = vk$ をとるときは状態密度が 
 
 前節の調和近似だけでは説明できない現象が2つあります。1つは結晶の**熱膨張**であり，もう1つは有限の**熱伝導率**です。
 
-対ポテンシャルを平衡点 $r = a$ のまわりで2次まで展開した調和ポテンシャル $V(x) = \frac{1}{2}Kx^2$ は左右対称なので，どれだけ温度を上げて激しく振動させても変位の熱平均 $\langle x\rangle$ は 0 のまま変わりません。さらに体積 $V$ を変えてもばね定数や角振動数 $\omega_s$ が変化しないため，格子振動から体積を押し広げる圧力は生じません。
+対ポテンシャルを平衡点 $r = a$ のまわりで2次まで展開した調和ポテンシャル $V(x) = \dfrac{1}{2}Kx^2$ は左右対称なので，どれだけ温度を上げて激しく振動させても変位の熱平均 $\langle x\rangle$ は 0 のまま変わりません。さらに体積 $V$ を変えてもばね定数や角振動数 $\omega_s$ が変化しないため，格子振動から体積を押し広げる圧力は生じません。
 
-そこでポテンシャルの3次の非調和項 $\frac{c}{6}x^3$ を取り入れます。通常の結合ポテンシャルでは原子間が縮む側の反発が急で伸びる側が緩やかなため $c = \varphi'''(a) < 0$ となり，温度が上がるにつれて平均位置が外側へずれて $\langle x\rangle \propto T$ の熱膨張が起こります。
+そこでポテンシャルの3次の非調和項 $\dfrac{c}{6}x^3$ を取り入れます。通常の結合ポテンシャルでは原子間が縮む側の反発が急で伸びる側が緩やかなため $c = \varphi'''(a) < 0$ となり，温度が上がるにつれて平均位置が外側へずれて $\langle x\rangle \propto T$ の熱膨張が起こります。
 
 同じ3次の非調和性によって，体積 $V$ が増えると振動数 $\omega_s$ が下がります。その変化の度合いを表す無次元量が**グリュナイゼン定数**です。
 
@@ -81,7 +79,7 @@ $$
 \alpha_V = \frac{\gamma_{\mathrm{G}} C_V}{B_0 V_0}
 $$
 
-この式から低温で $C_V \propto T^3$ とともに熱膨張係数も $T^3$ に比例して 0 へ近づくことがわかります。熱力学からの導出と微視的な非調和ポテンシャルからの導出は，次の2題で確かめます。
+この式から低温で $C_V \propto T^3$ とともに熱膨張係数も $T^3$ に比例して 0 へ近づくことがわかります。
 
 <div class="textbook-problems" markdown>
 - [熱膨張とグリュナイゼン定数](05_040.md)
@@ -105,12 +103,18 @@ $$
 ![正常過程とウムクラップ過程における波数の変化](../../assets/figures/solid-state/05_000-t2-dark.svg#only-dark)
 </figure>
 
-その結果，絶縁体結晶の熱伝導率 $\kappa(T)$ は温度によって3つの領域に分かれます。極低温ではウムクラップ過程に必要な高いエネルギーのフォノンが激減するため平均自由行程は試料の太さ $D$ で抑えられ，$\kappa \propto c \propto T^3$ で増加します。少し温度が上がるとウムクラップ過程が $\ell_{\mathrm{U}} \propto e^{\Theta_{\mathrm{D}}/(2T)}$ の形で急に強まり，さらに高温 $T \gg \Theta_{\mathrm{D}}$ ではフォノン数 $\langle n\rangle \propto T$ に反比例して $\ell \propto 1/T$ となるため，熱伝導率は極大をとったあと $1/T$ に従って下がっていきます。
+その結果，絶縁体結晶の熱伝導率 $\kappa(T)$ は下の図のように温度によって3つの領域に分かれます。極低温ではウムクラップ過程に必要な高いエネルギーのフォノンが激減するため平均自由行程は試料の太さ $D$ で抑えられ，$\kappa \propto c \propto T^3$ で増加します。少し温度が上がるとウムクラップ過程が $\ell_{\mathrm{U}} \propto e^{\Theta_{\mathrm{D}}/(2T)}$ の形で急に強まり，さらに高温 $T \gg \Theta_{\mathrm{D}}$ ではフォノン数 $\langle n\rangle \propto T$ に反比例して $\ell \propto 1/T$ となるため，熱伝導率は極大をとったあと $1/T$ に従って下がっていきます。
+
+<figure class="problem-figure" markdown>
+![絶縁体結晶におけるフォノン熱伝導率の温度変化](../../assets/figures/solid-state/05_000-t3-light.svg#only-light)
+![絶縁体結晶におけるフォノン熱伝導率の温度変化](../../assets/figures/solid-state/05_000-t3-dark.svg#only-dark)
+</figure>
 
 <div class="tb-box" data-title="非調和性による熱膨張とフォノン熱伝導" markdown>
 $$
 \begin{aligned}
-\gamma_{\mathrm{G}} &= -\frac{d\ln\omega_s}{d\ln V}, \qquad \alpha_V = \frac{\gamma_{\mathrm{G}} C_V}{B_0 V_0} \\
+\gamma_{\mathrm{G}} &= -\frac{d\ln\omega_s}{d\ln V} \\
+\alpha_V &= \frac{\gamma_{\mathrm{G}} C_V}{B_0 V_0} \\
 \kappa &= \frac{1}{3}cv\ell
 \end{aligned}
 $$
@@ -118,8 +122,6 @@ $$
 - 低温では試料境界による散乱で $\ell \approx D$ となり，$\kappa \propto T^3$ です。
 - ウムクラップ過程が効き始める温度域では $\ell_{\mathrm{U}} \propto e^{\Theta_{\mathrm{D}}/(2T)}$ に従い，高温 $T \gg \Theta_{\mathrm{D}}$ では $\kappa \propto 1/T$ です。
 </div>
-
-熱伝導率の運動論的な導出と，ウムクラップ過程による平均自由行程の温度変化は次の2題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [フォノンによる熱伝導](05_050.md)
