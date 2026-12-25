@@ -6,7 +6,7 @@ type: textbook
 
 第6章で，時間変化する磁場が電場をつくることを見ました。逆に，時間変化する電場もまた新しい磁場をつくり出します。
 
-この章では，アンペールの法則を補う**変位電流**を導入して**マクスウェル方程式**を完成させます。そこから空間を伝わる**電磁波**とエネルギー流の**ポインティングベクトル**，媒質や導体中の振る舞いまでを導きます。
+この章では，アンペールの法則を補う**変位電流**を導入し，これまでに学んだ4つの法則を**マクスウェル方程式**として1つにまとめます。そのうえで，実際に手を動かして解析できる代表的な枠組みである**電磁波**とエネルギー流，媒質や導体中の振る舞いを見ていきます。
 
 <section class="related related--prereq" aria-label="前提となる基礎知識" markdown>
 <span class="related__label">前提</span>
@@ -36,7 +36,16 @@ $$
 
 付加項 $\boldsymbol{j}_d \equiv \varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}$ を**変位電流密度**といいます。面 $S_2$ でも極板間の電束の時間変化が導線の電流 $I$ と等しい変位電流を与えるため，どちらの面でも同じ磁場が得られます。
 
-変位電流を加えたアンペール・マクスウェルの法則をこれまでの3本と合わせると，電磁気学の基本方程式である4本の**マクスウェル方程式**がそろいます。
+このアンペール・マクスウェルの法則を第1章・第4章・第6章の法則と合わせた4本の方程式が，**マクスウェル方程式**です。
+
+| 法則 | 微分形 | 内容 |
+| --- | --- | --- |
+| 電場のガウスの法則 | $\nabla\cdot\boldsymbol{E} = \dfrac{\rho}{\varepsilon_0}$ | 電荷が電場の湧き出しになる |
+| 磁場のガウスの法則 | $\nabla\cdot\boldsymbol{B} = 0$ | 単独の磁荷は存在しない |
+| ファラデーの法則 | $\nabla \times \boldsymbol{E} = -\dfrac{\partial\boldsymbol{B}}{\partial t}$ | 磁場の時間変化が電場を生む |
+| アンペール・マクスウェルの法則 | $\nabla \times \boldsymbol{B} = \mu_0\boldsymbol{j} + \mu_0\varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}$ | 電流と電場の時間変化が磁場を生む |
+
+一般の電荷分布 $\rho(\boldsymbol{r}, t)$ と電流 $\boldsymbol{j}(\boldsymbol{r}, t)$ に対してこの4本をそのまま解くのは容易ではありません。そこで実際の問題では，電荷や電流のない領域での**電磁波**，あるいは境界面での**反射・透過**や導波管・放射といった具体的な枠組みにしぼって使うのがふつうです。
 
 <div class="tb-box" data-title="真空中のマクスウェル方程式" markdown>
 $$
@@ -56,7 +65,7 @@ $$
 
 ## 電磁波とポインティングベクトル
 
-電荷も電流もない真空中で，ファラデーの法則の回転をとってアンペール・マクスウェルの法則を代入します。
+電荷も電流もない $\rho = 0$，$\boldsymbol{j} = \boldsymbol{0}$ の真空中で，ファラデーの法則の回転をとってアンペール・マクスウェルの法則を代入します。
 
 $$
 \nabla \times (\nabla \times \boldsymbol{E}) = -\frac{\partial}{\partial t}(\nabla \times \boldsymbol{B}) = -\varepsilon_0\mu_0\frac{\partial^2\boldsymbol{E}}{\partial t^2}
@@ -79,6 +88,8 @@ $$
 
 電磁場が運ぶ単位面積・単位時間あたりのエネルギー流は**ポインティングベクトル** $\boldsymbol{S} = \dfrac{\boldsymbol{E} \times \boldsymbol{B}}{\mu_0}$ で表すことができます。平面波ではエネルギー密度 $u = \dfrac{1}{2}\varepsilon_0 E^2 + \dfrac{B^2}{2\mu_0}$ が速さ $c$ で進行方向へ進み，$S = cu$ が成り立ちます。
 
+このエネルギー流を境界面での電場・磁場の連続条件と組み合わせると，光の反射率や透過率も計算することができます。
+
 <div class="tb-box" data-title="電磁波とポインティングベクトル" markdown>
 $$
 \begin{aligned}
@@ -98,6 +109,8 @@ $$
 ## 媒質・導体中の電磁波と表皮効果
 
 誘電率 $\varepsilon$，透磁率 $\mu$ の絶縁体中では $\varepsilon_0, \mu_0$ が $\varepsilon, \mu$ に置き換わります。そのため電磁波の速さは $v = \dfrac{1}{\sqrt{\mu\varepsilon}}$ になり，屈折率は $n = \dfrac{c}{v} = \sqrt{\varepsilon_r\mu_r}$ です。
+
+異なる屈折率の媒質が接する境界面では，第3章・第5章の境界条件を平面波へ当てはめることで，反射や屈折の法則が導かれます。
 
 一方，電気伝導率 $\sigma$ をもつ導体中では電流 $\boldsymbol{j} = \sigma\boldsymbol{E}$ が流れます。角振動数 $\omega$ の波に対して $\sigma \gg \varepsilon\omega$ が成り立つ良導体では変位電流より伝導電流がはるかに大きいため，波動方程式は拡散型の式に近づきます。
 

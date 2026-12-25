@@ -61,7 +61,7 @@ $$
 
 磁場の向きは電流と相対位置ベクトルの外積で決まり，電流のまわりを巻く向きになります。任意の導線がつくる磁場はこの式を線積分して求めます。
 
-無限直線電流や長いソレノイドのように対称性が高い系では，閉曲線 $C$ を貫く全電流 $I_{\mathrm{enc}}$ と磁場の周回積分を結ぶ**アンペールの法則**を使うと計算が簡単になります。
+無限直線電流や長いソレノイドのように対称性が高い系では，閉曲線 $C$ を貫く全電流 $I_{\mathrm{enc}}$ と磁場の周回積分を結ぶ**アンペールの法則**を使うと手計算で磁場を取り出すことができます。
 
 ストークスの定理を使うと微分形 $\nabla \times \boldsymbol{B} = \mu_0\boldsymbol{j}$ が得られます。また単独の磁荷が存在しないため磁束線はどこでも閉じており，$\nabla\cdot\boldsymbol{B} = 0$ がつねに成り立ちます。
 
@@ -99,7 +99,15 @@ $$
 
 一方，静磁場では $\nabla\cdot\boldsymbol{B} = 0$ が成り立つため，**ベクトルポテンシャル** $\boldsymbol{A}$ を用いて $\boldsymbol{B} = \nabla \times \boldsymbol{A}$ と書くことができます。
 
-任意のスカラー関数 $\chi$ で $\boldsymbol{A}' = \boldsymbol{A} + \nabla\chi$ と変えても，$\nabla \times (\nabla\chi) = \boldsymbol{0}$ のため磁場 $\boldsymbol{B}$ は変わりません。この自由度を**ゲージ変換**といい，$\nabla\cdot\boldsymbol{A} = 0$ を選ぶ**クーロンゲージ**では $\boldsymbol{A}$ を静電ポテンシャルと同じ形の積分で求めることができます。
+ここで注意したいのは，磁場 $\boldsymbol{B}$ が同じでも $\boldsymbol{A}$ は1通りには決まらない点です。電位 $\phi$ に定数を足しても電場 $\boldsymbol{E} = -\nabla\phi$ が変わらないのと同じように，任意のスカラー関数 $\chi$ を使って次のように書き換えても，$\nabla \times (\nabla\chi) = \boldsymbol{0}$ のため磁場 $\boldsymbol{B}$ は変わりません。
+
+$$
+\boldsymbol{A}' = \boldsymbol{A} + \nabla\chi
+$$
+
+物理的な場を変えずにポテンシャルだけを選び直すこの操作を**ゲージ変換**といいます。わざわざこの自由度を考える理由は，計算しやすい条件を $\boldsymbol{A}$ に課して方程式を簡単にできるからです。
+
+たとえば $\nabla\cdot\boldsymbol{A} = 0$ を選ぶ**クーロンゲージ**を課すと，アンペールの法則は静電場と同じ形のポアソン方程式 $\nabla^2\boldsymbol{A} = -\mu_0\boldsymbol{j}$ に落ち着きます。またポテンシャルを局所的に変換しても物理法則が変わらないというこの考え方は，量子力学や素粒子物理で使われるゲージ理論のいちばん最初の入り口にもなっています。
 
 <aside class="rigor-note" data-summary="クーロンゲージからベクトルポテンシャルのポアソン方程式を導く" markdown>
 アンペールの法則 $\nabla \times \boldsymbol{B} = \mu_0\boldsymbol{j}$ に $\boldsymbol{B} = \nabla \times \boldsymbol{A}$ を代入し，ベクトル三重積の公式を使います。
