@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Rectangles for sum_{k=2}^{6} ln k (width 1, left/right endpoint: ln k from k-1 to k)
+  \foreach \k in {2,3,4,5,6} {
+    \pgfmathsetmacro{\h}{ln(\k)*0.95}
+    \pgfmathsetmacro{\xL}{(\k-1)*0.8}
+    \pgfmathsetmacro{\xR}{\k*0.8}
+    \fill[black!12] (\xL,0) rectangle (\xR,\h);
+    \draw[line width=0.5pt] (\xL,0) rectangle (\xR,\h);
+  }
+
+  % Smooth curve y = ln x
+  \draw[line width=1.0pt, domain=1.0:6.3, samples=100]
+    plot ({0.8*\x}, {0.95*ln(\x)});
+
+  % Axes
+  \draw[->] (0,0) -- (5.5,0) node[right, font=\scriptsize] {$x$};
+  \draw[->] (0,0) -- (0,2.35) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Ticks
+  \foreach \k in {1,2,3,4,5,6} {
+    \draw ({0.8*\k},0) -- ({0.8*\k},-0.07) node[below, font=\scriptsize] {$\k$};
+  }
+  \node[left, font=\scriptsize] at (0,{0.95*ln(6)}) {$\ln N$};
+  \draw[densely dashed, line width=0.35pt] (0,{0.95*ln(6)}) -- (4.8,{0.95*ln(6)});
+
+  % Curve label
+  \node[font=\scriptsize, anchor=east] at (3.25,1.88) {$y = \ln x$};
+  \draw[line width=0.35pt] (3.28,1.84) -- (3.85,1.50);
+  \node[font=\scriptsize, fill=white, inner sep=2pt] at (3.60,0.52) {$\displaystyle\sum_{k=1}^{N}\ln k$};
+\end{tikzpicture}
+\end{document}

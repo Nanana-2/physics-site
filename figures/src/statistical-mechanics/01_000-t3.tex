@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.55,0) node[right, font=\scriptsize] {$x = M/N$};
+  \draw[->] (0,0) -- (0,2.75) node[above, font=\scriptsize] {$S/(N k_{\mathrm{B}})$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Ticks
+  \draw (2.5,0) -- (2.5,-0.08) node[below, font=\scriptsize] {$1/2$};
+  \draw (5.0,0) -- (5.0,-0.08) node[below, font=\scriptsize] {$1$};
+  \draw (0,2.079) -- (-0.08,2.079) node[left, font=\scriptsize] {$\ln 2$};
+
+  % Guide lines at peak
+  \draw[densely dashed, line width=0.35pt] (2.5,0) -- (2.5,2.079);
+  \draw[densely dashed, line width=0.35pt] (0,2.079) -- (2.5,2.079);
+
+  % Binary entropy curve: s(x) = -x ln x - (1-x) ln(1-x), scaled y by 3.0 -> max 3*ln2 = 2.079
+  \draw[line width=1.0pt, domain=0.004:0.996, samples=160]
+    plot ({5*\x}, {3.0*(-\x*ln(\x) - (1-\x)*ln(1-\x))});
+
+  % Tangent marker at peak
+  \draw[line width=0.6pt] (2.0,2.079) -- (3.0,2.079);
+  \fill (2.5,2.079) circle (1.6pt);
+  \node[above, font=\scriptsize] at (2.5,2.14) {$T = \pm\infty$};
+
+  % Region labels
+  \node[font=\scriptsize, align=center] at (1.20,0.65) {$T > 0$\\[-1pt]$\partial S/\partial E > 0$};
+  \node[font=\scriptsize, align=center] at (3.80,0.65) {$T < 0$\\[-1pt]$\partial S/\partial E < 0$};
+\end{tikzpicture}
+\end{document}

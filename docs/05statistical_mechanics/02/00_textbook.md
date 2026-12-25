@@ -34,6 +34,11 @@ $$
 
 この枠組みから熱平衡の条件が出ることを確認します。孤立した容器の中を熱だけを通す壁で仕切り，系1と系2が全エネルギー $E_1 + E_2 = E_{\mathrm{tot}}$ を分け合う状況を考えます。
 
+<figure class="problem-figure" markdown>
+![断熱容器内で熱接触する2つの系](../../assets/figures/statistical-mechanics/02_000-t1-light.svg#only-light)
+![断熱容器内で熱接触する2つの系](../../assets/figures/statistical-mechanics/02_000-t1-dark.svg#only-dark)
+</figure>
+
 系1のエネルギーが $E_1$ のとき，系2のエネルギーは $E_2 = E_{\mathrm{tot}} - E_1$ に決まるため，全体の状態数は積 $\Omega_{\mathrm{tot}}(E_1) = \Omega_1(E_1)\Omega_2(E_{\mathrm{tot}} - E_1)$ です。対数をとった全エントロピー $S_{\mathrm{tot}} = S_1(E_1) + S_2(E_{\mathrm{tot}} - E_1)$ が最大になる条件は，$E_1$ での微分が $0$ になることです。
 
 $$
@@ -72,6 +77,11 @@ $$
 \Omega(E, V, N) \simeq \frac{1}{N! h^{3N}}\,\Delta\Gamma(E, V, N)
 $$
 
+<figure class="problem-figure" markdown>
+![位相空間におけるエネルギー殻と単位セルh](../../assets/figures/statistical-mechanics/02_000-t2-light.svg#only-light)
+![位相空間におけるエネルギー殻と単位セルh](../../assets/figures/statistical-mechanics/02_000-t2-dark.svg#only-dark)
+</figure>
+
 エネルギー $E = \displaystyle\sum_{i=1}^{3N}\dfrac{p_i^2}{2m}$ の状態では，位置空間の積分が体積 $V^N$ を与え，運動量空間は半径 $\sqrt{2mE}$ の $3N$ 次元超球になります。その体積にスターリングの公式を使うと，次の**サッカー・テトロード方程式**が得られます。
 
 $$
@@ -107,6 +117,11 @@ $$
 ミクロカノニカル分布は孤立系の基本法則ですが，実際の実験のほとんどは完全に断熱された箱の中ではなく，室温や恒温槽のように温度 $T$ が一定の環境で行われます。また $E$ を厳密に固定したまま状態数を数えるのは計算としても大変です。
 
 そこで全エネルギー $E_{\mathrm{tot}}$ の大きな孤立系を用意し，注目したい小さな系と，それを取り囲む十分に大きな**熱浴** B に分けて考えます。注目する系は熱浴とエネルギーを自由にやり取りできます。
+
+<figure class="problem-figure" markdown>
+![巨大な熱浴Bに接する小さな系](../../assets/figures/statistical-mechanics/02_000-t3-light.svg#only-light)
+![巨大な熱浴Bに接する小さな系](../../assets/figures/statistical-mechanics/02_000-t3-dark.svg#only-dark)
+</figure>
 
 小さな系がエネルギー $E_r$ のある1つの微視的状態 $r$ にあるとき，熱浴に残るエネルギーは $E_{\mathrm{B}} = E_{\mathrm{tot}} - E_r$ です。全体系は孤立しているので等重率の原理を使うことができ，小さな系が状態 $r$ にある確率 $P_r$ は，そのとき熱浴がとりうる状態数 $\Omega_{\mathrm{B}}$ に比例します。
 

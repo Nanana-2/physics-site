@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Shaded energy shell (annulus representing E to E + delta E)
+  \fill[black!15, even odd rule]
+    (0,0) ellipse (2.15cm and 1.65cm)
+    (0,0) ellipse (1.72cm and 1.32cm);
+  \draw[line width=0.8pt] (0,0) ellipse (2.15cm and 1.65cm);
+  \draw[line width=0.8pt] (0,0) ellipse (1.72cm and 1.32cm);
+
+  % Axes
+  \draw[->] (-2.7,0) -- (2.85,0) node[right, font=\scriptsize] {$q$};
+  \draw[->] (0,-2.05) -- (0,2.25) node[above, font=\scriptsize] {$p$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % One Planck cell h in first quadrant inside shell
+  \fill[black!35] (0.55,0.55) rectangle (0.95,0.95);
+  \draw[line width=0.5pt] (0.55,0.55) rectangle (0.95,0.95);
+  \draw[line width=0.35pt] (0.75,0.95) -- (0.75,1.88);
+  \node[font=\scriptsize, anchor=west] at (0.78,1.90) {$\Delta q\,\Delta p = h$};
+
+  % Energy shell label
+  \draw[line width=0.35pt] (1.68,1.02) -- (2.15,1.38);
+  \node[font=\scriptsize, anchor=west] at (2.18,1.42) {$E \le H \le E + \delta E$};
+
+  % Shell thickness marker along q-axis
+  \draw[<->, line width=0.4pt] (1.72,-0.16) -- (2.15,-0.16);
+  \node[below, font=\scriptsize] at (2.35,-0.12) {$\delta E$};
+\end{tikzpicture}
+\end{document}

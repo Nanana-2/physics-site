@@ -21,6 +21,11 @@ type: textbook
 
 全エネルギー $E_{\mathrm{tot}}$，全粒子数 $N_{\mathrm{tot}}$ の孤立系を，注目する体積 $V$ の小さな系と，温度 $T$ の巨大な外部環境 B に分けます。小さな系は外部環境とエネルギーだけでなく粒子も自由に出入りさせます。
 
+<figure class="problem-figure" markdown>
+![熱浴・粒子浴Bとエネルギーおよび粒子をやり取りする開いた系](../../assets/figures/statistical-mechanics/04_000-t1-light.svg#only-light)
+![熱浴・粒子浴Bとエネルギーおよび粒子をやり取りする開いた系](../../assets/figures/statistical-mechanics/04_000-t1-dark.svg#only-dark)
+</figure>
+
 熱平衡では温度 $T$ がエネルギーの出入りを決めるのと同じように，**化学ポテンシャル** $\mu$ が粒子の出入りを決めます。粒子を1個付け加えたときのエネルギー的なコストにあたる量であり，2つの系が粒子を交換して平衡に達すると $\mu$ が等しくなります。
 
 小さな系が粒子数 $N$，エネルギー $E_r$ の微視的状態 $r$ にあるとき，外部環境にはエネルギー $E_{\mathrm{tot}} - E_r$ と粒子数 $N_{\mathrm{tot}} - N$ が残ります。第2章と同じように外部環境のエントロピー $S_{\mathrm{B}}$ を1次まで展開します。
@@ -80,6 +85,11 @@ $$
 
 ふつうの系では分散 $\langle(\Delta N)^2\rangle$ も平均粒子数 $\langle N\rangle$ に比例するため，相対揺らぎ $\dfrac{\sqrt{\langle(\Delta N)^2\rangle}}{\langle N\rangle}$ は $\dfrac{1}{\sqrt{\langle N\rangle}}$ で小さくなります。つまり粒子数を揺らしても，巨視的な系ではカノニカル分布やミクロカノニカル分布と同じ熱力学量が得られます。
 
+<figure class="problem-figure" markdown>
+![グランドカノニカル分布における粒子数Nの鋭いピーク](../../assets/figures/statistical-mechanics/04_000-t2-light.svg#only-light)
+![グランドカノニカル分布における粒子数Nの鋭いピーク](../../assets/figures/statistical-mechanics/04_000-t2-dark.svg#only-dark)
+</figure>
+
 化学ポテンシャル $\mu$ の値そのものは，最後に $\langle N\rangle = N$ という条件を解くことで決まります。
 
 <div class="tb-box" data-title="グランドポテンシャルと粒子数" markdown>
@@ -115,6 +125,11 @@ $$
 $$
 \langle n \rangle = \frac{1}{\beta}\frac{\partial\ln\xi}{\partial\mu} = \frac{e^{\beta(\mu + \epsilon)}}{1 + e^{\beta(\mu + \epsilon)}} = \frac{1}{e^{-\beta(\mu + \epsilon)} + 1}
 $$
+
+<figure class="problem-figure" markdown>
+![1サイト吸着模型の平均占有数](../../assets/figures/statistical-mechanics/04_000-t3-light.svg#only-light)
+![1サイト吸着模型の平均占有数](../../assets/figures/statistical-mechanics/04_000-t3-dark.svg#only-dark)
+</figure>
 
 気体の圧力 $p$ と $e^{\beta\mu} \propto p$ を結びつけると，圧力が高くなるほど表面が埋まって $1$ に近づく**ラングミュア等温式**が得られます。そして1状態に最大1個しか入れないときに現れたこの分数形は，第6章のフェルミ・ディラック分布にそのままもう一度現れます。
 

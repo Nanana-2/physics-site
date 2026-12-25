@@ -30,6 +30,11 @@ $$
 Z(T, V, N) = \sum_i e^{-\beta E_i}
 $$
 
+<figure class="problem-figure" markdown>
+![高温と低温におけるボルツマン因子の減衰の比較](../../assets/figures/statistical-mechanics/03_000-t1-light.svg#only-light)
+![高温と低温におけるボルツマン因子の減衰の比較](../../assets/figures/statistical-mechanics/03_000-t1-dark.svg#only-dark)
+</figure>
+
 ここで注意したいのは，和 $\displaystyle\sum_i$ はエネルギー固有値ではなく，**すべての微視的状態**にわたってとる点です。同じエネルギー $E$ をもつ状態が $g(E)$ 個だけ縮退しているときは，エネルギーごとにまとめて $Z = \displaystyle\sum_E g(E)e^{-\beta E}$ と書くことができます。
 
 カノニカル分布が計算の上で強力な理由は，互いに独立な部分系へ分けられるときに分配関数が積に分解するからです。$N$ 個の独立な粒子からなり全エネルギーが $E = \varepsilon^{(1)} + \cdots + \varepsilon^{(N)}$ の和で表されるなら，指数法則から次のように変形できます。
@@ -86,7 +91,12 @@ $$
 \end{aligned}
 $$
 
-このようにカノニカル分布での仕事は，まず分配関数 $Z$ を計算し，あとは $\ln Z$ を微分する作業へと整理されます。
+このようにカノニカル分布での仕事は，まず分配関数 $Z$ を計算し，あとは $\ln Z$ を微分する作業へと整理されます。具体例として2準位系の熱容量を温度に対して描くと，低温で励起が抑えられたあとに $k_{\mathrm{B}}T/\epsilon \simeq 0.42$ 付近で山が現れ，高温では $T^{-2}$ で下がっていきます。
+
+<figure class="problem-figure" markdown>
+![2準位系の熱容量におけるショットキー型のピーク](../../assets/figures/statistical-mechanics/03_000-t2-light.svg#only-light)
+![2準位系の熱容量におけるショットキー型のピーク](../../assets/figures/statistical-mechanics/03_000-t2-dark.svg#only-dark)
+</figure>
 
 <aside class="rigor-note" data-summary="分配関数からエネルギー揺らぎと熱容量の関係を導く" markdown>
 $\langle E \rangle = -\dfrac{\partial \ln Z}{\partial \beta}$ をもう一度 $\beta$ で微分します。
@@ -132,6 +142,11 @@ $$
 $$
 Z_1 = \int \frac{dq\,dp}{h}\,e^{-\beta H(q, p)}
 $$
+
+<figure class="problem-figure" markdown>
+![量子的な離散準位の和と古典極限の積分の比較](../../assets/figures/statistical-mechanics/03_000-t3-light.svg#only-light)
+![量子的な離散準位の和と古典極限の積分の比較](../../assets/figures/statistical-mechanics/03_000-t3-dark.svg#only-dark)
+</figure>
 
 ここでハミルトニアンに $\dfrac{p^2}{2m}$ や $\dfrac{1}{2}kx^2$ のように変数の2乗で表される項があると，ガウス積分 $\displaystyle\int_{-\infty}^\infty e^{-a\beta x^2}\,dx = \sqrt{\dfrac{\pi}{a\beta}}$ によって，分配関数に $\beta^{-1/2}$ という因子が現れます。
 

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.35,0) node[right, font=\scriptsize] {$k_{\mathrm{B}}T/\epsilon$};
+  \draw[->] (0,0) -- (0,2.75) node[above, font=\scriptsize] {$C_V/(N k_{\mathrm{B}})$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % X ticks (1 unit = 2.0 cm -> kBT/eps from 0 to 2.5)
+  \foreach \t in {0.5,1.0,1.5,2.0} {
+    \draw ({2.0*\t},0) -- ({2.0*\t},-0.07) node[below, font=\scriptsize] {$\t$};
+  }
+  % Y ticks (1 unit = 4.2 cm -> 0.44 peak at ~1.85)
+  \draw (0,1.68) -- (-0.07,1.68) node[left, font=\scriptsize] {$0.4$};
+  \draw (0,0.84) -- (-0.07,0.84) node[left, font=\scriptsize] {$0.2$};
+
+  % Schottky heat capacity: C_V/(NkB) = (1/t)^2 * exp(1/t) / (exp(1/t)+1)^2
+  % Avoid overflow for small t by writing (1/t)^2 * exp(-1/t) / (1 + exp(-1/t))^2
+  \draw[line width=1.0pt, domain=0.08:2.45, samples=140]
+    plot ({2.0*\x}, {4.2*(1/(\x*\x))*exp(-1/\x)/((1+exp(-1/\x))*(1+exp(-1/\x)))});
+
+  % Peak marker at t = 0.417, C = 0.439
+  \draw[densely dashed, line width=0.35pt] (0.834,0) -- (0.834,1.844);
+  \fill (0.834,1.844) circle (1.5pt);
+  \node[font=\scriptsize, anchor=west] at (1.05,2.05) {peak $\simeq 0.44$};
+  \draw[line width=0.35pt] (1.03,2.02) -- (0.86,1.88);
+
+  % Asymptotic note
+  \node[font=\scriptsize, anchor=west] at (2.8,0.82) {$\propto T^{-2}$};
+\end{tikzpicture}
+\end{document}

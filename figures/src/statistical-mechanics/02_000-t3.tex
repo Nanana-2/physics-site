@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  % Outer insulated box (heat bath B)
+  \draw[line width=1.3pt] (0,0) rectangle (6.0,2.75);
+  \draw[line width=0.45pt] (0.12,0.12) rectangle (5.88,2.63);
+
+  % Bath labels
+  \node[font=\scriptsize] at (4.35,1.88) {Heat bath $\mathrm{B}$};
+  \node[font=\scriptsize] at (4.35,1.35) {$E_{\mathrm{B}} = E_{\mathrm{tot}} - E_r$};
+  \node[font=\scriptsize] at (4.35,0.82) {$T,\; \Omega_{\mathrm{B}}(E_{\mathrm{B}})$};
+
+  % Small system inside
+  \fill[black!12] (0.48,0.68) rectangle (2.02,2.08);
+  \draw[line width=0.85pt, densely dashed] (0.48,0.68) rectangle (2.02,2.08);
+  \node[font=\scriptsize] at (1.25,1.58) {System};
+  \node[font=\scriptsize] at (1.25,1.12) {$r,\; E_r$};
+
+  % Energy exchange double arrow
+  \draw[<->, line width=0.9pt] (1.88,1.35) -- (2.92,1.35);
+  \node[above, font=\scriptsize] at (2.42,1.40) {$E$};
+
+  % Condition below
+  \node[below, font=\scriptsize] at (3.00,-0.08) {$E_r \ll E_{\mathrm{tot}}$};
+\end{tikzpicture}
+\end{document}

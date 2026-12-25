@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.4pt]
+  % Axes
+  \draw[->] (0,0) -- (5.3,0) node[right, font=\scriptsize] {$N$};
+  \draw[->] (0,0) -- (0,2.75) node[above, font=\scriptsize] {$P(N)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Narrow Gaussian peak around <N> at x = 2.6
+  \fill[black!10, domain=0.6:4.6, samples=100]
+    (0.6,0) -- plot (\x, {2.25*exp(-3.2*(\x-2.6)*(\x-2.6))}) -- (4.6,0) -- cycle;
+  \draw[line width=1.0pt, domain=0.6:4.6, samples=100]
+    plot (\x, {2.25*exp(-3.2*(\x-2.6)*(\x-2.6))});
+
+  % Mean marker
+  \draw[densely dashed, line width=0.4pt] (2.6,0) -- (2.6,2.25);
+  \draw (2.6,0) -- (2.6,-0.08) node[below, font=\scriptsize] {$\langle N \rangle$};
+
+  % Width arrow at half-ish height
+  \draw[<->, line width=0.55pt] (2.06,1.25) -- (3.14,1.25);
+  \node[font=\scriptsize, anchor=west] at (3.22,1.28) {$\Delta N \sim \sqrt{\langle N \rangle}$};
+
+  % Relative fluctuation annotation
+  \node[font=\scriptsize] at (3.85,2.10) {$\dfrac{\Delta N}{\langle N \rangle} \sim \dfrac{1}{\sqrt{\langle N \rangle}}$};
+\end{tikzpicture}
+\end{document}

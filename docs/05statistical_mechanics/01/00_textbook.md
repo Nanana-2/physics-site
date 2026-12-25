@@ -52,6 +52,11 @@ $$
 
 $N$ が $10^{23}$ 程度になると，この相対揺らぎは $10^{-11}$ ほどまで縮みます。つまり分子1個1個がランダムに動いていても，全体を集めて平均をとればほとんど1つの決まった値しか観測されないことになります。これが**大数の法則**であり，確率論を使って決定論的な熱力学を説明できる根拠です。
 
+<figure class="problem-figure" markdown>
+![試行回数Nが増えるにつれて鋭くなる二項分布](../../assets/figures/statistical-mechanics/01_000-t1-light.svg#only-light)
+![試行回数Nが増えるにつれて鋭くなる二項分布](../../assets/figures/statistical-mechanics/01_000-t1-dark.svg#only-dark)
+</figure>
+
 <div class="tb-box" data-title="二項分布の平均・分散と相対揺らぎ" markdown>
 $$
 \begin{aligned}
@@ -86,6 +91,11 @@ $$
 $$
 
 これは和 $\ln N! = \displaystyle\sum_{k=1}^N \ln k$ を積分 $\displaystyle\int_1^N \ln x\,dx = N\ln N - N + 1$ で近似した形と一致します。
+
+<figure class="problem-figure" markdown>
+![和ln N!を積分で近似する図](../../assets/figures/statistical-mechanics/01_000-t2-light.svg#only-light)
+![和ln N!を積分で近似する図](../../assets/figures/statistical-mechanics/01_000-t2-dark.svg#only-dark)
+</figure>
 
 実際にこの公式を使って，状態数がどう分布するかを2準位系で見ます。エネルギー $0$ か $\epsilon$ のいずれかをとる独立な $N$ 個の粒子があり，そのうち $M$ 個がエネルギー $\epsilon$ にある状態数は $\Omega(N, M) = \dfrac{N!}{M!(N - M)!}$ です。
 
@@ -144,6 +154,11 @@ $$
 ふつうの気体ではエネルギーを増やすほど選べる速度の幅が広がって状態数 $\Omega$ が増えるため，$T > 0$ です。しかし2準位系のように1粒子のエネルギーに上限がある系では，半分を超える粒子が上準位に集まると状態数がかえって減り始め，$\dfrac{\partial S}{\partial E} < 0$ すなわち**負温度**が現れます。
 
 負温度の状態は粒子が高エネルギー側に偏っているため，エネルギー的には $T = +\infty$ よりさらに高い状態です。正温度の系と接触させると，エントロピーを増やす向きである負温度側から正温度側へとエネルギーが流れます。
+
+<figure class="problem-figure" markdown>
+![2準位系のエントロピーと正温度・負温度の領域](../../assets/figures/statistical-mechanics/01_000-t3-light.svg#only-light)
+![2準位系のエントロピーと正温度・負温度の領域](../../assets/figures/statistical-mechanics/01_000-t3-dark.svg#only-dark)
+</figure>
 
 <div class="tb-box" data-title="ボルツマンエントロピーと逆温度" markdown>
 $$
