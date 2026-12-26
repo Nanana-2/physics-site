@@ -43,10 +43,10 @@ $$
 物体が受けた力積は運動量の変化に等しく，外力が働かない系では全運動量ベクトルが一定に保たれます。
 </div>
 
-<aside class="rigor-note" data-summary="大学力学では時間積分による力積とロケット方程式の微分形を扱う" markdown>
-大学力学では時間変化する力 $\boldsymbol{F}(t)$ に対する力積を定積分 $\boldsymbol{I} = \displaystyle\int_{t_1}^{t_2} \boldsymbol{F}(t)\,dt$ として定義します。運動方程式 $\dfrac{d\boldsymbol{p}}{dt} = \boldsymbol{F}$ を足し合わせると，外力の和 $\boldsymbol{F}^{\mathrm{ext}}$ に対して $\dfrac{d\boldsymbol{P}}{dt} = \boldsymbol{F}^{\mathrm{ext}}$ が導かれます。
+<aside class="rigor-note" data-summary="時間積分による力積と質量が変化するロケットの方程式" markdown>
+時間変化する力 $\boldsymbol{F}(t)$ に対する力積は，より一般的には定積分 $\boldsymbol{I} = \displaystyle\int_{t_1}^{t_2} \boldsymbol{F}(t)\,dt$ として定義されます。各物体の運動方程式 $\dfrac{d\boldsymbol{p}_i}{dt} = \boldsymbol{F}_i$ をすべて足し合わせると，作用・反作用の法則により内力が打ち消し合い，外力の和 $\boldsymbol{F}^{\mathrm{ext}}$ に対して全運動量の方程式 $\dfrac{d\boldsymbol{P}}{dt} = \boldsymbol{F}^{\mathrm{ext}}$ が導かれます。
 
-また燃料を噴射しながら飛ぶロケットのように質量が時間変化する系でも，時刻 $t$ にロケットを構成していた物質全体で運動量を比較することで微分方程式 $m\dfrac{dv}{dt} = -u\dfrac{dm}{dt}$ が得られます。
+また燃料を噴射しながら飛ぶロケットのように質量が時間変化する系でも，時刻 $t$ にロケットを構成していた物質全体で微小時間 $dt$ 後の運動量を比較することで微分方程式 $m\dfrac{dv}{dt} = -u\dfrac{dm}{dt}$ が得られます。
 </aside>
 
 <div class="textbook-problems" markdown>

@@ -49,8 +49,8 @@ $$
 力が位置で変わるときは $F$-$x$ グラフの面積が仕事となり，運動エネルギーの変化は物体にされた合力の仕事 $W$ に等しくなります。
 </div>
 
-<aside class="rigor-note" data-summary="大学力学では線積分としての仕事とベクトルの内積で定理を導く" markdown>
-高校では一直線上や一定角度の移動に絞って仕事を定義しますが，大学力学では曲がった経路 $C$ に沿って変化する力 $\boldsymbol{F}$ の仕事を線積分 $W = \displaystyle\int_C \boldsymbol{F}\cdot d\boldsymbol{r}$ で定義します。運動方程式 $m\dfrac{d\boldsymbol{v}}{dt} = \boldsymbol{F}$ の両辺に速度 $\boldsymbol{v} = \dfrac{d\boldsymbol{r}}{dt}$ との内積をとり，時刻 $t_1$ から $t_2$ まで積分すると次のようになります。
+<aside class="rigor-note" data-summary="線積分としての仕事とベクトルの内積で定理を導く" markdown>
+一直線上の一定な力による仕事 $W = Fs\cos\theta$ を，曲がった経路 $C$ に沿って向きも大きさも変化する力 $\boldsymbol{F}$ へと一般化すると，仕事は線積分 $W = \displaystyle\int_C \boldsymbol{F}\cdot d\boldsymbol{r}$ として定義されます。運動方程式 $m\dfrac{d\boldsymbol{v}}{dt} = \boldsymbol{F}$ の両辺に速度 $\boldsymbol{v} = \dfrac{d\boldsymbol{r}}{dt}$ との内積をとり，時刻 $t_1$ から $t_2$ まで積分すると次のようになります。
 
 $$
 \int_{t_1}^{t_2} m\boldsymbol{v}\cdot\frac{d\boldsymbol{v}}{dt}\,dt = \int_{t_1}^{t_2} \frac{d}{dt}\left(\frac{1}{2}mv^2\right)dt = \frac{1}{2}mv_2^2 - \frac{1}{2}mv_1^2 = \int_C \boldsymbol{F}\cdot d\boldsymbol{r}

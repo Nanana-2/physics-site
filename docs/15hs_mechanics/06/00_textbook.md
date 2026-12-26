@@ -45,14 +45,14 @@ $$
 慣性系からは中心向きに運動方程式 $mr\omega^2 = F$ を立て，物体とともに動く非慣性系からは外向きの慣性力（遠心力）を含めた力のつり合いを立てます。
 </div>
 
-<aside class="rigor-note" data-summary="大学力学における非慣性系の運動方程式とコリオリ力" markdown>
-大学力学では，回転座標系（角速度ベクトル $\boldsymbol{\omega}$）から見た質量 $m$ の物体の運動方程式をベクトルの外積で表します。
+<aside class="rigor-note" data-summary="回転座標系における運動方程式と遠心力・コリオリ力" markdown>
+角速度ベクトル $\boldsymbol{\omega}$ で回転する非慣性系から質量 $m$ の物体の運動を見ると，運動方程式は外積を用いて次のように表されます。
 
 $$
 m\boldsymbol{a}' = \boldsymbol{F} - 2m(\boldsymbol{\omega} \times \boldsymbol{v}') - m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \boldsymbol{r})
 $$
 
-高校で扱う遠心力 $-m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \boldsymbol{r})$ は回転座標系で静止している場合（$\boldsymbol{v}' = \boldsymbol{0}$）に対応します。回転座標系の中で物体が動いているとき（$\boldsymbol{v}' \neq \boldsymbol{0}$）は，速度に直交して進路を曲げる**コリオリ力** $-2m(\boldsymbol{\omega} \times \boldsymbol{v}')$ も現れます。
+回転座標系から見て静止している場合（$\boldsymbol{v}' = \boldsymbol{0}$）には右辺第3項の遠心力 $-m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \boldsymbol{r})$ だけが現れます。一方，回転座標系の中で物体が動いているとき（$\boldsymbol{v}' \neq \boldsymbol{0}$）には，速度に直交して進路を曲げる**コリオリ力** $-2m(\boldsymbol{\omega} \times \boldsymbol{v}')$ も現れます。
 </aside>
 
 <div class="textbook-problems" markdown>

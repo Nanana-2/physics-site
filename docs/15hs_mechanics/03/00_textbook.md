@@ -49,8 +49,8 @@ $$
 剛体が静止し続ける条件は，座標軸ごとの力の和が $0$ であることと，任意の点まわりの力のモーメントの和が $0$ であることの2つです。
 </div>
 
-<aside class="rigor-note" data-summary="大学力学では外積によるモーメントと回転の運動方程式を使う" markdown>
-高校では平面内の回転を正負の符号付きのスカラー $M = Fr\sin\theta$ で表しますが，3次元空間では回転軸の向きも決める必要があります。大学力学では位置ベクトル $\boldsymbol{r}$ と力ベクトル $\boldsymbol{F}$ の外積 $\boldsymbol{N} = \boldsymbol{r} \times \boldsymbol{F}$ を力のモーメントと定義します。並進の運動方程式 $\dfrac{d\boldsymbol{p}}{dt} = \boldsymbol{F}$ に対して回転の運動方程式 $\dfrac{d\boldsymbol{L}}{dt} = \boldsymbol{N}$ が成り立ち，剛体のつり合いは運動量 $\boldsymbol{p}$ と角運動量 $\boldsymbol{L}$ がともに変化しない $\boldsymbol{F} = \boldsymbol{0}$，$\boldsymbol{N} = \boldsymbol{0}$ の場合に一致します。
+<aside class="rigor-note" data-summary="外積による力のモーメントと回転の運動方程式" markdown>
+平面内の回転は回転軸の向きが紙面に垂直な1通りに定まるため，正負の符号付きスカラー $M = Fr\sin\theta$ だけで扱うことができます。これを一般の3次元空間へ広げ，位置ベクトル $\boldsymbol{r}$ と力ベクトル $\boldsymbol{F}$ の外積 $\boldsymbol{N} = \boldsymbol{r} \times \boldsymbol{F}$ を力のモーメントと定義すると，大きさと同時に回転軸の向きも1つのベクトルにまとまります。並進の運動方程式 $\dfrac{d\boldsymbol{p}}{dt} = \boldsymbol{F}$ に対して回転の運動方程式 $\dfrac{d\boldsymbol{L}}{dt} = \boldsymbol{N}$ が成り立ち，剛体のつり合いの条件は，運動量 $\boldsymbol{p}$ と角運動量 $\boldsymbol{L}$ がともに時間変化しない $\boldsymbol{F} = \boldsymbol{0}$，$\boldsymbol{N} = \boldsymbol{0}$ の場合に他なりません。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -89,13 +89,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="連続体の重心積分と慣性モーメントによる回転運動を見る" markdown>
-なめらかな曲線で囲まれた板や立体の重心を求めるときは，大学微積分の重積分を用いて和を積分 $\boldsymbol{r}_G = \dfrac{1}{M}\displaystyle\int \boldsymbol{r}\,dm$ に置き換えます。くり抜きの問題で負の質量を置ける理由も，領域の差し引きが積分の線形性として次のように表せるからです。
+なめらかな曲線で囲まれた板や立体の重心を求めるときは，重積分を用いて質点の和を連続な積分 $\boldsymbol{r}_G = \dfrac{1}{M}\displaystyle\int \boldsymbol{r}\,dm$ に置き換えます。くり抜きの問題で負の質量を置ける理由も，集合の差に対する積分の線形性として次のように表せるからです。
 
 $$
 \int_{D \setminus D'} \boldsymbol{r}\,dm = \int_D \boldsymbol{r}\,dm - \int_{D'} \boldsymbol{r}\,dm
 $$
 
-さらに剛体が倒れたあとの回転運動では，並進の質量にあたる量として慣性モーメント $I = \displaystyle\int \rho^2\,dm$ を用いて角加速度を求めます。
+さらに剛体が倒れたあとの回転運動では，並進の質量にあたる量として慣性モーメント $I = \displaystyle\int \rho^2\,dm$ を導入し，回転の方程式 $I\ddot{\theta} = N$ から角加速度を求めることができます。
 </aside>
 
 <div class="textbook-problems" markdown>

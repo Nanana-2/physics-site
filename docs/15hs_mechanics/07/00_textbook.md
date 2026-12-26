@@ -45,10 +45,14 @@ $$
 振動中心は「合力が $0$ になるつり合いの位置」であり，変位 $(x - x_0)$ の比例定数 $K$ から角振動数と周期が一意に定まります。
 </div>
 
-<aside class="rigor-note" data-summary="2階線形微分方程式としての単振動と複素数・指数関数表現" markdown>
-加速度 $a = \dfrac{d^2 x}{dt^2}$ を用いて単振動の運動方程式を書くと，2階同次線形常微分方程式 $\dfrac{d^2 x}{dt^2} + \omega^2 x = 0$ になります。
+<aside class="rigor-note" data-summary="運動方程式を2階微分方程式として解き初期条件から形を定める" markdown>
+円運動の正射影から得られた $x(t) = A\cos(\omega t - \phi)$ が「復元力 $F = -Kx$ が働く運動のすべて」を尽くしている理由は，運動方程式が2階線形常微分方程式になるためです。
 
-この式の一般解は $x(t) = C_1\cos\omega t + C_2\sin\omega t$ で与えられ，初期位置 $x(0) = x_0$ と初速度 $\dot{x}(0) = v_0$ から係数 $C_1, C_2$ を決めたあと三角関数の合成を行うことで $x(t) = A\cos(\omega t - \phi)$ の形が得られます。大学物理ではさらにオイラーの公式を用いて $x(t) = \mathrm{Re}\left(\tilde{A}e^{i\omega t}\right)$ と表すこともあります。
+$$
+\frac{d^2 x}{dt^2} + \omega^2 x = 0 \qquad \left(\omega = \sqrt{\frac{K}{m}}\right)
+$$
+
+2階の微分方程式の解は独立な2つの関数 $\cos\omega t$ と $\sin\omega t$ の線形結合 $x(t) = C_1\cos\omega t + C_2\sin\omega t$ として過不足なく表されます。時刻 $t = 0$ の位置 $x_0$ と初速度 $v_0$ を代入すると $C_1 = x_0$，$C_2 = \dfrac{v_0}{\omega}$ と2つの定数が一意に決まり，三角関数の合成によって $A = \sqrt{x_0^2 + (v_0/\omega)^2}$ をもつ $x(t) = A\cos(\omega t - \phi)$ へと必ずまとめられます。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -84,8 +88,10 @@ $$
 ここで $T_{\mathrm{s}}$ はばね振り子の周期，$T_{\mathrm{p}}$ は単振り子の周期です。一定の重力や垂直抗力が加わっても周期 $2\pi\sqrt{m/K}$ は変わらず，振動中心だけが力のつり合い点へ移動します。
 </div>
 
-<aside class="rigor-note" data-summary="減衰振動・連成振動・基準モードへの拡張" markdown>
-現実の振動には速度に比例する抵抗力 $-\gamma\dot{x}$ が働き，大学力学では $\ddot{x} + 2\gamma_0\dot{x} + \omega_0^2 x = 0$ の減衰振動として扱います。また2つの物体をばねで結んだ系では，重心の運動と相対座標の単振動に分けることができ，さらに物体数を増やすと固有値問題として**連成振動**と**基準振動**へ発展します。
+<aside class="rigor-note" data-summary="抵抗や複数質点との連結が加わった場合の運動方程式の扱い" markdown>
+速度に比例する抵抗力 $-\gamma\dot{x}$ が加わると，運動方程式は $\ddot{x} + 2\gamma_0\dot{x} + \omega_0^2 x = 0$（$\gamma_0 = \dfrac{\gamma}{2m}$）の形になります。線形性は保たれるため同じ定数係数微分方程式の枠組みで解くことができ，$\gamma_0 < \omega_0$ では振幅が $e^{-\gamma_0 t}$ で減りながら振動します。
+
+また2つの物体をばねで結んだ系では互いの位置が運動方程式に混ざりますが，重心座標と相対座標 $u = x_2 - x_1 - l_0$ へ組み替えると重心の等速運動と1体の単振動 $\mu\ddot{u} = -ku$（換算質量 $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$）に分離することができます。3個以上の質点をつないだ場合も，変位の線形結合をとって独立な単振動へ分解する同じ考え方が土台になります。
 </aside>
 
 <div class="textbook-problems" markdown>
