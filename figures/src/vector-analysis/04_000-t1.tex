@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  midarrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth[length=4.5pt]}}}}
+]
+  \coordinate (P) at (0.3, 0.4);
+  \coordinate (Q) at (4.1, 2.2);
+
+  % Curve C1 from P to Q
+  \draw[line width=0.9pt, midarrow=0.25, midarrow=0.80]
+    (P) .. controls (1.2, 2.1) and (2.8, 2.5) .. (Q);
+  \node[above left, lbl] at (1.5, 1.85) {$C_1$};
+
+  % Point on C1 showing tangent dr and field F
+  \coordinate (M) at (2.15, 1.88);
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (M) -- ++(14:0.85) node[below right=-1pt, lbl] {$d\boldsymbol{r}$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt, black!70] (M) -- ++(58:1.05) node[above right=-1pt, lbl] {$\boldsymbol{F}$};
+
+  % Alternative curve C2 from P to Q (or back from Q to P)
+  \draw[dashed, line width=0.75pt, black!65, midarrow=0.55]
+    (P) .. controls (1.7, 0.1) and (3.3, 0.7) .. (Q);
+  \node[below right, lbl, black!70] at (2.7, 0.55) {$C_2$};
+
+  \fill (P) circle (1.5pt) node[below left=-1pt, lbl] {$P$};
+  \fill (Q) circle (1.5pt) node[above right=-1pt, lbl] {$Q$};
+\end{tikzpicture}
+\end{document}
