@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (5.4,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.2) node[above] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Aiming line from O to (4.2, 2.5)
+  \draw[dashed, line width=0.45pt] (0,0) -- (4.2,2.5);
+
+  % Target at (4.2, 2.5)
+  \fill (4.2,2.5) circle (2.6pt);
+  \node[above right=1pt] at (4.2,2.5) {$(L,H)$};
+  \draw[dashed, line width=0.4pt] (4.2,0) -- (4.2,2.5);
+  \node[below] at (4.2,0) {$L$};
+
+  % Falling target path
+  \draw[->, dashed, line width=0.65pt] (4.2,2.4) -- (4.2,1.55);
+
+  % Ball trajectory hitting (4.2, 1.55): y = (2.5/4.2)x - 0.95*(x/4.2)^2
+  \draw[line width=0.75pt]
+    plot[domain=0:4.2, samples=50] (\x, {(2.5/4.2)*\x - 0.95*(\x/4.2)*(\x/4.2)});
+  \fill (4.2,1.55) circle (1.8pt);
+
+  % Initial velocity v0
+  \draw[->] (0,0) -- (1.4,0.833);
+  \node[above left=-2pt] at (0.85,0.52) {$v_0$};
+
+  % Angle theta
+  \draw[line width=0.5pt] (0.65,0) arc (0:30.8:0.65);
+  \node[font=\small] at (0.9,0.22) {$\theta$};
+
+  % Gravity g
+  \draw[->] (5.0,2.4) -- (5.0,1.65);
+  \node[right] at (5.0,2.02) {$g$};
+\end{tikzpicture}
+\end{document}

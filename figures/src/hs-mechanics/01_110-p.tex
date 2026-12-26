@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (5.2,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.0) node[above] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Wall at x = 3.6, height H = 2.1
+  \draw[line width=1.4pt] (3.6,0) -- (3.6,2.1);
+  \node[below] at (3.6,0) {$L$};
+  \draw[<->, line width=0.4pt] (3.9,0) -- (3.9,2.1);
+  \node[right] at (3.9,1.05) {$H$};
+  \draw[dashed, line width=0.4pt] (3.6,2.1) -- (4.05,2.1);
+
+  % Initial trajectory hitting wall at (3.6, 1.44): y = 1.3x - 0.25x^2 -> at 3.6: 4.68 - 3.24 = 1.44
+  \draw[dashed, line width=0.65pt]
+    plot[domain=0:3.6, samples=50] (\x, {1.3*\x - 0.25*\x*\x});
+
+  % Reflected trajectory (e = 0.65): hits y=0 at x1
+  \draw[dashed, line width=0.65pt]
+    plot[domain=0:1.6, samples=40] ({3.6 - 0.65*\x}, {1.3*(3.6+\x) - 0.25*(3.6+\x)*(3.6+\x)});
+  \fill (2.56,0) circle (1.8pt);
+  \node[below] at (2.56,0) {$x_1$};
+
+  % Initial velocity v0
+  \draw[->] (0,0) -- (1.2,1.56);
+  \node[above left=-2pt] at (0.7,0.95) {$v_0$};
+  \draw[line width=0.5pt] (0.55,0) arc (0:52.4:0.55);
+  \node[font=\small] at (0.72,0.28) {$\theta$};
+
+  % Gravity g
+  \draw[->] (4.8,2.5) -- (4.8,1.75);
+  \node[right] at (4.8,2.12) {$g$};
+\end{tikzpicture}
+\end{document}

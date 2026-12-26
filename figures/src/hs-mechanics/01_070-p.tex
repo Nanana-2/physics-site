@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.4,0) -- (5.5,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.8) node[above] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Trajectory y = 1.6 x - 0.35 x^2 -> hits y=0 at x = 4.57, max y = 1.83 at x = 2.29
+  \draw[dashed, line width=0.65pt]
+    plot[domain=0:4.57, samples=60] (\x, {1.6*\x - 0.35*\x*\x});
+
+  % Initial velocity v0
+  \draw[->] (0,0) -- (1.3,2.08);
+  \node[above left=-2pt] at (0.75,1.25) {$v_0$};
+
+  % Angle theta
+  \draw[line width=0.5pt] (0.55,0) arc (0:58:0.55);
+  \node[font=\small] at (0.74,0.34) {$\theta$};
+
+  % Max height H
+  \draw[<->, line width=0.4pt] (2.29,0) -- (2.29,1.83);
+  \node[right] at (2.29,0.9) {$H$};
+  \fill (2.29,1.83) circle (1.5pt);
+
+  % Range R
+  \fill (4.57,0) circle (1.8pt);
+  \draw[<->, line width=0.4pt] (0,-0.42) -- (4.57,-0.42);
+  \node[below] at (2.29,-0.42) {$R$};
+  \draw[dashed, line width=0.4pt] (4.57,0) -- (4.57,-0.5);
+
+  % Gravity g
+  \draw[->] (5.0,2.2) -- (5.0,1.45);
+  \node[right] at (5.0,1.82) {$g$};
+\end{tikzpicture}
+\end{document}

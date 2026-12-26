@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (5.2,0) node[right] {$t$};
+  \draw[->, line width=0.4pt] (0,-1.6) -- (0,1.9) node[above] {$v(t)$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Shaded area [0, pi/(2w)] -> [0, 1.1]
+  \fill[black!14]
+    plot[domain=0:1.1, samples=30] (\x, {1.4*cos(deg(1.428*\x))})
+    -- (1.1,0) -- (0,0) -- cycle;
+
+  % Cosine curve v(t) = A w cos(w t), w=1.428 so pi/(2w)=1.1
+  \draw[smooth, samples=70, domain=0:4.6]
+    plot (\x, {1.4*cos(deg(1.428*\x))});
+
+  \node[left] at (0,1.4) {$A\omega$};
+  \node[below left=-1pt, font=\small] at (1.28,-0.02) {$\dfrac{\pi}{2\omega}$};
+  \node[right, font=\small] at (1.15,1.05) {$\Delta x = A$};
+  \draw[->, line width=0.4pt] (1.15,1.02) -- (0.45,0.52);
+\end{tikzpicture}
+\end{document}

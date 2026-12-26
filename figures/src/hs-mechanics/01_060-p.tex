@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ground and platform
+  \draw[line width=0.7pt] (-0.4,0) -- (5.2,0);
+  \fill[black!12] (-0.3,0) rectangle (1.2,2.1);
+  \draw[line width=0.7pt] (-0.3,2.1) -- (1.2,2.1) -- (1.2,0);
+
+  % Ball and initial velocity v0
+  \fill (1.2,2.2) circle (2.4pt);
+  \draw[->] (1.2,2.2) -- (2.4,2.2);
+  \node[above] at (1.8,2.22) {$v_0$};
+
+  % Parabolic trajectory: x = 1.2 + u, y = 2.2 - 0.24 u^2 -> hits y=0 at u = sqrt(2.2/0.24) = 3.03
+  \draw[dashed, line width=0.65pt]
+    plot[domain=0:3.03, samples=50] ({1.2+\x}, {2.2 - 0.24*\x*\x});
+  \fill (4.23,0.06) circle (2.0pt);
+
+  % Height h and distance L
+  \draw[<->, line width=0.4pt] (0.85,0) -- (0.85,2.1);
+  \node[left] at (0.85,1.05) {$h$};
+  \draw[<->, line width=0.4pt] (1.2,-0.32) -- (4.23,-0.32);
+  \node[below] at (2.71,-0.32) {$L$};
+  \draw[dashed, line width=0.4pt] (1.2,0) -- (1.2,-0.4);
+  \draw[dashed, line width=0.4pt] (4.23,0) -- (4.23,-0.4);
+
+  % Gravity g
+  \draw[->] (4.8,2.2) -- (4.8,1.45);
+  \node[right] at (4.8,1.82) {$g$};
+\end{tikzpicture}
+\end{document}
