@@ -21,7 +21,7 @@ type: textbook
 
 ## 古典電磁場のモード展開とクーロンゲージ
 
-電荷も電流もない自由空間では，スカラーポテンシャルを $\phi = 0$ にとれば，ベクトルポテンシャル $\boldsymbol{A}(\boldsymbol{r}, t)$ は波動方程式 $\nabla^2\boldsymbol{A} - \dfrac{1}{c^2}\dfrac{\partial^2\boldsymbol{A}}{\partial t^2} = 0$ を満たします。
+電荷も電流もない自由空間では，スカラーポテンシャルを $\phi = 0$ にとり，さらに $\nabla\cdot\boldsymbol{A} = 0$ を課せば，ベクトルポテンシャル $\boldsymbol{A}(\boldsymbol{r}, t)$ は波動方程式 $\nabla^2\boldsymbol{A} - \dfrac{1}{c^2}\dfrac{\partial^2\boldsymbol{A}}{\partial t^2} = 0$ を満たします。
 
 一辺の長さが $L$ の箱に周期境界条件を課し，平面波 $\boldsymbol{A}(\boldsymbol{r}, t) = \displaystyle\sum_{\boldsymbol{k}}\boldsymbol{\mathcal{A}}_{\boldsymbol{k}}(t)e^{i\boldsymbol{k}\cdot\boldsymbol{r}}$ で展開すると，異なる波数どうしが混ざらなくなり，各モードの振幅は角振動数 $\omega_{\boldsymbol{k}} = c|\boldsymbol{k}|$ の単振動の方程式に従います。
 
@@ -74,7 +74,7 @@ $$
 
 あるモードで光子の数が定まった固有状態，すなわち**光子数状態** $|n\rangle$ には，$\hat{a}^\dagger|n\rangle = \sqrt{n + 1}\,|n + 1\rangle$，$\hat{a}|n\rangle = \sqrt{n}\,|n - 1\rangle$ が働きます。光子が1個もない**真空状態** $|0\rangle$ にも，各モードあたり $\dfrac{1}{2}\hbar\omega_{\boldsymbol{k}}$ の零点エネルギーが残ります。
 
-ここで電場演算子 $\hat{\boldsymbol{E}}$ は $\hat{a}$ と $\hat{a}^\dagger$ の1次式なので，光子数状態 $|n\rangle$ で期待値をとると $\langle n|\hat{\boldsymbol{E}}|n\rangle = 0$ になります。しかし2乗 $\hat{\boldsymbol{E}}^2$ の期待値には $2\hat{N} + 1$ が残るため，**真空でも電場はゼロに固定されず揺らいでいます**。古典波のように平均の電場が振動する状態をつくるには，異なる光子数 $n$ を重ね合わせた第5章のコヒーレント状態が必要です。
+ここで電場演算子 $\hat{\boldsymbol{E}}$ は $\hat{a}$ と $\hat{a}^\dagger$ の1次式なので，光子数状態 $|n\rangle$ で期待値をとると $\langle n|\hat{\boldsymbol{E}}|n\rangle = 0$ になります。しかし2乗 $\hat{\boldsymbol{E}}^2$ の期待値には $2\hat{N} + 1$ が残るため，**真空でも電場はゼロに固定されず揺らいでいます**。古典波のように平均の電場が振動する状態の代表例として，異なる光子数 $n$ を重ね合わせた第5章のコヒーレント状態があります。
 
 <figure class="problem-figure" markdown>
 ![単一モードの光子数梯子と光子数状態における電場の期待値・揺らぎ](../../assets/figures/quantum-mechanics/13_000-t2-light.svg#only-light)
@@ -88,7 +88,7 @@ $$
 
 ## 光と物質の相互作用と自然放出
 
-量子化された電磁場と電荷 $q$，質量 $m$ の粒子が相互作用する系は，第9章で見た通り運動量 $\hat{\boldsymbol{p}}$ を $\hat{\boldsymbol{p}} - q\hat{\boldsymbol{A}}(\boldsymbol{r})$ で置き換えて表します。クーロンゲージ $\boldsymbol{\nabla}\cdot\hat{\boldsymbol{A}} = 0$ では $\hat{\boldsymbol{p}}$ と $\hat{\boldsymbol{A}}$ が交換するため，弱い場の1次相互作用は次の形になります。
+量子化された電磁場と電荷 $q$，質量 $m$ の粒子が相互作用する系は，第9章で見た通り運動量 $\hat{\boldsymbol{p}}$ を $\hat{\boldsymbol{p}} - q\hat{\boldsymbol{A}}(\boldsymbol{r})$ で置き換えて表します。クーロンゲージ $\boldsymbol{\nabla}\cdot\hat{\boldsymbol{A}} = 0$ では $\hat{\boldsymbol{p}}\cdot\hat{\boldsymbol{A}} = \hat{\boldsymbol{A}}\cdot\hat{\boldsymbol{p}}$ が成り立つため，弱い場の1次相互作用は次の形になります。
 
 $$
 \hat{H}_{\text{int}} = -\frac{q}{m}\hat{\boldsymbol{A}}(\boldsymbol{r})\cdot\hat{\boldsymbol{p}}
