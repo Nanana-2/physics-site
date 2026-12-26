@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Table and floor
+  \draw[line width=0.9pt, fill=black!8] (0,0) -- (3.2,0) -- (3.2,2.1) -- (0,2.1);
+  \draw[line width=0.8pt] (0,0) -- (5.0,0);
+
+  % Pulley at (3.45, 2.35)
+  \draw[line width=0.8pt] (3.2,2.1) -- (3.45,2.35);
+  \draw[fill=white, line width=0.8pt] (3.45,2.35) circle (0.25);
+  \fill (3.45,2.35) circle (1.4pt);
+
+  % Block A (M) on smooth table
+  \draw[fill=black!15] (0.7,2.1) rectangle (1.6,2.85);
+  \node[font=\small] at (1.15,2.475) {$M$};
+
+  % String from A over pulley to B
+  \draw[line width=0.7pt] (1.6,2.6) -- (3.45,2.6);
+  \draw[line width=0.7pt] (3.70,2.35) -- (3.70,1.45);
+
+  % Hanging block B (m) at height h
+  \draw[fill=black!15] (3.40,0.85) rectangle (4.00,1.45);
+  \node[font=\small] at (3.70,1.15) {$m$};
+
+  % Height h marker
+  \draw[dashed, line width=0.5pt] (4.00,0.85) -- (4.55,0.85);
+  \draw[<->, line width=0.55pt] (4.35,0) -- (4.35,0.85);
+  \node[right, font=\small] at (4.35,0.425) {$h$};
+\end{tikzpicture}
+\end{document}

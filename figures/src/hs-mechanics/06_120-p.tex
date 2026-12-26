@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->] (-1.6,0) -- (2.15,0) node[right, font=\small] {$x$};
+  \draw[->] (0,-1.55) -- (0,2.05) node[above, font=\small] {$y$};
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+
+  \draw[line width=0.85pt] (0,0) circle (1.35);
+
+  % Point P at angle 38 deg: (1.064, 0.831)
+  \coordinate (P) at (1.064,0.831);
+  \draw[line width=0.7pt] (0,0) -- (P) node[midway, above left=-2pt, font=\small] {$r$};
+  \fill (P) circle (2.8pt);
+  \node[right=3pt, font=\small] at (1.12,0.72) {$P$};
+
+  \draw[line width=0.55pt] (0.52,0) arc (0:38:0.52);
+  \node[font=\footnotesize] at (0.68,0.24) {$\theta$};
+
+  % Radial and tangential unit vectors e_r and e_theta
+  \draw[->, line width=1.0pt] (P) -- (1.72,1.34);
+  \node[above right=-1pt, font=\small] at (1.68,1.30) {$\boldsymbol{e}_r$};
+  \draw[->, line width=1.0pt] (P) -- (0.55,1.49);
+  \node[above left=-1pt, font=\small] at (0.58,1.45) {$\boldsymbol{e}_\theta$};
+\end{tikzpicture}
+\end{document}

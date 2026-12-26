@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.8pt] (-0.2,0) -- (5.4,0);
+
+  % Block A approaching
+  \draw[fill=black!18] (0.4,0) rectangle (1.2,0.75);
+  \node[font=\small] at (0.8,0.375) {$m_1$};
+  \draw[->, line width=1.0pt] (1.2,0.375) -- (2.05,0.375);
+  \node[above, font=\small] at (1.62,0.40) {$v_0$};
+
+  % Light spring attached to left of block B
+  \draw[line width=0.75pt, decorate, decoration={coil, aspect=0.45, segment length=7pt, amplitude=4pt}] (2.5,0.375) -- (4.0,0.375);
+  \node[above, font=\small] at (3.25,0.55) {$k$};
+
+  % Block B at rest
+  \draw[fill=black!10] (4.0,0) rectangle (4.9,0.75);
+  \node[font=\small] at (4.45,0.375) {$m_2$};
+\end{tikzpicture}
+\end{document}

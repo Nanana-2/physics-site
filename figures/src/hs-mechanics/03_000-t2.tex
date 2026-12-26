@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Square plate with cutout circle
+  \fill[black!12] (0,0) rectangle (2.4,2.4);
+  \draw[line width=0.7pt] (0,0) rectangle (2.4,2.4);
+  \fill[white] (1.60,1.2) circle (0.50);
+  \draw[dashed, line width=0.6pt] (1.60,1.2) circle (0.50);
+  \fill (1.2,1.2) circle (1.5pt);
+  \node[below=1pt, font=\small] at (1.2,1.18) {$O$};
+  \fill (1.60,1.2) circle (1.5pt);
+  \node[above right=-2pt, font=\small] at (1.60,1.22) {$O'$};
+  \fill (0.90,1.2) circle (1.8pt);
+  \node[above left=-2pt, font=\small] at (0.90,1.22) {$G$};
+
+  % Right: Tipping box (normal force concentrated at edge)
+  \draw[line width=0.7pt] (3.1,0) -- (5.6,0);
+  \fill[black!12] (3.7,0) rectangle (4.8,2.0);
+  \draw[line width=0.7pt] (3.7,0) rectangle (4.8,2.0);
+  \fill (4.25,1.0) circle (1.7pt);
+  \draw[->] (4.25,1.0) -- (4.25,0.25);
+  \node[left, font=\small] at (4.22,0.58) {$mg$};
+  \draw[->] (3.2,2.0) -- (3.7,2.0);
+  \node[above, font=\small] at (3.4,2.0) {$F$};
+  \draw[->] (4.8,-0.55) -- (4.8,0);
+  \node[right, font=\small] at (4.82,-0.32) {$N$};
+  \draw[->] (4.8,0.06) -- (4.15,0.06);
+  \node[below, font=\small] at (4.30,-0.04) {$f$};
+\end{tikzpicture}
+\end{document}

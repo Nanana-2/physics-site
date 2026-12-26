@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\a{2.5}
+  \def\b{1.7}
+  \def\c{1.833}
+
+  % Swept wedges near perihelion (158 to 202 deg) and near aphelion (-6 to 6 deg)
+  \fill[black!12] (-\c,0) -- plot[domain=158:202, samples=25] ({\a*cos(\x)},{\b*sin(\x)}) -- cycle;
+  \fill[black!12] (-\c,0) -- plot[domain=-6:6, samples=15] ({\a*cos(\x)},{\b*sin(\x)}) -- cycle;
+  \draw[line width=0.5pt] (-\c,0) -- ({\a*cos(158)},{\b*sin(158)});
+  \draw[line width=0.5pt] (-\c,0) -- ({\a*cos(202)},{\b*sin(202)});
+  \draw[line width=0.5pt] (-\c,0) -- ({\a*cos(-6)},{\b*sin(-6)});
+  \draw[line width=0.5pt] (-\c,0) -- ({\a*cos(6)},{\b*sin(6)});
+
+  % Line of apsides
+  \draw[line width=0.45pt, dashed] (-2.9,0) -- (2.9,0);
+  \draw[line width=0.95pt] (0,0) ellipse (\a cm and \b cm);
+
+  % Focus O (Sun)
+  \fill (-\c,0) circle (3.2pt);
+  \node[below=3pt, font=\footnotesize] at (-\c,0) {$O$};
+
+  % Perihelion P (-a, 0) and Aphelion Q (a, 0)
+  \coordinate (P) at (-\a,0);
+  \coordinate (Q) at (\a,0);
+  \fill[black!25] (P) circle (3.0pt);
+  \draw[line width=0.8pt] (P) circle (3.0pt);
+  \fill[black!25] (Q) circle (3.0pt);
+  \draw[line width=0.8pt] (Q) circle (3.0pt);
+
+  \node[above left=2pt, font=\footnotesize] at (P) {$\mathrm{P}$};
+  \node[below right=2pt, font=\footnotesize] at (Q) {$\mathrm{Q}$};
+
+  % Velocity arrows
+  \draw[->, line width=0.95pt] (P) -- ++(0,-1.05) node[left, font=\footnotesize] {$v_1$};
+  \draw[->, line width=0.95pt] (Q) -- ++(0,0.52) node[right, font=\footnotesize] {$v_2$};
+
+  % Distance labels r1, r2
+  \draw[<->, line width=0.55pt] (-\a,-1.25) -- (-\c,-1.25) node[midway, below, font=\footnotesize] {$r_1$};
+  \draw[<->, line width=0.55pt] (-\c,-1.25) -- (\a,-1.25) node[midway, below, font=\footnotesize] {$r_2$};
+\end{tikzpicture}
+\end{document}

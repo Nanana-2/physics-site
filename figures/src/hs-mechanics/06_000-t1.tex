@@ -1,0 +1,54 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left panel: accelerating car and pendulum
+  \draw[line width=0.8pt] (-0.2,0) -- (3.8,0);
+  \draw[line width=0.9pt, fill=black!5] (0.3,0.18) rectangle (3.3,2.05);
+  \draw (0.85,0.09) circle (0.09);
+  \draw (2.75,0.09) circle (0.09);
+  \draw[->, line width=1.0pt] (3.45,1.1) -- (4.15,1.1);
+  \node[above, font=\small] at (3.8,1.13) {$a$};
+
+  \coordinate (O) at (1.9,2.05);
+  \coordinate (P) at (1.25,0.85);
+  \draw[dashed, line width=0.5pt] (O) -- (1.9,0.65);
+  \draw[line width=0.75pt] (O) -- (P);
+  \fill (P) circle (3.0pt);
+  \draw[line width=0.55pt] (1.9,1.45) arc (-90:-118.4:0.60);
+  \node[font=\footnotesize] at (1.72,1.30) {$\theta$};
+
+  % Forces on pendulum bob in car frame
+  \draw[->, line width=0.85pt] (P) -- (1.25,0.32);
+  \node[right, font=\footnotesize] at (1.25,0.40) {$mg$};
+  \draw[->, line width=0.85pt] (P) -- (0.62,0.85);
+  \node[above, font=\footnotesize] at (0.82,0.87) {$ma$};
+  \draw[->, line width=0.85pt] (P) -- (1.60,1.50);
+  \node[left, font=\footnotesize] at (1.42,1.35) {$T$};
+
+  % Right panel: uniform circular motion
+  \begin{scope}[xshift=6.0cm, yshift=1.15cm]
+    \draw[line width=0.85pt] (0,0) circle (1.05);
+    \fill (0,0) circle (1.6pt);
+    \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+    % Point at 35 deg: (0.860, 0.602)
+    \coordinate (Q) at (0.860,0.602);
+    \draw[line width=0.6pt] (0,0) -- (Q) node[midway, below right=-2pt, font=\footnotesize] {$r$};
+    \fill (Q) circle (3.0pt);
+
+    % Tangential velocity v
+    \draw[->, line width=0.95pt] (Q) -- (0.40,1.26);
+    \node[above right=-1pt, font=\footnotesize] at (0.50,1.05) {$v$};
+
+    % Centripetal force
+    \draw[->, line width=0.95pt] (Q) -- (0.35,0.245);
+    \node[above left=-2pt, font=\footnotesize] at (0.62,0.46) {$F$};
+
+    % Centrifugal force (dashed)
+    \draw[->, dashed, line width=0.85pt] (Q) -- (1.45,1.015);
+    \node[right, font=\footnotesize] at (1.40,1.00) {$mr\omega^2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

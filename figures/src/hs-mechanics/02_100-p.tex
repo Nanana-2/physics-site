@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.7pt] (-0.3,0) -- (5.2,0);
+
+  % Plank B
+  \fill[black!10] (0.5,0) rectangle (3.5,0.55);
+  \draw[line width=0.7pt] (0.5,0) rectangle (3.5,0.55);
+  \node at (2.8,0.275) {$\mathrm{B}\,(M)$};
+
+  % Block A on top
+  \fill[black!18] (0.9,0.55) rectangle (2.1,1.15);
+  \draw[line width=0.7pt] (0.9,0.55) rectangle (2.1,1.15);
+  \node at (1.5,0.85) {$\mathrm{A}\,(m)$};
+
+  % Pulling force F on B
+  \draw[->] (3.5,0.275) -- (4.6,0.275);
+  \node[above] at (4.05,0.3) {$F$};
+
+  % Friction labels
+  \node[font=\small] at (0.6,1.4) {$\mu,\,\mu'$};
+  \draw[->, line width=0.4pt] (0.6,1.25) -- (1.1,0.58);
+\end{tikzpicture}
+\end{document}

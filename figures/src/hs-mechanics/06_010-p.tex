@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.8pt] (-0.3,0) -- (4.8,0);
+  \draw[line width=0.9pt, fill=black!5] (0.4,0.22) rectangle (3.6,2.25);
+  \draw (1.0,0.11) circle (0.11);
+  \draw (3.0,0.11) circle (0.11);
+
+  \draw[->, line width=1.05pt] (3.75,1.25) -- (4.65,1.25);
+  \node[above, font=\small] at (4.2,1.28) {$a$};
+
+  \coordinate (O) at (2.15,2.25);
+  \coordinate (B) at (1.35,0.90);
+  \draw[dashed, line width=0.55pt] (O) -- (2.15,0.70);
+  \draw[line width=0.8pt] (O) -- (B);
+  \fill (B) circle (3.2pt);
+  \node[below left=-1pt, font=\small] at (B) {$m$};
+  \node[above left=-1pt, font=\small] at (1.72,1.55) {$l$};
+
+  \draw[line width=0.55pt] (2.15,1.60) arc (-90:-120.6:0.65);
+  \node[font=\footnotesize] at (1.96,1.42) {$\theta$};
+\end{tikzpicture}
+\end{document}

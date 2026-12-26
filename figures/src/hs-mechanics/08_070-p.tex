@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Center at O = (0,0)
+  % Inner circle r1 = 1.0, outer circle r2 = 2.6
+  % Hohmann transfer ellipse: perigee P = (-1.0, 0), apogee Q = (2.6, 0)
+  % Center C = (0.8, 0), a = 1.8, c = 0.8, b = sqrt(3.24 - 0.64) = 1.612
+  \def\a{1.8}
+  \def\b{1.612}
+
+  % Inner and outer circular orbits (dashed)
+  \draw[dashed, line width=0.7pt] (0,0) circle (1.0);
+  \draw[dashed, line width=0.7pt] (0,0) circle (2.6);
+
+  % Lower half Hohmann transfer ellipse (P to Q via bottom, angle 180 to 360)
+  \draw[line width=1.05pt] (-1.0,0) arc (180:360:{\a} and {\b});
+  % Upper half dotted to show full ellipse geometry
+  \draw[dotted, line width=0.65pt] (2.6,0) arc (0:180:{\a} and {\b});
+
+  % Line of apsides
+  \draw[line width=0.4pt, dashed] (-1.4,0) -- (2.9,0);
+
+  % Central planet/star O
+  \fill[black!15] (0,0) circle (0.32);
+  \draw[line width=0.8pt] (0,0) circle (0.32);
+  \fill (0,0) circle (1.8pt);
+  \node[below=5pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Radii labels
+  \draw[<->, line width=0.5pt] (0,0) -- ({1.0*cos(135)}, {1.0*sin(135)}) node[midway, below left=-2pt, font=\footnotesize] {$r_1$};
+  \draw[<->, line width=0.5pt] (0,0) -- ({2.6*cos(60)}, {2.6*sin(60)}) node[pos=0.72, left, font=\footnotesize] {$r_2$};
+
+  % Points P and Q
+  \coordinate (P) at (-1.0,0);
+  \coordinate (Q) at (2.6,0);
+  \fill (P) circle (2.6pt);
+  \fill (Q) circle (2.6pt);
+  \node[above left=1pt, font=\footnotesize] at (P) {$\mathrm{P}$};
+  \node[below right=2pt, font=\footnotesize] at (Q) {$\mathrm{Q}$};
+
+  % Velocity boost arrows
+  \draw[->, line width=0.95pt] (P) -- ++(0,-0.88) node[left, font=\footnotesize] {$\Delta v_1$};
+  \draw[->, line width=0.95pt] (Q) -- ++(0,0.72) node[right, font=\footnotesize] {$\Delta v_2$};
+\end{tikzpicture}
+\end{document}

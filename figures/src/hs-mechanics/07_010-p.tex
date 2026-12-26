@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->] (-1.9,0) -- (2.1,0) node[right, font=\small] {$x$};
+  \draw[->] (0,-1.65) -- (0,1.95) node[above, font=\small] {$y$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+  \draw[line width=0.85pt] (0,0) circle (1.35);
+
+  % Q at 50 deg: (0.868, 1.034)
+  \coordinate (Q) at (0.868,1.034);
+  \coordinate (P) at (0.868,0);
+  \draw[line width=0.7pt] (0,0) -- (Q) node[midway, above left=-2pt, font=\small] {$A$};
+  \draw[dashed, line width=0.6pt] (Q) -- (P);
+  \fill (Q) circle (3.0pt);
+  \node[above right=-1pt, font=\small] at (Q) {$Q$};
+
+  % Tangent velocity A*omega at Q: direction (-sin50, cos50) = (-0.766, 0.643)
+  \draw[->, line width=0.95pt] (Q) -- (0.28,1.53);
+  \node[above, font=\small] at (0.48,1.45) {$v_Q$};
+
+  % Projected particle P on x-axis
+  \fill[black!25] (P) circle (3.2pt);
+  \draw[line width=0.8pt] (P) circle (3.2pt);
+  \node[below=2pt, font=\small] at (P) {$P$};
+
+  \draw[line width=0.55pt] (0.50,0) arc (0:50:0.50);
+  \node[font=\footnotesize] at (0.64,0.28) {$\omega t$};
+\end{tikzpicture}
+\end{document}

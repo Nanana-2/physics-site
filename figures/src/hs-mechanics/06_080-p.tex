@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.8pt] (-2.4,0) -- (2.6,0);
+  \draw[line width=0.9pt, fill=black!10] (1.9,0) arc (0:180:1.9) -- cycle;
+
+  \fill (0,0) circle (1.8pt);
+  \node[below, font=\small] at (0,0) {$O$};
+  \draw[dashed, line width=0.5pt] (0,0) -- (0,2.15);
+
+  % Top initial ball
+  \fill (0,1.98) circle (3.0pt);
+  \node[above right=-1pt, font=\small] at (0.06,1.98) {$m$};
+
+  % Ball sliding down at angle theta = 42 deg from vertical: R=1.9 -> (1.9*sin42, 1.9*cos42) = (1.271, 1.412)
+  \draw[dashed, line width=0.55pt] (0,0) -- (1.271,1.412) node[midway, below right=-2pt, font=\small] {$R$};
+  \fill[black!25] (1.33,1.47) circle (3.0pt);
+  \draw[line width=0.7pt] (1.33,1.47) circle (3.0pt);
+  \draw[line width=0.55pt] (0,0.68) arc (90:48:0.68);
+  \node[font=\footnotesize] at (0.26,0.84) {$\theta$};
+\end{tikzpicture}
+\end{document}

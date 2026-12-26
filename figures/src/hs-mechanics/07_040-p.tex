@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Smooth incline at 30 deg
+  \draw[line width=0.9pt] (0,0) -- (4.4,0) -- (4.4,2.54) -- cycle;
+  \draw[line width=0.55pt] (0.75,0) arc (0:30:0.75);
+  \node[font=\footnotesize] at (0.98,0.25) {$\theta$};
+
+  % Top wall perpendicular to slope at (4.4, 2.54)
+  \begin{scope}[shift={(4.4,2.54)}, rotate=30]
+    \draw[line width=0.9pt] (0,0) -- (0,0.95);
+    \draw[line width=0.7pt, decorate, decoration={coil, aspect=0.45, segment length=6.5pt, amplitude=4pt}] (0,0.38) -- (-2.1,0.38);
+    \node[above, font=\small] at (-1.05,0.58) {$k$};
+    \draw[fill=black!18] (-2.75,0) rectangle (-2.1,0.65);
+    \node[font=\small] at (-2.425,0.325) {$m$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
