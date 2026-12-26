@@ -160,7 +160,7 @@ $$
 
 極座標 $(r, \theta, \phi)$ を用いると，$z$ 成分の演算子は $\hat{L}_z = -i\hbar\dfrac{\partial}{\partial\phi}$ という簡単な形になります。固有値方程式 $\hat{L}_z\psi = m\hbar\psi$ を解くと，方位角 $\phi$ への依存性は $e^{im\phi}$ に比例します。
 
-ここで角度 $\phi$ を $2\pi$ だけ回しても同じ点に戻るため，空間の波動関数は一価性 $e^{im(\phi+2\pi)} = e^{im\phi}$ を満たさなければなりません。この条件により，軌道角運動量では $m$ および $l$ が非負の**整数** $l = 0, 1, 2, \dots$ に限られます。
+ここで角度 $\phi$ を $2\pi$ だけ回しても同じ点に戻るため，空間の波動関数は一価性 $e^{im(\phi+2\pi)} = e^{im\phi}$ を満たさなければなりません。この条件により，軌道角運動量では $m$ が整数に限られます。$l$ は非負の**整数** $l = 0, 1, 2, \dots$ になり，$m$ は $-l$ から $l$ までの値をとります。
 
 半整数の場合は空間の回転運動ではなく，第7章で扱う粒子固有の**スピン角運動量**に対応します。
 
@@ -176,7 +176,7 @@ $$
 \int_0^{2\pi} d\phi \int_0^\pi \sin\theta\,d\theta\,[Y_l^m(\theta, \phi)]^* Y_{l'}^{m'}(\theta, \phi) = \delta_{ll'}\delta_{mm'}
 $$
 
-最も単純な $l=0, m=0$ の状態は角度によらない定数であり，全立体角が $4\pi$ であることから $Y_0^0(\theta, \phi) = \dfrac{1}{\sqrt{4\pi}}$ となります。続く $l=1, m=0$ では極角に対して対称な $Y_1^0(\theta, \phi) = \sqrt{\dfrac{3}{4\pi}}\cos\theta$ が現れ，$z \gt 0$ と $z \lt 0$ に逆符号の分布を作ります。
+最も単純な $l=0, m=0$ の状態は角度によらない定数であり，全立体角が $4\pi$ であることから $Y_0^0(\theta, \phi) = \dfrac{1}{\sqrt{4\pi}}$ となります。続く $l=1, m=0$ では方位角 $\phi$ によらない $Y_1^0(\theta, \phi) = \sqrt{\dfrac{3}{4\pi}}\cos\theta$ が現れ，$z \gt 0$ と $z \lt 0$ に逆符号の分布を作ります。
 
 <figure class="problem-figure" markdown>
 ![昇降演算子の梯子と球面調和関数 Y_0^0, Y_1^0 の分布](../../assets/figures/quantum-mechanics/06_000-t2-light.svg#only-light)

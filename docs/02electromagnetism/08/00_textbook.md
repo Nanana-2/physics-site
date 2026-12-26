@@ -42,7 +42,7 @@ $$
 
 $X(x)$ は $\sin kx$ や $\cos kx$ の振動関数になり，$Y(y)$ は $\sinh ky$ や $\cosh ky$ などの指数関数的な関数になります。境界で電位が $0$ になる条件から許される $k$ を選び，それらの重ね合わせで残りの境界条件に合わせます。
 
-球対称な境界を扱うときは球座標 $(r, \theta)$ で $\phi(r, \theta) = R(r)\Theta(\theta)$ と同じように分離します。すると動径部分は $r^\ell$ と $r^{-(\ell+1)}$，角度部分はルジャンドル多項式 $P_\ell(\cos\theta)$ として解が求まります。
+軸のまわりに対称な境界を扱うときは球座標 $(r, \theta)$ で $\phi(r, \theta) = R(r)\Theta(\theta)$ と同じように分離します。すると動径部分は $r^\ell$ と $r^{-(\ell+1)}$，角度部分はルジャンドル多項式 $P_\ell(\cos\theta)$ として解が求まります。
 
 <div class="textbook-problems" markdown>
 - [ラプラス方程式の変数分離](08_010.md)
@@ -77,7 +77,7 @@ $$
 \phi(\boldsymbol{r}) \simeq \frac{1}{4\pi\varepsilon_0}\left(\frac{Q}{r} + \frac{\boldsymbol{p}\cdot\boldsymbol{r}}{r^3}\right)
 $$
 
-このように遠方の場を $\dfrac{1}{r}$ のべきで整理する手法を**多重極展開**といいます。全体が中性で $Q = 0$ のときは第2項の双極子項が主役になり，電場 $\boldsymbol{E} = -\nabla\phi$ は $\dfrac{1}{r^3}$ で減衰します。
+このように遠方の場を $\dfrac{1}{r}$ のべきで整理する手法を**多重極展開**といいます。全体が中性で $Q = 0$ のときは，双極子モーメントが0でなければ第2項の双極子項が主役になり，電場 $\boldsymbol{E} = -\nabla\phi$ は $\dfrac{1}{r^3}$ で減衰します。
 
 <div class="tb-box" data-title="電気双極子のポテンシャルと電場" markdown>
 $$
@@ -107,7 +107,7 @@ $$
 
 静電場や1周期平均した定常状態では，内部が受ける力の第 $i$ 成分が閉曲面上の面積分 $F_i = \displaystyle\oint_S \sum_j T_{ij} n_j\,dS$ で求まります。たとえば電場に垂直な面では $T_{zz} = +\dfrac{1}{2}\varepsilon_0 E^2$ となり，極板どうしが引き合う引力を電場の張力として計算することができます。
 
-また光が物体に当たるとき，エネルギー流束 $I = |\langle\boldsymbol{S}\rangle|$ に対応する運動量流束は $\dfrac{I}{c}$ です。光が完全に吸収されれば放射圧は $\dfrac{I}{c}$，完全反射されて運動量の向きが逆になれば $\dfrac{2I}{c}$ になります。
+また光が物体に当たるとき，エネルギー流束 $I = |\langle\boldsymbol{S}\rangle|$ に対応する運動量流束は $\dfrac{I}{c}$ です。面に垂直に入射した光が完全に吸収されれば放射圧は $\dfrac{I}{c}$，完全反射されて運動量の向きが逆になれば $\dfrac{2I}{c}$ になります。
 
 <div class="textbook-problems" markdown>
 - [電磁場の運動量とマクスウェル応力](08_050.md)

@@ -55,7 +55,7 @@ $$
 
 $$
 \begin{aligned}
-R &= \frac{J_{\mathrm{ref}}}{J_{\mathrm{inc}}} = \frac{|B|^2}{|A|^2} \\
+R &= \frac{|J_{\mathrm{ref}}|}{J_{\mathrm{inc}}} = \frac{|B|^2}{|A|^2} \\
 T &= \frac{J_{\mathrm{trans}}}{J_{\mathrm{inc}}} = \frac{k_2}{k_1}\frac{|C|^2}{|A|^2}
 \end{aligned}
 $$
@@ -94,7 +94,7 @@ $$
 ![ポテンシャル障壁における波の反射・減衰とトンネル効果](../../assets/figures/quantum-mechanics/04_000-t1-dark.svg#only-dark)
 </figure>
 
-注意したいのは，領域 II の解で $e^{-\kappa x}$ だけでなく増加する指数項 $e^{\kappa x}$ も残すことです。領域 II は幅 $a$ の有限な区間であって無限遠を含まないため $e^{\kappa x}$ は発散せず，右端 $x = a$ での反射波とつなぐために不可欠な成分になります。
+注意したいのは，領域 II の解で $e^{-\kappa x}$ だけでなく増加する指数項 $e^{\kappa x}$ も残すことです。領域 II は幅 $a$ の有限な区間であって無限遠を含まないため $e^{\kappa x}$ は発散せず，右端 $x = a$ で透過波とつなぐために不可欠な成分になります。
 
 境界 $x = 0$ と $x = a$ で波動関数とその微分を連続につないだ4本の式を連立して解くと，左右の波数がともに $k$ であることから透過率 $T = |F|^2/|A|^2$ が厳密に求まります。
 
@@ -158,7 +158,7 @@ $$
 ![滑らかなポテンシャル障壁と古典的転回点 x1, x2](../../assets/figures/quantum-mechanics/04_000-t2-dark.svg#only-dark)
 </figure>
 
-各位置 $x$ における局所的な減衰率を $\kappa(x) = \dfrac{\sqrt{2m[V(x) - E]}}{\hbar}$ とおくと，微小区間 $dx$ を通過するたびに透過確率に因子 $e^{-2\kappa(x)\,dx}$ が掛かります。それらを転回点 $x_1$ から $x_2$ まで掛け合わせた積が指数の積分になり，次の透過確率の公式が得られます。
+各位置 $x$ における局所的な減衰率を $\kappa(x) = \dfrac{\sqrt{2m[V(x) - E]}}{\hbar}$ とおきます。おおまかには，微小区間 $dx$ を通過するたびに透過確率に因子 $e^{-2\kappa(x)\,dx}$ が掛かると考えることができます。それらを転回点 $x_1$ から $x_2$ まで掛け合わせた積が指数の積分になり，次の透過確率の公式が得られます。
 
 $$
 T \approx \exp\left(-\frac{2}{\hbar}\int_{x_1}^{x_2} \sqrt{2m[V(x) - E]}\,dx\right)

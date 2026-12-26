@@ -120,7 +120,7 @@ $$
 
 $z$ 方向へ進む波 $e^{i(kz - \omega t)}$ を代入すると $k^2 = i\mu\sigma\omega$ が得られます。減衰する側の根をとると $k = \dfrac{1 + i}{\delta}$ となり，電場の振幅は $e^{-z/\delta}$ で減衰します。
 
-ここで $\delta = \sqrt{\dfrac{2}{\mu\sigma\omega}}$ を**表皮深さ**といいます。周波数 $\omega$ が高いほど $\delta$ が薄くなり，電流や電磁波が導体の表面に集中する**表皮効果**が現れます。
+ここで $\delta = \sqrt{\dfrac{2}{\mu\sigma\omega}}$ を**表皮深さ**といいます。角周波数 $\omega$ が高いほど $\delta$ が薄くなり，電流や電磁波が導体の表面に集中する**表皮効果**が現れます。
 
 <div class="textbook-problems" markdown>
 - [媒質中の電磁波](07_060.md)

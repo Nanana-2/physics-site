@@ -65,7 +65,7 @@ $$
 
 そこでかっこ内のベクトルを**電束密度** $\boldsymbol{D} \equiv \varepsilon_0\boldsymbol{E} + \boldsymbol{P}$ と定義します。すると $\nabla\cdot\boldsymbol{D} = \rho_f$ になり，右辺に自由電荷だけが残ります。
 
-両辺を領域 $V$ で積分して発散定理を使うと，誘電体中のガウスの法則 $\displaystyle\oint_S \boldsymbol{D}\cdot d\boldsymbol{S} = Q_f$ が得られます。未知の束縛電荷を求めずに自由電荷 $Q_f$ だけから $\boldsymbol{D}$ を定めることができます。
+両辺を領域 $V$ で積分して発散定理を使うと，誘電体中のガウスの法則 $\displaystyle\oint_S \boldsymbol{D}\cdot d\boldsymbol{S} = Q_f$ が得られます。対称性の高い系では，未知の束縛電荷を求めずに自由電荷 $Q_f$ だけから $\boldsymbol{D}$ を求めることができます。
 
 多くの絶縁体は電場に比例して分極する線形誘電体であり，$\boldsymbol{P} = \varepsilon_0\chi_e\boldsymbol{E}$ と書くことができます。誘電率 $\varepsilon = \varepsilon_0(1 + \chi_e) = \varepsilon_r\varepsilon_0$ を用いると $\boldsymbol{D} = \varepsilon\boldsymbol{E}$ になります。
 

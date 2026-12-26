@@ -178,7 +178,7 @@ $$
 
 $\hat{H}$ がエルミート演算子 $\hat{H}^\dagger = \hat{H}$ であるため，その指数関数 $\hat{U}(t)$ は $\hat{U}^\dagger(t)\hat{U}(t) = e^{i\hat{H}t/\hbar}e^{-i\hat{H}t/\hbar} = \hat{I}$ を満たすユニタリー演算子になります。その結果，時間発展の途中で状態のノルム $\langle\psi_{\mathrm{S}}(t)|\psi_{\mathrm{S}}(t)\rangle = \langle\psi_{\mathrm{S}}(0)|\hat{U}^\dagger\hat{U}|\psi_{\mathrm{S}}(0)\rangle = 1$ はつねに保たれます。
 
-実験で観測されるのは物理量 $\hat{A}$ の期待値です。この期待値に $\hat{U}(t)$ を代入して括弧の結び方を変えると，まったく同じ期待値を与える2通りの見方が現れます。
+測定をくり返したときの平均は，物理量 $\hat{A}$ の期待値になります。この期待値に $\hat{U}(t)$ を代入して括弧の結び方を変えると，まったく同じ期待値を与える2通りの見方が現れます。
 
 $$
 \begin{aligned}
