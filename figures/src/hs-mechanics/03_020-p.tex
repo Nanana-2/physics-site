@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Rod AB of length L = 4.8 from x=0 to x=4.8
+  \fill[black!12] (0,0.7) rectangle (4.8,0.92);
+  \draw[line width=0.7pt] (0,0.7) rectangle (4.8,0.92);
+  \node[left=1pt] at (0,0.81) {$\mathrm{A}$};
+  \node[right=1pt] at (4.8,0.81) {$\mathrm{B}$};
+
+  % Supports P at L/6=0.8, Q at 5L/6=4.0
+  \draw[line width=0.7pt] (0,0) -- (4.8,0);
+  \fill[black!20] (0.8,0.7) -- (0.62,0) -- (0.98,0) -- cycle;
+  \draw[line width=0.6pt] (0.8,0.7) -- (0.62,0) -- (0.98,0) -- cycle;
+  \node[below] at (0.8,0) {$\mathrm{P}$};
+
+  \fill[black!20] (4.0,0.7) -- (3.82,0) -- (4.18,0) -- cycle;
+  \draw[line width=0.6pt] (4.0,0.7) -- (3.82,0) -- (4.18,0) -- cycle;
+  \node[below] at (4.0,0) {$\mathrm{Q}$};
+
+  % Weight m at right end B (around x=4.6..4.8)
+  \fill[black!22] (4.35,0.92) rectangle (4.8,1.42);
+  \draw[line width=0.7pt] (4.35,0.92) rectangle (4.8,1.42);
+  \node[font=\small] at (4.575,1.17) {$m$};
+
+  % Dimensions
+  \draw[<->, line width=0.4pt] (0,1.68) -- (4.8,1.68);
+  \node[above, font=\small] at (2.4,1.68) {$L$};
+  \draw[dashed, line width=0.4pt] (0,0.92) -- (0,1.76);
+  \draw[dashed, line width=0.4pt] (4.8,1.42) -- (4.8,1.76);
+
+  \draw[<->, line width=0.4pt] (0,0.35) -- (0.8,0.35);
+  \node[left, font=\small] at (0.02,0.35) {};
+  \node[below, font=\small] at (0.36,0.33) {$\frac{L}{6}$};
+  \draw[<->, line width=0.4pt] (4.0,0.35) -- (4.8,0.35);
+  \node[below, font=\small] at (4.44,0.33) {$\frac{L}{6}$};
+\end{tikzpicture}
+\end{document}

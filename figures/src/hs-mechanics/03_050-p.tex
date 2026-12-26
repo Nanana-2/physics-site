@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Wall and floor
+  \draw[line width=0.9pt] (0,3.2) -- (0,0) -- (3.6,0);
+  \fill[black!10] (-0.2,0) rectangle (0,3.2);
+
+  % Rod AB: A=(2.6, 0), B=(0, 2.5)
+  \draw[line width=2.2pt, black!70] (2.6,0) -- (0,2.5);
+  \node[below right=-1pt] at (2.6,0) {$\mathrm{A}$};
+  \node[left=1pt] at (0,2.5) {$\mathrm{B}$};
+
+  % Angle theta at A
+  \draw[line width=0.5pt] (1.9,0) arc (180:136.1:0.7);
+  \node[font=\small] at (1.68,0.28) {$\theta$};
+
+  % Person/mass at distance x from A: t = 0.65 along A->B
+  \fill ({2.6 - 0.65*2.6}, {0.65*2.5}) circle (2.8pt);
+  \draw[<->, line width=0.4pt] ({2.6+0.18*0.693},{0.18*0.721}) -- ({2.6-0.65*2.6+0.18*0.693},{0.65*2.5+0.18*0.721});
+  \node[above right=-1pt, font=\small] at ({2.6-0.32*2.6+0.18},{0.32*2.5+0.18}) {$x$};
+
+  % Friction coeff mu on floor
+  \node[font=\small] at (3.2,0.25) {$\mu$};
+
+  % Gravity g
+  \draw[->] (3.3,2.5) -- (3.3,1.8);
+  \node[right] at (3.3,2.15) {$g$};
+\end{tikzpicture}
+\end{document}

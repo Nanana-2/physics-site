@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (3.8,0) node[right] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.6) node[above] {$y$};
+  \node[below left=-1pt] at (0,0) {$O$};
+
+  % Three squares of side 1.4
+  \fill[black!12] (0,0) rectangle (2.8,1.4);
+  \fill[black!12] (0,1.4) rectangle (1.4,2.8);
+  \draw[line width=0.7pt] (0,0) -- (2.8,0) -- (2.8,1.4) -- (1.4,1.4) -- (1.4,2.8) -- (0,2.8) -- cycle;
+  \draw[dashed, line width=0.4pt] (1.4,0) -- (1.4,1.4) -- (0,1.4);
+
+  \node[below] at (1.4,0) {$a$};
+  \node[below] at (2.8,0) {$2a$};
+  \node[left] at (0,1.4) {$a$};
+  \node[left] at (0,2.8) {$2a$};
+
+  % Target point (2a, 2a) and center (a, a)
+  \draw[dashed, line width=0.4pt] (2.8,0) -- (2.8,2.8) -- (0,2.8);
+  \fill (2.8,2.8) circle (2.2pt);
+  \node[above right=-1pt, font=\small] at (2.8,2.8) {$m'$};
+  \fill (1.4,1.4) circle (1.6pt);
+  \node[above right=-2pt, font=\small] at (1.4,1.4) {$(a,a)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,60 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.2,1.1);
+
+  % Rigid body blob
+  \draw[line width=0.7pt, fill=black!10]
+    (-0.4,-0.3) .. controls (0.4,1.2) and (2.2,1.9) .. (3.8,1.5)
+    .. controls (4.2,0.5) and (3.2,-0.5) .. (1.2,-0.6)
+    .. controls (0.2,-0.6) and (-0.6,-0.5) .. (-0.4,-0.3) -- cycle;
+
+  % Pivot O
+  \fill (O) circle (2.0pt);
+  \node[below left=-1pt] at (O) {$O$};
+
+  % Line of action of F (angle 55 deg through P=(3.2,1.1))
+  % Unit vector along F: u = (cos 55, sin 55) = (0.5736, 0.8192)
+  % Projection of O onto line: t0 = -(3.2*0.5736 + 1.1*0.8192) = -(1.8355 + 0.9011) = -2.7366
+  % Foot Q = P + t0 * u = (3.2 - 1.5697, 1.1 - 2.2418) = (1.6303, -1.1418)
+  % Let's use angle 115 deg (pointing up-left) so foot Q is clearly above/right!
+  % Wait: u = (cos 115, sin 115) = (-0.4226, 0.9063)
+  % t0 = -(3.2*(-0.4226) + 1.1*(0.9063)) = -(-1.3523 + 0.9969) = +0.3554
+  % Wait: if P=(3.2, 0.4) and F points up-right at 55 deg? Wait: u=(0.5736, 0.8192),
+  % Let's just define P=(3.0, 0.8) and F along 125 deg (u=(-0.5736, 0.8192)):
+  % t0 = -(3.0*(-0.5736) + 0.8*(0.8192)) = -(-1.7208 + 0.6554) = +1.0654
+  % Q = (3.0 - 0.6111, 0.8 + 0.8728) = (2.3889, 1.6728) -- inside/above! Even cleaner:
+  % Let's draw P=(2.8, 0.5) and line of action at 70 deg? Wait: at 70 deg, u=(0.342, 0.940):
+  % For F pointing UP-LEFT at 115 deg at P=(3.2, 0.3):
+  % Let's compute in TikZ or precompute cleanly:
+  % P=(3.0, 0.5), F direction = (-0.5, 0.866) (120 deg)
+  % Dot(P, u) = 3.0*(-0.5) + 0.5*(0.866) = -1.5 + 0.433 = -1.067
+  % Q = P - (P.u) u = (3.0, 0.5) + 1.067*(-0.5, 0.866) = (2.4665, 1.4240)
+  % Distance OQ = |3.0*0.866 - 0.5*(-0.5)| = 2.598 + 0.25 = 2.848!
+  \coordinate (P) at (3.0,0.5);
+  \coordinate (Q) at (2.4665,1.424);
+  \draw[dashed, line width=0.5pt] (3.6,-0.539) -- (1.8,2.578);
+
+  % Position vector r
+  \draw[->] (O) -- (P);
+  \node[below right=-1pt] at (1.55,0.22) {$r$};
+
+  % Force vector F at P
+  \draw[->, line width=1.1pt] (P) -- (2.15,1.972);
+  \node[right] at (2.32,1.85) {$F$};
+
+  % Lever arm l perpendicular to line of action
+  \draw[line width=0.65pt] (O) -- (Q);
+  \node[above left=-1pt] at (1.25,0.75) {$l = r\sin\theta$};
+  % Right-angle mark at Q (between Q->O and Q->P)
+  \draw[line width=0.45pt] (2.4665-0.156, 1.424-0.090) -- (2.4665-0.156+0.090, 1.424-0.090-0.156) -- (2.4665+0.090, 1.424-0.156);
+
+  % Angle theta at P between r extension and F
+  \draw[line width=0.5pt] (P) ++(9.46:0.55) arc (9.46:120:0.55);
+  \draw[dashed, line width=0.4pt] (P) -- (3.85,0.642);
+  \node[font=\small] at (3.55,0.85) {$\theta$};
+\end{tikzpicture}
+\end{document}
