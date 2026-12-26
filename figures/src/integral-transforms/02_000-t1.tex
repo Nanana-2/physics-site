@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-2.6,0) -- (2.7,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.2) -- (0,2.75) node[above, lbl] {$\delta_\varepsilon(x)$};
+
+  % Wide Gaussian (eps large)
+  \draw[line width=0.65pt, black!45, domain=-2.3:2.3, samples=120]
+    plot (\x, {0.75*exp(-\x*\x/0.9)});
+  % Medium Gaussian
+  \draw[line width=0.8pt, black!70, domain=-2.3:2.3, samples=140]
+    plot (\x, {1.45*exp(-\x*\x/0.24)});
+  % Narrow tall Gaussian (eps small)
+  \draw[line width=1.0pt, black, domain=-2.3:2.3, samples=180]
+    plot (\x, {2.35*exp(-\x*\x/0.07)});
+
+  \node[above right=1pt, lbl] at (0.18, 2.05) {$\varepsilon \to +0$};
+  \node[below, lbl] at (0, -0.04) {$0$};
+\end{tikzpicture}
+\end{document}

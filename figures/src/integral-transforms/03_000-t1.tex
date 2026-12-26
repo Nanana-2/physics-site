@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Left: Discrete spectrum of periodic function (period L)
+  \begin{scope}[shift={(0,0)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-1.8,0) -- (2.0,0) node[right, lbl] {$k$};
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,1.95) node[above, lbl] {$|c_n|$};
+
+    % Envelope dashed
+    \draw[dashed, line width=0.55pt, black!45, domain=-1.55:1.55, samples=80]
+      plot (\x, {1.45*exp(-\x*\x/0.75)});
+
+    % Discrete sticks spaced by Delta k
+    \foreach \kx in {-1.25, -1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25} {
+      \draw[line width=0.95pt] (\kx, 0) -- (\kx, {1.45*exp(-\kx*\kx/0.75)});
+      \fill (\kx, {1.45*exp(-\kx*\kx/0.75)}) circle (1.1pt);
+    }
+
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.5pt, black!70] (0.50, -0.22) -- (0.75, -0.22);
+    \node[below=1pt, lbl] at (0.625, -0.24) {$\Delta k$};
+  \end{scope}
+
+  % Arrow L -> infty
+  \draw[-{Stealth[length=4.5pt]}, line width=0.75pt, black!70] (2.45, 0.9) -- (3.45, 0.9) node[midway, above=2pt, lbl] {$L \to \infty$};
+
+  % Right: Continuous spectrum f_hat(k)
+  \begin{scope}[shift={(5.4,0)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-1.7,0) -- (2.0,0) node[right, lbl] {$k$};
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,1.95) node[above, lbl] {$|\hat{f}(k)|$};
+
+    \fill[black!10, domain=-1.55:1.55, samples=90]
+      (-1.55,0) -- plot (\x, {1.45*exp(-\x*\x/0.75)}) -- (1.55,0) -- cycle;
+    \draw[line width=1.0pt, domain=-1.55:1.55, samples=90]
+      plot (\x, {1.45*exp(-\x*\x/0.75)});
+    \node[below, lbl] at (0, -0.04) {$0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
