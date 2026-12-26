@@ -1,0 +1,62 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Compound pendulum: uniform rod of length l and mass M pivoted at O, distance h from CM G
+  \def\ang{28} % counterclockwise from downward vertical
+  \def\Ltop{0.85}
+  \def\Lbot{2.95} % total length = 3.80, midpoint (G) is at 1.05 below O
+  \def\hdist{1.05}
+  \def\hw{0.075}
+
+  % Unit vectors along rod (downward) and perpendicular (to upper-right)
+  \pgfmathsetmacro{\ux}{sin(\ang)}
+  \pgfmathsetmacro{\uy}{-cos(\ang)}
+  \pgfmathsetmacro{\nx}{cos(\ang)}
+  \pgfmathsetmacro{\ny}{sin(\ang)}
+
+  % Vertical reference line through O
+  \draw[dashed, line width=0.5pt, black!60] (0, 0.35) -- (0, -3.15);
+
+  % Uniform rod rotated about O
+  \begin{scope}[rotate=\ang]
+    \fill[black!12] (-\hw, \Ltop) rectangle (\hw, -\Lbot);
+    \draw[line width=0.85pt] (-\hw, \Ltop) rectangle (\hw, -\Lbot);
+  \end{scope}
+
+  % Pivot O and center of mass G
+  \fill (0, 0) circle (2.0pt);
+  \node[left=4pt, font=\small] at (0, 0.04) {$O$};
+
+  \pgfmathsetmacro{\Gx}{\hdist*\ux}
+  \pgfmathsetmacro{\Gy}{\hdist*\uy}
+  \fill (\Gx, \Gy) circle (1.8pt);
+  \node[left=5pt, font=\small] at (\Gx, \Gy - 0.04) {$G$};
+
+  % Angle theta from downward vertical
+  \draw[->, line width=0.6pt] (0, -1.55) arc[start angle=-90, end angle=-90+\ang, radius=1.55];
+  \node[font=\footnotesize] at (0.40, -1.78) {$\theta$};
+
+  % Dimension h (between O and G) offset to upper-right
+  \def\offh{0.42}
+  \draw[dashed, line width=0.45pt, black!55] (0, 0) -- (\offh*\nx, \offh*\ny);
+  \draw[dashed, line width=0.45pt, black!55] (\Gx, \Gy) -- (\Gx + \offh*\nx, \Gy + \offh*\ny);
+  \draw[<->, line width=0.55pt] (\offh*\nx, \offh*\ny) -- (\Gx + \offh*\nx, \Gy + \offh*\ny);
+  \node[above right=-1pt, font=\footnotesize] at (0.5*\Gx + \offh*\nx, 0.5*\Gy + \offh*\ny) {$h$};
+
+  % Dimension l (full rod length) offset further to upper-right
+  \def\offl{0.88}
+  \pgfmathsetmacro{\Tx}{-\Ltop*\ux}
+  \pgfmathsetmacro{\Ty}{-\Ltop*\uy}
+  \pgfmathsetmacro{\Bx}{\Lbot*\ux}
+  \pgfmathsetmacro{\By}{\Lbot*\uy}
+  \draw[dashed, line width=0.45pt, black!55] (\Tx, \Ty) -- (\Tx + \offl*\nx, \Ty + \offl*\ny);
+  \draw[dashed, line width=0.45pt, black!55] (\Bx, \By) -- (\Bx + \offl*\nx, \By + \offl*\ny);
+  \draw[<->, line width=0.55pt] (\Tx + \offl*\nx, \Ty + \offl*\ny) -- (\Bx + \offl*\nx, \By + \offl*\ny);
+  \node[above right=-1pt, font=\footnotesize] at (0.5*\Tx + 0.5*\Bx + \offl*\nx, 0.5*\Ty + 0.5*\By + \offl*\ny) {$l$};
+
+  % Gravity arrow
+  \draw[->, line width=0.8pt] (-1.15, -0.35) -- (-1.15, -1.25) node[midway, left, font=\small] {$g$};
+\end{tikzpicture}
+\end{document}

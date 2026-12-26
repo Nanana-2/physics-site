@@ -76,6 +76,7 @@ $\boldsymbol{v}_G$ は重心の速度，$\boldsymbol{F}_{\mathrm{ext}}$ は外�
 <div class="textbook-problems" markdown>
 - [慣性モーメントの導出](09_010.md)
 - [平行軸の定理](09_020.md)
+- [剛体振り子の周期](09_030.md)
 </div>
 
 ## 並進と回転が結びつく転がり運動
