@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Center of osculating circle
+  \coordinate (C0) at (2.2, 0.3);
+  % Osculating circle (dashed arc)
+  \draw[dashed, line width=0.55pt, black!50] (C0) ++(150:1.95) arc[start angle=150, end angle=45, radius=1.95];
+
+  % Space curve passing through P
+  \draw[line width=0.95pt] (0.15, 0.85) .. controls (1.1, 2.2) and (2.6, 2.45) .. (4.05, 1.55) node[right, lbl] {$\boldsymbol{r}(s)$};
+
+  % Point P on curve at angle 110 deg from C0: (2.2 + 1.95*cos(110), 0.3 + 1.95*sin(110)) = (1.533, 2.132)
+  \coordinate (P) at (1.533, 2.132);
+  \fill (P) circle (1.4pt);
+  \fill[black!60] (C0) circle (1.2pt);
+
+  % Radius vector / center of curvature line
+  \draw[dotted, line width=0.6pt, black!60] (C0) -- (P);
+  \node[right=1pt, lbl] at (1.92, 1.15) {$1/\kappa$};
+
+  % Tangent T (perpendicular to radius at 110 deg -> angle 20 deg, pointing right-downward)
+  \draw[-{Stealth[length=5pt]}, line width=1.0pt] (P) -- ++(-20:1.25) node[below right=-1pt, lbl] {$\boldsymbol{T}$};
+
+  % Principal normal N (pointing toward C0: angle -70 deg)
+  \draw[-{Stealth[length=5pt]}, line width=1.0pt] (P) -- ++(-70:1.05) node[left=2pt, lbl] {$\boldsymbol{N}$};
+
+  % Right angle mark between T and N
+  \draw[line width=0.45pt, black!60] (P) ++(-20:0.18) -- ++(-70:0.18) -- ++(160:0.18);
+
+  \node[above left=0pt, lbl] at (P) {$s$};
+\end{tikzpicture}
+\end{document}
