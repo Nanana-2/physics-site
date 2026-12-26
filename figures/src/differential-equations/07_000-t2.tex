@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Euler method step approximation vs exact solution curve
+  \draw[axis] (-0.2,0) -- (4.8,0) node[right, font=\small] {$t$};
+  \draw[axis] (0,-0.2) -- (0,3.1) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Exact curve y(t) = 0.5*exp(0.45*t)
+  \draw[line width=0.95pt] plot[domain=0.4:3.9, samples=60] (\x, {0.5*exp(0.45*\x)});
+  \node[above left=-1pt, lbl] at (3.7, 2.55) {$y(t)$};
+
+  % Euler steps starting at t0=0.6, h=1.0:
+  % y0 = 0.5*exp(0.27) = 0.655, slope = 0.45*0.655 = 0.295 -> y1 = 0.950
+  % t1 = 1.6, y1 = 0.950, slope = 0.45*0.950 = 0.4275 -> y2 = 1.378
+  % t2 = 2.6, y2 = 1.378, slope = 0.45*1.378 = 0.620 -> y3 = 1.998
+  \coordinate (P0) at (0.6, 0.655);
+  \coordinate (P1) at (1.6, 0.950);
+  \coordinate (P2) at (2.6, 1.378);
+  \coordinate (P3) at (3.6, 1.998);
+
+  \draw[line width=0.85pt, dashed] (P0) -- (P1) -- (P2) -- (P3);
+  \foreach \pt/\name in {P0/y_0, P1/y_1, P2/y_2, P3/y_3} {
+    \fill (\pt) circle (1.6pt);
+  }
+
+  \draw[dotted, line width=0.45pt] (0.6,0) -- (P0);
+  \draw[dotted, line width=0.45pt] (1.6,0) -- (P1);
+  \draw[dotted, line width=0.45pt] (2.6,0) -- (P2);
+  \draw[dotted, line width=0.45pt] (3.6,0) -- (P3);
+
+  \node[below, lbl] at (0.6,-0.04) {$t_0$};
+  \node[below, lbl] at (1.6,-0.04) {$t_1$};
+  \node[below, lbl] at (2.6,-0.04) {$t_2$};
+  \node[below, lbl] at (3.6,-0.04) {$t_3$};
+
+  \draw[<->, line width=0.45pt] (0.6, -0.45) -- (1.6, -0.45);
+  \node[below, lbl] at (1.1, -0.45) {$h$};
+\end{tikzpicture}
+\end{document}
