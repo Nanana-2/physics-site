@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.8pt] (-0.2,0) -- (5.2,0);
+  \draw[line width=1.0pt] (0.1,2.35) .. controls (0.8,0.4) and (1.4,0.0) .. (2.1,0.0)
+    -- (2.9,0.0) .. controls (3.5,0.0) and (3.9,1.2) .. (4.4,1.2)
+    .. controls (4.7,1.2) and (4.9,0.6) .. (5.05,0.2);
+
+  \fill (0.3,1.95) circle (3.2pt);
+  \node[above right=1pt, font=\small] at (0.3,1.95) {$m$};
+  \draw[dashed, line width=0.5pt] (0.3,1.95) -- (0.3,0);
+  \node[left, font=\small] at (0.3,1.0) {$H$};
+
+  \fill (2.5,0.08) circle (3.2pt);
+  \draw[->, line width=0.9pt] (2.5,0.08) -- (3.25,0.08);
+  \node[above, font=\small] at (2.95,0.12) {$v_1$};
+
+  \fill (4.4,1.25) circle (3.2pt);
+  \draw[->, line width=0.9pt] (4.4,1.25) -- (5.05,1.25);
+  \node[above, font=\small] at (4.75,1.28) {$v_2$};
+  \draw[dashed, line width=0.5pt] (4.4,1.2) -- (4.4,0);
+  \node[left, font=\small] at (4.4,0.6) {$h$};
+\end{tikzpicture}
+\end{document}
