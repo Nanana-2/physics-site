@@ -41,10 +41,8 @@ type: textbook
 - 静止および等速直線運動では，各座標軸の成分ごとに力の和が $0$ になります。
 </div>
 
-<aside class="rigor-note" data-summary="力をポテンシャルの傾きと圧力勾配の積分で統一する" markdown>
-重力 $mg$ やばねの弾性力 $kx$ のような保存力は，位置エネルギー $U(\boldsymbol{r})$ の負の勾配 $\boldsymbol{F} = -\nabla U$ という1本の式に統一されます。1次元では $F = -\dfrac{dU}{dx}$ となり，ばねは $U(x) = \dfrac{1}{2}kx^2$ を微分して $F = -kx$，重力は $U(y) = mgy$ を微分して $F = -mg$ になります。つり合いの位置 $\dfrac{dU}{dx} = 0$ が安定か不安定かも，2階微分 $\dfrac{d^2 U}{dx^2}$ の符号だけで見分けることができます。
-
-浮力も同様に，直方体の上下面の圧力差を引く考え方を一般の曲面へ広げると，圧力勾配 $\nabla p = (0, 0, -\rho_0 g)$ にガウスの発散定理を用いることで物体の形によらず体積 $V$ だけで $\boldsymbol{F} = -\displaystyle\oint_S p\,\boldsymbol{n}\,dS = -\displaystyle\int_V \nabla p\,dV = (0, 0, \rho_0 V g)$ が一括で導かれます。
+<aside class="rigor-note" data-summary="力をポテンシャルの傾きで統一する" markdown>
+重力 $mg$ やばねの弾性力 $kx$ のような [保存力とポテンシャルエネルギー](../../01mechanics/03/03_020.md) の関係は，位置エネルギー $U(\boldsymbol{r})$ の負の勾配 $\boldsymbol{F} = -\nabla U$ という1本の式に統一されます。1次元では $F = -\dfrac{dU}{dx}$ となり，ばねは $U(x) = \dfrac{1}{2}kx^2$ を微分して $F = -kx$，重力は $U(y) = mgy$ を微分して $F = -mg$ になります。つり合いの位置 $\dfrac{dU}{dx} = 0$ が安定か不安定かも，[ポテンシャルの展開と安定平衡](../../01mechanics/03/03_070.md) のように2階微分 $\dfrac{d^2 U}{dx^2}$ の符号だけで見分けることができます。
 </aside>
 
 <div class="textbook-problems" markdown>
