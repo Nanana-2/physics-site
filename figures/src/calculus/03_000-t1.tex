@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Mean value theorem: chord AB parallel to tangent at c
+  \draw[axis] (0,0) -- (5.2,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,0) -- (0,3.2) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Curve: y = 0.7 + 1.5*sin(0.85*(x-0.6)) + 0.3*(x-0.6)
+  % Let's use clean quadratic/cubic: y = -0.25*(x - 2.9)^2 + 0.38*(x - 0.8) + 1.85
+  % Check slope at x: y'(x) = -0.5*(x-2.9) + 0.38
+  % Chord from a=0.8 to b=4.4:
+  % y(0.8) = -0.25*(4.41) + 0 + 1.85 = 0.7475
+  % y(4.4) = -0.25*(2.25) + 0.38*3.6 + 1.85 = -0.5625 + 1.368 + 1.85 = 2.6555
+  % Chord slope = (2.6555 - 0.7475)/3.6 = 1.908/3.6 = 0.53
+  % c where y'(c) = 0.53: -0.5*(c-2.9) + 0.38 = 0.53 => c - 2.9 = -0.30 => c = 2.6
+  % y(2.6) = -0.25*(0.09) + 0.38*(1.8) + 1.85 = -0.0225 + 0.684 + 1.85 = 2.5115
+  \draw[line width=0.95pt] plot[domain=0.45:4.7, samples=60] (\x, {-0.25*(\x-2.9)^2 + 0.38*(\x-0.8) + 1.85});
+  \node[right, lbl] at (4.65, 2.6) {$y = f(x)$};
+
+  % Chord AB
+  \draw[line width=0.75pt, dashed] (0.8, 0.7475) -- (4.4, 2.6555);
+
+  % Tangent at c=2.6: y = 2.5115 + 0.53*(x - 2.6)
+  \draw[line width=0.85pt] (1.3, {2.5115 + 0.53*(1.3-2.6)}) -- (3.9, {2.5115 + 0.53*(3.9-2.6)});
+
+  % Vertical guides
+  \draw[dashed, line width=0.4pt, black!55] (0.8,0) -- (0.8,0.7475);
+  \draw[dashed, line width=0.4pt, black!55] (2.6,0) -- (2.6,2.5115);
+  \draw[dashed, line width=0.4pt, black!55] (4.4,0) -- (4.4,2.6555);
+
+  \fill (0.8,0.7475) circle (1.6pt) node[above left=-1pt, lbl] {$A$};
+  \fill (2.6,2.5115) circle (1.6pt);
+  \fill (4.4,2.6555) circle (1.6pt) node[below right=-1pt, lbl] {$B$};
+
+  \node[below, lbl] at (0.8,-0.04) {$a$};
+  \node[below, lbl] at (2.6,-0.04) {$c$};
+  \node[below, lbl] at (4.4,-0.04) {$b$};
+  \node[above left=-1pt, lbl] at (2.3, 2.45) {$f'(c)$};
+\end{tikzpicture}
+\end{document}

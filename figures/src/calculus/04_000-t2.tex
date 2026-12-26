@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Arc length element ds = sqrt(dx^2 + dy^2)
+  \draw[axis] (0,0) -- (4.8,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,0) -- (0,3.1) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Smooth curve
+  \draw[line width=0.95pt] (0.5, 0.5) .. controls (1.7, 0.8) and (2.8, 1.8) .. (4.2, 2.75);
+  \node[above left, lbl] at (4.1, 2.65) {$C$};
+
+  % Infinitesimal triangle around (2.0, 1.15) to (3.1, 1.95)
+  \coordinate (P) at (1.95, 1.12);
+  \coordinate (Q) at (3.15, 2.02);
+  \coordinate (R) at (3.15, 1.12);
+
+  \draw[line width=0.7pt] (P) -- (R) -- (Q);
+  \draw[line width=1.1pt] (P) -- (Q);
+  \draw[line width=0.45pt] (3.0, 1.12) -- (3.0, 1.27) -- (3.15, 1.27);
+
+  \fill (P) circle (1.5pt);
+  \fill (Q) circle (1.5pt);
+
+  \node[below, lbl] at (2.55, 1.10) {$dx$};
+  \node[right, lbl] at (3.18, 1.57) {$dy$};
+  \node[above left=-1pt, lbl] at (2.55, 1.58) {$ds$};
+\end{tikzpicture}
+\end{document}

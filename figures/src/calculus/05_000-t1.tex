@@ -1,0 +1,56 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Total differential df and tangent plane to z = f(x, y)
+  % Oblique 3D axes: x down-left, y right, z up
+  \coordinate (O) at (1.5, 0.7);
+  \draw[axis] (O) -- (0.1, -0.25) node[below left=-1pt, font=\small] {$x$};
+  \draw[axis] (O) -- (4.8, 0.7) node[right, font=\small] {$y$};
+  \draw[axis] (O) -- (1.5, 3.35) node[above, font=\small] {$z$};
+  \node[above left=-1pt, lbl] at (O) {$O$};
+
+  % Surface patch (subtle dashed outline)
+  \draw[line width=0.7pt, black!60]
+    (0.7, 1.9) .. controls (1.9, 2.3) and (3.2, 2.3) .. (4.3, 1.8)
+    .. controls (4.1, 1.3) and (3.7, 1.0) .. (3.2, 0.9)
+    .. controls (2.2, 1.2) and (1.1, 1.2) .. (0.4, 1.1)
+    .. controls (0.5, 1.5) and (0.6, 1.7) .. (0.7, 1.9);
+
+  % Tangent plane parallelogram around P = (2.4, 2.1)
+  \coordinate (P) at (2.4, 2.05);
+  \coordinate (T1) at (1.55, 1.65);
+  \coordinate (T2) at (3.65, 1.85);
+  \coordinate (T3) at (4.15, 2.55);
+  \coordinate (T4) at (2.05, 2.35);
+
+  \fill[black!10] (T1) -- (T2) -- (T3) -- (T4) -- cycle;
+  \draw[line width=0.8pt] (T1) -- (T2) -- (T3) -- (T4) -- cycle;
+
+  % Point P and displaced point Q_tan on tangent plane
+  \coordinate (Q0) at (3.45, 2.08);
+  \coordinate (Q1) at (3.45, 2.32);
+
+  \draw[dashed, line width=0.45pt, black!55] (P) -- (Q0) -- (Q1);
+  \draw[line width=0.85pt] (P) -- (Q1);
+
+  % Horizontal reference and df height
+  \draw[-{Stealth[length=3.5pt]}, line width=0.7pt] (Q0) -- (Q1);
+  \node[right, lbl] at (3.48, 2.20) {$df$};
+
+  % Projections on (x,y) plane
+  \coordinate (Px) at (2.4, 0.48);
+  \coordinate (Qx) at (3.45, 0.25);
+  \draw[dotted, line width=0.45pt] (P) -- (Px);
+  \draw[dotted, line width=0.45pt] (Q0) -- (Qx);
+  \draw[->, line width=0.65pt] (Px) -- (Qx) node[midway, below, lbl] {$(dx, dy)$};
+
+  \fill (P) circle (1.6pt) node[above left=-1pt, lbl] {$P$};
+  \fill (Q1) circle (1.5pt);
+\end{tikzpicture}
+\end{document}

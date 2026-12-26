@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Left: (u,v) plane
+  \begin{scope}[shift={(0,0)}]
+    \draw[axis] (-0.1,0) -- (1.9,0) node[right, font=\small] {$u$};
+    \draw[axis] (0,-0.1) -- (0,2.1) node[above, font=\small] {$v$};
+    \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+    \fill[black!14] (0.6, 0.6) rectangle (1.35, 1.35);
+    \draw[line width=0.8pt] (0.6, 0.6) rectangle (1.35, 1.35);
+
+    \node[below, lbl] at (0.975, 0.58) {$du$};
+    \node[left, lbl] at (0.58, 0.975) {$dv$};
+  \end{scope}
+
+  % Mapping arrow with clean margin
+  \draw[->, line width=0.8pt] (2.15, 1.0) -- (3.15, 1.0);
+  \node[above, lbl] at (2.65, 1.06) {$|J|\,du\,dv$};
+
+  % Right: (x,y) plane shifted cleanly right
+  \begin{scope}[shift={(3.55,0)}]
+    \draw[axis] (-0.1,0) -- (2.9,0) node[right, font=\small] {$x$};
+    \draw[axis] (0,-0.1) -- (0,2.1) node[above, font=\small] {$y$};
+    \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+    \coordinate (A) at (1.05, 0.45);
+    \coordinate (B) at (2.20, 0.78);
+    \coordinate (D) at (1.40, 1.45);
+    \coordinate (C) at (2.55, 1.78);
+
+    \fill[black!14] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[line width=0.8pt] (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw[-{Stealth[length=3.5pt]}, line width=0.9pt] (A) -- (B);
+    \draw[-{Stealth[length=3.5pt]}, line width=0.9pt] (A) -- (D);
+
+    \node[below right=-1pt, lbl] at (1.55, 0.56) {$\dfrac{\partial\boldsymbol{r}}{\partial u}du$};
+    \node[left, lbl] at (1.16, 1.05) {$\dfrac{\partial\boldsymbol{r}}{\partial v}dv$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
