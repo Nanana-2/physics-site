@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Rigid sealed container
+  \fill[black!10] (0,0) rectangle (2.2,1.9);
+  \draw[line width=1.1pt] (0,0) rectangle (2.2,1.9);
+
+  % Heat arrows Q from below
+  \draw[->, line width=0.9pt] (0.7,-0.6) -- (0.7,0.15);
+  \draw[->, line width=0.9pt] (1.5,-0.6) -- (1.5,0.15);
+  \node[right, font=\footnotesize] at (1.55,-0.3) {$Q$};
+
+  % Gas state inside
+  \node[font=\footnotesize] at (1.1,1.15) {$V_0 = \mathrm{const.}$};
+  \node[font=\footnotesize] at (1.1,0.65) {$n,\; T_1 \to T_2$};
+\end{tikzpicture}
+\end{document}

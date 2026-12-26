@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical cylinder under constant pressure P0
+  \draw[line width=0.9pt] (0,0) -- (0,2.7);
+  \draw[line width=0.9pt] (2.0,0) -- (2.0,2.7);
+  \draw[line width=0.9pt] (0,0) -- (2.0,0);
+
+  % Dashed initial piston position (V1)
+  \draw[dashed, line width=0.5pt] (0,1.25) -- (2.0,1.25);
+
+  % Final piston position (V2)
+  \fill[black!15] (0,1.95) rectangle (2.0,2.2);
+  \draw[line width=0.9pt] (0,1.95) rectangle (2.0,2.2);
+
+  % Constant pressure arrows from top
+  \draw[->, line width=0.8pt] (0.5,2.75) -- (0.5,2.22);
+  \draw[->, line width=0.8pt] (1.0,2.75) -- (1.0,2.22);
+  \draw[->, line width=0.8pt] (1.5,2.75) -- (1.5,2.22);
+  \node[above, font=\footnotesize] at (1.0,2.75) {$P_0$};
+
+  % Heat arrow from bottom
+  \draw[->, line width=0.9pt] (1.0,-0.6) -- (1.0,0.15);
+  \node[right, font=\footnotesize] at (1.05,-0.32) {$Q$};
+
+  % Gas labels
+  \node[font=\footnotesize] at (1.0,0.65) {$n,\; C_V$};
+  \node[right, font=\scriptsize] at (2.1,1.6) {$\Delta V$};
+  \draw[<->, line width=0.45pt] (2.08,1.25) -- (2.08,1.95);
+\end{tikzpicture}
+\end{document}

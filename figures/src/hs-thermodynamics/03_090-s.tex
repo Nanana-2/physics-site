@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % P-V diagram for spring-piston linear rise from (V0, P0) to (2V0, P1)
+  \draw[->, line width=0.4pt] (0,0) -- (4.0,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.1) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded trapezoid from V0=1.5 to 2V0=3.0, P0=1.2 to P1=2.4
+  \fill[black!12] (1.5,0) -- (1.5,1.2) -- (3.0,2.4) -- (3.0,0) -- cycle;
+
+  % Guide lines
+  \draw[dashed, line width=0.4pt] (1.5,0) -- (1.5,1.2);
+  \draw[dashed, line width=0.4pt] (0,1.2) -- (1.5,1.2);
+  \draw[dashed, line width=0.4pt] (3.0,0) -- (3.0,2.4);
+  \draw[dashed, line width=0.4pt] (0,2.4) -- (3.0,2.4);
+  \draw[dashed, line width=0.4pt] (1.5,1.2) -- (3.0,1.2);
+
+  % Linear process segment
+  \draw[->, line width=1.0pt] (1.5,1.2) -- (3.0,2.4);
+  \fill (1.5,1.2) circle (2pt);
+  \fill (3.0,2.4) circle (2pt);
+
+  % Labels
+  \node[below, font=\footnotesize] at (1.5,0) {$V_0$};
+  \node[below, font=\footnotesize] at (3.0,0) {$2V_0$};
+  \node[left, font=\footnotesize] at (0,1.2) {$P_0$};
+  \node[left, font=\footnotesize] at (0,2.4) {$P_1$};
+  \node[font=\footnotesize] at (2.25,0.65) {$W$};
+\end{tikzpicture}
+\end{document}
