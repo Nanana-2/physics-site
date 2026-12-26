@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (0,0) -- (4.8,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.3) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded area under curve from V1=1.0 to V2=3.9
+  % Curve P(V) = 2.6 - 0.14*(V-0.7)^2
+  \fill[black!12]
+    plot[domain=1.0:3.9, samples=40] (\x, {2.7 - 0.15*(\x-0.6)*(\x-0.6)})
+    -- (3.9,0) -- (1.0,0) -- cycle;
+
+  % Thin strip of width dV around V = 2.35
+  \fill[black!25] (2.22,0) rectangle (2.52,{2.7 - 0.15*(2.37-0.6)*(2.37-0.6)});
+  \draw[line width=0.5pt] (2.22,0) -- (2.22,{2.7 - 0.15*(2.37-0.6)*(2.37-0.6)});
+  \draw[line width=0.5pt] (2.52,0) -- (2.52,{2.7 - 0.15*(2.37-0.6)*(2.37-0.6)});
+
+  % Guide lines
+  \draw[dashed, line width=0.4pt] (1.0,0) -- (1.0,{2.7 - 0.15*(1.0-0.6)*(1.0-0.6)});
+  \draw[dashed, line width=0.4pt] (0,{2.7 - 0.15*(1.0-0.6)*(1.0-0.6)}) -- (1.0,{2.7 - 0.15*(1.0-0.6)*(1.0-0.6)});
+  \draw[dashed, line width=0.4pt] (3.9,0) -- (3.9,{2.7 - 0.15*(3.9-0.6)*(3.9-0.6)});
+  \draw[dashed, line width=0.4pt] (0,{2.7 - 0.15*(3.9-0.6)*(3.9-0.6)}) -- (3.9,{2.7 - 0.15*(3.9-0.6)*(3.9-0.6)});
+
+  % Process curve with arrow
+  \draw[line width=1.0pt] plot[domain=1.0:2.45, samples=30] (\x, {2.7 - 0.15*(\x-0.6)*(\x-0.6)});
+  \draw[->, line width=1.0pt] plot[domain=2.45:3.9, samples=30] (\x, {2.7 - 0.15*(\x-0.6)*(\x-0.6)});
+
+  % Endpoints A and B
+  \fill (1.0,{2.7 - 0.15*(1.0-0.6)*(1.0-0.6)}) circle (1.8pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{A}$};
+  \fill (3.9,{2.7 - 0.15*(3.9-0.6)*(3.9-0.6)}) circle (1.8pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{B}$};
+
+  % Labels on axes
+  \node[below, font=\footnotesize] at (1.0,0) {$V_1$};
+  \node[below, font=\footnotesize] at (3.9,0) {$V_2$};
+  \node[left, font=\footnotesize] at (0,{2.7 - 0.15*(1.0-0.6)*(1.0-0.6)}) {$P_1$};
+  \node[left, font=\footnotesize] at (0,{2.7 - 0.15*(3.9-0.6)*(3.9-0.6)}) {$P_2$};
+
+  % Strip labels
+  \node[below, font=\scriptsize] at (2.37,0) {$dV$};
+  \node[font=\footnotesize] at (1.62,0.95) {$W$};
+  \node[above, font=\scriptsize] at (2.37,2.62) {$P\,dV$};
+  \draw[->, line width=0.45pt] (2.37,2.62) -- (2.37,1.85);
+\end{tikzpicture}
+\end{document}

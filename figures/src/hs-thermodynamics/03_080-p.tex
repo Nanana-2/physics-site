@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Insulated cylinder of total length 4.6, height 1.8
+  \draw[line width=1.4pt] (0,0) rectangle (4.6,1.8);
+  \draw[line width=0.6pt] (-0.12,-0.12) rectangle (4.72,1.92);
+
+  % Smooth adiabatic piston at center x = 2.3
+  \fill[black!18] (2.15,0.02) rectangle (2.45,1.78);
+  \draw[line width=0.9pt] (2.15,0.02) rectangle (2.45,1.78);
+
+  % Heater coil in chamber A (left bottom)
+  \draw[line width=0.7pt] (0.4,0.3) -- (0.65,0.3) -- (0.72,0.45) -- (0.86,0.15) -- (1.0,0.45) -- (1.14,0.15) -- (1.28,0.45) -- (1.35,0.3) -- (1.6,0.3);
+  \draw[->, line width=0.8pt] (1.0,0.52) -- (1.0,0.88) node[right, midway, font=\scriptsize] {$Q$};
+
+  % Chamber labels
+  \node[font=\footnotesize] at (1.07,1.35) {$\mathrm{A}$};
+  \node[font=\scriptsize] at (1.07,1.02) {$P_0,\; V_0,\; T_0$};
+  \node[font=\footnotesize] at (3.53,1.35) {$\mathrm{B}$};
+  \node[font=\scriptsize] at (3.53,0.9) {$P_0,\; V_0,\; T_0$};
+\end{tikzpicture}
+\end{document}

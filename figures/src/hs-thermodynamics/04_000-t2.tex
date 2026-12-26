@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Carnot cycle on P-V diagram
+  % State 1: (1.0, 2.65)  -- TH*V1 = 2.65
+  % State 2: (2.2, 1.2045) -> wait: let's scale cleanly using exact math!
+  % Use TH: P*V = 2.8 -> (1.1, 2.545) to (2.2, 1.273)
+  % Adiabatic (gamma=5/3): P*V^(5/3) = const
+  % State 2 = (2.2, 1.273) -> P*V^(5/3) = 1.273 * 2.2^1.6667 = 4.742 -> at V3=3.3, P3=0.648
+  % Then TC: P*V = 3.3*0.648 = 2.138 -> wait: 2.138/2.8 ratio = 0.76 (a bit close); let's pick TH/TC = 2!
+  % TH: P*V = 3.2 -> (1.1, 2.909) to (2.0, 1.600) -> wait keep P1 <= 2.7:
+  % P*V = 2.7 -> V1=1.0 (P1=2.7), V2=1.9 (P2=1.421)
+  % TC: P*V = 1.35 -> adiabatic V2=1.9 -> P*V^(5/3) = 1.421 * 1.9^1.6667 = 4.142 -> crosses P*V=1.35 when V^(2/3) = 4.142/1.35 = 3.068 -> V3 = 5.37 (too wide!)
+  % Pick gamma_eff visual or larger TC ratio? With gamma = 5/3, TH/TC = (V3/V2)^(2/3). If V3/V2 = 2.0, TH/TC = 2^(2/3) = 1.587.
+  % Let's use TH: PV = 2.6, V1=1.0 (P1=2.60), V2=2.0 (P2=1.30).
+  % Adiabat 2->3: P(V) = 1.30 * (2.0/V)^1.6667 -> at V3=3.8, P3 = 1.30 * (2/3.8)^1.6667 = 0.445.
+  % TC: PV = 3.8 * 0.445 = 1.69 -> adiabat 4->1: P(V) = 2.60 * (1.0/V)^1.6667 -> crosses PV=1.69 at V4 = (2.60/1.69)^1.5 = 1.90, P4 = 0.89!
+  \draw[->, line width=0.4pt] (0,0) -- (4.7,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.2) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded Carnot interior
+  \fill[black!12]
+    plot[domain=1.0:2.0, samples=30] (\x, {2.6/\x}) --
+    plot[domain=2.0:3.8, samples=30] (\x, {1.3*(2.0/\x)^(1.6667)}) --
+    plot[domain=3.8:1.9, samples=30] (\x, {1.69/\x}) --
+    plot[domain=1.9:1.0, samples=30] (\x, {2.6*(1.0/\x)^(1.6667)}) -- cycle;
+
+  % 1->2 Isothermal (TH)
+  \draw[->, line width=1.0pt] plot[domain=1.0:2.0, samples=30] (\x, {2.6/\x});
+  % 2->3 Adiabatic (dashed)
+  \draw[->, dashed, dash pattern=on 4pt off 2.5pt, line width=0.9pt] plot[domain=2.0:3.8, samples=30] (\x, {1.3*(2.0/\x)^(1.6667)});
+  % 3->4 Isothermal (TC)
+  \draw[->, line width=1.0pt] plot[domain=3.8:1.9, samples=30] (\x, {1.69/\x});
+  % 4->1 Adiabatic (dashed)
+  \draw[->, dashed, dash pattern=on 4pt off 2.5pt, line width=0.9pt] plot[domain=1.9:1.0, samples=30] (\x, {2.6*(1.0/\x)^(1.6667)});
+
+  % Corner points 1, 2, 3, 4
+  \fill (1.0,2.6) circle (1.8pt) node[above left=-2pt, font=\footnotesize] {$1$};
+  \fill (2.0,1.3) circle (1.8pt) node[above right=-1pt, font=\footnotesize] {$2$};
+  \fill (3.8,0.445) circle (1.8pt) node[right, font=\footnotesize] {$3$};
+  \fill (1.9,0.89) circle (1.8pt) node[below left=-1pt, font=\footnotesize] {$4$};
+
+  % Heat labels
+  \draw[->, line width=0.8pt] (1.75,2.52) -- (1.45,1.88);
+  \node[above right=-2pt, font=\footnotesize] at (1.72,2.45) {$Q_{\mathrm{H}}\; (T_{\mathrm{H}})$};
+
+  \draw[->, line width=0.8pt] (2.55,0.65) -- (2.35,0.16);
+  \node[right, font=\footnotesize] at (2.42,0.24) {$Q_{\mathrm{C}}\; (T_{\mathrm{C}})$};
+\end{tikzpicture}
+\end{document}

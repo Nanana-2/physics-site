@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Box with N molecules hitting right wall of area S = L^2
+  \draw[line width=0.95pt] (0,0) rectangle (3.3,2.3);
+  \fill[black!15] (3.3,0) rectangle (3.45,2.3);
+  \draw[line width=0.95pt] (3.3,0) -- (3.3,2.3);
+
+  \draw[<->, line width=0.5pt] (0,-0.28) -- (3.3,-0.28) node[midway, below, font=\footnotesize] {$L$};
+  \node[right, font=\footnotesize] at (3.5,1.15) {$S = L^2$};
+
+  % Several molecules with velocity vectors
+  \fill (0.7,1.65) circle (2.2pt);
+  \draw[->, line width=0.75pt] (0.7,1.65) -- (1.25,1.85);
+
+  \fill (1.45,0.65) circle (2.2pt);
+  \draw[->, line width=0.75pt] (1.45,0.65) -- (2.05,0.45);
+
+  \fill (2.25,1.45) circle (2.2pt);
+  \draw[->, line width=0.75pt] (2.25,1.45) -- (2.85,1.60);
+
+  \fill (1.05,1.10) circle (2.2pt);
+  \draw[->, line width=0.75pt] (1.05,1.10) -- (0.55,0.85);
+
+  \fill (2.60,0.80) circle (2.2pt);
+  \draw[->, line width=0.75pt] (2.60,0.80) -- (3.15,0.95);
+
+  \node[above, font=\footnotesize] at (1.65,2.35) {$N,\, m$};
+\end{tikzpicture}
+\end{document}

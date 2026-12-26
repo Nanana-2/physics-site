@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top rod: length L0 at T0
+  \fill[black!15] (0,1.0) rectangle (3.4,1.35);
+  \draw[line width=0.85pt] (0,1.0) rectangle (3.4,1.35);
+  \node[left, font=\footnotesize] at (0,1.175) {$T_0$};
+  \draw[<->, line width=0.5pt] (0,1.55) -- (3.4,1.55) node[midway, above, font=\footnotesize] {$L_0$};
+
+  % Bottom rod: expanded to L0 + Delta L at T0 + Delta T
+  \fill[black!15] (0,0.0) rectangle (4.05,0.35);
+  \fill[black!30] (3.4,0.0) rectangle (4.05,0.35);
+  \draw[line width=0.85pt] (0,0.0) rectangle (4.05,0.35);
+  \draw[dashed, line width=0.55pt] (3.4,0.0) -- (3.4,1.0);
+  \node[left, font=\footnotesize] at (0,0.175) {$T_0 + \Delta T$};
+  \draw[<->, line width=0.5pt] (3.4,-0.25) -- (4.05,-0.25) node[midway, below, font=\footnotesize] {$\Delta L$};
+\end{tikzpicture}
+\end{document}

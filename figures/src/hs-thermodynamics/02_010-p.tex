@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (3.8,0) node[right, font=\small] {$x$};
+  \draw[line width=0.95pt] (0,0) rectangle (3.0,2.3);
+  \fill[black!15] (3.0,0) rectangle (3.15,2.3);
+  \draw[line width=0.95pt] (3.0,0) -- (3.0,2.3);
+
+  \draw[<->, line width=0.5pt] (0,-0.32) -- (3.0,-0.32) node[midway, below, font=\footnotesize] {$L$};
+
+  \coordinate (A) at (0.85,0.68);
+  \coordinate (B) at (3.0,1.25);
+  \coordinate (C) at (1.10,1.80);
+
+  \draw[->, line width=0.95pt] (A) -- (B);
+  \draw[->, line width=0.95pt] (B) -- (C);
+  \fill (A) circle (2.8pt);
+  \fill (B) circle (1.8pt);
+
+  \node[left=2pt, font=\footnotesize] at (A) {$m$};
+  \node[below=2pt, font=\scriptsize] at (1.92,0.88) {$(v_x,\, v_y,\, v_z)$};
+  \node[above=2pt, font=\scriptsize] at (1.95,1.62) {$(-v_x,\, v_y,\, v_z)$};
+\end{tikzpicture}
+\end{document}

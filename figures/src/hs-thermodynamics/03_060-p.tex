@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes: V0 = 1.0, 8V0 = 4.0 (compressed horizontal scale visually, or log-like clean schematic)
+  % Let A = (1.1, 2.5), B = (3.6, 0.55)
+  \draw[->, line width=0.4pt] (0,0) -- (4.5,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.1) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Dashed isotherm through A: P*V = 1.1*2.5 = 2.75
+  \draw[dashed, line width=0.45pt] plot[domain=0.95:3.85, samples=40] (\x, {2.75/\x});
+  \node[above right=-2pt, font=\scriptsize] at (3.3,{2.75/3.3}) {$T = T_0$};
+
+  % Guide lines for A and B
+  \draw[dashed, line width=0.4pt] (1.1,0) -- (1.1,2.5);
+  \draw[dashed, line width=0.4pt] (0,2.5) -- (1.1,2.5);
+  \draw[dashed, line width=0.4pt] (3.6,0) -- (3.6,0.42);
+  \draw[dashed, line width=0.4pt] (0,0.42) -- (3.6,0.42);
+
+  % Adiabatic curve P*V^(5/3) = const: from (1.1,2.5) to (3.6, 2.5*(1.1/3.6)^(5/3)=0.346 -> scale smoothly for visual clarity: 2.5*(1.1/x)^1.55)
+  \draw[->, line width=1.0pt] plot[domain=1.1:3.6, samples=40] (\x, {2.5*(1.1/\x)^(1.505)});
+
+  % Points A and B
+  \fill (1.1,2.5) circle (2pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{A}$};
+  \fill (3.6,0.42) circle (2pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{B}$};
+
+  % Labels
+  \node[below, font=\footnotesize] at (1.1,0) {$V_0$};
+  \node[below, font=\footnotesize] at (3.6,0) {$8V_0$};
+  \node[left, font=\footnotesize] at (0,2.5) {$P_0$};
+  \node[left, font=\footnotesize] at (0,0.42) {$P_1$};
+\end{tikzpicture}
+\end{document}

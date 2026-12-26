@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Hot air balloon floating in air (T0, P0)
+  % Balloon envelope (circle + neck)
+  \fill[black!10] (0,0.45) circle (1.25);
+  \draw[line width=0.95pt] (-0.32,-0.74) arc (-105:285:1.25);
+  \draw[line width=0.8pt] (-0.32,-0.74) -- (-0.25,-1.05);
+  \draw[line width=0.8pt] (0.32,-0.74) -- (0.25,-1.05);
+
+  % Basket
+  \draw[line width=0.7pt] (-0.25,-1.05) -- (-0.28,-1.35);
+  \draw[line width=0.7pt] (0.25,-1.05) -- (0.28,-1.35);
+  \fill[black!22] (-0.32,-1.35) rectangle (0.32,-1.65);
+  \draw[line width=0.85pt] (-0.32,-1.35) rectangle (0.32,-1.65);
+
+  % Inside labels
+  \node[font=\small] at (0,0.65) {$V,\, T$};
+  \node[font=\footnotesize] at (0,0.20) {$P_0$};
+
+  % Outside air labels
+  \node[right, font=\footnotesize] at (1.55,1.05) {$P_0,\, T_0$};
+
+  % Force arrows (buoyancy up, weights down)
+  \draw[->, line width=0.95pt] (0,1.72) -- (0,2.45) node[above, font=\footnotesize] {$F_{\mathrm{b}}$};
+  \draw[->, line width=0.95pt] (0.75,-1.5) -- (0.75,-2.15) node[right, font=\footnotesize] {$Mg$};
+\end{tikzpicture}
+\end{document}
