@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-3.5,0) -- (3.6,0) node[right, lbl] {$\omega$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.2) -- (0,1.75) node[above, lbl] {$\tilde{f}_s(\omega)$};
+
+  % Central copy around omega=0 (shaded)
+  \fill[black!12] (-0.85,0) -- (0,1.15) -- (0.85,0) -- cycle;
+  \draw[line width=0.95pt] (-0.85,0) -- (0,1.15) -- (0.85,0);
+
+  % Side copies around +- omega_s = +- 2.2
+  \draw[line width=0.75pt, black!60] (-3.05,0) -- (-2.2,1.15) -- (-1.35,0);
+  \draw[line width=0.75pt, black!60] (1.35,0) -- (2.2,1.15) -- (3.05,0);
+
+  % Low-pass window dashed
+  \draw[dashed, line width=0.7pt, black!75] (-1.1,0) -- (-1.1,1.35) -- (1.1,1.35) -- (1.1,0);
+
+  \node[below, lbl] at (0, -0.04) {$0$};
+  \node[below, lbl] at (0.85, -0.04) {$\omega_{\mathrm{m}}$};
+  \node[below, lbl] at (2.2, -0.04) {$\omega_s$};
+  \node[below, lbl] at (-2.2, -0.04) {$-\omega_s$};
+\end{tikzpicture}
+\end{document}

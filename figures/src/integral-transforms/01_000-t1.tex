@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Axes
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.3,0) -- (6.5,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-1.45) -- (0,1.55) node[above, lbl] {$f_N(x)$};
+
+  % Target square wave (dashed)
+  \draw[dashed, line width=0.65pt, black!55]
+    (0,0) -- (0,1.0) -- (3.0,1.0) -- (3.0,-1.0) -- (6.0,-1.0) -- (6.0,0);
+
+  % Fundamental N=1 (light)
+  \draw[line width=0.6pt, black!45, domain=0:6.0, samples=120]
+    plot (\x, {1.273*sin(deg(\x*pi/3.0))});
+
+  % Partial sum N=3 (medium)
+  \draw[line width=0.75pt, black!70, domain=0:6.0, samples=160]
+    plot (\x, {1.273*(sin(deg(\x*pi/3.0)) + sin(deg(3*\x*pi/3.0))/3.0)});
+
+  % Partial sum N=7 (dark)
+  \draw[line width=0.95pt, black, domain=0:6.0, samples=220]
+    plot (\x, {1.273*(sin(deg(\x*pi/3.0)) + sin(deg(3*\x*pi/3.0))/3.0 + sin(deg(5*\x*pi/3.0))/5.0 + sin(deg(7*\x*pi/3.0))/7.0)});
+
+  \node[below left=-1pt, lbl] at (0,0) {$0$};
+  \node[below left=-1pt, lbl] at (3.0,0) {$\pi$};
+  \node[below right=-1pt, lbl] at (6.0,0) {$2\pi$};
+  \node[left=1pt, lbl] at (0,1.0) {$1$};
+  \node[left=1pt, lbl] at (0,-1.0) {$-1$};
+\end{tikzpicture}
+\end{document}

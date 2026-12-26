@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  box/.style={draw, rounded corners=2pt, minimum width=2.2cm, minimum height=0.85cm, align=center, fill=black!5, font=\footnotesize}
+]
+  \node[box] (ode) at (0, 2.0) {$y'' + ay' + by = g(t)$};
+  \node[box] (alg) at (4.4, 2.0) {$P(s)Y(s) = Q(s)$};
+  \node[box] (frac) at (4.4, 0.0) {$Y(s) = \sum \dfrac{A_k}{s - s_k}$};
+  \node[box] (sol) at (0, 0.0) {$y(t)$};
+
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt] (ode) -- (alg) node[midway, above=2pt, lbl] {$\mathcal{L}$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt] (alg) -- (frac);
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt] (frac) -- (sol) node[midway, above=2pt, lbl] {$\mathcal{L}^{-1}$};
+\end{tikzpicture}
+\end{document}
