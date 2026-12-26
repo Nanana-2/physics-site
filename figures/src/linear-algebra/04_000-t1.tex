@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (O) at (0,0);
+  \coordinate (E1) at (1.35, 0);
+  \coordinate (A2) at (2.55, 2.05);
+  \coordinate (Proj) at (2.55, 0);
+  \coordinate (W2) at (0, 2.05);
+
+  \draw[dashed, line width=0.45pt, black!55] (-0.3,0) -- (4.2,0);
+  \draw[dashed, line width=0.5pt] (A2) -- (Proj);
+  \draw[dashed, line width=0.5pt] (A2) -- (W2);
+
+  \draw[line width=0.45pt] (2.55, 0.16) -- (2.39, 0.16) -- (2.39, 0);
+
+  \draw[-{Stealth[length=4.5pt]}, line width=0.9pt] (O) -- (E1);
+  \node[below, lbl] at (0.75, -0.04) {$\boldsymbol{e}_1$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.8pt, black!65] (O) -- (A2) node[above right=-1pt, lbl] {$\boldsymbol{a}_2$};
+  \draw[-{Stealth[length=4pt]}, line width=0.75pt] (O) -- (Proj);
+  \node[below, lbl] at (2.55, -0.04) {$(\boldsymbol{a}_2, \boldsymbol{e}_1)\boldsymbol{e}_1$};
+
+  \draw[-{Stealth[length=4.5pt]}, line width=1.05pt] (O) -- (W2) node[left, lbl] {$\boldsymbol{w}_2$};
+  \fill (O) circle (1.4pt);
+\end{tikzpicture}
+\end{document}

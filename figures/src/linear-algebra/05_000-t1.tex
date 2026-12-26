@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Simultaneous diagonalization: degenerate eigenspace of H1 split by commuting H2
+  % Left: Whole space V split into orthogonal eigenspaces of H1
+  \draw[line width=0.8pt] (0,0) rectangle (2.1,2.6);
+  \fill[black!12] (0,1.0) rectangle (2.1,2.6);
+  \draw[line width=0.65pt] (0,1.0) -- (2.1,1.0);
+  \node[lbl] at (1.05, 1.8) {$V_{\lambda_1}$};
+  \node[lbl] at (1.05, 0.5) {$V_{\lambda_2}$};
+  \node[above, lbl] at (1.05, 2.65) {$A$};
+
+  % Arrow between decompositions
+  \draw[-{Stealth[length=4pt]}, line width=0.85pt] (2.3, 1.8) -- (3.35, 1.8);
+  \node[above, lbl] at (2.825, 1.84) {$AB = BA$};
+
+  % Right: V_lambda1 further split into orthogonal eigenspaces of B
+  \draw[line width=0.8pt] (3.55,0) rectangle (5.65,2.6);
+  \fill[black!18] (3.55,1.8) rectangle (5.65,2.6);
+  \fill[black!8] (3.55,1.0) rectangle (5.65,1.8);
+  \draw[line width=0.65pt] (3.55,1.0) -- (5.65,1.0);
+  \draw[line width=0.65pt, dashed] (3.55,1.8) -- (5.65,1.8);
+  \node[lbl] at (4.6, 2.2) {$(\lambda_1, \mu_1)$};
+  \node[lbl] at (4.6, 1.4) {$(\lambda_1, \mu_2)$};
+  \node[lbl] at (4.6, 0.5) {$(\lambda_2, \mu_3)$};
+  \node[above, lbl] at (4.6, 2.65) {$A,\, B$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  box/.style={draw, line width=0.65pt, minimum width=1.35cm, minimum height=0.72cm, align=center, font=\footnotesize}
+]
+  % Commutative diagram for diagonalization A = P D P^{-1}
+  \node[box] (TL) at (0, 1.7) {$\boldsymbol{x}$};
+  \node[box] (TR) at (3.5, 1.7) {$A\boldsymbol{x}$};
+  \node[box] (BL) at (0, 0) {$\boldsymbol{c}$};
+  \node[box] (BR) at (3.5, 0) {$D\boldsymbol{c}$};
+
+  \draw[-{Stealth[length=4pt]}, line width=0.9pt] (TL) -- node[above, lbl] {$A$} (TR);
+  \draw[-{Stealth[length=4pt]}, line width=0.8pt] (TL) -- node[left, lbl] {$P^{-1}$} (BL);
+  \draw[-{Stealth[length=4pt]}, line width=0.9pt] (BL) -- node[below, lbl] {$D$} (BR);
+  \draw[-{Stealth[length=4pt]}, line width=0.8pt] (BR) -- node[right, lbl] {$P$} (TR);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  \draw[axis, black!55] (-2.2,0) -- (2.3,0) node[right, font=\small] {$x_1$};
+  \draw[axis, black!55] (0,-1.8) -- (0,1.9) node[above, font=\small] {$x_2$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  \begin{scope}[rotate=32]
+    \fill[black!10] (0,0) ellipse (1.85 and 0.85);
+    \draw[line width=0.95pt] (0,0) ellipse (1.85 and 0.85);
+
+    \draw[axis, dashed] (-2.15,0) -- (2.25,0);
+    \draw[axis, dashed] (0,-1.25) -- (0,1.42);
+
+    \draw[-{Stealth[length=4pt]}, line width=0.9pt] (0,0) -- (1.15,0);
+    \node[below right=-2pt, lbl] at (0.95, 0) {$\boldsymbol{u}_1$};
+    \draw[-{Stealth[length=4pt]}, line width=0.9pt] (0,0) -- (0,0.85);
+    \node[below left=-2pt, lbl] at (0, 0.72) {$\boldsymbol{u}_2$};
+  \end{scope}
+
+  \node[above left=-1pt, lbl] at (-0.95, 1.35) {$\boldsymbol{x}^{\mathsf{T}} A \boldsymbol{x} = c$};
+\end{tikzpicture}
+\end{document}

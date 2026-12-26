@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Determinant as signed area of parallelogram spanned by a1, a2
+  \coordinate (O) at (0,0);
+  \draw[axis] (-0.2,0) -- (4.3,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-0.2) -- (0,2.8) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (O) {$O$};
+
+  \coordinate (A1) at (2.5, 0.7);
+  \coordinate (A2) at (1.1, 1.7);
+  \coordinate (Sum) at (3.6, 2.4);
+
+  \fill[black!13] (O) -- (A1) -- (Sum) -- (A2) -- cycle;
+  \draw[dashed, line width=0.6pt] (A1) -- (Sum) -- (A2);
+
+  \draw[-{Stealth[length=4.5pt]}, line width=1.0pt] (O) -- (A1) node[below right=-1pt, lbl] {$\boldsymbol{a}_1$};
+  \draw[-{Stealth[length=4.5pt]}, line width=1.0pt] (O) -- (A2) node[above left=-1pt, lbl] {$\boldsymbol{a}_2$};
+
+  \node[lbl] at (1.85, 1.25) {$|\det A|$};
+\end{tikzpicture}
+\end{document}
