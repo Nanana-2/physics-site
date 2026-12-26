@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical wall at x = 3.4
+  \draw[line width=1.0pt] (3.4,-1.4) -- (3.4,1.4);
+  \foreach \y in {-1.2,-0.9,...,1.2} {
+    \draw[line width=0.45pt] (3.4,\y) -- (3.65,\y+0.25);
+  }
+
+  % Water/particle stream cylinder hitting wall
+  \draw[fill=black!12, line width=0.8pt] (0.4,-0.38) rectangle (3.4,0.38);
+  % Small cylinder slice of length v*dt
+  \draw[dashed, fill=black!22, line width=0.7pt] (2.1,-0.38) rectangle (3.4,0.38);
+  \draw[<->, line width=0.55pt] (2.1,-0.64) -- (3.4,-0.64);
+  \node[below, font=\small] at (2.75,-0.64) {$v\,\Delta t$};
+
+  % Cross section indicator S and velocity arrow
+  \node[left, font=\small] at (0.35,0) {$S$};
+  \draw[->, line width=1.0pt] (0.85,-0.12) -- (1.75,-0.12);
+  \node[above, font=\small] at (1.30,-0.09) {$v$};
+
+  % Deflected flow along wall up and down
+  \draw[->, line width=0.85pt] (3.26,0.50) -- (3.26,1.28);
+  \draw[->, line width=0.85pt] (3.26,-0.50) -- (3.26,-1.28);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[dashed, line width=0.5pt] (0.2,0) -- (4.8,0);
+
+  % Target ball B at (2.2, 0)
+  \fill[black!10] (2.2,0) circle (0.26);
+  \draw[line width=0.8pt] (2.2,0) circle (0.26);
+  \node[below=2pt, font=\footnotesize] at (2.2,-0.26) {$B\,(m)$};
+
+  % Incoming ball A
+  \fill[black!22] (0.6,0) circle (0.26);
+  \draw[line width=0.8pt] (0.6,0) circle (0.26);
+  \node[below=2pt, font=\footnotesize] at (0.6,-0.26) {$A\,(m)$};
+  \draw[->, line width=1.0pt] (0.88,0) -- (1.75,0);
+  \node[above, font=\small] at (1.32,0.05) {$v_0$};
+
+  % Outgoing velocity vectors from (2.2,0)
+  \draw[->, line width=1.0pt] (2.2,0) -- (3.85,1.15);
+  \node[above left=-1pt, font=\small] at (3.55,0.92) {$v_1$};
+  \draw[->, line width=1.0pt] (2.2,0) -- (3.15,-1.35);
+  \node[below left=-1pt, font=\small] at (2.95,-1.05) {$v_2$};
+
+  % Angles theta and phi
+  \draw[line width=0.6pt] (2.90,0) arc (0:35:0.70);
+  \node[font=\footnotesize] at (3.10,0.25) {$\theta$};
+  \draw[line width=0.6pt] (2.75,0) arc (0:-55:0.55);
+  \node[font=\footnotesize] at (2.88,-0.32) {$\phi$};
+\end{tikzpicture}
+\end{document}
