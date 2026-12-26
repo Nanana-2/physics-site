@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical rotation axis
+  \draw[dashed, line width=0.8pt] (0,-0.6) -- (0,1.65);
+  \fill (0,0.35) circle (2.0pt);
+  \draw[->, line width=0.85pt] (-0.32,1.35) arc (160:380:0.32 and 0.12);
+  \node[right, font=\small] at (0.34,1.35) {$\omega$};
+
+  % Horizontal rotating smooth tube
+  \draw[line width=0.8pt, fill=black!5] (0,0.05) rectangle (4.3,0.65);
+  \draw[line width=0.7pt, decorate, decoration={coil, aspect=0.45, segment length=7pt, amplitude=4pt}] (0,0.35) -- (2.5,0.35);
+  \node[above, font=\small] at (1.25,0.70) {$k$};
+
+  % Mass m inside tube
+  \draw[fill=black!22] (2.5,0.10) rectangle (3.15,0.60);
+  \node[font=\small] at (2.825,0.35) {$m$};
+
+  % Distance l marker
+  \draw[dashed, line width=0.5pt] (2.825,0.10) -- (2.825,-0.45);
+  \draw[<->, line width=0.55pt] (0,-0.32) -- (2.825,-0.32);
+  \node[below, font=\small] at (1.41,-0.32) {$l$};
+\end{tikzpicture}
+\end{document}

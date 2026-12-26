@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ceiling and pivot O
+  \draw[line width=0.9pt] (-1.8,3.2) -- (1.8,3.2);
+  \foreach \x in {-1.6,-1.3,...,1.6} {
+    \draw[line width=0.45pt] (\x,3.2) -- (\x+0.15,3.38);
+  }
+  \coordinate (O) at (0,3.2);
+  \coordinate (C) at (0,0.85);
+  \coordinate (B) at (1.35,0.85);
+  \fill (O) circle (2.0pt);
+  \node[below left=-1pt, font=\small] at (O) {$O$};
+
+  % Vertical axis and horizontal plane ellipse
+  \draw[dashed, line width=0.6pt] (O) -- (C);
+  \draw[dashed, line width=0.7pt] (C) ellipse (1.35 and 0.42);
+  \draw[dashed, line width=0.5pt] (C) -- (B) node[midway, below, font=\small] {$r$};
+
+  % String and bob
+  \draw[line width=0.85pt] (O) -- (B) node[midway, above right=-1pt, font=\small] {$L$};
+  \fill (B) circle (3.5pt);
+  \node[right=2pt, font=\small] at (B) {$m$};
+
+  % Angle theta
+  \draw[line width=0.55pt] (0,2.45) arc (-90:-60.2:0.75);
+  \node[font=\footnotesize] at (0.20,2.25) {$\theta$};
+\end{tikzpicture}
+\end{document}

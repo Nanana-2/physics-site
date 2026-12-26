@@ -1,0 +1,51 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left panel: vertical circular motion
+  \draw[line width=0.85pt] (0,0) circle (1.15);
+  \fill (0,0) circle (1.6pt);
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+  \draw[dashed, line width=0.5pt] (0,0) -- (0,1.25);
+
+  % Ball at theta = 40 deg from upward vertical: (0.739, 0.881)
+  \coordinate (B) at (0.739,0.881);
+  \draw[line width=0.6pt] (0,0) -- (B);
+  \fill (B) circle (3.0pt);
+  \draw[line width=0.55pt] (0,0.52) arc (90:50:0.52);
+  \node[font=\footnotesize] at (0.20,0.68) {$\theta$};
+
+  % Forces at B: gravity down, normal/tension inward
+  \draw[->, line width=0.85pt] (B) -- (0.739,0.22);
+  \node[right, font=\footnotesize] at (0.75,0.32) {$mg$};
+  \draw[->, line width=0.85pt] (B) -- (0.35,0.417);
+  \node[above left=-2pt, font=\footnotesize] at (0.52,0.65) {$N$};
+  \draw[->, line width=0.9pt] (B) -- (1.28,0.427);
+  \node[above right=-1pt, font=\footnotesize] at (1.02,0.68) {$v$};
+
+  % Ball at bottom
+  \fill (0,-1.15) circle (3.0pt);
+  \draw[->, line width=0.9pt] (0,-1.15) -- (0.75,-1.15);
+  \node[below, font=\footnotesize] at (0.45,-1.18) {$v_0$};
+
+  % Right panel: polar unit vectors e_r and e_theta
+  \begin{scope}[xshift=4.2cm]
+    \draw[->] (-1.3,0) -- (1.55,0) node[right, font=\small] {$x$};
+    \draw[->] (0,-1.25) -- (0,1.5) node[above, font=\small] {$y$};
+    \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+    \draw[line width=0.8pt] (0,0) circle (1.05);
+
+    \coordinate (P) at (0.860,0.602);
+    \draw[line width=0.65pt] (0,0) -- (P) node[midway, above left=-2pt, font=\footnotesize] {$r$};
+    \fill (P) circle (2.6pt);
+    \draw[line width=0.55pt] (0.45,0) arc (0:35:0.45);
+    \node[font=\footnotesize] at (0.58,0.20) {$\theta$};
+
+    \draw[->, line width=1.0pt] (P) -- (1.42,0.99);
+    \node[right, font=\footnotesize] at (1.42,0.99) {$\boldsymbol{e}_r$};
+    \draw[->, line width=1.0pt] (P) -- (0.46,1.17);
+    \node[above, font=\footnotesize] at (0.46,1.17) {$\boldsymbol{e}_\theta$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

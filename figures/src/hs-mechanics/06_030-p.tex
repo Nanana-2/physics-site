@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Horizontal table ellipse perspective
+  \draw[line width=0.8pt, fill=black!5] (0,0) ellipse (2.5 and 0.95);
+  \draw[dashed, line width=0.7pt] (0,0) ellipse (1.75 and 0.65);
+
+  \fill (0,0) circle (2.0pt);
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+
+  % Ball at right-front: (1.515, -0.325) on dashed ellipse (t=-30 deg)
+  \coordinate (P) at (1.515,-0.325);
+  \draw[line width=0.8pt] (0,0) -- (P) node[midway, above right=-2pt, font=\small] {$r$};
+  \fill (P) circle (3.4pt);
+  \node[right=2pt, font=\small] at (P) {$m$};
+
+  % Tangent velocity arrow
+  \draw[->, line width=1.0pt] (P) -- (2.08,0.25);
+  \node[above, font=\small] at (2.05,0.25) {$v$};
+\end{tikzpicture}
+\end{document}
