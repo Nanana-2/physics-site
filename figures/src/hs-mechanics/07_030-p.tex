@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ceiling
+  \draw[line width=0.9pt] (-0.3,3.3) -- (2.7,3.3);
+  \foreach \x in {-0.2,0.1,...,2.5} {
+    \draw[line width=0.45pt] (\x,3.3) -- (\x+0.15,3.46);
+  }
+
+  % Spring hanging down to y = 1.05
+  \draw[line width=0.75pt, decorate, decoration={coil, aspect=0.45, segment length=7.5pt, amplitude=4.2pt}] (0.9,3.3) -- (0.9,1.05);
+  \node[left, font=\small] at (0.7,2.6) {$k$};
+
+  \draw[fill=black!18] (0.55,0.55) rectangle (1.25,1.05);
+  \node[font=\small] at (0.9,0.80) {$m$};
+
+  % Vertical x-axis pointing down on right
+  \draw[->] (2.25,2.45) -- (2.25,0.2) node[below, font=\small] {$x$};
+  \draw[dashed, line width=0.5pt] (0.15,2.20) -- (2.25,2.20);
+  \node[right, font=\footnotesize] at (2.25,2.20) {$0$};
+  \draw[dashed, line width=0.5pt] (0.15,1.55) -- (2.25,1.55);
+  \node[right, font=\footnotesize] at (2.25,1.55) {$x_0$};
+  \draw[dashed, line width=0.5pt] (1.25,1.05) -- (2.25,1.05);
+  \node[right, font=\footnotesize] at (2.25,1.05) {$x$};
+\end{tikzpicture}
+\end{document}

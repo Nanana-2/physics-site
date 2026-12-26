@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->] (-0.2,0) -- (4.4,0) node[right, font=\small] {$t$};
+  \draw[->] (0,-1.35) -- (0,1.5) node[above, font=\small] {$x$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % x(t) = A cos(omega*t - pi/3), with A = 1.0, period = 3.2 -> peak at t = (pi/3)/(2pi)*3.2 = 0.533
+  \draw[line width=1.0pt, smooth, samples=100, domain=0:3.9]
+    plot (\x, {1.0*cos(deg(2*pi*\x/3.2 - pi/3))});
+
+  \draw[dashed, line width=0.5pt] (0,1.0) -- (3.733,1.0);
+  \draw[dashed, line width=0.5pt] (0,-1.0) -- (2.133,-1.0);
+  \node[left, font=\footnotesize] at (0,1.0) {$A$};
+  \node[left, font=\footnotesize] at (0,-1.0) {$-A$};
+
+  % Initial x0 = 0.5 at t=0
+  \fill (0,0.5) circle (2.2pt);
+  \node[left, font=\footnotesize] at (0,0.5) {$x_0$};
+
+  % Peak at t1 = 0.533 and t1 + T = 3.733
+  \draw[dashed, line width=0.5pt] (0.533,1.0) -- (0.533,0);
+  \draw[dashed, line width=0.5pt] (3.733,1.0) -- (3.733,0);
+  \draw[<->, line width=0.55pt] (0.533,1.22) -- (3.733,1.22);
+  \node[above, font=\footnotesize] at (2.133,1.22) {$T$};
+\end{tikzpicture}
+\end{document}
