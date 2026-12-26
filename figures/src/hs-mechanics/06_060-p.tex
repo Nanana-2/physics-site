@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Center of curve on the left (axis dashed)
+  \draw[dashed, line width=0.6pt] (-0.5,-0.2) -- (-0.5,2.2);
+  \node[above, font=\footnotesize] at (-0.5,2.2) {$O$};
+
+  % Banked curve cross-section (angle 25 deg upward to the right)
+  \draw[line width=0.8pt] (-0.5,0) -- (4.3,0);
+  \draw[line width=0.9pt, fill=black!10] (0.9,0) -- (4.1,0) -- (4.1,1.492) -- cycle;
+  \draw[line width=0.55pt] (1.65,0) arc (0:25:0.75);
+  \node[font=\footnotesize] at (1.88,0.24) {$\theta$};
+
+  % Car/block on slope at distance R from axis
+  \begin{scope}[shift={(2.35,0.676)}, rotate=25]
+    \draw[fill=black!22] (0,0) rectangle (0.8,0.48);
+    \node[font=\small] at (0.4,0.24) {$m$};
+  \end{scope}
+
+  % Radius R dashed horizontal line from axis to car center
+  \draw[dashed, line width=0.5pt] (-0.5,0.95) -- (2.6,0.95);
+  \node[above, font=\small] at (0.55,0.95) {$R$};
+\end{tikzpicture}
+\end{document}

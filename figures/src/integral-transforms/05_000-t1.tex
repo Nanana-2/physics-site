@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  midarrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth[length=4.5pt]}}}}
+]
+  % Convergence half-plane shaded on right of Re(s)=c
+  \fill[black!8] (0.95, -1.95) rectangle (2.35, 1.95);
+
+  % Axes
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-2.3,0) -- (2.5,0) node[right, lbl] {$\operatorname{Re} s$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-2.05) -- (0,2.10) node[above, lbl] {$\operatorname{Im} s$};
+
+  % Poles on left half-plane (crosses)
+  \node[lbl] at (-0.65, 0.85) {$\times$};
+  \node[lbl] at (-0.65, -0.85) {$\times$};
+  \node[lbl] at (-1.35, 0.0) {$\times$};
+
+  % Vertical Bromwich line Re(s)=c
+  \draw[line width=0.95pt, midarrow=0.72] (0.95, -1.70) -- (0.95, 1.70);
+  % Left closing semicircle
+  \draw[dashed, line width=0.75pt, black!75, midarrow=0.35, midarrow=0.70]
+    (0.95, 1.70) arc[start angle=90, end angle=270, radius=1.70];
+
+  \node[below right=-1pt, lbl] at (0.95, 0) {$c$};
+  \node[right=1pt, lbl] at (0.95, 1.40) {$c+iR$};
+  \node[right=1pt, lbl] at (0.95, -1.40) {$c-iR$};
+  \node[above left, lbl] at (-0.45, 1.35) {$C_R$};
+\end{tikzpicture}
+\end{document}

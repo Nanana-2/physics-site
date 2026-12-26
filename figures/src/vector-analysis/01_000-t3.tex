@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (O) at (0,0);
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.3,0) -- (3.8,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.3) -- (0,2.85) node[above, lbl] {$y$};
+  \node[below left=-1pt, lbl] at (O) {$O$};
+
+  % Point P at polar coordinates (r=2.3, theta=32 deg)
+  \coordinate (P) at (32:2.3);
+  \draw[dashed, line width=0.55pt, black!55] (O) -- (P);
+  \fill (P) circle (1.4pt);
+
+  % Angle theta
+  \draw[line width=0.5pt, black!70] (0.75,0) arc[start angle=0, end angle=32, radius=0.75];
+  \node[lbl] at (16:0.95) {$\theta$};
+
+  % Local basis e_r and e_theta at theta=32
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (P) -- ++(32:1.15) node[below right=-1pt, lbl] {$\boldsymbol{e}_r$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (P) -- ++(122:1.15) node[above left=-1pt, lbl] {$\boldsymbol{e}_\theta$};
+
+  % Rotated basis e_r' and e_theta' at theta+dtheta=50 deg (drawn from P to show change)
+  \draw[-{Stealth[length=4.5pt]}, line width=0.7pt, black!55] (P) -- ++(50:1.15);
+  \draw[-{Stealth[length=4.5pt]}, line width=0.7pt, black!55] (P) -- ++(140:1.15);
+
+  % Difference vectors d e_r and d e_theta
+  \coordinate (ER1) at ($(P) + (32:1.15)$);
+  \coordinate (ER2) at ($(P) + (50:1.15)$);
+  \draw[-{Stealth[length=3.5pt]}, line width=0.8pt] (ER1) -- (ER2) node[above=1pt, lbl] {$d\boldsymbol{e}_r$};
+
+  \coordinate (ET1) at ($(P) + (122:1.15)$);
+  \coordinate (ET2) at ($(P) + (140:1.15)$);
+  \draw[-{Stealth[length=3.5pt]}, line width=0.8pt] (ET1) -- (ET2) node[left=2pt, lbl] {$d\boldsymbol{e}_\theta$};
+
+  \node[below right=-1pt, lbl] at (1.1, 0.58) {$r$};
+\end{tikzpicture}
+\end{document}

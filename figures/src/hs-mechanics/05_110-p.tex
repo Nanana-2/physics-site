@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % 1D line showing m1, G, m2 and their velocities
+  \draw[->] (-0.3,0) -- (5.1,0) node[right, font=\small] {$x$};
+
+  \fill[black!20] (1.0,0.5) circle (0.28);
+  \draw[line width=0.8pt] (1.0,0.5) circle (0.28);
+  \node[font=\footnotesize] at (1.0,0.5) {$m_1$};
+  \draw[->, line width=1.0pt] (1.30,0.5) -- (2.15,0.5);
+  \node[above, font=\small] at (1.72,0.53) {$v_1$};
+
+  \fill (2.55,0.5) circle (2.4pt);
+  \node[below=2pt, font=\small] at (2.55,0.45) {$G$};
+  \draw[->, dashed, line width=0.9pt] (2.55,0.95) -- (3.45,0.95);
+  \node[above, font=\small] at (3.0,0.97) {$v_G$};
+
+  \fill[black!10] (3.85,0.5) circle (0.24);
+  \draw[line width=0.8pt] (3.85,0.5) circle (0.24);
+  \node[font=\footnotesize] at (3.85,0.5) {$m_2$};
+  \draw[->, line width=1.0pt] (4.12,0.5) -- (4.70,0.5);
+  \node[above, font=\small] at (4.41,0.53) {$v_2$};
+\end{tikzpicture}
+\end{document}

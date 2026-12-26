@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.9pt] (0,0) -- (0,1.55);
+  \foreach \y in {0.2,0.5,0.8,1.1,1.4} {
+    \draw[line width=0.45pt] (0,\y) -- (-0.2,\y-0.2);
+  }
+  \draw[->] (0,0) -- (5.3,0) node[right, font=\small] {$x$};
+  \foreach \x in {0.2,0.5,...,5.0} {
+    \draw[line width=0.45pt] (\x,0) -- (\x-0.16,-0.16);
+  }
+  \node[above, font=\small] at (4.8,0.08) {$\mu'$};
+
+  \draw[dashed, line width=0.5pt] (2.1,0) -- (2.1,1.15);
+  \node[below, font=\small] at (2.1,-0.14) {$O$};
+
+  \draw[line width=0.75pt, decorate, decoration={coil, aspect=0.45, segment length=7pt, amplitude=4pt}] (0,0.40) -- (3.6,0.40);
+  \node[above, font=\small] at (1.05,0.60) {$k$};
+
+  \draw[fill=black!18] (3.6,0) rectangle (4.35,0.78);
+  \node[font=\small] at (3.975,0.39) {$m$};
+  \draw[dashed, line width=0.5pt] (3.6,0.78) -- (3.6,1.15);
+  \draw[<->, line width=0.55pt] (2.1,1.02) -- (3.6,1.02);
+  \node[above, font=\small] at (2.85,1.02) {$d$};
+\end{tikzpicture}
+\end{document}

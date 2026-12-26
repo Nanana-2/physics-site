@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.8pt] (-0.3,0) -- (4.8,0);
+  \draw[line width=0.9pt, fill=black!5] (0.4,0.22) rectangle (3.6,2.25);
+  \draw (1.0,0.11) circle (0.11);
+  \draw (3.0,0.11) circle (0.11);
+
+  \draw[->, line width=1.0pt] (3.75,1.25) -- (4.65,1.25);
+  \node[above, font=\small] at (4.2,1.28) {$a$};
+
+  \coordinate (O) at (2.20,2.25);
+  \coordinate (Peq) at (1.42,0.92);
+  \coordinate (B) at (1.10,1.15);
+
+  % Vertical reference and equilibrium tilt theta0
+  \draw[dashed, line width=0.5pt] (O) -- (2.20,0.70);
+  \draw[dashed, line width=0.55pt] (O) -- (Peq);
+  \draw[line width=0.8pt] (O) -- (B) node[midway, above left=-2pt, font=\small] {$l$};
+  \fill (B) circle (3.2pt);
+  \node[left=2pt, font=\small] at (B) {$m$};
+
+  \draw[line width=0.55pt] (2.20,1.55) arc (-90:-120.5:0.70);
+  \node[font=\footnotesize] at (1.98,1.35) {$\theta_0$};
+\end{tikzpicture}
+\end{document}

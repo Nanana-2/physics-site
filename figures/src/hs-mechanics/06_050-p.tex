@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Rotating turntable disc
+  \draw[line width=0.9pt, fill=black!8] (0,0) ellipse (2.6 and 0.72);
+  \draw[dashed, line width=0.6pt] (0,-0.4) -- (0,1.65);
+  \fill (0,0) circle (1.8pt);
+
+  % Rotation arrow omega
+  \draw[->, line width=0.85pt] (-0.35,1.25) arc (160:380:0.35 and 0.14);
+  \node[above right=-1pt, font=\small] at (0.35,1.25) {$\omega$};
+
+  % Distance r and block m on right
+  \draw[line width=0.6pt] (0,0) -- (1.65,0) node[midway, below, font=\small] {$r$};
+  \draw[fill=black!22] (1.45,0) rectangle (1.95,0.42);
+  \node[above, font=\small] at (1.70,0.44) {$m$};
+\end{tikzpicture}
+\end{document}

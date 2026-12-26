@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left panel: work by angled force F over displacement s
+  \draw[line width=0.8pt] (-0.2,0) -- (4.2,0);
+  \draw[fill=black!12] (0.3,0) rectangle (1.2,0.7);
+  \draw[dashed, line width=0.6pt, fill=black!5] (2.6,0) rectangle (3.5,0.7);
+  \draw[dashed, line width=0.5pt] (0.75,0) -- (0.75,-0.45);
+  \draw[dashed, line width=0.5pt] (3.05,0) -- (3.05,-0.45);
+  \draw[<->, line width=0.6pt] (0.75,-0.32) -- (3.05,-0.32);
+  \node[below, font=\small] at (1.9,-0.32) {$s$};
+
+  % Force F at angle theta
+  \draw[->, line width=1.1pt] (1.2,0.45) -- (2.35,1.25);
+  \node[above right=-1pt, font=\small] at (2.2,1.15) {$F$};
+  \draw[dashed, line width=0.5pt] (1.2,0.45) -- (2.35,0.45);
+  \draw[line width=0.6pt] (1.75,0.45) arc (0:35:0.55);
+  \node[font=\footnotesize] at (1.96,0.66) {$\theta$};
+  \node[below, font=\footnotesize] at (1.9,0.45) {$F\cos\theta$};
+
+  % Right panel: F-x graph for spring
+  \begin{scope}[xshift=5.2cm]
+    \fill[black!12] (0,0) -- (2.4,0) -- (2.4,1.9) -- cycle;
+    \draw[->] (-0.2,0) -- (3.1,0) node[right, font=\small] {$x$};
+    \draw[->] (0,-0.2) -- (0,2.4) node[above, font=\small] {$F$};
+    \node[below left=-1pt, font=\small] at (0,0) {$O$};
+    \draw[line width=1.0pt] (0,0) -- (2.7,2.14);
+    \draw[dashed, line width=0.5pt] (2.4,0) -- (2.4,1.9) -- (0,1.9);
+    \node[below, font=\small] at (2.4,0) {$x_0$};
+    \node[left, font=\small] at (0,1.9) {$kx_0$};
+    \node[font=\small] at (1.65,0.65) {$\dfrac{1}{2}kx_0^2$};
+    \node[above left, font=\small] at (2.35,1.95) {$F=kx$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

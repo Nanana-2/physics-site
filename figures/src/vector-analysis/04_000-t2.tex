@@ -1,0 +1,55 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Left: Surface patch and flux A . n dS
+  \begin{scope}[shift={(0,0)}]
+    \draw[fill=black!8, line width=0.75pt]
+      (0.2, 0.4) .. controls (1.1, 0.1) and (2.2, 0.3) .. (2.9, 0.8)
+      .. controls (2.8, 1.7) and (2.5, 2.3) .. (2.0, 2.6)
+      .. controls (1.1, 2.5) and (0.4, 2.0) .. (0.0, 1.4)
+      .. controls (0.05, 0.9) and (0.1, 0.6) .. cycle;
+    \node[below left=1pt, lbl] at (0.20, 0.40) {$S$};
+
+    % Small patch dS
+    \draw[fill=black!22, line width=0.55pt] (1.35, 1.15) -- (1.85, 1.25) -- (1.75, 1.70) -- (1.25, 1.58) -- cycle;
+    \node[below=1pt, lbl] at (1.58, 1.16) {$dS$};
+
+    % Normal n and vector A
+    \coordinate (M) at (1.55, 1.42);
+    \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (M) -- ++(100:1.15) node[above, lbl] {$\boldsymbol{n}$};
+    \draw[-{Stealth[length=4.5pt]}, line width=0.95pt, black!70] (M) -- ++(52:1.25) node[above right=-1pt, lbl] {$\boldsymbol{A}$};
+    \draw[line width=0.45pt, black!70] (M) ++(52:0.50) arc[start angle=52, end angle=100, radius=0.50];
+    \node[lbl] at (1.70, 2.02) {$\theta$};
+  \end{scope}
+
+  % Right: Solid angle dOmega
+  \begin{scope}[shift={(4.4, 0.1)}]
+    \coordinate (O) at (0, 0.45);
+    \fill (O) circle (1.4pt) node[left=1pt, lbl] {$O$};
+
+    % Unit sphere arc (r=1)
+    \draw[dashed, line width=0.55pt, black!55] (O) ++(-5:1.15) arc[start angle=-5, end angle=52, radius=1.15];
+    % Solid angle cone rays to patch
+    \coordinate (Q1) at ($(O)+(16:2.45)$);
+    \coordinate (Q2) at ($(O)+(34:2.55)$);
+    \draw[line width=0.6pt, black!70] (O) -- (Q1);
+    \draw[line width=0.6pt, black!70] (O) -- (Q2);
+
+    % Unit sphere cap dOmega
+    \draw[line width=1.1pt] (O) ++(16:1.15) arc[start angle=16, end angle=34, radius=1.15];
+    \node[below right=-1pt, lbl] at (1.05, 0.80) {$d\Omega$};
+
+    % Tilted surface element dS
+    \draw[fill=black!20, line width=0.7pt] (Q1) -- ++(115:0.35) -- ($(Q2)+(115:0.35)$) -- (Q2) -- cycle;
+    \coordinate (Qmid) at ($(O)+(25:2.55)$);
+    \draw[-{Stealth[length=4pt]}, line width=0.85pt] (Qmid) -- ++(18:0.75) node[right, lbl] {$\boldsymbol{n}$};
+    \node[above=2pt, lbl] at ($(Q2)+(115:0.25)$) {$dS$};
+    \node[above left=-1pt, lbl, black!70] at (1.45, 1.38) {$r$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

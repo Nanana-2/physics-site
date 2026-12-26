@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ceiling and pivot O
+  \draw[line width=0.9pt] (-0.2,3.1) -- (3.5,3.1);
+  \foreach \x in {-0.1,0.2,...,3.4} {
+    \draw[line width=0.45pt] (\x,3.1) -- (\x+0.15,3.28);
+  }
+  \coordinate (O) at (1.2,3.1);
+  \fill (O) circle (2.0pt);
+  \node[below left=-1pt, font=\small] at (O) {$O$};
+
+  % Vertical string to wooden block M at (1.2, 0.7)
+  \draw[line width=0.75pt] (O) -- (1.2,0.9);
+  \node[left, font=\small] at (1.2,2.0) {$l$};
+  \draw[fill=black!15] (0.85,0.4) rectangle (1.55,0.9);
+  \node[font=\small] at (1.2,0.65) {$M$};
+
+  % Bullet m approaching from left
+  \fill (0.05,0.65) circle (2.5pt);
+  \draw[->, line width=1.0pt] (0.12,0.65) -- (0.72,0.65);
+  \node[above, font=\small] at (0.35,0.72) {$m, v_0$};
+
+  % Swung-up dashed block at angle theta = 38 deg
+  % Center at O + (2.45*sin(38), -2.45*cos(38)) = (1.2+1.508, 3.1-1.931) = (2.708, 1.169)
+  \draw[dashed, line width=0.7pt] (O) -- (2.708,1.169);
+  \begin{scope}[shift={(2.708,1.169)}, rotate=38]
+    \draw[dashed, line width=0.7pt, fill=black!5] (-0.35,-0.25) rectangle (0.35,0.25);
+  \end{scope}
+
+  % Arc and angle theta
+  \draw[dashed, line width=0.5pt] (1.2,0.65) arc (-90:-52:2.45);
+  \draw[line width=0.6pt] (1.2,2.35) arc (-90:-52:0.75);
+  \node[font=\footnotesize] at (1.48,2.20) {$\theta$};
+
+  % Height h marker
+  \draw[dashed, line width=0.5pt] (1.55,0.65) -- (3.35,0.65);
+  \draw[dashed, line width=0.5pt] (2.95,1.169) -- (3.35,1.169);
+  \draw[<->, line width=0.55pt] (3.22,0.65) -- (3.22,1.169);
+  \node[right, font=\small] at (3.22,0.91) {$h$};
+\end{tikzpicture}
+\end{document}

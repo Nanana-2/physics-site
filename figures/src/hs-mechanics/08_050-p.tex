@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Perspective geostationary orbit around Earth's equator
+  \draw[dashed, line width=0.75pt] (0,0) ellipse (2.6cm and 0.85cm);
+
+  % Earth sphere of radius R = 0.85
+  \fill[black!12] (0,0) circle (0.85);
+  \draw[line width=0.9pt] (0,0) circle (0.85);
+  % Equator arc
+  \draw[line width=0.5pt, dashed] (-0.85,0) arc (180:0:0.85 and 0.25);
+  \draw[line width=0.55pt] (-0.85,0) arc (180:360:0.85 and 0.25);
+
+  % Rotation axis
+  \draw[line width=0.6pt] (0,-1.25) -- (0,1.35);
+  % Rotation arrow around North pole
+  \draw[->, line width=0.65pt] (-0.32,1.12) arc (200:340:0.34 and 0.12);
+  \node[right, font=\footnotesize] at (0.36,1.14) {$T$};
+
+  \fill (0,0) circle (1.8pt);
+  \node[above left=-1pt, font=\footnotesize] at (0,0) {$O$};
+  \draw[<->, line width=0.5pt] (0,0) -- ({0.85*cos(-60)}, {0.85*sin(-60)}) node[midway, right=-1pt, font=\scriptsize] {$R$};
+
+  % Geostationary satellite at right edge (2.6, 0) or at angle -20 deg: (2.6 cos -20, 0.85 sin -20)
+  \coordinate (S) at ({2.6*cos(-20)}, {0.85*sin(-20)});
+  \draw[line width=0.6pt] (0,0) -- (S) node[midway, above right=-2pt, font=\footnotesize] {$r$};
+  \fill[black!25] (S) circle (3.2pt);
+  \draw[line width=0.8pt] (S) circle (3.2pt);
+  \node[right=3pt, font=\footnotesize] at (S) {$m$};
+  \draw[->, line width=0.9pt] (S) -- ++(0.32,0.52) node[above right=-2pt, font=\footnotesize] {$v$};
+\end{tikzpicture}
+\end{document}

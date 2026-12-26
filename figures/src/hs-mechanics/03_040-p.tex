@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Large disk radius 1.8 centered at (0,0)
+  \fill[black!14] (0,0) circle (1.8);
+  \draw[line width=0.7pt] (0,0) circle (1.8);
+
+  % Cutout disk radius 0.9 centered at (0.9, 0)
+  \fill[white] (0.9,0) circle (0.9);
+  \draw[line width=0.7pt] (0.9,0) circle (0.9);
+
+  % Center line and points O, O'
+  \draw[dashed, line width=0.4pt] (-1.95,0) -- (1.95,0);
+  \fill (0,0) circle (1.7pt);
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+  \fill (0.9,0) circle (1.7pt);
+  \node[below, font=\small] at (0.9,-0.02) {$O'$};
+
+  % Radius R annotations
+  \draw[<->, line width=0.4pt] (0,0.22) -- (0.9,0.22);
+  \node[above, font=\small] at (0.45,0.20) {$R$};
+  \draw[<->, line width=0.4pt] (-1.8,-2.05) -- (1.8,-2.05);
+  \node[below, font=\small] at (0,-2.05) {$4R$};
+  \draw[dashed, line width=0.4pt] (-1.8,0) -- (-1.8,-2.12);
+  \draw[dashed, line width=0.4pt] (1.8,0) -- (1.8,-2.12);
+\end{tikzpicture}
+\end{document}

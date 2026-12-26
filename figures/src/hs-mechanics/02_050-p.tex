@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Elevator cabin
+  \draw[line width=1.0pt] (0.5,0) rectangle (2.9,2.5);
+  \node[above left] at (0.5,2.2) {$M$};
+
+  % Cable and tension T
+  \draw[line width=0.8pt] (1.7,2.5) -- (1.7,3.35);
+  \draw[->] (1.7,2.5) -- (1.7,3.15);
+  \node[right] at (1.72,2.9) {$T$};
+
+  % Scale and load m
+  \fill[black!10] (1.1,0.03) rectangle (2.3,0.28);
+  \draw[line width=0.6pt] (1.1,0.03) rectangle (2.3,0.28);
+  \fill[black!18] (1.25,0.28) rectangle (2.15,0.95);
+  \draw[line width=0.7pt] (1.25,0.28) rectangle (2.15,0.95);
+  \node at (1.7,0.615) {$m$};
+
+  % Acceleration a
+  \draw[->, dashed, line width=0.75pt] (3.4,0.8) -- (3.4,1.9);
+  \node[right] at (3.4,1.35) {$a$};
+
+  % Gravity g
+  \draw[->] (4.4,1.9) -- (4.4,1.1);
+  \node[right] at (4.4,1.5) {$g$};
+\end{tikzpicture}
+\end{document}

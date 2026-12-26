@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Water tank and water surface
+  \draw[fill=black!6, draw=none] (0.2,0.2) rectangle (4.0,1.75);
+  \draw[line width=0.9pt] (0.2,2.7) -- (0.2,0.2) -- (4.0,0.2) -- (4.0,2.7);
+  \draw[line width=0.8pt] (0.2,1.75) -- (4.0,1.75);
+
+  % Floating cylinder pushed down by x below equilibrium
+  \draw[fill=black!22, line width=0.85pt] (1.65,0.65) rectangle (2.55,2.45);
+  \node[font=\small] at (2.10,2.10) {$S$};
+  \draw[dashed, line width=0.55pt] (1.65,1.00) -- (3.15,1.00);
+  \draw[dashed, line width=0.55pt] (2.55,0.65) -- (3.15,0.65);
+
+  % Depth h0 marker on left
+  \draw[dashed, line width=0.5pt] (1.0,1.00) -- (1.65,1.00);
+  \draw[<->, line width=0.55pt] (1.15,1.00) -- (1.15,1.75);
+  \node[left, font=\footnotesize] at (1.15,1.375) {$h_0$};
+
+  % Displacement x below equilibrium on right
+  \draw[<->, line width=0.55pt] (2.95,1.00) -- (2.95,0.65);
+  \node[right, font=\footnotesize] at (2.95,0.825) {$x$};
+\end{tikzpicture}
+\end{document}

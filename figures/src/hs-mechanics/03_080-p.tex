@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Rectangle ABCD: A=(0,0), B=(2.8,0), C=(2.8,1.9), D=(0,1.9)
+  \fill[black!10] (0,0) rectangle (2.8,1.9);
+  \draw[line width=0.7pt] (0,0) rectangle (2.8,1.9);
+
+  \node[below left=-1pt] at (0,0) {$\mathrm{A}$};
+  \node[below right=-1pt] at (2.8,0) {$\mathrm{B}$};
+  \node[above right=-1pt] at (2.8,1.9) {$\mathrm{C}$};
+  \node[above left=-1pt] at (0,1.9) {$\mathrm{D}$};
+
+  % Couple 1: F at A toward D, F at C toward B
+  \draw[->, line width=1.05pt] (0,0) -- (0,1.25);
+  \node[left] at (0,0.65) {$F$};
+  \draw[->, line width=1.05pt] (2.8,1.9) -- (2.8,0.65);
+  \node[right] at (2.8,1.25) {$F$};
+
+  % Couple 2: F' at A toward B, F' at C toward D
+  \draw[->, dashed, line width=0.95pt] (0,0) -- (1.25,0);
+  \node[below] at (0.65,-0.02) {$F'$};
+  \draw[->, dashed, line width=0.95pt] (2.8,1.9) -- (1.55,1.9);
+  \node[above] at (2.15,1.92) {$F'$};
+
+  % Side lengths a, b
+  \node[below] at (1.85,-0.04) {$a$};
+  \node[left] at (0,1.45) {$b$};
+\end{tikzpicture}
+\end{document}

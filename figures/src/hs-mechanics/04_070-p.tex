@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ceiling and pivot O
+  \draw[line width=0.9pt] (-0.8,3.2) -- (2.8,3.2);
+  \foreach \x in {-0.6,-0.3,...,2.7} {
+    \draw[line width=0.45pt] (\x,3.2) -- (\x+0.15,3.38);
+  }
+  \coordinate (O) at (0.5,3.2);
+  \coordinate (P) at (0.5,1.4);
+  \coordinate (A) at (2.9,3.2);
+  \coordinate (B) at (0.5,0.8);
+
+  \fill (O) circle (2.0pt);
+  \node[below left=-1pt, font=\small] at (O) {$O$};
+
+  % Initial horizontal string and ball at A
+  \draw[line width=0.7pt] (O) -- (A);
+  \fill (A) circle (3.4pt);
+  \node[below right=-1pt, font=\small] at (A) {$m$};
+  \node[below, font=\small] at (1.7,3.2) {$L$};
+
+  % Vertical dashed reference and nail P
+  \draw[dashed, line width=0.6pt] (O) -- (B);
+  \fill (P) circle (2.4pt);
+  \node[left, font=\small] at (P) {$P$};
+  \node[left, font=\small] at (0.5,2.3) {$d$};
+
+  % Trajectory arc from A to bottom B (radius 2.4)
+  \draw[dashed, line width=0.6pt] (2.9,3.2) arc (0:-90:2.4);
+  % Trajectory arc after hitting nail P (radius 0.6 around P)
+  \draw[dashed, line width=0.6pt] (0.5,0.8) arc (-90:90:0.6);
+
+  % Ball at bottom B
+  \fill[black!25] (B) circle (3.4pt);
+  \draw[line width=0.7pt] (B) circle (3.4pt);
+\end{tikzpicture}
+\end{document}

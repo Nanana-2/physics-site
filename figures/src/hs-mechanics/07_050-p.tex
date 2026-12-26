@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.9pt] (-1.5,3.2) -- (1.7,3.2);
+  \foreach \x in {-1.4,-1.1,...,1.5} {
+    \draw[line width=0.45pt] (\x,3.2) -- (\x+0.15,3.36);
+  }
+
+  \coordinate (O) at (0,3.2);
+  \coordinate (P) at (0,1.75);
+  \fill (O) circle (2.0pt);
+  \node[below left=-1pt, font=\small] at (O) {$O$};
+
+  % Vertical reference line and nail P
+  \draw[dashed, line width=0.55pt] (O) -- (0,0.45);
+  \fill (P) circle (2.4pt);
+  \node[left, font=\small] at (P) {$P$};
+  \node[right, font=\small] at (0,2.45) {$d$};
+
+  % Left swing (length l = 2.55, angle -18 deg -> (-0.788, 0.775))
+  \draw[line width=0.8pt] (O) -- (-0.788,0.775);
+  \node[left, font=\small] at (-0.42,2.05) {$l$};
+  \fill (-0.788,0.775) circle (3.2pt);
+
+  % Right swing hitting nail P (radius l-d = 1.1, angle +28 deg from P -> (0.516, 0.779))
+  \draw[dashed, line width=0.75pt] (P) -- (0.516,0.779);
+  \fill[black!25] (0.516,0.779) circle (3.0pt);
+  \draw[line width=0.7pt] (0.516,0.779) circle (3.0pt);
+
+  % Trajectory arcs
+  \draw[dashed, line width=0.5pt] (-0.788,0.775) arc (-108:-90:2.55);
+  \draw[dashed, line width=0.5pt] (0,0.65) arc (-90:-62:1.1);
+\end{tikzpicture}
+\end{document}

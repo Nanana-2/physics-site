@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Exact circular arcs centered at (-0.5, -0.4) so tangent and normal are geometrically exact
+  \coordinate (C) at (-0.4, -0.3);
+  \draw[line width=0.6pt, black!55] (C) ++(14:2.55) arc[start angle=14, end angle=68, radius=2.55];
+  \draw[line width=0.8pt] (C) ++(14:3.30) arc[start angle=14, end angle=68, radius=3.30];
+  \draw[line width=0.6pt, black!55] (C) ++(14:4.05) arc[start angle=14, end angle=68, radius=4.05];
+
+  \node[below, lbl, black!70] at ($(C)+(14:2.55)$) {$f = c_1$};
+  \node[below, lbl] at ($(C)+(14:3.30)$) {$f = c_2$};
+  \node[below, lbl, black!70] at ($(C)+(14:4.05)$) {$f = c_3$};
+
+  % Point P at angle 42 deg on middle contour (r=3.30)
+  \coordinate (P) at ($(C)+(42:3.30)$);
+  \fill (P) circle (1.4pt);
+
+  % Tangent line along contour (angle 42-90 = -48 or 132)
+  \draw[dashed, line width=0.5pt, black!60] (P) ++(132:0.85) -- ++(-48:1.85);
+
+  % Gradient nabla f (outward radial along 42 deg)
+  \draw[-{Stealth[length=5pt]}, line width=1.05pt] (P) -- ++(42:1.25) node[above right=-1pt, lbl] {$\nabla f$};
+
+  % Right angle mark between tangent (-48) and radial (42)
+  \draw[line width=0.45pt, black!60] (P) ++(42:0.17) -- ++(-48:0.17) -- ++(222:0.17);
+
+  % Unit vector u making angle theta with nabla f
+  \draw[-{Stealth[length=4.5pt]}, line width=0.8pt, black!70] (P) -- ++(10:1.05) node[right, lbl] {$\boldsymbol{u}$};
+  \draw[line width=0.45pt, black!70] (P) ++(10:0.55) arc[start angle=10, end angle=42, radius=0.55];
+  \node[lbl] at ($(P)+(26:0.74)$) {$\theta$};
+\end{tikzpicture}
+\end{document}

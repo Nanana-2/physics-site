@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[dashed, line width=0.7pt] (0,0) circle (1.55);
+  \draw[dashed, line width=0.5pt] (0,-1.65) -- (0,1.65);
+  \fill (0,0) circle (2.0pt);
+  \node[below left=-1pt, font=\small] at (0,0) {$O$};
+
+  % Lowest point with v0
+  \fill (0,-1.55) circle (3.2pt);
+  \node[below left=-1pt, font=\small] at (0,-1.55) {$m$};
+  \draw[->, line width=1.0pt] (0,-1.55) -- (0.95,-1.55);
+  \node[below, font=\small] at (0.55,-1.58) {$v_0$};
+
+  % Upper position at theta = 48 deg from upward vertical: (1.152, 1.037)
+  \coordinate (B) at (1.152,1.037);
+  \draw[line width=0.8pt] (0,0) -- (B) node[midway, below right=-2pt, font=\small] {$l$};
+  \fill[black!25] (B) circle (3.2pt);
+  \draw[line width=0.7pt] (B) circle (3.2pt);
+
+  \draw[line width=0.55pt] (0,0.60) arc (90:42:0.60);
+  \node[font=\footnotesize] at (0.26,0.75) {$\theta$};
+\end{tikzpicture}
+\end{document}

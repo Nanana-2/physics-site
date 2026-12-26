@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Dashed floor reference under the slope
+  \draw[dashed, line width=0.5pt] (0.05,0) -- (1.8,0);
+  % Smooth incline + rough floor
+  \draw[line width=0.9pt] (0,1.7) .. controls (0.6,0.4) and (1.1,0) .. (1.8,0) -- (5.5,0);
+  % Hatching for rough floor from x=1.8 to 5.5
+  \foreach \x in {1.9,2.2,...,5.3} {
+    \draw[line width=0.45pt] (\x,0) -- (\x-0.18,-0.18);
+  }
+  \node[above, font=\small] at (3.3,0.08) {$\mu'$};
+
+  % Block at top height h
+  \fill (0.25,1.25) circle (3.2pt);
+  \node[above right=1pt, font=\small] at (0.25,1.25) {$m$};
+  \draw[dashed, line width=0.5pt] (0.25,1.25) -- (0.25,0);
+  \node[left, font=\small] at (0.25,0.62) {$h$};
+
+  % Dashed stopped block at distance d
+  \draw[dashed, line width=0.6pt, fill=black!5] (4.3,0) rectangle (4.95,0.52);
+  \draw[dashed, line width=0.5pt] (1.8,0) -- (1.8,-0.55);
+  \draw[dashed, line width=0.5pt] (4.625,0) -- (4.625,-0.55);
+  \draw[<->, line width=0.6pt] (1.8,-0.42) -- (4.625,-0.42);
+  \node[below, font=\small] at (3.21,-0.42) {$d$};
+\end{tikzpicture}
+\end{document}

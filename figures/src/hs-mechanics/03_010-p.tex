@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Pivot O at left end
+  \fill[black!12] (-0.2,-0.12) rectangle (4.5,0.12);
+  \draw[line width=0.7pt] (-0.2,-0.12) rectangle (4.5,0.12);
+  \fill (0,0) circle (2.2pt);
+  \node[left=2pt] at (0,0) {$O$};
+
+  % Force F1 downward at L/2 = 2.25
+  \draw[->] (2.25,-0.12) -- (2.25,-1.25);
+  \node[right] at (2.25,-0.75) {$F_1$};
+
+  % Force F2 at right end (4.5, 0.12) at angle theta above rod
+  \draw[->] (4.5,0.12) -- ({4.5+1.35*cos(40)},{0.12+1.35*sin(40)});
+  \node[above left=-1pt] at ({4.5+0.95*cos(40)},{0.12+0.95*sin(40)}) {$F_2$};
+  \draw[dashed, line width=0.4pt] (4.5,0.12) -- (5.6,0.12);
+  \draw[line width=0.5pt] (5.05,0.12) arc (0:40:0.55);
+  \node[font=\small] at (5.25,0.32) {$\theta$};
+
+  % Length dimensions
+  \draw[<->, line width=0.4pt] (0,0.45) -- (2.25,0.45);
+  \node[above, font=\small] at (1.125,0.45) {$\dfrac{L}{2}$};
+  \draw[<->, line width=0.4pt] (0,1.05) -- (4.5,1.05);
+  \node[above, font=\small] at (2.25,1.05) {$L$};
+  \draw[dashed, line width=0.4pt] (0,0.12) -- (0,1.15);
+  \draw[dashed, line width=0.4pt] (2.25,0.12) -- (2.25,0.55);
+  \draw[dashed, line width=0.4pt] (4.5,0.12) -- (4.5,1.15);
+\end{tikzpicture}
+\end{document}

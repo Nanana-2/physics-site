@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical smooth wall at x = 3.2
+  \draw[line width=1.0pt] (3.2,-1.6) -- (3.2,1.6);
+  \foreach \y in {-1.4,-1.1,...,1.4} {
+    \draw[line width=0.45pt] (3.2,\y) -- (3.4,\y+0.2);
+  }
+
+  % Normal line
+  \draw[dashed, line width=0.5pt] (0.3,0) -- (3.2,0);
+
+  % Incident ball and velocity vector (30 deg below normal -> from (0.8, 1.385) to (3.2, 0))
+  \draw[->, line width=1.0pt] (0.9,1.33) -- (3.12,0.045);
+  \node[above right=-1pt, font=\small] at (1.85,0.8) {$v$};
+  \fill[black!20] (0.75,1.41) circle (0.2);
+  \draw[line width=0.8pt] (0.75,1.41) circle (0.2);
+  \node[left=2pt, font=\small] at (0.55,1.41) {$m$};
+
+  % Reflected velocity vector
+  \draw[->, line width=1.0pt] (3.2,0) -- (0.9,-1.33);
+  \node[below right=-1pt, font=\small] at (1.85,-0.8) {$v$};
+  \fill[black!10] (0.75,-1.41) circle (0.2);
+  \draw[dashed, line width=0.7pt] (0.75,-1.41) circle (0.2);
+
+  % Angles theta with wall normal
+  \draw[line width=0.6pt] (2.45,0) arc (180:150:0.75);
+  \node[font=\footnotesize] at (2.25,0.26) {$\theta$};
+  \draw[line width=0.6pt] (2.45,0) arc (180:210:0.75);
+  \node[font=\footnotesize] at (2.25,-0.26) {$\theta$};
+\end{tikzpicture}
+\end{document}

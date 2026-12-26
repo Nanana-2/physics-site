@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Wall and smooth horizontal floor
+  \draw[line width=0.9pt] (0,0) -- (0,1.65);
+  \foreach \y in {0.2,0.5,0.8,1.1,1.4} {
+    \draw[line width=0.45pt] (0,\y) -- (-0.2,\y-0.2);
+  }
+  \draw[->] (0,0) -- (5.2,0) node[right, font=\small] {$x$};
+
+  % Natural length O at x = 2.1
+  \draw[dashed, line width=0.55pt] (2.1,0) -- (2.1,1.35);
+  \node[below, font=\small] at (2.1,0) {$O$};
+
+  % Stretched spring up to block at x = 3.55
+  \draw[line width=0.75pt, decorate, decoration={coil, aspect=0.45, segment length=7pt, amplitude=4pt}] (0,0.42) -- (3.55,0.42);
+  \node[above, font=\small] at (1.05,0.62) {$k$};
+
+  \draw[fill=black!18] (3.55,0) rectangle (4.35,0.82);
+  \node[font=\small] at (3.95,0.41) {$m$};
+  \draw[dashed, line width=0.5pt] (3.55,0.82) -- (3.55,1.35);
+  \draw[<->, line width=0.55pt] (2.1,1.22) -- (3.55,1.22);
+  \node[above, font=\small] at (2.825,1.22) {$x$};
+
+  % Restoring force arrow above spring coils
+  \draw[->, line width=0.95pt] (3.55,0.72) -- (2.75,0.72);
+  \node[above, font=\footnotesize] at (3.15,0.72) {$kx$};
+\end{tikzpicture}
+\end{document}

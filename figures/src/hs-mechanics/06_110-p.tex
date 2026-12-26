@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical axis
+  \draw[dashed, line width=0.75pt] (0,-1.8) -- (0,2.25);
+  \draw[->, line width=0.85pt] (-0.32,1.95) arc (160:380:0.32 and 0.12);
+  \node[right, font=\small] at (0.34,1.95) {$\omega$};
+
+  % Circular ring radius 1.45
+  \draw[line width=1.0pt] (0,0) circle (1.45);
+  \fill (0,0) circle (1.8pt);
+  \node[left, font=\small] at (0,0) {$O$};
+
+  % Bead at angle theta = 48 deg from downward vertical: (1.45*sin48, -1.45*cos48) = (1.078, -0.970)
+  \coordinate (B) at (1.078,-0.970);
+  \draw[dashed, line width=0.55pt] (0,0) -- (B) node[midway, above right=-2pt, font=\small] {$R$};
+  \draw[dashed, line width=0.5pt] (0,-0.970) -- (B);
+  \fill[black!22] (B) circle (0.14);
+  \draw[line width=0.85pt] (B) circle (0.14);
+  \node[below right=1pt, font=\small] at (B) {$m$};
+
+  \draw[line width=0.55pt] (0,-0.58) arc (-90:-42:0.58);
+  \node[font=\footnotesize] at (0.24,-0.74) {$\theta$};
+\end{tikzpicture}
+\end{document}

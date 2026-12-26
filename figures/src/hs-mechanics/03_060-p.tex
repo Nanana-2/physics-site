@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[line width=0.7pt] (-0.4,0) -- (4.4,0);
+
+  % Box width a=1.3, height b=2.2
+  \fill[black!14] (1.6,0) rectangle (2.9,2.2);
+  \draw[line width=0.7pt] (1.6,0) rectangle (2.9,2.2);
+  \node at (2.25,1.1) {$m$};
+
+  % Force F at top-left
+  \draw[->] (0.5,2.2) -- (1.6,2.2);
+  \node[above] at (1.05,2.2) {$F$};
+
+  % Dimensions a and b
+  \draw[<->, line width=0.4pt] (1.6,-0.32) -- (2.9,-0.32);
+  \node[below, font=\small] at (2.25,-0.32) {$a$};
+  \draw[dashed, line width=0.4pt] (1.6,0) -- (1.6,-0.4);
+  \draw[dashed, line width=0.4pt] (2.9,0) -- (2.9,-0.4);
+
+  \draw[<->, line width=0.4pt] (3.25,0) -- (3.25,2.2);
+  \node[right, font=\small] at (3.25,1.1) {$b$};
+  \draw[dashed, line width=0.4pt] (2.9,2.2) -- (3.32,2.2);
+
+  \node[font=\small] at (3.85,0.25) {$\mu$};
+\end{tikzpicture}
+\end{document}

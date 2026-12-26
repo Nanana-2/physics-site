@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->] (-2.5,0) -- (2.6,0) node[right, font=\small] {$x$};
+  \draw[->] (0,-0.3) -- (0,2.85) node[above, font=\small] {$U(x)$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % U(x) = U0 * ((x/a)^3 - 3(x/a) + 2), scale x=1.0 -> a, y=0.55 -> U0
+  \draw[line width=1.0pt, smooth, samples=100, domain=-2.08:2.05]
+    plot (\x, {0.55*(\x*\x*\x - 3*\x + 2)});
+
+  % Energy line E = 2 U0 -> y = 1.10
+  \draw[dashed, line width=0.7pt] (-2.35,1.10) -- (2.35,1.10);
+  \node[above right=-1pt, font=\footnotesize] at (1.90,1.10) {$E$};
+
+  % Key height labels on U-axis
+  \draw[dashed, line width=0.5pt] (-1.0,2.20) -- (0,2.20);
+  \node[right, font=\footnotesize] at (0,2.20) {$4U_0$};
+  \node[above right=1pt, font=\footnotesize] at (0.02,1.10) {$2U_0$};
+
+  % Key x labels: -a, a, sqrt(3)a
+  \draw[dashed, line width=0.5pt] (-1.0,2.20) -- (-1.0,0);
+  \fill (-1.0,2.20) circle (1.8pt);
+  \fill (1.0,0) circle (1.8pt);
+  \fill (1.732,1.10) circle (1.8pt);
+  \draw[dashed, line width=0.5pt] (1.732,1.10) -- (1.732,0);
+
+  \node[below, font=\footnotesize] at (-1.0,0) {$-a$};
+  \node[below, font=\footnotesize] at (1.0,0) {$a$};
+  \node[below, font=\footnotesize] at (1.732,0) {$\sqrt{3}a$};
+\end{tikzpicture}
+\end{document}

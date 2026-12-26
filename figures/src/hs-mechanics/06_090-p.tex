@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Horizontal floor leading smoothly into circular track
+  \draw[line width=0.9pt] (-0.3,0) -- (2.2,0);
+  \draw[line width=0.9pt] (2.2,0) arc (-90:195:1.45);
+  \fill (2.2,1.45) circle (1.8pt);
+  \node[left, font=\small] at (2.2,1.45) {$O$};
+  \draw[dashed, line width=0.55pt] (2.2,1.45) -- (3.65,1.45) node[midway, above, font=\small] {$R$};
+
+  % Ball entering at bottom
+  \fill (0.6,0.12) circle (3.2pt);
+  \node[above, font=\small] at (0.4,0.22) {$m$};
+  \draw[->, line width=1.0pt] (0.75,0.12) -- (1.60,0.12);
+  \node[above, font=\small] at (1.18,0.16) {$v_0$};
+
+  % Top point dashed ball
+  \fill[black!20] (2.2,2.78) circle (3.0pt);
+  \draw[dashed, line width=0.7pt] (2.2,2.78) circle (3.0pt);
+\end{tikzpicture}
+\end{document}
