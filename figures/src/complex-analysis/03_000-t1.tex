@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (Z0) at (0,0);
+
+  % Annulus shaded r1 < |z - z0| < r2
+  \fill[black!10] (Z0) circle (1.65);
+  \fill[white] (Z0) circle (0.75);
+
+  \draw[dashed, line width=0.75pt, black!75] (Z0) circle (1.65);
+  \draw[dashed, line width=0.75pt, black!75] (Z0) circle (0.75);
+  \fill (Z0) circle (1.4pt) node[below=-1pt, lbl] {$z_0$};
+
+  % Radii r1 and r2
+  \draw[-{Stealth[length=3.5pt]}, line width=0.65pt] (Z0) -- (30:0.75);
+  \node[above left=-2pt, lbl] at (30:0.48) {$r_1$};
+
+  \draw[-{Stealth[length=3.5pt]}, line width=0.65pt] (Z0) -- (-28:1.65);
+  \node[above right=-2pt, lbl] at (-28:1.18) {$r_2$};
+
+  % Singularities outside/inside marked with x
+  \node[lbl] at (135:0.42) {$\times$};
+  \node[lbl] at (42:1.95) {$\times$};
+\end{tikzpicture}
+\end{document}
