@@ -1,0 +1,3382 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://practice-physics.com/15hs_mechanics/01/01_080/">
+      
+      
+        <link rel="prev" href="../01_070/">
+      
+      
+        <link rel="next" href="../01_090/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+  
+    <title>二物体の相対運動と出会い・衝突 - Practice Physics</title>
+  
+
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css?v=20261226b">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">
+  function __md_analytics() {
+    function gtag() { dataLayer.push(arguments) }
+    function stripQuery(url) {
+      try {
+        var u = new URL(url)
+        return u.origin + u.pathname
+      } catch (e) {
+        return ""
+      }
+    }
+    window.dataLayer = window.dataLayer || []
+    gtag("js", new Date)
+    gtag("config", "G-FDK0HJQRC9", {
+      page_location: location.origin + location.pathname,
+      page_referrer: document.referrer ? stripQuery(document.referrer) : ""
+    })
+    var script = document.createElement("script")
+    script.async = true
+    script.src = "https://www.googletagmanager.com/gtag/js?id=G-FDK0HJQRC9"
+    document.getElementById("__analytics").insertAdjacentElement("afterEnd", script)
+  }
+</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto+Mono&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500&text=%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E3%81%AE%E5%95%8F%E9%A1%8C%E9%9B%86&display=swap">
+  <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+  <meta name="google-site-verification" content="jie4wQ2XdRy1mia55f4j85EhJrJZECMTF-P9B286dB8" />
+    
+    
+      
+    
+    <meta property="og:image" content="https://practice-physics.com/assets/og/15hs_mechanics/01/01_080.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:image" content="https://practice-physics.com/assets/og/15hs_mechanics/01/01_080.jpg" />
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー"><label class="md-header__button md-icon site-burger" for="__drawer" aria-label="メニュー">
+      <span class="site-burger__line"></span><span class="site-burger__line"></span><span class="site-burger__line"></span>
+    </label>
+    <a href="../../.." class="md-header__title header-home-link" title="Practice Physics（トップページへ）" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Practice Physics
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              二物体の相対運動と出会い・衝突
+            
+          </span>
+        </div>
+      </div>
+    </a>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ダークモードに切り替え"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモードに切り替え" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="ライトモードに切り替え"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモードに切り替え" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    <a class="md-header__button md-icon site-search__mobile" href="../../../tags/" aria-label="問題を探す">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+    </a>
+    <form class="site-search" action="../../../tags/" method="get" role="search" data-site-search data-index-url="../../../problem-index.json">
+      <span class="site-search__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span>
+      <input class="site-search__input" type="search" name="keyword" placeholder="問題を検索" autocomplete="off" aria-label="問題を検索" aria-autocomplete="list" aria-controls="site-search-results">
+      <div class="site-search__results" id="site-search-results" role="listbox" hidden></div>
+    </form>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="タブ" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+  
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../01mechanics/" class="md-tabs__link">
+          
+  
+  力学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../02electromagnetism/" class="md-tabs__link">
+          
+  
+  電磁気学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../03thermodynamics/" class="md-tabs__link">
+          
+  
+  熱力学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../04quantum_mechanics/" class="md-tabs__link">
+          
+  
+  量子力学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../05statistical_mechanics/" class="md-tabs__link">
+          
+  
+  統計力学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../06solid_state/" class="md-tabs__link">
+          
+  
+  物性物理学
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+  
+    <li class="md-tabs__item md-tabs__item--menu">
+      <button type="button" class="md-tabs__link md-tabs__menu-toggle" aria-expanded="false" aria-controls="tabs-menu-physmath">
+        
+  
+  物理数学
+
+        <span class="md-tabs__caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>
+      </button>
+      <div class="md-tabs__menu" id="tabs-menu-physmath" hidden>
+        <ul class="md-tabs__menu-list">
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../14calculus/" class="md-tabs__menu-link">
+                微積分
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../07linear_algebra/" class="md-tabs__menu-link">
+                線形代数
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../08differential_equations/" class="md-tabs__menu-link">
+                微分方程式
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../09vector_analysis/" class="md-tabs__menu-link">
+                ベクトル解析
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../10integral_transforms/" class="md-tabs__menu-link">
+                積分変換
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../11complex_analysis/" class="md-tabs__menu-link">
+                複素関数
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../12special_functions/" class="md-tabs__menu-link">
+                特殊関数・変分法
+              </a>
+            </li>
+          
+            
+            <li class="md-tabs__menu-item">
+              <a href="../../../13probability_statistics/" class="md-tabs__menu-link">
+                確率・統計
+              </a>
+            </li>
+          
+        </ul>
+      </div>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../pastexam/" class="md-tabs__link">
+          
+  
+  院試過去問
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--tool">
+      <a href="../../../books/" class="md-tabs__link">
+        
+  
+  参考文献一覧
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--tool">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  問題を探す
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--tool">
+      <a href="../../../exam/" class="md-tabs__link">
+        
+  
+  問題を印刷する
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+  
+        
+      
+  
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    <nav class="md-nav md-nav--primary" aria-label="メニュー" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Practice Physics" class="site-wordmark" aria-label="Practice Physics"></a>
+  </label>
+  <div class="drawer">
+    
+
+  <nav class="side-chapters" aria-label="15hs mechanicsの章">
+    
+      <a class="side-chapters__index" href="../../">
+          <span class="side-chapters__label">高校力学の問題一覧</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      
+    
+      
+        
+        <details class="side-chapter" open>
+          <summary class="side-chapter__head">01</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>運動の表し方の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_010/">
+                  <span class="side-chapter__num">01-1</span>等速直線運動と変位・速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_020/">
+                  <span class="side-chapter__num">01-2</span>速度の時間変化のグラフと移動距離
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_030/">
+                  <span class="side-chapter__num">01-3</span>相対速度と川を渡る船
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_040/">
+                  <span class="side-chapter__num">01-4</span>等加速度直線運動の公式と制動距離
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_050/">
+                  <span class="side-chapter__num">01-5</span>自由落下と鉛直投げ下げ・投げ上げ
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_060/">
+                  <span class="side-chapter__num">01-6</span>水平投射と落下時間
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_070/">
+                  <span class="side-chapter__num">01-7</span>斜方投射と最高点・到達距離
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link is-current" href="./" aria-current="page">
+                  <span class="side-chapter__num">01-8</span>二物体の相対運動と出会い・衝突
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_090/">
+                  <span class="side-chapter__num">01-9</span>モンキーハンティング
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_100/">
+                  <span class="side-chapter__num">01-10</span>斜面への斜方投射
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_110/">
+                  <span class="side-chapter__num">01-11</span>放物運動と壁での反射
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_120/">
+                  <span class="side-chapter__num">01-12</span>速度と加速度の微積分による表現
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">02</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../02/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>力のつり合いと運動方程式の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_010/">
+                  <span class="side-chapter__num">02-1</span>力の合成・分解と斜面のつり合い
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_020/">
+                  <span class="side-chapter__num">02-2</span>ばねの弾性力と直列・並列接続
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_030/">
+                  <span class="side-chapter__num">02-3</span>静止摩擦力と最大摩擦力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_040/">
+                  <span class="side-chapter__num">02-4</span>浮力とアルキメデスの原理
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_050/">
+                  <span class="side-chapter__num">02-5</span>運動方程式の基本と垂直抗力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_060/">
+                  <span class="side-chapter__num">02-6</span>動摩擦力を受けながら滑る運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_070/">
+                  <span class="side-chapter__num">02-7</span>糸と滑車で結ばれた二物体の運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_080/">
+                  <span class="side-chapter__num">02-8</span>接触して押される二物体と内力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_090/">
+                  <span class="side-chapter__num">02-9</span>動く台と斜面上の物体の運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_100/">
+                  <span class="side-chapter__num">02-10</span>重ねた二物体と摩擦による一体運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_110/">
+                  <span class="side-chapter__num">02-11</span>動滑車を含む連結物体の拘束条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_120/">
+                  <span class="side-chapter__num">02-12</span>大気圧と水柱・水銀柱のつり合い
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_130/">
+                  <span class="side-chapter__num">02-13</span>糸を切った直後の加速度の切り替え
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_140/">
+                  <span class="side-chapter__num">02-14</span>空気抵抗と終端速度の導出
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">03</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../03/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>剛体のつり合いと重心の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_010/">
+                  <span class="side-chapter__num">03-1</span>力のモーメントの計算
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_020/">
+                  <span class="side-chapter__num">03-2</span>水平な棒のつり合いと支点の抗力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_030/">
+                  <span class="side-chapter__num">03-3</span>一次元の重心と二次元の重心
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_040/">
+                  <span class="side-chapter__num">03-4</span>一様な板をくり抜いた物体の重心
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_050/">
+                  <span class="side-chapter__num">03-5</span>壁に立てかけた棒のつり合い
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_060/">
+                  <span class="side-chapter__num">03-6</span>直方体の転倒と滑りの条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_070/">
+                  <span class="side-chapter__num">03-7</span>糸で吊るされた剛体の傾き
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_080/">
+                  <span class="side-chapter__num">03-8</span>偶力と剛体の静的安定
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_090/">
+                  <span class="side-chapter__num">03-9</span>階段の段差を乗り越える円柱
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_100/">
+                  <span class="side-chapter__num">03-10</span>積み重ねた直方体の張り出し限界
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">04</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../04/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>仕事と力学的エネルギーの基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_010/">
+                  <span class="side-chapter__num">04-1</span>一定の力がする仕事と仕事率
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_020/">
+                  <span class="side-chapter__num">04-2</span>ばねを伸ばす仕事と弾性エネルギー
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_030/">
+                  <span class="side-chapter__num">04-3</span>運動エネルギーと仕事の関係
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_040/">
+                  <span class="side-chapter__num">04-4</span>重力による力学的エネルギー保存
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_050/">
+                  <span class="side-chapter__num">04-5</span>ばねを含む力学的エネルギー保存
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_060/">
+                  <span class="side-chapter__num">04-6</span>動摩擦力が働く場合のエネルギー変化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_070/">
+                  <span class="side-chapter__num">04-7</span>振り子の糸がくぎに引っかかる運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_080/">
+                  <span class="side-chapter__num">04-8</span>鉛直ばね振り子のつり合い位置とエネルギー
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_090/">
+                  <span class="side-chapter__num">04-9</span>動く台を滑り降りる小物体のエネルギー
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_100/">
+                  <span class="side-chapter__num">04-10</span>摩擦のある水平面とばねの往復運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_110/">
+                  <span class="side-chapter__num">04-11</span>糸でつながれた二物体のエネルギー保存
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_120/">
+                  <span class="side-chapter__num">04-12</span>非一定力の仕事とグラフの面積
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_130/">
+                  <span class="side-chapter__num">04-13</span>ポテンシャルエネルギーのグラフと安定点
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">05</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../05/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>運動量と衝突の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_010/">
+                  <span class="side-chapter__num">05-1</span>力積と運動量の変化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_020/">
+                  <span class="side-chapter__num">05-2</span>一次元の運動量保存則と合体
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_030/">
+                  <span class="side-chapter__num">05-3</span>反発係数と床との跳ね返り
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_040/">
+                  <span class="side-chapter__num">05-4</span>一次元弾性衝突と非弾性衝突
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_050/">
+                  <span class="side-chapter__num">05-5</span>弾丸の打ち込みと振り子の最大角
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_060/">
+                  <span class="side-chapter__num">05-6</span>静止した台の上での人の移動と分裂
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_070/">
+                  <span class="side-chapter__num">05-7</span>平面内の斜め衝突と壁との反射
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_080/">
+                  <span class="side-chapter__num">05-8</span>質量が等しい二球の二次元弾性衝突
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_090/">
+                  <span class="side-chapter__num">05-9</span>ばねを介した二物体の衝突と最接近
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_100/">
+                  <span class="side-chapter__num">05-10</span>滑らかな曲面をもつ台と小物体の往復運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_110/">
+                  <span class="side-chapter__num">05-11</span>重心速度と相対運動のエネルギー
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_120/">
+                  <span class="side-chapter__num">05-12</span>連続的な粒子流が受ける力と噴射
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">06</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../06/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>慣性力と円運動の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_010/">
+                  <span class="side-chapter__num">06-1</span>加速する電車内の振り子と慣性力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_020/">
+                  <span class="side-chapter__num">06-2</span>加速する斜面上の物体の見かけの重力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_030/">
+                  <span class="side-chapter__num">06-3</span>等速円運動の角速度・周期・向心力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_040/">
+                  <span class="side-chapter__num">06-4</span>円錐振り子の周期と張力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_050/">
+                  <span class="side-chapter__num">06-5</span>回転円盤上の物体と遠心力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_060/">
+                  <span class="side-chapter__num">06-6</span>傾斜角のあるカーブの走行条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_070/">
+                  <span class="side-chapter__num">06-7</span>鉛直面内の円運動と糸がたるむ条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_080/">
+                  <span class="side-chapter__num">06-8</span>滑らかな半球面を滑り落ちる物体
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_090/">
+                  <span class="side-chapter__num">06-9</span>円筒面内のループ運動と最小初速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_100/">
+                  <span class="side-chapter__num">06-10</span>回転する管の中のばねと質点
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_110/">
+                  <span class="side-chapter__num">06-11</span>回転する円環に沿うビーズの平衡と安定性
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_120/">
+                  <span class="side-chapter__num">06-12</span>極座標で表す円運動の速度と加速度
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">07</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../07/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>単振動の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_010/">
+                  <span class="side-chapter__num">07-1</span>等速円運動の正射影と単振動の式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_020/">
+                  <span class="side-chapter__num">07-2</span>水平ばね振り子の周期・最大速度・加速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_030/">
+                  <span class="side-chapter__num">07-3</span>鉛直ばね振り子とつり合い中心
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_040/">
+                  <span class="side-chapter__num">07-4</span>斜面上のばね振り子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_050/">
+                  <span class="side-chapter__num">07-5</span>単振り子の周期と微小振動の近似
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_060/">
+                  <span class="side-chapter__num">07-6</span>浮力の復元力による単振動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_070/">
+                  <span class="side-chapter__num">07-7</span>ばねから物体が離れる条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_080/">
+                  <span class="side-chapter__num">07-8</span>重ねた二物体の単振動と滑らない条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_090/">
+                  <span class="side-chapter__num">07-9</span>摩擦のある面上の半周期ごとの単振動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_100/">
+                  <span class="side-chapter__num">07-10</span>二つのばねと二物体の相対単振動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_110/">
+                  <span class="side-chapter__num">07-11</span>加速度系における単振り子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_120/">
+                  <span class="side-chapter__num">07-12</span>微分方程式として解く単振動
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">08</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../08/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>万有引力とケプラーの法則の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_010/">
+                  <span class="side-chapter__num">08-1</span>万有引力の法則と地表の重力加速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_020/">
+                  <span class="side-chapter__num">08-2</span>人工衛星の円軌道と周期
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_030/">
+                  <span class="side-chapter__num">08-3</span>ケプラーの法則と面積速度一定
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_040/">
+                  <span class="side-chapter__num">08-4</span>万有引力による位置エネルギーと宇宙速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_050/">
+                  <span class="side-chapter__num">08-5</span>静止衛星の軌道半径
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_060/">
+                  <span class="side-chapter__num">08-6</span>楕円軌道の近地点・遠地点と軌道長半径
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_070/">
+                  <span class="side-chapter__num">08-7</span>ホーマン遷移軌道と軌道変更
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_080/">
+                  <span class="side-chapter__num">08-8</span>二重星系の運動と換算質量
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_090/">
+                  <span class="side-chapter__num">08-9</span>地球を貫通するトンネル内の単振動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_100/">
+                  <span class="side-chapter__num">08-10</span>有効ポテンシャルから見る円軌道と離脱
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+  </nav>
+
+    <p class="drawer__heading side-heading"><span class="side-heading__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512m50.7-186.9-144.3 55.5c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31l-55.5 144.3c-3.2 8.5-9.9 15.1-18.4 18.4M288 256a32 32 0 1 0-64 0 32 32 0 1 0 64 0"/></svg></span>分野・ページ</p>
+    <ul class="drawer__links">
+      
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../01mechanics/">
+              力学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../02electromagnetism/">
+              電磁気学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../03thermodynamics/">
+              熱力学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../04quantum_mechanics/">
+              量子力学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../05statistical_mechanics/">
+              統計力学
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../06solid_state/">
+              物性物理学
+            </a>
+          </li>
+        
+      
+        <li>
+            <details class="drawer__group">
+              <summary class="drawer__link drawer__toggle">
+                物理数学
+                <span class="drawer__caret" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>
+              </summary>
+              <ul class="drawer__sublinks">
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../14calculus/">
+                      微積分
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../07linear_algebra/">
+                      線形代数
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../08differential_equations/">
+                      微分方程式
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../09vector_analysis/">
+                      ベクトル解析
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../10integral_transforms/">
+                      積分変換
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../11complex_analysis/">
+                      複素関数
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../12special_functions/">
+                      特殊関数・変分法
+                    </a>
+                  </li>
+                
+                  
+                  <li>
+                    <a class="drawer__link drawer__sublink" href="../../../13probability_statistics/">
+                      確率・統計
+                    </a>
+                  </li>
+                
+              </ul>
+            </details>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../pastexam/">
+              院試過去問
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../books/">
+              参考文献一覧
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../tags/">
+              問題を探す
+            </a>
+          </li>
+        
+      
+        
+          
+          <li>
+            <a class="drawer__link" href="../../../exam/">
+              問題を印刷する
+            </a>
+          </li>
+        
+      
+    </ul>
+  </div>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title side-heading" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      <span class="side-heading__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 0C28.7 0 0 28.7 0 64v416c0 11.5 6.2 22.2 16.2 27.8s22.3 5.5 32.2-.4L192 421.3l143.5 86.1c9.9 5.9 22.2 6.1 32.2.4S384 491.5 384 480V64c0-35.3-28.7-64-64-64z"/></svg></span>このページ
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        
+<li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="toc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M128.1 0c-35.3 0-64 28.7-64 64v384c0 35.3 28.7 64 64 64h146.2l10.9-54.5c4.3-21.7 15-41.6 30.6-57.2L448 268.1v-97.5c0-17-6.7-33.3-18.7-45.3L322.8 18.7C310.8 6.7 294.5 0 277.6 0zm261.5 176h-93.5c-13.3 0-24-10.7-24-24V58.5zm-57.3 290.9-11.9 59.6c-.2.9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80z"/></svg></span>
+      
+        問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+        
+<li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="toc-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 512a256 256 0 1 1 0-512 256 256 0 1 1 0 512m118-366.3c-10.7-7.8-25.7-5.4-33.5 5.3L221.1 315.2 169 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.8 7.5 18.8 7s13.4-4.1 17.5-9.8l135.9-187c7.8-10.7 5.4-25.7-5.3-33.5"/></svg></span>
+      
+        解答・解説
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="解答・解説">
+      <ul class="md-nav__list">
+        
+          
+<li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          
+<li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          
+<li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+      
+        (3)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+  
+
+  <nav class="side-chapters" aria-label="15hs mechanicsの章">
+    
+      <a class="side-chapters__index" href="../../">
+          <span class="side-chapters__label">高校力学の問題一覧</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      
+    
+      
+        
+        <details class="side-chapter" open>
+          <summary class="side-chapter__head">01</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>運動の表し方の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_010/">
+                  <span class="side-chapter__num">01-1</span>等速直線運動と変位・速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_020/">
+                  <span class="side-chapter__num">01-2</span>速度の時間変化のグラフと移動距離
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_030/">
+                  <span class="side-chapter__num">01-3</span>相対速度と川を渡る船
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_040/">
+                  <span class="side-chapter__num">01-4</span>等加速度直線運動の公式と制動距離
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_050/">
+                  <span class="side-chapter__num">01-5</span>自由落下と鉛直投げ下げ・投げ上げ
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_060/">
+                  <span class="side-chapter__num">01-6</span>水平投射と落下時間
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_070/">
+                  <span class="side-chapter__num">01-7</span>斜方投射と最高点・到達距離
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link is-current" href="./" aria-current="page">
+                  <span class="side-chapter__num">01-8</span>二物体の相対運動と出会い・衝突
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_090/">
+                  <span class="side-chapter__num">01-9</span>モンキーハンティング
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_100/">
+                  <span class="side-chapter__num">01-10</span>斜面への斜方投射
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_110/">
+                  <span class="side-chapter__num">01-11</span>放物運動と壁での反射
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../01_120/">
+                  <span class="side-chapter__num">01-12</span>速度と加速度の微積分による表現
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">02</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../02/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>力のつり合いと運動方程式の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_010/">
+                  <span class="side-chapter__num">02-1</span>力の合成・分解と斜面のつり合い
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_020/">
+                  <span class="side-chapter__num">02-2</span>ばねの弾性力と直列・並列接続
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_030/">
+                  <span class="side-chapter__num">02-3</span>静止摩擦力と最大摩擦力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_040/">
+                  <span class="side-chapter__num">02-4</span>浮力とアルキメデスの原理
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_050/">
+                  <span class="side-chapter__num">02-5</span>運動方程式の基本と垂直抗力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_060/">
+                  <span class="side-chapter__num">02-6</span>動摩擦力を受けながら滑る運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_070/">
+                  <span class="side-chapter__num">02-7</span>糸と滑車で結ばれた二物体の運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_080/">
+                  <span class="side-chapter__num">02-8</span>接触して押される二物体と内力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_090/">
+                  <span class="side-chapter__num">02-9</span>動く台と斜面上の物体の運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_100/">
+                  <span class="side-chapter__num">02-10</span>重ねた二物体と摩擦による一体運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_110/">
+                  <span class="side-chapter__num">02-11</span>動滑車を含む連結物体の拘束条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_120/">
+                  <span class="side-chapter__num">02-12</span>大気圧と水柱・水銀柱のつり合い
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_130/">
+                  <span class="side-chapter__num">02-13</span>糸を切った直後の加速度の切り替え
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../02/02_140/">
+                  <span class="side-chapter__num">02-14</span>空気抵抗と終端速度の導出
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">03</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../03/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>剛体のつり合いと重心の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_010/">
+                  <span class="side-chapter__num">03-1</span>力のモーメントの計算
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_020/">
+                  <span class="side-chapter__num">03-2</span>水平な棒のつり合いと支点の抗力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_030/">
+                  <span class="side-chapter__num">03-3</span>一次元の重心と二次元の重心
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_040/">
+                  <span class="side-chapter__num">03-4</span>一様な板をくり抜いた物体の重心
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_050/">
+                  <span class="side-chapter__num">03-5</span>壁に立てかけた棒のつり合い
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_060/">
+                  <span class="side-chapter__num">03-6</span>直方体の転倒と滑りの条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_070/">
+                  <span class="side-chapter__num">03-7</span>糸で吊るされた剛体の傾き
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_080/">
+                  <span class="side-chapter__num">03-8</span>偶力と剛体の静的安定
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_090/">
+                  <span class="side-chapter__num">03-9</span>階段の段差を乗り越える円柱
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../03/03_100/">
+                  <span class="side-chapter__num">03-10</span>積み重ねた直方体の張り出し限界
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">04</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../04/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>仕事と力学的エネルギーの基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_010/">
+                  <span class="side-chapter__num">04-1</span>一定の力がする仕事と仕事率
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_020/">
+                  <span class="side-chapter__num">04-2</span>ばねを伸ばす仕事と弾性エネルギー
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_030/">
+                  <span class="side-chapter__num">04-3</span>運動エネルギーと仕事の関係
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_040/">
+                  <span class="side-chapter__num">04-4</span>重力による力学的エネルギー保存
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_050/">
+                  <span class="side-chapter__num">04-5</span>ばねを含む力学的エネルギー保存
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_060/">
+                  <span class="side-chapter__num">04-6</span>動摩擦力が働く場合のエネルギー変化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_070/">
+                  <span class="side-chapter__num">04-7</span>振り子の糸がくぎに引っかかる運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_080/">
+                  <span class="side-chapter__num">04-8</span>鉛直ばね振り子のつり合い位置とエネルギー
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_090/">
+                  <span class="side-chapter__num">04-9</span>動く台を滑り降りる小物体のエネルギー
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_100/">
+                  <span class="side-chapter__num">04-10</span>摩擦のある水平面とばねの往復運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_110/">
+                  <span class="side-chapter__num">04-11</span>糸でつながれた二物体のエネルギー保存
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_120/">
+                  <span class="side-chapter__num">04-12</span>非一定力の仕事とグラフの面積
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../04/04_130/">
+                  <span class="side-chapter__num">04-13</span>ポテンシャルエネルギーのグラフと安定点
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">05</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../05/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>運動量と衝突の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_010/">
+                  <span class="side-chapter__num">05-1</span>力積と運動量の変化
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_020/">
+                  <span class="side-chapter__num">05-2</span>一次元の運動量保存則と合体
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_030/">
+                  <span class="side-chapter__num">05-3</span>反発係数と床との跳ね返り
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_040/">
+                  <span class="side-chapter__num">05-4</span>一次元弾性衝突と非弾性衝突
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_050/">
+                  <span class="side-chapter__num">05-5</span>弾丸の打ち込みと振り子の最大角
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_060/">
+                  <span class="side-chapter__num">05-6</span>静止した台の上での人の移動と分裂
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_070/">
+                  <span class="side-chapter__num">05-7</span>平面内の斜め衝突と壁との反射
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_080/">
+                  <span class="side-chapter__num">05-8</span>質量が等しい二球の二次元弾性衝突
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_090/">
+                  <span class="side-chapter__num">05-9</span>ばねを介した二物体の衝突と最接近
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_100/">
+                  <span class="side-chapter__num">05-10</span>滑らかな曲面をもつ台と小物体の往復運動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_110/">
+                  <span class="side-chapter__num">05-11</span>重心速度と相対運動のエネルギー
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../05/05_120/">
+                  <span class="side-chapter__num">05-12</span>連続的な粒子流が受ける力と噴射
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">06</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../06/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>慣性力と円運動の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_010/">
+                  <span class="side-chapter__num">06-1</span>加速する電車内の振り子と慣性力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_020/">
+                  <span class="side-chapter__num">06-2</span>加速する斜面上の物体の見かけの重力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_030/">
+                  <span class="side-chapter__num">06-3</span>等速円運動の角速度・周期・向心力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_040/">
+                  <span class="side-chapter__num">06-4</span>円錐振り子の周期と張力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_050/">
+                  <span class="side-chapter__num">06-5</span>回転円盤上の物体と遠心力
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_060/">
+                  <span class="side-chapter__num">06-6</span>傾斜角のあるカーブの走行条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_070/">
+                  <span class="side-chapter__num">06-7</span>鉛直面内の円運動と糸がたるむ条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_080/">
+                  <span class="side-chapter__num">06-8</span>滑らかな半球面を滑り落ちる物体
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_090/">
+                  <span class="side-chapter__num">06-9</span>円筒面内のループ運動と最小初速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_100/">
+                  <span class="side-chapter__num">06-10</span>回転する管の中のばねと質点
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_110/">
+                  <span class="side-chapter__num">06-11</span>回転する円環に沿うビーズの平衡と安定性
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../06/06_120/">
+                  <span class="side-chapter__num">06-12</span>極座標で表す円運動の速度と加速度
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">07</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../07/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>単振動の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_010/">
+                  <span class="side-chapter__num">07-1</span>等速円運動の正射影と単振動の式
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_020/">
+                  <span class="side-chapter__num">07-2</span>水平ばね振り子の周期・最大速度・加速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_030/">
+                  <span class="side-chapter__num">07-3</span>鉛直ばね振り子とつり合い中心
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_040/">
+                  <span class="side-chapter__num">07-4</span>斜面上のばね振り子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_050/">
+                  <span class="side-chapter__num">07-5</span>単振り子の周期と微小振動の近似
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_060/">
+                  <span class="side-chapter__num">07-6</span>浮力の復元力による単振動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_070/">
+                  <span class="side-chapter__num">07-7</span>ばねから物体が離れる条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_080/">
+                  <span class="side-chapter__num">07-8</span>重ねた二物体の単振動と滑らない条件
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_090/">
+                  <span class="side-chapter__num">07-9</span>摩擦のある面上の半周期ごとの単振動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_100/">
+                  <span class="side-chapter__num">07-10</span>二つのばねと二物体の相対単振動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_110/">
+                  <span class="side-chapter__num">07-11</span>加速度系における単振り子
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../07/07_120/">
+                  <span class="side-chapter__num">07-12</span>微分方程式として解く単振動
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+      
+        
+        <details class="side-chapter">
+          <summary class="side-chapter__head">08</summary>
+          <ol class="side-chapter__list">
+            
+            
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link side-chapter__link--textbook" href="../../08/00_textbook/">
+                    <span class="side-chapter__num side-chapter__num--textbook" aria-hidden="true"><span class="tb-pen"></span></span>万有引力とケプラーの法則の基本事項
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_010/">
+                  <span class="side-chapter__num">08-1</span>万有引力の法則と地表の重力加速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_020/">
+                  <span class="side-chapter__num">08-2</span>人工衛星の円軌道と周期
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_030/">
+                  <span class="side-chapter__num">08-3</span>ケプラーの法則と面積速度一定
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_040/">
+                  <span class="side-chapter__num">08-4</span>万有引力による位置エネルギーと宇宙速度
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_050/">
+                  <span class="side-chapter__num">08-5</span>静止衛星の軌道半径
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_060/">
+                  <span class="side-chapter__num">08-6</span>楕円軌道の近地点・遠地点と軌道長半径
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_070/">
+                  <span class="side-chapter__num">08-7</span>ホーマン遷移軌道と軌道変更
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_080/">
+                  <span class="side-chapter__num">08-8</span>二重星系の運動と換算質量
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_090/">
+                  <span class="side-chapter__num">08-9</span>地球を貫通するトンネル内の単振動
+                </a>
+              </li>
+            
+              
+              
+              
+              
+              <li>
+                <a class="side-chapter__link" href="../../08/08_100/">
+                  <span class="side-chapter__num">08-10</span>有効ポテンシャルから見る円軌道と離脱
+                </a>
+              </li>
+            
+          </ol>
+        </details>
+      
+    
+  </nav>
+
+
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tag-index/#tag:標準" class="md-tag">標準</a>
+      
+    
+  </nav>
+
+
+
+<h1 id="_1">二物体の相対運動と出会い・衝突</h1><nav class="md-path" aria-label="ナビゲーション" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../../.." class="md-path__link" aria-label="トップページ">
+        
+  <span class="md-ellipsis">
+    ホーム
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    15hs mechanics
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../00_textbook/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    01
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              
+<h2 id="_2">問題</h2>
+<p>時刻 <span class="arithmatex">\(t = 0\)</span> に，地面上の点 O から小球 A を鉛直上向きに初速度の大きさ <span class="arithmatex">\(v_0\)</span> で投げ上げる（図）。同時に，点 O の真上の高さ <span class="arithmatex">\(h\)</span> の点から小球 B を静かに放して自由落下させる。重力加速度の大きさを <span class="arithmatex">\(g\)</span> とし，空気抵抗は無視する。なお，2つの小球は地面に達する前に空中で衝突するものとする。以下の問いに答えよ。</p>
+<figure class="problem-figure">
+<p><img alt="鉛直上向きに投げ上げる小球Aと自由落下する小球B" src="../../../assets/figures/hs-mechanics/01_080-p-light.svg#only-light" />
+<img alt="鉛直上向きに投げ上げる小球Aと自由落下する小球B" src="../../../assets/figures/hs-mechanics/01_080-p-dark.svg#only-dark" /></p>
+</figure>
+<p>(1) 小球 B から見た小球 A の相対速度 <span class="arithmatex">\(v_{\mathrm{rel}}\)</span> を，鉛直上向きを正として求めよ。</p>
+<p>(2) 2つの小球が空中で衝突する時刻 <span class="arithmatex">\(t_1\)</span> を求めよ。</p>
+<p>(3) 小球 A が最高点に達する瞬間に2つの小球が衝突するとき，初速度の大きさ <span class="arithmatex">\(v_0\)</span> を <span class="arithmatex">\(g\)</span> と <span class="arithmatex">\(h\)</span> を用いて表せ。</p>
+<hr />
+<h2 id="_3">解答・解説</h2>
+<div class="approach">
+<p>同じ重力加速度を受ける2つの物体では，一方から他方を見た相対加速度が <span class="arithmatex">\(0\)</span> になります。そのため，相対速度は時刻によらず一定に保たれます。片方に乗ってしまえば一定の速さで近づくだけの運動に見えるため，衝突時刻を割り算だけで求めることができます。</p>
+</div>
+<h3 id="1">(1)</h3>
+<p>地面を原点として鉛直上向きに <span class="arithmatex">\(y\)</span> 軸をとります。小球 A と小球 B はともに加速度 <span class="arithmatex">\(-g\)</span> を受けるため，時刻 <span class="arithmatex">\(t\)</span> における速度 <span class="arithmatex">\(v_A(t)\)</span> と <span class="arithmatex">\(v_B(t)\)</span> は次のようになります。</p>
+<div class="arithmatex">\[
+\begin{aligned}
+v_A(t) &amp;= v_0 - gt \\
+v_B(t) &amp;= -gt
+\end{aligned}
+\]</div>
+<p>小球 B から見た小球 A の相対速度は <span class="arithmatex">\(v_{\mathrm{rel}} = v_A(t) - v_B(t)\)</span> で定義されます。引き算すると <span class="arithmatex">\(-gt\)</span> の項が打ち消し合います。</p>
+<p>したがって，相対速度は次の通り時刻によらず一定となります。</p>
+<div class="arithmatex">\[
+\finalanswer{v_{\mathrm{rel}} = v_0}
+\]</div>
+<h3 id="2">(2)</h3>
+<p>小球 B の位置を基準にすると，時刻 <span class="arithmatex">\(t = 0\)</span> で小球 A は下方 <span class="arithmatex">\(h\)</span> の距離にあります。(1) より相対速度が上向きに一定の大きさ <span class="arithmatex">\(v_0\)</span> であるため，相対位置の変化が <span class="arithmatex">\(h\)</span> に達するとき2つの小球は衝突します。</p>
+<p>よって，衝突する時刻 <span class="arithmatex">\(t_1\)</span> が求まります。</p>
+<div class="arithmatex">\[
+\finalanswer{t_1 = \frac{h}{v_0}}
+\]</div>
+<h3 id="3">(3)</h3>
+<p>小球 A が最高点に達するのは <span class="arithmatex">\(v_A(t) = 0\)</span> のときであり，その時刻は <span class="arithmatex">\(t_{\mathrm{top}} = \dfrac{v_0}{g}\)</span> です。この時刻が (2) で求めた衝突時刻 <span class="arithmatex">\(t_1\)</span> に等しいため，次の関係式が成り立ちます。</p>
+<div class="arithmatex">\[
+\frac{v_0}{g} = \frac{h}{v_0}
+\]</div>
+<p>両辺に <span class="arithmatex">\(g v_0\)</span> を掛けると <span class="arithmatex">\(v_0^2 = gh\)</span> となります。<span class="arithmatex">\(v_0 &gt; 0\)</span> より，求める初速度の大きさは次の通りです。</p>
+<div class="arithmatex">\[
+\finalanswer{v_0 = \sqrt{gh}}
+\]</div>
+<aside class="rigor-note">
+<p>地面を基準とした位置座標から直接解くこともできます。時刻 <span class="arithmatex">\(t\)</span> の高さ <span class="arithmatex">\(y_A = v_0 t - \dfrac{1}{2}gt^2\)</span> と <span class="arithmatex">\(y_B = h - \dfrac{1}{2}gt^2\)</span> を等しいとおくと，<span class="arithmatex">\(t^2\)</span> の項が消えて同じ結果 <span class="arithmatex">\(t_1 = \dfrac{h}{v_0}\)</span> が得られます。</p>
+</aside>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+
+  
+    
+    
+    
+
+    
+
+    
+      
+        
+      
+      <section class="page-share" aria-label="このページを共有" data-page-share data-share-title="二物体の相対運動と出会い・衝突｜Practice Physics">
+        <p class="page-share__label">＼ よかったらシェアしてね！ ／</p>
+        <div class="page-share__buttons">
+          <a class="page-share__button" data-share-x href="#" target="_blank" rel="noopener noreferrer" aria-label="Xでシェア">
+            <span class="page-share__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></span>
+            <span>X</span>
+          </a>
+          <a class="page-share__button" data-share-facebook href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebookでシェア">
+            <span class="page-share__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M80 299.3V512h116V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4.4 37 1.2V7.9C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4v42.1H14v97.8z"/></svg></span>
+            <span>Facebook</span>
+          </a>
+          <a class="page-share__button" data-share-line href="#" target="_blank" rel="noopener noreferrer" aria-label="LINEでシェア">
+            <span class="page-share__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M311 196.8v81.3c0 2.1-1.6 3.7-3.7 3.7h-13c-1.3 0-2.4-.7-3-1.5L254 230v48.2c0 2.1-1.6 3.7-3.7 3.7h-13c-2.1 0-3.7-1.6-3.7-3.7v-81.3c0-2.1 1.6-3.7 3.7-3.7h12.9c1.1 0 2.4.6 3 1.6l37.3 50.3v-48.2c0-2.1 1.6-3.7 3.7-3.7h13c2.1-.1 3.8 1.6 3.8 3.5zm-93.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 2.1 1.6 3.7 3.7 3.7h13c2.1 0 3.7-1.6 3.7-3.7v-81.3c0-1.9-1.6-3.7-3.7-3.7m-31.4 68.1h-35.6v-64.4c0-2.1-1.6-3.7-3.7-3.7h-13c-2.1 0-3.7 1.6-3.7 3.7v81.3c0 1 .3 1.8 1 2.5.7.6 1.5 1 2.5 1h52.2c2.1 0 3.7-1.6 3.7-3.7v-13c0-1.9-1.6-3.7-3.5-3.7zm193.7-68.1h-52.3c-1.9 0-3.7 1.6-3.7 3.7v81.3c0 1.9 1.6 3.7 3.7 3.7h52.2c2.1 0 3.7-1.6 3.7-3.7V265c0-2.1-1.6-3.7-3.7-3.7H344v-13.6h35.5c2.1 0 3.7-1.6 3.7-3.7v-13.1c0-2.1-1.6-3.7-3.7-3.7H344v-13.7h35.5c2.1 0 3.7-1.6 3.7-3.7v-13c-.1-1.9-1.7-3.7-3.7-3.7zM512 93.4v326c-.1 51.2-42.1 92.7-93.4 92.6h-326C41.4 511.9-.1 469.8 0 418.6v-326C.1 41.4 42.2-.1 93.4 0h326c51.2.1 92.7 42.1 92.6 93.4m-70.4 140.1c0-83.4-83.7-151.3-186.4-151.3S68.8 150.1 68.8 233.5c0 74.7 66.3 137.4 155.9 149.3 21.8 4.7 19.3 12.7 14.4 42.1-.8 4.7-3.8 18.4 16.1 10.1s107.3-63.2 146.5-108.2c27-29.7 39.9-59.8 39.9-93.1z"/></svg></span>
+            <span>LINE</span>
+          </a>
+          <button class="page-share__button" type="button" data-share-copy aria-label="リンクをコピー">
+            <span class="page-share__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.59 13.41c.41.39.41 1.03 0 1.42-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0 5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24 2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0 5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24 2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24.973.973 0 0 1 0-1.42"/></svg></span>
+            <span data-share-copy-label>リンクコピー</span>
+          </button>
+        </div>
+        <p class="page-share__status" data-share-status role="status" aria-live="polite"></p>
+      </section>
+    <aside class="owner" aria-label="運営者情報">
+      <p class="owner__heading"><span class="owner__heading-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240m-29.7 56C95.8 304 16 383.8 16 482.3c0 16.4 13.3 29.7 29.7 29.7h356.6c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3z"/></svg></span>運営者情報</p>
+      <div class="owner__card">
+        <img class="owner__avatar" src="../../../assets/owner.png" alt="" width="64" height="64" loading="lazy">
+        <div class="owner__body">
+          <p class="owner__name">ななな２</p>
+          <p class="owner__text">なななつとか呼ばれます。物性物理が好きな院生です。超伝導や情報統計力学に興味があります。</p>
+          <p class="owner__links">
+            <a class="owner__link" href="https://twitter.com/nanana_UTM1" target="_blank" rel="noopener"><span class="owner__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg></span>X</a>
+            <a class="owner__link" href="https://note.com/john_doenote" target="_blank" rel="noopener"><span class="owner__icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 .279c4.623 0 10.953-.235 15.498-.117 6.099.156 8.39 2.813 8.468 9.374.077 3.71 0 14.335 0 14.335h-6.598c0-9.296.04-10.83 0-13.759-.078-2.578-.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z"/></svg></span>note</a>
+          </p>
+        </div>
+      </div>
+    </aside>
+  
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+<div class="site-footer">
+  <div class="site-footer__brand">
+    <img src="../../../assets/logo.svg" alt="" class="site-footer__logo" width="52" height="52">
+    <div>
+      <p class="site-footer__name">Practice Physics</p>
+      <p class="site-footer__by">運営：ななな２</p>
+    </div>
+  </div>
+  <nav class="site-footer__col" aria-label="分野">
+    <p class="site-footer__head">分野</p>
+    <ul>
+      
+        <li><a href="../../../01mechanics/">力学</a></li>
+      
+        <li><a href="../../../02electromagnetism/">電磁気学</a></li>
+      
+        <li><a href="../../../03thermodynamics/">熱力学</a></li>
+      
+        <li><a href="../../../04quantum_mechanics/">量子力学</a></li>
+      
+        <li><a href="../../../05statistical_mechanics/">統計力学</a></li>
+      
+        <li><a href="../../../06solid_state/">物性物理学</a></li>
+      
+        <li><a href="../../../physmath/">物理数学</a></li>
+      
+    </ul>
+  </nav>
+  <nav class="site-footer__col" aria-label="探す">
+    <p class="site-footer__head">探す</p>
+    <ul>
+      <li><a href="../../../tags/">問題を探す</a></li>
+      <li><a href="../../../books/">参考文献一覧</a></li>
+      <li><a href="../../../exam/">問題を印刷する</a></li>
+    </ul>
+  </nav>
+  <nav class="site-footer__col" aria-label="このサイト">
+    <p class="site-footer__head">このサイト</p>
+    <ul>
+      <li><a href="../../../privacy/">プライバシーポリシー</a></li>
+      <li><a href="../../../terms/">このサイトの利用について</a></li>
+    </ul>
+  </nav>
+  <p class="site-footer__bottom">
+    © 2026 ななな２
+    
+      <span aria-hidden="true">・</span>Made with <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">Material for MkDocs</a>
+    
+  </p>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["content.code.copy", "navigation.path", "navigation.tabs", "navigation.tabs.sticky", "navigation.top"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../../javascripts/mathjax.js?v=20261128b"></script>
+      
+        <script src="../../../javascripts/problem-filter.js?v=20261225a"></script>
+      
+        <script src="../../../javascripts/share.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/tabs.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/site-search.js?v=20261225a"></script>
+      
+        <script src="../../../javascripts/answers.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/copy-markdown.js?v=20261022b"></script>
+      
+        <script src="../../../javascripts/exam.js?v=20261226b"></script>
+      
+        <script src="../../../javascripts/home-motion.js?v=20261226a"></script>
+      
+        <script src="../../../javascripts/textbook-widgets.js?v=20261205c"></script>
+      
+        <script src="../../../javascripts/book-pick.js?v=20261220a"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
