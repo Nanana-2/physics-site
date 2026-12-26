@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Stirling cycle: V1=1.2, V2=3.2; TH: P*V = 3.2 -> (1.2, 2.67) to (3.2, 1.00); TC: P*V = 1.6 -> (3.2, 0.50) to (1.2, 1.33)
+  \draw[->, line width=0.4pt] (0,0) -- (4.3,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.2) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded interior
+  \fill[black!12]
+    plot[domain=1.2:3.2, samples=30] (\x, {3.2/\x}) --
+    (3.2,0.5) --
+    plot[domain=3.2:1.2, samples=30] (\x, {1.6/\x}) --
+    (1.2,2.667) -- cycle;
+
+  % Guides
+  \draw[dashed, line width=0.4pt] (1.2,0) -- (1.2,1.333);
+  \draw[dashed, line width=0.4pt] (3.2,0) -- (3.2,0.5);
+
+  % 1->2 Isothermal TH
+  \draw[->, line width=1.0pt] plot[domain=1.2:3.2, samples=30] (\x, {3.2/\x});
+  % 2->3 Isochoric cooling
+  \draw[->, line width=1.0pt] (3.2,1.0) -- (3.2,0.5);
+  % 3->4 Isothermal TC
+  \draw[->, line width=1.0pt] plot[domain=3.2:1.2, samples=30] (\x, {1.6/\x});
+  % 4->1 Isochoric heating
+  \draw[->, line width=1.0pt] (1.2,1.333) -- (1.2,2.667);
+
+  % Points
+  \fill (1.2,2.667) circle (1.8pt) node[above left=-1pt, font=\footnotesize] {$1$};
+  \fill (3.2,1.0) circle (1.8pt) node[above right=-1pt, font=\footnotesize] {$2$};
+  \fill (3.2,0.5) circle (1.8pt) node[right, font=\footnotesize] {$3$};
+  \fill (1.2,1.333) circle (1.8pt) node[below left=-1pt, font=\footnotesize] {$4$};
+
+  % Labels
+  \node[below, font=\footnotesize] at (1.2,0) {$V_1$};
+  \node[below, font=\footnotesize] at (3.2,0) {$V_2$};
+  \node[above right=-2pt, font=\scriptsize] at (2.1,1.65) {$T_{\mathrm{H}}$};
+  \node[below left=-2pt, font=\scriptsize] at (2.3,0.75) {$T_{\mathrm{C}}$};
+\end{tikzpicture}
+\end{document}
