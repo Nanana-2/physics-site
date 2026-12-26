@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Standing wave: nodes at x=0, 1.5, 3.0, 4.5; antinodes at x=0.75, 2.25, 3.75
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.0,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.3) -- (0,1.45) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Upper & lower envelopes (solid and dashed snapshots)
+  \draw[line width=1.0pt] plot[domain=0:4.5, samples=80] (\x, {0.95*sin(deg(2*pi*\x/3.0))});
+  \draw[dashed, dash pattern=on 3.5pt off 2.2pt, line width=0.8pt]
+    plot[domain=0:4.5, samples=80] (\x, {-0.95*sin(deg(2*pi*\x/3.0))});
+  \draw[line width=0.45pt] plot[domain=0:4.5, samples=80] (\x, {0.48*sin(deg(2*pi*\x/3.0))});
+
+  % Amplitude guides
+  \draw[dashed, line width=0.35pt] (0,0.95) -- (0.75,0.95);
+  \node[left, font=\scriptsize] at (0,0.95) {$2A$};
+
+  % Nodes (black dots on axis)
+  \foreach \x in {0,1.5,3.0,4.5} {
+    \fill (\x,0) circle (2pt);
+  }
+  % Node-to-node distance lambda/2
+  \draw[<->, line width=0.55pt] (1.5,-1.18) -- (3.0,-1.18) node[midway, below, font=\footnotesize] {$\frac{\lambda}{2}$};
+  \draw[dashed, line width=0.35pt] (1.5,0) -- (1.5,-1.18);
+  \draw[dashed, line width=0.35pt] (3.0,0) -- (3.0,-1.18);
+\end{tikzpicture}
+\end{document}

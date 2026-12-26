@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Opposing sine waves y1 (+x), y2 (-x) and standing wave envelope
+  \draw[->, line width=0.4pt] (-0.2,0) -- (4.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.3) -- (0,1.4) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Standing wave envelope at t = T/4: 2A cos(2*pi*x/lambda) with lambda = 2.8 cm, 2A = 1.0
+  \draw[line width=1.05pt] plot[domain=0:4.2, samples=90] (\x, {0.95*cos(deg(2*pi*\x/2.8))});
+  \draw[dashed, dash pattern=on 3.5pt off 2.2pt, line width=0.75pt]
+    plot[domain=0:4.2, samples=90] (\x, {-0.95*cos(deg(2*pi*\x/2.8))});
+
+  % Amplitude guides
+  \draw[dashed, line width=0.35pt] (0,0.95) -- (2.8,0.95);
+  \node[left, font=\scriptsize] at (0,0.95) {$2A$};
+  \node[left, font=\scriptsize] at (0,-0.95) {$-2A$};
+
+  % Nodes at lambda/4=0.7, 3lambda/4=2.1, 5lambda/4=3.5
+  \foreach \x in {0.7,2.1,3.5} {
+    \fill (\x,0) circle (2pt);
+  }
+  \node[below left=-2pt, font=\scriptsize] at (0.7,0) {$\frac{\lambda}{4}$};
+  \node[below left=-2pt, font=\scriptsize] at (2.1,0) {$\frac{3\lambda}{4}$};
+  \node[below, font=\scriptsize] at (2.8,0) {$\lambda$};
+  \draw[dashed, line width=0.35pt] (2.8,0) -- (2.8,0.95);
+\end{tikzpicture}
+\end{document}

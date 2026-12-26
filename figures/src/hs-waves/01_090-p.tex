@@ -1,0 +1,51 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Huygens' principle refraction construction at boundary y = 0
+  % Medium 1 (y > 0, speed v1), Medium 2 (y < 0, speed v2 < v1)
+  \fill[black!10] (-0.3,-1.95) rectangle (4.5,0);
+  \draw[line width=0.9pt] (-0.3,0) -- (4.5,0);
+
+  % Key points: A = (0.8, 0), B' = (3.4, 0) -> AB' = 2.6
+  % Angle i = 40 deg: B'B = AB' sin i = 2.6 * sin(40) = 1.671; AB = 2.6 * cos(40) = 1.992
+  % B = A + (AB cos 40, AB sin 40) = (0.8 + 1.526, 1.280) = (2.326, 1.280)
+  % Check: B' - B = (1.074, -1.280), length = 1.671!
+  % Medium 2: v2/v1 = 0.6 -> sin r = 0.6 * sin 40 = 0.3857 -> r = 22.69 deg
+  % Wavelet radius AA' = 0.6 * 1.671 = 1.003
+  % A' = (0.8 - 1.003 * sin 22.69? No, downward-right: +sin r, -cos r!)
+  % Wait: A' = (0.8 + 1.003*0.3857, -1.003*0.9226) = (1.187, -0.925)
+  \coordinate (A) at (0.8,0);
+  \coordinate (Bp) at (3.4,0);
+  \coordinate (B) at (2.326,1.280);
+  \coordinate (Ap) at (1.187,-0.925);
+
+  % Incident rays to A and B'
+  \draw[->, line width=0.8pt] (0.0,0.953) -- (A);
+  \draw[->, line width=0.8pt] (B) -- (Bp);
+
+  % Refracted rays from A through A' and from B'
+  \draw[->, line width=0.8pt] (A) -- (1.42,-1.48);
+  \draw[->, line width=0.8pt] (Bp) -- (3.85,-1.08);
+
+  % Wavefronts AB and A'B'
+  \draw[line width=1.1pt] (A) -- (B);
+  \draw[line width=1.1pt] (Ap) -- (Bp);
+
+  % Huygens semicircular wavelet around A of radius AA' = 1.003
+  \draw[dashed, line width=0.65pt] (A) ++(180:1.003) arc (180:360:1.003);
+
+  % Right-angle marks at B and A'
+  \fill (A) circle (1.5pt) node[below left=-1pt, font=\footnotesize] {$\mathrm{A}$};
+  \fill (B) circle (1.5pt) node[above, font=\footnotesize] {$\mathrm{B}$};
+  \fill (Bp) circle (1.5pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{B}'$};
+  \fill (Ap) circle (1.5pt) node[below left=-1pt, font=\footnotesize] {$\mathrm{A}'$};
+
+  % Angles i (at A) and r (at B')
+  \node[above, font=\scriptsize] at (1.50,0.05) {$i$};
+  \node[below, font=\scriptsize] at (2.55,-0.04) {$r$};
+  \node[font=\footnotesize] at (4.1,1.0) {$v_1$};
+  \node[font=\footnotesize] at (4.1,-1.55) {$v_2$};
+\end{tikzpicture}
+\end{document}

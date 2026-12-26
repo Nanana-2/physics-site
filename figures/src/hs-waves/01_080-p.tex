@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Two point sources S1, S2 separated by d = 3.2 lambda, point P on plane
+  \draw[line width=0.5pt, dashed] (-2.2,0) -- (2.2,0);
+  \draw[line width=0.4pt, dashed] (0,-0.3) -- (0,2.5);
+
+  % Sources S1(-1.4,0), S2(1.4,0)
+  \fill (-1.4,0) circle (2.2pt) node[below, font=\footnotesize] {$\mathrm{S_1}$};
+  \fill (1.4,0) circle (2.2pt) node[below, font=\footnotesize] {$\mathrm{S_2}$};
+  \draw[<->, line width=0.5pt] (-1.4,-0.55) -- (1.4,-0.55) node[midway, below, font=\footnotesize] {$d = 3.2\lambda$};
+
+  % Point P(0.95, 2.05) and rays r1, r2
+  \coordinate (P) at (0.95,2.05);
+  \fill (P) circle (2pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{P}$};
+  \draw[line width=0.8pt] (-1.4,0) -- (P) node[midway, above left=-2pt, font=\footnotesize] {$r_1$};
+  \draw[line width=0.8pt] (1.4,0) -- (P) node[midway, right, font=\footnotesize] {$r_2$};
+
+  % Sample circular crests around S1 and S2 (clipped cleanly inside small region)
+  \foreach \rad in {0.44,0.88,1.32} {
+    \draw[line width=0.35pt, black!45] (-1.4,0) ++(-50:\rad) arc (-50:75:\rad);
+    \draw[line width=0.35pt, black!45] (1.4,0) ++(105:\rad) arc (105:230:\rad);
+  }
+\end{tikzpicture}
+\end{document}

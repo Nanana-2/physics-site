@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Stacked free-end (top) and fixed-end (bottom) reflection at t = 2.5 s
+  % Transmitted pulse spans [2.5, 5.5] with peak +1.0 at x=4.5
+  % At x=3.5: incident=0.5; free reflected=1.0 -> total=1.5; fixed reflected=-1.0 -> total=-0.5
+  % At x=4.0: incident=0.75; free total=1.5; fixed total=0
+  \def\sx{0.62}
+  \def\sy{0.58}
+
+  % Top: Free end (offset y = 1.6)
+  \begin{scope}[yshift=1.65cm]
+    \draw[->, line width=0.4pt] (-0.2,0) -- (4.0,0) node[right, font=\scriptsize] {$x$};
+    \draw[line width=1.1pt] (4*\sx,-0.25) -- (4*\sx,1.8*\sy);
+    \node[left, font=\footnotesize] at (-0.2,0.5) {(a)};
+    % Transmitted (ghost) [2.5..5.5]
+    \draw[dotted, line width=0.6pt] (2.5*\sx,0) -- (4.5*\sx,1*\sy) -- (5.5*\sx,0);
+    % Reflected [2.5..4.0]
+    \draw[dashed, line width=0.7pt] (2.5*\sx,0) -- (3.5*\sx,1*\sy) -- (4*\sx,0.75*\sy);
+    % Incident [2.5..4.0]
+    \draw[dashed, line width=0.7pt] (2.5*\sx,0) -- (4*\sx,0.75*\sy);
+    % Resultant: 2.5->0, 3.5->1.5, 4.0->1.5
+    \draw[line width=1.1pt] (2.5*\sx,0) -- (3.5*\sx,1.5*\sy) -- (4*\sx,1.5*\sy);
+    \fill (3.5*\sx,1.5*\sy) circle (1.5pt);
+    \node[below, font=\scriptsize] at (3.5*\sx,0) {$3.5$};
+  \end{scope}
+
+  % Bottom: Fixed end
+  \begin{scope}[yshift=0cm]
+    \draw[->, line width=0.4pt] (-0.2,0) -- (4.0,0) node[right, font=\scriptsize] {$x$};
+    \draw[line width=1.1pt] (4*\sx,-1.25*\sy) -- (4*\sx,1.25*\sy);
+    \node[left, font=\footnotesize] at (-0.2,0) {(b)};
+    % Transmitted (ghost)
+    \draw[dotted, line width=0.6pt] (2.5*\sx,0) -- (4.5*\sx,1*\sy) -- (5.5*\sx,0);
+    % Reflected inverted [2.5..4.0]
+    \draw[dashed, line width=0.7pt] (2.5*\sx,0) -- (3.5*\sx,-1*\sy) -- (4*\sx,-0.75*\sy);
+    % Incident
+    \draw[dashed, line width=0.7pt] (2.5*\sx,0) -- (4*\sx,0.75*\sy);
+    % Resultant: 2.5->0, 3.5->-0.5, 4.0->0
+    \draw[line width=1.1pt] (2.5*\sx,0) -- (3.5*\sx,-0.5*\sy) -- (4*\sx,0);
+    \fill (3.5*\sx,-0.5*\sy) circle (1.5pt);
+  \end{scope}
+\end{tikzpicture}
+\end{document}
