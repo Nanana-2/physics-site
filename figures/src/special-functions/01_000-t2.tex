@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.2,0) -- (4.3,0) node[right, lbl] {$t$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,2.25) node[above, lbl] {$t^n e^{-t}$};
+
+  % Integrand (t/2)^6 * exp(-t + 6) * ... normalized peak at t = 1.90
+  \fill[black!10, domain=0.05:4.0, samples=120]
+    (0.05,0) -- plot (\x, {1.75*(\x/1.9)^6 * exp(-6*(\x/1.9 - 1))}) -- (4.0,0) -- cycle;
+  \draw[line width=0.95pt, domain=0.05:4.0, samples=120]
+    plot (\x, {1.75*(\x/1.9)^6 * exp(-6*(\x/1.9 - 1))});
+
+  % Gaussian saddle-point approximation (dashed)
+  \draw[dashed, line width=0.75pt, black!70, domain=0.4:3.4, samples=100]
+    plot (\x, {1.75*exp(-0.5*6*((\x-1.9)/1.9)^2)});
+
+  \draw[dotted, line width=0.55pt, black!60] (1.9, 0) -- (1.9, 1.75);
+  \node[below, lbl] at (1.9, -0.04) {$n$};
+  \node[below left=-1pt, lbl] at (0,0) {$0$};
+\end{tikzpicture}
+\end{document}

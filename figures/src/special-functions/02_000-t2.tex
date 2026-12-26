@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Stacked Hermite-Gaussian modes psi_0, psi_1, psi_2
+  % n=2 (top)
+  \begin{scope}[shift={(0,2.55)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.4pt, black!45] (-2.3,0) -- (2.4,0);
+    \draw[line width=0.9pt, domain=-2.1:2.1, samples=110]
+      plot (\x, {0.36*(4*\x*\x - 2)*exp(-\x*\x/2)});
+    \node[left=1pt, lbl] at (-2.1, 0.25) {$n = 2$};
+  \end{scope}
+
+  % n=1 (middle)
+  \begin{scope}[shift={(0,1.25)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.4pt, black!45] (-2.3,0) -- (2.4,0);
+    \draw[line width=0.9pt, domain=-2.1:2.1, samples=110]
+      plot (\x, {0.62*\x*exp(-\x*\x/2)});
+    \node[left=1pt, lbl] at (-2.1, 0.25) {$n = 1$};
+  \end{scope}
+
+  % n=0 (bottom)
+  \begin{scope}[shift={(0,0)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.4pt, black!45] (-2.3,0) -- (2.4,0) node[right, lbl] {$x$};
+    \draw[line width=0.9pt, domain=-2.1:2.1, samples=110]
+      plot (\x, {0.72*exp(-\x*\x/2)});
+    \node[left=1pt, lbl] at (-2.1, 0.25) {$n = 0$};
+    \node[below, lbl] at (0, -0.04) {$0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.2,0) -- (4.3,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.2) -- (0,2.55) node[above, lbl] {$y$};
+
+  % Vertical free boundary line x = x2
+  \draw[line width=0.7pt, black!55] (3.35, 0) -- (3.35, 2.35);
+  \node[below, lbl] at (3.35, -0.04) {$x_2$};
+
+  \coordinate (A) at (0.65, 0.70);
+  \coordinate (B0) at (3.35, 1.35);
+  \coordinate (B1) at (3.35, 1.95);
+
+  % Extremal curve meeting boundary orthogonally / naturally
+  \draw[line width=1.0pt] (A) .. controls (1.7, 0.90) and (2.6, 1.35) .. (B0);
+  % Varied curve with free right endpoint eta(x2) != 0
+  \draw[dashed, line width=0.8pt, black!70] (A) .. controls (1.7, 1.35) and (2.6, 1.85) .. (B1);
+
+  \fill (A) circle (1.5pt) node[below left=-1pt, lbl] {$(x_1, y_1)$};
+  \fill (B0) circle (1.4pt);
+  \fill (B1) circle (1.3pt);
+  \node[right=2pt, lbl] at (3.35, 1.65) {$\eta(x_2) \neq 0$};
+\end{tikzpicture}
+\end{document}

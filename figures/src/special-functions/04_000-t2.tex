@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.2,0) -- (3.8,0) node[right, lbl] {$\alpha$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.2) -- (0,2.35) node[above, lbl] {$E(\alpha)$};
+
+  % Exact ground state lower bound dashed line E0
+  \draw[dashed, line width=0.65pt, black!60] (0, 0.55) -- (3.4, 0.55);
+  \node[left=1pt, lbl] at (0, 0.55) {$E_0$};
+
+  % Trial energy curve E(alpha) >= E0
+  \draw[line width=1.0pt, domain=0.45:3.25, samples=100]
+    plot (\x, {0.72 + 0.55*(\x - 1.85)^2});
+
+  % Minimum at alpha*
+  \draw[dotted, line width=0.6pt, black!65] (1.85, 0) -- (1.85, 0.72);
+  \fill (1.85, 0.72) circle (1.4pt);
+  \node[below, lbl] at (1.85, -0.04) {$\alpha_*$};
+  \node[above right=-1pt, lbl] at (2.45, 1.05) {$E(\alpha) \ge E_0$};
+\end{tikzpicture}
+\end{document}
