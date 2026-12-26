@@ -62,7 +62,7 @@ $$
 A^{\mathsf{T}} A \hat{\boldsymbol{x}} = A^{\mathsf{T}} \boldsymbol{b}
 $$
 
-これによって，厳密解をもたない過剰なデータからも一意に近似曲線や最適パラメータを取り出すことができます。
+これによって，厳密解をもたない過剰なデータからも近似曲線や最適パラメータを取り出すことができます。
 
 <div class="textbook-problems" markdown>
 - [直交射影と最小二乗法](04_030.md)

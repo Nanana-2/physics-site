@@ -98,7 +98,7 @@ $$
 \int_{v_{\mathrm{l}}}^{v_{\mathrm{g}}} \left(P(v, T) - P_{\mathrm{coex}}\right) dv = 0
 $$
 
-温度を $T_{\mathrm{c}}$ へ近づけていくと液相の体積 $v_{\mathrm{l}}$ と気相の体積 $v_{\mathrm{g}}$ の差が縮まり，ちょうど**臨界点** $T = T_{\mathrm{c}}$ で等温線の極大と極小が1点に合流して水平な変曲点になります。この条件 $\left(\dfrac{\partial P}{\partial v}\right)_T = 0$ および $\left(\dfrac{\partial^2 P}{\partial v^2}\right)_T = 0$ をファンデルワールスの式に解くと，臨界定数 $(v_{\mathrm{c}}, T_{\mathrm{c}}, P_{\mathrm{c}})$ が定数 $a, b$ だけで求まります。さらに $(T - T_{\mathrm{c}})$ のべき乗で相密度の差 $v_{\mathrm{g}} - v_{\mathrm{l}} \propto (T_{\mathrm{c}} - T)^{1/2}$ や圧縮率の発散を調べると，平均場型の**臨界指数**が現れます。
+温度を $T_{\mathrm{c}}$ へ近づけていくと液相の体積 $v_{\mathrm{l}}$ と気相の体積 $v_{\mathrm{g}}$ の差が縮まり，ちょうど**臨界点** $T = T_{\mathrm{c}}$ で等温線の極大と極小が1点に合流して水平な変曲点になります。この条件 $\left(\dfrac{\partial P}{\partial v}\right)_T = 0$ および $\left(\dfrac{\partial^2 P}{\partial v^2}\right)_T = 0$ をファンデルワールスの式に解くと，臨界定数 $(v_{\mathrm{c}}, T_{\mathrm{c}}, P_{\mathrm{c}})$ が定数 $a, b$ だけで求まります。さらに $(T - T_{\mathrm{c}})$ のべき乗で両相のモル体積の差 $v_{\mathrm{g}} - v_{\mathrm{l}} \propto (T_{\mathrm{c}} - T)^{1/2}$ や圧縮率の発散を調べると，平均場型の**臨界指数**が現れます。
 
 <aside class="rigor-note" data-summary="一次相転移と連続相転移の違い" markdown>
 臨界点より低い温度での気液転移では体積やエントロピーが不連続に飛び，潜熱を伴う一次相転移になります。これに対してちょうど臨界点 $T = T_{\mathrm{c}}$ や強磁性体のキュリー温度では，ギブズ自由エネルギーの1階微分は連続なまま潜熱が $0$ になり，2階微分にあたる比熱や等温圧縮率が発散または不連続に跳ぶ**連続相転移**または**二次相転移**になります。
