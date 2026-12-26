@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Lagrange multipliers: level curves f(x,y)=c tangent to constraint g(x,y)=0
+  \draw[axis] (-0.2,0) -- (4.8,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-0.2) -- (0,3.4) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Level curves centered near (3.4, 2.3): circles/ellipses
+  % Tangent at (2.15, 1.55): vector from (3.4,2.3) to (2.15,1.55) is (-1.25, -0.75) -> slope of normal = 0.6
+  % Tangent line direction is (-0.75, 1.25) -> slope -1.67
+  % Draw concentric circles centered at C=(3.35, 2.35)
+  \draw[line width=0.5pt, black!55] (3.35, 2.35) circle (0.70);
+  \draw[line width=0.65pt] (3.35, 2.35) circle (1.35);
+  \draw[line width=0.5pt, black!55] (3.35, 2.35) circle (2.00);
+
+  \node[above right, lbl] at (3.65, 2.95) {$f(x,y) = c$};
+
+  % Constraint curve g(x,y) = 0 tangent to middle circle at P
+  % P on circle of radius 1.35 at angle -145 deg from C:
+  % cos(-145) = -0.819, sin(-145) = -0.574
+  % P = (3.35 - 1.35*0.819, 2.35 - 1.35*0.574) = (2.244, 1.575)
+  % Tangent direction at P: (-sin(-145), cos(-145)) = (0.574, -0.819)
+  \coordinate (P) at (2.244, 1.575);
+  \draw[line width=1.05pt] (0.55, 2.65) .. controls (1.5, 2.35) and (1.9, 2.05) .. (P)
+    .. controls (2.55, 1.15) and (2.85, 0.7) .. (3.25, 0.25);
+  \node[below right, lbl] at (2.85, 0.65) {$g(x,y) = 0$};
+
+  % Gradient vectors parallel at P (pointing toward C / opposite)
+  % grad f points inward toward C=(3.35, 2.35): direction (0.819, 0.574)
+  \draw[-{Stealth[length=4pt]}, line width=0.85pt] (P) -- ++(0.95, 0.665) node[above left=-1pt, lbl] {$\nabla f$};
+  \draw[-{Stealth[length=4pt]}, line width=0.85pt] (P) -- ++(-0.70, -0.49) node[below left=-1pt, lbl] {$\nabla g$};
+
+  \fill (P) circle (1.7pt);
+\end{tikzpicture}
+\end{document}

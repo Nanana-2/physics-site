@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Intermediate value theorem and bisection method
+  \draw[axis] (0,0) -- (5.2,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-1.4) -- (0,1.75) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Curve passing through (0.8,-0.9), (2.7,-0.35), (3.45,0), (4.6,1.2)
+  % Use smooth cubic-like curve: y = 0.14*(x-0.6)^2 - 0.1*(x-0.6) - 1.0?
+  % At x=0.8: -1.0; x=2.7: 0.14*4.41 - 0.21 - 1.0 = -0.59; x=3.45: 0.14*8.12-0.285-1.0=-0.15;
+  % Better: y = 0.16*(x-0.6)^2 - 1.25 -> root at x-0.6 = sqrt(7.8125) = 2.795 -> x=3.395
+  % At x=0.8: -1.24; x=2.7(midpoint of 0.8 and 4.6): 0.16*4.41 - 1.25 = -0.544; x=4.6: 0.16*16 - 1.25 = 1.31
+  \draw[line width=0.95pt] plot[domain=0.55:4.75, samples=60] (\x, {0.16*(\x-0.6)^2 - 1.25});
+  \node[left, lbl] at (4.5, 1.35) {$y = f(x)$};
+
+  % Points a=0.8, m=2.7, b=4.6, root c=3.395
+  \draw[dashed, line width=0.4pt, black!55] (0.8,0) -- (0.8,-1.24);
+  \draw[dashed, line width=0.4pt, black!55] (2.7,0) -- (2.7,-0.544);
+  \draw[dashed, line width=0.4pt, black!55] (4.6,0) -- (4.6,1.31);
+
+  \fill (0.8,-1.24) circle (1.6pt);
+  \fill (2.7,-0.544) circle (1.6pt);
+  \fill (4.6,1.31) circle (1.6pt);
+  \fill (3.395,0) circle (1.8pt);
+
+  \node[above, lbl] at (0.8, 0.04) {$a$};
+  \node[above, lbl] at (2.7, 0.04) {$m$};
+  \node[below, lbl] at (4.6, -0.04) {$b$};
+  \node[above left=-1pt, lbl] at (3.42, 0.04) {$c$};
+
+  % Bracket showing next interval [m, b]
+  \draw[line width=0.8pt] (2.7, -1.05) -- (2.7, -1.18) -- (4.6, -1.18) -- (4.6, -1.05);
+  \node[below, lbl] at (3.65, -1.18) {$[m,\, b]$};
+\end{tikzpicture}
+\end{document}

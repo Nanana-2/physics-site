@@ -1,0 +1,52 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Spherical coordinates volume element dV = r^2 sin(theta) dr dtheta dphi
+  \coordinate (O) at (1.3, 0.8);
+  \draw[axis] (O) -- (0.1, -0.25) node[below left=-1pt, font=\small] {$x$};
+  \draw[axis] (O) -- (4.7, 0.8) node[right, font=\small] {$y$};
+  \draw[axis] (O) -- (1.3, 3.6) node[above, font=\small] {$z$};
+  \node[left, lbl] at (O) {$O$};
+
+  \coordinate (P) at (3.25, 2.35);
+  \coordinate (P_xy) at (3.25, 0.32);
+
+  \draw[line width=0.65pt] (O) -- (P);
+  \draw[dashed, line width=0.45pt, black!55] (O) -- (P_xy) -- (P);
+
+  \draw[line width=0.5pt] (1.3, 1.55) arc (90:38:0.75);
+  \node[above right=-1pt, lbl] at (1.48, 1.52) {$\theta$};
+
+  \draw[line width=0.5pt] (0.75, 0.32) arc (-138:-15:0.7);
+  \node[below, lbl] at (1.45, 0.16) {$\phi$};
+
+  \coordinate (A) at (P);
+  \coordinate (B) at (3.85, 2.83);
+  \coordinate (C) at (3.65, 1.88);
+  \coordinate (D) at (4.25, 2.36);
+
+  \coordinate (A2) at (4.20, 2.52);
+  \coordinate (B2) at (4.80, 3.00);
+  \coordinate (C2) at (4.60, 2.05);
+  \coordinate (D2) at (5.20, 2.53);
+
+  \fill[black!12] (A) -- (B) -- (B2) -- (D2) -- (C2) -- (C) -- cycle;
+  \draw[line width=0.8pt] (A) -- (B) -- (D) -- (C) -- cycle;
+  \draw[line width=0.8pt] (B) -- (B2) -- (D2) -- (D);
+  \draw[line width=0.8pt] (C) -- (C2) -- (D2);
+  \draw[dashed, line width=0.5pt, black!55] (A) -- (A2) -- (B2);
+  \draw[dashed, line width=0.5pt, black!55] (A2) -- (C2);
+
+  % Clean, non-overlapping edge labels
+  \node[above left=-1pt, lbl] at (3.55, 2.62) {$dr$};
+  \node[right, lbl] at (5.02, 2.78) {$r\,d\theta$};
+  \node[below right=-1pt, lbl] at (4.15, 1.94) {$r\sin\theta\,d\phi$};
+  \node[above left=-1pt, lbl] at (2.25, 1.62) {$r$};
+\end{tikzpicture}
+\end{document}
