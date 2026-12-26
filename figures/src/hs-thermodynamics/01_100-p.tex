@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vessel A at temperature T1
+  \fill[black!10] (0,0) rectangle (1.9,1.5);
+  \draw[line width=0.95pt] (0,0) rectangle (1.9,1.5);
+  \node[font=\footnotesize] at (0.95,0.95) {$V_1,\, T_1$};
+  \node[font=\footnotesize] at (0.95,0.45) {$n_1$};
+  \node[above, font=\footnotesize] at (0.95,1.55) {$\mathrm{A}$};
+
+  % Vessel B at temperature T2
+  \fill[black!10] (2.9,0) rectangle (4.8,1.5);
+  \draw[line width=0.95pt] (2.9,0) rectangle (4.8,1.5);
+  \node[font=\footnotesize] at (3.85,0.95) {$V_2,\, T_2$};
+  \node[font=\footnotesize] at (3.85,0.45) {$n_2$};
+  \node[above, font=\footnotesize] at (3.85,1.55) {$\mathrm{B}$};
+
+  % Open thin tube between A and B
+  \fill[black!10] (1.9,0.65) rectangle (2.9,0.85);
+  \draw[line width=0.85pt] (1.9,0.85) -- (2.9,0.85);
+  \draw[line width=0.85pt] (1.9,0.65) -- (2.9,0.65);
+  \node[above, font=\footnotesize] at (2.4,0.92) {$P$};
+\end{tikzpicture}
+\end{document}

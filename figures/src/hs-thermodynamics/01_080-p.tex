@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Container A
+  \fill[black!10] (0,0) rectangle (1.9,1.5);
+  \draw[line width=0.95pt] (0,0) rectangle (1.9,1.5);
+  \node[font=\footnotesize] at (0.95,0.95) {$P_1,\, V_1$};
+  \node[font=\footnotesize] at (0.95,0.45) {$T_1$};
+  \node[above, font=\footnotesize] at (0.95,1.55) {$\mathrm{A}$};
+
+  % Container B
+  \fill[black!10] (2.9,0) rectangle (5.1,1.5);
+  \draw[line width=0.95pt] (2.9,0) rectangle (5.1,1.5);
+  \node[font=\footnotesize] at (4.0,0.95) {$P_2,\, V_2$};
+  \node[font=\footnotesize] at (4.0,0.45) {$T_2$};
+  \node[above, font=\footnotesize] at (4.0,1.55) {$\mathrm{B}$};
+
+  % Connecting thin pipe + valve
+  \fill[black!10] (1.9,0.65) rectangle (2.9,0.85);
+  \draw[line width=0.85pt] (1.9,0.85) -- (2.9,0.85);
+  \draw[line width=0.85pt] (1.9,0.65) -- (2.9,0.65);
+
+  % Stopcock valve at x=2.4
+  \fill[white] (2.25,0.58) rectangle (2.55,0.92);
+  \draw[line width=0.85pt] (2.4,0.50) -- (2.4,1.02);
+  \draw[line width=1.1pt] (2.22,1.02) -- (2.58,1.02);
+\end{tikzpicture}
+\end{document}
