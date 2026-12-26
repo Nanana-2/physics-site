@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Kernel, Image, and Rank-Nullity Theorem
+  % Domain V (left oval)
+  \draw[line width=0.8pt] (1.1, 1.45) ellipse (1.05 and 1.35);
+  \node[above, lbl] at (1.1, 2.85) {$V$};
+
+  % Ker f inside V
+  \fill[black!14] (1.1, 0.78) ellipse (0.68 and 0.42);
+  \draw[line width=0.65pt] (1.1, 0.78) ellipse (0.68 and 0.42);
+  \node[lbl] at (1.1, 0.78) {$\operatorname{Ker} f$};
+
+  % Codomain W (right oval)
+  \draw[line width=0.8pt] (4.7, 1.45) ellipse (1.05 and 1.35);
+  \node[above, lbl] at (4.7, 2.85) {$W$};
+
+  % Im f inside W
+  \fill[black!14] (4.7, 1.85) ellipse (0.72 and 0.58);
+  \draw[line width=0.65pt] (4.7, 1.85) ellipse (0.72 and 0.58);
+  \node[lbl] at (4.7, 1.98) {$\operatorname{Im} f$};
+
+  % Zero vector in Im f
+  \coordinate (Z) at (4.7, 0.78);
+  \fill (Z) circle (1.6pt);
+  \node[right, lbl] at (4.76, 0.78) {$\boldsymbol{0}$};
+
+  % Mapping arrows
+  \draw[-{Stealth[length=4pt]}, line width=0.85pt] (2.25, 2.15) to[bend left=18] node[above, lbl] {$f$} (3.55, 2.15);
+  \draw[-{Stealth[length=3.5pt]}, line width=0.65pt, dashed] (1.82, 0.78) -- (4.58, 0.78);
+\end{tikzpicture}
+\end{document}

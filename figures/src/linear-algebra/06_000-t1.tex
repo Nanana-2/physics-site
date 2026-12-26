@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  spring/.style={decorate, decoration={zigzag, segment length=4.5pt, amplitude=2.2pt}, line width=0.6pt, black!70},
+  lbl/.style={font=\footnotesize}
+]
+  % (a) In-phase mode
+  \begin{scope}[shift={(0,0)}]
+    \node[left, lbl] at (-0.15, 0.45) {$\mathrm{(a)}$};
+    \draw[line width=0.8pt] (0,0) -- (0,0.9);
+    \draw[line width=0.8pt] (4.8,0) -- (4.8,0.9);
+    \draw[spring] (0,0.45) -- (1.1,0.45);
+    \draw[spring] (1.6,0.45) -- (3.2,0.45);
+    \draw[spring] (3.7,0.45) -- (4.8,0.45);
+    \fill[black!18] (1.1,0.18) rectangle (1.6,0.72);
+    \draw[line width=0.8pt] (1.1,0.18) rectangle (1.6,0.72);
+    \fill[black!18] (3.2,0.18) rectangle (3.7,0.72);
+    \draw[line width=0.8pt] (3.2,0.18) rectangle (3.7,0.72);
+    \draw[->, line width=0.95pt] (1.35, 0.92) -- (1.95, 0.92);
+    \draw[->, line width=0.95pt] (3.45, 0.92) -- (4.05, 0.92);
+    \node[right, lbl] at (4.95, 0.45) {$\omega_1$};
+  \end{scope}
+
+  % (b) Out-of-phase mode
+  \begin{scope}[shift={(0,-1.55)}]
+    \node[left, lbl] at (-0.15, 0.45) {$\mathrm{(b)}$};
+    \draw[line width=0.8pt] (0,0) -- (0,0.9);
+    \draw[line width=0.8pt] (4.8,0) -- (4.8,0.9);
+    \draw[spring] (0,0.45) -- (1.1,0.45);
+    \draw[spring] (1.6,0.45) -- (3.2,0.45);
+    \draw[spring] (3.7,0.45) -- (4.8,0.45);
+    \fill[black!18] (1.1,0.18) rectangle (1.6,0.72);
+    \draw[line width=0.8pt] (1.1,0.18) rectangle (1.6,0.72);
+    \fill[black!18] (3.2,0.18) rectangle (3.7,0.72);
+    \draw[line width=0.8pt] (3.2,0.18) rectangle (3.7,0.72);
+    \draw[->, line width=0.95pt] (1.35, 0.92) -- (1.95, 0.92);
+    \draw[->, line width=0.95pt] (3.45, 0.92) -- (2.85, 0.92);
+    \node[right, lbl] at (4.95, 0.45) {$\omega_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
