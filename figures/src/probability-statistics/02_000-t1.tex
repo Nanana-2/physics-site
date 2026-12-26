@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.2,0) -- (4.7,0) node[right, lbl] {$k$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,2.15) node[above, lbl] {$P(X = k)$};
+
+  % Poisson distribution lambda = 3.0 scaled by 7.2 for clear bars (0..8)
+  \foreach \k/\h in {0/0.358, 1/1.076, 2/1.613, 3/1.613, 4/1.210, 5/0.726, 6/0.363, 7/0.156, 8/0.058} {
+    \fill[black!22] ({0.40 + \k*0.48 - 0.14}, 0) rectangle ({0.40 + \k*0.48 + 0.14}, \h);
+    \draw[line width=0.65pt] ({0.40 + \k*0.48 - 0.14}, 0) rectangle ({0.40 + \k*0.48 + 0.14}, \h);
+    \node[below, lbl] at ({0.40 + \k*0.48}, -0.04) {$\k$};
+  }
+
+  \node[above right=1pt, lbl] at (2.45, 1.55) {$\lambda = np$};
+\end{tikzpicture}
+\end{document}
