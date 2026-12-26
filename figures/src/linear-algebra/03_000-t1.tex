@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Eigenvector stays on its line under A, while general vector rotates
+  \coordinate (O) at (0,0);
+  \draw[axis] (-0.3,0) -- (4.5,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-0.3) -- (0,3.1) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (O) {$O$};
+
+  % Eigenspace line along angle 22 deg
+  \draw[dashed, line width=0.5pt, black!55] (0,0) -- (4.1, 1.65);
+
+  % Eigenvector v and Av = lambda v
+  \coordinate (V) at (1.8, 0.725);
+  \coordinate (AV) at (3.6, 1.45);
+  \draw[-{Stealth[length=4pt]}, line width=0.8pt, black!60] (O) -- (V) node[above left=-1pt, lbl] {$\boldsymbol{v}$};
+  \draw[-{Stealth[length=4.5pt]}, line width=1.05pt] (V) -- (AV);
+  \node[below right=-1pt, lbl] at (3.4, 1.42) {$A\boldsymbol{v} = \lambda\boldsymbol{v}$};
+
+  % General vector x rotated to Ax
+  \coordinate (X) at (1.1, 1.85);
+  \coordinate (AX) at (2.4, 2.55);
+  \draw[-{Stealth[length=4pt]}, line width=0.75pt, black!60] (O) -- (X) node[left, lbl] {$\boldsymbol{x}$};
+  \draw[-{Stealth[length=4pt]}, line width=0.9pt] (O) -- (AX) node[above, lbl] {$A\boldsymbol{x}$};
+  \draw[->, dotted, line width=0.6pt] (1.1, 1.85) to[bend left=18] (2.32, 2.51);
+\end{tikzpicture}
+\end{document}

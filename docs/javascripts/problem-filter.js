@@ -14,8 +14,8 @@
 
   const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  const stars = (level) =>
-    `<span class="toc-row__stars" aria-label="難易度 ${level}/3"><span class="on">${"★".repeat(level)}</span><span class="off">${"☆".repeat(3 - level)}</span></span>`;
+  const stars = (level, minor) =>
+    `<span class="toc-row__stars${minor ? " stars--minor" : ""}" aria-label="難易度 ${level}/3"><span class="on">${"★".repeat(level)}</span><span class="off">${"☆".repeat(3 - level)}</span></span>`;
 
   // 問題文のうちキーワードが当たった辺りを1行だけ抜き出し，その語に黄色の下地を敷く（数式は「…」で省く）
   const snippet = (problem, words) => {
@@ -69,7 +69,7 @@
           html += `<section class="toc-chapter"><h2 class="toc-chapter__head">${head}</h2><div class="toc-chapter__body">`;
         }
         const href = new URL(`../${p.url}`, window.location.href).href;
-        html += `<a class="toc-row finder__row" href="${escapeHtml(href)}"><span class="toc-row__num">${p.label}</span><span class="finder__text"><span class="toc-row__title">${escapeHtml(p.title)}</span>${snippet(p, words)}</span>${stars(LEVELS[p.difficulty] || 0)}</a>`;
+        html += `<a class="toc-row finder__row" href="${escapeHtml(href)}"><span class="toc-row__num">${p.label}</span><span class="finder__text"><span class="toc-row__title">${escapeHtml(p.title)}</span>${snippet(p, words)}</span>${stars(LEVELS[p.difficulty] || 0, p.minor)}</a>`;
       });
       results.innerHTML = `<div class="toc">${html}</div></section></div>`;
     };

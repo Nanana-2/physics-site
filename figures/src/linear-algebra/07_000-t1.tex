@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Idempotent projection P^2 = P splitting x into u = Px in Im P and v = (I-P)x in Ker P
+  \coordinate (O) at (0,0);
+
+  % Subspace Im P line and Ker P line (not necessarily orthogonal in general!)
+  \draw[line width=0.6pt, black!60] (-0.3,-0.1) -- (4.2,1.4) node[right, lbl] {$\operatorname{Im} P$};
+  \draw[line width=0.6pt, black!60] (-0.2,-0.5) -- (1.1,2.75) node[above, lbl] {$\operatorname{Ker} P$};
+
+  % x = u + v
+  \coordinate (U) at (2.7, 0.9);
+  \coordinate (V) at (0.65, 1.625);
+  \coordinate (X) at (3.35, 2.525);
+
+  \draw[dashed, line width=0.5pt] (U) -- (X) -- (V);
+
+  \draw[-{Stealth[length=4.5pt]}, line width=1.05pt] (O) -- (X) node[above right=-1pt, lbl] {$\boldsymbol{x}$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.9pt] (O) -- (U) node[below right=-1pt, lbl] {$\boldsymbol{u} = P\boldsymbol{x}$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.9pt] (O) -- (V) node[left, lbl] {$\boldsymbol{v} = (I - P)\boldsymbol{x}$};
+
+  \fill (O) circle (1.4pt);
+  \node[below left=-1pt, lbl] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

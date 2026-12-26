@@ -52,8 +52,6 @@ $$
 \frac{\varepsilon_{\mathrm{r}} - 1}{\varepsilon_{\mathrm{r}} + 2} = \frac{N\alpha}{3\varepsilon_0}
 $$
 
-配向分極の温度変化とデバイ緩和，および局所電場からクラウジウス・モソッティの式を導く計算は次の2題で確かめます。
-
 <div class="textbook-problems" markdown>
 - [配向分極とデバイ緩和](09_005.md)
 - [局所電場とクラウジウス・モソッティの式](09_020.md)
@@ -67,24 +65,26 @@ $$
 \varepsilon_{\mathrm{r}}(\omega) = 1 + \frac{\omega_{\mathrm{p}}^{\,2}}{\omega_0^{\,2} - \omega^2 - i\gamma\omega}
 $$
 
-マクスウェル方程式から導かれる波動方程式 $c^2 k^2\boldsymbol{\mathcal{E}} - c^2(\boldsymbol{k}\cdot\boldsymbol{\mathcal{E}})\boldsymbol{k} = \omega^2\varepsilon_{\mathrm{r}}(\omega)\boldsymbol{\mathcal{E}}$ を比べると，結晶中の電磁波は横波と縦波でまったく異なる振る舞いをみせます。
+マクスウェル方程式から導かれる波動方程式を比べると，結晶中の電磁波は横波と縦波でまったく異なる振る舞いをみせます。
+
+$$
+c^2 k^2\boldsymbol{\mathcal{E}} - c^2(\boldsymbol{k}\cdot\boldsymbol{\mathcal{E}})\boldsymbol{k} = \omega^2\varepsilon_{\mathrm{r}}(\omega)\boldsymbol{\mathcal{E}}
+$$
 
 - **横波** $\boldsymbol{k} \perp \boldsymbol{\mathcal{E}}$：複素屈折率 $N = n_{\mathrm{r}} + i\kappa = \sqrt{\varepsilon_{\mathrm{r}}(\omega)}$ を通じて $ck = \omega N$ を満たします。$\varepsilon'' > 0$ の共鳴付近では減衰係数 $\kappa > 0$ が大きくなって光が吸収され，$\varepsilon' < 0$ の領域では光が内部へ進めず全反射されます。
-- **縦波** $\boldsymbol{k} \parallel \boldsymbol{\mathcal{E}}$：外部の自由電荷がないときガウスの法則 $\nabla\cdot\boldsymbol{D} = i\varepsilon_0\varepsilon_{\mathrm{r}}(\omega)\boldsymbol{k}\cdot\boldsymbol{\mathcal{E}} = 0$ が成り立つため，縦波の固有振動数は $\varepsilon_{\mathrm{r}}(\omega) = 0$ の解として決まります。
+- **縦波** $\boldsymbol{k} \parallel \boldsymbol{\mathcal{E}}$：外部の自由電荷がないときガウスの法則 $i\varepsilon_0\varepsilon_{\mathrm{r}}(\omega)\boldsymbol{k}\cdot\boldsymbol{\mathcal{E}} = 0$ が成り立つため，縦波の固有振動数は $\varepsilon_{\mathrm{r}}(\omega) = 0$ の解として決まります。
 
 <div class="tb-box" data-title="複素誘電関数と横波・縦波の条件" markdown>
 $$
 \begin{aligned}
 \varepsilon_{\mathrm{r}}(\omega) &= \varepsilon'(\omega) + i\varepsilon''(\omega) = 1 + \frac{\omega_{\mathrm{p}}^{\,2}}{\omega_0^{\,2} - \omega^2 - i\gamma\omega} \\
-\frac{c^2 k^2}{\omega^2} &= \varepsilon_{\mathrm{r}}(\omega) \quad (\text{横波の分散関係}) \\
-\varepsilon_{\mathrm{r}}(\omega) &= 0 \quad (\text{縦波の固有振動条件})
+\frac{c^2 k^2}{\omega^2} &= \varepsilon_{\mathrm{r}}(\omega) \\
+\varepsilon_{\mathrm{r}}(\omega) &= 0
 \end{aligned}
 $$
 
-実部 $\varepsilon'$ は屈折率と分散を，虚部 $\varepsilon''$ は共鳴吸収とエネルギー散逸を決めます。
+横波の分散関係は第2式，縦波の固有振動条件は第3式で表されます。実部 $\varepsilon'$ は屈折率と分散を，虚部 $\varepsilon''$ は共鳴吸収とエネルギー散逸を決めます。
 </div>
-
-ローレンツ模型の分散曲線と吸収ピークの積分則は，次の問題で計算して確かめます。
 
 <div class="textbook-problems" markdown>
 - [ローレンツ模型と誘電関数](09_010.md)
@@ -120,7 +120,7 @@ $\omega_{\mathrm{T}} < \omega < \omega_{\mathrm{L}}$ の範囲では $\varepsilo
 
 強誘電体になる結晶では，温度を下げて転移温度 $T_0$ に近づくと横波光学フォノンの振動数 $\omega_{\mathrm{T}}$ が 0 に向かって低下します。このモードを**ソフトモード**といい，LST 関係や局所電場の分極破局 $N\alpha/(3\varepsilon_0) \to 1$ を通じて静的な比誘電率が $\varepsilon_{\mathrm{r}}(0) \propto 1/(T - T_0)$ と発散する**キュリー・ワイス則**が現れます。
 
-$T < T_0$ に下がると $P = 0$ の常誘電状態が不安定になり，電場がなくても有限の自発分極 $\pm P_{\mathrm{s}}$ をもつ強誘電相へ移ります。この自由エネルギーの変化を下図に示します。
+$T < T_0$ に下がると $P = 0$ の常誘電状態が不安定になり，電場がなくても有限の自発分極 $\pm P_{\mathrm{s}}$ をもつ強誘電相へ変わります。この自由エネルギーの変化を下図に示します。
 
 <figure class="problem-figure" markdown>
 ![強誘電転移前後のランダウ自由エネルギー](../../assets/figures/solid-state/09_000-t3-light.svg#only-light)
@@ -128,19 +128,17 @@ $T < T_0$ に下がると $P = 0$ の常誘電状態が不安定になり，電�
 </figure>
 
 <aside class="rigor-note" data-summary="ランダウ自由エネルギーとキュリー・ワイス則" markdown>
-自発分極 $P$ の対称性 $F(-P) = F(P)$ に基づき，転移点付近の自由エネルギーを $P$ の偶関数で展開します。
+自発分極 $P$ の対称性 $F(-P) = F(P)$ に基づき，転移点付近の自由エネルギーを正の定数 $a > 0, b > 0$ を用いて $P$ の偶関数で展開します。
 
 $$
-F(P) = F_0 + \frac{1}{2}a(T - T_0)P^2 + \frac{1}{4}bP^4 \qquad (a > 0,\ b > 0)
+F(P) = F_0 + \frac{1}{2}a(T - T_0)P^2 + \frac{1}{4}bP^4
 $$
 
 一様な電場 $\mathcal{E}$ のもとでの平衡条件 $\dfrac{\partial F}{\partial P} = \mathcal{E}$ より，$a(T - T_0)P + bP^3 = \mathcal{E}$ が成り立ちます。
 
 - $T > T_0$ では微弱電場に対して $P \approx \dfrac{\mathcal{E}}{a(T - T_0)}$ となり，電気感受率 $\chi_{\mathrm{e}} = \dfrac{1}{\varepsilon_0 a(T - T_0)}$ がキュリー・ワイス則に従います。
-- $T < T_0$ では $\mathcal{E} = 0$ でも極小点が $P = \pm\sqrt{\dfrac{a(T_0 - T)}{b}}$ に移り，自発分極 $\pm P_{\mathrm{s}}$ が現れます。
+- $T < T_0$ では $\mathcal{E} = 0$ でも極小点が $P = \pm\sqrt{\dfrac{a(T_0 - T)}{b}}$ になり，自発分極 $\pm P_{\mathrm{s}}$ が現れます。
 </aside>
-
-イオン結晶の誘電関数，フォノン・ポラリトンの分散，そして強誘電転移のソフトモードは次の3題で計算して確かめます。
 
 <div class="textbook-problems" markdown>
 - [イオン結晶の光学フォノンと LST 関係](09_040.md)
@@ -159,8 +157,6 @@ $$
 電子気体が一様に少しずれると両側の表面に逆符号の電荷が現れ，内部の一様な電場が電子全体を元の位置へ引き戻します。この集団振動が $\varepsilon_{\mathrm{r}}(\omega) = 0$ の条件を満たす**プラズマ振動**であり，その角振動数 $\omega_{\mathrm{p}} = \sqrt{n_0 e^2/(\varepsilon_0 m)}$ を**プラズマ角振動数**といいます。
 
 横波の電磁波に対しては $\omega < \omega_{\mathrm{p}}$ で $\varepsilon_{\mathrm{r}}(\omega) < 0$ となるため金属は光を強く反射し，$\omega > \omega_{\mathrm{p}}$ の紫外域では $\varepsilon_{\mathrm{r}}(\omega) > 0$ となって透明になります。有限の緩和時間 $\tau$ を含めると，低振動数 $\omega\tau \ll 1$ のハーゲン・ルーベンス領域から $\omega \sim \omega_{\mathrm{p}}$ の反射率急落まで同じドルーデ模型の誘電関数で結びつきます。
-
-プラズマ振動の導出と金属の反射率の計算は，次の2題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [プラズマ振動](09_030.md)

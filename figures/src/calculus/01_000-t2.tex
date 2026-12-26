@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Alternating series partial sums oscillating around limit S
+  \draw[-{Stealth[length=4pt]}, line width=0.4pt] (0,0) -- (5.5,0);
+
+  \coordinate (S0) at (0.3, 0);
+  \coordinate (S2) at (1.4, 0);
+  \coordinate (S4) at (2.4, 0);
+  \coordinate (S)  at (3.0, 0);
+  \coordinate (S3) at (3.7, 0);
+  \coordinate (S1) at (4.9, 0);
+
+  \draw[dashed, line width=0.4pt, black!55] (3.0,-0.45) -- (3.0,1.65);
+  \node[below, lbl] at (3.0,-0.45) {$S$};
+
+  \foreach \pt/\name in {S2/S_2, S4/S_4, S3/S_3, S1/S_1} {
+    \fill (\pt) circle (1.6pt);
+    \node[below, lbl] at (\pt) {$\name$};
+  }
+  \fill (S0) circle (1.3pt);
+  \node[below, lbl] at (S0) {$0$};
+  \fill (S) circle (1.8pt);
+
+  \draw[->, line width=0.9pt] (0.3, 1.45) -- (4.88, 1.45);
+  \node[above=-1pt, lbl] at (2.6, 1.45) {$+a_1$};
+
+  \draw[->, line width=0.9pt] (4.9, 1.05) -- (1.42, 1.05);
+  \node[above=-1pt, lbl] at (3.65, 1.05) {$-a_2$};
+
+  \draw[->, line width=0.9pt] (1.4, 0.65) -- (3.68, 0.65);
+  \node[above=-1pt, lbl] at (2.25, 0.65) {$+a_3$};
+
+  \draw[->, line width=0.9pt] (3.7, 0.25) -- (2.42, 0.25);
+  \node[above=-1pt, lbl] at (3.42, 0.25) {$-a_4$};
+
+  \draw[dotted, line width=0.4pt] (0.3,0) -- (0.3,1.45);
+  \draw[dotted, line width=0.4pt] (4.9,0) -- (4.9,1.45);
+  \draw[dotted, line width=0.4pt] (1.4,0) -- (1.4,1.05);
+  \draw[dotted, line width=0.4pt] (3.7,0) -- (3.7,0.65);
+  \draw[dotted, line width=0.4pt] (2.4,0) -- (2.4,0.25);
+\end{tikzpicture}
+\end{document}

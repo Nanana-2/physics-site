@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Bead of mass m on a circular hoop of radius R rotating at angular velocity omega about vertical axis
+  \def\R{1.75}
+  \def\ang{42}
+  \pgfmathsetmacro{\bx}{\R*sin(\ang)}
+  \pgfmathsetmacro{\by}{-\R*cos(\ang)}
+
+  % Vertical rotation axis
+  \draw[dashed, line width=0.5pt, black!60] (0, -\R-0.45) -- (0, \R+0.65);
+
+  % Rotation arrow omega around top of axis
+  \draw[->, line width=0.7pt] (-0.36, \R+0.32) arc[start angle=160, end angle=385, x radius=0.38, y radius=0.13];
+  \node[right=2pt, font=\small] at (0.38, \R+0.32) {$\omega$};
+
+  % Circular hoop
+  \draw[line width=0.95pt] (0, 0) circle (\R);
+
+  % Center O
+  \fill (0, 0) circle (1.5pt);
+  \node[left=2pt, font=\small] at (0, 0.08) {$O$};
+
+  % Radius vector to bead
+  \draw[dashed, line width=0.55pt, black!70] (0, 0) -- (\bx, \by) node[midway, above right=-1pt, font=\small, text=black] {$R$};
+
+  % Angle theta from downward vertical
+  \draw[->, line width=0.6pt] (0, -0.78) arc[start angle=-90, end angle=-90+\ang, radius=0.78];
+  \node[font=\footnotesize] at (0.28, -0.96) {$\theta$};
+
+  % Bead of mass m
+  \fill[black!15] (\bx, \by) circle (0.14);
+  \draw[line width=0.9pt] (\bx, \by) circle (0.14);
+  \node[below right=1pt, font=\small] at (\bx, \by) {$m$};
+
+  % Gravity arrow
+  \draw[->, line width=0.8pt] (\R+0.55, 0.45) -- (\R+0.55, -0.45) node[midway, right, font=\small] {$g$};
+\end{tikzpicture}
+\end{document}

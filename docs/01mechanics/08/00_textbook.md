@@ -103,7 +103,7 @@ $$
 ![回転円盤上で働く遠心力とコリオリ力](../../assets/figures/mechanics/08_000-t2-dark.svg#only-dark)
 </figure>
 
-自転する地球上でも同じ効果が現れます。北半球のフーコーの振り子では，水平面の微小運動にコリオリ力が働いて $x$ 方向と $y$ 方向が結合します。複素座標 $\zeta = x + iy$ で1本にまとめると，振動面が角速度 $\Omega\sin\theta$ で回転する様子を確かめることができます。
+自転する地球上でも同じ効果が現れます。北半球のフーコーの振り子では，水平面の微小運動にコリオリ力が働いて $x$ 方向と $y$ 方向が結合します。複素座標 $\zeta = x + iy$ で1本にまとめると，地球の自転の角速度を $\Omega$，緯度を $\theta$ として，振動面が角速度 $\Omega\sin\theta$ で回転する様子を確かめることができます。
 
 <aside class="rigor-note" data-summary="回転座標系でエネルギーに代わる保存量ヤコビ積分を見る" markdown>
 回転座標系の運動方程式の両辺に回転系での速度 $\boldsymbol{v}'$ との内積をとります。コリオリ力 $-2m(\boldsymbol{\omega}\times\boldsymbol{v}')$ はつねに $\boldsymbol{v}'$ に垂直なので，$\boldsymbol{v}'\cdot(\boldsymbol{\omega}\times\boldsymbol{v}') = 0$ となり仕事をしません。

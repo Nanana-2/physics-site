@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top: chain of N monomers fixed on left, pulled by tension f on right
+  \fill[black!12] (0.00, 1.35) rectangle (0.22, 2.25);
+  \draw[line width=1.0pt] (0.22, 1.35) -- (0.22, 2.25);
+
+  % Monomer segments: a = 0.55, b = 1.00
+  \draw[line width=1.3pt] (0.22, 1.80) -- (0.77, 1.80);
+  \fill (0.77, 1.80) circle (1.4pt);
+  \draw[line width=1.3pt] (0.77, 1.80) -- (1.77, 1.80);
+  \fill (1.77, 1.80) circle (1.4pt);
+  \draw[line width=1.3pt] (1.77, 1.80) -- (2.32, 1.80);
+  \fill (2.32, 1.80) circle (1.4pt);
+  \draw[dotted, line width=0.9pt] (2.44, 1.80) -- (2.96, 1.80);
+  \fill (3.08, 1.80) circle (1.4pt);
+  \draw[line width=1.3pt] (3.08, 1.80) -- (4.08, 1.80);
+  \fill (4.08, 1.80) circle (1.4pt);
+
+  % Total length L brace/arrow
+  \draw[<->, line width=0.5pt] (0.22, 2.15) -- (4.08, 2.15)
+    node[midway, above=1pt, font=\footnotesize] {$L$};
+
+  % Tension f arrow
+  \draw[->, line width=0.9pt] (4.16, 1.80) -- (5.05, 1.80)
+    node[right=1pt, font=\footnotesize] {$f$};
+
+  % Bottom: two monomer states
+  % State 1: length a, energy 0
+  \draw[line width=1.3pt] (0.65, 0.55) -- (1.25, 0.55);
+  \fill (0.65, 0.55) circle (1.4pt);
+  \fill (1.25, 0.55) circle (1.4pt);
+  \draw[<->, line width=0.45pt] (0.65, 0.28) -- (1.25, 0.28)
+    node[midway, below=1pt, font=\footnotesize] {$a$};
+  \node[above=3pt, font=\footnotesize] at (0.95, 0.55) {$E = 0$};
+
+  % State 2: length b, energy \varepsilon
+  \draw[line width=1.3pt] (2.85, 0.55) -- (4.05, 0.55);
+  \fill (2.85, 0.55) circle (1.4pt);
+  \fill (4.05, 0.55) circle (1.4pt);
+  \draw[<->, line width=0.45pt] (2.85, 0.28) -- (4.05, 0.28)
+    node[midway, below=1pt, font=\footnotesize] {$b$};
+  \node[above=3pt, font=\footnotesize] at (3.45, 0.55) {$E = \varepsilon$};
+\end{tikzpicture}
+\end{document}

@@ -55,7 +55,7 @@ $$
 近い準位どうしでは互いに遠ざかる向きにエネルギーがずれます。
 </aside>
 
-具体的な応用として，調和振動子に非調和摂動 $\hat{V} = \lambda\hat{x}^4$ が加わった場合を見ます。
+具体的な応用として，調和振動子に非調和摂動 $\lambda\hat{V}$ が加わり，$\hat{V} = \hat{x}^4$ である場合を見ます。
 
 $$
 \hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger)
@@ -72,7 +72,7 @@ $$
 \begin{pmatrix} V_{11} & V_{12} \\ V_{21} & V_{22} \end{pmatrix}\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} = E^{(1)}\begin{pmatrix} c_1 \\ c_2 \end{pmatrix} \qquad \left(V_{ij} = \langle i^{(0)}|\hat{V}|j^{(0)}\rangle\right)
 $$
 
-たとえば $V_{11} = V_{22} = 0,\ V_{12} = v \gt 0$ のとき，対称・反対称な組み合わせへ組まれて準位が $E^{(0)} \pm v$ へ分裂します。
+たとえば $V_{11} = V_{22} = 0,\ V_{12} = v \gt 0$ のとき，対称・反対称な組み合わせへ組まれて準位が $E^{(0)} \pm \lambda v$ へ分裂します。
 </div>
 
 下の図のように，非対角要素 $v$ が増えるにつれて縮退していた準位が上下に押し広げられます。
@@ -82,12 +82,13 @@ $$
 ![縮退摂動論による2準位の対称・反対称分裂](../../assets/figures/quantum-mechanics/10_000-t1-dark.svg#only-dark)
 </figure>
 
-定常摂動論の基本導出と非調和摂動・縮退摂動の計算は，次の3題で演習します。
+定常摂動論の基本導出と非調和摂動・縮退摂動・2電子接触相互作用の計算は，次の4題で演習します。
 
 <div class="textbook-problems" markdown>
 - [時間に依存しない摂動論](10_010.md)
 - [調和振動子への非調和摂動](10_020.md)
 - [縮退摂動論](10_030.md)
+- [井戸の中の2電子と接触相互作用](10_110.md)
 </div>
 
 ## 変分法と WKB 近似の量子化条件
@@ -117,7 +118,7 @@ $$
 ![変分パラメータに対するエネルギー期待値と真の基底エネルギー E_0 の関係](../../assets/figures/quantum-mechanics/10_000-t2-dark.svg#only-dark)
 </figure>
 
-変分法の代表的な応用が**ヘリウム原子**です。核電荷 $+2e$ と2つの電子の間には反発項 $\dfrac{1}{|\boldsymbol{r}_1 - \boldsymbol{r}_2|}$ があるため厳密には解けませんが，もう一方の電子が核電荷を弱める**遮蔽**の効果を見込んで有効核電荷 $Z$ の試行関数 $\psi_Z(\boldsymbol{r}_1)\psi_Z(\boldsymbol{r}_2)$ を最小化すると，実験値に近い基底エネルギーと最適値 $Z_0 = \dfrac{27}{16} \lt 2$ が得られます。
+変分法の代表的な応用が**ヘリウム原子**です。核電荷 $+2e$ と2つの電子の間には反発項 $\dfrac{1}{|\boldsymbol{r}_1 - \boldsymbol{r}_2|}$ があるため厳密には解けませんが，もう一方の電子が核電荷を弱める**遮蔽**の効果を見込んで有効核電荷 $Z$ の試行関数 $\psi_Z(\boldsymbol{r}_1)\psi_Z(\boldsymbol{r}_2)$ でエネルギーの期待値を $Z$ について最小化すると，実験値に近い基底エネルギーと最適値 $Z_0 = \dfrac{27}{16} \lt 2$ が得られます。
 
 ### WKB 近似の量子化条件
 
@@ -176,7 +177,7 @@ $$
 $V_{fi}(t') = V_{fi}$ を定数として積分すると，次のようになります。
 
 $$
-c_f(t) = \frac{V_{fi}}{i\hbar}\frac{e^{i\omega_{fi}t} - 1}{i\omega_{fi}} = -\frac{V_{fi}}{\hbar}e^{i\omega_{fi}t/2}\frac{\sin(\omega_{fi}t/2)}{\omega_{fi}/2}
+c_f(t) = \frac{V_{fi}}{i\hbar}\frac{e^{i\omega_{fi}t} - 1}{i\omega_{fi}} = -i\frac{V_{fi}}{\hbar}e^{i\omega_{fi}t/2}\frac{\sin(\omega_{fi}t/2)}{\omega_{fi}/2}
 $$
 
 絶対値の2乗 $|c_f(t)|^2$ をとれば，$\sin^2(\omega_{fi}t/2)/(\omega_{fi}/2)^2$ の因子が現れます。
@@ -211,11 +212,13 @@ $$
 散乱や原子の光放出・吸収のように連続状態へ移る過程の遷移率は，行列要素の2乗と終状態の状態密度の積で決まります。
 </div>
 
-時間依存摂動論とフェルミの黄金律の導出は，最後の2題で確かめます。
+時間依存摂動論とフェルミの黄金律の導出に加えて，ポテンシャルが急に変わる場合の突然近似とゆっくり変わる場合の断熱定理は，次の4題で確かめます。
 
 <div class="textbook-problems" markdown>
 - [時間依存摂動論](10_070.md)
 - [フェルミの黄金律](10_080.md)
+- [ポテンシャルの急な変化と遷移確率](10_090.md)
+- [ゆっくりした変化と断熱定理](10_100.md)
 </div>
 
 <section class="related" aria-label="発展・関連" markdown>

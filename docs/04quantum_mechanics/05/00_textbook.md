@@ -34,7 +34,7 @@ $$
 
 この方程式をそのまま扱うと $m$，$\omega$，$\hbar$ が式のあちこちに残り，見通しが悪くなります。そこで物理定数を組み合わせて長さとエネルギーの自然な単位を作り，変数を無次元化します。
 
-$m\omega/\hbar$ の次元を調べると長さの $-2$ 乗になるため，特徴的な長さ $x_0$ とエネルギーの基準を次のように定義できます。
+ここからは平衡点を原点にとり，記号 $x_0$ を振動子の長さに使います。$m\omega/\hbar$ の次元を調べると長さの $-2$ 乗になるため，特徴的な長さ $x_0$ とエネルギーの基準を次のように定義できます。
 
 $$
 x_0 = \sqrt{\frac{\hbar}{m\omega}}, \qquad \xi = \frac{x}{x_0}, \qquad \lambda = \frac{2E}{\hbar\omega}
@@ -52,7 +52,7 @@ $$
 \frac{d^2\psi}{d\xi^2} + (\lambda - \xi^2)\psi = 0
 $$
 
-もとの質量や振動数が異なるどんな調和振動子も，無次元化すれば同じ1本の方程式にまとまります。この形を一度解いておけば，最後に $x_0$ と $\hbar\omega$ を掛け戻すだけで個々の系に合う結果が得られます。
+もとの質量や振動数が異なるどんな調和振動子も，無次元化すれば同じ1本の方程式にまとまります。この形を一度解いておけば，最後に $x=x_0\xi$，$E=\dfrac{\hbar\omega\lambda}{2}$ と戻すだけで個々の系に合う結果が得られます。
 
 ## 遠方のふるまいとエルミート多項式による解法
 
@@ -260,13 +260,13 @@ $$
 \hat{x} = \sqrt{\frac{\hbar}{2m\omega}}(\hat{a} + \hat{a}^\dagger), \qquad \hat{p} = -i\sqrt{\frac{m\hbar\omega}{2}}(\hat{a} - \hat{a}^\dagger)
 $$
 
-この表式を使えば，数状態間の行列要素 $\langle m|\hat{x}|n\rangle$ と $\langle m|\hat{p}|n\rangle$ は積分を1回もせずに直交性 $\langle m|k\rangle = \delta_{m,k}$ だけで求まります。
+この表式を使えば，数状態間の行列要素 $\langle j|\hat{x}|n\rangle$ と $\langle j|\hat{p}|n\rangle$ は積分を1回もせずに直交性 $\langle j|k\rangle = \delta_{j,k}$ だけで求まります。
 
 $$
-\langle m|\hat{x}|n\rangle = \sqrt{\frac{\hbar}{2m\omega}}\left(\sqrt{n}\,\delta_{m,n-1} + \sqrt{n+1}\,\delta_{m,n+1}\right)
+\langle j|\hat{x}|n\rangle = \sqrt{\frac{\hbar}{2m\omega}}\left(\sqrt{n}\,\delta_{j,n-1} + \sqrt{n+1}\,\delta_{j,n+1}\right)
 $$
 
-行列要素が $0$ でないのは $m = n \pm 1$ のときに限られます。この**選択則**は，電磁波による双極子遷移で振動量子が原則として1個ずつしか吸収・放出されない理由を説明します。
+行列要素が $0$ でないのは $j = n \pm 1$ のときに限られます。この**選択則**は，電磁波による双極子遷移で振動量子が原則として1個ずつしか吸収・放出されない理由を説明します。
 
 また全空間の調和振動子から対称性を少し変えたモデルとして，$x \le 0$ に無限大の壁を置いた**半調和振動子**もよく登場します。このポテンシャルでは境界条件 $\psi(0) = 0$ が課されるため，$x \gt 0$ の形は全空間の固有関数と同じでも偶数次 $n = 0, 2, 4, \dots$ は境界条件を満たせず除かれます。
 
@@ -282,7 +282,7 @@ $$
 \begin{aligned}
 \hat{H} &= \hbar\omega\left(\hat{a}^\dagger\hat{a} + \frac{1}{2}\right), \qquad [\hat{a}, \hat{a}^\dagger] = 1 \\
 \hat{a}|n\rangle &= \sqrt{n}|n-1\rangle, \qquad \hat{a}^\dagger|n\rangle = \sqrt{n+1}|n+1\rangle \\
-\langle m|\hat{x}|n\rangle &\neq 0 \iff m = n \pm 1
+\langle j|\hat{x}|n\rangle &\neq 0 \iff j = n \pm 1
 \end{aligned}
 $$
 

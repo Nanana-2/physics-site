@@ -86,18 +86,18 @@ $$
 これを相対エントロピーで整理すると，系が熱浴へ捨てた熱を $Q_{\mathrm{out}}$ として次のクラウジウスの不等式，すなわち**熱力学第二法則**がそのまま導かれます。
 
 $$
-\Delta S + \beta Q_{\mathrm{out}} \ge 0
+\Delta S + \frac{Q_{\mathrm{out}}}{T} \ge 0
 $$
 
 <div class="tb-box" data-title="相対エントロピーと第二法則" markdown>
 $$
 \begin{aligned}
 D(\rho \| \rho_{\mathrm{eq}}) &= \beta\bigl(F[\rho] - F_{\mathrm{eq}}\bigr) \ge 0 \\
-\Delta S + \beta Q_{\mathrm{out}} &\ge 0
+\Delta S + \frac{Q_{\mathrm{out}}}{T} &\ge 0
 \end{aligned}
 $$
 
-非平衡状態から熱平衡状態へ進む過程では，相対エントロピーが必ず減少しない範囲で変化します。
+非平衡状態から熱平衡状態へ進む過程では，相対エントロピーは増加しない範囲で変化します。
 </div>
 
 <div class="textbook-problems" markdown>

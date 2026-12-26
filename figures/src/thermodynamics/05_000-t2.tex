@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Legendre transform: convex curve U(S), tangent of slope T, vertical intercept F = U - TS
+  \draw[axis] (-0.25,0) -- (4.8,0) node[right, font=\small] {$S$};
+  \draw[axis] (0,-1.35) -- (0,3.2) node[above, font=\small] {$U$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Curve: U(S) = 0.28 + 0.17 * x^2 (at x=2.6: U = 0.28 + 1.149 = 1.429, slope T = 0.884)
+  % Tangent line: y = 0.884 * x - 0.870 -> intercept at x=0 is -0.870 = F(T)
+  \draw[line width=1.05pt, smooth, samples=70, domain=0:4.2]
+    plot (\x, {0.28 + 0.17*(\x)^2});
+  \node[above left, lbl] at (3.95, 2.85) {$U(S)$};
+
+  % Tangent line from S=0 to S=4.15
+  \draw[dashed, line width=0.8pt] (0, -0.870) -- (4.15, {0.884*4.15 - 0.870});
+
+  % Tangent point (2.6, 1.429)
+  \fill (2.6, 1.429) circle (1.7pt);
+  \draw[dotted, line width=0.45pt] (2.6, 0) -- (2.6, 1.429);
+  \node[below, lbl] at (2.6, -0.04) {$S$};
+
+  % Intercept F(T) at (0, -0.870)
+  \fill (0, -0.870) circle (1.6pt);
+  \node[left, lbl] at (-0.04, -0.870) {$F = U - TS$};
+
+  % Slope triangle indicator
+  \draw[line width=0.55pt, black!70] (2.95, {0.884*2.95 - 0.870}) -- (3.65, {0.884*2.95 - 0.870}) -- (3.65, {0.884*3.65 - 0.870});
+  \node[below right=-2pt, lbl] at (3.65, {0.884*3.3 - 0.870}) {$T$};
+\end{tikzpicture}
+\end{document}

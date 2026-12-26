@@ -58,24 +58,25 @@ $$
 \boldsymbol{L} = \boldsymbol{I}\boldsymbol{\omega}
 $$
 
-各成分は $I_{xx} = \displaystyle\int (y^2 + z^2)\,dm$，$I_{xy} = -\displaystyle\int xy\,dm$ などと定まります。実対称行列 $\boldsymbol{I}$ を対角化する直交座標軸を**主軸**といい，この軸を選べば $\boldsymbol{L}$ と $\boldsymbol{\omega}$ が平行になります。
+各成分は $I_{xx} = \displaystyle\int (y^2 + z^2)\,dm$，$I_{xy} = -\displaystyle\int xy\,dm$ などと定まります。実対称行列 $\boldsymbol{I}$ を対角化する直交座標軸を**主軸**といい，角速度 $\boldsymbol{\omega}$ が主軸の1つに沿うとき，$\boldsymbol{L}$ と $\boldsymbol{\omega}$ は平行になります。
 </aside>
 
 <div class="tb-box" data-title="剛体の並進・回転の方程式と平行軸の定理" markdown>
 $$
 \begin{aligned}
 M\frac{d\boldsymbol{v}_G}{dt} &= \boldsymbol{F}_{\mathrm{ext}} \\
-I\frac{d\omega}{dt} &= N_G \\
+I_G\frac{d\omega}{dt} &= N_G \\
 I &= I_G + Md^2
 \end{aligned}
 $$
 
-$\boldsymbol{v}_G$ は重心の速度，$\boldsymbol{F}_{\mathrm{ext}}$ は外力の合力，$N_G$ は重心軸まわりの外力のモーメントです。
+$\boldsymbol{v}_G$ は重心の速度，$\boldsymbol{F}_{\mathrm{ext}}$ は外力の合力，$N_G$ は重心軸まわりの外力のモーメント，$I_G$ は重心軸まわりの慣性モーメント，$I$ は重心軸から $d$ 離れた平行な軸まわりの慣性モーメントです。
 </div>
 
 <div class="textbook-problems" markdown>
 - [慣性モーメントの導出](09_010.md)
 - [平行軸の定理](09_020.md)
+- [剛体振り子の周期](09_030.md)
 </div>
 
 ## 並進と回転が結びつく転がり運動

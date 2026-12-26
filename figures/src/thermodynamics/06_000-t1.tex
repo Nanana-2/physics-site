@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Pure substance P-T phase diagram with triple point TP and critical point CP
+  \draw[axis] (0,0) -- (5.0,0) node[right, font=\small] {$T$};
+  \draw[axis] (0,0) -- (0,3.2) node[above, font=\small] {$P$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Triple point TP = (1.65, 0.95), Critical point CP = (3.75, 2.35)
+  \coordinate (TP) at (1.65, 0.95);
+  \coordinate (CP) at (3.75, 2.35);
+
+  % Sublimation curve: (0.2, 0.05) -> TP
+  \draw[line width=0.95pt] (0.2,0.05) .. controls (0.9,0.22) and (1.35,0.52) .. (TP);
+
+  % Melting curve (positive slope, typical substance): TP -> (2.25, 2.95)
+  \draw[line width=0.95pt] (TP) .. controls (1.85,1.65) and (2.05,2.35) .. (2.25,2.95);
+  % Water-like negative slope dashed option
+  \draw[dashed, line width=0.7pt, black!60] (TP) .. controls (1.52,1.65) and (1.42,2.35) .. (1.32,2.95);
+
+  % Vaporization curve: TP -> CP
+  \draw[line width=0.95pt] (TP) .. controls (2.5,1.18) and (3.25,1.72) .. (CP);
+
+  \fill (TP) circle (1.7pt);
+  \node[below right=-1pt, lbl] at (1.68, 0.92) {$\mathrm{TP}$};
+
+  \fill (CP) circle (1.7pt);
+  \node[above right=-1pt, lbl] at (3.75, 2.35) {$\mathrm{CP}$};
+
+  % Critical point dashed guides
+  \draw[dotted, line width=0.45pt] (CP) -- (3.75,0) node[below, lbl] {$T_{\mathrm{c}}$};
+  \draw[dotted, line width=0.45pt] (CP) -- (0,2.35) node[left, lbl] {$P_{\mathrm{c}}$};
+\end{tikzpicture}
+\end{document}

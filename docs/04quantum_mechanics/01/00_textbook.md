@@ -195,7 +195,7 @@ $$
 
 この差 $[\hat{x}, \hat{p}] = \hat{x}\hat{p} - \hat{p}\hat{x} = i\hbar$ を**交換関係**と呼びます。
 
-もし位置と運動量を同時に確定できる共通の状態があるなら，演算子の順番を入れ替えても一致して $[\hat{x}, \hat{p}] = 0$ になるはずです。
+もし位置と運動量を同時に確定できる共通の状態 $\psi$ があるなら，演算子の順番を入れ替えても一致して $[\hat{x}, \hat{p}]\psi = 0$ になるはずです。
 
 しかし実際には $i\hbar \neq 0$ であるため，位置の広がり $\Delta x$ を小さく抑え込むほど様々な波数 $k$ すなわち運動量 $p = \hbar k$ の平面波を重ねる必要が生じ，運動量の広がり $\Delta p$ が大きくなります。
 
@@ -216,7 +216,7 @@ $$
 $\Delta\hat{x}$ と $\Delta\hat{p}$ のエルミート性および $[\Delta\hat{x}, \Delta\hat{p}] = [\hat{x}, \hat{p}] = i\hbar$ を用いて展開すると，$\alpha$ についての2次式になります。
 
 $$
-I(\alpha) = (\Delta x)^2\alpha^2 - \hbar\alpha + (\Delta p)^2 \ge 0
+I(\alpha) = (\Delta x)^2\alpha^2 + \hbar\alpha + (\Delta p)^2 \ge 0
 $$
 
 すべての実数 $\alpha$ で $I(\alpha) \ge 0$ となる判別式が $0$ 以下の条件より $\hbar^2 - 4(\Delta x)^2(\Delta p)^2 \le 0$ が成り立ち，$\Delta x\,\Delta p \ge \dfrac{\hbar}{2}$ が得られます。

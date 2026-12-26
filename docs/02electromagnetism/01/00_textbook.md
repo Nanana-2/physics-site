@@ -33,7 +33,7 @@ $$
 \boldsymbol{E}(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\int_V \rho(\boldsymbol{r}')\frac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}\,dV'
 $$
 
-ここで距離の逆数の勾配を計算すると，$\nabla\left(\dfrac{1}{|\boldsymbol{r} - \boldsymbol{r}'|}\right) = -\dfrac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}$ となります。これを用いると電場はスカラー関数である**電位** $\phi(\boldsymbol{r})$ の勾配 $\boldsymbol{E} = -\nabla\phi$ として書くことができます。
+ここで距離の逆数の勾配を計算すると，$\nabla\left(\dfrac{1}{|\boldsymbol{r} - \boldsymbol{r}'|}\right) = -\dfrac{\boldsymbol{r} - \boldsymbol{r}'}{|\boldsymbol{r} - \boldsymbol{r}'|^3}$ となります。これを用いると電場はスカラー関数である**電位** $\phi(\boldsymbol{r})$ の勾配の符号を変えたもの $\boldsymbol{E} = -\nabla\phi$ として書くことができます。
 
 $$
 \phi(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\int_V \frac{\rho(\boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|}\,dV'

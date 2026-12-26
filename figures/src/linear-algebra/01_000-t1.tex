@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (O) at (0,0);
+  \draw[axis, black!45] (-0.3,0) -- (4.3,0);
+  \draw[axis, black!45] (0,-0.3) -- (0,3.2);
+  \node[below left=-1pt, lbl] at (O) {$O$};
+
+  \draw[-{Stealth[length=4pt]}, line width=0.7pt, black!60] (O) -- (1.1,0) node[below, lbl] {$\boldsymbol{e}_1$};
+  \draw[-{Stealth[length=4pt]}, line width=0.7pt, black!60] (O) -- (0,1.1) node[left, lbl] {$\boldsymbol{e}_2$};
+
+  \draw[-{Stealth[length=4pt]}, line width=0.85pt] (O) -- (1.55,0.45) node[below right=-2pt, lbl] {$\boldsymbol{u}_1$};
+  \draw[-{Stealth[length=4pt]}, line width=0.85pt] (O) -- (0.35,1.35) node[right, lbl] {$\boldsymbol{u}_2$};
+
+  \coordinate (V) at (3.245, 2.565);
+  \coordinate (U1end) at (2.79, 0.81);
+  \coordinate (U2end) at (0.455, 1.755);
+
+  \draw[dashed, line width=0.5pt] (O) -- (U1end) -- (V) -- (U2end) -- cycle;
+  \draw[dotted, line width=0.5pt, black!60] (3.245,0) -- (V) -- (0,2.565);
+
+  \draw[-{Stealth[length=5pt]}, line width=1.1pt] (O) -- (V) node[above right=-1pt, lbl] {$\boldsymbol{v}$};
+  \node[below right=-1pt, lbl] at (2.4, 0.68) {$c_1\boldsymbol{u}_1$};
+  \node[above left=-1pt, lbl] at (0.455, 1.755) {$c_2\boldsymbol{u}_2$};
+\end{tikzpicture}
+\end{document}
