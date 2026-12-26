@@ -1,0 +1,64 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Particle of mass m moving on the inner surface of a smooth cone (half-angle alpha, vertex O at bottom)
+  \def\alphaDeg{28}
+  \def\Scone{3.0}
+  \pgfmathsetmacro{\Rtop}{\Scone*sin(\alphaDeg)}
+  \pgfmathsetmacro{\Ztop}{\Scone*cos(\alphaDeg)}
+  \def\Btop{0.48}
+
+  % Particle at slant distance r = 2.15 and perspective azimuthal angle phi
+  \def\rmag{2.15}
+  \pgfmathsetmacro{\rhom}{\rmag*sin(\alphaDeg)}
+  \pgfmathsetmacro{\zm}{\rmag*cos(\alphaDeg)}
+  \pgfmathsetmacro{\bm}{\Btop*\rmag/\Scone}
+  \def\phiZero{-145}
+  \def\phiMass{-58}
+  \pgfmathsetmacro{\mx}{\rhom*cos(\phiMass)}
+  \pgfmathsetmacro{\my}{\zm + \bm*sin(\phiMass)}
+  \pgfmathsetmacro{\rx}{\rhom*cos(\phiZero)}
+  \pgfmathsetmacro{\ry}{\zm + \bm*sin(\phiZero)}
+
+  % Subtle cone shading
+  \fill[black!5] (0, 0) -- (-\Rtop, \Ztop) arc[start angle=180, end angle=360, x radius=\Rtop, y radius=\Btop] -- cycle;
+
+  % Vertical z-axis
+  \draw[->, line width=0.55pt, black!75] (0, -0.35) -- (0, \Ztop+0.6) node[above, font=\small, text=black] {$z$};
+
+  % Cone outline
+  \draw[line width=0.9pt] (0, 0) -- (-\Rtop, \Ztop);
+  \draw[line width=0.9pt] (0, 0) -- (\Rtop, \Ztop);
+  \draw[line width=0.9pt] (0, \Ztop) ellipse [x radius=\Rtop, y radius=\Btop];
+
+  % Horizontal cross-section circle at particle height z_m
+  \draw[dashed, line width=0.45pt, black!55] (\rhom, \zm) arc[start angle=0, end angle=180, x radius=\rhom, y radius=\bm];
+  \draw[line width=0.55pt, black!75] (-\rhom, \zm) arc[start angle=180, end angle=360, x radius=\rhom, y radius=\bm];
+
+  % Half-vertex angle alpha on the left side
+  \draw[line width=0.6pt] (0, 1.00) arc[start angle=90, end angle=90+\alphaDeg, radius=1.00];
+  \node[font=\footnotesize] at (-0.27, 1.18) {$\alpha$};
+
+  % Reference direction and azimuthal angle phi on horizontal slice
+  \draw[dashed, line width=0.5pt, black!65] (0, \zm) -- (\rx, \ry);
+  \draw[dashed, line width=0.5pt, black!65] (0, \zm) -- (\mx, \my);
+  \draw[->, line width=0.6pt] ({0.36*\rhom*cos(\phiZero)}, {\zm + 0.36*\bm*sin(\phiZero)}) arc[start angle=\phiZero, end angle=\phiMass, x radius=0.36*\rhom, y radius=0.36*\bm];
+  \node[font=\footnotesize] at (-0.17, \zm - 0.22) {$\varphi$};
+
+  % Slant distance r from vertex O to mass m
+  \draw[line width=0.75pt] (0, 0) -- (\mx, \my) node[pos=0.52, right=2pt, font=\small] {$r$};
+
+  % Vertex O and mass m
+  \fill (0, 0) circle (1.6pt);
+  \node[below left=-1pt, font=\small] at (0, 0) {$O$};
+
+  \fill[black!15] (\mx, \my) circle (0.12);
+  \draw[line width=0.9pt] (\mx, \my) circle (0.12);
+  \node[right=3pt, font=\small] at (\mx, \my - 0.03) {$m$};
+
+  % Gravity arrow
+  \draw[->, line width=0.8pt] (\Rtop+0.55, 1.9) -- (\Rtop+0.55, 1.0) node[midway, right, font=\small] {$g$};
+\end{tikzpicture}
+\end{document}
