@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ceiling and vertical dashed line through A=(0, 3.0)
+  \draw[line width=1.1pt] (-1.4,3.4) -- (1.4,3.4);
+  \draw[line width=0.7pt] (0,3.4) -- (0,2.8);
+  \draw[dashed, line width=0.45pt] (0,2.8) -- (0,-0.2);
+
+  % Wire ABC hanging from A=(0,2.8) with tan(theta)=1/3 (theta=18.435 deg)
+  % AB length = 2.1: B = (-2.1*sin(theta), 2.8 - 2.1*cos(theta)) = (-0.664, 0.808)
+  % BC perpendicular going right-up: C = B + (2.1*cos(theta), 2.1*sin(theta)) = (1.328, 1.472)
+  \coordinate (A) at (0,2.8);
+  \coordinate (B) at (-0.664,0.808);
+  \coordinate (C) at (1.328,1.472);
+
+  \draw[line width=2.0pt, black!75] (A) -- (B) -- (C);
+  \fill (A) circle (1.8pt);
+  \fill (B) circle (1.8pt);
+  \fill (C) circle (1.8pt);
+
+  \node[above right=-1pt] at (A) {$\mathrm{A}$};
+  \node[below left=-1pt] at (B) {$\mathrm{B}$};
+  \node[right=1pt] at (C) {$\mathrm{C}$};
+
+  % Right angle mark at B
+  \draw[line width=0.45pt] (-0.664+0.07,0.808+0.21) -- (-0.664+0.28,0.808+0.28) -- (-0.664+0.21,0.808+0.07);
+
+  % Angle theta at A
+  \draw[line width=0.5pt] (0,1.95) arc (270:251.565:0.85);
+  \node[font=\small] at (-0.18,1.72) {$\theta$};
+
+  % Center of mass G at (0, 2.8 - 2.1*3/4 / cos(theta) *? Wait: G in body is (L/4, L/4) from B:
+  % B + (0.525*cos(theta) + 0.525*sin(theta), 0.525*sin(theta) + 0.525*cos(theta)) -> x_G = 0 exactly!
+  % Specifically: -0.664 + 0.525*(0.9487 + 0.3162) = 0.000, y_G = 0.808 + 0.525*(0.3162 + 0.9487) = 1.472!
+  \fill (0,1.472) circle (1.8pt);
+  \node[right=2pt, font=\small] at (0,1.472) {$G$};
+\end{tikzpicture}
+\end{document}

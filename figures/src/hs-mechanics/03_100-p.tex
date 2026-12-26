@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Table up to x = 2.0, y = 0
+  \fill[black!12] (-0.5,-0.5) rectangle (2.0,0);
+  \draw[line width=0.8pt] (-0.5,0) -- (2.0,0) -- (2.0,-0.5);
+
+  % Block length L = 2.4, height = 0.42
+  % Bottom block (#4): overhang x4 = L/8 = 0.30 -> [ -0.10, 2.30 ]
+  % #3: overhang x3 = L/6 = 0.40 -> right = 2.70 -> [ 0.30, 2.70 ]
+  % #2: overhang x2 = L/4 = 0.60 -> right = 3.30 -> [ 0.90, 3.30 ]
+  % #1: overhang x1 = L/2 = 1.20 -> right = 4.50 -> [ 2.10, 4.50 ]
+  \fill[black!14] (-0.10,0.00) rectangle (2.30,0.42);
+  \draw[line width=0.7pt] (-0.10,0.00) rectangle (2.30,0.42);
+
+  \fill[black!14] (0.30,0.42) rectangle (2.70,0.84);
+  \draw[line width=0.7pt] (0.30,0.42) rectangle (2.70,0.84);
+
+  \fill[black!14] (0.90,0.84) rectangle (3.30,1.26);
+  \draw[line width=0.7pt] (0.90,0.84) rectangle (3.30,1.26);
+
+  \fill[black!14] (2.10,1.26) rectangle (4.50,1.68);
+  \draw[line width=0.7pt] (2.10,1.26) rectangle (4.50,1.68);
+
+  % Overhang labels x1, x2 cleanly above top block
+  \draw[dashed, line width=0.4pt] (2.70,0.84) -- (2.70,2.05);
+  \draw[dashed, line width=0.4pt] (3.30,1.26) -- (3.30,2.05);
+  \draw[dashed, line width=0.4pt] (4.50,1.68) -- (4.50,2.05);
+  \draw[<->, line width=0.4pt] (2.70,1.95) -- (3.30,1.95);
+  \node[above, font=\small] at (3.00,1.95) {$x_2$};
+  \draw[<->, line width=0.4pt] (3.30,1.95) -- (4.50,1.95);
+  \node[above, font=\small] at (3.90,1.95) {$x_1$};
+
+  % Length L on top block
+  \draw[<->, line width=0.4pt] (2.10,2.55) -- (4.50,2.55);
+  \node[above, font=\small] at (3.30,2.55) {$L$};
+  \draw[dashed, line width=0.4pt] (2.10,1.68) -- (2.10,2.62);
+  \draw[dashed, line width=0.4pt] (4.50,2.05) -- (4.50,2.62);
+\end{tikzpicture}
+\end{document}
