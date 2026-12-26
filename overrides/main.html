@@ -15,6 +15,24 @@
 
 {% block extrahead %}
   {{ super() }}
+  <script>
+    /* ページの切り替え：押した場所を覚えておき，次のページの円の中心にする */
+    (function () {
+      try {
+        document.addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest("a[href]")) sessionStorage.setItem("vt-point", e.clientX + "," + e.clientY);
+        }, true);
+        window.addEventListener("pagereveal", function (e) {
+          var p = sessionStorage.getItem("vt-point");
+          sessionStorage.removeItem("vt-point");
+          if (!e.viewTransition || !p) return;
+          var xy = p.split(",");
+          document.documentElement.style.setProperty("--vt-x", xy[0] + "px");
+          document.documentElement.style.setProperty("--vt-y", xy[1] + "px");
+        });
+      } catch (err) {}
+    })();
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon-32.png' | url }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   {#- 本文フォント：Noto Sans JP の普通（400）と太字（700）だけ。Material 標準だと斜体・細字まで6種類読み込んで重い -#}

@@ -2607,3 +2607,19 @@ html { scroll-behavior: smooth; }
 .md-typeset .page-nav__stars.stars--minor .on,
 .site-search__stars.stars--minor .on { color: #a6a6a6; }
 .md-typeset a.page-nav__side--next:is(:hover, :focus-visible, :active) .page-nav__stars.stars--minor .on { color: #c8c8c8; }
+
+/* ===== ページの切り替え（View Transitions。未対応のブラウザでは今までどおり） ===== */
+@view-transition { navigation: auto; }
+/* ヘッダーとタブは動かさず，その下の中身だけを切り替える */
+.md-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation-duration: .2s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+/* 押した所から円で広がる。中心は overrides/main.html の小さなスクリプトが押した位置に合わせる */
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: vt-reveal .55s cubic-bezier(.45, 0, .2, 1) both; }
+@keyframes vt-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
