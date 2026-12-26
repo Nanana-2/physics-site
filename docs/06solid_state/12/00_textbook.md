@@ -20,7 +20,7 @@ type: textbook
 
 ## ベリー位相とベリー曲率
 
-ハミルトニアン $H(\boldsymbol{R})$ がパラメータ $\boldsymbol{R}$ に滑らかに依存するとき，縮退のない固有状態 $|u(\boldsymbol{R})\rangle$ を閉曲線 $C$ に沿ってゆっくり1周させると，時間に比例する動的位相とは別に，経路の形だけで決まる**ベリー位相** $\gamma$ が現れます。波数空間やパラメータ空間のベクトルポテンシャルにあたる**ベリー接続** $\boldsymbol{A}(\boldsymbol{R})$ とその回転である**ベリー曲率** $\boldsymbol{\Omega}(\boldsymbol{R})$ を導入すると，ストークスの定理によって線積分と面積分が結びつきます。
+ハミルトニアン $H(\boldsymbol{R})$ がパラメータ $\boldsymbol{R}$ に滑らかに依存するとき，縮退のない固有状態 $|u(\boldsymbol{R})\rangle$ を閉曲線 $C$ に沿ってゆっくり1周させると，エネルギーの時間積分で決まる動的位相とは別に，経路の形だけで決まる**ベリー位相** $\gamma$ が現れます。波数空間やパラメータ空間のベクトルポテンシャルにあたる**ベリー接続** $\boldsymbol{A}(\boldsymbol{R})$ とその回転である**ベリー曲率** $\boldsymbol{\Omega}(\boldsymbol{R})$ を導入すると，ストークスの定理によって線積分と面積分が結びつきます。
 
 $$
 \begin{aligned}
@@ -30,7 +30,7 @@ $$
 \end{aligned}
 $$
 
-とくに2バンド模型 $H(\boldsymbol{d}) = \boldsymbol{d}\cdot\boldsymbol{\sigma}$ では，バンドギャップが閉じる原点 $\boldsymbol{d} = \boldsymbol{0}$ がベリー曲率の湧き出し点となり，強さ $1/2$ の磁気単極子がつくる放射状の場 $\boldsymbol{\Omega}(\boldsymbol{d}) = \dfrac{\boldsymbol{d}}{2d^3}$ が現れます。原点を囲む閉曲面にわたる全流束が $2\pi$ の整数倍に量子化されることが，以下で学ぶトポロジカル不変量の土台になります。
+とくに2バンド模型 $H(\boldsymbol{d}) = \boldsymbol{d}\cdot\boldsymbol{\sigma}$ の下側のバンドでは，バンドギャップが閉じる原点 $\boldsymbol{d} = \boldsymbol{0}$ がベリー曲率の湧き出し点となり，強さ $1/2$ の磁気単極子がつくる放射状の場 $\boldsymbol{\Omega}(\boldsymbol{d}) = \dfrac{\boldsymbol{d}}{2d^3}$ が現れます。原点を囲む閉曲面にわたる全流束が $2\pi$ の整数倍に量子化されることが，以下で学ぶトポロジカル不変量の土台になります。
 
 <aside class="rigor-note" data-summary="ゲージ変換とベリー位相・ベリー曲率の不変性" markdown>
 固有状態に任意の位相因子 $|u'(\boldsymbol{R})\rangle = e^{-i\chi(\boldsymbol{R})}|u(\boldsymbol{R})\rangle$ を掛けるゲージ変換を行うと，ベリー接続は $\boldsymbol{A}' = \boldsymbol{A} + \nabla_{\boldsymbol{R}}\chi$ と変化します。しかし閉曲線に沿った線積分をとると $\oint_C \nabla_{\boldsymbol{R}}\chi\cdot d\boldsymbol{R} = 2\pi m$ となるため，$\gamma$ は $2\pi$ を法としてゲージ不変になります。さらにベリー曲率 $\boldsymbol{\Omega} = \nabla_{\boldsymbol{R}}\times\boldsymbol{A}$ は勾配の回転が恒等的に 0 であることから完全にゲージ不変な物理量になります。
@@ -110,7 +110,7 @@ $$
 
 ## 3次元トポロジカル絶縁体の表面状態
 
-強磁場や時間反転対称性の破れが必要なチャーン絶縁体と異なり，強いスピン軌道相互作用をもつ3次元トポロジカル絶縁体では時間反転対称性を保ったまま表面にギャップレスのディラック電子状態が現れます。
+時間反転対称性の破れが必要なチャーン絶縁体と異なり，強いスピン軌道相互作用をもつ3次元トポロジカル絶縁体では時間反転対称性を保ったまま表面にギャップレスのディラック電子状態が現れます。
 
 表面の有効ハミルトニアン $H = v(\sigma_x p_y - \sigma_y p_x)$ を解くと，エネルギー分散は質量のない円錐 $E_\pm(p) = \pm vp$ になり，電子のスピン期待値 $\langle\boldsymbol{\sigma}\rangle$ は運動量 $\boldsymbol{p}$ と常に直交する向きへ固定される**スピン・運動量ロッキング**を示します。下図のように，一方向にだけ進むカイラル状態とは対照的に，時間反転対をなす互いに逆向きでスピンも反平行な状態対である**ヘリカル状態**が交差して現れます。
 
@@ -119,7 +119,7 @@ $$
 ![カイラル端状態とヘリカル表面状態のエネルギー分散の比較](../../assets/figures/solid-state/12_000-t2-dark.svg#only-dark)
 </figure>
 
-互いに逆向きの運動量 $\boldsymbol{p}$ と $-\boldsymbol{p}$ をもつ状態はスピンが直交するため，非磁性不純物による真後ろへの後方散乱振幅が 0 になります。さらにフェルミ円を1周したときのベリー位相がちょうど $\pi$ になることから弱反局在が生じ，不純物があっても表面の伝導が安定に保たれます。
+互いに逆向きの運動量 $\boldsymbol{p}$ と $-\boldsymbol{p}$ をもつ状態はスピンの期待値が反平行で，状態ベクトルが直交するため，非磁性不純物による真後ろへの後方散乱振幅が 0 になります。さらにフェルミ円を1周したときのベリー位相がちょうど $\pi$ になることから弱反局在が生じ，不純物があっても表面の伝導が安定に保たれます。
 
 <div class="textbook-problems" markdown>
 - [トポロジカル絶縁体の表面状態](12_070.md)

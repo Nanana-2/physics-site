@@ -49,7 +49,7 @@ $\boldsymbol{A}$ に比例する常磁性項と $\boldsymbol{A}^2$ に比例す�
 残る $\boldsymbol{A}$ の1次項は次の発散の形にまとめられるため，確率流密度に $-\dfrac{q}{m}\boldsymbol{A}|\psi|^2$ の項が加わります。
 
 $$
-\frac{q}{2m}\left[(\boldsymbol{\nabla}\cdot\boldsymbol{A})\psi^*\psi + \boldsymbol{A}\cdot\boldsymbol{\nabla}(\psi^*\psi)\right] = \boldsymbol{\nabla}\cdot\left(\frac{q}{2m}\boldsymbol{A}|\psi|^2\right)
+\frac{q}{m}\left[(\boldsymbol{\nabla}\cdot\boldsymbol{A})\psi^*\psi + \boldsymbol{A}\cdot\boldsymbol{\nabla}(\psi^*\psi)\right] = \boldsymbol{\nabla}\cdot\left(\frac{q}{m}\boldsymbol{A}|\psi|^2\right)
 $$
 </aside>
 
@@ -113,7 +113,7 @@ $$
 
 <div class="tb-box" data-title="アハラノフ・ボーム効果と磁束量子" markdown>
 $$
-\Delta\phi_{\text{AB}} = \frac{q}{\hbar}\oint\boldsymbol{A}\cdot d\boldsymbol{r} = \frac{q\Phi}{\hbar}, \qquad \Phi_0 = \frac{2\pi\hbar}{q}
+\Delta\phi_{\text{AB}} = \frac{q}{\hbar}\oint\boldsymbol{A}\cdot d\boldsymbol{r} = \frac{q\Phi}{\hbar}, \qquad \Phi_0 = \frac{2\pi\hbar}{|q|}
 $$
 
 $\Delta\phi_{\text{AB}}$ が $2\pi$ の整数倍になる磁束 $\Phi_0$ ごとに，干渉縞は磁場がないときと同じ配置に一致します。
@@ -162,7 +162,7 @@ $$
 E_n = \hbar\omega_c\left(n + \frac{1}{2}\right), \qquad N \approx \frac{qB_0 L_x L_y}{2\pi\hbar} = \frac{\Phi}{\Phi_0}
 $$
 
-面積 $S = L_x L_y$ を貫く全磁束 $\Phi = B_0 S$ をアハラノフ・ボーム効果でも現れた磁束量子 $\Phi_0 = \dfrac{2\pi\hbar}{q}$ で割った数だけ状態が縮退します。
+面積 $S = L_x L_y$ を貫く全磁束 $\Phi = B_0 S$ をアハラノフ・ボーム効果でも現れた磁束量子 $\Phi_0 = \dfrac{2\pi\hbar}{|q|}$ で割った数だけ状態が縮退します。
 </div>
 
 下の図のように，異なる波数 $k$ に対応する中心位置 $y_0$ が試料の幅 $L_y$ の中に並んで同じエネルギー準位を作ります。
