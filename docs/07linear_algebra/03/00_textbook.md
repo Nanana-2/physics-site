@@ -18,7 +18,7 @@ type: textbook
 
 ## 固有値と対角化
 
-一般のベクトル $\boldsymbol{x}$ に行列 $A$ を掛けると向きも長さも変わります。しかし特別なベクトル $\boldsymbol{v} \neq \boldsymbol{0}$ に対しては，向きが保たれたままスカラー $\lambda$ 倍になることがあります。
+一般のベクトル $\boldsymbol{x}$ に行列 $A$ を掛けると向きも長さも変わります。しかし特別なベクトル $\boldsymbol{v} \neq \boldsymbol{0}$ に対しては，同じ直線上にとどまったままスカラー $\lambda$ 倍になることがあります。
 
 $$
 A\boldsymbol{v} = \lambda\boldsymbol{v}
