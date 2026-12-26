@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: macroscopic box (P, V, T)
+  \fill[black!10] (0,0) rectangle (1.85,1.65);
+  \draw[line width=0.95pt] (0,0) rectangle (1.85,1.65);
+  \node[font=\footnotesize] at (0.925,1.08) {$P,\, V$};
+  \node[font=\footnotesize] at (0.925,0.55) {$T,\, N$};
+
+  % Bidirectional equivalence arrow
+  \draw[<->, line width=0.9pt] (2.05,0.825) -- (2.75,0.825);
+
+  % Right: microscopic kinetic view (m, v_rms, k_B T)
+  \begin{scope}[xshift=2.95cm]
+    \draw[line width=0.95pt] (0,0) rectangle (1.85,1.65);
+    \fill (0.55,1.15) circle (2.3pt);
+    \draw[->, line width=0.75pt] (0.55,1.15) -- (1.05,1.35);
+    \fill (1.25,0.55) circle (2.3pt);
+    \draw[->, line width=0.75pt] (1.25,0.55) -- (0.80,0.40);
+    \node[below, font=\footnotesize] at (0.925,-0.10) {$\frac{1}{2}m\overline{v^2} = \frac{3}{2}k_{\mathrm{B}}T$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

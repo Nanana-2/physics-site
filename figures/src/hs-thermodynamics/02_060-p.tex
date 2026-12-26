@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: translational motion of diatomic molecule
+  \draw[line width=0.4pt, dashed] (-0.2,0) -- (2.2,0);
+  \draw[line width=1.1pt] (0.4,0.25) -- (1.4,0.75);
+  \fill[black!25] (0.4,0.25) circle (3.8pt);
+  \draw[line width=0.8pt] (0.4,0.25) circle (3.8pt);
+  \fill[black!25] (1.4,0.75) circle (3.8pt);
+  \draw[line width=0.8pt] (1.4,0.75) circle (3.8pt);
+  \fill (0.9,0.5) circle (1.6pt);
+  \draw[->, line width=0.9pt] (0.9,0.5) -- (1.75,1.15) node[above right=-1pt, font=\footnotesize] {$\boldsymbol{v}_{\mathrm{G}}$};
+  \node[below, font=\scriptsize] at (0.9,-0.12) {$x,\, y,\, z$};
+
+  % Right: rotational motion around two orthogonal axes perpendicular to bond
+  \begin{scope}[xshift=3.4cm, yshift=0.5cm]
+    % Bond along x-axis
+    \draw[line width=1.1pt] (-0.75,0) -- (0.75,0);
+    \fill[black!25] (-0.75,0) circle (3.8pt);
+    \draw[line width=0.8pt] (-0.75,0) circle (3.8pt);
+    \fill[black!25] (0.75,0) circle (3.8pt);
+    \draw[line width=0.8pt] (0.75,0) circle (3.8pt);
+
+    % Rotation axes (vertical y and out-of-plane z)
+    \draw[->, line width=0.45pt, dashed] (0,-0.85) -- (0,0.95);
+    \draw[->, line width=0.75pt] (-0.34,0.55) arc (200:340:0.34 and 0.12);
+    \node[left, font=\scriptsize] at (-0.38,0.58) {$\omega_1$};
+
+    \draw[->, line width=0.75pt] (0.68,0.20) arc (18:72:0.70);
+    \node[above right=-1pt, font=\scriptsize] at (0.58,0.56) {$\omega_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

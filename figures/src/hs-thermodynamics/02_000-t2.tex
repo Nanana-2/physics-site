@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Maxwell speed distribution curves for T1 < T2
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.1,0) node[right, font=\small] {$v$};
+  \draw[->, line width=0.4pt] (0,-0.15) -- (0,2.55) node[above, font=\small] {$f(v)$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % T1 (lower T, taller narrower peak): f(v) = 4.2 * v^2 * exp(-v^2 / 1.4)
+  \draw[line width=1.0pt, smooth, samples=80, domain=0:4.4]
+    plot (\x, {4.2*\x*\x*exp(-\x*\x/1.4)});
+  \node[left, font=\footnotesize] at (0.72,1.72) {$T_1$};
+
+  % T2 > T1 (higher T, broader flatter peak): f(v) = 1.65 * v^2 * exp(-v^2 / 3.0)
+  \draw[dashed, line width=0.9pt, smooth, samples=80, domain=0:4.7]
+    plot (\x, {1.65*\x*\x*exp(-\x*\x/3.0)});
+  \node[above right, font=\footnotesize] at (2.55,1.25) {$T_2\,(> T_1)$};
+
+  % v_rms markers: for T1 peak ~ sqrt(1.4)=1.18, v_rms = sqrt(1.5*1.4)=1.45
+  % for T2 v_rms = sqrt(1.5*3.0)=2.12
+  \draw[dotted, line width=0.6pt] (1.45,0) -- (1.45,{4.2*1.45*1.45*exp(-1.5)});
+  \node[below, font=\scriptsize] at (1.45,0) {$v_{\mathrm{rms},1}$};
+  \draw[dotted, line width=0.6pt] (2.25,0) -- (2.25,{1.65*2.25*2.25*exp(-2.25*2.25/3.0)});
+  \node[below, font=\scriptsize] at (2.25,0) {$v_{\mathrm{rms},2}$};
+\end{tikzpicture}
+\end{document}
