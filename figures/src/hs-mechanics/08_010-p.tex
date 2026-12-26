@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Earth sphere centered at O
+  \fill[black!12] (0,0) circle (1.35);
+  \draw[line width=0.9pt] (0,0) circle (1.35);
+  \fill (0,0) circle (2.0pt);
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+  \node[font=\small] at (-0.5,0.45) {$M$};
+
+  % Radial line to surface and height h
+  \draw[line width=0.5pt, dashed] (0,0) -- (3.35,0);
+  \draw[<->, line width=0.55pt] (0,-0.45) -- (1.35,-0.45) node[midway, below, font=\footnotesize] {$R$};
+  \draw[<->, line width=0.55pt] (1.35,-0.45) -- (2.95,-0.45) node[midway, below, font=\footnotesize] {$h$};
+
+  % Surface object
+  \fill (1.35,0) circle (2.4pt);
+
+  % Satellite/object at r = R + h
+  \coordinate (Q) at (2.95,0);
+  \fill[black!25] (Q) circle (3.2pt);
+  \draw[line width=0.8pt] (Q) circle (3.2pt);
+  \node[above=3pt, font=\footnotesize] at (Q) {$m$};
+
+  % Gravity force arrow inward
+  \draw[->, line width=0.95pt] (Q) -- (2.15,0) node[above=2pt, font=\footnotesize] {$F$};
+\end{tikzpicture}
+\end{document}

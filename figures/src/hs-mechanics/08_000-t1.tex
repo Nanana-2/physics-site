@@ -1,0 +1,52 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\a{2.5}
+  \def\b{1.75}
+  \def\c{1.785}
+
+  % Swept area wedge from t=42 deg to t=68 deg
+  \fill[black!12] (-\c,0) -- plot[domain=42:68, samples=25] ({\a*cos(\x)}, {\b*sin(\x)}) -- cycle;
+  \draw[line width=0.6pt] (-\c,0) -- ({\a*cos(42)}, {\b*sin(42)});
+  \draw[line width=0.6pt] (-\c,0) -- ({\a*cos(68)}, {\b*sin(68)});
+
+  % Axes
+  \draw[line width=0.4pt, dashed] (-2.9,0) -- (2.9,0);
+  \draw[line width=0.4pt, dashed] (0,-2.05) -- (0,2.05);
+
+  % Ellipse curve
+  \draw[line width=0.95pt] (0,0) ellipse (\a cm and \b cm);
+
+  % Focus O (central star)
+  \fill (-\c,0) circle (3.2pt);
+  \node[above=3pt, font=\footnotesize] at (-\c,0) {$O\,(M)$};
+
+  % Center C
+  \fill (0,0) circle (1.4pt);
+
+  % Semi-axes and eccentricity distance below horizontal axis
+  \draw[<->, line width=0.55pt] (-\c,-0.38) -- (0,-0.38) node[midway, below, font=\footnotesize] {$ea$};
+  \draw[<->, line width=0.55pt] (0,-0.38) -- (\a,-0.38) node[midway, below, font=\footnotesize] {$a$};
+  \draw[<->, line width=0.55pt] (0.12,0) -- (0.12,\b) node[pos=0.35, right, font=\footnotesize] {$b$};
+
+  % Perihelion and Aphelion distances cleanly below ellipse
+  \fill (-\a,0) circle (1.8pt);
+  \fill (\a,0) circle (1.8pt);
+  \draw[<->, line width=0.55pt] (-\a,-2.02) -- (-\c,-2.02) node[midway, below, font=\footnotesize] {$r_{\min}$};
+  \draw[<->, line width=0.55pt] (-\c,-2.48) -- (\a,-2.48) node[midway, below, font=\footnotesize] {$r_{\max}$};
+
+  % Planet P at t=55 deg
+  \coordinate (P) at ({\a*cos(55)}, {\b*sin(55)});
+  \fill[black!25] (P) circle (3.0pt);
+  \draw[line width=0.8pt] (P) circle (3.0pt);
+  \node[above right=1pt, font=\footnotesize] at (P) {$m$};
+
+  % Velocity tangent arrow at P
+  \draw[->, line width=0.9pt] (P) -- ++(-0.88,0.40) node[above left=-2pt, font=\footnotesize] {$\boldsymbol{v}$};
+
+  % Area label inside wedge, right of b
+  \node[font=\scriptsize] at (0.85,1.02) {$\Delta S$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes: r (horizontal), U (vertical)
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.2,0) node[right, font=\small] {$r$};
+  \draw[->, line width=0.4pt] (0,-1.85) -- (0,1.75) node[above, font=\small] {$U$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Gravitational potential U_g(r) (dashed)
+  \draw[dashed, line width=0.65pt, smooth, samples=60, domain=1.45:5.0]
+    plot (\x, {-1.9/\x});
+  \node[font=\scriptsize] at (2.95,-1.28) {$-\dfrac{GMm}{r}$};
+
+  % Effective potential U_eff(r) = 2.16/x^2 - 3.24/x
+  \draw[line width=1.0pt, smooth, samples=100, domain=0.54:5.0]
+    plot (\x, {2.16/(\x*\x) - 3.24/\x});
+  \node[right, font=\scriptsize] at (0.65,1.25) {$U_{\mathrm{eff}}(r)$};
+
+  % Minimum r0 = 1.333, U_min = -1.215
+  \coordinate (M) at (1.333,-1.215);
+  \fill (M) circle (2.2pt);
+  \draw[dashed, line width=0.5pt] (1.333,0) -- (M);
+  \node[above, font=\footnotesize] at (1.333,0.03) {$r_0$};
+
+  % Energy line E_0 (circular orbit)
+  \draw[dotted, line width=0.65pt] (0,-1.215) -- (2.1,-1.215);
+  \node[left, font=\footnotesize] at (0,-1.215) {$E_0$};
+
+  % Energy line E < 0 (elliptical orbit): y = -0.65
+  \draw[line width=0.7pt] (0,-0.65) -- (4.5,-0.65);
+  \node[left, font=\footnotesize] at (0,-0.65) {$E$};
+  \fill (0.793,-0.65) circle (2.0pt);
+  \fill (4.19,-0.65) circle (2.0pt);
+  \draw[dashed, line width=0.45pt] (0.793,-0.65) -- (0.793,0) node[above, font=\scriptsize] {$r_{\min}$};
+  \draw[dashed, line width=0.45pt] (4.19,-0.65) -- (4.19,0) node[above, font=\scriptsize] {$r_{\max}$};
+
+  % Energy line E > 0 (escape)
+  \draw[line width=0.7pt] (0,0.55) -- (4.5,0.55);
+  \node[left, font=\footnotesize] at (0,0.55) {$E > 0$};
+\end{tikzpicture}
+\end{document}

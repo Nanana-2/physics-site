@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Effective potential U_eff(r) = L^2/(2mr^2) - GMm/r
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.0,0) node[right, font=\small] {$r$};
+  \draw[->, line width=0.4pt] (0,-1.8) -- (0,1.55) node[above, font=\small] {$U_{\mathrm{eff}}(r)$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % U_eff(r) = 2.16/x^2 - 3.24/x => minimum at r0 = 1.333, E0 = -1.215
+  \draw[line width=1.0pt, smooth, samples=100, domain=0.54:4.8]
+    plot (\x, {2.16/(\x*\x) - 3.24/\x});
+
+  % Minimum r0
+  \coordinate (M) at (1.333,-1.215);
+  \fill (M) circle (2.2pt);
+  \draw[dashed, line width=0.5pt] (1.333,0) -- (M);
+  \node[above, font=\footnotesize] at (1.333,0.03) {$r_0$};
+
+  \draw[dotted, line width=0.65pt] (0,-1.215) -- (2.1,-1.215);
+  \node[left, font=\footnotesize] at (0,-1.215) {$E_0$};
+
+  % Bound orbit energy E1 = -0.65 => turning points 0.793 and 4.19
+  \draw[line width=0.75pt] (0,-0.65) -- (4.55,-0.65);
+  \node[left, font=\footnotesize] at (0,-0.65) {$E_1$};
+  \fill (0.793,-0.65) circle (2.0pt);
+  \fill (4.19,-0.65) circle (2.0pt);
+  \draw[dashed, line width=0.45pt] (0.793,-0.65) -- (0.793,0) node[above, font=\scriptsize] {$r_1$};
+  \draw[dashed, line width=0.45pt] (4.19,-0.65) -- (4.19,0) node[above, font=\scriptsize] {$r_2$};
+\end{tikzpicture}
+\end{document}
