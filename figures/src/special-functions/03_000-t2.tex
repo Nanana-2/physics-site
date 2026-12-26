@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (O) at (0,0);
+  % Sphere outline
+  \draw[line width=0.6pt, black!45] (O) circle (1.65);
+  \draw[dashed, line width=0.5pt, black!40] (-1.65, 0) arc[start angle=180, end angle=360, x radius=1.65, y radius=0.42];
+  % Z axis
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!55] (O) -- (0, 2.05) node[above, lbl] {$z$};
+  \node[below left=-1pt, lbl] at (O) {$O$};
+
+  % Two unit vectors n1 and n2
+  \coordinate (N1) at (-0.65, 1.32);
+  \coordinate (N2) at (1.05, 0.92);
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (O) -- (N1) node[above left=-1pt, lbl] {$\boldsymbol{n}_1$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (O) -- (N2) node[above right=-1pt, lbl] {$\boldsymbol{n}_2$};
+
+  % Great-circle arc between n1 and n2 and angle gamma
+  \draw[line width=0.75pt, black!75] (N1) to[bend left=14] (N2);
+  % Angle arc around O between n1 (116.2 deg) and n2 (41.2 deg)
+  \draw[line width=0.5pt, black!75] (41.2:0.65) arc[start angle=41.2, end angle=116.2, radius=0.65];
+  \node[lbl] at (76:0.86) {$\gamma$};
+\end{tikzpicture}
+\end{document}
