@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: AC source V(t) with resistor R
+  \begin{scope}[shift={(0,0)}]
+    \draw (0, 0) -- (0, 0.55);
+    \draw[line width=0.9pt] (0, 0.85) circle (0.30);
+    \draw[line width=0.8pt] (-0.17, 0.85) .. controls (-0.08, 1.05) and (0.08, 0.65) .. (0.17, 0.85);
+    \draw (0, 1.15) -- (0, 1.70);
+    \node[left, font=\small] at (-0.34, 0.85) {$V(t)$};
+
+    \draw (0, 1.70) -- (2.1, 1.70) -- (2.1, 1.25) -- (1.96, 1.17) -- (2.24, 1.05) -- (1.96, 0.93) -- (2.24, 0.81) -- (1.96, 0.69) -- (2.1, 0.61) -- (2.1, 0) -- (0, 0);
+    \node[right, font=\small] at (2.26, 0.85) {$R$};
+    \draw[->, line width=0.85pt] (0.65, 1.88) -- (1.35, 1.88) node[midway, above, font=\small] {$I(t)$};
+  \end{scope}
+
+  % Right: Instantaneous power P(t) = (V0^2/R) sin^2(omega t)
+  \begin{scope}[shift={(3.8, 0.05)}]
+    \draw[->, line width=0.6pt] (-0.2, 0) -- (3.8, 0) node[right, font=\small] {$\omega t$};
+    \draw[->, line width=0.6pt] (0, -0.2) -- (0, 1.85) node[above, font=\small] {$P(t)$};
+    \node[below left, font=\tiny] at (0, 0) {$0$};
+
+    \draw[line width=1.1pt, blue!70!black] plot[domain=0:6.2832, samples=120] ({0.52*\x}, {1.4*(sin(\x r))^2});
+    \draw[dashed, line width=0.65pt, red!75!black] (0, 0.70) -- (3.4, 0.70);
+    \node[left, font=\small, red!75!black] at (0, 0.70) {$\overline{P}$};
+    \node[left, font=\small] at (0, 1.40) {$\dfrac{V_0^2}{R}$};
+    \node[below, font=\scriptsize] at ({0.52*3.1416}, -0.05) {$\pi$};
+    \node[below, font=\scriptsize] at ({0.52*6.2832}, -0.05) {$2\pi$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

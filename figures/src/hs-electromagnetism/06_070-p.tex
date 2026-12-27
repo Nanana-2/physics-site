@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Capacitor C with +Q0 on top plate
+  \draw (0, 0) -- (0, 0.78);
+  \draw[line width=1.2pt] (-0.30, 0.78) -- (0.30, 0.78);
+  \draw[line width=1.2pt] (-0.30, 1.04) -- (0.30, 1.04);
+  \draw (0, 1.04) -- (0, 1.85);
+  \node[left, font=\small] at (-0.32, 0.91) {$C$};
+  \node[above right, font=\scriptsize] at (0.15, 1.06) {$+Q_0$};
+  \node[below right, font=\scriptsize] at (0.15, 0.74) {$-Q_0$};
+
+  % Top: Switch S
+  \draw (0, 1.85) -- (0.85, 1.85);
+  \fill (0.85, 1.85) circle (0.045);
+  \draw[line width=1.0pt] (0.85, 1.85) -- (1.45, 2.15);
+  \fill (1.50, 1.85) circle (0.045);
+  \node[above, font=\small] at (1.18, 2.15) {$\mathrm{S}$};
+  \draw (1.50, 1.85) -- (2.70, 1.85);
+
+  % Right: Coil L
+  \draw (2.70, 1.85) -- (2.70, 1.45);
+  \foreach \y in {1.45, 1.18, 0.91, 0.64} {
+    \draw[line width=0.95pt] (2.70, \y) arc (90:-90:0.20 and 0.135);
+  }
+  \draw (2.70, 0.37) -- (2.70, 0) -- (0, 0);
+  \node[right, font=\small] at (2.94, 0.91) {$L$};
+
+  % Current arrow I(t)
+  \draw[->, line width=0.85pt, blue!70!black] (1.75, 2.02) -- (2.45, 2.02) node[midway, above, font=\small] {$I(t)$};
+\end{tikzpicture}
+\end{document}

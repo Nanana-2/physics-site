@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: AC source V(t)
+  \draw (0, 0) -- (0, 0.70);
+  \draw[line width=0.9pt] (0, 1.00) circle (0.30);
+  \draw[line width=0.8pt] (-0.17, 1.00) .. controls (-0.08, 1.20) and (0.08, 0.80) .. (0.17, 1.00);
+  \draw (0, 1.30) -- (0, 2.00);
+  \node[left, font=\small] at (-0.34, 1.00) {$V(t)$};
+
+  % Top rail with Diode D pointing right
+  \draw (0, 2.00) -- (1.00, 2.00);
+  \draw[line width=1.0pt, fill=black!15] (1.00, 1.78) -- (1.00, 2.22) -- (1.42, 2.00) -- cycle;
+  \draw[line width=1.4pt] (1.42, 1.76) -- (1.42, 2.24);
+  \node[above, font=\small] at (1.21, 2.26) {$\mathrm{D}$};
+  \draw (1.42, 2.00) -- (3.85, 2.00);
+
+  % Bottom rail
+  \draw (0, 0) -- (3.85, 0);
+
+  % Middle vertical branch: Resistor R at x = 2.35
+  \draw (2.35, 2.00) -- (2.35, 1.40) -- (2.21, 1.32) -- (2.49, 1.20) -- (2.21, 1.08) -- (2.49, 0.96) -- (2.21, 0.84) -- (2.35, 0.76) -- (2.35, 0);
+  \node[left, font=\small] at (2.19, 1.05) {$R$};
+
+  % Right branch: Switch S + Capacitor C at x = 3.85
+  \draw (3.85, 2.00) -- (3.85, 1.75);
+  \fill (3.85, 1.75) circle (0.045);
+  \draw[line width=1.0pt] (3.85, 1.75) -- (4.15, 1.25);
+  \fill (3.85, 1.22) circle (0.045);
+  \node[right, font=\small] at (4.15, 1.50) {$\mathrm{S}$};
+  \draw (3.85, 1.22) -- (3.85, 0.95);
+  \draw[line width=1.2pt] (3.57, 0.95) -- (4.13, 0.95);
+  \draw[line width=1.2pt] (3.57, 0.71) -- (4.13, 0.71);
+  \draw (3.85, 0.71) -- (3.85, 0);
+  \node[right, font=\small] at (4.15, 0.83) {$C$};
+\end{tikzpicture}
+\end{document}

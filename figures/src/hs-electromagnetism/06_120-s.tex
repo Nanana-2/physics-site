@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes
+  \draw[->, line width=0.65pt] (-0.3, 0) -- (4.7, 0) node[right, font=\small] {$\omega$};
+  \draw[->, line width=0.65pt] (0, -0.3) -- (0, 2.65) node[above, font=\small] {$\overline{P}(\omega)$};
+  \node[below left, font=\small] at (0, 0) {$0$};
+
+  % Resonance power curve: P_max = 2.2, w_0 = 1.6, Q = 2.0
+  % P(w) = 2.2 / (1 + 4*(w/1.6 - 1.6/w)^2)
+  \draw[line width=1.15pt, blue!70!black]
+    plot[domain=0.10:4.2, samples=150] (\x, {2.2 / (1 + 4.0*((\x/1.6) - (1.6/\x))^2)});
+
+  % Peak at w0 = 1.6, Pmax = 2.2
+  \draw[dashed, line width=0.55pt] (1.6, 0) -- (1.6, 2.2) -- (0, 2.2);
+  \fill (1.6, 2.2) circle (0.055);
+  \node[below, font=\small] at (1.6, -0.05) {$\omega_0$};
+  \node[left, font=\small] at (0, 2.2) {$\overline{P}_{\max}$};
+
+  % Half-power points: w1 = 1.249, w2 = 2.049, y = 1.1
+  \draw[dashed, line width=0.55pt] (0, 1.1) -- (2.049, 1.1);
+  \draw[dashed, line width=0.55pt] (1.249, 0) -- (1.249, 1.1);
+  \draw[dashed, line width=0.55pt] (2.049, 0) -- (2.049, 1.1);
+  \fill (1.249, 1.1) circle (0.05);
+  \fill (2.049, 1.1) circle (0.05);
+
+  \node[left, font=\small] at (0, 1.1) {$\dfrac{1}{2}\overline{P}_{\max}$};
+  \node[below, font=\small] at (1.15, -0.05) {$\omega_1$};
+  \node[below, font=\small] at (2.15, -0.05) {$\omega_2$};
+  \draw[<->, line width=0.6pt, red!75!black] (1.249, 0.55) -- (2.049, 0.55) node[midway, below, font=\scriptsize] {$\Delta\omega$};
+\end{tikzpicture}
+\end{document}

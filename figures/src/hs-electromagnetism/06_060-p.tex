@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Iron core frame
+  \draw[line width=1.1pt, fill=black!8] (1.3, -0.1) rectangle (3.5, 2.1);
+  \draw[line width=1.0pt, fill=white] (1.75, 0.35) rectangle (3.05, 1.65);
+
+  % Left primary coil N1
+  \draw (0.1, 1.65) -- (1.3, 1.65);
+  \foreach \y in {1.65, 1.30, 0.95, 0.60} {
+    \draw[line width=1.0pt] (1.3, \y) arc (90:-90:0.18 and 0.175);
+  }
+  \draw (1.3, 0.25) -- (0.1, 0.25);
+  \node[left, font=\small] at (0.05, 0.95) {$V_1,\ I_1$};
+  \node[above, font=\small] at (1.52, 2.15) {$N_1$};
+
+  % Right secondary coil N2 feeding transmission line with resistance r
+  \draw (3.5, 1.65) -- (4.3, 1.65) -- (4.38, 1.79) -- (4.50, 1.51) -- (4.62, 1.79) -- (4.74, 1.51) -- (4.86, 1.79) -- (4.94, 1.65) -- (5.7, 1.65);
+  \node[above, font=\small] at (4.62, 1.82) {$r$};
+  \foreach \y in {1.65, 1.38, 1.11, 0.84, 0.57} {
+    \draw[line width=1.0pt] (3.5, \y) arc (90:-90:0.18 and 0.135);
+  }
+  \draw (3.5, 0.30) -- (5.7, 0.30);
+  \node[above, font=\small] at (3.28, 2.15) {$N_2$};
+  \node[right, font=\small] at (5.75, 0.95) {$V_2,\ I_2$};
+\end{tikzpicture}
+\end{document}
