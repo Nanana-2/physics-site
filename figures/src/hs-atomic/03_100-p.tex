@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes: r horizontal, U(r) vertical
+  \draw[->, line width=0.65pt] (-0.25, 0) -- (4.8, 0) node[right, font=\small] {$r$};
+  \draw[->, line width=0.65pt] (0, -1.25) -- (0, 2.55) node[above, font=\small] {$U(r)$};
+  \node[below left, font=\small] at (0, 0) {$0$};
+
+  % Potential well for 0 <= r < R0 = 1.0 (depth -0.95), rising vertically to U_max = 2.2 at R0, then Coulomb 2.2 / r
+  \draw[line width=1.15pt, blue!70!black] (0, -0.95) -- (1.0, -0.95) -- (1.0, 2.2);
+  \draw[line width=1.15pt, blue!70!black] plot[domain=1.0:4.4, samples=90] (\x, {2.2/\x});
+
+  % Energy level E = 0.70 -> turning point R1 = 2.2/0.70 = 3.143
+  \draw[dashed, line width=0.7pt, red!75!black] (0, 0.70) -- (4.4, 0.70);
+  \node[left, font=\small, red!75!black] at (0, 0.70) {$E$};
+
+  % Labels R0, R1, U_max
+  \draw[dashed, line width=0.5pt] (1.0, 0) -- (1.0, 2.2) -- (0, 2.2);
+  \node[below, font=\small] at (1.0, -0.04) {$R_0$};
+  \node[left, font=\small] at (0, 2.2) {$U_{\max}$};
+
+  \draw[dashed, line width=0.5pt] (3.143, 0) -- (3.143, 0.70);
+  \fill (3.143, 0.70) circle (0.05);
+  \node[below, font=\small] at (3.143, -0.04) {$R_1$};
+
+  % Tunneling wave schematic along E = 0.70
+  \draw[line width=0.8pt, red!75!black]
+    plot[domain=0.05:1.0, samples=40] (\x, {0.70 + 0.25*sin(720*\x)})
+    -- plot[domain=1.0:3.143, samples=40] (\x, {0.70 + 0.22*exp(-1.1*(\x - 1.0))})
+    -- plot[domain=3.143:4.4, samples=50] (\x, {0.70 + 0.06*sin(900*(\x - 3.143))});
+\end{tikzpicture}
+\end{document}

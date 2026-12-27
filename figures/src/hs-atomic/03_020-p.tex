@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes: Mass number A vs Binding energy per nucleon (MeV)
+  \draw[->, line width=0.65pt] (-0.25, 0) -- (5.0, 0) node[right, font=\small] {$A$};
+  \draw[->, line width=0.65pt] (0, -0.25) -- (0, 2.55) node[above, font=\small] {$E_B / A\,[\mathrm{MeV}]$};
+  \node[below left, font=\small] at (0, 0) {$0$};
+
+  % Curve peaking around A=56 (x = 1.25, y = 2.05 -> ~8.8 MeV)
+  % He-4 at (0.20, 1.65 -> 7.1 MeV), U-235 at (4.45, 1.77 -> 7.6 MeV)
+  \draw[line width=1.15pt, blue!70!black]
+    (0.08, 0.25) .. controls (0.14, 1.45) and (0.20, 1.65) .. (0.25, 1.65)
+    .. controls (0.55, 1.78) and (0.90, 2.02) .. (1.25, 2.05)
+    .. controls (2.20, 2.03) and (3.40, 1.88) .. (4.45, 1.77);
+
+  % Markers for He-4, Fe-56, U-235
+  \fill (0.22, 1.65) circle (0.05);
+  \node[left, font=\scriptsize] at (0.18, 1.65) {${}_2^4\mathrm{He}$};
+
+  \draw[dashed, line width=0.5pt] (1.25, 0) -- (1.25, 2.05);
+  \fill (1.25, 2.05) circle (0.055);
+  \node[above, font=\scriptsize] at (1.25, 2.08) {${}_{26}^{56}\mathrm{Fe}$};
+  \node[below, font=\small] at (1.25, -0.05) {$56$};
+
+  \draw[dashed, line width=0.5pt] (4.45, 0) -- (4.45, 1.77);
+  \fill (4.45, 1.77) circle (0.05);
+  \node[above, font=\scriptsize] at (4.45, 1.80) {${}_{92}^{235}\mathrm{U}$};
+  \node[below, font=\small] at (4.45, -0.05) {$235$};
+\end{tikzpicture}
+\end{document}
