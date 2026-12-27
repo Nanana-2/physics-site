@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.2,0) -- (4.3,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.2) -- (0,2.55) node[above, lbl] {$y$};
+
+  \coordinate (A) at (0.65, 0.75);
+  \coordinate (B) at (3.65, 1.95);
+
+  % Extremal curve y(x)
+  \draw[line width=1.0pt] (A) .. controls (1.5, 0.55) and (2.8, 1.15) .. (B);
+  % Varied curve y(x) + eps * eta(x)
+  \draw[dashed, line width=0.8pt, black!70] (A) .. controls (1.6, 1.85) and (2.7, 2.05) .. (B);
+
+  % Vertical variation arrow epsilon * eta(x)
+  \draw[{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}, line width=0.6pt, black!75] (2.05, 0.90) -- (2.05, 1.67);
+  \node[anchor=east, lbl] at (2.00, 1.32) {$\varepsilon\,\eta(x)$};
+
+  \fill (A) circle (1.5pt) node[below left=-1pt, lbl] {$(x_1, y_1)$};
+  \fill (B) circle (1.5pt) node[above right=-1pt, lbl] {$(x_2, y_2)$};
+\end{tikzpicture}
+\end{document}

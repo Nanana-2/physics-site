@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Green's function G(x, xi) for Dirichlet BVP on [0, L]: tent function with slope jump at x = xi
+  \draw[axis] (-0.2,0) -- (4.8,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-0.2) -- (0,2.7) node[above, font=\small] {$G(x, \xi)$};
+  \node[below left=-1pt, lbl] at (0,0) {$0$};
+
+  % L = 4.0, xi = 1.6 -> peak height 2.0
+  \draw[line width=1.0pt] (0,0) -- (1.6, 2.0) -- (4.0, 0);
+  \draw[dashed, line width=0.45pt, black!55] (1.6, 0) -- (1.6, 2.0);
+
+  \node[below, lbl] at (1.6, -0.04) {$\xi$};
+  \node[below, lbl] at (4.0, -0.04) {$L$};
+
+  \fill (1.6, 2.0) circle (1.6pt);
+  \node[above right, lbl] at (1.68, 1.9) {$\Delta G' = -\dfrac{1}{p(\xi)}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  midarrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth[length=4.5pt]}}}}
+]
+  % Outer contour C enclosing domain where f is holomorphic
+  \draw[fill=black!6, line width=0.9pt, midarrow=0.22, midarrow=0.72]
+    (-1.95, -0.25) .. controls (-2.05, 1.05) and (-0.75, 1.55) .. (0.65, 1.45)
+    .. controls (2.05, 1.35) and (2.25, 0.15) .. (1.75, -0.95)
+    .. controls (1.10, -1.65) and (-1.55, -1.45) .. cycle;
+  \node[above right, lbl] at (1.55, 0.95) {$C$};
+
+  % Point z0 and small circle C_eps
+  \coordinate (Z0) at (0.15, 0.05);
+  \draw[fill=white, dashed, line width=0.8pt, midarrow=0.25] (Z0) circle (0.55);
+  \fill (Z0) circle (1.4pt) node[below=-1pt, lbl] {$z_0$};
+
+  % Radius epsilon
+  \draw[-{Stealth[length=3.5pt]}, line width=0.55pt, black!70] (Z0) -- ++(32:0.55);
+  \node[above, lbl] at (0.36, 0.25) {$\varepsilon$};
+  \node[below right=-1pt, lbl] at (0.58, -0.35) {$C_\varepsilon$};
+\end{tikzpicture}
+\end{document}

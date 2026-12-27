@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Continuum blob and imaginary cut plane dS with normal n and traction t = T n
+  \draw[fill=black!6, line width=0.75pt]
+    (-0.2, 0.2) .. controls (0.3, 2.2) and (2.5, 2.6) .. (3.6, 1.8)
+    .. controls (4.2, 0.9) and (3.5, -0.6) .. (1.8, -0.7)
+    .. controls (0.4, -0.7) and (-0.4, -0.4) .. cycle;
+
+  % Small cut surface patch dS inside medium
+  \draw[fill=black!22, line width=0.65pt]
+    (1.15, 0.35) -- (2.05, 0.20) -- (2.25, 0.80) -- (1.35, 0.95) -- cycle;
+  \node[below=1pt, lbl] at (1.65, 0.25) {$dS$};
+
+  \coordinate (M) at (1.70, 0.58);
+  % Unit normal n
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (M) -- ++(80:1.05) node[above, lbl] {$\boldsymbol{n}$};
+  % Traction vector t = T n (tilted due to shear stress)
+  \draw[-{Stealth[length=4.5pt]}, line width=1.0pt, black!70] (M) -- ++(40:1.05) node[above right=-2pt, lbl] {$\boldsymbol{t} = T\boldsymbol{n}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Orthogonal curvilinear infinitesimal volume element (curved edges)
+  \coordinate (P) at (0,0);
+  \coordinate (P1) at (2.15, -0.35);
+  \coordinate (P2) at (1.15, 0.95);
+  \coordinate (P3) at (-0.15, 1.95);
+
+  \coordinate (P12) at (3.25, 0.68);
+  \coordinate (P13) at (1.95, 1.65);
+  \coordinate (P23) at (0.95, 2.85);
+  \coordinate (P123) at (3.00, 2.55);
+
+  % Shade faces lightly
+  \fill[black!8] (P) to[bend right=6] (P1) to[bend right=5] (P13) to[bend left=6] (P3) -- cycle;
+  \fill[black!14] (P1) to[bend right=5] (P12) to[bend right=4] (P123) to[bend left=5] (P13) -- cycle;
+  \fill[black!4] (P3) to[bend right=6] (P13) to[bend right=5] (P123) to[bend left=5] (P23) -- cycle;
+
+  % Back hidden edges
+  \draw[dashed, line width=0.5pt, black!45] (P) to[bend left=6] (P2);
+  \draw[dashed, line width=0.5pt, black!45] (P2) to[bend right=5] (P12);
+  \draw[dashed, line width=0.5pt, black!45] (P2) to[bend right=4] (P23);
+
+  % Visible edges
+  \draw[line width=0.75pt] (P) to[bend right=6] (P1);
+  \draw[line width=0.75pt] (P) to[bend left=4] (P3);
+  \draw[line width=0.65pt, black!75] (P1) to[bend right=5] (P12) to[bend right=4] (P123) to[bend left=5] (P13) to[bend left=6] (P3) to[bend left=5] (P23) to[bend right=5] (P123);
+  \draw[line width=0.65pt, black!75] (P1) to[bend right=5] (P13);
+
+  % Local basis vectors e1, e2, e3 at P
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (P) -- (0.95, -0.20) node[above=1pt, lbl] {$\boldsymbol{e}_1$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (P) -- (0.50, 0.45) node[right=-1pt, lbl] {$\boldsymbol{e}_2$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (P) -- (-0.08, 0.90) node[left, lbl] {$\boldsymbol{e}_3$};
+
+  % Edge length labels
+  \node[below=2pt, lbl] at (1.35, -0.28) {$h_1 du_1$};
+  \node[right=2pt, lbl] at (3.20, 1.60) {$h_3 du_3$};
+  \node[above=1pt, lbl] at (2.05, 2.75) {$h_2 du_2$};
+
+  \fill (P) circle (1.3pt);
+\end{tikzpicture}
+\end{document}

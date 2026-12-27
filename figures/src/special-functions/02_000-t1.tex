@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-2.35,0) -- (2.45,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-1.45) -- (0,1.55) node[above, lbl] {$P_l(x)$};
+
+  % Domain [-1, 1] scaled by 1.9 horizontally, 1.1 vertically
+  % P0(x) = 1
+  \draw[dotted, line width=0.7pt, black!60] (-1.9, 1.1) -- (1.9, 1.1);
+  % P1(x) = x
+  \draw[dashed, line width=0.75pt, black!65] (-1.9, -1.1) -- (1.9, 1.1);
+  % P2(x) = 0.5*(3*u^2 - 1) where u = x/1.9
+  \draw[line width=0.8pt, black!75, domain=-1.9:1.9, samples=90]
+    plot (\x, {1.1*0.5*(3*(\x/1.9)^2 - 1)});
+  % P3(x) = 0.5*(5*u^3 - 3*u)
+  \draw[line width=1.0pt, black, domain=-1.9:1.9, samples=110]
+    plot (\x, {1.1*0.5*(5*(\x/1.9)^3 - 3*(\x/1.9))});
+
+  \node[below, lbl] at (-1.9, -0.04) {$-1$};
+  \node[below, lbl] at (1.9, -0.04) {$1$};
+  \node[above left=-1pt, lbl] at (0, 1.1) {$1$};
+  \node[right=1pt, lbl] at (1.92, 1.1) {$P_0, P_1, P_2, P_3$};
+\end{tikzpicture}
+\end{document}

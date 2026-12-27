@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.2,0) -- (5.5,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.85) -- (0,1.75) node[above, lbl] {$J_\nu(x)$};
+
+  % Smooth plots of J0, J1, J2 on [0, 10] scaled x -> x/2, y -> 1.4*y
+  % Exact sampled values for J0(u), u = 2*x at 0.5-unit steps:
+  \draw[line width=1.0pt] plot[smooth, tension=0.6] coordinates {
+    (0.0, 1.400) (0.5, 1.071) (1.0, 0.314) (1.5, -0.364) (2.0, -0.556) (2.5, -0.249) (3.0, 0.211) (3.5, 0.420) (4.0, 0.240) (4.5, -0.126) (5.0, -0.344)
+  };
+  % J1(u):
+  \draw[dashed, line width=0.8pt, black!75] plot[smooth, tension=0.6] coordinates {
+    (0.0, 0.0) (0.5, 0.616) (0.920, 0.815) (1.5, 0.475) (1.916, 0.0) (2.5, -0.457) (2.666, -0.484) (3.0, -0.387) (3.508, 0.0) (4.0, 0.328) (4.265, 0.379) (4.5, 0.344) (5.0, 0.061)
+  };
+  % J2(u):
+  \draw[dotted, line width=0.85pt, black!70] plot[smooth, tension=0.6] coordinates {
+    (0.0, 0.0) (0.5, 0.161) (1.0, 0.494) (1.527, 0.681) (2.0, 0.510) (2.568, 0.0) (3.0, -0.340) (3.353, -0.440) (4.0, -0.158) (4.209, 0.0) (4.5, 0.203) (5.0, 0.356)
+  };
+
+  \node[right=1pt, lbl] at (0.35, 1.25) {$J_0$};
+  \node[above=1pt, lbl] at (1.0, 0.82) {$J_1$};
+  \node[above right=-1pt, lbl] at (1.55, 0.62) {$J_2$};
+  \node[below left=-1pt, lbl] at (0,0) {$0$};
+\end{tikzpicture}
+\end{document}

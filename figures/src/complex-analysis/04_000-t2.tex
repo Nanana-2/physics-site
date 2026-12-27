@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  midarrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth[length=4.5pt]}}}}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-2.6,0) -- (2.7,0) node[right, lbl] {$\operatorname{Re} z$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.45) -- (0,2.55) node[above, lbl] {$\operatorname{Im} z$};
+
+  % Upper semicircle contour with small indentation at x_0 = 0.75
+  \draw[line width=0.95pt, midarrow=0.55] (-2.0, 0.0) -- (0.45, 0.0);
+  \draw[line width=0.95pt] (0.45, 0.0) arc[start angle=180, end angle=0, radius=0.30];
+  \draw[line width=0.95pt, midarrow=0.55] (1.05, 0.0) -- (2.0, 0.0);
+  \draw[line width=0.95pt, midarrow=0.35, midarrow=0.72] (2.0, 0.0) arc[start angle=0, end angle=180, radius=2.0];
+
+  % Pole inside UHP and pole on real axis inside indentation
+  \node[lbl] at (-0.65, 1.05) {$\times$};
+  \node[above=2pt, lbl] at (-0.65, 1.08) {$z_1$};
+  \node[lbl] at (0.75, 0.0) {$\times$};
+  \node[below=2pt, lbl] at (0.75, -0.04) {$x_0$};
+
+  \node[above right=1pt, lbl] at (1.38, 1.42) {$C_R$};
+  \node[above=2pt, lbl] at (0.75, 0.30) {$C_\varepsilon$};
+  \node[below, lbl] at (-2.0, -0.04) {$-R$};
+  \node[below, lbl] at (2.0, -0.04) {$R$};
+\end{tikzpicture}
+\end{document}

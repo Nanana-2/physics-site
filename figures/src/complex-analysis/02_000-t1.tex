@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  midarrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth[length=4.5pt]}}}}
+]
+  % Outer closed contour C
+  \draw[fill=black!6, line width=0.9pt, midarrow=0.18, midarrow=0.68]
+    (0,0) ellipse (2.05 and 1.35);
+  \node[above right=1pt, lbl] at (1.35, 1.02) {$C$};
+
+  % Inner closed contour C1 enclosing singularity z0
+  \draw[fill=white, line width=0.85pt, midarrow=0.25]
+    (-0.25, -0.05) circle (0.58);
+  \fill (-0.25, -0.05) circle (1.3pt);
+  \node[below, lbl] at (-0.25, -0.08) {$z_0$};
+  \node[above right=-1pt, lbl] at (0.18, 0.35) {$C_1$};
+
+  % Deformation arrows from C toward C1
+  \draw[-{Stealth[length=3.5pt]}, dotted, line width=0.65pt, black!70] (1.6, 0.0) -- (0.55, 0.0);
+  \draw[-{Stealth[length=3.5pt]}, dotted, line width=0.65pt, black!70] (-1.7, 0.0) -- (-1.00, 0.0);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (O) at (0,0);
+  % 3D axes
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (O) -- (-1.35, -1.10) node[below left=-1pt, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (O) -- (2.95, -0.15) node[right, lbl] {$y$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (O) -- (0, 2.95) node[above, lbl] {$z$};
+  \node[left=1pt, lbl] at (O) {$O$};
+
+  % Point P and projection Q on xy-plane
+  \coordinate (Q) at (1.55, -0.75);
+  \coordinate (P) at (1.55, 1.75);
+
+  \draw[line width=0.8pt] (O) -- (P);
+  \draw[dashed, line width=0.55pt, black!55] (O) -- (Q) -- (P);
+  \fill (P) circle (1.4pt);
+
+  % Angle theta from +z axis to OP
+  \draw[line width=0.5pt, black!75] (0, 0.78) arc[start angle=90, end angle=48.5, radius=0.78];
+  \node[lbl] at (0.30, 0.92) {$\theta$};
+
+  % Angle varphi in xy-plane from +x axis (-140.8 deg) to OQ (-25.8 deg)
+  \draw[line width=0.5pt, black!75] (-140.8:0.65) arc[start angle=-140.8, end angle=-25.8, radius=0.65];
+  \node[lbl] at (-83:0.92) {$\varphi$};
+
+  % r label
+  \node[above left=-1pt, lbl] at (0.78, 0.92) {$r$};
+  \node[below left=-2pt, lbl, black!70] at (1.35, -0.65) {$r\sin\theta$};
+
+  % Local basis vectors at P
+  % er along OP (direction (1.55, 1.75) -> ~48.5 deg)
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (P) -- ++(48.5:0.95) node[above right=-1pt, lbl] {$\boldsymbol{e}_r$};
+  % etheta perpendicular to OP downward (48.5 - 90 = -41.5 deg)
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (P) -- ++(-41.5:0.85) node[below right=-1pt, lbl] {$\boldsymbol{e}_\theta$};
+  % evarphi into/side direction (~12 deg)
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (P) -- ++(12:0.90) node[right, lbl] {$\boldsymbol{e}_\varphi$};
+\end{tikzpicture}
+\end{document}

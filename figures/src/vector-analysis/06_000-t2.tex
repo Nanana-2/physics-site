@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (O) at (0,0);
+  \coordinate (Rp) at (0.75, 0.85);
+  \coordinate (R) at (3.95, 1.65);
+
+  % Localized source region near O
+  \draw[draw=black!60, fill=black!8, dashed, line width=0.6pt]
+    (0.1, 0.2) ellipse (1.05 and 0.85);
+  \fill (O) circle (1.4pt) node[below left=-1pt, lbl] {$O$};
+  \fill (Rp) circle (1.4pt);
+  \fill (R) circle (1.5pt);
+
+  % Vectors r', r, and r - r'
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt] (O) -- (Rp) node[midway, left=1pt, lbl] {$\boldsymbol{r}'$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (O) -- (R) node[midway, below=1pt, lbl] {$\boldsymbol{r}$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt, black!70] (Rp) -- (R) node[midway, above=2pt, lbl] {$\boldsymbol{r}-\boldsymbol{r}'$};
+
+  % Angle theta between r' and r
+  \draw[line width=0.5pt, black!70] (22.7:0.65) arc[start angle=22.7, end angle=48.6, radius=0.65];
+  \node[lbl] at (35:0.86) {$\theta$};
+\end{tikzpicture}
+\end{document}

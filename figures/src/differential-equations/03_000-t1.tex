@@ -1,0 +1,54 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=3.5pt]}, line width=0.35pt, black!60},
+  traj/.style={line width=0.75pt, postaction={decorate},
+    decoration={markings, mark=at position 0.52 with {\arrow{Stealth[length=3.5pt]}}}},
+  lbl/.style={font=\footnotesize}
+]
+  % (a) Stable node (top-left)
+  \begin{scope}[shift={(0,0)}]
+    \draw[axis] (-1.2,0) -- (1.2,0);
+    \draw[axis] (0,-1.1) -- (0,1.1);
+    \node[above left, lbl] at (-0.95,0.85) {$\mathrm{(a)}$};
+    \foreach \sx/\sy in {1/1, -1/1, 1/-1, -1/-1} {
+      \draw[traj] ({\sx*1.05}, {\sy*0.85}) .. controls ({\sx*0.45}, {\sy*0.18}) .. (0,0);
+    }
+    \draw[traj] (1.05,0) -- (0,0);
+    \draw[traj] (-1.05,0) -- (0,0);
+    \fill (0,0) circle (1.5pt);
+  \end{scope}
+
+  % (b) Saddle point (top-right)
+  \begin{scope}[shift={(3.0,0)}]
+    \draw[axis] (-1.2,0) -- (1.2,0);
+    \draw[axis] (0,-1.1) -- (0,1.1);
+    \node[above left, lbl] at (-0.95,0.85) {$\mathrm{(b)}$};
+    \draw[traj] (0,1.0) -- (0,0);
+    \draw[traj] (0,-1.0) -- (0,0);
+    \draw[traj] (0,0) -- (1.05,0);
+    \draw[traj] (0,0) -- (-1.05,0);
+    \foreach \sx/\sy in {1/1, -1/1, 1/-1, -1/-1} {
+      \draw[traj] ({\sx*0.22}, {\sy*0.95}) .. controls ({\sx*0.26}, {\sy*0.24}) .. ({\sx*0.98}, {\sy*0.20});
+    }
+    \fill (0,0) circle (1.5pt);
+  \end{scope}
+
+  % (c) Stable spiral (bottom-center)
+  \begin{scope}[shift={(1.5,-2.55)}]
+    \draw[axis] (-1.3,0) -- (1.3,0);
+    \draw[axis] (0,-1.15) -- (0,1.15);
+    \node[above left, lbl] at (-1.05,0.85) {$\mathrm{(c)}$};
+    % Spiral r(t) = 1.08 * exp(-0.18*t)
+    \draw[line width=0.8pt] plot[domain=0:12.5, samples=160]
+      ({1.08*exp(-0.17*\x)*cos(deg(\x))}, {0.95*exp(-0.17*\x)*sin(deg(\x))});
+    \draw[-{Stealth[length=4pt]}, line width=0.8pt]
+      ({1.08*exp(-0.17*1.5)*cos(deg(1.5))}, {0.95*exp(-0.17*1.5)*sin(deg(1.5))}) --
+      ({1.08*exp(-0.17*1.65)*cos(deg(1.65))}, {0.95*exp(-0.17*1.65)*sin(deg(1.65))});
+    \fill (0,0) circle (1.5pt);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

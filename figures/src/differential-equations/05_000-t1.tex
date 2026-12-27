@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % D'Alembert characteristics x - ct = const and x + ct = const
+  \draw[axis] (-2.4,0) -- (2.5,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-0.15) -- (0,2.75) node[above, font=\small] {$t$};
+  \node[below, lbl] at (0,-0.04) {$O$};
+
+  % Point (x0, t0) = (0.3, 1.65), slope c=0.9 -> feet at 0.3 - 1.5 = -1.2 and 0.3 + 1.5 = 1.8
+  \coordinate (P) at (0.3, 1.65);
+  \coordinate (L) at (-1.2, 0);
+  \coordinate (R) at (1.8, 0);
+
+  \fill[black!10] (L) -- (P) -- (R) -- cycle;
+  \draw[line width=0.9pt] (L) -- (P) -- (R);
+  \draw[line width=1.1pt] (L) -- (R);
+
+  \fill (P) circle (1.7pt) node[above right=-1pt, lbl] {$(x, t)$};
+  \node[below, lbl] at (L) {$x - ct$};
+  \node[below, lbl] at (R) {$x + ct$};
+
+  % Characteristic directions
+  \node[above left=-1pt, lbl] at (-0.45, 0.85) {$x - ct = \mathrm{const.}$};
+  \node[above right=-1pt, lbl] at (1.05, 0.85) {$x + ct = \mathrm{const.}$};
+\end{tikzpicture}
+\end{document}

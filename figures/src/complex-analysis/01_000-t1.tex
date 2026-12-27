@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (O) at (0,0);
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.4,0) -- (3.3,0) node[right, lbl] {$\operatorname{Re} z$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-1.8) -- (0,2.1) node[above, lbl] {$\operatorname{Im} z$};
+  \node[below left=-1pt, lbl] at (O) {$0$};
+
+  \coordinate (Z) at (2.15, 1.45);
+  \coordinate (Zc) at (2.15, -1.45);
+
+  % Projections
+  \draw[dotted, line width=0.6pt, black!60] (2.15, 0) -- (Z);
+  \draw[dotted, line width=0.6pt, black!60] (0, 1.45) -- (Z);
+  \draw[dotted, line width=0.6pt, black!50] (2.15, 0) -- (Zc);
+
+  % Vectors z and zbar
+  \draw[-{Stealth[length=4.5pt]}, line width=0.95pt] (O) -- (Z);
+  \draw[-{Stealth[length=4.5pt]}, line width=0.8pt, black!60] (O) -- (Zc);
+
+  % Angle theta and -theta
+  \draw[line width=0.5pt, black!75] (0.72, 0) arc[start angle=0, end angle=34, radius=0.72];
+  \node[lbl] at (17:0.94) {$\theta$};
+  \draw[line width=0.5pt, black!55] (0.72, 0) arc[start angle=0, end angle=-34, radius=0.72];
+  \node[lbl, black!65] at (-17:1.00) {$-\theta$};
+
+  \node[above right=-1pt, lbl] at (Z) {$z = re^{i\theta}$};
+  \node[below right=-1pt, lbl, black!70] at (Zc) {$\bar{z} = re^{-i\theta}$};
+  \node[above left=-1pt, lbl] at (1.08, 0.78) {$r$};
+  \node[below left=-2pt, lbl, black!70] at (2.15, 0) {$x$};
+  \node[left=1pt, lbl, black!70] at (0, 1.45) {$y$};
+\end{tikzpicture}
+\end{document}

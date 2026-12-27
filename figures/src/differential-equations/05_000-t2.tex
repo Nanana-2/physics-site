@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  \draw[axis] (-0.1,0) -- (4.5,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-1.25) -- (0,1.4) node[above, font=\small] {$X_n(x)$};
+  \node[below left=-1pt, lbl] at (0,0) {$0$};
+  \node[below, lbl] at (4.0,-0.04) {$L$};
+
+  % n=1 solid
+  \draw[line width=1.0pt] plot[domain=0:4.0, samples=80] (\x, {1.05*sin(deg(pi*\x/4.0))});
+  \node[above, lbl] at (2.0, 1.07) {$n=1$};
+
+  % n=2 dashed (peak negative at x=3.0, y=-0.75)
+  \draw[line width=0.8pt, dashed] plot[domain=0:4.0, samples=80] (\x, {0.75*sin(deg(2*pi*\x/4.0))});
+  \node[below, lbl] at (3.0, -0.77) {$n=2$};
+
+  % n=3 dotted (peak negative at x=2.0, y=-0.50)
+  \draw[line width=0.85pt, densely dotted] plot[domain=0:4.0, samples=100] (\x, {0.5*sin(deg(3*pi*\x/4.0))});
+  \node[below, lbl] at (2.0, -0.52) {$n=3$};
+
+  \fill (0,0) circle (1.4pt);
+  \fill (4.0,0) circle (1.4pt);
+\end{tikzpicture}
+\end{document}

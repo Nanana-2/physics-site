@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % 1D autonomous ODE dx/dt = f(x): phase line flow determined by sign of f(x)
+  \draw[axis] (-0.3,0) -- (4.8,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-1.35) -- (0,1.65) node[above, font=\small] {$\dot{x} = f(x)$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % f(x) = 1.6 * x*(1 - x/3.2) -> positive on (0, 3.2), negative for x<0 and x>3.2
+  % Let's use shifted: roots at x=1.0 (unstable) and x=3.4 (stable):
+  % f(x) = -0.65*(x - 1.0)*(x - 3.4) -> max at x=2.2 is 0.65*1.2*1.2 = 0.936
+  % Let's scale by 1.2: f(x) = -0.8*(x - 1.0)*(x - 3.4)
+  \draw[line width=0.95pt] plot[domain=0.45:4.05, samples=80] (\x, {-0.8*(\x - 1.0)*(\x - 3.4)});
+
+  % Equilibrium points: x1=1.0 (open circle, unstable), x2=3.4 (filled circle, stable)
+  \fill[white] (1.0,0) circle (2.2pt);
+  \draw[line width=0.8pt] (1.0,0) circle (2.2pt);
+  \fill (3.4,0) circle (2.2pt);
+
+  \node[below right=-1pt, lbl] at (1.0, -0.05) {$x_1^*$};
+  \node[below left=-1pt, lbl] at (3.4, -0.05) {$x_2^*$};
+
+  % Flow arrows on x-axis
+  \draw[-{Stealth[length=4pt]}, line width=0.95pt] (0.85, 0) -- (0.35, 0);
+  \draw[-{Stealth[length=4pt]}, line width=0.95pt] (1.7, 0) -- (2.5, 0);
+  \draw[-{Stealth[length=4pt]}, line width=0.95pt] (4.35, 0) -- (3.8, 0);
+\end{tikzpicture}
+\end{document}

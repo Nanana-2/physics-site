@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  midarrow/.style={postaction={decorate},decoration={markings,mark=at position #1 with {\arrow{Stealth[length=4.5pt]}}}}
+]
+  % Outer contour C
+  \draw[fill=black!6, line width=0.9pt, midarrow=0.18, midarrow=0.68]
+    (0,0) ellipse (2.25 and 1.35);
+  \node[above right=1pt, lbl] at (1.55, 0.98) {$C$};
+
+  % Inner circles around singularities z1 and z2
+  \draw[fill=white, line width=0.8pt, midarrow=0.25] (-0.85, 0.05) circle (0.50);
+  \node[lbl] at (-0.85, 0.05) {$\times$};
+  \node[below=2pt, lbl] at (-0.85, -0.02) {$z_1$};
+  \node[above, lbl] at (-0.85, 0.56) {$C_1$};
+
+  \draw[fill=white, line width=0.8pt, midarrow=0.25] (0.85, -0.05) circle (0.50);
+  \node[lbl] at (0.85, -0.05) {$\times$};
+  \node[below=2pt, lbl] at (0.85, -0.12) {$z_2$};
+  \node[above, lbl] at (0.85, 0.46) {$C_2$};
+\end{tikzpicture}
+\end{document}

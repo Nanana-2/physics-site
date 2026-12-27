@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Direction field of dy/dx = -0.5*(y - 1.5) or logistic-like, with integral curves
+  \draw[axis] (-0.2,0) -- (4.8,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-0.2) -- (0,3.1) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Slope field ticks for dy/dx = 0.55*(1.4 - y) + 0.15
+  \foreach \x in {0.5, 1.1, 1.7, 2.3, 2.9, 3.5, 4.1} {
+    \foreach \y in {0.4, 0.95, 1.5, 2.05, 2.6} {
+      \pgfmathsetmacro{\m}{0.48*(1.6 - \y) + 0.12}
+      \pgfmathsetmacro{\ang}{atan(\m)}
+      \draw[line width=0.45pt, black!55]
+        ({\x - 0.16*cos(\ang)}, {\y - 0.16*sin(\ang)}) --
+        ({\x + 0.16*cos(\ang)}, {\y + 0.16*sin(\ang)});
+    }
+  }
+
+  % Solution curves for y' = 0.48*(1.6 - y) + 0.12 -> equilibrium at y = 1.85
+  % y(x) = 1.85 + C * exp(-0.48*x)
+  \draw[line width=0.95pt] plot[domain=0.3:4.4, samples=50] (\x, {1.85 - 1.55*exp(-0.48*\x)});
+  \draw[line width=0.75pt, dashed] plot[domain=0.3:4.4, samples=50] (\x, {1.85 + 0.95*exp(-0.48*\x)});
+
+  % Initial condition point
+  \coordinate (P0) at (1.1, {1.85 - 1.55*exp(-0.48*1.1)});
+  \fill (P0) circle (1.7pt) node[below right=-1pt, lbl] {$(x_0, y_0)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,49 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \coordinate (O) at (0,0);
+  \coordinate (B) at (2.8,0.15);
+  \coordinate (C) at (1.15,1.05);
+  \coordinate (BC) at (3.95,1.20);
+  \coordinate (A) at (0.85,2.35);
+  \coordinate (AB) at (3.65,2.50);
+  \coordinate (AC) at (2.00,3.40);
+  \coordinate (ABC) at (4.80,3.55);
+
+  % Base parallelogram shaded
+  \fill[black!10] (O) -- (B) -- (BC) -- (C) -- cycle;
+
+  % Back hidden edges
+  \draw[dashed, line width=0.5pt, black!45] (C) -- (AC);
+  \draw[dashed, line width=0.5pt, black!45] (C) -- (BC);
+
+  % Visible edges of parallelepiped
+  \draw[line width=0.5pt, black!60] (B) -- (BC) -- (ABC) -- (AB) -- cycle;
+  \draw[line width=0.5pt, black!60] (A) -- (AB) -- (ABC) -- (AC) -- cycle;
+  \draw[line width=0.5pt, black!60] (B) -- (AB);
+
+  % Height projection
+  \coordinate (Hfoot) at (0.85, 0.35);
+  \draw[dotted, line width=0.6pt, black!60] (A) -- (0.85, 0) node[pos=0.42, right=1pt, lbl] {$h$};
+  \draw[line width=0.45pt, black!60] (0.85, 0.16) -- (0.69, 0.16) -- (0.69, 0);
+
+  % Normal b x c
+  \draw[-{Stealth[length=4.5pt]}, line width=0.8pt, black!70] (O) -- (0, 2.25) node[above, lbl] {$\boldsymbol{b}\times\boldsymbol{c}$};
+
+  % Angle theta between a and b x c
+  \draw[line width=0.5pt, black!70] (0, 0.72) arc[start angle=90, end angle=70.1, radius=0.72];
+  \node[lbl] at (0.16, 0.88) {$\theta$};
+
+  % Main vectors a, b, c
+  \draw[-{Stealth[length=5pt]}, line width=1.0pt] (O) -- (B) node[below right=-1pt, lbl] {$\boldsymbol{b}$};
+  \draw[-{Stealth[length=5pt]}, line width=1.0pt] (O) -- (C) node[right=2pt, lbl] {$\boldsymbol{c}$};
+  \draw[-{Stealth[length=5pt]}, line width=1.0pt] (O) -- (A) node[above, lbl] {$\boldsymbol{a}$};
+
+  \node[below left=-1pt, lbl] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

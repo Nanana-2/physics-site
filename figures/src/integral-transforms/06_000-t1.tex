@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  sys/.style={draw, rounded corners=2pt, minimum width=1.65cm, minimum height=0.8cm, fill=black!7, font=\footnotesize}
+]
+  % Time domain row
+  \node[lbl] (x) at (0, 1.45) {$x(t)$};
+  \node[sys] (h) at (2.3, 1.45) {$h(t)$};
+  \node[lbl] (y) at (4.95, 1.45) {$y(t) = (h * x)(t)$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt] (x) -- (h);
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt] (h) -- (y);
+
+  % Transform vertical arrows
+  \draw[-{Stealth[length=4pt]}, dashed, line width=0.65pt, black!65] (0, 1.15) -- (0, 0.35) node[midway, left=1pt, lbl] {$\mathcal{L}$};
+  \draw[-{Stealth[length=4pt]}, dashed, line width=0.65pt, black!65] (2.3, 1.00) -- (2.3, 0.45);
+  \draw[-{Stealth[length=4pt]}, dashed, line width=0.65pt, black!65] (4.95, 1.15) -- (4.95, 0.35) node[midway, right=1pt, lbl] {$\mathcal{L}$};
+
+  % Frequency / s-domain row
+  \node[lbl] (X) at (0, 0) {$X(s)$};
+  \node[sys] (H) at (2.3, 0) {$H(s)$};
+  \node[lbl] (Y) at (4.95, 0) {$Y(s) = H(s)X(s)$};
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt] (X) -- (H);
+  \draw[-{Stealth[length=4.5pt]}, line width=0.85pt] (H) -- (Y);
+\end{tikzpicture}
+\end{document}

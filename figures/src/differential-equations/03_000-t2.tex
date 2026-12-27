@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  axis/.style={-{Stealth[length=4pt]}, line width=0.4pt},
+  lbl/.style={font=\footnotesize}
+]
+  % Lyapunov function level sets V = const and trajectory crossing inward
+  \draw[axis] (-2.2,0) -- (2.3,0) node[right, font=\small] {$x$};
+  \draw[axis] (0,-1.8) -- (0,1.9) node[above, font=\small] {$y$};
+  \node[below left=-1pt, lbl] at (0,0) {$O$};
+
+  % Concentric ellipses V(x,y) = c1, c2, c3
+  \draw[line width=0.5pt, black!55] (0,0) ellipse (0.75 and 0.55);
+  \draw[line width=0.55pt, black!60] (0,0) ellipse (1.35 and 1.0);
+  \draw[line width=0.6pt, black!65] (0,0) ellipse (1.95 and 1.45);
+  \node[above right=-1pt, lbl] at (1.35, 1.05) {$V(x, y) = c$};
+
+  % Trajectory spiraling inward crossing level curves
+  \draw[line width=1.0pt, postaction={decorate},
+    decoration={markings,
+      mark=at position 0.25 with {\arrow{Stealth}},
+      mark=at position 0.65 with {\arrow{Stealth}}}]
+    (1.85, 0.85) .. controls (1.15, 1.25) and (0.2, 1.05) .. (-0.55, 0.55)
+    .. controls (-0.85, 0.15) and (-0.45, -0.35) .. (0, 0);
+
+  \fill (0,0) circle (1.6pt);
+\end{tikzpicture}
+\end{document}

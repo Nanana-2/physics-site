@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Top row: narrow in x <-> wide in k
+  \begin{scope}[shift={(0,2.25)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-1.5,0) -- (1.6,0) node[right, lbl] {$x$};
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,1.45) node[above, lbl] {$f(x)$};
+    \draw[line width=0.95pt, domain=-1.3:1.3, samples=100] plot (\x, {1.15*exp(-\x*\x/0.06)});
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.5pt, black!70] (-0.25, 0.55) -- (0.25, 0.55);
+    \node[above right=-2pt, lbl] at (0.24, 0.55) {$\Delta x$};
+  \end{scope}
+
+  \draw[-{Stealth[length=4pt]}, line width=0.7pt, black!70] (2.15, 2.85) -- (2.95, 2.85) node[midway, above=1pt, lbl] {$\mathcal{F}$};
+
+  \begin{scope}[shift={(4.8,2.25)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-1.5,0) -- (1.6,0) node[right, lbl] {$k$};
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,1.45) node[above, lbl] {$\hat{f}(k)$};
+    \draw[line width=0.95pt, domain=-1.4:1.4, samples=100] plot (\x, {0.75*exp(-\x*\x/0.75)});
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.5pt, black!70] (-0.85, 0.28) -- (0.85, 0.28);
+    \node[below right=-2pt, lbl] at (0.12, 0.27) {$\Delta k$};
+  \end{scope}
+
+  % Bottom row: wide in x <-> narrow in k
+  \begin{scope}[shift={(0,0)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-1.5,0) -- (1.6,0) node[right, lbl] {$x$};
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,1.45) node[above, lbl] {$f(x)$};
+    \draw[line width=0.95pt, domain=-1.4:1.4, samples=100] plot (\x, {0.75*exp(-\x*\x/0.75)});
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.5pt, black!70] (-0.85, 0.28) -- (0.85, 0.28);
+    \node[below right=-2pt, lbl] at (0.12, 0.27) {$\Delta x$};
+  \end{scope}
+
+  \draw[-{Stealth[length=4pt]}, line width=0.7pt, black!70] (2.15, 0.60) -- (2.95, 0.60) node[midway, above=1pt, lbl] {$\mathcal{F}$};
+
+  \begin{scope}[shift={(4.8,0)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-1.5,0) -- (1.6,0) node[right, lbl] {$k$};
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,1.45) node[above, lbl] {$\hat{f}(k)$};
+    \draw[line width=0.95pt, domain=-1.3:1.3, samples=100] plot (\x, {1.15*exp(-\x*\x/0.06)});
+    \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, line width=0.5pt, black!70] (-0.25, 0.55) -- (0.25, 0.55);
+    \node[above right=-2pt, lbl] at (0.24, 0.55) {$\Delta k$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

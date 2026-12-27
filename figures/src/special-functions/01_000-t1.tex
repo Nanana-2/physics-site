@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.3,0) -- (4.3,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.25) -- (0,2.85) node[above, lbl] {$\Gamma(x)$};
+
+  % Smooth approximation to Gamma(x) on [0.38, 3.65] plotted cleanly with 0.45 vertical scale
+  % Using Stirling/exact curve points smoothly plotted
+  \draw[line width=1.0pt] plot[smooth, tension=0.6] coordinates {
+    (0.38, 1.08) (0.55, 0.72) (1.0, 0.45) (1.46, 0.398) (2.0, 0.45) (2.5, 0.598) (3.0, 0.90) (3.5, 1.495) (3.95, 2.55)
+  };
+
+  % Integer factorial points (1,1), (2,1), (3,2)
+  \draw[dotted, line width=0.5pt, black!60] (1.0, 0) -- (1.0, 0.45) -- (0, 0.45);
+  \draw[dotted, line width=0.5pt, black!60] (2.0, 0) -- (2.0, 0.45);
+  \draw[dotted, line width=0.5pt, black!60] (3.0, 0) -- (3.0, 0.90) -- (0, 0.90);
+
+  \fill (1.0, 0.45) circle (1.4pt);
+  \fill (2.0, 0.45) circle (1.4pt);
+  \fill (3.0, 0.90) circle (1.4pt);
+
+  \node[below, lbl] at (1.0, -0.04) {$1$};
+  \node[below, lbl] at (2.0, -0.04) {$2$};
+  \node[below, lbl] at (3.0, -0.04) {$3$};
+  \node[left, lbl] at (0, 0.45) {$1$};
+  \node[left, lbl] at (0, 0.90) {$2$};
+  \node[below left=-1pt, lbl] at (0,0) {$0$};
+\end{tikzpicture}
+\end{document}
