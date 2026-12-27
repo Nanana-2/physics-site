@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Left: Gaussian distribution N(0, sigma^2)
+  \begin{scope}[shift={(0,0)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-1.75,0) -- (1.85,0) node[right, lbl] {$x$};
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,1.95) node[above, lbl] {$f(x)$};
+    \fill[black!10, domain=-0.65:0.65, samples=50]
+      (-0.65,0) -- plot (\x, {1.55*exp(-\x*\x/(2*0.55^2))}) -- (0.65,0) -- cycle;
+    \draw[line width=0.95pt, domain=-1.55:1.55, samples=100]
+      plot (\x, {1.55*exp(-\x*\x/(2*0.55^2))});
+    \node[below, lbl] at (0, -0.04) {$\mu$};
+  \end{scope}
+
+  % Right: Exponential distribution lambda exp(-lambda x)
+  \begin{scope}[shift={(3.0,0)}]
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.25,0) -- (2.65,0) node[right, lbl] {$x$};
+    \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,1.95) node[above, lbl] {$\lambda e^{-\lambda x}$};
+    \fill[black!10, domain=0:2.35, samples=80]
+      (0,0) -- plot (\x, {1.55*exp(-1.15*\x)}) -- (2.35,0) -- cycle;
+    \draw[line width=0.95pt, domain=0:2.35, samples=80]
+      plot (\x, {1.55*exp(-1.15*\x)});
+    \node[left=1pt, lbl] at (0, 1.55) {$\lambda$};
+    \node[below, lbl] at (0, -0.04) {$0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

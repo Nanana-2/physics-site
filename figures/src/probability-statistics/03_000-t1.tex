@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-2.4,0) -- (2.5,0) node[right, lbl] {$\bar{X}_n$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,2.45) node[above, lbl] {$p(\bar{X}_n)$};
+
+  % n = 1 (wide)
+  \draw[line width=0.65pt, black!45, domain=-2.2:2.2, samples=100]
+    plot (\x, {0.72*exp(-\x*\x/1.05)});
+  % n = 4 (medium)
+  \draw[line width=0.8pt, black!70, domain=-2.2:2.2, samples=120]
+    plot (\x, {1.35*exp(-\x*\x/0.30)});
+  % n = 16 (narrow)
+  \draw[line width=1.0pt, black, domain=-2.2:2.2, samples=160]
+    plot (\x, {2.10*exp(-\x*\x/0.09)});
+
+  \node[above right=1pt, lbl] at (0.20, 1.85) {$n \to \infty$};
+  \node[below, lbl] at (0, -0.04) {$\mu$};
+\end{tikzpicture}
+\end{document}

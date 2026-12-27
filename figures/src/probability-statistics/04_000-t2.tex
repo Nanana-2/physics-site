@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Central confidence region 1 - alpha
+  \fill[black!12, domain=-1.35:1.35, samples=80]
+    (-1.35,0) -- plot (\x, {2.0*exp(-0.5*\x*\x)}) -- (1.35,0) -- cycle;
+
+  % Tail regions alpha/2
+  \fill[black!28, domain=-2.7:-1.35, samples=50]
+    (-2.7,0) -- plot (\x, {2.0*exp(-0.5*\x*\x)}) -- (-1.35,0) -- cycle;
+  \fill[black!28, domain=1.35:2.7, samples=50]
+    (1.35,0) -- plot (\x, {2.0*exp(-0.5*\x*\x)}) -- (2.7,0) -- cycle;
+
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-2.9,0) -- (2.95,0) node[right, lbl] {$z$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,2.35) node[above, lbl] {$\phi(z)$};
+
+  \draw[line width=0.95pt, black, domain=-2.7:2.7, samples=140]
+    plot (\x, {2.0*exp(-0.5*\x*\x)});
+
+  \draw[line width=0.55pt, black!60, dashed] (-1.35, 0) -- (-1.35, {2.0*exp(-0.5*1.35*1.35)});
+  \draw[line width=0.55pt, black!60, dashed] (1.35, 0) -- (1.35, {2.0*exp(-0.5*1.35*1.35)});
+
+  \node[below, lbl] at (-1.35, -0.05) {$-z_{\alpha/2}$};
+  \node[below, lbl] at (1.35, -0.05) {$z_{\alpha/2}$};
+  \node[lbl] at (0.42, 0.72) {$1 - \alpha$};
+  \node[above, lbl] at (-1.85, 0.42) {$\alpha/2$};
+  \node[above, lbl] at (1.85, 0.42) {$\alpha/2$};
+\end{tikzpicture}
+\end{document}

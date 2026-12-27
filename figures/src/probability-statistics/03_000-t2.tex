@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-0.15,0) -- (4.8,0) node[right, lbl] {$t$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-1.85) -- (0,1.85) node[above, lbl] {$x$};
+
+  % Diffusive envelope +-sqrt(2Dt)
+  \draw[line width=0.7pt, black!50, dashed, domain=0:4.4, samples=100]
+    plot (\x, {0.72*sqrt(\x)});
+  \draw[line width=0.7pt, black!50, dashed, domain=0:4.4, samples=100]
+    plot (\x, {-0.72*sqrt(\x)});
+
+  % Random walk sample path
+  \draw[line width=0.85pt, black]
+    (0,0) -- (0.2,0.18) -- (0.4,0.02) -- (0.6,0.28) -- (0.8,0.46)
+    -- (1.0,0.22) -- (1.2,0.44) -- (1.4,0.68) -- (1.6,0.48)
+    -- (1.8,0.26) -- (2.0,-0.02) -- (2.2,0.22) -- (2.4,0.52)
+    -- (2.6,0.34) -- (2.8,0.66) -- (3.0,0.92) -- (3.2,0.68)
+    -- (3.4,0.96) -- (3.6,1.18) -- (3.8,0.92) -- (4.0,1.14)
+    -- (4.2,0.88) -- (4.4,1.08);
+
+  \node[above right=1pt, lbl] at (2.85, 1.25) {$+\sqrt{2Dt}$};
+  \node[below right=1pt, lbl] at (2.85, -1.25) {$-\sqrt{2Dt}$};
+\end{tikzpicture}
+\end{document}

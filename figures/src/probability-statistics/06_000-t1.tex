@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (-3.2,0) -- (3.3,0) node[right, lbl] {$x$};
+  \draw[-{Stealth[length=4pt]}, line width=0.45pt, black!50] (0,-0.15) -- (0,2.25) node[above, lbl] {$f(x)$};
+
+  % Standard Gaussian (scaled so integral visuals match cleanly)
+  \draw[line width=0.75pt, black!55, dashed, domain=-3.0:3.0, samples=140]
+    plot (\x, {1.90*exp(-0.5*\x*\x)});
+
+  % Cauchy distribution (heavy tails)
+  \draw[line width=0.95pt, black, domain=-3.0:3.0, samples=160]
+    plot (\x, {1.50/(1 + \x*\x)});
+
+  \node[above right=1pt, lbl] at (0.35, 1.65) {Gauss};
+  \node[above right=1pt, lbl] at (2.05, 0.32) {Cauchy};
+\end{tikzpicture}
+\end{document}

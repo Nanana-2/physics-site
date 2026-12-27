@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize}
+]
+  % Sample space Omega partitioned into B1, B2, B3
+  \draw[line width=0.8pt] (0,0) rectangle (4.2, 2.5);
+  \draw[line width=0.65pt, black!60] (1.4, 0) -- (1.4, 2.5);
+  \draw[line width=0.65pt, black!60] (2.8, 0) -- (2.8, 2.5);
+
+  % Event A overlapping B1, B2, B3
+  \fill[black!12] (2.1, 1.25) ellipse (1.35 and 0.68);
+  \draw[line width=0.9pt] (2.1, 1.25) ellipse (1.35 and 0.68);
+
+  \node[above, lbl] at (0.7, 2.10) {$B_1$};
+  \node[above, lbl] at (2.1, 2.10) {$B_2$};
+  \node[above, lbl] at (3.5, 2.10) {$B_3$};
+  \node[lbl] at (2.1, 1.25) {$A$};
+  \node[above left=-1pt, lbl] at (4.2, 2.5) {$\Omega$};
+\end{tikzpicture}
+\end{document}

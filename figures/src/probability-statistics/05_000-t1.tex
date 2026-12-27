@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  >=Stealth,
+  lbl/.style={font=\footnotesize},
+  st/.style={circle, draw=black, line width=0.85pt, minimum size=20pt, inner sep=0pt, font=\small}
+]
+  \node[st] (s1) at (0,0) {$1$};
+  \node[st] (s2) at (3.0,0) {$2$};
+
+  % Forward and backward transition arrows
+  \draw[->, line width=0.8pt, black] (s1) to[bend left=28] node[above=2pt, lbl] {$\alpha$} (s2);
+  \draw[->, line width=0.8pt, black] (s2) to[bend left=28] node[below=2pt, lbl] {$\beta$} (s1);
+
+  % Self-loops
+  \draw[->, line width=0.75pt, black!70] (s1) to[out=145, in=215, looseness=5.2] node[left=2pt, lbl] {$1-\alpha$} (s1);
+  \draw[->, line width=0.75pt, black!70] (s2) to[out=35, in=-35, looseness=5.2] node[right=2pt, lbl] {$1-\beta$} (s2);
+\end{tikzpicture}
+\end{document}
