@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Grid: V in [0, 5], I in [0, 1.2] -> scale x*0.9, y*2.4
+  \def\sx{0.85}
+  \def\sy{2.20}
+  \foreach \x in {1, 2, 3, 4, 5} {
+    \draw[black!15, line width=0.45pt] (\x*\sx, 0) -- (\x*\sx, 1.3*\sy);
+    \node[below, font=\scriptsize] at (\x*\sx, -0.04) {$\x.0$};
+  }
+  \foreach \y/\lbl in {0.25/0.25, 0.50/0.50, 0.75/0.75, 1.00/1.00, 1.25/1.25} {
+    \draw[black!15, line width=0.45pt] (0, \y*\sy) -- (5.2*\sx, \y*\sy);
+    \node[left, font=\scriptsize] at (-0.04, \y*\sy) {$\lbl$};
+  }
+  \draw[->, line width=0.7pt] (-0.2, 0) -- (5.4*\sx, 0) node[right, font=\small] {$V\,[\mathrm{V}]$};
+  \draw[->, line width=0.7pt] (0, -0.2) -- (0, 1.42*\sy) node[above, font=\small] {$I\,[\mathrm{A}]$};
+  \node[below left, font=\scriptsize] at (0, 0) {$0$};
+
+  % Curve I = 0.50 * sqrt(V)
+  \draw[line width=1.2pt, domain=0:5.0, samples=80, smooth] plot (\x*\sx, {0.50*sqrt(\x)*\sy});
+  \fill (1.0*\sx, 0.50*\sy) circle (1.6pt);
+  \fill (4.0*\sx, 1.00*\sy) circle (1.6pt);
+\end{tikzpicture}
+\end{document}

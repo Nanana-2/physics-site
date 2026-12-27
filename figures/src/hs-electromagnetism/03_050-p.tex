@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top branch: A(0,2.2) -- R_x -- D(2.8,2.2) -- R_0 -- B(5.6,2.2)
+  \fill (0.0, 2.2) circle (1.8pt) node[left, font=\small] {$\mathrm{A}$};
+  \fill (2.8, 2.2) circle (1.8pt) node[above, font=\small] {$\mathrm{D}$};
+  \fill (5.6, 2.2) circle (1.8pt) node[right, font=\small] {$\mathrm{B}$};
+
+  \draw (0.0, 2.2) -- (0.95, 2.2) -- (1.03, 2.34) -- (1.19, 2.06) -- (1.35, 2.34) -- (1.51, 2.06) -- (1.67, 2.34) -- (1.75, 2.2) -- (2.8, 2.2);
+  \node[above, font=\small] at (1.35, 2.38) {$R_x$};
+
+  \draw (2.8, 2.2) -- (3.85, 2.2) -- (3.93, 2.34) -- (4.09, 2.06) -- (4.25, 2.34) -- (4.41, 2.06) -- (4.57, 2.34) -- (4.65, 2.2) -- (5.6, 2.2);
+  \node[above, font=\small] at (4.25, 2.38) {$R_0$};
+
+  % Resistance wire AB at y = 0.9
+  \fill[black!18] (0.0, 0.84) rectangle (5.6, 0.96);
+  \draw (0.0, 0.84) rectangle (5.6, 0.96);
+  \draw (0.0, 2.2) -- (0.0, 0.90);
+  \draw (5.6, 2.2) -- (5.6, 0.90);
+
+  % Sliding contact C at x = 2.24
+  \draw[->, line width=0.85pt] (2.24, 1.30) -- (2.24, 0.96);
+  \node[below, font=\small] at (2.24, 0.80) {$\mathrm{C}$};
+  \draw[<->, line width=0.55pt] (0.0, 0.50) -- (2.24, 0.50) node[midway, below, font=\scriptsize] {$l$};
+  \draw[<->, line width=0.55pt] (2.24, 0.50) -- (5.6, 0.50) node[midway, below, font=\scriptsize] {$L-l$};
+
+  % Galvanometer G between D(2.8,2.2) and C(2.24,1.30)
+  \draw (2.8, 2.2) -- (2.8, 1.55) -- (2.24, 1.55) -- (2.24, 1.30);
+  \fill[white] (2.52, 1.55) circle (0.24);
+  \draw (2.52, 1.55) circle (0.24);
+  \node[font=\footnotesize] at (2.52, 1.55) {$\mathrm{G}$};
+
+  % Bottom battery E across A and B
+  \draw (0.0, 0.90) -- (0.0, -0.1) -- (2.65, -0.1);
+  \draw (2.95, -0.1) -- (5.6, -0.1) -- (5.6, 0.90);
+  \draw (2.65, -0.40) -- (2.65, 0.20);
+  \draw[line width=1.4pt] (2.95, -0.25) -- (2.95, 0.05);
+  \node[below, font=\small] at (2.80, -0.42) {$E$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Dashed box for battery (E, r)
+  \draw[dashed, line width=0.6pt] (-0.65, 0.45) rectangle (0.75, 2.05);
+  \draw (0.0, 0.0) -- (0.0, 0.60);
+  % internal resistor r vertical
+  \draw (0.0, 0.60) -- (0.13, 0.67) -- (-0.13, 0.79) -- (0.13, 0.91) -- (-0.13, 1.03) -- (0.0, 1.10) -- (0.0, 1.32);
+  \node[right, font=\scriptsize] at (0.14, 0.85) {$r$};
+  % battery cell
+  \draw[line width=1.4pt] (-0.20, 1.32) -- (0.20, 1.32);
+  \draw (-0.38, 1.56) -- (0.38, 1.56);
+  \node[left, font=\small] at (-0.22, 1.48) {$E$};
+  \draw (0.0, 1.56) -- (0.0, 2.35);
+
+  % Top and bottom wires to variable resistor R
+  \draw (0.0, 2.35) -- (3.0, 2.35) -- (3.0, 1.70);
+  \draw (0.0, 0.0) -- (3.0, 0.0) -- (3.0, 0.65);
+
+  % Variable resistor R
+  \draw (3.0, 1.70) -- (3.15, 1.60) -- (2.85, 1.44) -- (3.15, 1.28) -- (2.85, 1.12) -- (3.15, 0.96) -- (2.85, 0.80) -- (3.0, 0.70) -- (3.0, 0.65);
+  \draw[->, line width=0.8pt] (2.55, 0.85) -- (3.45, 1.55);
+  \node[right, font=\small] at (3.45, 1.18) {$R$};
+\end{tikzpicture}
+\end{document}

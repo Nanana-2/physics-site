@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Wire cylinder length l, cross section S
+  \draw[line width=0.85pt] (0.5, 0.45) -- (4.5, 0.45);
+  \draw[line width=0.85pt] (0.5, 1.45) -- (4.5, 1.45);
+  \draw[line width=0.85pt] (0.5, 0.95) ellipse (0.18 and 0.50);
+  \draw[line width=0.85pt] (4.5, 1.45) arc (90:-90:0.18 and 0.50);
+  \draw[dashed, line width=0.55pt] (4.5, 1.45) arc (90:270:0.18 and 0.50);
+
+  % Dimension l and V
+  \draw[<->, line width=0.55pt] (0.5, 1.72) -- (4.5, 1.72) node[midway, above, font=\small] {$l$};
+  \node[right, font=\small] at (4.72, 0.95) {$S$};
+
+  % Electron inside moving left with v_bar
+  \fill[black!20] (2.6, 0.95) circle (0.14);
+  \draw (2.6, 0.95) circle (0.14);
+  \node[font=\tiny] at (2.6, 0.95) {$-$};
+  \draw[->, line width=0.85pt] (2.43, 0.95) -- (1.65, 0.95) node[midway, above, font=\scriptsize] {$\overline{v}$};
+
+  % Voltage source V across ends
+  \draw (0.32, 0.95) -- (0.0, 0.95) -- (0.0, 0.0) -- (2.35, 0.0);
+  \draw (2.65, 0.0) -- (5.0, 0.0) -- (5.0, 0.95) -- (4.68, 0.95);
+  \draw (2.35, -0.30) -- (2.35, 0.30);
+  \draw[line width=1.4pt] (2.65, -0.16) -- (2.65, 0.16);
+  \node[below, font=\small] at (2.50, -0.32) {$V$};
+  \draw[->, line width=0.8pt] (0.7, 0.18) -- (1.4, 0.18) node[midway, above, font=\scriptsize] {$I$};
+\end{tikzpicture}
+\end{document}

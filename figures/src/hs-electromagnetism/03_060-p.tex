@@ -1,0 +1,63 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Working battery E at top
+  \draw (0.0, 1.8) -- (0.0, 2.8) -- (2.65, 2.8);
+  \draw (2.95, 2.8) -- (5.6, 2.8) -- (5.6, 1.8);
+  \draw (2.65, 2.50) -- (2.65, 3.10);
+  \draw[line width=1.4pt] (2.95, 2.65) -- (2.95, 2.95);
+  \node[above, font=\small] at (2.80, 3.12) {$\mathrm{E}$};
+
+  % Resistance wire AB at y = 1.8
+  \fill[black!18] (0.0, 1.74) rectangle (5.6, 1.86);
+  \draw (0.0, 1.74) rectangle (5.6, 1.86);
+  \node[left, font=\small] at (-0.05, 1.8) {$\mathrm{A}$};
+  \node[right, font=\small] at (5.65, 1.8) {$\mathrm{B}$};
+
+  % Slider P at x = 2.6
+  \draw[->, line width=0.85pt] (2.6, 1.25) -- (2.6, 1.74);
+  \node[above right, font=\scriptsize] at (2.6, 1.40) {$\mathrm{P}$};
+  \draw[<->, line width=0.55pt] (0.0, 2.08) -- (2.6, 2.08) node[midway, above, font=\scriptsize] {$l$};
+  \draw[<->, line width=0.55pt] (0.0, 2.38) -- (5.6, 2.38) node[midway, above, font=\scriptsize] {$L$};
+
+  % Left vertical wire from A down to branches
+  \draw (0.0, 1.8) -- (0.0, 0.25);
+
+  % Branch 1 (E0) at y = 1.05
+  \draw (0.0, 1.05) -- (1.05, 1.05);
+  \draw (1.05, 0.78) -- (1.05, 1.32);
+  \draw[line width=1.4pt] (1.30, 0.90) -- (1.30, 1.20);
+  \node[above, font=\scriptsize] at (1.18, 1.32) {$\mathrm{E}_0$};
+  \draw (1.30, 1.05) -- (2.05, 1.05);
+  \fill (2.05, 1.05) circle (1.3pt);
+
+  % Branch 2 (Ex, rx) at y = 0.25 + parallel R & S2 at y = -0.55
+  \draw (0.0, 0.25) -- (0.85, 0.25);
+  \draw (0.85, -0.02) -- (0.85, 0.52);
+  \draw[line width=1.4pt] (1.10, 0.10) -- (1.10, 0.40);
+  \node[above, font=\scriptsize] at (0.98, 0.52) {$\mathrm{E}_x$};
+  \draw (1.10, 0.25) -- (1.32, 0.25) -- (1.37, 0.35) -- (1.47, 0.15) -- (1.57, 0.35) -- (1.67, 0.15) -- (1.72, 0.25) -- (2.05, 0.25);
+  \node[above, font=\scriptsize] at (1.52, 0.36) {$r_x$};
+  \fill (2.05, 0.25) circle (1.3pt);
+
+  % Parallel R and S2 across Ex
+  \draw (0.45, 0.25) -- (0.45, -0.50) -- (0.75, -0.50) -- (0.81, -0.40) -- (0.93, -0.60) -- (1.05, -0.40) -- (1.17, -0.60) -- (1.23, -0.50) -- (1.45, -0.50);
+  \node[below, font=\scriptsize] at (0.98, -0.62) {$R$};
+  \fill (1.45, -0.50) circle (1.2pt);
+  \draw (1.45, -0.50) -- (1.75, -0.32);
+  \fill (1.78, -0.50) circle (1.2pt);
+  \node[below, font=\scriptsize] at (1.62, -0.55) {$\mathrm{S}_2$};
+  \draw (1.78, -0.50) -- (1.92, -0.50) -- (1.92, 0.25);
+
+  % Switch S1 and Galvanometer G to P
+  \fill (2.38, 0.65) circle (1.4pt);
+  \draw (2.38, 0.65) -- (2.05, 1.05);
+  \node[above, font=\scriptsize] at (2.28, 0.88) {$\mathrm{S}_1$};
+  \draw (2.38, 0.65) -- (2.6, 0.65) -- (2.6, 1.25);
+  \fill[white] (2.6, 0.95) circle (0.22);
+  \draw (2.6, 0.95) circle (0.22);
+  \node[font=\scriptsize] at (2.6, 0.95) {$\mathrm{G}$};
+\end{tikzpicture}
+\end{document}

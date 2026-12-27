@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top: A-G reduced circuit (R/3 - R/6 - R/3)
+  \begin{scope}[yshift=2.1cm]
+    \fill (0.0, 0) circle (1.8pt) node[left, font=\small] {$\mathrm{A}$};
+    \fill (1.7, 0) circle (1.8pt) node[above=2pt, font=\scriptsize] {$\mathrm{B,D,E}$};
+    \fill (3.4, 0) circle (1.8pt) node[above=2pt, font=\scriptsize] {$\mathrm{C,F,H}$};
+    \fill (5.1, 0) circle (1.8pt) node[right, font=\small] {$\mathrm{G}$};
+
+    \draw (0.0, 0) -- (1.7, 0) node[midway, fill=white, draw, minimum width=0.58cm, minimum height=0.22cm, font=\scriptsize] {$R/3$};
+    \draw (1.7, 0) -- (3.4, 0) node[midway, fill=white, draw, minimum width=0.58cm, minimum height=0.22cm, font=\scriptsize] {$R/6$};
+    \draw (3.4, 0) -- (5.1, 0) node[midway, fill=white, draw, minimum width=0.58cm, minimum height=0.22cm, font=\scriptsize] {$R/3$};
+  \end{scope}
+
+  % Bottom: A-B reduced symmetric circuit
+  \fill (0.0, 0.5) circle (1.8pt) node[left, font=\small] {$\mathrm{A}$};
+  \fill (5.1, 0.5) circle (1.8pt) node[right, font=\small] {$\mathrm{B}$};
+  \fill (1.6, 0.5) circle (1.8pt) node[above left=-1pt, font=\scriptsize] {$\mathrm{D,E}$};
+  \fill (3.5, 0.5) circle (1.8pt) node[above right=-1pt, font=\scriptsize] {$\mathrm{C,F}$};
+  \fill (1.6, -0.7) circle (1.8pt) node[below, font=\scriptsize] {$\mathrm{H}$};
+  \fill (3.5, -0.7) circle (1.8pt) node[below, font=\scriptsize] {$\mathrm{G}$};
+
+  % Direct A-B top bypass
+  \draw (0.0, 0.5) -- (0.0, 1.30) -- (5.1, 1.30) -- (5.1, 0.5);
+  \node[fill=white, draw, minimum width=0.45cm, minimum height=0.20cm, font=\scriptsize] at (2.55, 1.30) {$R$};
+
+  % Middle line A-(DE)-(CF)-B
+  \draw (0.0, 0.5) -- (1.6, 0.5) node[midway, fill=white, draw, minimum width=0.54cm, minimum height=0.20cm, font=\scriptsize] {$R/2$};
+  \draw (1.6, 0.5) -- (3.5, 0.5) node[midway, fill=white, draw, minimum width=0.54cm, minimum height=0.20cm, font=\scriptsize] {$R/2$};
+  \draw (3.5, 0.5) -- (5.1, 0.5) node[midway, fill=white, draw, minimum width=0.54cm, minimum height=0.20cm, font=\scriptsize] {$R/2$};
+
+  % Lower loop (DE)-H-G-(CF)
+  \draw (1.6, 0.5) -- (1.6, -0.7) node[midway, fill=white, draw, minimum width=0.50cm, minimum height=0.20cm, font=\scriptsize] {$R/2$};
+  \draw (1.6, -0.7) -- (3.5, -0.7) node[midway, fill=white, draw, minimum width=0.45cm, minimum height=0.20cm, font=\scriptsize] {$R$};
+  \draw (3.5, -0.7) -- (3.5, 0.5) node[midway, fill=white, draw, minimum width=0.50cm, minimum height=0.20cm, font=\scriptsize] {$R/2$};
+\end{tikzpicture}
+\end{document}
