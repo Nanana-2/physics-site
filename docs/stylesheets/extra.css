@@ -2607,3 +2607,19 @@ html { scroll-behavior: smooth; }
 .md-typeset .page-nav__stars.stars--minor .on,
 .site-search__stars.stars--minor .on { color: #a6a6a6; }
 .md-typeset a.page-nav__side--next:is(:hover, :focus-visible, :active) .page-nav__stars.stars--minor .on { color: #c8c8c8; }
+
+/* ===== ページの切り替え（View Transitions。未対応のブラウザでは今までどおり） ===== */
+@view-transition { navigation: auto; }
+/* ヘッダーとタブは動かさず，その下の中身だけを切り替える */
+.md-header { view-transition-name: site-header; }
+::view-transition-group(site-header) { animation-duration: .2s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+/* 前のページは奥へ引き，次のページは手前から来る */
+::view-transition-old(root) { animation: vt-back .35s ease-in both; }
+::view-transition-new(root) { animation: vt-front .45s cubic-bezier(.2, .7, .2, 1) .05s both; }
+@keyframes vt-back { to { transform: scale(.92); opacity: 0; } }
+@keyframes vt-front { from { transform: scale(1.06); opacity: 0; } }
+/* 暗いトップから移るときは，後ろも暗くする（縮んだページのふちが白く光るのを防ぐ）。vt-from-home は overrides/main.html が付ける */
+.vt-from-home::view-transition { background-color: #0e0e0e; }

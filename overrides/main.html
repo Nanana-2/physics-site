@@ -15,6 +15,20 @@
 
 {% block extrahead %}
   {{ super() }}
+  <script>
+    /* ページの切り替え：暗いトップから来たときの目印（extra.css の vt-from-home） */
+    window.addEventListener("pagereveal", function (e) {
+      if (!e.viewTransition) return;
+      var act = window.navigation && navigation.activation;
+      var from = act ? act.from && act.from.url : document.referrer;
+      var home = new URL("{{ base_url }}/", location.href);
+      if (!from || new URL(from).pathname !== home.pathname) return;
+      var root = document.documentElement;
+      root.classList.add("vt-from-home");
+      var clear = function () { root.classList.remove("vt-from-home"); };
+      e.viewTransition.finished.then(clear, clear);
+    });
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon-32.png' | url }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   {#- 本文フォント：Noto Sans JP の普通（400）と太字（700）だけ。Material 標準だと斜体・細字まで6種類読み込んで重い -#}
