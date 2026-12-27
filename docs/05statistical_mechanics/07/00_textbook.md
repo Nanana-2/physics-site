@@ -34,7 +34,7 @@ $$
 
 このエネルギーを温度に換算した $T_F = \dfrac{\epsilon_F}{k_{\mathrm{B}}}$ を**フェルミ温度**といいます。一般的な金属では $T_F$ が数万ケルビンにも達するため，室温 $T \simeq 300\,\mathrm{K}$ でも $T \ll T_F$ の極限がよく成り立ちます。
 
-スピンを含めた全状態密度 $D(\epsilon) = \dfrac{2\pi V}{h^3}(2m)^{3/2}\sqrt{\epsilon}$ を使って $0$ から $\epsilon_F$ まで積分すると，絶対零度の内部エネルギー $U_0$ が求まります。
+スピンを含めた全状態密度 $D(\epsilon) = \dfrac{4\pi V}{h^3}(2m)^{3/2}\sqrt{\epsilon}$ を使って $0$ から $\epsilon_F$ まで積分すると，絶対零度の内部エネルギー $U_0$ が求まります。
 
 $$
 U_0 = \int_0^{\epsilon_F} \epsilon D(\epsilon)\,d\epsilon = \frac{3}{5}N\epsilon_F
@@ -83,7 +83,7 @@ $$
 $H(\epsilon) = D(\epsilon)$ とおいた粒子数保存の条件から化学ポテンシャル $\mu(T) \simeq \epsilon_F\left\{1 - \dfrac{\pi^2}{12}\left(\dfrac{T}{T_F}\right)^2\right\}$ が求まります。続いて $H(\epsilon) = \epsilon D(\epsilon)$ とおいて温度 $T$ で微分すると，電子熱容量が得られます。
 
 $$
-C_V = \frac{\pi^2}{3}k_{\mathrm{B}}^2 D(\epsilon_F)\,T = \frac{\pi^2}{2}Nk_{\mathrm{B}}\frac{T}{T_F}
+C_V \simeq \frac{\pi^2}{3}k_{\mathrm{B}}^2 D(\epsilon_F)\,T = \frac{\pi^2}{2}Nk_{\mathrm{B}}\frac{T}{T_F}
 $$
 
 電子熱容量は温度 $T$ に比例し，金属では $T \ll T_F$ のため古典値 $\dfrac{3}{2}Nk_{\mathrm{B}}$ に比べてずっと小さくなります。この比例関係は極低温の実験でよく確かめられています。

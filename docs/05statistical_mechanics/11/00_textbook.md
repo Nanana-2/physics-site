@@ -63,7 +63,7 @@ $$
 \end{aligned}
 $$
 
-各ステップが独立なため，異なるステップの積の平均 $\langle\Delta x_i \Delta x_j\rangle$ がすべて消えて，分散は時間 $t$ に比例して増えます。つまり粒子が広がる距離の目安は $t$ ではなく **$\sqrt{t}$** に比例します。
+各ステップが独立で平均の変位が0なため，異なるステップの積の平均 $\langle\Delta x_i \Delta x_j\rangle$ がすべて消えて，分散は時間 $t$ に比例して増えます。つまり粒子が広がる距離の目安は $t$ ではなく **$\sqrt{t}$** に比例します。
 
 <figure class="problem-figure" markdown>
 ![1次元ランダムウォークの複数の軌跡とsqrt(t)に比例して広がる包絡線](../../assets/figures/statistical-mechanics/11_000-t2-light.svg#only-light)
