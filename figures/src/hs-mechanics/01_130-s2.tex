@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % x-t graph: [0,4]: t^2 -> (4,16); [4,8]: 16 + 8(t-4) -> (8,48); [8,12]: 64 - (12-t)^2 -> (12,64)
+  \def\sx{0.38}
+  \def\sy{0.036}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (13.2*\sx,0) node[right, font=\footnotesize] {$t\,[\mathrm{s}]$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,75*\sy) node[above, font=\footnotesize] {$x\,[\mathrm{m}]$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  \draw[line width=1.15pt] plot[domain=0:4, samples=40] (\x*\sx, {\sy*(\x*\x)});
+  \draw[line width=1.15pt] (4*\sx,16*\sy) -- (8*\sx,48*\sy);
+  \draw[line width=1.15pt] plot[domain=8:12, samples=40] (\x*\sx, {\sy*(64 - (12-\x)*(12-\x))});
+
+  \draw[dotted, line width=0.45pt] (0,16*\sy) -- (4*\sx,16*\sy) -- (4*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,48*\sy) -- (8*\sx,48*\sy) -- (8*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,64*\sy) -- (12*\sx,64*\sy) -- (12*\sx,0);
+  \fill (4*\sx,16*\sy) circle (1.6pt);
+  \fill (8*\sx,48*\sy) circle (1.6pt);
+  \fill (12*\sx,64*\sy) circle (1.6pt);
+
+  \node[left, font=\scriptsize] at (0,16*\sy) {$16$};
+  \node[left, font=\scriptsize] at (0,48*\sy) {$48$};
+  \node[left, font=\scriptsize] at (0,64*\sy) {$64$};
+  \node[below, font=\scriptsize] at (4*\sx,-0.04) {$4.0$};
+  \node[below, font=\scriptsize] at (8*\sx,-0.04) {$8.0$};
+  \node[below, font=\scriptsize] at (12*\sx,-0.04) {$12$};
+\end{tikzpicture}
+\end{document}

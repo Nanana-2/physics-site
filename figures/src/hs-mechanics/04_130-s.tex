@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\sx{1.20}
+  \def\sy{0.56}
+  \draw[->, line width=0.4pt] (-2.35*\sx,0) -- (2.45*\sx,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-3.4*\sy) -- (0,2.15*\sy) node[above, font=\footnotesize] {$F(x)$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Parabola
+  \draw[line width=1.15pt] plot[domain=-2.0:2.0, samples=90] (\x*\sx, {\sy*(1 - \x*\x)});
+
+  % Guides & dots
+  \draw[dotted, line width=0.45pt] (-2*\sx,0) -- (-2*\sx,-3*\sy) -- (2*\sx,-3*\sy) -- (2*\sx,0);
+  \fill (-2*\sx,-3*\sy) circle (1.6pt);
+  \fill (-1*\sx,0) circle (1.6pt);
+  \fill (0,1*\sy) circle (1.7pt);
+  \fill (1*\sx,0) circle (1.6pt);
+  \fill (2*\sx,-3*\sy) circle (1.6pt);
+
+  \node[above right=-1pt, font=\scriptsize] at (0.04,1.02*\sy) {$\dfrac{3U_0}{a}$};
+  \node[below right=-1pt, font=\scriptsize] at (0.04,-3*\sy) {$-\dfrac{9U_0}{a}$};
+  \node[above, font=\scriptsize] at (-2*\sx,0.04) {$-2a$};
+  \node[below right=-2pt, font=\scriptsize] at (-1*\sx,-0.02) {$-a$};
+  \node[below left=-2pt, font=\scriptsize] at (1*\sx,-0.02) {$a$};
+  \node[above, font=\scriptsize] at (2*\sx,0.04) {$2a$};
+\end{tikzpicture}
+\end{document}
