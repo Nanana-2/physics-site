@@ -40,6 +40,11 @@ PDF 原稿（`private/pdf-books/`），これまでの図の TikZ ソース（`o
 - 物理5分野に図を足すと PDF 原稿と食い違うので，足した図を PR の説明に一覧で書きます。
 - 図を足す候補の一覧は，`figures/candidates.md` にあります。図を足したら，一覧から消します。
 
+## 見出しの写真とページの切り替え
+
+- 見出しの写真（`docs/assets/images/<名前>.jpg`）を足したり差し替えたりしたら，`python3 tools/make_hero_images.py` を実行する（Pillow が要る。新しい名前は `NAMES` に足す）。白黒にして暗くした軽い画像が `docs/assets/images/hero/` にできる。ページにはこの画像だけを出し，写真の上に黒い塗りや `backdrop-filter` を重ねない（写真だけが遅れて出るため）。
+- `hooks/page_loading.py` は，切り替えを始める前に待つ目印を本文の終わりに置き，数式のないページから MathJax を外す。JavaScript で数式を後から足すページを作るときは，この条件を見直す。
+
 ## 作業のしかた
 
 - 作業はブランチで行い，PR にします。`main` に直接プッシュしたり，デプロイ（`mkdocs gh-deploy`）したりしないでください。

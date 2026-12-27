@@ -1240,7 +1240,7 @@ html .md-footer-meta .site-footer ul a:is(:hover, :focus-visible, :active) { col
    トップページ（ヒーローは overrides/main.html，本文は hooks/problem_layout.py の _home）
    ========================================== */
 .home-hero { position: relative; z-index: 1; isolation: isolate; padding: 3.2rem 1rem 3rem; background-color: #1a1a1a; background-position: center; background-size: cover; color: #fff; }
-.home-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(18, 18, 18, .68), rgba(18, 18, 18, .8)); -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1); }
+.home-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(18, 18, 18, .24), rgba(18, 18, 18, .52)); }
 .home-hero__inner { max-width: 34rem; margin: 0 auto; text-align: center; }
 .home-hero__title { margin: .5rem 0 .4rem; font-size: var(--fs-145); font-weight: 500; letter-spacing: .08em; color: #fff; }
 .home-hero__facts { margin: 0 0 1.4rem; font-size: var(--fs-74); letter-spacing: .06em; color: rgba(255, 255, 255, .78); }
@@ -1922,7 +1922,7 @@ html { scroll-behavior: smooth; }
   display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   background-color: #121212; background-position: center; background-size: cover;
 }
-.home-motion .home-ring::before { content: ""; position: absolute; inset: 0; background: rgba(12, 12, 12, .92); -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1); }
+.home-motion .home-ring::before { content: ""; position: absolute; inset: 0; background: #0d0d0d; }
 /* 帯の明るさは，上に重ねた暗い面で一様に落とす（タイルごとに filter を掛けない） */
 .home-motion .home-ring::after { content: ""; position: absolute; inset: 0; background: rgba(12, 12, 12, .88); }
 .home-ring__stage { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
@@ -2025,8 +2025,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 600px) { .home-motion .md-typeset .owner__heading { font-size: 1.3rem; } }
 /* 更新履歴は灰色の箱に入れない */
 .home-motion .md-typeset .home-news { padding: 0; background: none; border: 0; }
-/* トップの題名：サイト名を Zen Kaku Gothic New で置く（読み込むのは題名の8文字だけ） */
-.home-hero__title { font-family: "Zen Kaku Gothic New", var(--md-text-font-family), sans-serif; letter-spacing: .14em; }
+.home-hero__title { letter-spacing: .14em; }
 .home-hero__facts { font-size: .8rem; letter-spacing: .08em; }
 @media (min-width: 1100px) { .home-motion .home-hero { padding-top: 4.5rem; padding-bottom: 3.5rem; } }
 @media (max-width: 600px) { .home-motion .home-hero__title { font-size: 1.55rem; } }

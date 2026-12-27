@@ -29,14 +29,16 @@
       e.viewTransition.finished.then(clear, clear);
     });
   </script>
+  {#- 次のページがそろってから切り替えを始める（目印は hooks/page_loading.py が置く） -#}
+  <link rel="expect" href="#page-ready" blocking="render">
+  {#- 押し始めたリンクの先を読んでおく（Chrome・Edge）。ほかのブラウザは javascripts/prefetch.js -#}
+  <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
   <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon-32.png' | url }}">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   {#- 本文フォント：Noto Sans JP の普通（400）と太字（700）だけ。Material 標準だと斜体・細字まで6種類読み込んで重い -#}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Roboto+Mono&display=swap">
-  {#- トップの題名だけ Zen Kaku Gothic New を使う。使う8文字だけを読み込む -#}
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500&text=%E5%A4%A7%E5%AD%A6%E7%89%A9%E7%90%86%E3%81%AE%E5%95%8F%E9%A1%8C%E9%9B%86&display=swap">
   <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
   <meta name="google-site-verification" content="jie4wQ2XdRy1mia55f4j85EhJrJZECMTF-P9B286dB8" />
   {#- SNS のカード画像（tools/make_og_images.py で作る）。問題ページは問題ごと，ほかは共通の1枚 -#}
@@ -62,38 +64,11 @@
     <meta name="twitter:title" content="{{ page.title | e }}" />
     <meta name="twitter:description" content="{{ page.meta.description | e }}" />
   {% endif %}
-{% endblock %}
-
-{% block tabs %}
-  {{ super() }}
-  {% if page and page.is_homepage %}
-    {#- トップページ：ヘッダーのすぐ下に，小さくサイト名と一行の説明 -#}
-    {#- 背景の帯（問題の図と問題文が横に流れる）。javascripts/home-motion.js が組み立てる。JS が動かないときは今までどおりの写真のヒーロー -#}
-    <div class="home-ring" aria-hidden="true" data-home-ring data-ring-base="{{ 'assets/images/ring/' | url }}" style="background-image: url('{{ 'assets/images/index.jpg' | url }}');"></div>
-    <section class="home-hero" style="background-image: url('{{ 'assets/images/index.jpg' | url }}');">
-      <div class="home-hero__inner">
-        <h1 class="home-hero__title home-hero__title--wordmark"><img src="{{ 'assets/wordmark.svg' | url }}" alt="{{ config.site_name }}" width="75" height="14"></h1>
-        <p class="home-hero__lead"><span>大学物理の問題を定期試験レベルから院試レベルまで{{ page.meta.problem_total }}問でまとめてます！</span><span>下のリストから気になる分野を見てみましょう</span></p>
-      </div>
-    </section>
-    <style>.md-content__inner > h1:first-child { display: none; }</style>
-  {% elif page and page.meta.hero_image %}
-    {% set hero_image = page.meta.hero_image or 'assets/images/index.jpg' %}
-    <section class="page-hero{% if page.is_homepage %} page-hero--home{% endif %}" style="--page-hero-image: url('{{ hero_image | url }}');" aria-labelledby="page-hero-title">
-      <div class="page-hero__inner">
-        <div class="page-hero__text">
-          <h1 id="page-hero-title">{% if page.is_homepage %}物理の問題をたくさん見よう！{% else %}{{ page.meta.hero_title or page.title }}{% endif %}</h1>
-
-          {% if page.is_homepage %}
-            <p class="page-hero__description">力学から統計力学まで学部物理の重要問題をまとめました</p>
-            <div class="page-hero__actions">
-              <a href="#fields" class="md-button page-hero__button page-hero__button--primary">分野ごとにみる ↓</a>
-              <a href="{{ 'tags/' | url }}" class="md-button page-hero__button page-hero__button--secondary">全問題から探す</a>
-            </div>
-          {% endif %}
-        </div>
-      </div>
-    </section>
+  {#- 見出しの写真と，その見た目。本文より先に読ませて，写真や余白があとから変わらないようにする -#}
+  {% if hero_large and not page.is_homepage %}
+    <link rel="preload" as="image" type="image/webp" href="{{ hero_large | url }}" media="(min-width: 900px)" fetchpriority="high">
+  {% endif %}
+  {% if page and not page.is_homepage and page.meta.hero_image %}
     <style>
       html {
         scroll-behavior: smooth;
@@ -112,23 +87,16 @@
         padding: calc(4.8rem + clamp(1.6rem, 3.5vw, 2.6rem)) 0 clamp(1.6rem, 3.5vw, 2.6rem);
         overflow: hidden;
         isolation: isolate;
-        background-color: var(--md-primary-fg-color);
-        background-image:
-          linear-gradient(rgba(11, 11, 11, 0.58), rgba(11, 11, 11, 0.66)),
-          var(--page-hero-image);
+        background-color: #141414;
+        /* 写真は白黒にして暗くしたもの（tools/make_hero_images.py）。小さい版は HTML に入っていて，最初から出る */
+        background-image: linear-gradient(transparent, rgba(11, 11, 11, .19)), var(--hero-small);
         background-position: center;
         background-size: cover;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       }
 
-      /* 背景の写真は色味を抜いて白黒で見せる */
-      .page-hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        -webkit-backdrop-filter: grayscale(1);
-        backdrop-filter: grayscale(1);
+      @media (min-width: 900px) {
+        .page-hero { background-image: linear-gradient(transparent, rgba(11, 11, 11, .19)), var(--hero-large), var(--hero-small); }
       }
 
       /* 見出しの左端を，上のメニューの最初のタブ（力学）の文字の左端にそろえる。
@@ -276,6 +244,38 @@
         }
       }
     </style>
+  {% endif %}
+{% endblock %}
+
+{% block tabs %}
+  {{ super() }}
+  {% if page and page.is_homepage %}
+    {#- トップページ：ヘッダーのすぐ下に，小さくサイト名と一行の説明 -#}
+    {#- 背景の帯（問題の図と問題文が横に流れる）。javascripts/home-motion.js が組み立てる。JS が動かないときは今までどおりの写真のヒーロー -#}
+    <div class="home-ring" aria-hidden="true" data-home-ring data-ring-base="{{ 'assets/images/ring/' | url }}"></div>
+    <section class="home-hero" style="background-image: url('{{ hero_small }}');">
+      <div class="home-hero__inner">
+        <h1 class="home-hero__title home-hero__title--wordmark"><img src="{{ 'assets/wordmark.svg' | url }}" alt="{{ config.site_name }}" width="75" height="14"></h1>
+        <p class="home-hero__lead"><span>大学物理の問題を定期試験レベルから院試レベルまで{{ page.meta.problem_total }}問でまとめてます！</span><span>下のリストから気になる分野を見てみましょう</span></p>
+      </div>
+    </section>
+    <style>.md-content__inner > h1:first-child { display: none; }</style>
+  {% elif page and page.meta.hero_image %}
+    <section class="page-hero{% if page.is_homepage %} page-hero--home{% endif %}" style="--hero-large: url('{{ hero_large | url }}'); --hero-small: url('{{ hero_small }}');" aria-labelledby="page-hero-title">
+      <div class="page-hero__inner">
+        <div class="page-hero__text">
+          <h1 id="page-hero-title">{% if page.is_homepage %}物理の問題をたくさん見よう！{% else %}{{ page.meta.hero_title or page.title }}{% endif %}</h1>
+
+          {% if page.is_homepage %}
+            <p class="page-hero__description">力学から統計力学まで学部物理の重要問題をまとめました</p>
+            <div class="page-hero__actions">
+              <a href="#fields" class="md-button page-hero__button page-hero__button--primary">分野ごとにみる ↓</a>
+              <a href="{{ 'tags/' | url }}" class="md-button page-hero__button page-hero__button--secondary">全問題から探す</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
   {% endif %}
 {% endblock %}
 
