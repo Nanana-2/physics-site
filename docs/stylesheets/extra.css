@@ -2623,3 +2623,60 @@ html { scroll-behavior: smooth; }
 @keyframes vt-front { from { transform: scale(1.06); opacity: 0; } }
 /* 暗いトップから移るときは，後ろも暗くする（縮んだページのふちが白く光るのを防ぐ）。vt-from-home は overrides/main.html が付ける */
 .vt-from-home::view-transition { background-color: #0e0e0e; }
+
+/* ==========================================
+   ヘッダーを丸い帯の形にして，ページの上に浮かべる（試作）
+   PC：題名・分野のタブ・道具のタブ・表示の切り替え・検索の虫眼鏡を1本の帯に並べる
+   スマホ：上の段と分野のタブを，それぞれ丸い帯にして2本重ねる
+   ========================================== */
+.md-header {
+  top: .6rem;
+  width: calc(100% - 1.6rem);
+  max-width: 60rem;
+  margin: .6rem auto 0;
+  border-radius: 999px;
+  box-shadow: 0 .4rem 1.6rem rgba(0, 0, 0, .18) !important;
+}
+[data-md-color-scheme="slate"] .md-header { background-color: rgba(44, 44, 44, .78); }
+/* トップは後ろが暗いので，帯を少し明るくして形が見えるようにする */
+.home-motion .md-header, [data-md-color-scheme="slate"].home-motion .md-header { background-color: rgba(58, 58, 58, .62); }
+@media screen and (min-width: 76.25em) {
+  .md-header { display: flex; align-items: center; height: 2.9rem; padding: 0 .5rem 0 1.3rem; }
+  .md-header__inner { display: contents; }
+  .md-header__title { order: 0; flex: none; width: auto; margin: 0 1rem 0 0 !important; height: 2.9rem; }
+  .md-header__title .md-header__ellipsis { position: relative; width: 6.4rem; }
+  /* 帯の中では題名を常に Practice Physics にする（スクロールしてもページ名に替えない） */
+  .md-header__title--active .md-header__topic:first-child { opacity: 1 !important; transform: none !important; z-index: 1; pointer-events: auto; }
+  .md-header__topic + .md-header__topic { display: none; }
+  .md-header__topic:first-child .md-ellipsis { margin-left: 0; transform: translateY(.12rem); }
+  .md-tabs { order: 1; flex: 1; min-width: 0; border-top: none !important; overflow: visible; }
+  .md-tabs > .md-grid { max-width: none; margin: 0; padding: 0; }
+  .md-tabs__list { margin: 0; padding: 0; white-space: nowrap; }
+  .md-tabs__item { height: 2.9rem; padding-left: .38rem; padding-right: .38rem; }
+  .md-tabs__item::after { left: .38rem; right: .38rem; bottom: .55rem; }
+  .md-tabs__item--tool:not(.md-tabs__item--tool ~ .md-tabs__item--tool) { padding-left: 1.2rem; }
+  .md-tabs__item--tool:not(.md-tabs__item--tool ~ .md-tabs__item--tool)::after { left: 1.2rem; }
+  .md-tabs__link { margin-top: 0; height: 100%; }
+  .md-header__option, .md-header__inner > label.md-header__button { order: 2; }
+  .md-header__button.site-search__mobile { order: 3; display: inline-block; }
+  .site-search { display: none; }
+  .md-header__source { display: none; }
+  .md-tabs__menu { border-radius: .8rem; }
+  /* 帯の中では検索窓を置かず，スマホと同じく虫眼鏡から「問題を探す」へ移る */
+}
+@media screen and (max-width: 76.234375em) {
+  /* スマホ：上の段と分野のタブを，それぞれ丸い帯にして2本重ねる */
+  .md-header, [data-md-color-scheme="slate"] .md-header, .home-motion .md-header, [data-md-color-scheme="slate"].home-motion .md-header {
+    background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; border-radius: 0;
+  }
+  .md-header__inner, .md-tabs {
+    background-color: rgba(26, 26, 26, .86) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+    border-radius: 999px; box-shadow: 0 .3rem 1.2rem rgba(0, 0, 0, .16);
+  }
+  [data-md-color-scheme="slate"] .md-header__inner, [data-md-color-scheme="slate"] .md-tabs { background-color: rgba(44, 44, 44, .8) !important; }
+  .md-header__inner { padding: 0 .3rem; height: 2.6rem; }
+  .md-tabs { margin-top: .35rem; border-top: none !important; overflow: hidden; }
+  .md-tabs__list { padding-left: .5rem; }
+  .site-burger { border-radius: 50%; }
+}
