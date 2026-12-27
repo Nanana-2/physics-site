@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: half area dielectric
+  \fill[black!22] (0.0, 0.25) rectangle (1.3, 1.45);
+  \draw[line width=0.6pt] (0.0, 0.25) rectangle (2.6, 1.45);
+  \draw[dashed, line width=0.55pt] (1.3, 0.25) -- (1.3, 1.45);
+  \fill[black!15] (0.0, 1.45) rectangle (2.6, 1.63);
+  \draw (0.0, 1.45) rectangle (2.6, 1.63);
+  \fill[black!15] (0.0, 0.07) rectangle (2.6, 0.25);
+  \draw (0.0, 0.07) rectangle (2.6, 0.25);
+  \node[font=\footnotesize] at (0.65, 0.85) {$\varepsilon_{\mathrm{r}}=3$};
+  \node[font=\footnotesize] at (1.95, 0.85) {$1$};
+  \draw[<->, line width=0.55pt] (0.0, 1.85) -- (1.3, 1.85) node[midway, above, font=\scriptsize] {$S/2$};
+  \draw[<->, line width=0.55pt] (1.3, 1.85) -- (2.6, 1.85) node[midway, above, font=\scriptsize] {$S/2$};
+  \draw[<->, line width=0.55pt] (-0.28, 0.25) -- (-0.28, 1.45) node[midway, left, font=\scriptsize] {$d$};
+  \node[below, font=\small] at (1.3, -0.05) {$C_{\mathrm{A}}$};
+
+  % Right: half thickness dielectric
+  \fill[black!22] (3.8, 0.25) rectangle (6.4, 0.85);
+  \draw[line width=0.6pt] (3.8, 0.25) rectangle (6.4, 1.45);
+  \draw[dashed, line width=0.55pt] (3.8, 0.85) -- (6.4, 0.85);
+  \fill[black!15] (3.8, 1.45) rectangle (6.4, 1.63);
+  \draw (3.8, 1.45) rectangle (6.4, 1.63);
+  \fill[black!15] (3.8, 0.07) rectangle (6.4, 0.25);
+  \draw (3.8, 0.07) rectangle (6.4, 0.25);
+  \node[font=\footnotesize] at (5.1, 1.15) {$1$};
+  \node[font=\footnotesize] at (5.1, 0.55) {$\varepsilon_{\mathrm{r}}=3$};
+  \draw[<->, line width=0.55pt] (6.68, 0.85) -- (6.68, 1.45) node[midway, right, font=\scriptsize] {$d/2$};
+  \draw[<->, line width=0.55pt] (6.68, 0.25) -- (6.68, 0.85) node[midway, right, font=\scriptsize] {$d/2$};
+  \node[above, font=\scriptsize] at (5.1, 1.66) {$S$};
+  \node[below, font=\small] at (5.1, -0.05) {$C_{\mathrm{B}}$};
+\end{tikzpicture}
+\end{document}

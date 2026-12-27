@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Battery
+  \draw (0, 0) -- (0, 0.95);
+  \draw (0, 1.25) -- (0, 2.2);
+  \draw[line width=1.4pt] (-0.20, 0.95) -- (0.20, 0.95);
+  \draw (-0.40, 1.25) -- (0.40, 1.25);
+  \node[left, font=\small] at (-0.42, 1.1) {$V$};
+
+  % Switch S1
+  \draw (0, 2.2) -- (0.85, 2.2);
+  \fill (0.85, 2.2) circle (1.5pt);
+  \draw (0.85, 2.2) -- (1.45, 2.50);
+  \fill (1.55, 2.2) circle (1.5pt);
+  \node[above, font=\small] at (1.15, 2.45) {$\mathrm{S}_1$};
+  \draw (1.55, 2.2) -- (2.3, 2.2);
+
+  % Capacitor C1
+  \draw (2.3, 2.2) -- (2.3, 1.22);
+  \draw (1.95, 1.22) -- (2.65, 1.22);
+  \draw (1.95, 0.98) -- (2.65, 0.98);
+  \draw (2.3, 0.98) -- (2.3, 0);
+  \node[left, font=\small] at (1.90, 1.1) {$\mathrm{C}_1$};
+
+  % Switch S2
+  \draw (2.3, 2.2) -- (3.05, 2.2);
+  \fill (3.05, 2.2) circle (1.5pt);
+  \draw (3.05, 2.2) -- (3.65, 2.50);
+  \fill (3.75, 2.2) circle (1.5pt);
+  \node[above, font=\small] at (3.35, 2.45) {$\mathrm{S}_2$};
+  \draw (3.75, 2.2) -- (4.5, 2.2);
+
+  % Capacitor C2
+  \draw (4.5, 2.2) -- (4.5, 1.22);
+  \draw (4.15, 1.22) -- (4.85, 1.22);
+  \draw (4.15, 0.98) -- (4.85, 0.98);
+  \draw (4.5, 0.98) -- (4.5, 0);
+  \node[right, font=\small] at (4.90, 1.1) {$\mathrm{C}_2$};
+
+  % Bottom wire
+  \draw (0, 0) -- (4.5, 0);
+\end{tikzpicture}
+\end{document}

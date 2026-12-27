@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes: d0 = 3.6, peak at x=1.2, max height y = 4/27 * 27/4 -> scale y by 12.0/3.6^3 -> y(1.2) = 1.8
+  \draw[->, line width=0.75pt] (-0.2, 0) -- (4.2, 0) node[right, font=\small] {$x$};
+  \draw[->, line width=0.75pt] (0, -0.2) -- (0, 2.4) node[above, font=\small] {$f(x)$};
+  \node[below left, font=\scriptsize] at (0, 0) {$0$};
+
+  % Plot y = 0.2604 * x * (3.6 - x)^2 -> peak at x=1.2: 0.2604 * 1.2 * 5.76 = 1.80
+  \draw[line width=1.1pt, domain=0:3.6, samples=80, smooth] plot (\x, {0.2604*\x*(3.6-\x)*(3.6-\x)});
+
+  % Horizontal line y = 1.15 (intersection approx x1=0.45, x2=2.22)
+  \draw[dashed, line width=0.7pt] (0, 1.15) -- (3.8, 1.15);
+  \node[left, font=\scriptsize] at (-0.05, 1.15) {$\dfrac{\varepsilon_0 S V^2}{2k}$};
+
+  % Peak guide
+  \draw[dashed, line width=0.5pt] (1.2, 0) -- (1.2, 1.80) -- (0, 1.80);
+  \node[below, font=\scriptsize] at (1.2, -0.05) {$\dfrac{d_0}{3}$};
+  \node[below, font=\scriptsize] at (3.6, -0.05) {$d_0$};
+  \node[left, font=\scriptsize] at (-0.05, 1.80) {$\dfrac{4}{27}d_0^3$};
+
+  % Intersections
+  \fill (0.45, 1.15) circle (1.6pt);
+  \draw[dotted, line width=0.55pt] (0.45, 1.15) -- (0.45, 0);
+  \node[below, font=\scriptsize] at (0.45, -0.05) {$x_1$};
+
+  \fill (2.22, 1.15) circle (1.6pt);
+  \draw[dotted, line width=0.55pt] (2.22, 1.15) -- (2.22, 0);
+  \node[below, font=\scriptsize] at (2.22, -0.05) {$x_2$};
+\end{tikzpicture}
+\end{document}

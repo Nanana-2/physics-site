@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Parallel (area split)
+  \node[font=\footnotesize] at (1.0, 1.95) {$C_{\parallel} = C_1 + C_2$};
+  \fill[black!22] (1.0, 0.35) rectangle (2.0, 1.45);
+  \draw[line width=0.6pt] (0.0, 0.35) rectangle (2.0, 1.45);
+  \draw[dashed, line width=0.55pt] (1.0, 0.35) -- (1.0, 1.45);
+  \fill[black!15] (0.0, 1.45) rectangle (2.0, 1.60);
+  \draw (0.0, 1.45) rectangle (2.0, 1.60);
+  \fill[black!15] (0.0, 0.20) rectangle (2.0, 0.35);
+  \draw (0.0, 0.20) rectangle (2.0, 0.35);
+  \node[font=\scriptsize] at (0.5, 0.90) {$1$};
+  \node[font=\scriptsize] at (1.5, 0.90) {$\varepsilon_{\mathrm{r}}$};
+
+  % Middle: Series (thickness split)
+  \node[font=\footnotesize] at (3.7, 1.95) {$\frac{1}{C_{\mathrm{s}}} = \frac{1}{C_1} + \frac{1}{C_2}$};
+  \fill[black!22] (2.7, 0.35) rectangle (4.7, 0.90);
+  \draw[line width=0.6pt] (2.7, 0.35) rectangle (4.7, 1.45);
+  \draw[dashed, line width=0.55pt] (2.7, 0.90) -- (4.7, 0.90);
+  \fill[black!15] (2.7, 1.45) rectangle (4.7, 1.60);
+  \draw (2.7, 1.45) rectangle (4.7, 1.60);
+  \fill[black!15] (2.7, 0.20) rectangle (4.7, 0.35);
+  \draw (2.7, 0.20) rectangle (4.7, 0.35);
+  \node[font=\scriptsize] at (3.7, 1.18) {$1$};
+  \node[font=\scriptsize] at (3.7, 0.62) {$\varepsilon_{\mathrm{r}}$};
+
+  % Right: Force on lower plate from E/2
+  \node[font=\footnotesize] at (6.7, 1.95) {$F = Q \cdot \frac{E}{2}$};
+  \fill[black!15] (5.7, 1.45) rectangle (7.7, 1.60);
+  \draw (5.7, 1.45) rectangle (7.7, 1.60);
+  \node[right, font=\scriptsize] at (7.75, 1.52) {$+Q$};
+  \fill[black!15] (5.7, 0.20) rectangle (7.7, 0.35);
+  \draw (5.7, 0.20) rectangle (7.7, 0.35);
+  \node[right, font=\scriptsize] at (7.75, 0.28) {$-Q$};
+  \foreach \x in {6.1, 6.7, 7.3} {
+    \draw[->, line width=0.55pt] (\x, 1.38) -- (\x, 0.72);
+  }
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (6.7, 1.05) {$E_+ = E/2$};
+  \draw[->, line width=1.2pt] (6.7, 0.35) -- (6.7, 0.68) node[right, font=\scriptsize] {$F$};
+\end{tikzpicture}
+\end{document}
