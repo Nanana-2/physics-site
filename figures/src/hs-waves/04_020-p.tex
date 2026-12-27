@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Parallel glass plate y in [0, 1.8], thickness d
+  \def\d{1.8}
+  \fill[gray!20] (-1.8,0) rectangle (3.2,\d);
+  \draw[line width=0.85pt] (-1.8,0) -- (3.2,0);
+  \draw[line width=0.85pt] (-1.8,\d) -- (3.2,\d);
+
+  % Entry at A=(0, 1.8), i = 45 deg, r = 24 deg -> tan r = 0.445 -> B=(0.80, 0)
+  \draw[dashed, line width=0.45pt] (0,-0.5) -- (0,2.7);
+  \draw[dashed, line width=0.45pt] (0.80,-0.75) -- (0.80,2.1);
+
+  % Incident ray: (-1.1, 2.9) -> (0, 1.8)
+  \draw[->, line width=1.0pt] (-1.1,2.9) -- (0,1.8);
+  % Extension of incident ray: (0, 1.8) -> (2.3, -0.5)
+  \draw[dashed, line width=0.7pt] (0,1.8) -- (2.3,-0.5);
+  % Refracted ray A->B
+  \draw[->, line width=1.0pt] (0,1.8) -- (0.80,0);
+  % Exit ray B -> (1.80, -1.00)
+  \draw[->, line width=1.0pt] (0.80,0) -- (1.80,-1.00);
+
+  % Lateral shift Delta below the plate between exit ray (1.40, -0.60) and extension (1.90, -0.10)
+  \draw[<->, line width=0.65pt] (1.40,-0.60) -- (1.90,-0.10) node[midway, below right, font=\scriptsize] {$\Delta$};
+
+  % Angles
+  \draw[line width=0.45pt] (0,2.28) arc[start angle=90, end angle=135, radius=0.48];
+  \node[font=\scriptsize] at (-0.24,2.44) {$i$};
+  \draw[line width=0.45pt] (0,1.18) arc[start angle=-90, end angle=-66, radius=0.62];
+  \node[font=\scriptsize] at (0.19,1.02) {$r$};
+  \draw[line width=0.45pt] (0.80,-0.45) arc[start angle=-90, end angle=-45, radius=0.45];
+  \node[font=\scriptsize] at (1.03,-0.58) {$i$};
+
+  % Thickness d
+  \draw[<->, line width=0.5pt] (-1.35,0) -- (-1.35,\d) node[midway, left, font=\scriptsize] {$d$};
+  \node[above right, font=\scriptsize] at (0.04,\d) {$\mathrm{A}$};
+  \node[below left, font=\scriptsize] at (0.80,0) {$\mathrm{B}$};
+  \node[right, font=\scriptsize] at (2.4,0.9) {$n$};
+\end{tikzpicture}
+\end{document}

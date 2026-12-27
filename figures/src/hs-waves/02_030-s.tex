@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\L{4.4}
+  \def\dl{0.42}
+  \def\h{0.46}
+  \def\A{0.35}
+
+  % Top: m=1
+  \begin{scope}[yshift=1.55cm]
+    \draw[line width=0.95pt] (0,\h) -- (\L,\h);
+    \draw[line width=0.95pt] (0,-\h) -- (\L,-\h);
+    \draw[dotted, line width=0.45pt] (-\dl,0) -- (\L+\dl,0);
+    \draw[dotted, line width=0.45pt] (-\dl,-\h-0.08) -- (-\dl,\h+0.08);
+    \draw[dotted, line width=0.45pt] (\L+\dl,-\h-0.08) -- (\L+\dl,\h+0.08);
+    \draw[line width=1.05pt] plot[domain=-\dl:\L+\dl, samples=110] (\x, {\A*cos(deg(pi*(\x+\dl)/(\L+2*\dl)))});
+    \draw[dashed, line width=0.65pt] plot[domain=-\dl:\L+\dl, samples=110] (\x, {-\A*cos(deg(pi*(\x+\dl)/(\L+2*\dl)))});
+    \fill (\L/2,0) circle (1.6pt);
+    \node[left, font=\footnotesize] at (-\dl-0.08,0) {$m=1$};
+    \node[right, font=\scriptsize] at (\L+\dl+0.08,0) {$f_1 = 250\,\mathrm{Hz}$};
+  \end{scope}
+
+  % Bottom: m=2
+  \begin{scope}[yshift=0cm]
+    \draw[line width=0.95pt] (0,\h) -- (\L,\h);
+    \draw[line width=0.95pt] (0,-\h) -- (\L,-\h);
+    \draw[dotted, line width=0.45pt] (-\dl,0) -- (\L+\dl,0);
+    \draw[dotted, line width=0.45pt] (-\dl,-\h-0.08) -- (-\dl,\h+0.08);
+    \draw[dotted, line width=0.45pt] (\L+\dl,-\h-0.08) -- (\L+\dl,\h+0.08);
+    \draw[line width=1.05pt] plot[domain=-\dl:\L+\dl, samples=110] (\x, {\A*cos(deg(2*pi*(\x+\dl)/(\L+2*\dl)))});
+    \draw[dashed, line width=0.65pt] plot[domain=-\dl:\L+\dl, samples=110] (\x, {-\A*cos(deg(2*pi*(\x+\dl)/(\L+2*\dl)))});
+    \fill ({0.25*(\L+2*\dl)-\dl},0) circle (1.6pt);
+    \fill ({0.75*(\L+2*\dl)-\dl},0) circle (1.6pt);
+    \node[left, font=\footnotesize] at (-\dl-0.08,0) {$m=2$};
+    \node[right, font=\scriptsize] at (\L+\dl+0.08,0) {$f_2 = 500\,\mathrm{Hz}$};
+  \end{scope}
+
+  % Dimension labels below
+  \draw[<->, line width=0.45pt] (-\dl,-0.72) -- (0,-0.72) node[midway, below, font=\scriptsize] {$\Delta L$};
+  \draw[<->, line width=0.45pt] (0,-0.72) -- (\L,-0.72) node[midway, below, font=\scriptsize] {$L = 0.65\,\mathrm{m}$};
+  \draw[<->, line width=0.45pt] (\L,-0.72) -- (\L+\dl,-0.72) node[midway, below, font=\scriptsize] {$\Delta L$};
+\end{tikzpicture}
+\end{document}

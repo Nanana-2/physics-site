@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Exact delta(i1) for A = 60 deg, n = sqrt(2):
+  % x = i1 / 25.0 (45 deg -> 1.80, 90 deg -> 3.60); y = delta / 25.0 (30 deg -> 1.20, 50 deg -> 2.00)
+  \draw[->, line width=0.45pt] (-0.25,0) -- (4.0,0) node[right, font=\footnotesize] {$i_1\,[^\circ]$};
+  \draw[->, line width=0.45pt] (0,-0.25) -- (0,2.55) node[above, font=\footnotesize] {$\delta\,[^\circ]$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  \draw[line width=1.15pt] plot[domain=21.6:88.5, samples=90]
+    ({\x/25.0}, {(\x + asin(1.41421*sin(60 - asin(sin(\x)/1.41421))) - 60)/25.0});
+
+  % Minimum (45 deg, 30 deg) -> (1.80, 1.20)
+  \draw[dotted, line width=0.45pt] (0,1.20) -- (1.80,1.20) -- (1.80,0);
+  \fill (1.80,1.20) circle (1.7pt);
+  \node[left, font=\scriptsize] at (0,1.20) {$30$};
+  \node[below, font=\scriptsize] at (1.80,-0.04) {$45$};
+  \node[below, font=\scriptsize] at (3.60,-0.04) {$90$};
+  \draw[dotted, line width=0.45pt] (3.60,0) -- (3.60,2.05);
+  \node[above, font=\scriptsize] at (1.80,1.30) {$(45^\circ, 30^\circ)$};
+\end{tikzpicture}
+\end{document}

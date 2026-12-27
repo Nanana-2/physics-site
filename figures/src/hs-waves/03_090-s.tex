@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Mach cone for vs = 2V at t = 3 tau:
+  % Let r0 = V*tau = 0.62 cm -> radii 3r0=1.86, 2r0=1.24, r0=0.62
+  % Centers: x = 0, 2r0=1.24, 4r0=2.48; current B at x = 6r0 = 3.72
+  \def\r{0.62}
+  \draw[dashed, line width=0.5pt] (-2.1,0) -- (4.35,0);
+
+  \draw[line width=0.8pt] (0,0) circle (3*\r);
+  \draw[line width=0.8pt] (2*\r,0) circle (2*\r);
+  \draw[line width=0.8pt] (4*\r,0) circle (1*\r);
+
+  \fill (0,0) circle (1.3pt);
+  \fill (2*\r,0) circle (1.3pt);
+  \fill (4*\r,0) circle (1.3pt);
+  \fill (6*\r,0) circle (2.0pt);
+  \node[right, font=\footnotesize] at (6*\r+0.06,0) {$\mathrm{B}$};
+
+  % Common tangent Mach cone at theta = 30 deg (tan 30 = 0.57735)
+  % From (6*\r, 0) backward to x = -1.75: dx = 3.72 + 1.75 = 5.47, dy = 5.47 * 0.57735 = 3.158
+  \draw[line width=1.1pt] (6*\r,0) -- (-1.65, {-( -1.65 - 6*\r )*0.57735});
+  \draw[line width=1.1pt] (6*\r,0) -- (-1.65, {( -1.65 - 6*\r )*0.57735});
+
+  % Normal radius to outer circle tangent point T: (3r*sin30, 3r*cos30) = (1.5r, 1.5*sqrt(3)r)
+  \draw[dotted, line width=0.5pt] (0,0) -- (1.5*\r, {1.5*1.73205*\r});
+  \fill (1.5*\r, {1.5*1.73205*\r}) circle (1.5pt);
+  \node[above left, font=\scriptsize] at (0.85*\r, {0.85*1.73205*\r}) {$3V\tau$};
+
+  % Angle theta = 30 deg arc at B
+  \draw[line width=0.45pt] (6*\r-0.75,0) arc[start angle=180, end angle=150, radius=0.75];
+  \node[font=\scriptsize] at (6*\r-1.02,0.22) {$\theta$};
+  \draw[dotted, line width=0.45pt] (0,0) -- (0,-2.30);
+  \draw[dotted, line width=0.45pt] (6*\r,0) -- (6*\r,-2.30);
+  \draw[<->, line width=0.45pt] (0,-2.22) -- (6*\r,-2.22);
+  \node[below, font=\scriptsize] at (3*\r,-2.28) {$6V\tau$};
+\end{tikzpicture}
+\end{document}

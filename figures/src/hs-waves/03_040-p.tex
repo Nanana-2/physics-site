@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Wind w along S -> O line, S moving right (vs), O moving right (vo)
+  \draw[line width=0.7pt] (-0.5,0) -- (5.0,0);
+  \fill (1.0,0) circle (2.2pt);
+  \node[below, font=\footnotesize] at (1.0,-0.08) {$\mathrm{S}$};
+  \draw[->, line width=1.0pt] (1.0,0.28) -- (2.2,0.28) node[midway, above, font=\scriptsize] {$v_{\mathrm{s}}$};
+
+  \fill (3.6,0) circle (2.2pt);
+  \node[below, font=\footnotesize] at (3.6,-0.08) {$\mathrm{O}$};
+  \draw[->, line width=1.0pt] (3.6,0.28) -- (4.5,0.28) node[midway, above, font=\scriptsize] {$v_{\mathrm{o}}$};
+
+  % Wind arrow above
+  \draw[->, dashed, line width=0.8pt] (1.5,0.95) -- (3.3,0.95) node[midway, above, font=\scriptsize] {$w$};
+\end{tikzpicture}
+\end{document}

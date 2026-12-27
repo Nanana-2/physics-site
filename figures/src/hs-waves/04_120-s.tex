@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % T(x) on [0, L] for y1=y2=1, L=2, n1=1, n2=2 -> plot scaled T(x)
+  % At x=0: sqrt(1)+2*sqrt(5)=5.472; at x=1 (L/2): sqrt(2)+2*sqrt(2)=4.243;
+  % min around x0=1.55: sqrt(1+2.40)+2*sqrt(1+0.20) = 1.844 + 2.191 = 4.035; at x=2: sqrt(5)+2=4.236
+  % Wait: let's pick n1=1, n2=2.2, y1=y2=0.8, L=2 -> clear asymmetry where T(L) < T(0)!
+  % Plot x_plot = 1.8 * x (L=2 -> 3.6 cm, L/2 -> 1.8 cm), y_plot = 0.65 * (T(x) - 2.5)
+  \def\sx{1.8}
+  \draw[->, line width=0.45pt] (-0.25,0) -- (4.15,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.45pt] (0,-0.25) -- (0,2.55) node[above, font=\footnotesize] {$T(x)$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Curve: sqrt(x^2 + 0.64) + 2.2 * sqrt((2-x)^2 + 0.64)
+  % At x=0: 0.8 + 2.2*sqrt(4.64) = 5.539 -> (5.539-2.2)*0.65 = 2.17
+  % At x=1 (L/2): 3.2*sqrt(1.64) = 4.098 -> (4.098-2.2)*0.65 = 1.23
+  % Min near x0 = 1.62: sqrt(2.624+0.64) + 2.2*sqrt(0.144+0.64) = 1.807 + 1.949 = 3.756 -> 1.01
+  % At x=2: sqrt(4.64) + 2.2*0.8 = 2.154 + 1.76 = 3.914 -> 1.11
+  \draw[line width=1.15pt] plot[domain=0:2.0, samples=80]
+    ({\x*\sx}, {0.65*(sqrt(\x*\x + 0.64) + 2.2*sqrt((2-\x)*(2-\x) + 0.64) - 2.2)});
+
+  % Guides at L/2 (x=1 -> 1.80), x0 (x=1.62 -> 2.916), L (x=2 -> 3.60)
+  \draw[dotted, line width=0.45pt] (1.80,0) -- (1.80,1.23);
+  \draw[dotted, line width=0.45pt] (2.92,0) -- (2.92,1.01);
+  \draw[dotted, line width=0.45pt] (3.60,0) -- (3.60,1.11);
+  \fill (2.92,1.01) circle (1.6pt);
+
+  \node[below, font=\scriptsize] at (1.80,-0.04) {$\dfrac{L}{2}$};
+  \node[below, font=\scriptsize] at (2.92,-0.04) {$x_0$};
+  \node[below, font=\scriptsize] at (3.60,-0.04) {$L$};
+  \node[above, font=\scriptsize] at (2.92,1.10) {$T_{\min}$};
+\end{tikzpicture}
+\end{document}

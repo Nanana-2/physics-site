@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Stationary speaker S and observer O at left, large reflector W moving left at u
+  \draw[line width=0.7pt] (-0.5,0) -- (5.2,0);
+
+  % Speaker S at x=0.5, Observer O beside it at x=1.15
+  \draw[line width=0.95pt] (0.2,0.15) rectangle (0.5,0.55);
+  \draw[line width=0.95pt] (0.5,0.55) -- (0.72,0.70) -- (0.72,0.00) -- (0.5,0.15);
+  \node[above, font=\footnotesize] at (0.45,0.72) {$\mathrm{S}$};
+
+  \fill (1.15,0) circle (2.0pt);
+  \node[below, font=\footnotesize] at (1.15,-0.06) {$\mathrm{O}$};
+
+  % Sound arcs going right
+  \draw[line width=0.6pt] (1.6,0.16) arc[start angle=-25, end angle=25, radius=0.55];
+  \draw[line width=0.6pt] (1.85,0.10) arc[start angle=-25, end angle=25, radius=0.70];
+
+  % Moving reflector W at x = 4.2 moving left at u
+  \fill[gray!25] (4.2,-0.15) rectangle (4.42,1.15);
+  \draw[line width=1.0pt] (4.2,-0.15) -- (4.2,1.15);
+  \draw[line width=0.9pt] (4.2,-0.15) rectangle (4.42,1.15);
+  \node[above, font=\footnotesize] at (4.3,1.18) {$\mathrm{W}$};
+  \draw[->, line width=1.0pt] (4.15,0.62) -- (3.15,0.62) node[midway, above, font=\scriptsize] {$u$};
+\end{tikzpicture}
+\end{document}

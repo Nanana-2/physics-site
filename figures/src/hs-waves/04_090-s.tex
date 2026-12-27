@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Scale: 15 cm = 1.0 cm -> Object at x=-2.0 (h=0.35), L1 at x=0 (f1=4/3), L2 at x=3.0 (f2=-2.0)
+  % Q1 at (4.0, -0.70), Q2 at (5.0, -1.40)
+  \draw[line width=0.5pt] (-2.4,0) -- (5.5,0);
+
+  % L1 (convex) at x=0
+  \draw[line width=1.0pt] (0,-1.05) to[bend left=18] (0,1.05) to[bend left=18] (0,-1.05);
+  \node[above, font=\scriptsize] at (0,1.08) {$\mathrm{L}_1$};
+
+  % L2 (concave) at x=3.0
+  \draw[line width=1.0pt] (2.78,1.05) -- (3.22,1.05) to[bend right=10] (3.22,-1.05) -- (2.78,-1.05) to[bend right=10] (2.78,1.05);
+  \node[above, font=\scriptsize] at (3.0,1.08) {$\mathrm{L}_2$};
+
+  % Object PQ at x=-2.0, h=0.35
+  \draw[->, line width=1.2pt] (-2.0,0) -- (-2.0,0.35);
+  \node[below, font=\scriptsize] at (-2.0,0) {$\mathrm{P}$};
+  \node[above, font=\scriptsize] at (-2.0,0.35) {$\mathrm{Q}$};
+
+  % Intermediate virtual object P1Q1 at x=4.0, h1=-0.70 (dashed)
+  \draw[->, dashed, line width=1.0pt] (4.0,0) -- (4.0,-0.70);
+  \node[above, font=\scriptsize] at (4.0,0) {$\mathrm{P}_1$};
+  \node[above right, font=\scriptsize] at (4.02,-0.68) {$\mathrm{Q}_1$};
+
+  % Final real image P2Q2 at x=5.0, h2=-1.40
+  \draw[->, line width=1.2pt] (5.0,0) -- (5.0,-1.40);
+  \node[above, font=\scriptsize] at (5.0,0) {$\mathrm{P}_2$};
+  \node[below, font=\scriptsize] at (5.0,-1.40) {$\mathrm{Q}_2$};
+
+  % Ray 1: parallel into L1 -> through (3.0, -0.4375) -> Q2 (5.0, -1.40)
+  \draw[->, line width=0.8pt] (-2.0,0.35) -- (0,0.35) -- (3.0,-0.4375) -- (5.0,-1.40);
+  \draw[dashed, line width=0.55pt] (3.0,-0.4375) -- (4.0,-0.70);
+
+  % Ray 2: through L1 center (0,0) -> (3.0, -0.525) -> Q2 (5.0, -1.40)
+  \draw[->, line width=0.8pt] (-2.0,0.35) -- (3.0,-0.525) -- (5.0,-1.40);
+  \draw[dashed, line width=0.55pt] (3.0,-0.525) -- (4.0,-0.70);
+
+  % Auxiliary ray through L2 center (3.0, 0) -> Q1(4.0, -0.70) -> Q2(5.0, -1.40)
+  \draw[dashed, line width=0.55pt] (3.0,0) -- (5.0,-1.40);
+\end{tikzpicture}
+\end{document}

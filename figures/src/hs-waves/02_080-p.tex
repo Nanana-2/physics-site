@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Two joined strings: String 1 [0..3.0] (thin, l1=0.60, rho1), String 2 [3.0..5.25] (thick, l2=0.45, rho2=4*rho1)
+  \def\xp{3.0}
+  \def\xb{5.25}
+  % Fixed walls at A and B
+  \draw[line width=1.1pt] (0,-0.45) -- (0,0.45);
+  \draw[line width=1.1pt] (\xb,-0.45) -- (\xb,0.45);
+  \node[above, font=\footnotesize] at (0,0.45) {$\mathrm{A}$};
+  \node[above, font=\footnotesize] at (\xb,0.45) {$\mathrm{B}$};
+
+  % String 1 (thin) and String 2 (thick)
+  \draw[line width=0.8pt] (0,0) -- (\xp,0);
+  \draw[line width=2.0pt] (\xp,0) -- (\xb,0);
+  \fill (\xp,0) circle (2.0pt);
+  \node[above, font=\footnotesize] at (\xp,0.12) {$\mathrm{P}$};
+
+  \node[above, font=\scriptsize] at (\xp/2,0.12) {$\rho_1$};
+  \node[above, font=\scriptsize] at ({(\xp+\xb)/2},0.12) {$\rho_2 = 4\rho_1$};
+
+  \draw[<->, line width=0.45pt] (0,-0.42) -- (\xp,-0.42) node[midway, below, font=\scriptsize] {$l_1 = 0.60\,\mathrm{m}$};
+  \draw[<->, line width=0.45pt] (\xp,-0.42) -- (\xb,-0.42) node[midway, below, font=\scriptsize] {$l_2 = 0.45\,\mathrm{m}$};
+\end{tikzpicture}
+\end{document}

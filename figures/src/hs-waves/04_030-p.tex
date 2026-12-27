@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Optical fiber cross-section: cladding (|y| in [0.70, 1.25]), core (|y| <= 0.70)
+  \fill[gray!28] (0,0.70) rectangle (4.6,1.25);
+  \fill[gray!28] (0,-1.25) rectangle (4.6,-0.70);
+  \fill[gray!12] (0,-0.70) rectangle (4.6,0.70);
+
+  \draw[line width=0.8pt] (0,1.25) -- (4.6,1.25);
+  \draw[line width=0.8pt] (0,-1.25) -- (4.6,-1.25);
+  \draw[line width=0.8pt] (0,0.70) -- (4.6,0.70);
+  \draw[line width=0.8pt] (0,-0.70) -- (4.6,-0.70);
+  \draw[line width=0.8pt] (0,-1.25) -- (0,1.25);
+
+  % Center axis
+  \draw[dashed, line width=0.45pt] (-1.6,0) -- (4.6,0);
+
+  % Ray entering at (0,0) at theta0 = 36 deg -> refracts at r = 21 deg -> hits top core at y=0.70, x = 0.70/tan21 = 1.82
+  \draw[->, line width=1.0pt] (-1.35,-0.98) -- (0,0);
+  \draw[->, line width=1.0pt] (0,0) -- (1.82,0.70);
+  \draw[->, line width=1.0pt] (1.82,0.70) -- (4.40,-0.29);
+
+  % Normal at core-cladding bounce (1.82, 0.70)
+  \draw[dashed, line width=0.45pt] (1.82,0.05) -- (1.82,1.15);
+
+  % Angle labels
+  \draw[line width=0.45pt] (-0.58,0) arc[start angle=180, end angle=216, radius=0.58];
+  \node[font=\scriptsize] at (-0.82,-0.26) {$\theta_0$};
+  \draw[line width=0.45pt] (0.65,0) arc[start angle=0, end angle=21, radius=0.65];
+  \node[font=\scriptsize] at (0.86,0.16) {$r$};
+  \draw[line width=0.45pt] (1.82,0.25) arc[start angle=-90, end angle=-159, radius=0.45];
+  \node[font=\scriptsize] at (1.42,0.34) {$\phi$};
+
+  \node[font=\scriptsize] at (3.75,0.97) {$n_2$};
+  \node[font=\scriptsize] at (3.75,0.32) {$n_1$};
+\end{tikzpicture}
+\end{document}

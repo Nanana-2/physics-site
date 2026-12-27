@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Sine wave propagating +x from x=0
+  \draw[->, line width=0.4pt] (-0.2,0) -- (4.7,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.25) -- (0,1.35) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Wave at t: lambda=3.0 cm
+  \draw[line width=1.0pt] plot[domain=0:4.2, samples=90] (\x, {0.85*sin(deg(2*pi*(0.25 - \x/3.0)))});
+
+  \draw[dashed, line width=0.35pt] (0,0.85) -- (3.0,0.85);
+  \node[left, font=\scriptsize] at (0,0.85) {$A$};
+  \node[left, font=\scriptsize] at (0,-0.85) {$-A$};
+
+  % Wavelength arrow
+  \draw[<->, line width=0.55pt] (0,1.08) -- (3.0,1.08) node[midway, above, font=\footnotesize] {$\lambda$};
+  \draw[dashed, line width=0.35pt] (3.0,0.85) -- (3.0,1.08);
+
+  % Speed arrow
+  \draw[->, line width=0.8pt] (3.3,1.08) -- (4.2,1.08) node[midway, above, font=\footnotesize] {$v$};
+\end{tikzpicture}
+\end{document}

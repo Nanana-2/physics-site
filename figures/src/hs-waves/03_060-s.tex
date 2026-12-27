@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Oblique Doppler f(t) curve: parametric in u = vs*te/d for beta = 0.35
+  % t_scaled = (u/0.35 + sqrt(u*u + 1)) -> at u=0, t_scaled = 1 (representing d/V)
+  % Let x_plot = 0.55 * t_scaled + 1.45 so t=d/V is at x = 2.0 cm (and t=0 is at x = 1.45 cm)
+  \def\ox{1.25} % t = 0 axis at x = 0? Let axis be at t = 0, and mark t1 = d/V at x = 1.15
+  \draw[->, line width=0.4pt] (-1.8,0) -- (3.6,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.75) node[above, font=\footnotesize] {$f$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Asymptotes f_max (y=2.25), f0 (y=1.45), f_min (y=1.08)
+  \def\fmax{2.25}
+  \def\fzero{1.45}
+  \def\fmin{1.08}
+  \draw[dashed, line width=0.5pt] (-1.65,\fmax) -- (3.35,\fmax);
+  \draw[dashed, line width=0.5pt] (-1.65,\fmin) -- (3.35,\fmin);
+  \draw[dotted, line width=0.45pt] (0,\fzero) -- (1.15,\fzero) -- (1.15,0);
+
+  % Exact parametric curve mapped to match asymptotes cleanly:
+  % ratio = 1/(1 + 0.35*u/sqrt(u*u+1)) ranges [0.7407, 1.5385]; 1.0 -> 1.45; map y = 1.08 + (ratio - 0.7407)/(1.5385 - 0.7407) * (2.25 - 1.08)
+  % x = 0.58 * (u/0.35 + sqrt(u*u + 1)) + 0.57 -> u=0 gives x = 0.58 + 0.57 = 1.15!
+  \draw[line width=1.15pt] plot[domain=-1.35:1.15, samples=80] ({0.58*(\x/0.35 + sqrt(\x*\x + 1)) + 0.57}, {1.08 + (1/(1 + 0.35*\x/sqrt(\x*\x+1)) - 0.74074)/0.79772 * 1.17});
+
+  \fill (1.15,\fzero) circle (1.6pt);
+  \node[above left, font=\scriptsize] at (0,\fmax) {$f_{\max}$};
+  \node[left, font=\scriptsize] at (0,\fzero) {$f_0$};
+  \node[below left, font=\scriptsize] at (0,\fmin) {$f_{\min}$};
+  \node[below, font=\scriptsize] at (1.15,-0.04) {$d/V$};
+\end{tikzpicture}
+\end{document}

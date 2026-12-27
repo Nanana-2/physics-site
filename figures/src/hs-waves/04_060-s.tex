@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Convex lens virtual image: f = 1.6, a = 0.8 (f/2) -> b = -1.6 (at F), h = 0.50 -> h' = 1.00
+  \draw[line width=0.5pt] (-2.6,0) -- (2.7,0);
+  \draw[line width=1.0pt] (0,-1.35) to[bend left=16] (0,1.35) to[bend left=16] (0,-1.35);
+  \node[below right, font=\scriptsize] at (0.16,-0.04) {$\mathrm{O}$};
+  \fill (-1.6,0) circle (1.5pt) node[below, font=\scriptsize] {$\mathrm{F},\,\mathrm{P}'$};
+  \fill (1.6,0) circle (1.5pt) node[below, font=\scriptsize] {$\mathrm{F}'$};
+
+  % Object PQ at x = -0.8, h = 0.50
+  \draw[->, line width=1.15pt] (-0.8,0) -- (-0.8,0.50);
+  \node[below, font=\scriptsize] at (-0.8,0) {$\mathrm{P}$};
+  \node[left, font=\scriptsize] at (-0.83,0.46) {$\mathrm{Q}$};
+
+  % Virtual image P'Q' at x = -1.6, h' = 1.00
+  \draw[->, dashed, line width=1.15pt] (-1.6,0) -- (-1.6,1.00);
+  \node[above, font=\scriptsize] at (-1.6,1.02) {$\mathrm{Q}'$};
+
+  % Ray 1: parallel (-0.8,0.50) -> (0,0.50) -> through F'(1.6,0) -> (2.4, -0.25)
+  \draw[->, line width=0.8pt] (-0.8,0.50) -- (0,0.50) -- (2.4,-0.25);
+  \draw[dashed, line width=0.6pt] (-1.6,1.00) -- (0,0.50);
+
+  % Ray 2: through O (-0.8,0.50) -> (0,0) -> (2.1,-1.31)
+  \draw[->, line width=0.8pt] (-0.8,0.50) -- (2.0,-1.25);
+  \draw[dashed, line width=0.6pt] (-1.6,1.00) -- (-0.8,0.50);
+
+  % Ray 3: from F(-1.6,0) through Q(-0.8,0.50) -> hits lens at (0,1.00) -> parallel (2.4,1.00)
+  \draw[->, line width=0.8pt] (-0.8,0.50) -- (0,1.00) -- (2.4,1.00);
+  \draw[dashed, line width=0.6pt] (-1.6,0) -- (-0.8,0.50);
+  \draw[dashed, line width=0.6pt] (-1.6,1.00) -- (0,1.00);
+\end{tikzpicture}
+\end{document}

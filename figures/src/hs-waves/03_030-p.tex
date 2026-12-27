@@ -1,0 +1,16 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Source S moving right at vs = 20 m/s, Observer O moving left at vo = 10 m/s
+  \draw[line width=0.7pt] (-0.5,0) -- (5.0,0);
+  \fill (1.0,0) circle (2.2pt);
+  \node[below, font=\footnotesize] at (1.0,-0.08) {$\mathrm{S}$};
+  \draw[->, line width=1.0pt] (1.0,0.28) -- (2.1,0.28) node[midway, above, font=\scriptsize] {$v_{\mathrm{s}} = 20\,\mathrm{m/s}$};
+
+  \fill (3.9,0) circle (2.2pt);
+  \node[below, font=\footnotesize] at (3.9,-0.08) {$\mathrm{O}$};
+  \draw[->, line width=1.0pt] (3.9,0.28) -- (2.95,0.28) node[midway, above, font=\scriptsize] {$v_{\mathrm{o}} = 10\,\mathrm{m/s}$};
+\end{tikzpicture}
+\end{document}

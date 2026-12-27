@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Plot f(t)/f0 = 1/sqrt(1 + 2u) (solid) vs 1/(1 + u) (dashed) where u = gt/V in [0, 2.2]
+  % At u = 1.5 (t1 = 3V/(2g)), solid = 0.5, dashed = 0.4
+  \def\sx{2.0} % u = 2.2 -> 4.4 cm
+  \def\sy{2.6} % ratio = 1.0 -> 2.6 cm
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.35*\sx,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,1.20*\sy) node[above, font=\footnotesize] {$\dfrac{f(t)}{f_0}$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Curves
+  \draw[line width=1.15pt] plot[domain=0:2.2, samples=80] (\x*\sx, {\sy/sqrt(1 + 2*\x)});
+  \draw[dashed, line width=1.0pt] plot[domain=0:2.2, samples=80] (\x*\sx, {\sy/(1 + \x)});
+
+  % Guides at u = 1.5 -> y = 0.5
+  \draw[dotted, line width=0.45pt] (0,0.5*\sy) -- (1.5*\sx,0.5*\sy) -- (1.5*\sx,0);
+  \fill (0,1*\sy) circle (1.5pt);
+  \fill (1.5*\sx,0.5*\sy) circle (1.6pt);
+
+  \node[left, font=\scriptsize] at (0,1*\sy) {$1$};
+  \node[left, font=\scriptsize] at (0,0.5*\sy) {$\dfrac{1}{2}$};
+  \node[below, font=\scriptsize] at (1.5*\sx,-0.04) {$\dfrac{3V}{2g}$};
+
+  % Curve annotations cleanly separated above/right without touching t-axis
+  \node[above right, font=\scriptsize] at (1.85*\sx, {0.46*\sy+0.04}) {$\dfrac{1}{\sqrt{1+2gt/V}}$};
+  \node[right, font=\scriptsize] at (2.22*\sx, {0.312*\sy}) {$\dfrac{1}{1+gt/V}$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.markings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Circular orbit radius r = 1.35 cm centered at O_c(0, 0), points A(r,0), B(0,r), C(-r,0), D(0,-r)
+  \def\r{1.35}
+  \draw[->, line width=0.4pt] (-1.85,0) -- (3.85,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.85) -- (0,1.95) node[above, font=\footnotesize] {$y$};
+
+  % Circle with counterclockwise arrow near 45 deg
+  \draw[line width=1.0pt, decoration={markings, mark=at position 0.13 with {\arrow{Stealth}}, mark=at position 0.63 with {\arrow{Stealth}}}, postaction={decorate}] (0,0) circle (\r);
+
+  % Cardinal points A, B, C, D
+  \fill (\r,0) circle (1.7pt);
+  \fill (0,\r) circle (1.7pt);
+  \fill (-\r,0) circle (1.7pt);
+  \fill (0,-\r) circle (1.7pt);
+
+  \node[above right=-1pt, font=\footnotesize] at (\r,0) {$\mathrm{A}$};
+  \node[above right=-1pt, font=\footnotesize] at (0,\r) {$\mathrm{B}$};
+  \node[above left=-1pt, font=\footnotesize] at (-\r,0) {$\mathrm{C}$};
+  \node[below right=-1pt, font=\footnotesize] at (0,-\r) {$\mathrm{D}$};
+
+  % Velocity arrow at D (rightward)
+  \draw[->, line width=0.95pt] (0,-\r) -- (0.75,-\r) node[right, font=\scriptsize] {$v_{\mathrm{s}}$};
+
+  % Distant observer O on +x axis
+  \fill (3.25,0) circle (2.0pt);
+  \node[below, font=\footnotesize] at (3.25,-0.06) {$\mathrm{O}$};
+  \node[above, font=\scriptsize] at (2.45,0.06) {$L \gg r$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Kundt's tube solution: rod fundamental standing wave (C node, ends antinodes) + air standing wave (nodes at heaps & piston)
+  \def\A{0.34}
+  % Metal rod [0..2.2] with clamp at x=1.1
+  \draw[dotted, line width=0.45pt] (0,0) -- (5.8,0);
+  \draw[line width=1.1pt] (1.1,-0.42) -- (1.1,0.42);
+  \node[below, font=\footnotesize] at (1.1,-0.44) {$\mathrm{C}$};
+  % Rod standing wave: node at 1.1, antinodes at 0 and 2.2
+  \draw[line width=1.05pt] plot[domain=0:2.2, samples=70] (\x, {-\A*cos(deg(pi*\x/2.2))});
+  \draw[dashed, line width=0.65pt] plot[domain=0:2.2, samples=70] (\x, {\A*cos(deg(pi*\x/2.2))});
+  \fill (1.1,0) circle (1.6pt);
+  \draw[<->, line width=0.45pt] (0,0.52) -- (2.2,0.52) node[midway, above, font=\scriptsize] {$l = \dfrac{\lambda_{\mathrm{rod}}}{2}$};
+
+  % Glass tube [2.0..6.0], y in [-0.46, 0.46], piston at x = 5.8
+  \draw[line width=0.9pt] (2.0,0.46) -- (6.0,0.46);
+  \draw[line width=0.9pt] (2.0,-0.46) -- (6.0,-0.46);
+  \draw[line width=1.1pt] (5.8,-0.46) -- (5.8,0.46);
+
+  % Air standing wave from x=2.2 to x=5.8 (length = 3.6, 4 half-waves of 0.90 cm -> nodes at 2.2, 3.1, 4.0, 4.9, 5.8; or disk near antinode x=2.2 + heaps at 2.65, 3.55, 4.45, 5.35? Wait: piston x=5.8 is a node! With d=0.90, nodes are 5.8, 4.9, 4.0, 3.1, 2.2 -> if disk is near node it has zero stroke; better: 3.5 half-waves or 4.5 half-waves so disk at x=2.2 is near antinode? Wait: standard Kundt's tube adjusts piston so air resonates, i.e., disk is near a node/antinode depending on impedance, wait in HS textbooks disk at x=2.2 is drawn near antinode or node — actually with d=0.80, piston at 5.8 is node: nodes at 5.8, 5.0, 4.2, 3.4, 2.6, antinode at 2.2!)
+  % Check: 5.8 - 2.2 = 3.6 = 4.5 * 0.80 -> sin(9*pi*(5.8 - x)/(2*3.6)) = sin(5*pi/4...) wait 4.5 * (lambda/2) = 9*(lambda/4)! So at x=2.2, sin(9*pi/2) = +1 (ANTINODE at disk!) and at x=5.8, sin(0)=0 (NODE at piston!)
+  \draw[line width=1.05pt] plot[domain=2.2:5.8, samples=120] (\x, {\A*sin(deg(9*pi*(5.8-\x)/(2*3.6)))});
+  \draw[dashed, line width=0.65pt] plot[domain=2.2:5.8, samples=120] (\x, {-\A*sin(deg(9*pi*(5.8-\x)/(2*3.6)))});
+
+  % Nodes & cork heaps at x = 2.6, 3.4, 4.2, 5.0 (and node at piston 5.8)
+  \fill (5.8,0) circle (1.6pt);
+  \foreach \xh in {2.6, 3.4, 4.2, 5.0} {
+    \fill (\xh,0) circle (1.6pt);
+    \fill[gray!65] (\xh-0.14,-0.45) .. controls (\xh-0.05,-0.28) and (\xh+0.05,-0.28) .. (\xh+0.14,-0.45) -- cycle;
+  }
+
+  % Spacing d = lambda_air / 2
+  \draw[dotted, line width=0.45pt] (3.4,-0.46) -- (3.4,-0.78);
+  \draw[dotted, line width=0.45pt] (4.2,-0.46) -- (4.2,-0.78);
+  \draw[<->, line width=0.45pt] (3.4,-0.72) -- (4.2,-0.72) node[midway, below, font=\scriptsize] {$d = \dfrac{\lambda_{\mathrm{air}}}{2}$};
+\end{tikzpicture}
+\end{document}

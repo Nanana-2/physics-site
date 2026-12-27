@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Plot f_O/f0 = 1 + u (dashed) vs f_S/f0 = 1/(1 - u) (solid) on u = v/V in [0, 0.5]
+  \def\sx{7.2} % u = 0.5 -> 3.6 cm
+  \def\sy{1.35} % ratio = 2.0 -> 2.70 cm
+  \draw[->, line width=0.4pt] (-0.25,0) -- (0.58*\sx,0) node[right, font=\footnotesize] {$v$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.30*\sy) node[above, font=\footnotesize] {$\dfrac{f}{f_0}$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Curves
+  \draw[line width=1.15pt] plot[domain=0:0.5, samples=80] (\x*\sx, {\sy/(1 - \x)});
+  \draw[dashed, line width=1.0pt] (0,1*\sy) -- (0.5*\sx,1.5*\sy);
+
+  % Guides & dots
+  \draw[dotted, line width=0.45pt] (0,2.0*\sy) -- (0.5*\sx,2.0*\sy) -- (0.5*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,1.5*\sy) -- (0.5*\sx,1.5*\sy);
+  \fill (0,1*\sy) circle (1.6pt);
+  \fill (0.5*\sx,2.0*\sy) circle (1.6pt);
+  \fill (0.5*\sx,1.5*\sy) circle (1.6pt);
+
+  \node[left, font=\scriptsize] at (0,1.0*\sy) {$1.0$};
+  \node[left, font=\scriptsize] at (0,1.5*\sy) {$1.5$};
+  \node[left, font=\scriptsize] at (0,2.0*\sy) {$2.0$};
+  \node[below, font=\scriptsize] at (0.5*\sx,-0.04) {$0.5V$};
+  \node[right, font=\scriptsize] at (0.5*\sx+0.05,2.0*\sy) {$f_{\mathrm{S}}/f_0$};
+  \node[right, font=\scriptsize] at (0.5*\sx+0.05,1.5*\sy) {$f_{\mathrm{O}}/f_0$};
+\end{tikzpicture}
+\end{document}

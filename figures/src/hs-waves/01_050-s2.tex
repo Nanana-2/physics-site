@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % At t = 3.0 s: Pulse 2 on [1.0, 3.0] trough -1 at 2.0; Pulse 1 on [3.0, 5.0] peak +1 at 4.0
+  % Passed through each other unchanged
+  \def\sx{0.82}
+  \def\sy{0.90}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (6.35*\sx,0) node[right, font=\footnotesize] {$x\,[\mathrm{m}]$};
+  \draw[->, line width=0.4pt] (0,-1.35) -- (0,1.4) node[above, font=\footnotesize] {$y\,[\mathrm{m}]$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Solid resultant wave across 0 <= x <= 6.0
+  \draw[line width=1.15pt] (0,0) -- (1.0*\sx,0) -- (2.0*\sx,-1*\sy) -- (3.0*\sx,0) -- (4.0*\sx,1*\sy) -- (5.0*\sx,0) -- (6.0*\sx,0);
+
+  % Velocity arrows showing wave propagation direction
+  \draw[->, line width=0.55pt] (2.2*\sx,-1.08*\sy) -- (1.6*\sx,-1.08*\sy);
+  \draw[->, line width=0.55pt] (3.8*\sx,1.08*\sy) -- (4.4*\sx,1.08*\sy);
+
+  % Guides & key points
+  \draw[dotted, line width=0.45pt] (0,-1*\sy) -- (2.0*\sx,-1*\sy) -- (2.0*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,1*\sy) -- (4.0*\sx,1*\sy) -- (4.0*\sx,0);
+  \fill (1.0*\sx,0) circle (1.5pt);
+  \fill (2.0*\sx,-1*\sy) circle (1.7pt);
+  \fill (3.0*\sx,0) circle (1.5pt);
+  \fill (4.0*\sx,1*\sy) circle (1.7pt);
+  \fill (5.0*\sx,0) circle (1.5pt);
+
+  % Ticks
+  \foreach \xm in {1,2,3,4,5,6} {
+    \draw[line width=0.4pt] (\xm*\sx,0.05) -- (\xm*\sx,-0.05);
+  }
+  \node[below, font=\scriptsize] at (1.0*\sx,-0.04) {$1.0$};
+  \node[above, font=\scriptsize] at (2.0*\sx,0.04) {$2.0$};
+  \node[below, font=\scriptsize] at (3.0*\sx,-0.04) {$3.0$};
+  \node[below, font=\scriptsize] at (4.0*\sx,-0.04) {$4.0$};
+  \node[below, font=\scriptsize] at (5.0*\sx,-0.04) {$5.0$};
+  \node[below, font=\scriptsize] at (6.0*\sx,-0.04) {$6.0$};
+  \node[left, font=\scriptsize] at (0,1*\sy) {$1.0$};
+  \node[left, font=\scriptsize] at (0,-1*\sy) {$-1.0$};
+\end{tikzpicture}
+\end{document}

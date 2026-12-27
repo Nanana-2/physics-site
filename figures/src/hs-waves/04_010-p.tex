@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vacuum (x < 0) to glass plate of refractive index n, thickness d (0 <= x <= 2.2)
+  \fill[gray!20] (0,-1.05) rectangle (2.2,1.05);
+  \draw[line width=0.9pt] (0,-1.05) -- (0,1.05);
+  \draw[line width=0.9pt] (2.2,-1.05) -- (2.2,1.05);
+  \draw[->, line width=0.6pt] (-2.1,0) -- (3.8,0);
+
+  % Incident wavefronts spacing lambda_0 = 0.60
+  \foreach \x in {-1.8,-1.2,-0.6} {
+    \draw[line width=0.85pt] (\x,-0.65) -- (\x,0.65);
+  }
+  \draw[<->, line width=0.5pt] (-1.8,0.82) -- (-1.2,0.82) node[midway, above, font=\scriptsize] {$\lambda_0$};
+
+  % Glass wavefronts spacing lambda = lambda_0/n = 0.40
+  \foreach \x in {0.4,0.8,1.2,1.6,2.0} {
+    \draw[line width=0.85pt] (\x,-0.65) -- (\x,0.65);
+  }
+  \draw[<->, line width=0.5pt] (0.4,0.82) -- (0.8,0.82) node[midway, above, font=\scriptsize] {$\lambda$};
+
+  % Transmitted wavefronts spacing lambda_0 = 0.60
+  \foreach \x in {2.6,3.2} {
+    \draw[line width=0.85pt] (\x,-0.65) -- (\x,0.65);
+  }
+
+  % Thickness d and labels
+  \draw[<->, line width=0.5pt] (0,-1.28) -- (2.2,-1.28) node[midway, below, font=\scriptsize] {$d$};
+  \node[above, font=\scriptsize] at (-1.1,1.15) {$c$};
+  \node[above, font=\scriptsize] at (1.1,1.15) {$n,\ v = c/n$};
+\end{tikzpicture}
+\end{document}

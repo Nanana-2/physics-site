@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\L{4.4}
+  \def\dl{0.42}
+  \def\h{0.46}
+  \def\A{0.35}
+
+  % Top: m=1
+  \begin{scope}[yshift=1.55cm]
+    \draw[line width=0.95pt] (0,\h) -- (\L,\h) -- (\L,-\h) -- (0,-\h);
+    \draw[dotted, line width=0.45pt] (-\dl,0) -- (\L,0);
+    \draw[dotted, line width=0.45pt] (-\dl,-\h-0.08) -- (-\dl,\h+0.08);
+    \draw[line width=1.05pt] plot[domain=-\dl:\L, samples=110] (\x, {\A*sin(deg(pi*(\L-\x)/(2*(\L+\dl))))});
+    \draw[dashed, line width=0.65pt] plot[domain=-\dl:\L, samples=110] (\x, {-\A*sin(deg(pi*(\L-\x)/(2*(\L+\dl))))});
+    \fill (\L,0) circle (1.6pt);
+    \node[left, font=\footnotesize] at (-\dl-0.08,0) {$m=1$};
+    \node[right, font=\scriptsize] at (\L+0.12,0) {$\lambda_1 = 4(L+\Delta L)$};
+  \end{scope}
+
+  % Bottom: m=3
+  \begin{scope}[yshift=0cm]
+    \draw[line width=0.95pt] (0,\h) -- (\L,\h) -- (\L,-\h) -- (0,-\h);
+    \draw[dotted, line width=0.45pt] (-\dl,0) -- (\L,0);
+    \draw[dotted, line width=0.45pt] (-\dl,-\h-0.08) -- (-\dl,\h+0.08);
+    \draw[line width=1.05pt] plot[domain=-\dl:\L, samples=120] (\x, {\A*sin(deg(3*pi*(\L-\x)/(2*(\L+\dl))))});
+    \draw[dashed, line width=0.65pt] plot[domain=-\dl:\L, samples=120] (\x, {-\A*sin(deg(3*pi*(\L-\x)/(2*(\L+\dl))))});
+    \fill (\L,0) circle (1.6pt);
+    \fill ({\L - 2*(\L+\dl)/3},0) circle (1.6pt);
+    \node[left, font=\footnotesize] at (-\dl-0.08,0) {$m=3$};
+    \node[right, font=\scriptsize] at (\L+0.12,0) {$\lambda_3 = \dfrac{4}{3}(L+\Delta L)$};
+  \end{scope}
+
+  \draw[<->, line width=0.45pt] (-\dl,-0.72) -- (0,-0.72) node[midway, below, font=\scriptsize] {$\Delta L$};
+  \draw[<->, line width=0.45pt] (0,-0.72) -- (\L,-0.72) node[midway, below, font=\scriptsize] {$L$};
+\end{tikzpicture}
+\end{document}

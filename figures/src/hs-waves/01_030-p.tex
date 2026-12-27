@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Longitudinal wave transverse representation: wavelength = 3.2 cm (0 to 4.0 cm)
+  \draw[->, line width=0.4pt] (-0.2,0) -- (4.7,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.25) -- (0,1.35) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Wave y = 0.85 sin(2*pi*x/3.2)
+  \draw[line width=1.0pt] plot[domain=0:4.0, samples=90] (\x, {0.85*sin(deg(2*pi*\x/3.2))});
+
+  % Guides & ticks at lambda/4=0.8, lambda/2=1.6, 3lambda/4=2.4, lambda=3.2
+  \draw[dashed, line width=0.35pt] (0.8,0) -- (0.8,0.85);
+  \draw[dashed, line width=0.35pt] (2.4,0) -- (2.4,-0.85);
+  \node[below, font=\scriptsize] at (0.8,0) {$\frac{\lambda}{4}$};
+  \node[below left=-2pt, font=\scriptsize] at (1.6,0) {$\frac{\lambda}{2}$};
+  \node[above, font=\scriptsize] at (2.4,0.03) {$\frac{3\lambda}{4}$};
+  \node[below right=-2pt, font=\scriptsize] at (3.2,0) {$\lambda$};
+
+  % Speed arrow
+  \draw[->, line width=0.8pt] (3.4,1.08) -- (4.3,1.08) node[midway, above, font=\footnotesize] {$v$};
+\end{tikzpicture}
+\end{document}

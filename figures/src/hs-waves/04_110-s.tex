@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Concave mirror virtual image at a = f/2: C = (-3.2, 0), F = (-1.6, 0), O = (0, 0)
+  % Paraxial representation on gentle mirror curve (arc of radius 6 centered at -6, or schematic arc passing O with tangent vertical)
+  \draw[line width=0.5pt] (-3.6,0) -- (2.5,0);
+  \draw[line width=1.1pt] (-4.5,0) ++(-16:4.5) arc[start angle=-16, end angle=16, radius=4.5];
+  \foreach \ang in {-14,-10,-6,-2,2,6,10,14} {
+    \draw[line width=0.45pt] (-4.5,0) ++(\ang:4.5) -- ++(\ang+20:0.13);
+  }
+
+  \fill (-3.2,0) circle (1.5pt) node[below, font=\scriptsize] {$\mathrm{C}$};
+  \fill (-1.6,0) circle (1.5pt) node[below, font=\scriptsize] {$\mathrm{F}$};
+  \fill (0,0) circle (1.5pt) node[below right, font=\scriptsize] {$\mathrm{O}$};
+
+  % Object PQ at x = -0.80 (f/2), h = 0.45
+  \draw[->, line width=1.2pt] (-0.80,0) -- (-0.80,0.45);
+  \node[below, font=\scriptsize] at (-0.80,0) {$\mathrm{P}$};
+  \node[above left, font=\scriptsize] at (-0.80,0.43) {$\mathrm{Q}$};
+
+  % Virtual image P'Q' at x = +1.60 (distance f behind mirror), h' = 0.90
+  \draw[->, dashed, line width=1.15pt] (1.60,0) -- (1.60,0.90);
+  \node[below, font=\scriptsize] at (1.60,0) {$\mathrm{P}'$};
+  \node[above, font=\scriptsize] at (1.60,0.92) {$\mathrm{Q}'$};
+
+  % Ray 1: parallel (-0.80,0.45) -> (0,0.45) -> reflects through F(-1.6,0)
+  \draw[->, line width=0.8pt] (-0.80,0.45) -- (0,0.45) -- (-2.1,-0.14);
+  \draw[dashed, line width=0.6pt] (0,0.45) -- (1.60,0.90);
+
+  % Ray 2: toward O (-0.80,0.45) -> (0,0) -> reflects symmetrically (-1.8,-1.0125)
+  \draw[->, line width=0.8pt] (-0.80,0.45) -- (0,0) -- (-1.6,-0.90);
+  \draw[dashed, line width=0.6pt] (0,0) -- (1.60,0.90);
+
+  % Ray 3: from C(-3.2,0) through Q(-0.80,0.45) -> hits mirror at (0,0.60) -> reflects straight back through C
+  \draw[->, line width=0.8pt] (-0.80,0.45) -- (0,0.60) -- (-2.8,0.075);
+  \draw[dashed, line width=0.6pt] (-3.2,0) -- (-0.80,0.45);
+  \draw[dashed, line width=0.6pt] (0,0.60) -- (1.60,0.90);
+\end{tikzpicture}
+\end{document}

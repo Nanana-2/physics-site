@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\L{4.8}
+  \def\A{0.36}
+
+  \foreach \m/\yoff/\lam/\lbl in {
+    1/2.4/{2L}/{m=1},
+    2/1.2/{L}/{m=2},
+    3/0.0/{2L/3}/{m=3}
+  } {
+    \begin{scope}[yshift=\yoff cm]
+      % Wall / fixed supports
+      \draw[line width=1.1pt] (0,-0.46) -- (0,0.46);
+      \draw[line width=1.1pt] (\L,-0.46) -- (\L,0.46);
+      % Equilibrium line
+      \draw[dotted, line width=0.45pt] (0,0) -- (\L,0);
+      % Standing wave envelopes
+      \draw[line width=1.05pt] plot[domain=0:\L, samples=120] (\x, {\A*sin(deg(\m*pi*\x/\L))});
+      \draw[dashed, line width=0.7pt] plot[domain=0:\L, samples=120] (\x, {-\A*sin(deg(\m*pi*\x/\L))});
+      % Nodes
+      \foreach \k in {0,...,\m} {
+        \fill ({\k*\L/\m},0) circle (1.6pt);
+      }
+      \node[left, font=\footnotesize] at (-0.1,0) {$\lbl$};
+      \node[right, font=\footnotesize] at (\L+0.12,0) {$\lambda_{\m} = \lam$};
+    \end{scope}
+  }
+
+  % Length dimension at bottom
+  \draw[<->, line width=0.45pt] (0,-0.62) -- (\L,-0.62) node[midway, below, font=\footnotesize] {$L$};
+\end{tikzpicture}
+\end{document}
