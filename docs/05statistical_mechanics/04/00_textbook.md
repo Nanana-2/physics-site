@@ -116,7 +116,7 @@ $$
 \Xi = \sum_{N=0}^{\infty} \frac{\left(e^{\beta\mu}Z_1\right)^N}{N!} = \exp\left(e^{\beta\mu}\frac{V}{\lambda^3}\right)
 $$
 
-対数をとると $\ln\Xi = e^{\beta\mu}\dfrac{V}{\lambda^3}$ が得られます。これを $\mu$ で微分すると $\langle N\rangle = \ln\Xi$ になり，$pV = k_{\mathrm{B}}T\ln\Xi$ と比べるだけで理想気体の状態方程式 $pV = \langle N\rangle k_{\mathrm{B}}T$ が導かれます。
+対数をとると $\ln\Xi = e^{\beta\mu}\dfrac{V}{\lambda^3}$ が得られます。これを $\mu$ で微分して $\beta$ で割ると $\langle N\rangle = \ln\Xi$ になり，$pV = k_{\mathrm{B}}T\ln\Xi$ と比べるだけで理想気体の状態方程式 $pV = \langle N\rangle k_{\mathrm{B}}T$ が導かれます。
 
 2つ目は，固体表面にある独立な $M$ 個の吸着サイトです。各サイトには粒子が最大1個だけ入ることができ，空のときのエネルギーを $0$，吸着したときのエネルギーを $-\epsilon$ とします。
 
