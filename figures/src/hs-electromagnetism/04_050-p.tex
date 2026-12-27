@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Two D-shaped electrodes D1 (left) and D2 (right) of radius R = 2.4
+  \def\R{2.4}
+  \def\g{0.22}
+
+  % Left Dee D1
+  \draw[line width=1.1pt] (-\g, \R) arc (90:270:\R) -- cycle;
+  \node[font=\small] at (-1.85, 1.85) {$\mathrm{D}_1$};
+
+  % Right Dee D2
+  \draw[line width=1.1pt] (\g, -\R) arc (-90:90:\R) -- cycle;
+  \node[font=\small] at (1.85, 1.85) {$\mathrm{D}_2$};
+
+  % Radius R dimension
+  \draw[->, line width=0.6pt] (\g, 0) -- ({\g + \R*0.707}, {\R*0.707}) node[midway, below right, font=\small] {$R$};
+
+  % Magnetic field out of page (\odot) symbol outside/top-left
+  \draw[line width=0.6pt, blue!70!black] (-2.9, 1.9) circle (0.14);
+  \fill[blue!70!black] (-2.9, 1.9) circle (0.045);
+  \node[above, font=\small, blue!70!black] at (-2.9, 2.08) {$\boldsymbol{B}$};
+
+  % Expanding semicircular trajectory starting near center O
+  \fill (0, 0) circle (0.05);
+  \node[below left, font=\tiny] at (0, -0.02) {$\mathrm{O}$};
+
+  % 1st semicircle in D2 (radius 0.35, right)
+  \draw[line width=0.85pt, red!75!black] (0, 0.0) -- (\g, 0.0) arc (90:-90:0.35) -- (-\g, -0.70);
+  % 2nd semicircle in D1 (radius 0.60, left)
+  \draw[line width=0.85pt, red!75!black] (-\g, -0.70) arc (270:90:0.60) -- (\g, 0.50);
+  % 3rd semicircle in D2 (radius 0.88, right)
+  \draw[line width=0.85pt, red!75!black] (\g, 0.50) arc (90:-90:0.88) -- (-\g, -1.26);
+  % 4th semicircle in D1 (radius 1.18, left)
+  \draw[line width=0.85pt, red!75!black] (-\g, -1.26) arc (270:90:1.18) -- (\g, 1.10);
+  % 5th semicircle in D2 (radius 1.50, right) exiting
+  \draw[->, line width=0.85pt, red!75!black] (\g, 1.10) arc (90:-90:1.50) -- (-\g, -1.90) -- (-1.6, -1.90);
+
+  % AC voltage source V0 connected below gap
+  \draw[line width=0.65pt] (-0.9, -\R) -- (-0.9, -3.05) -- (-0.30, -3.05);
+  \draw[line width=0.65pt] (0.9, -\R) -- (0.9, -3.05) -- (0.30, -3.05);
+  \draw[line width=0.75pt] (0, -3.05) circle (0.30);
+  \draw[line width=0.75pt] (-0.17, -3.05) .. controls (-0.08, -2.85) and (0, -3.25) .. (0.17, -3.05);
+  \node[below, font=\small] at (0, -3.38) {$V_0,\ f$};
+\end{tikzpicture}
+\end{document}

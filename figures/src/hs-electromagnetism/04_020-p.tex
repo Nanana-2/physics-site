@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left panel: wire of length l at angle theta in uniform B
+  \begin{scope}[shift={(0,0)}]
+    \foreach \y in {-0.9, -0.3, 0.3, 0.9, 1.5} {
+      \draw[->, line width=0.55pt, blue!70!black] (-0.4, \y) -- (3.0, \y);
+    }
+    \node[right, font=\small, blue!70!black] at (3.0, 1.5) {$\boldsymbol{B}$};
+
+    % Tilted wire at 38 degrees
+    \draw[line width=2.2pt, black!75] (0.5, -0.5) -- (2.4, 1.15);
+    \draw[->, line width=0.9pt] (1.05, -0.02) -- (1.85, 0.67) node[midway, above left, font=\small] {$I$};
+    \node[above left, font=\small] at (2.15, 0.95) {$l$};
+
+    % Angle theta arc from horizontal field line through (0.5, -0.5)
+    \draw[dashed, line width=0.5pt] (0.5, -0.5) -- (1.8, -0.5);
+    \draw[line width=0.6pt] (1.25, -0.5) arc (0:41:0.75);
+    \node[font=\small] at (1.52, -0.22) {$\theta$};
+  \end{scope}
+
+  % Right panel: parallel wires A (x=0), B (x=d), C (x=x_0)
+  \begin{scope}[shift={(5.0, -1.2)}]
+    \draw[->, line width=0.6pt] (-0.5, 0) -- (3.6, 0) node[right, font=\small] {$x$};
+    \draw[->, line width=0.6pt] (0, -0.3) -- (0, 3.0) node[above, font=\small] {$y$};
+    \node[below left, font=\small] at (0, 0) {$\mathrm{O}$};
+
+    % Wire A along x = 0
+    \draw[line width=1.2pt] (0, 0) -- (0, 2.5);
+    \draw[->, line width=1.1pt] (0, 1.0) -- (0, 1.8) node[midway, left, font=\small] {$I_1$};
+    \node[above, font=\small] at (0, 2.52) {$\mathrm{A}$};
+
+    % Wire C along x = x_0
+    \draw[line width=0.9pt, dashed] (1.0, -0.2) -- (1.0, 2.5);
+    \draw[->, line width=0.9pt] (1.0, 1.0) -- (1.0, 1.7) node[midway, right, font=\small] {$I_3$};
+    \node[above, font=\small] at (1.0, 2.52) {$\mathrm{C}$};
+    \node[below, font=\small] at (1.0, -0.22) {$x_0$};
+
+    % Wire B along x = d
+    \draw[line width=1.2pt] (2.8, -0.2) -- (2.8, 2.5);
+    \draw[->, line width=1.1pt] (2.8, 1.0) -- (2.8, 1.8) node[midway, right, font=\small] {$I_2$};
+    \node[above, font=\small] at (2.8, 2.52) {$\mathrm{B}$};
+    \node[below, font=\small] at (2.8, -0.22) {$d$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

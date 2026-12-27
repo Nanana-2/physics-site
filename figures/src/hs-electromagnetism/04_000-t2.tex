@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Uniform circular motion in B out of page (\odot)
+  \begin{scope}[shift={(0,0)}]
+    \foreach \x in {-1.3, 0.0, 1.3} {
+      \foreach \y in {-1.3, 1.3} {
+        \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
+        \fill[blue!70!black] (\x, \y) circle (0.032);
+      }
+    }
+    \node[right, font=\small, blue!70!black] at (1.5, 1.3) {$\boldsymbol{B}$};
+
+    \draw[line width=1.0pt] (0, 0) circle (1.15);
+    \fill (0, 0) circle (0.045);
+    \draw[dashed, line width=0.55pt] (0, 0) -- (0.81, -0.81) node[midway, below left, font=\small] {$r$};
+
+    % Particle +q at (-1.15, 0) moving upward (+y), force toward center (+x)
+    \fill[white] (-1.15, 0) circle (0.14);
+    \draw (-1.15, 0) circle (0.14);
+    \node[font=\scriptsize] at (-1.15, 0) {$+$};
+    \node[left, font=\small] at (-1.30, -0.15) {$q$};
+
+    \draw[->, line width=0.95pt] (-1.15, 0.16) -- (-1.15, 1.05) node[left, font=\small] {$\boldsymbol{v}$};
+    \draw[->, line width=0.95pt, red!75!black] (-0.99, 0) -- (-0.30, 0) node[above, font=\small] {$\boldsymbol{f}$};
+
+    \draw[->, line width=0.95pt] (1.15, 0.1) -- (1.15, -0.15);
+  \end{scope}
+
+  % Right: Helical motion along +z field B
+  \begin{scope}[shift={(5.0, -1.2)}]
+    \draw[->, line width=0.65pt, blue!70!black] (-1.2, 0.0) -- (-1.2, 2.7) node[left, font=\small] {$\boldsymbol{B}$};
+    \draw[->, line width=0.6pt] (0, -0.2) -- (0, 2.8) node[above, font=\small] {$z$};
+
+    % Helix
+    \draw[line width=1.05pt] plot[domain=0:12.566, samples=140] ({0.68*sin(\x r)}, {0.20*\x - 0.16*cos(\x r) + 0.16});
+
+    % Tangent initial velocity v at t = 0: (0, 0)
+    \draw[->, line width=0.95pt] (0, 0) -- (0.78, 0.55) node[right, font=\small] {$\boldsymbol{v}$};
+    \fill[white] (0, 0) circle (0.12);
+    \draw (0, 0) circle (0.12);
+    \node[font=\tiny] at (0, 0) {$+$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

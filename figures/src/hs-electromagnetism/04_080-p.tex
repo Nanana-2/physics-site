@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Right-handed perspective: +x down-right (3.4, -0.55), +y up-right (1.2, 0.95), +z up (0, 0.65)
+  % Block corners:
+  % Front-bottom-left A=(0,0), Front-bottom-right B=(3.4, -0.55)
+  % Front-top-left C=(0, 0.65), Front-top-right D=(3.4, 0.10)
+  % Back-bottom-left E=(1.2, 0.95), Back-bottom-right F=(4.6, 0.40)
+  % Back-top-left G=(1.2, 1.60), Back-top-right H=(4.6, 1.05)
+
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (3.4, -0.55);
+  \coordinate (C) at (0, 0.65);
+  \coordinate (D) at (3.4, 0.10);
+  \coordinate (E) at (1.2, 0.95);
+  \coordinate (F) at (4.6, 0.40);
+  \coordinate (G) at (1.2, 1.60);
+  \coordinate (H) at (4.6, 1.05);
+
+  % Hidden back-bottom edges
+  \draw[dashed, line width=0.6pt] (A) -- (E) -- (F);
+  \draw[dashed, line width=0.6pt] (E) -- (G);
+
+  % Visible edges
+  \draw[line width=1.0pt] (A) -- (B) -- (D) -- (C) -- cycle;
+  \draw[line width=1.0pt] (C) -- (G) -- (H) -- (D);
+  \draw[line width=1.0pt] (B) -- (F) -- (H);
+
+  % Current I along +x
+  \draw[->, line width=1.1pt, red!75!black] (1.3, 0.72) -- (2.9, 0.46) node[midway, above, font=\small] {$I$};
+
+  % Magnetic field B upward (+z)
+  \foreach \x/\y in {0.9/1.75, 2.3/1.55, 3.7/1.35} {
+    \draw[->, line width=0.75pt, blue!70!black] (\x, \y-0.55) -- (\x, \y+0.55);
+  }
+  \node[right, font=\small, blue!70!black] at (3.75, 1.80) {$\boldsymbol{B}$};
+
+  % Dimensions b (width along y) and d (thickness along z)
+  \draw[<->, line width=0.55pt] (3.65, -0.60) -- (4.85, 0.35) node[midway, below right, font=\small] {$b$};
+  \draw[<->, line width=0.55pt] (4.85, 0.40) -- (4.85, 1.05) node[midway, right, font=\small] {$d$};
+
+  % Face labels N (y=0 front) and M (y=b back)
+  \node[below, font=\small] at (1.7, -0.35) {$\mathrm{N}\ (y=0)$};
+  \node[above, font=\small] at (2.8, 1.38) {$\mathrm{M}\ (y=b)$};
+
+  % Coordinate triad at bottom left
+  \draw[->, line width=0.6pt] (-1.0, -0.5) -- (-0.25, -0.62) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.6pt] (-1.0, -0.5) -- (-0.45, -0.06) node[above right, font=\scriptsize] {$y$};
+  \draw[->, line width=0.6pt] (-1.0, -0.5) -- (-1.0, 0.25) node[above, font=\scriptsize] {$z$};
+\end{tikzpicture}
+\end{document}

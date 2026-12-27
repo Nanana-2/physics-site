@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes: z from -2.4 to 2.4 (representing -2a to 2a), Bz vertical
+  \draw[->, line width=0.65pt] (-2.8, 0) -- (3.0, 0) node[right, font=\small] {$z$};
+  \draw[->, line width=0.65pt] (0, -0.3) -- (0, 2.85) node[above, font=\small] {$B_z(z)$};
+  \node[below left, font=\small] at (0, 0) {$0$};
+
+  % Curve Bz(z) = 2.2 / (1 + z^2)^(3/2) over [-2.2, 2.2]
+  \draw[line width=1.15pt, blue!70!black]
+    plot[domain=-2.2:2.2, samples=120] (\x, {2.2 / ((1 + \x*\x)^1.5)});
+
+  % Key coordinates: z = -2a, -a, a, 2a
+  \foreach \x/\lbl in {-2.0/{$-2a$}, -1.0/{$-a$}, 1.0/{$a$}, 2.0/{$2a$}} {
+    \draw[line width=0.55pt] (\x, -0.06) -- (\x, 0.06);
+    \node[below, font=\small] at (\x, -0.08) {\lbl};
+  }
+
+  % Peak at z=0: 2.2
+  \fill (0, 2.2) circle (0.055);
+  \node[above right, font=\small] at (0.08, 2.15) {$\dfrac{\mu_0 I}{2a}$};
+
+  % Values at z = +-a: 2.2 / 2^(3/2) = 0.7778
+  \draw[dashed, line width=0.55pt] (-1.0, 0) -- (-1.0, 0.778) -- (1.0, 0.778) -- (1.0, 0);
+  \fill (-1.0, 0.778) circle (0.05);
+  \fill (1.0, 0.778) circle (0.05);
+  \node[above right, font=\scriptsize] at (1.05, 0.75) {$\dfrac{\mu_0 I}{4\sqrt{2}\,a}$};
+\end{tikzpicture}
+\end{document}
