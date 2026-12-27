@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.markings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % P-V graph: A(V0, P0) -> B(2V0, P0) -> C(2V0, P0/2) -> A(V0, P0) hyperbola P = P0*V0/V
+  \def\sx{1.85}
+  \def\sy{2.20}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.55*\sx,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,1.35*\sy) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  \begin{scope}[decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    \draw[line width=1.15pt, postaction={decorate}] (1*\sx,1*\sy) -- (2*\sx,1*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (2*\sx,1*\sy) -- (2*\sx,0.5*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] plot[domain=2.0:1.0, samples=60] (\x*\sx, {\sy/\x});
+  \end{scope}
+
+  % Guides & vertices
+  \draw[dotted, line width=0.45pt] (0,1*\sy) -- (1*\sx,1*\sy) -- (1*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,0.5*\sy) -- (2*\sx,0.5*\sy) -- (2*\sx,0);
+  \fill (1*\sx,1*\sy) circle (1.6pt);
+  \fill (2*\sx,1*\sy) circle (1.6pt);
+  \fill (2*\sx,0.5*\sy) circle (1.6pt);
+
+  \node[above left=-1pt, font=\footnotesize] at (1*\sx,1*\sy) {$\mathrm{A}$};
+  \node[above right=-1pt, font=\footnotesize] at (2*\sx,1*\sy) {$\mathrm{B}$};
+  \node[below right=-1pt, font=\footnotesize] at (2*\sx,0.5*\sy) {$\mathrm{C}$};
+
+  \node[below, font=\scriptsize] at (1*\sx,-0.04) {$V_0$};
+  \node[below, font=\scriptsize] at (2*\sx,-0.04) {$2V_0$};
+  \node[left, font=\scriptsize] at (0,1*\sy) {$P_0$};
+  \node[left, font=\scriptsize] at (0,0.5*\sy) {$P_0/2$};
+\end{tikzpicture}
+\end{document}

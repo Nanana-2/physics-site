@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.markings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % T-V comparison: Isothermal A(V0, T0) -> B(8V0, T0) flat; Adiabatic A(V0, T0) -> C(8V0, T0/4) convex
+  \draw[->, line width=0.4pt] (-0.25,0) -- (5.05,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.75) node[above, font=\footnotesize] {$T$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  \def\va{0.80}
+  \def\vb{4.40}
+  \def\ta{2.10}
+  \def\tc{0.525} % T0 / 4
+
+  \begin{scope}[decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    \draw[line width=1.15pt, postaction={decorate}] (\va,\ta) -- (\vb,\ta);
+    \draw[dashed, line width=1.05pt, postaction={decorate}] plot[domain=1.0:8.0, samples=70] ({\va + (\x-1)*(\vb-\va)/7}, {\ta*(\x)^(-2/3)});
+  \end{scope}
+
+  % Guides & dots
+  \draw[dotted, line width=0.45pt] (0,\ta) -- (\va,\ta) -- (\va,0);
+  \draw[dotted, line width=0.45pt] (0,\tc) -- (\vb,\tc) -- (\vb,0);
+  \draw[dotted, line width=0.45pt] (\vb,\ta) -- (\vb,\tc);
+  \fill (\va,\ta) circle (1.6pt);
+  \fill (\vb,\ta) circle (1.6pt);
+  \fill (\vb,\tc) circle (1.6pt);
+
+  \node[above, font=\footnotesize] at (\va,\ta+0.04) {$\mathrm{A}$};
+  \node[above, font=\footnotesize] at (\vb,\ta+0.04) {$\mathrm{B}$};
+  \node[right, font=\footnotesize] at (\vb,\tc) {$\mathrm{C}$};
+
+  \node[below, font=\scriptsize] at (\va,-0.04) {$V_0$};
+  \node[below, font=\scriptsize] at (\vb,-0.04) {$8V_0$};
+  \node[left, font=\scriptsize] at (0,\ta) {$T_0$};
+  \node[left, font=\scriptsize] at (0,\tc) {$T_0/4$};
+\end{tikzpicture}
+\end{document}

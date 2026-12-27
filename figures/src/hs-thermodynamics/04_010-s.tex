@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.markings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % P-T conversion of 04_010 rectangle: A(T0, P0) -> B(3T0, 3P0) -> C(9T0, 3P0) -> D(3T0, P0) -> A
+  \def\sx{0.52}
+  \def\sy{0.82}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (10.2*\sx,0) node[right, font=\footnotesize] {$T$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,3.65*\sy) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Dashed rays to origin
+  \draw[dashed, line width=0.55pt] (0,0) -- (1*\sx,1*\sy);
+  \draw[dashed, line width=0.55pt] (0,0) -- (3*\sx,1*\sy);
+
+  % Cycle edges
+  \begin{scope}[decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    \draw[line width=1.15pt, postaction={decorate}] (1*\sx,1*\sy) -- (3*\sx,3*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (3*\sx,3*\sy) -- (9*\sx,3*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (9*\sx,3*\sy) -- (3*\sx,1*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (3*\sx,1*\sy) -- (1*\sx,1*\sy);
+  \end{scope}
+
+  % Guides & dots
+  \draw[dotted, line width=0.45pt] (0,1*\sy) -- (1*\sx,1*\sy) -- (1*\sx,0);
+  \draw[dotted, line width=0.45pt] (3*\sx,1*\sy) -- (3*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,3*\sy) -- (3*\sx,3*\sy);
+  \draw[dotted, line width=0.45pt] (9*\sx,3*\sy) -- (9*\sx,0);
+
+  \fill (1*\sx,1*\sy) circle (1.6pt);
+  \fill (3*\sx,3*\sy) circle (1.6pt);
+  \fill (9*\sx,3*\sy) circle (1.6pt);
+  \fill (3*\sx,1*\sy) circle (1.6pt);
+
+  \node[above left=-1pt, font=\footnotesize] at (1*\sx,1*\sy) {$\mathrm{A}$};
+  \node[above left=-1pt, font=\footnotesize] at (3*\sx,3*\sy) {$\mathrm{B}$};
+  \node[above right=-1pt, font=\footnotesize] at (9*\sx,3*\sy) {$\mathrm{C}$};
+  \node[below right=-1pt, font=\footnotesize] at (3*\sx,1*\sy) {$\mathrm{D}$};
+
+  \node[below, font=\scriptsize] at (1*\sx,-0.04) {$T_0$};
+  \node[below, font=\scriptsize] at (3*\sx,-0.04) {$3T_0$};
+  \node[below, font=\scriptsize] at (9*\sx,-0.04) {$9T_0$};
+  \node[left, font=\scriptsize] at (0,1*\sy) {$P_0$};
+  \node[left, font=\scriptsize] at (0,3*\sy) {$3P_0$};
+\end{tikzpicture}
+\end{document}

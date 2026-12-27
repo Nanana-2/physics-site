@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Heating curve t vs Q:
+  % (0, -20) -> (2.1, 0) -> (18.9, 0) -> (39.9, 100) -> (152.9, 100)
+  % Use clear schematic horizontal positions with axis break between 39.9 and 152.9
+  % x positions: 0 -> 0.55 (2.1), 1.85 (18.9), 3.15 (39.9), break at 3.85, 5.2 (152.9)
+  % y positions: -20 -> -0.45, 0 -> 0, 100 -> 1.85
+  \draw[->, line width=0.4pt] (-0.25,0) -- (5.65,0) node[right, font=\footnotesize] {$Q\,[\mathrm{kJ}]$};
+  \draw[->, line width=0.4pt] (0,-0.75) -- (0,2.35) node[above, font=\footnotesize] {$t\,[^\circ\mathrm{C}]$};
+  \node[above left, font=\footnotesize] at (0,0) {$O$};
+
+  % Curve segments
+  \draw[line width=1.15pt] (0,-0.45) -- (0.55,0) -- (1.85,0) -- (3.15,1.85) -- (3.72,1.85);
+  \draw[line width=1.15pt] (3.98,1.85) -- (5.15,1.85);
+
+  % Axis break marks on Q=1.85 line and x-axis
+  \draw[line width=0.7pt] (3.68,1.72) -- (3.78,1.98);
+  \draw[line width=0.7pt] (3.94,1.72) -- (4.04,1.98);
+  \draw[line width=0.7pt] (3.68,-0.12) -- (3.78,0.12);
+  \draw[line width=0.7pt] (3.94,-0.12) -- (4.04,0.12);
+
+  % Guides & dots
+  \draw[dotted, line width=0.45pt] (0,1.85) -- (3.15,1.85) -- (3.15,0);
+  \draw[dotted, line width=0.45pt] (5.15,1.85) -- (5.15,0);
+  \fill (0,-0.45) circle (1.5pt);
+  \fill (0.55,0) circle (1.5pt);
+  \fill (1.85,0) circle (1.5pt);
+  \fill (3.15,1.85) circle (1.5pt);
+  \fill (5.15,1.85) circle (1.5pt);
+
+  \node[left, font=\scriptsize] at (0,-0.45) {$-20$};
+  \node[left, font=\scriptsize] at (0,1.85) {$100$};
+  \node[below, font=\scriptsize] at (0.55,-0.04) {$2.1$};
+  \node[below, font=\scriptsize] at (1.85,-0.04) {$18.9$};
+  \node[below, font=\scriptsize] at (3.15,-0.04) {$39.9$};
+  \node[below, font=\scriptsize] at (5.15,-0.04) {$152.9$};
+\end{tikzpicture}
+\end{document}

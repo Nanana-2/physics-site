@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.markings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % V-T graph: A(T0, V0) -> B(2T0, 2V0) -> C(T0, 2V0) -> A(T0, V0)
+  \def\sx{1.85}
+  \def\sy{1.25}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.55*\sx,0) node[right, font=\footnotesize] {$T$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.55*\sy) node[above, font=\footnotesize] {$V$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Dashed ray from origin to A
+  \draw[dashed, line width=0.55pt] (0,0) -- (1*\sx,1*\sy);
+
+  % Cycle edges with mid-arrows
+  \begin{scope}[decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    \draw[line width=1.15pt, postaction={decorate}] (1*\sx,1*\sy) -- (2*\sx,2*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (2*\sx,2*\sy) -- (1*\sx,2*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (1*\sx,2*\sy) -- (1*\sx,1*\sy);
+  \end{scope}
+
+  % Guides & vertices
+  \draw[dotted, line width=0.45pt] (0,1*\sy) -- (1*\sx,1*\sy) -- (1*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,2*\sy) -- (1*\sx,2*\sy);
+  \draw[dotted, line width=0.45pt] (2*\sx,2*\sy) -- (2*\sx,0);
+
+  \fill (1*\sx,1*\sy) circle (1.6pt);
+  \fill (2*\sx,2*\sy) circle (1.6pt);
+  \fill (1*\sx,2*\sy) circle (1.6pt);
+
+  \node[below right=-1pt, font=\footnotesize] at (1*\sx,1*\sy) {$\mathrm{A}$};
+  \node[above right=-1pt, font=\footnotesize] at (2*\sx,2*\sy) {$\mathrm{B}$};
+  \node[above left=-1pt, font=\footnotesize] at (1*\sx,2*\sy) {$\mathrm{C}$};
+
+  \node[below, font=\scriptsize] at (1*\sx,-0.04) {$T_0$};
+  \node[below, font=\scriptsize] at (2*\sx,-0.04) {$2T_0$};
+  \node[left, font=\scriptsize] at (0,1*\sy) {$V_0$};
+  \node[left, font=\scriptsize] at (0,2*\sy) {$2V_0$};
+\end{tikzpicture}
+\end{document}
