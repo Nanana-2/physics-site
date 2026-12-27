@@ -2616,10 +2616,10 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
-/* 押した所から円で広がる。中心は overrides/main.html の小さなスクリプトが押した位置に合わせる */
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: vt-reveal .55s cubic-bezier(.45, 0, .2, 1) both; }
-@keyframes vt-reveal {
-  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
-  to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); }
-}
+/* 前のページは奥へ引き，次のページは手前から来る */
+::view-transition-old(root) { animation: vt-back .35s ease-in both; }
+::view-transition-new(root) { animation: vt-front .45s cubic-bezier(.2, .7, .2, 1) .05s both; }
+@keyframes vt-back { to { transform: scale(.92); opacity: 0; } }
+@keyframes vt-front { from { transform: scale(1.06); opacity: 0; } }
+/* 暗いトップから移るときは，後ろも暗くする（縮んだページのふちが白く光るのを防ぐ）。vt-from-home は overrides/main.html が付ける */
+.vt-from-home::view-transition { background-color: #0e0e0e; }
