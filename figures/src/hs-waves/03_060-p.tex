@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Oblique Doppler: x-axis road, source S at (-2.2, 0) moving right at vs, observer O at (0, 2.0)
+  \draw[->, line width=0.4pt] (-3.2,0) -- (2.2,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.55) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Source S and velocity arrow
+  \fill (-2.1,0) circle (2.0pt);
+  \node[below, font=\footnotesize] at (-2.1,-0.06) {$\mathrm{S}$};
+  \draw[->, line width=1.0pt] (-2.1,0) -- (-1.0,0) node[below, font=\scriptsize] {$v_{\mathrm{s}}$};
+
+  % Observer O at (0, 1.9)
+  \fill (0,1.9) circle (2.0pt);
+  \node[above right=-1pt, font=\footnotesize] at (0,1.9) {$\mathrm{O}$};
+  \node[right, font=\scriptsize] at (0.04,0.95) {$d$};
+
+  % Line SO and angle theta
+  \draw[dashed, line width=0.7pt] (-2.1,0) -- (0,1.9);
+  \draw[line width=0.5pt] (-1.62,0) arc[start angle=0, end angle=42.1, radius=0.48];
+  \node[font=\scriptsize] at (-1.38,0.22) {$\theta$};
+\end{tikzpicture}
+\end{document}

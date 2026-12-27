@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical axis downward x: Observer O at top A(x=0), Source S falling down at x = 1/2 g te^2
+  \draw[->, line width=0.4pt] (0,0.35) -- (0,-2.85) node[below, font=\footnotesize] {$x$};
+  \fill (0,0) circle (2.0pt);
+  \node[left, font=\footnotesize] at (-0.06,0) {$\mathrm{O},\mathrm{A}$};
+
+  % Falling source S at (0, -1.85)
+  \fill (0,-1.85) circle (2.2pt);
+  \node[left, font=\footnotesize] at (-0.06,-1.85) {$\mathrm{S}$};
+  \draw[->, line width=0.95pt] (0,-1.85) -- (0,-2.45) node[left, font=\scriptsize] {$v_{\mathrm{s}} = g t_{\mathrm{e}}$};
+
+  % Sound returning upward to O
+  \draw[->, dashed, line width=0.85pt] (0.35,-1.85) -- (0.35,0) node[midway, right, font=\scriptsize] {$V$};
+  \draw[dotted, line width=0.45pt] (0,0) -- (0.42,0);
+  \draw[dotted, line width=0.45pt] (0,-1.85) -- (0.42,-1.85);
+\end{tikzpicture}
+\end{document}

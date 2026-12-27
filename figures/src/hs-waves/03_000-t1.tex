@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: moving source S compressing forward wavefronts; Right: moving observer O meeting stationary wavefronts
+  \begin{scope}[xshift=0cm]
+    \node[above, font=\footnotesize] at (0.3, 1.55) {$v_{\mathrm{s}} > 0$};
+    % Wavefronts emitted at 0, T0, 2T0 with v_s/V = 0.40:
+    % Radii: 1.50, 1.00, 0.50; Centers: (0,0), (0.20,0), (0.40,0); S at (0.60,0)
+    % Forward gap between r=1.50 and r=1.00 is 1.50 - 1.20 = 0.30
+    \draw[line width=0.8pt] (0,0) circle (1.50);
+    \draw[line width=0.8pt] (0.20,0) circle (1.00);
+    \draw[line width=0.8pt] (0.40,0) circle (0.50);
+    \fill (0.60,0) circle (1.8pt);
+    \node[below, font=\scriptsize] at (0.60,-0.04) {$\mathrm{S}$};
+    \draw[->, line width=0.85pt] (0.60,0.22) -- (1.18,0.22) node[midway, above, font=\scriptsize] {$v_{\mathrm{s}}$};
+    % Lambda' bracket outside circles at bottom right using inward arrows
+    \draw[dotted, line width=0.45pt] (1.20,0) -- (1.20,-1.72);
+    \draw[dotted, line width=0.45pt] (1.50,0) -- (1.50,-1.72);
+    \draw[line width=0.45pt] (1.20,-1.65) -- (1.50,-1.65);
+    \draw[->, line width=0.45pt] (0.90,-1.65) -- (1.20,-1.65);
+    \draw[->, line width=0.45pt] (1.80,-1.65) -- (1.50,-1.65);
+    \node[below, font=\scriptsize] at (1.35,-1.72) {$\lambda'$};
+  \end{scope}
+
+  \begin{scope}[xshift=4.3cm]
+    \node[above, font=\footnotesize] at (0.2, 1.55) {$v_{\mathrm{o}} > 0$};
+    % Stationary source at (-0.75, 0) with evenly spaced arcs
+    \fill (-0.75,0) circle (1.8pt);
+    \node[below, font=\scriptsize] at (-0.75,-0.04) {$\mathrm{S}$};
+    \foreach \r in {0.48, 0.96, 1.44} {
+      \draw[line width=0.8pt] (-0.75+\r*0.75, -\r*0.66) arc[start angle=-41, end angle=41, radius=\r];
+    }
+    % Wavefront wavelength lambda_0
+    \draw[<->, line width=0.45pt] (-0.27,-0.75) -- (0.21,-0.75);
+    \node[below, font=\scriptsize] at (-0.03,-0.80) {$\lambda_0$};
+    % Observer O moving left
+    \fill (1.35,0) circle (1.8pt);
+    \node[below, font=\scriptsize] at (1.35,-0.04) {$\mathrm{O}$};
+    \draw[->, line width=0.85pt] (1.35,0.22) -- (0.80,0.22) node[midway, above, font=\scriptsize] {$v_{\mathrm{o}}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

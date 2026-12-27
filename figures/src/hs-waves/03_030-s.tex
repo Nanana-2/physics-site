@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Step change in observed frequency at t = t0: f1 = 1050 Hz -> f2 = 880 Hz (f0 = 960 Hz reference)
+  \def\sx{2.2}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.25*\sx,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.45) node[above, font=\footnotesize] {$f\,[\mathrm{Hz}]$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Reference heights: 880->0.85, 960->1.35, 1050->1.95
+  \draw[dotted, line width=0.45pt] (0,1.35) -- (2.0*\sx,1.35);
+  \draw[dotted, line width=0.45pt] (\sx,0) -- (\sx,1.95);
+  \draw[dotted, line width=0.45pt] (0,0.85) -- (\sx,0.85);
+
+  \draw[line width=1.15pt] (0,1.95) -- (\sx,1.95);
+  \draw[line width=1.15pt] (\sx,0.85) -- (2.0*\sx,0.85);
+  \draw (\sx,1.95) circle (1.6pt);
+  \draw (\sx,0.85) circle (1.6pt);
+
+  \node[left, font=\scriptsize] at (0,1.95) {$1050$};
+  \node[left, font=\scriptsize] at (0,1.35) {$960$};
+  \node[left, font=\scriptsize] at (0,0.85) {$880$};
+  \node[below, font=\scriptsize] at (\sx,-0.04) {$t_0$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Periodic Doppler curve over 1 period T: beta = 0.32
+  % phi = -pi/2 + 2*pi*u (u in [0, 1]) -> t/T = u - (0.32/(2*pi))*cos(phi)
+  % Notice at u=0 (D): phi=-pi/2, cos=0 -> t=0; at u=0.5 (B): phi=pi/2, cos=0 -> t=T/2!
+  \def\sx{4.5} % T -> 4.5 cm
+  \draw[->, line width=0.4pt] (-0.25,0) -- (1.12*\sx,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.75) node[above, font=\footnotesize] {$f$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % f_min = 1/(1+0.32) = 0.758 -> y=0.90; f0 = 1.0 -> y=1.35; f_max = 1/(1-0.32) = 1.471 -> y=2.22
+  % Linear map: y = 0.90 + (ratio - 0.75758)/0.71301 * 1.32
+  \draw[dotted, line width=0.45pt] (0,2.22) -- (1.0*\sx,2.22) -- (1.0*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,1.35) -- (1.0*\sx,1.35);
+  \draw[dotted, line width=0.45pt] (0,0.90) -- (0.5*\sx,0.90) -- (0.5*\sx,0);
+
+  \draw[line width=1.15pt] plot[domain=0:1.0, samples=100] ({\sx*(\x - (0.32/(2*pi))*cos(deg(-pi/2 + 2*pi*\x)))}, {0.90 + (1/(1 + 0.32*sin(deg(-pi/2 + 2*pi*\x))) - 0.75758)/0.71301 * 1.32});
+
+  \fill (0,2.22) circle (1.6pt);
+  \fill (0.5*\sx,0.90) circle (1.6pt);
+  \fill (1.0*\sx,2.22) circle (1.6pt);
+
+  \node[left, font=\scriptsize] at (0,2.22) {$f_{\max}$};
+  \node[left, font=\scriptsize] at (0,1.35) {$f_0$};
+  \node[left, font=\scriptsize] at (0,0.90) {$f_{\min}$};
+  \node[below, font=\scriptsize] at (0.5*\sx,-0.04) {$T/2$};
+  \node[below, font=\scriptsize] at (1.0*\sx,-0.04) {$T$};
+\end{tikzpicture}
+\end{document}
