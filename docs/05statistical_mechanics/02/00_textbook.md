@@ -30,7 +30,7 @@ $$
 P_i = \frac{1}{\Omega(E, V, N)}
 $$
 
-ある物理量 $A$ の観測値は，この確率で平均をとった $\langle A \rangle = \dfrac{1}{\Omega}\displaystyle\sum_i A_i$ として計算します。そしてエントロピーは第1章と同じく $S(E, V, N) = k_{\mathrm{B}}\ln\Omega(E, V, N)$ です。
+ある物理量 $A$ の期待値は，この確率で平均をとった $\langle A \rangle = \dfrac{1}{\Omega}\displaystyle\sum_i A_i$ として計算します。そしてエントロピーは第1章と同じく $S(E, V, N) = k_{\mathrm{B}}\ln\Omega(E, V, N)$ です。
 
 この枠組みから熱平衡の条件が出ることを確認します。孤立した容器の中を熱だけを通す壁で仕切り，系1と系2が全エネルギー $E_1 + E_2 = E_{\mathrm{tot}}$ を分け合う状況を考えます。
 
