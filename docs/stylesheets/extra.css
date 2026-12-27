@@ -2627,18 +2627,22 @@ html { scroll-behavior: smooth; }
 /* ==========================================
    ヘッダー：題名・分野のタブ・道具のタブ・ボタンを別々の丸い形にして，ページの上に浮かべる
    （awarefy.com のヘッダーを参考にした。2026-12-27 ユーザーが選んだ）
-   ヘッダー自体は透明にし，丸い形の1つずつにガラスの地を付ける
+   ヘッダー自体は透明にし，丸い形の1つずつに透けない地を付ける。
+   後ろにはページの地と同じ色の帯を敷き，すき間に本文の文字が見えないようにする
    ========================================== */
 .md-header, [data-md-color-scheme="slate"] .md-header, .home-motion .md-header, [data-md-color-scheme="slate"].home-motion .md-header {
   background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
 }
-.md-header { top: .6rem; margin: .6rem auto 0; --pill-bg: rgba(26, 26, 26, .86); --pill-h: 2.3rem; }
-/* ダークモードでは，形が見えるよう背景より少し明るい灰色にする。トップは後ろが暗いので，さらに少し明るくする */
-[data-md-color-scheme="slate"] .md-header { --pill-bg: rgba(74, 74, 74, .9); }
-.home-motion .md-header, [data-md-color-scheme="slate"].home-motion .md-header { --pill-bg: rgba(58, 58, 58, .62); }
+.md-header { top: .6rem; margin: .6rem auto 0; --pill-bg: #1a1a1a; --pill-h: 2.6rem; --header-fade: 255, 255, 255; }
+/* ダークモードでは，形が見えるよう背景より少し明るい灰色にする。トップも後ろが暗いので同じ灰色にする */
+[data-md-color-scheme="slate"] .md-header { --pill-bg: #4a4a4a; --header-fade: 34, 34, 34; }
+.home-motion .md-header, [data-md-color-scheme="slate"].home-motion .md-header { --pill-bg: #4a4a4a; --header-fade: 10, 10, 10; }
+.md-header::before {
+  content: ""; position: absolute; z-index: -1; top: -.6rem; left: 50%; width: 100vw; height: calc(100% + 1.6rem); transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(rgba(var(--header-fade), .96), rgba(var(--header-fade), .92) 60%, rgba(var(--header-fade), 0));
+}
 .md-header__title, .md-header__option, .md-header__button.site-search__mobile, .md-header .site-burger, .md-tabs__item {
   background-color: var(--pill-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
 }
 .md-header__title, .md-header__option, .md-header__button.site-search__mobile, .md-header .site-burger { border-radius: 999px; box-shadow: 0 .3rem .9rem rgba(0, 0, 0, .14); }
 .md-header__option > label.md-header__button { margin: 0; padding: 0; background: none; }
@@ -2646,7 +2650,7 @@ html { scroll-behavior: smooth; }
 .md-tabs { border-top: none !important; }
 .md-tabs__item:first-child { border-radius: 999px 0 0 999px; }
 .md-tabs__item:last-child { border-radius: 0 999px 999px 0; }
-.md-tabs__menu { border-radius: .8rem; }
+.md-header .md-tabs__menu { border-radius: .8rem; background: var(--pill-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 @media screen and (min-width: 76.25em) {
   /* PC：1行に [題名] [分野のタブ] [参考文献一覧・問題を印刷する] (表示の切り替え) (虫眼鏡) を並べる */
@@ -2654,7 +2658,7 @@ html { scroll-behavior: smooth; }
   .md-header__inner { display: contents; }
   .md-header__title { order: 0; flex: none; width: auto; height: var(--pill-h); padding: 0 1rem; margin: 0 !important; }
   .md-header__title .md-header__ellipsis { position: relative; width: 6.6rem; height: var(--pill-h); }
-  .md-header__topic:first-child .md-ellipsis { margin: .525rem 0; }
+  .md-header__topic:first-child .md-ellipsis { margin: .675rem 0; }
   /* 題名は常に Practice Physics にする（スクロールしてもページ名に替えない） */
   .md-header__title--active .md-header__topic:first-child { opacity: 1 !important; transform: none !important; z-index: 1; pointer-events: auto; }
   .md-header__topic + .md-header__topic { display: none; }
@@ -2684,17 +2688,17 @@ html { scroll-behavior: smooth; }
   /* 幅 960〜1220px でも検索窓は置かず，虫眼鏡から「問題を探す」へ移る */
   .md-header .site-search { display: none; }
   .md-header__button.site-search__mobile { display: inline-flex; }
-  .md-header__inner { gap: .35rem; padding: 0 .1rem; }
+  .md-header__inner { height: var(--pill-h); gap: .35rem; padding: 0 .1rem; }
   .md-header .site-burger { flex: none; width: var(--pill-h); height: var(--pill-h); margin: 0 !important; }
   .md-header__title { flex: 1; min-width: 0; height: var(--pill-h); margin: 0 0 0 .3rem !important; padding: 0 1rem; }
   .md-header__title .md-header__ellipsis { height: var(--pill-h); }
   .md-header__topic { line-height: var(--pill-h); }
   .md-tabs { margin-top: .3rem; overflow: visible; }
   .md-tabs__list { padding-left: 0; }
-  .md-tabs__item { height: 2rem; }
+  .md-tabs__item { height: 2.3rem; }
   .md-tabs__item:first-child { padding-left: .9rem; }
   .md-tabs__item:first-child::after { left: .9rem; }
   .md-tabs__item:last-child { padding-right: .9rem; }
-  .md-tabs__link { margin-top: .5rem; }
+  .md-tabs__link { margin-top: .65rem; }
   .md-tabs__item::after { bottom: .25rem; }
 }
