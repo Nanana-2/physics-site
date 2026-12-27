@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: AC source + Coil L
+  \begin{scope}[shift={(0,0)}]
+    \draw (0, 0) -- (0, 0.55);
+    \draw[line width=0.9pt] (0, 0.85) circle (0.30);
+    \draw[line width=0.8pt] (-0.17, 0.85) .. controls (-0.08, 1.05) and (0.08, 0.65) .. (0.17, 0.85);
+    \draw (0, 1.15) -- (0, 1.70);
+    \node[left, font=\small] at (-0.34, 0.85) {$V(t)$};
+
+    \draw (0, 1.70) -- (2.1, 1.70) -- (2.1, 1.35);
+    \foreach \y in {1.35, 1.10, 0.85, 0.60} {
+      \draw[line width=0.95pt] (2.1, \y) arc (90:-90:0.18 and 0.125);
+    }
+    \draw (2.1, 0.35) -- (2.1, 0) -- (0, 0);
+    \node[right, font=\small] at (2.32, 0.85) {$L$};
+    \draw[->, line width=0.85pt] (0.65, 1.88) -- (1.35, 1.88) node[midway, above, font=\small] {$I_L(t)$};
+  \end{scope}
+
+  % Right: AC source + Capacitor C
+  \begin{scope}[shift={(4.4, 0)}]
+    \draw (0, 0) -- (0, 0.55);
+    \draw[line width=0.9pt] (0, 0.85) circle (0.30);
+    \draw[line width=0.8pt] (-0.17, 0.85) .. controls (-0.08, 1.05) and (0.08, 0.65) .. (0.17, 0.85);
+    \draw (0, 1.15) -- (0, 1.70);
+    \node[left, font=\small] at (-0.34, 0.85) {$V(t)$};
+
+    \draw (0, 1.70) -- (2.1, 1.70) -- (2.1, 0.96);
+    \draw[line width=1.2pt] (1.82, 0.96) -- (2.38, 0.96);
+    \draw[line width=1.2pt] (1.82, 0.72) -- (2.38, 0.72);
+    \draw (2.1, 0.72) -- (2.1, 0) -- (0, 0);
+    \node[right, font=\small] at (2.40, 0.85) {$C$};
+    \draw[->, line width=0.85pt] (0.65, 1.88) -- (1.35, 1.88) node[midway, above, font=\small] {$I_C(t)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Reference direction I_0
+  \draw[->, line width=0.6pt, dashed] (-0.2, 0) -- (3.3, 0) node[right, font=\small] {$I_0$};
+
+  % V_R0 along +x
+  \draw[->, line width=1.1pt] (0, 0) -- (2.1, 0) node[below, font=\small] {$V_{R0}$};
+
+  % V_L0 upward (+y), V_C0 downward (-y)
+  \draw[->, line width=1.1pt, blue!70!black] (0, 0) -- (0, 2.2) node[left, font=\small] {$V_{L0}$};
+  \draw[->, line width=1.1pt, red!75!black] (0, 0) -- (0, -0.85) node[left, font=\small] {$V_{C0}$};
+
+  % Net vertical V_L0 - V_C0 = 1.35
+  \draw[->, line width=0.95pt, blue!70!black] (2.1, 0) -- (2.1, 1.35) node[midway, right, font=\small] {$V_{L0} - V_{C0}$};
+  \draw[dashed, line width=0.55pt] (0, 1.35) -- (2.1, 1.35);
+
+  % Resultant V_0
+  \draw[->, line width=1.25pt] (0, 0) -- (2.1, 1.35) node[midway, above left, font=\small] {$V_0$};
+
+  % Phase angle phi
+  \draw[line width=0.6pt] (0.72, 0) arc (0:32.7:0.72);
+  \node[font=\small] at (0.94, 0.26) {$\phi$};
+\end{tikzpicture}
+\end{document}

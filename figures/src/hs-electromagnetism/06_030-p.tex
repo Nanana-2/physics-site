@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Top branch: R, L, C in series
+  % Resistor R
+  \draw (0, 1.6) -- (0.65, 1.6) -- (0.73, 1.74) -- (0.85, 1.46) -- (0.97, 1.74) -- (1.09, 1.46) -- (1.21, 1.74) -- (1.29, 1.6) -- (1.75, 1.6);
+  \node[above, font=\small] at (0.97, 1.76) {$R$};
+
+  % Coil L
+  \foreach \x in {1.75, 2.00, 2.25, 2.50} {
+    \draw[line width=0.95pt] (\x, 1.6) arc (180:0:0.125 and 0.22);
+  }
+  \draw (2.75, 1.6) -- (3.35, 1.6);
+  \node[above, font=\small] at (2.25, 1.86) {$L$};
+
+  % Capacitor C
+  \draw[line width=1.2pt] (3.35, 1.32) -- (3.35, 1.88);
+  \draw[line width=1.2pt] (3.60, 1.32) -- (3.60, 1.88);
+  \draw (3.60, 1.6) -- (4.30, 1.6) -- (4.30, 0) -- (2.45, 0);
+  \node[above, font=\small] at (3.48, 1.90) {$C$};
+
+  % Bottom AC source
+  \draw (0, 1.6) -- (0, 0) -- (1.85, 0);
+  \draw[line width=0.9pt] (2.15, 0) circle (0.30);
+  \draw[line width=0.8pt] (1.98, 0) .. controls (2.07, 0.20) and (2.23, -0.20) .. (2.32, 0);
+  \node[below, font=\small] at (2.15, -0.34) {$V_0,\ \omega$};
+
+  % Current arrow I(t)
+  \draw[->, line width=0.85pt] (0.12, 1.80) -- (0.58, 1.80) node[midway, above, font=\small] {$I(t)$};
+\end{tikzpicture}
+\end{document}
