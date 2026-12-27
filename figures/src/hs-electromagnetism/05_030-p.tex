@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: 3D perspective inclined rails at angle theta, vertical upward B
+  \begin{scope}[shift={(0,0)}]
+    % Top-end resistor R connecting rail ends (0, 2.0) and (1.1, 2.55)
+    \draw[line width=0.95pt] (0, 2.0) -- (0.35, 2.175) -- (0.40, 2.33) -- (0.52, 2.13) -- (0.64, 2.45) -- (0.76, 2.25) -- (0.82, 2.41) -- (1.1, 2.55);
+    \node[above left, font=\small] at (0.55, 2.38) {$R$};
+
+    % Rails sloping down-right
+    \draw[line width=1.1pt] (0, 2.0) -- (3.2, 0.15);
+    \draw[line width=1.1pt] (1.1, 2.55) -- (4.3, 0.70);
+
+    % Conductor bar across rails
+    \draw[line width=2.4pt, black!75] (1.55, 1.10) -- (2.75, 1.60);
+    \draw[->, line width=0.85pt] (2.25, 1.32) -- (2.95, 0.92) node[below, font=\small] {$v$};
+    \draw[<->, line width=0.55pt] (3.35, 0.10) -- (4.45, 0.65) node[midway, below right, font=\small] {$l$};
+
+    % Vertical upward magnetic field B
+    \foreach \x in {0.8, 2.0, 3.3} {
+      \draw[->, line width=0.7pt, blue!70!black] (\x, 1.9) -- (\x, 2.95);
+    }
+    \node[right, font=\small, blue!70!black] at (3.35, 2.75) {$\boldsymbol{B}$};
+
+    % Horizontal ground line and angle theta
+    \draw[dashed, line width=0.55pt] (0.9, 0.15) -- (3.2, 0.15);
+    \draw[line width=0.6pt] (2.35, 0.15) arc (180:150:0.85);
+    \node[font=\small] at (2.15, 0.36) {$\theta$};
+  \end{scope}
+
+  % Right: Side cross section view
+  \begin{scope}[shift={(5.4, 0.15)}]
+    \draw[line width=1.0pt] (0, 2.0) -- (2.6, 0.5);
+    \draw[dashed, line width=0.55pt] (0.7, 0.5) -- (2.6, 0.5);
+    \draw[line width=0.6pt] (1.85, 0.5) arc (180:150:0.75);
+    \node[font=\small] at (1.65, 0.70) {$\theta$};
+    \fill[black!70] (1.30, 1.25) circle (0.10);
+    \draw[->, line width=0.7pt, blue!70!black] (1.30, 1.45) -- (1.30, 2.45) node[above, font=\small] {$\boldsymbol{B}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

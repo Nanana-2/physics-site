@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes
+  \draw[->, line width=0.65pt] (-0.3, 0) -- (4.7, 0) node[right, font=\small] {$t$};
+  \draw[->, line width=0.65pt] (0, -1.7) -- (0, 1.75) node[above, font=\small] {$I(t)$};
+  \node[below left, font=\small] at (0, 0) {$0$};
+
+  % Intervals: L/v = 1.3, 2L/v = 2.6, 3L/v = 3.9; amplitude = 1.15
+  \draw[line width=1.35pt, blue!70!black] (0, -1.15) -- (1.3, -1.15);
+  \draw[line width=1.35pt, blue!70!black] (1.3, 0) -- (2.6, 0);
+  \draw[line width=1.35pt, blue!70!black] (2.6, 1.15) -- (3.9, 1.15);
+
+  % Dashed vertical transitions
+  \draw[dashed, line width=0.5pt] (1.3, -1.15) -- (1.3, 0);
+  \draw[dashed, line width=0.5pt] (2.6, 0) -- (2.6, 1.15);
+  \draw[dashed, line width=0.5pt] (3.9, 0) -- (3.9, 1.15);
+  \draw[dashed, line width=0.5pt] (0, 1.15) -- (2.6, 1.15);
+
+  % Labels
+  \node[above, font=\small] at (1.3, 0.05) {$\dfrac{L}{v}$};
+  \node[below, font=\small] at (2.6, -0.05) {$\dfrac{2L}{v}$};
+  \node[below, font=\small] at (3.9, -0.05) {$\dfrac{3L}{v}$};
+
+  \node[left, font=\small] at (0, 1.15) {$\dfrac{BLv}{R}$};
+  \node[left, font=\small] at (0, -1.15) {$-\dfrac{BLv}{R}$};
+\end{tikzpicture}
+\end{document}

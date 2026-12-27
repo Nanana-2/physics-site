@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes
+  \draw[->, line width=0.65pt] (-0.3, 0) -- (4.7, 0) node[right, font=\small] {$t$};
+  \draw[->, line width=0.65pt] (0, -0.3) -- (0, 2.55) node[above, font=\small] {$I(t)$};
+  \node[below left, font=\small] at (0, 0) {$0$};
+
+  % Asymptote E/R = 2.0
+  \draw[dashed, line width=0.65pt] (0, 2.0) -- (4.4, 2.0);
+  \node[left, font=\small] at (0, 2.0) {$\dfrac{E}{R}$};
+
+  % Exponential curve I(t) = 2.0*(1 - exp(-t)) with tau = 1.0
+  \draw[line width=1.15pt, blue!70!black]
+    plot[domain=0:4.2, samples=100] (\x, {2.0*(1 - exp(-\x))});
+
+  % Initial tangent line hitting E/R at t = tau = 1.0
+  \draw[dashed, line width=0.55pt] (0, 0) -- (1.0, 2.0);
+
+  % Point at t = tau: y = 2.0*(1 - e^{-1}) = 1.264
+  \draw[dashed, line width=0.55pt] (1.0, 0) -- (1.0, 1.264) -- (0, 1.264);
+  \fill (1.0, 1.264) circle (0.055);
+  \node[below, font=\small] at (1.0, -0.05) {$\tau = \dfrac{L}{R}$};
+  \node[left, font=\small] at (0, 1.264) {$\dfrac{E}{R}(1 - e^{-1})$};
+\end{tikzpicture}
+\end{document}
