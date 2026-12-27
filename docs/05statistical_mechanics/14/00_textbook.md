@@ -70,7 +70,7 @@ $$
 \hat{a}|\alpha\rangle = \alpha|\alpha\rangle
 $$
 
-ここで $\alpha$ は任意の複素数です。$|\alpha\rangle = \displaystyle\sum_{n=0}^\infty c_n |n\rangle$ と展開して左から $\langle n|$ を掛けると，$c_n = \dfrac{\alpha}{\sqrt{n}}c_{n-1}$ の漸化式が得られ，規格化条件から次の形が決まります。
+ここで $\alpha$ は任意の複素数です。$|\alpha\rangle = \displaystyle\sum_{n=0}^\infty c_n |n\rangle$ と展開して左から $\langle n-1|$ を掛けると，$c_n = \dfrac{\alpha}{\sqrt{n}}c_{n-1}$ の漸化式が得られ，規格化条件から次の形が決まります。
 
 $$
 |\alpha\rangle = e^{-|\alpha|^2/2}\sum_{n=0}^\infty \frac{\alpha^n}{\sqrt{n!}}|n\rangle
