@@ -1,0 +1,55 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical tube comparisons: Left = 1st resonance (l1 = 0.155 m), Right = 2nd resonance (l2 = 0.495 m)
+  % Effective antinode at y = 3.55 (Delta L = 0.35 above tube top y = 3.20)
+  % Let lambda/4 = 1.15 cm -> 1st water surface at 3.55 - 1.15 = 2.40; 2nd water surface at 3.55 - 3*1.15 = 0.10
+  \def\yt{3.20}
+  \def\ya{3.55}
+  \def\A{0.26}
+
+  % Left tube: 1st resonance
+  \begin{scope}[xshift=0cm]
+    \draw[line width=0.9pt] (-0.34,\yt) -- (-0.34,-0.25) -- (0.34,-0.25) -- (0.34,\yt);
+    \fill[gray!22] (-0.32,-0.23) rectangle (0.32,2.40);
+    \draw[line width=0.7pt] (-0.34,2.40) -- (0.34,2.40);
+    \draw[dotted, line width=0.45pt] (0,2.40) -- (0,\ya);
+    \draw[dotted, line width=0.45pt] (-0.42,\ya) -- (0.42,\ya);
+
+    % Standing wave (antinode at y=\ya, node at y=2.40): A sin(pi*(y - 2.40)/(2*1.15))
+    \draw[line width=1.0pt] plot[domain=2.40:\ya, samples=60] ({\A*sin(deg(pi*(\x-2.40)/2.30))}, \x);
+    \draw[dashed, line width=0.65pt] plot[domain=2.40:\ya, samples=60] ({-\A*sin(deg(pi*(\x-2.40)/2.30))}, \x);
+    \fill (0,2.40) circle (1.5pt);
+
+    \draw[<->, line width=0.45pt] (-0.62,2.40) -- (-0.62,\yt) node[midway, left, font=\scriptsize] {$l_1$};
+    \draw[<->, line width=0.45pt] (-0.62,\yt) -- (-0.62,\ya) node[midway, left, font=\scriptsize] {$\Delta L$};
+    \node[below, font=\scriptsize] at (0,-0.32) {$l_1 + \Delta L = \dfrac{\lambda}{4}$};
+  \end{scope}
+
+  % Right tube: 2nd resonance
+  \begin{scope}[xshift=3.0cm]
+    \draw[line width=0.9pt] (-0.34,\yt) -- (-0.34,-0.25) -- (0.34,-0.25) -- (0.34,\yt);
+    \fill[gray!22] (-0.32,-0.23) rectangle (0.32,0.10);
+    \draw[line width=0.7pt] (-0.34,0.10) -- (0.34,0.10);
+    \draw[dotted, line width=0.45pt] (0,0.10) -- (0,\ya);
+    \draw[dotted, line width=0.45pt] (-0.42,\ya) -- (0.42,\ya);
+
+    % Standing wave (antinode at \ya, node at 0.10): A sin(3*pi*(y - 0.10)/(2*3.45))
+    \draw[line width=1.0pt] plot[domain=0.10:\ya, samples=100] ({\A*sin(deg(3*pi*(\x-0.10)/6.90))}, \x);
+    \draw[dashed, line width=0.65pt] plot[domain=0.10:\ya, samples=100] ({-\A*sin(deg(3*pi*(\x-0.10)/6.90))}, \x);
+    \fill (0,0.10) circle (1.5pt);
+    \fill (0,2.40) circle (1.5pt);
+
+    \draw[<->, line width=0.45pt] (0.62,0.10) -- (0.62,\yt) node[midway, right, font=\scriptsize] {$l_2$};
+    \draw[<->, line width=0.45pt] (0.62,\yt) -- (0.62,\ya) node[midway, right, font=\scriptsize] {$\Delta L$};
+    \node[below, font=\scriptsize] at (0,-0.32) {$l_2 + \Delta L = \dfrac{3\lambda}{4}$};
+  \end{scope}
+
+  % Horizontal reference line at y = 2.40 showing l2 - l1 = lambda/2
+  \draw[dotted, line width=0.45pt] (0.34,2.40) -- (2.66,2.40);
+  \draw[dotted, line width=0.45pt] (0.34,0.10) -- (2.66,0.10);
+  \draw[<->, line width=0.45pt] (1.5,0.10) -- (1.5,2.40) node[midway, right, font=\scriptsize] {$\dfrac{\lambda}{2}$};
+\end{tikzpicture}
+\end{document}

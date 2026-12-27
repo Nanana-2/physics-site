@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Kundt's tube: metal rod on left [0..2.2] clamped at C (x=1.1), disk at x=2.2 inside glass tube [2.0..6.2], piston at x=5.8
+  % Rod
+  \draw[line width=1.6pt] (0,0) -- (2.2,0);
+  % Clamp at C (x = 1.1)
+  \draw[line width=1.0pt] (1.1,-0.25) -- (1.1,0.25);
+  \fill (1.1,0) circle (1.6pt);
+  \node[above, font=\footnotesize] at (1.1,0.25) {$\mathrm{C}$};
+  \draw[<->, line width=0.45pt] (0,-0.45) -- (2.2,-0.45) node[midway, below, font=\footnotesize] {$l$};
+
+  % Disk at x = 2.2
+  \draw[line width=1.2pt] (2.2,-0.32) -- (2.2,0.32);
+
+  % Glass tube [2.0 .. 6.2], y in [-0.45, 0.45]
+  \draw[line width=0.9pt] (2.0,0.45) -- (6.2,0.45);
+  \draw[line width=0.9pt] (2.0,-0.45) -- (6.2,-0.45);
+
+  % Piston at x = 5.8
+  \fill[gray!30] (5.8,-0.43) rectangle (6.05,0.43);
+  \draw[line width=0.9pt] (5.8,-0.45) -- (5.8,0.45);
+  \draw[line width=0.9pt] (6.05,-0.45) -- (6.05,0.45);
+  \draw[line width=1.0pt] (6.05,0) -- (6.5,0);
+
+  % Cork powder heaps at bottom y = -0.45, spaced by d = 0.85 cm from x=5.8 backwards: 4.95, 4.10, 3.25, 2.40
+  \foreach \xh in {2.40, 3.25, 4.10, 4.95} {
+    \fill[gray!65] (\xh-0.16,-0.44) .. controls (\xh-0.06,-0.25) and (\xh+0.06,-0.25) .. (\xh+0.16,-0.44) -- cycle;
+    \draw[line width=0.5pt] (\xh-0.16,-0.44) .. controls (\xh-0.06,-0.25) and (\xh+0.06,-0.25) .. (\xh+0.16,-0.44);
+  }
+
+  % Distance d between adjacent heaps 3.25 and 4.10
+  \draw[dotted, line width=0.45pt] (3.25,-0.45) -- (3.25,-0.78);
+  \draw[dotted, line width=0.45pt] (4.10,-0.45) -- (4.10,-0.78);
+  \draw[<->, line width=0.45pt] (3.25,-0.72) -- (4.10,-0.72) node[midway, below, font=\footnotesize] {$d$};
+\end{tikzpicture}
+\end{document}

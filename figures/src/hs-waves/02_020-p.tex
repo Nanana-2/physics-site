@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Horizontal string along y = 0 from A(0, 0) to pulley B(4.8, 0)
+  % Tuning fork at left: stem at x=-0.25, prongs upward at x=-0.42 and x=0.0
+  \draw[line width=1.1pt] (-0.21,-0.9) -- (-0.21,-0.32);
+  \draw[line width=1.0pt] (-0.42,-0.32) -- (0,-0.32);
+  \draw[line width=1.0pt] (-0.42,-0.32) -- (-0.42,0.45);
+  \draw[line width=1.0pt] (0,-0.32) -- (0,0.45);
+  \draw[line width=1.1pt] (-0.65,-0.9) -- (0.25,-0.9);
+  \node[above left=-1pt, font=\footnotesize] at (0,0) {$\mathrm{A}$};
+  \fill (0,0) circle (1.5pt);
+
+  % Table edge and pulley at B(4.8, -0.22), radius 0.22 -> top tangent (4.8, 0), right tangent (5.02, -0.22)
+  \draw[line width=0.95pt] (4.1,-0.9) -- (4.8,-0.9);
+  \draw[line width=0.95pt] (4.35,-0.9) -- (4.35,-1.75);
+  \draw[line width=0.9pt] (4.35,-0.9) -- (4.65,-0.44);
+  \draw[line width=0.95pt] (4.8,-0.22) circle (0.22);
+  \fill (4.8,-0.22) circle (1.3pt);
+  \node[above, font=\footnotesize] at (4.8,0.08) {$\mathrm{B}$};
+
+  % String AB with slight standing wave hint (3 loops)
+  \draw[dotted, line width=0.45pt] (0,0) -- (4.8,0);
+  \draw[line width=0.95pt] plot[domain=0:4.8, samples=100] (\x, {0.22*sin(deg(3*pi*\x/4.8))});
+  \draw[dashed, line width=0.65pt] plot[domain=0:4.8, samples=100] (\x, {-0.22*sin(deg(3*pi*\x/4.8))});
+
+  % Hanging string and mass M
+  \draw[line width=0.95pt] (5.02,-0.22) -- (5.02,-1.15);
+  \draw[line width=0.95pt] (4.76,-1.15) rectangle (5.28,-1.65);
+  \node[font=\footnotesize] at (5.02,-1.40) {$M$};
+
+  % Length dimension L between A and B
+  \draw[<->, line width=0.45pt] (0,-0.62) -- (4.8,-0.62) node[midway, below, font=\footnotesize] {$L$};
+\end{tikzpicture}
+\end{document}

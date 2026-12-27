@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Joined strings standing wave: String 1 [0..3.0] has 2 loops (A1=0.80), String 2 [3.0..5.25] has 3 loops (A2=0.40)
+  % Notice slope continuity at P: d/dx [0.80 sin(2*pi*x/3.0)] = 0.80*(2*pi/3.0) = 1.676; d/dx [0.40 sin(3*pi*(x-3.0)/2.25)] = 0.40*(3*pi/2.25) = 1.676!
+  \def\xp{3.0}
+  \def\xb{5.25}
+  \def\Aa{0.78}
+  \def\Ab{0.39}
+
+  \draw[line width=1.1pt] (0,-0.95) -- (0,0.95);
+  \draw[line width=1.1pt] (\xb,-0.95) -- (\xb,0.95);
+  \draw[dotted, line width=0.45pt] (0,0) -- (\xb,0);
+
+  % String 1 (2 loops)
+  \draw[line width=1.05pt] plot[domain=0:\xp, samples=100] (\x, {\Aa*sin(deg(2*pi*\x/\xp))});
+  \draw[dashed, line width=0.65pt] plot[domain=0:\xp, samples=100] (\x, {-\Aa*sin(deg(2*pi*\x/\xp))});
+
+  % String 2 (3 loops, continuous slope at P!)
+  \draw[line width=1.35pt] plot[domain=\xp:\xb, samples=100] (\x, {\Ab*sin(deg(3*pi*(\x-\xp)/(\xb-\xp)))});
+  \draw[dashed, line width=0.75pt] plot[domain=\xp:\xb, samples=100] (\x, {-\Ab*sin(deg(3*pi*(\x-\xp)/(\xb-\xp)))});
+
+  % Nodes
+  \foreach \xn in {0, 1.5, 3.0, 3.75, 4.5, 5.25} {
+    \fill (\xn,0) circle (1.6pt);
+  }
+
+  % Labels A, P, B and amplitudes
+  \node[above, font=\footnotesize] at (0,0.95) {$\mathrm{A}$};
+  \node[above, font=\footnotesize] at (\xp,0.12) {$\mathrm{P}$};
+  \node[above, font=\footnotesize] at (\xb,0.95) {$\mathrm{B}$};
+
+  \draw[<->, line width=0.45pt] (0.75,0) -- (0.75,\Aa) node[midway, right, font=\scriptsize] {$A_1$};
+  \draw[<->, line width=0.45pt] (3.375,0) -- (3.375,\Ab);
+  \node[above, font=\scriptsize] at (3.375,\Ab+0.04) {$A_2$};
+
+  \draw[<->, line width=0.45pt] (0,-0.92) -- (\xp,-0.92) node[midway, below, font=\scriptsize] {$l_1 = \lambda_1$};
+  \draw[<->, line width=0.45pt] (\xp,-0.92) -- (\xb,-0.92) node[midway, below, font=\scriptsize] {$l_2 = \dfrac{3}{2}\lambda_2$};
+\end{tikzpicture}
+\end{document}
