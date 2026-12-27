@@ -50,12 +50,12 @@ $$
 
 ### (1)
 
-体積 $V$ を一定に保つ準静的過程では，微小な温度変化 $\mathrm{d}T$ に対して気体が吸収する熱量は $\mathrm{d}'Q = C\,\mathrm{d}T$ であり，エントロピーの変化は $\mathrm{d}S = \dfrac{C}{T}\,\mathrm{d}T$ で与えられます。したがって，温度 $T_1$ から $T_2$ までのエントロピーの増加量 $\Delta S$ は次式のように積分できます。
+体積 $V$ を一定に保つ準静的過程では，微小な温度変化 $dT$ に対して気体が吸収する熱量は $d'Q = C\,dT$ であり，エントロピーの変化は $dS = \dfrac{C}{T}\,dT$ で与えられます。したがって，温度 $T_1$ から $T_2$ までのエントロピーの増加量 $\Delta S$ は次式のように積分できます。
 
 $$
 \begin{aligned}
-\Delta S &= \int_{T_1}^{T_2} \frac{C}{T}\,\mathrm{d}T \\
-&= \int_{T_1}^{T_2} \left(\frac{5R}{2T} - \frac{g}{T^3}\right)\mathrm{d}T \\
+\Delta S &= \int_{T_1}^{T_2} \frac{C}{T}\,dT \\
+&= \int_{T_1}^{T_2} \left(\frac{5R}{2T} - \frac{g}{T^3}\right)dT \\
 &= \left[\frac{5}{2}R\ln T + \frac{g}{2T^2}\right]_{T_1}^{T_2} \\
 &= \frac{5}{2}R\ln\frac{T_2}{T_1} + \frac{g}{2}\left(\frac{1}{T_2^2} - \frac{1}{T_1^2}\right)
 \end{aligned}
@@ -117,7 +117,7 @@ $$
 を変数分離します。
 
 $$
-\frac{\mathrm{d}V}{V + \dfrac{b}{T}} = -\frac{\mathrm{d}p}{p}
+\frac{dV}{V + \dfrac{b}{T}} = -\frac{dp}{p}
 $$
 
 $T$ を固定して両辺を積分すると，$\ln\left(V + \dfrac{b}{T}\right) = -\ln p + \text{const.}$ となるため，温度 $T$ のみに依存する関数 $f(T)$ を用いて次式が得られます。

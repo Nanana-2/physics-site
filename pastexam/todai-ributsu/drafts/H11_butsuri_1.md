@@ -60,7 +60,7 @@ $$
 井戸の内部 $-a < x < a$ における1電子の時間に依存しないシュレーディンガー方程式は次の通りです。
 
 $$
--\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\phi(x)}{\mathrm{d}x^2} = E\phi(x)
+-\frac{\hbar^2}{2m}\frac{d^2\phi(x)}{dx^2} = E\phi(x)
 $$
 
 壁の位置 $x = \pm a$ でポテンシャルが無限大となるため，境界条件は $\phi(-a) = 0$ および $\phi(a) = 0$ です。$E > 0$ として波数 $k = \dfrac{\sqrt{2mE}}{\hbar} > 0$ を導入すると，一般解は
@@ -229,18 +229,18 @@ $$
 
 $$
 \begin{aligned}
-\int_{-a}^{a}\mathrm{d}x_1 \int_{-a}^{a}\mathrm{d}x_2\, |\phi_1(x_1)\phi_1(x_2)|^2 \delta(x_1 - x_2) &= \int_{-a}^{a} |\phi_1(x)|^4\,\mathrm{d}x \\
-&= \frac{1}{a^2}\int_{-a}^{a} \cos^4\left(\frac{\pi x}{2a}\right)\mathrm{d}x
+\int_{-a}^{a}dx_1 \int_{-a}^{a}dx_2\, |\phi_1(x_1)\phi_1(x_2)|^2 \delta(x_1 - x_2) &= \int_{-a}^{a} |\phi_1(x)|^4\,dx \\
+&= \frac{1}{a^2}\int_{-a}^{a} \cos^4\left(\frac{\pi x}{2a}\right)dx
 \end{aligned}
 $$
 
-ここで変数変換 $\theta = \dfrac{\pi x}{2a}$ を行うと，$\mathrm{d}x = \dfrac{2a}{\pi}\,\mathrm{d}\theta$，積分区間は $-\dfrac{\pi}{2} \le \theta \le \dfrac{\pi}{2}$ となります。倍角公式を2回用いて積分します。
+ここで変数変換 $\theta = \dfrac{\pi x}{2a}$ を行うと，$dx = \dfrac{2a}{\pi}\,d\theta$，積分区間は $-\dfrac{\pi}{2} \le \theta \le \dfrac{\pi}{2}$ となります。倍角公式を2回用いて積分します。
 
 $$
 \begin{aligned}
-\frac{1}{a^2}\int_{-a}^{a}\cos^4\left(\frac{\pi x}{2a}\right)\mathrm{d}x &= \frac{2}{\pi a}\int_{-\pi/2}^{\pi/2}\cos^4\theta\,\mathrm{d}\theta \\
-&= \frac{2}{\pi a}\int_{-\pi/2}^{\pi/2}\left(\frac{1 + \cos 2\theta}{2}\right)^2\mathrm{d}\theta \\
-&= \frac{1}{2\pi a}\int_{-\pi/2}^{\pi/2}\left(1 + 2\cos 2\theta + \frac{1 + \cos 4\theta}{2}\right)\mathrm{d}\theta \\
+\frac{1}{a^2}\int_{-a}^{a}\cos^4\left(\frac{\pi x}{2a}\right)dx &= \frac{2}{\pi a}\int_{-\pi/2}^{\pi/2}\cos^4\theta\,d\theta \\
+&= \frac{2}{\pi a}\int_{-\pi/2}^{\pi/2}\left(\frac{1 + \cos 2\theta}{2}\right)^2d\theta \\
+&= \frac{1}{2\pi a}\int_{-\pi/2}^{\pi/2}\left(1 + 2\cos 2\theta + \frac{1 + \cos 4\theta}{2}\right)d\theta \\
 &= \frac{1}{2\pi a}\cdot\frac{3}{2}\pi \\
 &= \frac{3}{4a}
 \end{aligned}
@@ -275,8 +275,8 @@ $$
 
 $$
 \begin{aligned}
-I &= \int_{-a}^{a}\mathrm{d}x_1 \int_{-a}^{a}\mathrm{d}x_2\, \Phi_{\mathrm{s}}^*(x_1, x_2)\,\delta(x_1 - x_2)\,\phi_1(x_1)\phi_1(x_2) \\
-&= \sqrt{2}\int_{-a}^{a} \phi_1(x)^3 \phi_2(x)\,\mathrm{d}x
+I &= \int_{-a}^{a}dx_1 \int_{-a}^{a}dx_2\, \Phi_{\mathrm{s}}^*(x_1, x_2)\,\delta(x_1 - x_2)\,\phi_1(x_1)\phi_1(x_2) \\
+&= \sqrt{2}\int_{-a}^{a} \phi_1(x)^3 \phi_2(x)\,dx
 \end{aligned}
 $$
 

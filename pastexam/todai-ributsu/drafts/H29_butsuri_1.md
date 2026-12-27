@@ -129,7 +129,7 @@ $$
 \end{aligned}
 $$
 
-なので，$\mathrm{d}x_1\,\mathrm{d}x_2 = \mathrm{d}x\,\mathrm{d}y$ です。1次元調和振動子の基底波動関数のパラメータはそれぞれ質量と角振動数の積を $\hbar$ で割った量なので，
+なので，$dx_1\,dx_2 = dx\,dy$ です。1次元調和振動子の基底波動関数のパラメータはそれぞれ質量と角振動数の積を $\hbar$ で割った量なので，
 
 $$
 \begin{aligned}
@@ -163,12 +163,12 @@ $$
 \Psi(x, y; t = 0) = \left(\frac{m\omega}{\pi\hbar}\right)^{\frac{1}{2}}\exp\left(-\frac{m\omega}{\hbar}x^2 - \frac{m\omega}{4\hbar}y^2\right)
 $$
 
-フーリエ変換の反転公式より $f(x, k) = \displaystyle\int_{-\infty}^{\infty} \Psi(x, y; t = 0) e^{-iky}\,\mathrm{d}y$ を平方完成とガウス積分公式を用いて計算します。
+フーリエ変換の反転公式より $f(x, k) = \displaystyle\int_{-\infty}^{\infty} \Psi(x, y; t = 0) e^{-iky}\,dy$ を平方完成とガウス積分公式を用いて計算します。
 
 $$
 \begin{aligned}
 f(x, k)
-&= \left(\frac{m\omega}{\pi\hbar}\right)^{\frac{1}{2}} e^{-\frac{m\omega}{\hbar}x^2} \int_{-\infty}^{\infty} \exp\left[-\frac{m\omega}{4\hbar}\left(y + \frac{2i\hbar k}{m\omega}\right)^2 - \frac{\hbar k^2}{m\omega}\right]\mathrm{d}y \\
+&= \left(\frac{m\omega}{\pi\hbar}\right)^{\frac{1}{2}} e^{-\frac{m\omega}{\hbar}x^2} \int_{-\infty}^{\infty} \exp\left[-\frac{m\omega}{4\hbar}\left(y + \frac{2i\hbar k}{m\omega}\right)^2 - \frac{\hbar k^2}{m\omega}\right]dy \\
 &= \left(\frac{m\omega}{\pi\hbar}\right)^{\frac{1}{2}} \sqrt{\frac{4\pi\hbar}{m\omega}}\,\exp\left(-\frac{m\omega}{\hbar}x^2 - \frac{\hbar k^2}{m\omega}\right) \\
 &= 2\exp\left(-\frac{m\omega}{\hbar}x^2 - \frac{\hbar k^2}{m\omega}\right)
 \end{aligned}
@@ -196,8 +196,8 @@ $$
 $$
 \begin{aligned}
 \Psi(x, y; t)
-&= e^{-\frac{i}{2}\omega t}\int_{-\infty}^{\infty} \frac{\mathrm{d}k}{2\pi}\,f(x, k)\exp\left(iky - i\frac{\hbar k^2}{m}t\right) \\
-&= \frac{1}{\pi}e^{-\frac{i}{2}\omega t}e^{-\frac{m\omega}{\hbar}x^2}\int_{-\infty}^{\infty}\exp\left[-\frac{\hbar(1 + i\omega t)}{m\omega}k^2 + iky\right]\mathrm{d}k
+&= e^{-\frac{i}{2}\omega t}\int_{-\infty}^{\infty} \frac{dk}{2\pi}\,f(x, k)\exp\left(iky - i\frac{\hbar k^2}{m}t\right) \\
+&= \frac{1}{\pi}e^{-\frac{i}{2}\omega t}e^{-\frac{m\omega}{\hbar}x^2}\int_{-\infty}^{\infty}\exp\left[-\frac{\hbar(1 + i\omega t)}{m\omega}k^2 + iky\right]dk
 \end{aligned}
 $$
 
@@ -205,7 +205,7 @@ $$
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty}\exp\left(-c k^2 + iky\right)\mathrm{d}k
+\int_{-\infty}^{\infty}\exp\left(-c k^2 + iky\right)dk
 &= \sqrt{\frac{\pi}{c}}\exp\left(-\frac{y^2}{4c}\right) \\
 &= \sqrt{\frac{\pi m\omega}{\hbar(1 + i\omega t)}}\exp\left(-\frac{m\omega}{4\hbar(1 + i\omega t)}y^2\right)
 \end{aligned}

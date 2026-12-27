@@ -27,10 +27,10 @@ $$
 (1) $x$ についての $f$ の定積分
 
 $$
-I = \int_{-\infty}^{\infty} f(x, t)\,\mathrm{d}x
+I = \int_{-\infty}^{\infty} f(x, t)\,dx
 $$
 
-が保存されること，すなわち $\mathrm{d}I/\mathrm{d}t = 0$ であることを示せ。
+が保存されること，すなわち $dI/dt = 0$ であることを示せ。
 
 (2) 原点 $x = 0$ を中心とするガウス分布関数
 
@@ -64,17 +64,17 @@ $$
 
 ### (1)
 
-積分 $I = \int_{-\infty}^{\infty} f(x, t)\,\mathrm{d}x$ を $t$ で微分し，与えられた偏微分方程式を代入します。右辺は $x$ に関する1階導関数の形にまとめることができます。
+積分 $I = \int_{-\infty}^{\infty} f(x, t)\,dx$ を $t$ で微分し，与えられた偏微分方程式を代入します。右辺は $x$ に関する1階導関数の形にまとめることができます。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}I}{\mathrm{d}t} &= \int_{-\infty}^{\infty} \frac{\partial f}{\partial t}\,\mathrm{d}x \\
-&= \int_{-\infty}^{\infty} \frac{\partial}{\partial x}\left(xf + D\frac{\partial f}{\partial x}\right)\mathrm{d}x \\
+\frac{dI}{dt} &= \int_{-\infty}^{\infty} \frac{\partial f}{\partial t}\,dx \\
+&= \int_{-\infty}^{\infty} \frac{\partial}{\partial x}\left(xf + D\frac{\partial f}{\partial x}\right)dx \\
 &= \left[xf + D\frac{\partial f}{\partial x}\right]_{-\infty}^{\infty}
 \end{aligned}
 $$
 
-仮定より $f$ および $\dfrac{\partial f}{\partial x}$ は $x \to \pm\infty$ で十分速やかに $0$ に収束するため，$xf \to 0$ かつ $\dfrac{\partial f}{\partial x} \to 0$ となります。したがって $\dfrac{\mathrm{d}I}{\mathrm{d}t} = 0$ であり，$I$ は保存されます。
+仮定より $f$ および $\dfrac{\partial f}{\partial x}$ は $x \to \pm\infty$ で十分速やかに $0$ に収束するため，$xf \to 0$ かつ $\dfrac{\partial f}{\partial x} \to 0$ となります。したがって $\dfrac{dI}{dt} = 0$ であり，$I$ は保存されます。
 
 ### (2)
 
@@ -116,7 +116,7 @@ $$
 
 ### (3)
 
-$u = x - X(t)$ とおくと，$f(x, t) = \dfrac{1}{\sqrt{2\pi}\sigma(t)}\exp\!\left(-\dfrac{u^2}{2\sigma(t)^2}\right)$ です。$\dot{X} = \dfrac{\mathrm{d}X}{\mathrm{d}t}$，$\dot{\sigma} = \dfrac{\mathrm{d}\sigma}{\mathrm{d}t}$ として，左辺の $\dfrac{\partial f}{\partial t}$ を計算します。
+$u = x - X(t)$ とおくと，$f(x, t) = \dfrac{1}{\sqrt{2\pi}\sigma(t)}\exp\!\left(-\dfrac{u^2}{2\sigma(t)^2}\right)$ です。$\dot{X} = \dfrac{dX}{dt}$，$\dot{\sigma} = \dfrac{d\sigma}{dt}$ として，左辺の $\dfrac{\partial f}{\partial t}$ を計算します。
 
 $$
 \begin{aligned}
@@ -149,38 +149,38 @@ $$
 
 $f(x, t) > 0$ なので，偏微分方程式がすべての $u$ について成り立つためには，左辺と右辺の $u^0, u^1, u^2$ の係数がそれぞれ一致しなければなりません。
 
-- $u^1$ の係数より $\dfrac{\dot{X}}{\sigma^2} = -\dfrac{X}{\sigma^2}$，すなわち $\dfrac{\mathrm{d}X}{\mathrm{d}t} = -X$ です。
-- $u^0$ の係数より $-\dfrac{\dot{\sigma}}{\sigma} = 1 - \dfrac{D}{\sigma^2}$，すなわち $\dfrac{\mathrm{d}\sigma}{\mathrm{d}t} = \dfrac{D}{\sigma} - \sigma$ です。
-- $u^2$ の係数より $\dfrac{\dot{\sigma}}{\sigma^3} = -\dfrac{1}{\sigma^2} + \dfrac{D}{\sigma^4}$ となり，両辺に $\sigma^3$ を掛けると $\dfrac{\mathrm{d}\sigma}{\mathrm{d}t} = \dfrac{D}{\sigma} - \sigma$ となって $u^0$ の条件と一致します。
+- $u^1$ の係数より $\dfrac{\dot{X}}{\sigma^2} = -\dfrac{X}{\sigma^2}$，すなわち $\dfrac{dX}{dt} = -X$ です。
+- $u^0$ の係数より $-\dfrac{\dot{\sigma}}{\sigma} = 1 - \dfrac{D}{\sigma^2}$，すなわち $\dfrac{d\sigma}{dt} = \dfrac{D}{\sigma} - \sigma$ です。
+- $u^2$ の係数より $\dfrac{\dot{\sigma}}{\sigma^3} = -\dfrac{1}{\sigma^2} + \dfrac{D}{\sigma^4}$ となり，両辺に $\sigma^3$ を掛けると $\dfrac{d\sigma}{dt} = \dfrac{D}{\sigma} - \sigma$ となって $u^0$ の条件と一致します。
 
 したがって，$X(t)$ と $\sigma(t)$ の満たすべき常微分方程式は次式となります。
 
 $$
-\finalanswer{\frac{\mathrm{d}X}{\mathrm{d}t} = -X, \qquad \frac{\mathrm{d}\sigma}{\mathrm{d}t} = \frac{D}{\sigma} - \sigma}
+\finalanswer{\frac{dX}{dt} = -X, \qquad \frac{d\sigma}{dt} = \frac{D}{\sigma} - \sigma}
 $$
 
 ### (4)
 
 初期条件 $f(x, 0) = \delta(x - 1)$ は $g(x - 1, \sigma)$ の $\sigma \to 0$ の極限なので，$t = 0$ における $X(t)$ と $\sigma(t)$ の初期値は $X(0) = 1$，$\sigma(0) = 0$ です。
 
-まず $\dfrac{\mathrm{d}X}{\mathrm{d}t} = -X$ を $X(0) = 1$ のもとで解くと，$X(t) = e^{-t}$ が得られます。
+まず $\dfrac{dX}{dt} = -X$ を $X(0) = 1$ のもとで解くと，$X(t) = e^{-t}$ が得られます。
 
 次に $v(t) = \sigma(t)^2$ とおきます。設問 (3) の第2式の両辺に $2\sigma$ を掛けます。
 
 $$
-2\sigma\frac{\mathrm{d}\sigma}{\mathrm{d}t} = 2D - 2\sigma^2
+2\sigma\frac{d\sigma}{dt} = 2D - 2\sigma^2
 $$
 
-$\dfrac{\mathrm{d}v}{\mathrm{d}t} = 2\sigma\dfrac{\mathrm{d}\sigma}{\mathrm{d}t}$ を用いて整理すると，$v(t)$ に関する1階線形常微分方程式が得られます。
+$\dfrac{dv}{dt} = 2\sigma\dfrac{d\sigma}{dt}$ を用いて整理すると，$v(t)$ に関する1階線形常微分方程式が得られます。
 
 $$
-\frac{\mathrm{d}v}{\mathrm{d}t} + 2v = 2D
+\frac{dv}{dt} + 2v = 2D
 $$
 
 両辺に $e^{2t}$ を掛けます。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\bigl(e^{2t}v(t)\bigr) = 2D e^{2t}
+\frac{d}{dt}\bigl(e^{2t}v(t)\bigr) = 2D e^{2t}
 $$
 
 両辺を $0$ から $t$ まで積分します。

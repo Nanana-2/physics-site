@@ -51,7 +51,7 @@ $$
 
 (5) 比熱 $C$ を求め，温度の関数として図示せよ。ただし縦軸を $C/Nk_B$ とし，横軸を $k_B T/\varepsilon$ とせよ。
 
-つぎに，鎖状分子を温度 $T$ の状態においたまま，一定の張力 $X$ で両端を引っぱり，長さ $L$ となった場合を考える。このとき，この系では，熱力学第一法則 $T\mathrm{d}S = \mathrm{d}E - X\mathrm{d}L$ が成立している。（$N$ 個の単量体からなる系を，非常に大きな $N_T$ 個からなる系の部分系と考えると，熱浴は $N_T - N$ 個からなる非常に大きな系と考えることができる。）
+つぎに，鎖状分子を温度 $T$ の状態においたまま，一定の張力 $X$ で両端を引っぱり，長さ $L$ となった場合を考える。このとき，この系では，熱力学第一法則 $TdS = dE - XdL$ が成立している。（$N$ 個の単量体からなる系を，非常に大きな $N_T$ 個からなる系の部分系と考えると，熱浴は $N_T - N$ 個からなる非常に大きな系と考えることができる。）
 
 (6) 鎖状分子がエネルギー $E_L$ で長さ $L$ の状態にある確率 $p(E_L, L)$ は，熱浴を含む全系のエネルギーを $E_T$，長さを $L_T$ とすると，熱浴の状態密度 $\Omega(E_B) = \Omega(E_T - E_L, L_T - L)$ を用いて
 
@@ -223,7 +223,7 @@ $$
 \finalanswer{C = Nk_{\mathrm{B}}\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right)^2\frac{1}{\cosh^2\!\left(\dfrac{\varepsilon}{k_{\mathrm{B}}T}\right)}}
 $$
 
-無次元変数 $x = \dfrac{\varepsilon}{k_{\mathrm{B}}T}$ を用いると $\dfrac{C}{Nk_{\mathrm{B}}} = \dfrac{x^2}{\cosh^2 x}$ です。$t = \dfrac{k_{\mathrm{B}}T}{\varepsilon} = \dfrac{1}{x}$ の関数として調べると，低温 $t \to 0$ では $4x^2 e^{-2x} \to 0$ と急激に $0$ へ近づき，高温 $t \to \infty$ では $x^2 = \dfrac{1}{t^2} \to 0$ と減衰します。極大は $\dfrac{\mathrm{d}}{\mathrm{d}x}\left(\dfrac{x}{\cosh x}\right) = 0$ すなわち $x\tanh x = 1$（$x \simeq 1.20$，$t \simeq 0.83$）のときに現れ，最大値は約 $0.44$ です。概形は次の図のようになります。
+無次元変数 $x = \dfrac{\varepsilon}{k_{\mathrm{B}}T}$ を用いると $\dfrac{C}{Nk_{\mathrm{B}}} = \dfrac{x^2}{\cosh^2 x}$ です。$t = \dfrac{k_{\mathrm{B}}T}{\varepsilon} = \dfrac{1}{x}$ の関数として調べると，低温 $t \to 0$ では $4x^2 e^{-2x} \to 0$ と急激に $0$ へ近づき，高温 $t \to \infty$ では $x^2 = \dfrac{1}{t^2} \to 0$ と減衰します。極大は $\dfrac{d}{dx}\left(\dfrac{x}{\cosh x}\right) = 0$ すなわち $x\tanh x = 1$（$x \simeq 1.20$，$t \simeq 0.83$）のときに現れ，最大値は約 $0.44$ です。概形は次の図のようになります。
 
 <figure class="problem-figure" markdown>
 ![比熱の温度依存性](../../assets/figures/pastexam-todai-ributsu/H16_butsuri_2-s-light.svg#only-light)
@@ -239,7 +239,7 @@ $$
 p(E_L, L) \propto \exp\!\left(\frac{S_B(E_T - E_L, L_T - L) - S_B(E_T, L_T)}{k_{\mathrm{B}}}\right)
 $$
 
-熱浴に対する熱力学第一法則 $T\,\mathrm{d}S_B = \mathrm{d}E_B - X\,\mathrm{d}L_B$ より，$\mathrm{d}S_B = \dfrac{1}{T}\,\mathrm{d}E_B - \dfrac{X}{T}\,\mathrm{d}L_B$ です。したがって，熱浴のエントロピーの偏微分は次式になります。
+熱浴に対する熱力学第一法則 $T\,dS_B = dE_B - X\,dL_B$ より，$dS_B = \dfrac{1}{T}\,dE_B - \dfrac{X}{T}\,dL_B$ です。したがって，熱浴のエントロピーの偏微分は次式になります。
 
 $$
 \left(\frac{\partial S_B}{\partial E_B}\right)_{L_B} = \frac{1}{T}, \qquad \left(\frac{\partial S_B}{\partial L_B}\right)_{E_B} = -\frac{X}{T}
@@ -287,7 +287,7 @@ $$
 G = -Nk_{\mathrm{B}}T\log\!\left\{\exp\!\left(\frac{Xa - \varepsilon}{k_{\mathrm{B}}T}\right) + \exp\!\left(\frac{Xb + \varepsilon}{k_{\mathrm{B}}T}\right)\right\}
 $$
 
-熱力学第一法則 $T\,\mathrm{d}S = \mathrm{d}E - X\,\mathrm{d}L$ より，ギブスの自由エネルギー $G = E - TS - XL$ の全微分は $\mathrm{d}G = -S\,\mathrm{d}T - L\,\mathrm{d}X$ となります。したがって，鎖状分子の平均の長さ $L$ は $L = -\left(\dfrac{\partial G}{\partial X}\right)_T$ から求めることができます。
+熱力学第一法則 $T\,dS = dE - X\,dL$ より，ギブスの自由エネルギー $G = E - TS - XL$ の全微分は $dG = -S\,dT - L\,dX$ となります。したがって，鎖状分子の平均の長さ $L$ は $L = -\left(\dfrac{\partial G}{\partial X}\right)_T$ から求めることができます。
 
 $$
 \begin{aligned}

@@ -76,9 +76,9 @@ $$
 
 $$
 \begin{aligned}
-Z &= \frac{1}{h^2}\int_0^{\pi}\mathrm{d}\theta \int_0^{2\pi}\mathrm{d}\varphi \int_{-\infty}^{\infty}\mathrm{d}p_\theta \int_{-\infty}^{\infty}\mathrm{d}p_\varphi \exp\!\left[-\frac{\beta}{2I}\left(p_\theta^2 + \frac{p_\varphi^2}{\sin^2\theta}\right)\right] \\
-&= \frac{1}{h^2}\int_0^{\pi}\mathrm{d}\theta \int_0^{2\pi}\mathrm{d}\varphi \left(\sqrt{\frac{2\pi I}{\beta}}\right)\left(\sqrt{\frac{2\pi I}{\beta}}\,\sin\theta\right) \\
-&= \frac{2\pi I}{\beta h^2}\int_0^{2\pi}\mathrm{d}\varphi \int_0^{\pi}\sin\theta\,\mathrm{d}\theta \\
+Z &= \frac{1}{h^2}\int_0^{\pi}d\theta \int_0^{2\pi}d\varphi \int_{-\infty}^{\infty}dp_\theta \int_{-\infty}^{\infty}dp_\varphi \exp\!\left[-\frac{\beta}{2I}\left(p_\theta^2 + \frac{p_\varphi^2}{\sin^2\theta}\right)\right] \\
+&= \frac{1}{h^2}\int_0^{\pi}d\theta \int_0^{2\pi}d\varphi \left(\sqrt{\frac{2\pi I}{\beta}}\right)\left(\sqrt{\frac{2\pi I}{\beta}}\,\sin\theta\right) \\
+&= \frac{2\pi I}{\beta h^2}\int_0^{2\pi}d\varphi \int_0^{\pi}\sin\theta\,d\theta \\
 &= \frac{2\pi I}{\beta h^2}\cdot 2\pi \cdot 2 \\
 &= \frac{8\pi^2 I k_{\mathrm{B}} T}{h^2} \\
 &= \frac{2I k_{\mathrm{B}} T}{\hbar^2}
@@ -114,12 +114,12 @@ $$
 Z = \sum_{\ell=0}^{\infty} (2\ell + 1)\exp\!\left[-\frac{\beta\hbar^2}{2I}\ell(\ell + 1)\right]
 $$
 
-十分高温で $\dfrac{\beta\hbar^2}{2I} \ll 1$ のとき，和を $\ell = 0$ から $\infty$ までの積分で近似します。$u = \ell(\ell + 1)$ とおくと $\mathrm{d}u = (2\ell + 1)\,\mathrm{d}\ell$ なので，積分は次のように計算することができます。
+十分高温で $\dfrac{\beta\hbar^2}{2I} \ll 1$ のとき，和を $\ell = 0$ から $\infty$ までの積分で近似します。$u = \ell(\ell + 1)$ とおくと $du = (2\ell + 1)\,d\ell$ なので，積分は次のように計算することができます。
 
 $$
 \begin{aligned}
-Z &\simeq \int_0^{\infty} (2\ell + 1)\exp\!\left[-\frac{\beta\hbar^2}{2I}\ell(\ell + 1)\right]\mathrm{d}\ell \\
-&= \int_0^{\infty} \exp\!\left(-\frac{\beta\hbar^2}{2I}u\right)\mathrm{d}u \\
+Z &\simeq \int_0^{\infty} (2\ell + 1)\exp\!\left[-\frac{\beta\hbar^2}{2I}\ell(\ell + 1)\right]d\ell \\
+&= \int_0^{\infty} \exp\!\left(-\frac{\beta\hbar^2}{2I}u\right)du \\
 &= \frac{2I}{\beta\hbar^2} \\
 &= \frac{2I k_{\mathrm{B}} T}{\hbar^2}
 \end{aligned}

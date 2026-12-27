@@ -272,15 +272,15 @@ $$
 ここで一般の正定数 $D > 0$ に対し，拡散方程式 $\dfrac{\partial h}{\partial t} = D\dfrac{\partial^2 h}{\partial x^2}$ を初期条件 $h(x, 0) = e^{-x^2}$ のもとでフーリエ変換を用いて解きます。
 
 $$
-\hat{h}(k, t) = \int_{-\infty}^{\infty} h(x, t) e^{-ikx}\,\mathrm{d}x
+\hat{h}(k, t) = \int_{-\infty}^{\infty} h(x, t) e^{-ikx}\,dx
 $$
 
  とおくと，$\dfrac{\partial\hat{h}}{\partial t} = -D k^2 \hat{h}$ および初期条件
 
 $$
 \begin{aligned}
-\hat{h}(k, 0) &= \int_{-\infty}^{\infty} e^{-x^2 - ikx}\,\mathrm{d}x \\
-&= e^{-\frac{k^2}{4}}\int_{-\infty}^{\infty} e^{-\left(x + \frac{ik}{2}\right)^2}\,\mathrm{d}x \\
+\hat{h}(k, 0) &= \int_{-\infty}^{\infty} e^{-x^2 - ikx}\,dx \\
+&= e^{-\frac{k^2}{4}}\int_{-\infty}^{\infty} e^{-\left(x + \frac{ik}{2}\right)^2}\,dx \\
 &= \sqrt{\pi}\,e^{-\frac{k^2}{4}}
 \end{aligned}
 $$
@@ -301,7 +301,7 @@ $$
 
 $$
 \begin{aligned}
-h(x, t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \sqrt{\pi}\,e^{-\left(\frac{1}{4} + Dt\right)k^2 + ikx}\,\mathrm{d}k \\
+h(x, t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \sqrt{\pi}\,e^{-\left(\frac{1}{4} + Dt\right)k^2 + ikx}\,dk \\
 &= \frac{\sqrt{\pi}}{2\pi}\sqrt{\frac{\pi}{\frac{1}{4} + Dt}}\exp\!\left(-\frac{x^2}{4\left(\frac{1}{4} + Dt\right)}\right) \\
 &= \frac{1}{\sqrt{1 + 4Dt}}\exp\!\left(-\frac{x^2}{1 + 4Dt}\right)
 \end{aligned}

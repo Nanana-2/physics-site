@@ -183,7 +183,7 @@ $$
 \chi \simeq \frac{8\mu_{\mathrm{B}}^2}{k_{\mathrm{B}}T}e^{-J/(k_{\mathrm{B}}T)}
 $$
 
-$\chi(T)$ は $T \to 0$ と $T \to \infty$ の双方で $0$ に近づく正の関数であり，途中の有限温度で1つの極大をもちます。$\dfrac{\mathrm{d}\chi}{\mathrm{d}T} = 0$ を解くと $(x - 1)e^x = 3$（$x = \dfrac{J}{k_{\mathrm{B}}T}$）より $x \approx 1.60$，すなわち $k_{\mathrm{B}}T/J \approx 0.624$ で最大値 $\chi_{\max} \approx 1.61\dfrac{\mu_{\mathrm{B}}^2}{J}$ をとります。温度依存性のグラフは次の通りです。
+$\chi(T)$ は $T \to 0$ と $T \to \infty$ の双方で $0$ に近づく正の関数であり，途中の有限温度で1つの極大をもちます。$\dfrac{d\chi}{dT} = 0$ を解くと $(x - 1)e^x = 3$（$x = \dfrac{J}{k_{\mathrm{B}}T}$）より $x \approx 1.60$，すなわち $k_{\mathrm{B}}T/J \approx 0.624$ で最大値 $\chi_{\max} \approx 1.61\dfrac{\mu_{\mathrm{B}}^2}{J}$ をとります。温度依存性のグラフは次の通りです。
 
 ![反強磁性2スピン系の磁化率の温度依存性](../../assets/figures/pastexam-todai-ributsu/H10_butsuri_3-s-light.svg#only-light){ loading=lazy }
 ![反強磁性2スピン系の磁化率の温度依存性](../../assets/figures/pastexam-todai-ributsu/H10_butsuri_3-s-dark.svg#only-dark){ loading=lazy }

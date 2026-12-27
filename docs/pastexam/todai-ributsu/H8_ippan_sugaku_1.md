@@ -19,13 +19,13 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 時間 $t$ の関数 $y(t)$ に関する非線形常微分方程式
 
 $$
-\frac{\mathrm{d}^2 y}{\mathrm{d}t^2} + y = \varepsilon y^3
+\frac{d^2 y}{dt^2} + y = \varepsilon y^3
 $$
 
 を，$t = 0$ における初期条件
 
 $$
-y = 1, \qquad \frac{\mathrm{d}y}{\mathrm{d}t} = 0
+y = 1, \qquad \frac{dy}{dt} = 0
 $$
 
 のもとで考察する。ただし，$\varepsilon$ は微小な正の定数とする。必要なら，$i$ を虚数単位として，恒等式
@@ -71,8 +71,8 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}^2 y_0}{\mathrm{d}t^2} + y_0 &= 0 \\
-\frac{\mathrm{d}^2 y_1}{\mathrm{d}t^2} + y_1 &= y_0^3
+\frac{d^2 y_0}{dt^2} + y_0 &= 0 \\
+\frac{d^2 y_1}{dt^2} + y_1 &= y_0^3
 \end{aligned}
 $$
 
@@ -166,7 +166,7 @@ $$
 一方，元の非線形方程式 $y'' + y - \varepsilon y^3 = 0$ の両辺に $y'$ を掛けて積分すると，次のエネルギー保存則が得られます。
 
 $$
-\frac{1}{2}\left(\frac{\mathrm{d}y}{\mathrm{d}t}\right)^2 + V(y) = E, \qquad V(y) = \frac{1}{2}y^2 - \frac{1}{4}\varepsilon y^4
+\frac{1}{2}\left(\frac{dy}{dt}\right)^2 + V(y) = E, \qquad V(y) = \frac{1}{2}y^2 - \frac{1}{4}\varepsilon y^4
 $$
 
 ポテンシャル $V(y)$ は $y = 0$ に極小値 $0$ をもち，$y = \pm\dfrac{1}{\sqrt{\varepsilon}}$ に極大値 $\dfrac{1}{4\varepsilon}$ をもつ対称な山を形成します。初期条件 $y(0) = 1$，$y'(0) = 0$ に対するエネルギーは $E = \dfrac{1}{2} - \dfrac{1}{4}\varepsilon$ であり，微小な $\varepsilon$ すなわち $0 < \varepsilon < 1$ では $1 < \dfrac{1}{\sqrt{\varepsilon}}$ かつ $E < \dfrac{1}{4\varepsilon}$ が成り立ちます。したがって厳密解 $y(t; \varepsilon)$ はすべての時刻 $t$ でポテンシャルの谷の内部 $-1 \le y(t; \varepsilon) \le 1$ に閉じ込められた有界な周期振動解となります。

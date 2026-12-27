@@ -21,7 +21,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 (1) 次の方程式 (1) を満足する有界な1次元の関数 $\phi(x)$ を，フーリエ変換の方法によって求めたい。
 
 $$
-\left(-\frac{\mathrm{d}^2}{\mathrm{d}x^2} + \lambda^2\right)\phi(x) = \delta(x - a) \qquad \text{(1)}
+\left(-\frac{d^2}{dx^2} + \lambda^2\right)\phi(x) = \delta(x - a) \qquad \text{(1)}
 $$
 
 ただし $\delta(x)$ はデルタ関数であり，$\lambda$ は正の実数である。
@@ -81,12 +81,12 @@ $$
 
 $$
 \begin{aligned}
-\hat{\phi}(k) &= \int_{-\infty}^{\infty} \phi(x) e^{-ikx}\,\mathrm{d}x \\
-\phi(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \hat{\phi}(k) e^{ikx}\,\mathrm{d}k
+\hat{\phi}(k) &= \int_{-\infty}^{\infty} \phi(x) e^{-ikx}\,dx \\
+\phi(x) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \hat{\phi}(k) e^{ikx}\,dk
 \end{aligned}
 $$
 
-方程式 (1) の両辺に $e^{-ikx}$ を掛けて全実軸で積分します。有界なグリーン関数は $|x| \to \infty$ で $\phi(x), \phi'(x) \to 0$ を満たすため，部分積分を2回行うことで $-\dfrac{\mathrm{d}^2\phi}{\mathrm{d}x^2}$ のフーリエ変換は $k^2\hat{\phi}(k)$ となります。またデルタ関数のフーリエ変換は $\int_{-\infty}^{\infty}\delta(x - a)e^{-ikx}\,\mathrm{d}x = e^{-ika}$ です。
+方程式 (1) の両辺に $e^{-ikx}$ を掛けて全実軸で積分します。有界なグリーン関数は $|x| \to \infty$ で $\phi(x), \phi'(x) \to 0$ を満たすため，部分積分を2回行うことで $-\dfrac{d^2\phi}{dx^2}$ のフーリエ変換は $k^2\hat{\phi}(k)$ となります。またデルタ関数のフーリエ変換は $\int_{-\infty}^{\infty}\delta(x - a)e^{-ikx}\,dx = e^{-ika}$ です。
 
 したがって $\hat{\phi}(k)$ の満たす方程式は次の通りです。
 
@@ -109,7 +109,7 @@ $$
 (1)(a) で得た $\hat{\phi}(k)$ をフーリエ逆変換します。
 
 $$
-\phi(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{e^{ik(x - a)}}{k^2 + \lambda^2}\,\mathrm{d}k
+\phi(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{e^{ik(x - a)}}{k^2 + \lambda^2}\,dk
 $$
 
 複素 $k$ 平面において被積分関数 $g(k) = \dfrac{e^{ik(x - a)}}{(k - i\lambda)(k + i\lambda)}$ は上半面の $k = +i\lambda$ と下半面の $k = -i\lambda$ に1位の極をもちます。$x - a$ の符号で積分経路を閉じ分けます。

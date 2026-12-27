@@ -118,7 +118,7 @@ $x=0$ の条件だけを満たす解 $g_\alpha(x;\lambda)$ を作ると，固有
 固有値方程式は次のように書き換えられます。
 
 $$
-\frac{\mathrm{d}^2 f_\alpha}{\mathrm{d}x^2} + \left(\lambda + m_\alpha^2\right) f_\alpha = 0
+\frac{d^2 f_\alpha}{dx^2} + \left(\lambda + m_\alpha^2\right) f_\alpha = 0
 $$
 
 $\lambda + m_\alpha^2$ の符号で場合分けして調べます。
@@ -147,7 +147,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}}{\mathrm{d}s}\lambda^{-s} &= \frac{\mathrm{d}}{\mathrm{d}s}e^{-s\ln\lambda} \\
+\frac{d}{ds}\lambda^{-s} &= \frac{d}{ds}e^{-s\ln\lambda} \\
 &= -\lambda^{-s}\ln\lambda
 \end{aligned}
 $$
@@ -155,7 +155,7 @@ $$
 したがって，
 
 $$
-\finalanswer{\frac{\mathrm{d}}{\mathrm{d}s}\lambda^{-s}=-\lambda^{-s}\ln\lambda}
+\finalanswer{\frac{d}{ds}\lambda^{-s}=-\lambda^{-s}\ln\lambda}
 $$
 
 (ii) (i) の結果を用いて $Z(s)$ を $s$ で微分します。
@@ -194,7 +194,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{1}{\tilde{g}_\alpha(\lambda)}\frac{\mathrm{d}\tilde{g}_\alpha(\lambda)}{\mathrm{d}\lambda} &= \frac{k_\alpha^{(n)} + \mathcal{O}\!\left(\lambda - \lambda_\alpha^{(n)}\right)}{k_\alpha^{(n)}\left(\lambda - \lambda_\alpha^{(n)}\right) + \mathcal{O}\!\left[\left(\lambda - \lambda_\alpha^{(n)}\right)^2\right]} \\
+\frac{1}{\tilde{g}_\alpha(\lambda)}\frac{d\tilde{g}_\alpha(\lambda)}{d\lambda} &= \frac{k_\alpha^{(n)} + \mathcal{O}\!\left(\lambda - \lambda_\alpha^{(n)}\right)}{k_\alpha^{(n)}\left(\lambda - \lambda_\alpha^{(n)}\right) + \mathcal{O}\!\left[\left(\lambda - \lambda_\alpha^{(n)}\right)^2\right]} \\
 &= \frac{1}{\lambda - \lambda_\alpha^{(n)}} + \mathcal{O}(1)
 \end{aligned}
 $$
@@ -203,7 +203,7 @@ $$
 
 $$
 \begin{aligned}
-\int_C \lambda^{-s} \left[\frac{1}{\tilde{g}_2(\lambda)}\frac{\mathrm{d}\tilde{g}_2(\lambda)}{\mathrm{d}\lambda} - \frac{1}{\tilde{g}_1(\lambda)}\frac{\mathrm{d}\tilde{g}_1(\lambda)}{\mathrm{d}\lambda}\right]\mathrm{d}\lambda &= 2\pi i \sum_{n=1}^{\infty} \left[\left(\lambda_2^{(n)}\right)^{-s} - \left(\lambda_1^{(n)}\right)^{-s}\right] \\
+\int_C \lambda^{-s} \left[\frac{1}{\tilde{g}_2(\lambda)}\frac{d\tilde{g}_2(\lambda)}{d\lambda} - \frac{1}{\tilde{g}_1(\lambda)}\frac{d\tilde{g}_1(\lambda)}{d\lambda}\right]d\lambda &= 2\pi i \sum_{n=1}^{\infty} \left[\left(\lambda_2^{(n)}\right)^{-s} - \left(\lambda_1^{(n)}\right)^{-s}\right] \\
 &= 2\pi i\,Z(s)
 \end{aligned}
 $$
@@ -219,14 +219,14 @@ $$
 - 経路 $C_{\mathrm{in}}$ はブランチカットの下側です。$r = \infty \to 0$ で積分します。$\lambda = r e^{i\theta}$ より $\lambda^{-s} = r^{-s} e^{-i\theta s}$。
 - 経路 $C_{\mathrm{out}}$ はブランチカットの上側です。$r = 0 \to \infty$ で積分します。$\lambda = r e^{i(\theta - 2\pi)}$ より $\lambda^{-s} = r^{-s} e^{-i\theta s} e^{2\pi i s}$。
 
-被積分関数の大括弧内は $\dfrac{\mathrm{d}}{\mathrm{d}\lambda}\ln\dfrac{\tilde{g}_2(\lambda)}{\tilde{g}_1(\lambda)}$ であり，ブランチカットをまたいでも1価正則なので，経路を $C_{\mathrm{in}} + C_{\mathrm{out}}$ に変形すると次のようになります。原点周りの微小円の寄与は $\operatorname{Re}s<1$ の範囲で $0$ になります。
+被積分関数の大括弧内は $\dfrac{d}{d\lambda}\ln\dfrac{\tilde{g}_2(\lambda)}{\tilde{g}_1(\lambda)}$ であり，ブランチカットをまたいでも1価正則なので，経路を $C_{\mathrm{in}} + C_{\mathrm{out}}$ に変形すると次のようになります。原点周りの微小円の寄与は $\operatorname{Re}s<1$ の範囲で $0$ になります。
 
 $$
 \begin{aligned}
 Z(s)
-&= \frac{1}{2\pi i}\left[\int_\infty^0 r^{-s} e^{-i\theta s}\,\frac{\mathrm{d}}{\mathrm{d}r}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,\mathrm{d}r
- + \int_0^\infty r^{-s} e^{-i\theta s} e^{2\pi i s}\,\frac{\mathrm{d}}{\mathrm{d}r}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,\mathrm{d}r\right] \\
-&= \frac{e^{-i\theta s}\left(e^{2\pi i s} - 1\right)}{2\pi i}\int_0^\infty r^{-s}\,\frac{\mathrm{d}}{\mathrm{d}r}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,\mathrm{d}r
+&= \frac{1}{2\pi i}\left[\int_\infty^0 r^{-s} e^{-i\theta s}\,\frac{d}{dr}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,dr
+ + \int_0^\infty r^{-s} e^{-i\theta s} e^{2\pi i s}\,\frac{d}{dr}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,dr\right] \\
+&= \frac{e^{-i\theta s}\left(e^{2\pi i s} - 1\right)}{2\pi i}\int_0^\infty r^{-s}\,\frac{d}{dr}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,dr
 \end{aligned}
 $$
 
@@ -244,7 +244,7 @@ $$
 
 $$
 \begin{aligned}
-Z'(0) &= F'(0)\int_0^\infty \frac{\mathrm{d}}{\mathrm{d}r}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,\mathrm{d}r \\
+Z'(0) &= F'(0)\int_0^\infty \frac{d}{dr}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,dr \\
 &= \left[\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\right]_0^\infty \\
 &= 0 - \ln\frac{\tilde{g}_2(0)}{\tilde{g}_1(0)} \\
 &= \ln\frac{\tilde{g}_1(0)}{\tilde{g}_2(0)}

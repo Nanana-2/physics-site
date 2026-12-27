@@ -70,12 +70,12 @@ $$
 \nabla\times\mathbf{E} = -\frac{\partial\mathbf{B}}{\partial t}
 $$
 
-を用います。媒質 $(\mathrm{I})$ と媒質 $(\mathrm{II})$ の境界面を垂直にまたぐ微小な長方形閉経路 $C$ をとります。境界面に平行な辺の長さを $\Delta l$，垂直な辺の長さを $\Delta h$ とし，閉経路 $C$ が囲む長方形領域を $S$，その面積ベクトルを $\mathrm{d}\mathbf{S}$ とします。
+を用います。媒質 $(\mathrm{I})$ と媒質 $(\mathrm{II})$ の境界面を垂直にまたぐ微小な長方形閉経路 $C$ をとります。境界面に平行な辺の長さを $\Delta l$，垂直な辺の長さを $\Delta h$ とし，閉経路 $C$ が囲む長方形領域を $S$，その面積ベクトルを $d\mathbf{S}$ とします。
 
 ファラデーの法則を曲面 $S$ 上で面積分し，左辺にストークスの定理を用います。
 
 $$
-\oint_C \mathbf{E}\cdot\mathrm{d}\mathbf{l} = -\int_S \frac{\partial\mathbf{B}}{\partial t}\cdot\mathrm{d}\mathbf{S}
+\oint_C \mathbf{E}\cdot d\mathbf{l} = -\int_S \frac{\partial\mathbf{B}}{\partial t}\cdot d\mathbf{S}
 $$
 
 長方形の各辺に沿う線積分は，$\Delta h \to 0$ の極限で垂直な2辺の寄与が $O(\Delta h) \to 0$ となり消えます。また右辺の面積分も，境界面上で $\dfrac{\partial\mathbf{B}}{\partial t}$ が有限であるため面積 $\Delta l\Delta h \to 0$ とともに $0$ に収束します。残る平行な2辺の寄与より次式が得られます。
@@ -103,7 +103,7 @@ $$
 ガウスの法則を体積 $V$ で積分し，左辺にガウスの発散定理を用います。
 
 $$
-\oint_{\partial V} \mathbf{D}\cdot\mathrm{d}\mathbf{S} = \int_V \rho\,\mathrm{d}V
+\oint_{\partial V} \mathbf{D}\cdot d\mathbf{S} = \int_V \rho\,dV
 $$
 
 ここで $\Delta h \to 0$ の極限をとります。左辺では円柱側面の面積が $O(\Delta h) \to 0$ となるため側面の寄与が消え，上下の底面のみが残ります。右辺では体積電荷の寄与が $O(\Delta h) \to 0$ となり，境界面上の表面電荷密度 $Q$ のみが残って $Q\Delta S$ となります。

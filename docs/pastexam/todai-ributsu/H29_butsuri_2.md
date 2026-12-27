@@ -59,7 +59,7 @@ $f(x)$ を求めよ。
 (5) セルフ・コンシステント方程式を利用して，$T > T_{\mathrm{N}}$ における1スピンあたりの帯磁率
 
 $$
-\chi = \lim_{H \to 0}\frac{\mathrm{d}}{\mathrm{d}H}\left(\mu\frac{\langle\sigma_{\mathrm{A}}\rangle + \langle\sigma_{\mathrm{B}}\rangle}{2}\right)
+\chi = \lim_{H \to 0}\frac{d}{dH}\left(\mu\frac{\langle\sigma_{\mathrm{A}}\rangle + \langle\sigma_{\mathrm{B}}\rangle}{2}\right)
 $$
 
 を求めよ。
@@ -175,7 +175,7 @@ $$
 
 $$
 \begin{aligned}
-\chi &= \lim_{H \to 0}\frac{\mathrm{d}}{\mathrm{d}H}(\mu\sigma) \\
+\chi &= \lim_{H \to 0}\frac{d}{dH}(\mu\sigma) \\
 &= \frac{\mu^2}{k_{\mathrm{B}}T + 4J} \\
 &= \frac{\mu^2}{k_{\mathrm{B}}(T + T_{\mathrm{N}})}
 \end{aligned}

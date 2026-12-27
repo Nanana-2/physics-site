@@ -48,7 +48,7 @@ $$
 
 (5) 反射電力の入射電力に対する割合（電力反射率）を，微小量 $\sqrt{\omega \epsilon_{\mathrm{d}} / \sigma_{\mathrm{m}}}$ の 1 次までの近似で求めよ。
 
-(6) 導体内における $xy$ 面上単位面積当たりの抵抗損失電力 $\left\langle \int_0^\infty \boldsymbol{j} \cdot \boldsymbol{E}\,\mathrm{d}z \right\rangle$（ただし $\langle \ \rangle$ は時間平均を表す）を $\sqrt{\omega \epsilon_{\mathrm{d}} / \sigma_{\mathrm{m}}}$ の 1 次までの近似で求め，その $xy$ 面上単位面積当たりの入射電力に対する割合を表せ。
+(6) 導体内における $xy$ 面上単位面積当たりの抵抗損失電力 $\left\langle \int_0^\infty \boldsymbol{j} \cdot \boldsymbol{E}\,dz \right\rangle$（ただし $\langle \ \rangle$ は時間平均を表す）を $\sqrt{\omega \epsilon_{\mathrm{d}} / \sigma_{\mathrm{m}}}$ の 1 次までの近似で求め，その $xy$ 面上単位面積当たりの入射電力に対する割合を表せ。
 
 > 出典：東京大学大学院理学系研究科物理学専攻 平成26年度修士課程入学試験 物理学 第3問（引用元：<https://www.phys.s.u-tokyo.ac.jp/>）。Web掲載にあたり数式をテキスト化し，小問番号の表記を整えています。解答・解説は当サイトが独自に作成したもので，東京大学が公表したものではありません。
 
@@ -125,7 +125,7 @@ $$
 境界面 $z = 0$ をまたぎ，境界面に平行な辺の長さ $\ell$，垂直な辺の長さ $h$ を持つ微小な長方形閉路 $C$ を考えます。閉路が囲む面を $S$ とします。(3) 式および (4) 式の両辺を面 $S$ 上で面積分し，ストークスの定理を用いると次式が得られます。
 
 $$
-\oint_C \boldsymbol{E} \cdot \mathrm{d}\boldsymbol{l} = -\int_S \frac{\partial \boldsymbol{B}}{\partial t}\cdot \mathrm{d}\boldsymbol{S}, \qquad \oint_C \boldsymbol{H} \cdot \mathrm{d}\boldsymbol{l} = \int_S \left(\boldsymbol{j} + \frac{\partial \boldsymbol{D}}{\partial t}\right)\cdot \mathrm{d}\boldsymbol{S}
+\oint_C \boldsymbol{E} \cdot d\boldsymbol{l} = -\int_S \frac{\partial \boldsymbol{B}}{\partial t}\cdot d\boldsymbol{S}, \qquad \oint_C \boldsymbol{H} \cdot d\boldsymbol{l} = \int_S \left(\boldsymbol{j} + \frac{\partial \boldsymbol{D}}{\partial t}\right)\cdot d\boldsymbol{S}
 $$
 
 ここで $\ell$ を固定して $h \to 0$ の極限をとります。導体は有限の電気伝導度 $\sigma_{\mathrm{m}}$ を持つため $\boldsymbol{j} = \sigma_{\mathrm{m}}\boldsymbol{E}$ は有限であり，境界面に面電流は流れません。また $\dfrac{\partial \boldsymbol{B}}{\partial t}$ および $\dfrac{\partial \boldsymbol{D}}{\partial t}$ も有限なので，いずれの右辺の面積分も $h \to 0$ で $0$ に収束します。したがって，境界面に平行な電場・磁場の成分を，接線成分 $\boldsymbol{E}_{\parallel}$，$\boldsymbol{H}_{\parallel}$ と書きます。両成分は $z=0$ で連続です。透磁率は両媒質とも $\mu_0$ なので，$\boldsymbol{B}_{\parallel}$ も連続です。
@@ -214,8 +214,8 @@ $$
 
 $$
 \begin{aligned}
-P_{\mathrm{loss}} &= \left\langle \int_0^\infty \boldsymbol{j} \cdot \boldsymbol{E}\,\mathrm{d}z \right\rangle \\
-&= \frac{1}{2}\sigma_{\mathrm{m}} |E_{\mathrm{m}0}|^2 \int_0^\infty e^{-2z/\delta}\,\mathrm{d}z \\
+P_{\mathrm{loss}} &= \left\langle \int_0^\infty \boldsymbol{j} \cdot \boldsymbol{E}\,dz \right\rangle \\
+&= \frac{1}{2}\sigma_{\mathrm{m}} |E_{\mathrm{m}0}|^2 \int_0^\infty e^{-2z/\delta}\,dz \\
 &= \frac{1}{4}\sigma_{\mathrm{m}} \delta |E_{\mathrm{m}0}|^2
 \end{aligned}
 $$

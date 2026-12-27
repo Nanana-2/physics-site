@@ -48,7 +48,7 @@ $$
 (i) 複素変数 $z$ の関数で，考えている領域で正則である $g(z)$ の表式
 
 $$
-\frac{1}{g(z)}\frac{\mathrm{d}g(z)}{\mathrm{d}z}, \qquad \frac{1}{g(z)}\frac{\mathrm{d}^2 g(z)}{\mathrm{d}z^2}
+\frac{1}{g(z)}\frac{dg(z)}{dz}, \qquad \frac{1}{g(z)}\frac{d^2 g(z)}{dz^2}
 $$
 
 を $\lambda(z) = \log(g(z))$ を用いてそれぞれ書き換えよ。
@@ -64,7 +64,7 @@ $$
 (iii) 複素積分
 
 $$
-\oint_C \frac{\mathrm{d}z_1}{2\pi i}\,z_1 f(\vec{z})
+\oint_C \frac{dz_1}{2\pi i}\,z_1 f(\vec{z})
 $$
 
 を求めよ。ここで積分経路 $C$ は内部に $z_2, z_3, z_4$ を含む円を反時計回りに一周する経路であり，$i$ は虚数単位である。
@@ -127,22 +127,22 @@ $$
 $g(z)\ne0$ となる点の近傍で正則な対数の枝を選び，$\lambda(z)=\log g(z)$ とします。領域全体で同じ枝を選ぶ必要はありません。この近傍で $z$ 微分すると，
 
 $$
-\frac{\mathrm{d}\lambda}{\mathrm{d}z} = \frac{1}{g(z)}\frac{\mathrm{d}g(z)}{\mathrm{d}z}
+\frac{d\lambda}{dz} = \frac{1}{g(z)}\frac{dg(z)}{dz}
 $$
 
 両辺をさらに $z$ で微分します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}^2\lambda}{\mathrm{d}z^2} &= -\frac{1}{g(z)^2}\left(\frac{\mathrm{d}g(z)}{\mathrm{d}z}\right)^2 + \frac{1}{g(z)}\frac{\mathrm{d}^2 g(z)}{\mathrm{d}z^2} \\
-&= -\left(\frac{\mathrm{d}\lambda}{\mathrm{d}z}\right)^2 + \frac{1}{g(z)}\frac{\mathrm{d}^2 g(z)}{\mathrm{d}z^2}
+\frac{d^2\lambda}{dz^2} &= -\frac{1}{g(z)^2}\left(\frac{dg(z)}{dz}\right)^2 + \frac{1}{g(z)}\frac{d^2 g(z)}{dz^2} \\
+&= -\left(\frac{d\lambda}{dz}\right)^2 + \frac{1}{g(z)}\frac{d^2 g(z)}{dz^2}
 \end{aligned}
 $$
 
-これを $\dfrac{1}{g(z)}\dfrac{\mathrm{d}^2 g(z)}{\mathrm{d}z^2}$ について整理すると，次式が得られます。
+これを $\dfrac{1}{g(z)}\dfrac{d^2 g(z)}{dz^2}$ について整理すると，次式が得られます。
 
 $$
-\finalanswer{\frac{1}{g(z)}\frac{\mathrm{d}g(z)}{\mathrm{d}z} = \frac{\mathrm{d}\lambda}{\mathrm{d}z}, \qquad \frac{1}{g(z)}\frac{\mathrm{d}^2 g(z)}{\mathrm{d}z^2} = \frac{\mathrm{d}^2\lambda}{\mathrm{d}z^2} + \left(\frac{\mathrm{d}\lambda}{\mathrm{d}z}\right)^2}
+\finalanswer{\frac{1}{g(z)}\frac{dg(z)}{dz} = \frac{d\lambda}{dz}, \qquad \frac{1}{g(z)}\frac{d^2 g(z)}{dz^2} = \frac{d^2\lambda}{dz^2} + \left(\frac{d\lambda}{dz}\right)^2}
 $$
 
 ### (2)(ii)
@@ -187,7 +187,7 @@ $$
 
 $$
 \begin{aligned}
-\oint_C \frac{\mathrm{d}z_1}{2\pi i}\,z_1 f(\vec{z}) &= \sum_{j=2}^4 \operatorname{Res}_{z_1 = z_j}\bigl(z_1 f(\vec{z})\bigr) \\
+\oint_C \frac{dz_1}{2\pi i}\,z_1 f(\vec{z}) &= \sum_{j=2}^4 \operatorname{Res}_{z_1 = z_j}\bigl(z_1 f(\vec{z})\bigr) \\
 &= 2\left(\frac{z_2 - z_3}{z_2 - z_3} + \frac{z_2 - z_4}{z_2 - z_4} + \frac{z_3 - z_4}{z_3 - z_4}\right) \\
 &= 2(1 + 1 + 1) \\
 &= 6
@@ -195,5 +195,5 @@ $$
 $$
 
 $$
-\finalanswer{\oint_C\frac{\mathrm{d}z_1}{2\pi i}\,z_1f(\vec z)=6}
+\finalanswer{\oint_C\frac{dz_1}{2\pi i}\,z_1f(\vec z)=6}
 $$

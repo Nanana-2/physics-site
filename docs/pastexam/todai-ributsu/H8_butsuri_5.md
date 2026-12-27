@@ -29,7 +29,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 
 (1) 電子に対する Schrödinger 方程式を書き，その固有値および固有関数を求めよ。電子の質量を $m$ とし，円筒（半径 $r$）の軸方向には長さ $L$ の周期的境界条件があるとせよ。
 
-(2) 円筒の代わりに，直線の上を電子が自由運動するとしたときに，状態密度 $D(E)$ を，導き方を示しながら求めよ。（$D(E)$ は $E$ と $E + \mathrm{d}E$ とのエネルギー間隔（$\mathrm{d}E$ は微小）中の状態数が $D(E)\mathrm{d}E$ で与えられるような量である。）長さ $L$ の周期的境界条件があるとしてよい（$L$ は十分大きいとする）。
+(2) 円筒の代わりに，直線の上を電子が自由運動するとしたときに，状態密度 $D(E)$ を，導き方を示しながら求めよ。（$D(E)$ は $E$ と $E + dE$ とのエネルギー間隔（$dE$ は微小）中の状態数が $D(E)dE$ で与えられるような量である。）長さ $L$ の周期的境界条件があるとしてよい（$L$ は十分大きいとする）。
 
 これを参考にして，円筒上の問題での状態密度を求め，$L \gg r$ のときにその概形を描け。
 
@@ -75,7 +75,7 @@ $$
 
 ### (1)
 
-円筒の軸方向座標を $0 \le z < L$ の $z$，円周方向の角度を $0 \le \theta < 2\pi$ の $\theta$ とします。半径 $r$ の円筒面上の弧長要素は $\mathrm{d}s^2 = \mathrm{d}z^2 + r^2\,\mathrm{d}\theta^2$ なので，2次元ラプラシアンは $\dfrac{\partial^2}{\partial z^2} + \dfrac{1}{r^2}\dfrac{\partial^2}{\partial\theta^2}$ となります。したがって電子に対する定常状態のシュレーディンガー方程式は次式です。
+円筒の軸方向座標を $0 \le z < L$ の $z$，円周方向の角度を $0 \le \theta < 2\pi$ の $\theta$ とします。半径 $r$ の円筒面上の弧長要素は $ds^2 = dz^2 + r^2\,d\theta^2$ なので，2次元ラプラシアンは $\dfrac{\partial^2}{\partial z^2} + \dfrac{1}{r^2}\dfrac{\partial^2}{\partial\theta^2}$ となります。したがって電子に対する定常状態のシュレーディンガー方程式は次式です。
 
 $$
 -\frac{\hbar^2}{2m}\left(\frac{\partial^2}{\partial z^2} + \frac{1}{r^2}\frac{\partial^2}{\partial\theta^2}\right)\psi(z, \theta) = E\,\psi(z, \theta)
@@ -105,7 +105,7 @@ N_{1\mathrm{D}}(E) &= \frac{L}{2\pi}\cdot 2\sqrt{\frac{2m E}{\hbar^2}} \\
 \end{aligned}
 $$
 
-状態密度 $D_{1\mathrm{D}}(E) = \dfrac{\mathrm{d}N_{1\mathrm{D}}(E)}{\mathrm{d}E}$ を計算すると次式が得られます。
+状態密度 $D_{1\mathrm{D}}(E) = \dfrac{dN_{1\mathrm{D}}(E)}{dE}$ を計算すると次式が得られます。
 
 $$
 D_{1\mathrm{D}}(E) = \begin{cases} \dfrac{L}{\pi\hbar}\sqrt{\dfrac{m}{2E}} & (E > 0) \\[10pt] 0 & (E \le 0) \end{cases}
@@ -133,7 +133,7 @@ $E_1 = \dfrac{\hbar^2}{2mr^2}$ とおくと，エネルギーが各サブバン�
 
 $$
 \begin{aligned}
-D_{\mathrm{cyl}}(E) &\approx \int_{-\sqrt{2mE}r/\hbar}^{\sqrt{2mE}r/\hbar} \frac{L}{\pi\hbar}\sqrt{\frac{m}{2(E - \hbar^2\ell^2/2mr^2)}}\,\mathrm{d}\ell \\
+D_{\mathrm{cyl}}(E) &\approx \int_{-\sqrt{2mE}r/\hbar}^{\sqrt{2mE}r/\hbar} \frac{L}{\pi\hbar}\sqrt{\frac{m}{2(E - \hbar^2\ell^2/2mr^2)}}\,d\ell \\
 &= \frac{m r L}{\hbar^2}
 \end{aligned}
 $$

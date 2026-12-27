@@ -40,13 +40,13 @@ exam_modified: Web掲載にあたり数式をテキスト化し，図を描き�
 左側のポテンシャル井戸の幅が $a$ のとき（$L \le a \le 2L$）に粒子が取り得る固有状態を $\phi_n(x, a)$，その固有エネルギーを $\varepsilon_n(a)$（$n$ は負でない整数）と書く。$\phi_n(x, a)$ は規格直交化されているものとする。$t = 0$ で基底状態にいた粒子の，時間 $t$ での波動関数をつぎのように展開する。
 
 $$
-\psi(x, t) = \sum_{n} c_n(t)\phi_n(x, a)\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,\mathrm{d}\tau\right\}.
+\psi(x, t) = \sum_{n} c_n(t)\phi_n(x, a)\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,d\tau\right\}.
 $$
 
 $a$ が時間に依存することに注意して，時間に依存する波動方程式から，係数ベクトル $\{c_n(t)\}$ の満たすべき関係式が次の形に書けることを示し，$a$ や $t$ によらない係数行列 $J_{mn}$ の表式を求めよ。
 
 $$
-\frac{\mathrm{d}c_n(t)}{\mathrm{d}t} = -\sum_{m} c_m(t)\frac{1}{a}\frac{\mathrm{d}a}{\mathrm{d}t} J_{mn}\exp\!\left\{+\frac{i}{\hbar}\int_{0}^{t} \bigl[\varepsilon_n(a) - \varepsilon_m(a)\bigr]\mathrm{d}\tau\right\}.
+\frac{dc_n(t)}{dt} = -\sum_{m} c_m(t)\frac{1}{a}\frac{da}{dt} J_{mn}\exp\!\left\{+\frac{i}{\hbar}\int_{0}^{t} \bigl[\varepsilon_n(a) - \varepsilon_m(a)\bigr]d\tau\right\}.
 $$
 
 ただし $J_{nn} = 0$ である。次にこの関係式を用いて，ある条件の下で断熱定理（$c_n(t) \simeq c_n(0)$）が成り立つことを説明せよ。
@@ -70,7 +70,7 @@ $$
 粒子は $0 < x < L$ に閉じ込められているため，この領域での時間によらないシュレーディンガー方程式は次式になります。
 
 $$
--\frac{\hbar^2}{2m}\frac{\mathrm{d}^2 \psi}{\mathrm{d}x^2} = E\psi
+-\frac{\hbar^2}{2m}\frac{d^2 \psi}{dx^2} = E\psi
 $$
 
 境界条件は $\psi(0) = \psi(L) = 0$ です。波数を $k = \dfrac{\sqrt{2mE}}{\hbar}$ とおくと，この境界条件を満たす解は正の整数 $n$ に対して $\sin(kx)$ の形となり，$kL = n\pi$ です。基底状態は $n = 1$ のときなので，エネルギー $E_0$ と規格化された波動関数 $\psi_0(x)$ は次式になります。
@@ -98,9 +98,9 @@ $$
 
 $$
 \begin{aligned}
-c_1 &= \int_{0}^{2L} \varphi_1^*(x)\psi_0(x)\,\mathrm{d}x \\
-&= \frac{\sqrt{2}}{L}\int_{0}^{L} \sin\!\left(\frac{\pi x}{2L}\right)\sin\!\left(\frac{\pi x}{L}\right)\mathrm{d}x \\
-&= \frac{\sqrt{2}}{2L}\int_{0}^{L} \left\{\cos\!\left(\frac{\pi x}{2L}\right) - \cos\!\left(\frac{3\pi x}{2L}\right)\right\}\mathrm{d}x \\
+c_1 &= \int_{0}^{2L} \varphi_1^*(x)\psi_0(x)\,dx \\
+&= \frac{\sqrt{2}}{L}\int_{0}^{L} \sin\!\left(\frac{\pi x}{2L}\right)\sin\!\left(\frac{\pi x}{L}\right)dx \\
+&= \frac{\sqrt{2}}{2L}\int_{0}^{L} \left\{\cos\!\left(\frac{\pi x}{2L}\right) - \cos\!\left(\frac{3\pi x}{2L}\right)\right\}dx \\
 &= \frac{\sqrt{2}}{2L}\left[\frac{2L}{\pi}\sin\!\left(\frac{\pi x}{2L}\right) - \frac{2L}{3\pi}\sin\!\left(\frac{3\pi x}{2L}\right)\right]_{0}^{L} \\
 &= \frac{\sqrt{2}}{\pi}\left(1 + \frac{1}{3}\right) \\
 &= \frac{4\sqrt{2}}{3\pi}
@@ -120,8 +120,8 @@ $$
 
 $$
 \begin{aligned}
-\langle E \rangle &= \int_{0}^{2L} \psi_0^*(x)\left(-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2}{\mathrm{d}x^2}\right)\psi_0(x)\,\mathrm{d}x \\
-&= \int_{0}^{L} \psi_0^*(x)\,E_0\psi_0(x)\,\mathrm{d}x \\
+\langle E \rangle &= \int_{0}^{2L} \psi_0^*(x)\left(-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}\right)\psi_0(x)\,dx \\
+&= \int_{0}^{L} \psi_0^*(x)\,E_0\psi_0(x)\,dx \\
 &= E_0
 \end{aligned}
 $$
@@ -137,18 +137,18 @@ $$
 時刻 $t$ における位置の存在確率密度は $|\psi(x, t)|^2$ です。井戸の左半分は $0 \le x \le L$ なので，粒子が左半分で見つかる確率 $P_{\mathrm{left}}(t)$ は次式となります。
 
 $$
-\finalanswer{P_{\mathrm{left}}(t) = \int_{0}^{L} |\psi(x, t)|^2\,\mathrm{d}x}
+\finalanswer{P_{\mathrm{left}}(t) = \int_{0}^{L} |\psi(x, t)|^2\,dx}
 $$
 
 ### (4)
 
-時刻 $t = 0$ の状態 $\psi_0(x)$ を幅 $2L$ の井戸の固有状態 $\varphi_k(x)$ で展開し，各展開係数 $c_k = \int_{0}^{L} \varphi_k^*(x)\psi_0(x)\,\mathrm{d}x$ を求めます。
+時刻 $t = 0$ の状態 $\psi_0(x)$ を幅 $2L$ の井戸の固有状態 $\varphi_k(x)$ で展開し，各展開係数 $c_k = \int_{0}^{L} \varphi_k^*(x)\psi_0(x)\,dx$ を求めます。
 
 まず $k = 2$ のとき，$\varphi_2(x) = \sqrt{\dfrac{1}{L}}\sin\!\left(\dfrac{\pi x}{L}\right)$ なので，積分の値は次式になります。
 
 $$
 \begin{aligned}
-c_2 &= \frac{\sqrt{2}}{L}\int_{0}^{L} \sin^2\!\left(\frac{\pi x}{L}\right)\mathrm{d}x \\
+c_2 &= \frac{\sqrt{2}}{L}\int_{0}^{L} \sin^2\!\left(\frac{\pi x}{L}\right)dx \\
 &= \frac{\sqrt{2}}{L}\cdot\frac{L}{2} \\
 &= \frac{1}{\sqrt{2}}
 \end{aligned}
@@ -160,7 +160,7 @@ $k$ が奇数のとき，$k = 2j + 1$（$j = 0, 1, 2, \dots$）として積和�
 
 $$
 \begin{aligned}
-c_k &= \frac{\sqrt{2}}{2L}\int_{0}^{L} \left\{\cos\!\left(\frac{(k - 2)\pi x}{2L}\right) - \cos\!\left(\frac{(k + 2)\pi x}{2L}\right)\right\}\mathrm{d}x \\
+c_k &= \frac{\sqrt{2}}{2L}\int_{0}^{L} \left\{\cos\!\left(\frac{(k - 2)\pi x}{2L}\right) - \cos\!\left(\frac{(k + 2)\pi x}{2L}\right)\right\}dx \\
 &= \frac{\sqrt{2}}{\pi}\left\{\frac{\sin\!\left(\dfrac{(k - 2)\pi}{2}\right)}{k - 2} - \frac{\sin\!\left(\dfrac{(k + 2)\pi}{2}\right)}{k + 2}\right\}
 \end{aligned}
 $$
@@ -191,36 +191,36 @@ $$
 
 ### (6)
 
-展開式 $\psi(x, t) = \sum_{m} c_m(t)\phi_m(x, a)\exp\!\left\{-\dfrac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,\mathrm{d}\tau\right\}$ を時間に依存するシュレーディンガー方程式 $i\hbar\dfrac{\partial\psi}{\partial t} = H(a)\psi$ に代入します。左辺の時間微分を計算します。
+展開式 $\psi(x, t) = \sum_{m} c_m(t)\phi_m(x, a)\exp\!\left\{-\dfrac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,d\tau\right\}$ を時間に依存するシュレーディンガー方程式 $i\hbar\dfrac{\partial\psi}{\partial t} = H(a)\psi$ に代入します。左辺の時間微分を計算します。
 
 $$
 \begin{aligned}
-i\hbar\frac{\partial\psi}{\partial t} &= \sum_{m} \left\{i\hbar\frac{\mathrm{d}c_m}{\mathrm{d}t}\phi_m + i\hbar c_m\frac{\mathrm{d}a}{\mathrm{d}t}\frac{\partial\phi_m}{\partial a} + c_m\varepsilon_m(a)\phi_m\right\}\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,\mathrm{d}\tau\right\}
+i\hbar\frac{\partial\psi}{\partial t} &= \sum_{m} \left\{i\hbar\frac{dc_m}{dt}\phi_m + i\hbar c_m\frac{da}{dt}\frac{\partial\phi_m}{\partial a} + c_m\varepsilon_m(a)\phi_m\right\}\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,d\tau\right\}
 \end{aligned}
 $$
 
 右辺は $H(a)\phi_m(x, a) = \varepsilon_m(a)\phi_m(x, a)$ より左辺の最後の項と一致して打ち消し合います。したがって，次式が残ります。
 
 $$
-\sum_{m} \left\{\frac{\mathrm{d}c_m}{\mathrm{d}t}\phi_m(x, a) + c_m\frac{\mathrm{d}a}{\mathrm{d}t}\frac{\partial\phi_m(x, a)}{\partial a}\right\}\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,\mathrm{d}\tau\right\} = 0
+\sum_{m} \left\{\frac{dc_m}{dt}\phi_m(x, a) + c_m\frac{da}{dt}\frac{\partial\phi_m(x, a)}{\partial a}\right\}\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,d\tau\right\} = 0
 $$
 
-両辺に $\phi_n^*(x, a)$ を掛けて $x$ について $0$ から $a$ まで積分し，正規直交性 $\int_{0}^{a} \phi_n^*(x, a)\phi_m(x, a)\,\mathrm{d}x = \delta_{nm}$ を用います。
+両辺に $\phi_n^*(x, a)$ を掛けて $x$ について $0$ から $a$ まで積分し，正規直交性 $\int_{0}^{a} \phi_n^*(x, a)\phi_m(x, a)\,dx = \delta_{nm}$ を用います。
 
 $$
-\frac{\mathrm{d}c_n}{\mathrm{d}t}\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,\mathrm{d}\tau\right\} + \sum_{m} c_m\frac{\mathrm{d}a}{\mathrm{d}t}\left(\int_{0}^{a} \phi_n^*(x, a)\frac{\partial\phi_m(x, a)}{\partial a}\,\mathrm{d}x\right)\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,\mathrm{d}\tau\right\} = 0
+\frac{dc_n}{dt}\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,d\tau\right\} + \sum_{m} c_m\frac{da}{dt}\left(\int_{0}^{a} \phi_n^*(x, a)\frac{\partial\phi_m(x, a)}{\partial a}\,dx\right)\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,d\tau\right\} = 0
 $$
 
-両辺に $\exp\!\left\{+\dfrac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,\mathrm{d}\tau\right\}$ を掛けて移項すると，次の形になります。
+両辺に $\exp\!\left\{+\dfrac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,d\tau\right\}$ を掛けて移項すると，次の形になります。
 
 $$
-\frac{\mathrm{d}c_n(t)}{\mathrm{d}t} = -\sum_{m} c_m(t)\frac{1}{a}\frac{\mathrm{d}a}{\mathrm{d}t} J_{mn}\exp\!\left\{+\frac{i}{\hbar}\int_{0}^{t} \bigl[\varepsilon_n(a) - \varepsilon_m(a)\bigr]\mathrm{d}\tau\right\}
+\frac{dc_n(t)}{dt} = -\sum_{m} c_m(t)\frac{1}{a}\frac{da}{dt} J_{mn}\exp\!\left\{+\frac{i}{\hbar}\int_{0}^{t} \bigl[\varepsilon_n(a) - \varepsilon_m(a)\bigr]d\tau\right\}
 $$
 
 ここで $J_{mn}$ は次式で定義されます。
 
 $$
-J_{mn} = a\int_{0}^{a} \phi_n^*(x, a)\frac{\partial\phi_m(x, a)}{\partial a}\,\mathrm{d}x
+J_{mn} = a\int_{0}^{a} \phi_n^*(x, a)\frac{\partial\phi_m(x, a)}{\partial a}\,dx
 $$
 
 非負整数 $n, m = 0, 1, 2, \dots$ に対して $N = n + 1$，$M = m + 1$ とおくと，$\phi_m(x, a) = \sqrt{\dfrac{2}{a}}\sin\!\left(\dfrac{M\pi x}{a}\right)$ は実関数です。これを $a$ で偏微分します。
@@ -233,8 +233,8 @@ $\xi = \dfrac{x}{a}$ と置換して $J_{mn}$ を計算します。
 
 $$
 \begin{aligned}
-J_{mn} &= a\int_{0}^{1} \sqrt{\frac{2}{a}}\sin(N\pi\xi)\left\{-\frac{1}{2a}\sqrt{\frac{2}{a}}\sin(M\pi\xi) - \frac{M\pi\xi}{a}\sqrt{\frac{2}{a}}\cos(M\pi\xi)\right\}a\,\mathrm{d}\xi \\
-&= -\frac{1}{2}\delta_{mn} - 2M\pi\int_{0}^{1} \xi\sin(N\pi\xi)\cos(M\pi\xi)\,\mathrm{d}\xi
+J_{mn} &= a\int_{0}^{1} \sqrt{\frac{2}{a}}\sin(N\pi\xi)\left\{-\frac{1}{2a}\sqrt{\frac{2}{a}}\sin(M\pi\xi) - \frac{M\pi\xi}{a}\sqrt{\frac{2}{a}}\cos(M\pi\xi)\right\}a\,d\xi \\
+&= -\frac{1}{2}\delta_{mn} - 2M\pi\int_{0}^{1} \xi\sin(N\pi\xi)\cos(M\pi\xi)\,d\xi
 \end{aligned}
 $$
 
@@ -242,17 +242,17 @@ $$
 
 $$
 \begin{aligned}
-2N\pi\int_{0}^{1} \xi\sin(N\pi\xi)\cos(N\pi\xi)\,\mathrm{d}\xi &= N\pi\int_{0}^{1} \xi\sin(2N\pi\xi)\,\mathrm{d}\xi \\
+2N\pi\int_{0}^{1} \xi\sin(N\pi\xi)\cos(N\pi\xi)\,d\xi &= N\pi\int_{0}^{1} \xi\sin(2N\pi\xi)\,d\xi \\
 &= N\pi\left[-\frac{\xi\cos(2N\pi\xi)}{2N\pi}\right]_{0}^{1} \\
 &= -\frac{1}{2}
 \end{aligned}
 $$
 
-よって $J_{nn} = -\dfrac{1}{2} - \left(-\dfrac{1}{2}\right) = 0$ です。次に $m \neq n$ のときは積和の公式と部分積分 $\int_{0}^{1} \xi\sin(K\pi\xi)\,\mathrm{d}\xi = -\dfrac{(-1)^K}{K\pi}$（$K$ は $0$ でない整数）を用います。
+よって $J_{nn} = -\dfrac{1}{2} - \left(-\dfrac{1}{2}\right) = 0$ です。次に $m \neq n$ のときは積和の公式と部分積分 $\int_{0}^{1} \xi\sin(K\pi\xi)\,d\xi = -\dfrac{(-1)^K}{K\pi}$（$K$ は $0$ でない整数）を用います。
 
 $$
 \begin{aligned}
-J_{mn} &= -M\pi\int_{0}^{1} \xi\Bigl\{\sin\bigl((N + M)\pi\xi\bigr) + \sin\bigl((N - M)\pi\xi\bigr)\Bigr\}\mathrm{d}\xi \\
+J_{mn} &= -M\pi\int_{0}^{1} \xi\Bigl\{\sin\bigl((N + M)\pi\xi\bigr) + \sin\bigl((N - M)\pi\xi\bigr)\Bigr\}d\xi \\
 &= M\pi\left\{\frac{(-1)^{N+M}}{(N + M)\pi} + \frac{(-1)^{N-M}}{(N - M)\pi}\right\} \\
 &= (-1)^{N+M} M\left(\frac{1}{N + M} + \frac{1}{N - M}\right) \\
 &= (-1)^{n+m}\frac{2MN}{N^2 - M^2}
@@ -268,26 +268,26 @@ $$
 次に断熱定理が成り立つ理由を説明します。時刻 $t = 0$ で基底状態 $c_0(0) = 1$，$c_n(0) = 0$（$n \ge 1$）にあるとし，壁の移動速度が十分遅い場合を考えます。1次の摂動近似で右辺に $c_m(t) \simeq \delta_{m0}$ を代入して $n \ge 1$ の係数 $c_n(t)$ を時間積分します。
 
 $$
-c_n(t) \simeq -J_{0n}\int_{0}^{t} \frac{1}{a}\frac{\mathrm{d}a}{\mathrm{d}t'}\exp\!\left\{+\frac{i}{\hbar}\int_{0}^{t'} \bigl[\varepsilon_n(a) - \varepsilon_0(a)\bigr]\mathrm{d}\tau\right\}\mathrm{d}t'
+c_n(t) \simeq -J_{0n}\int_{0}^{t} \frac{1}{a}\frac{da}{dt'}\exp\!\left\{+\frac{i}{\hbar}\int_{0}^{t'} \bigl[\varepsilon_n(a) - \varepsilon_0(a)\bigr]d\tau\right\}dt'
 $$
 
 遷移角振動数 $\omega_{n0}(t') = \dfrac{\varepsilon_n(a) - \varepsilon_0(a)}{\hbar}$ を用いて部分積分を行います。
 
 $$
-c_n(t) \simeq \left[\frac{i J_{0n}}{\omega_{n0}(t')}\frac{1}{a}\frac{\mathrm{d}a}{\mathrm{d}t'} e^{i\int_{0}^{t'} \omega_{n0}\,\mathrm{d}\tau}\right]_{0}^{t} - i J_{0n}\int_{0}^{t} \frac{\mathrm{d}}{\mathrm{d}t'}\left(\frac{1}{\omega_{n0}(t') a}\frac{\mathrm{d}a}{\mathrm{d}t'}\right)e^{i\int_{0}^{t'} \omega_{n0}\,\mathrm{d}\tau}\,\mathrm{d}t'
+c_n(t) \simeq \left[\frac{i J_{0n}}{\omega_{n0}(t')}\frac{1}{a}\frac{da}{dt'} e^{i\int_{0}^{t'} \omega_{n0}\,d\tau}\right]_{0}^{t} - i J_{0n}\int_{0}^{t} \frac{d}{dt'}\left(\frac{1}{\omega_{n0}(t') a}\frac{da}{dt'}\right)e^{i\int_{0}^{t'} \omega_{n0}\,d\tau}\,dt'
 $$
 
-したがって，壁の幅の相対変化率 $\dfrac{1}{a}\left|\dfrac{\mathrm{d}a}{\mathrm{d}t}\right|$ がすべての $n \ge 1$ に対する遷移角振動数 $\omega_{n0} = \dfrac{\varepsilon_n(a) - \varepsilon_0(a)}{\hbar}$ に比べて十分小さい条件
+したがって，壁の幅の相対変化率 $\dfrac{1}{a}\left|\dfrac{da}{dt}\right|$ がすべての $n \ge 1$ に対する遷移角振動数 $\omega_{n0} = \dfrac{\varepsilon_n(a) - \varepsilon_0(a)}{\hbar}$ に比べて十分小さい条件
 
 $$
-\frac{1}{a}\left|\frac{\mathrm{d}a}{\mathrm{d}t}\right| \ll \frac{\varepsilon_n(a) - \varepsilon_0(a)}{\hbar}
+\frac{1}{a}\left|\frac{da}{dt}\right| \ll \frac{\varepsilon_n(a) - \varepsilon_0(a)}{\hbar}
 $$
 
 が成り立つとき，右辺は $\dfrac{\hbar\dot{a}}{a(\varepsilon_n - \varepsilon_0)}$ の程度で $0$ に近づきます。よって任意の $n \ge 1$ について $c_n(t) \simeq 0$，かつ規格化条件より $c_0(t) \simeq 1$ となり，断熱定理 $c_n(t) \simeq c_n(0)$ が成り立ちます。
 
 ### (7)
 
-壁の幅が $a(t)$ であるとき，古典粒子の速さを $v(t)$，壁の移動速度を $u = \dfrac{\mathrm{d}a}{\mathrm{d}t} > 0$ とおきます。壁は十分ゆっくり動くため $u \ll v$ です。
+壁の幅が $a(t)$ であるとき，古典粒子の速さを $v(t)$，壁の移動速度を $u = \dfrac{da}{dt} > 0$ とおきます。壁は十分ゆっくり動くため $u \ll v$ です。
 
 粒子が速さ $v$ で右向きの動く壁に衝突すると，壁とともに動く座標系では粒子は速さ $v - u$ で衝突し，弾性衝突によって逆向きに速さ $v - u$ ではね返ります。静止座標系に戻すと，衝突後の粒子の速さ $v'$ は次式になります。
 
@@ -298,28 +298,28 @@ v' &= (v - u) - u \\
 \end{aligned}
 $$
 
-したがって，1回の衝突による速さの変化は $\Delta v = -2\dfrac{\mathrm{d}a}{\mathrm{d}t}$ です。一方，粒子が左端 $x = 0$ で反射して再び右の壁に戻るまでの時間間隔は，壁の動きが十分遅いので $\Delta t \simeq \dfrac{2a}{v}$ です。
+したがって，1回の衝突による速さの変化は $\Delta v = -2\dfrac{da}{dt}$ です。一方，粒子が左端 $x = 0$ で反射して再び右の壁に戻るまでの時間間隔は，壁の動きが十分遅いので $\Delta t \simeq \dfrac{2a}{v}$ です。
 
 壁が動く間に粒子は十分多くの回数衝突するため，速さの時間変化率を連続的な微分方程式で近似します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}v}{\mathrm{d}t} &\simeq \frac{\Delta v}{\Delta t} \\
-&= \frac{-2\,\dfrac{\mathrm{d}a}{\mathrm{d}t}}{\dfrac{2a}{v}} \\
-&= -\frac{v}{a}\frac{\mathrm{d}a}{\mathrm{d}t}
+\frac{dv}{dt} &\simeq \frac{\Delta v}{\Delta t} \\
+&= \frac{-2\,\dfrac{da}{dt}}{\dfrac{2a}{v}} \\
+&= -\frac{v}{a}\frac{da}{dt}
 \end{aligned}
 $$
 
 両辺に $a$ を掛けて移項します。
 
 $$
-a\frac{\mathrm{d}v}{\mathrm{d}t} + v\frac{\mathrm{d}a}{\mathrm{d}t} = 0
+a\frac{dv}{dt} + v\frac{da}{dt} = 0
 $$
 
 左辺を積の微分にまとめます。
 
 $$
-\frac{\mathrm{d}(va)}{\mathrm{d}t} = 0
+\frac{d(va)}{dt} = 0
 $$
 
 よって積 $va$ は壁をゆっくり動かす過程で一定に保たれます。壁の位置が $a = L$ から $a = 2L$ へ変化すると，粒子の速さは初速 $v_0$ から $v_1 = \dfrac{1}{2}v_0$ になります。したがって，変化後の運動エネルギー $E_1$ は次式となります。

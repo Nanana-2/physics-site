@@ -19,7 +19,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 十分大きな体積 $V$ の三次元領域に閉じ込められている理想ボース気体について以下の設問に答えよ。ただし，設問 1 から 6 においてパラメータ $t$ を含んだ積分
 
 $$
-\int_0^{\infty} \mathrm{d}x\,\frac{x^t}{e^x - 1}
+\int_0^{\infty} dx\,\frac{x^t}{e^x - 1}
 $$
 
 が $t = \dfrac{1}{2}, \dfrac{3}{2}$ のとき収束することを用いてもよい。
@@ -48,7 +48,7 @@ $$
 とおくことができる。ここで $m$ はボース粒子の質量を表し，$\hbar$ はプランク定数を $2\pi$ で割ったものを表す。粒子数密度（全粒子数 $N$ を体積 $V$ で割ったもの）を $\rho$ で表し，$\rho'$ を
 
 $$
-\rho' \equiv \int_{-\infty}^{\infty} \mathrm{d}\epsilon\, D(\epsilon) f(\epsilon) = A\int_0^{\infty} \mathrm{d}\epsilon\,\epsilon^{\frac{1}{2}} f(\epsilon) \tag{4}
+\rho' \equiv \int_{-\infty}^{\infty} d\epsilon\, D(\epsilon) f(\epsilon) = A\int_0^{\infty} d\epsilon\,\epsilon^{\frac{1}{2}} f(\epsilon) \tag{4}
 $$
 
 と定義する。ある温度 $T_{\mathrm{c}}$ 以上では $\rho' = \rho$ が成り立つが，$T_{\mathrm{c}}$ より低温ではボース・アインシュタイン凝縮が起きるため $\rho' < \rho$ となる。また $T_{\mathrm{c}}$ 以下の温度では化学ポテンシャル $\mu$ はゼロとなる。
@@ -60,7 +60,7 @@ $$
 (4) $T < T_{\mathrm{c}}$ における単位体積あたりの定積熱容量 $C_V = \left.\dfrac{\partial E}{\partial T}\right|_{N, V}$ の温度依存性を $C_V \propto T^{\gamma}$ と表したとき，$\gamma$ の値を求めよ。ここで $E$ は単位体積あたりの内部エネルギーで
 
 $$
-E = \int_{-\infty}^{\infty} \mathrm{d}\epsilon\,\epsilon D(\epsilon) f(\epsilon) = A\int_0^{\infty} \mathrm{d}\epsilon\,\epsilon^{\frac{3}{2}} f(\epsilon) \tag{5}
+E = \int_{-\infty}^{\infty} d\epsilon\,\epsilon D(\epsilon) f(\epsilon) = A\int_0^{\infty} d\epsilon\,\epsilon^{\frac{3}{2}} f(\epsilon) \tag{5}
 $$
 
 を表す。
@@ -71,7 +71,7 @@ $$
 {: .problem-lead }
 
 $$
-\tilde{\rho} \equiv \int_{-\infty}^{\infty} \mathrm{d}\epsilon\,\tilde{D}(\epsilon) f(\epsilon), \qquad \tilde{D}(\epsilon) \equiv D(\epsilon - \epsilon_{\mathrm{Z}}) + D(\epsilon) + D(\epsilon + \epsilon_{\mathrm{Z}}) \tag{6}
+\tilde{\rho} \equiv \int_{-\infty}^{\infty} d\epsilon\,\tilde{D}(\epsilon) f(\epsilon), \qquad \tilde{D}(\epsilon) \equiv D(\epsilon - \epsilon_{\mathrm{Z}}) + D(\epsilon) + D(\epsilon + \epsilon_{\mathrm{Z}}) \tag{6}
 $$
 
 と定義すると，ボース・アインシュタイン凝縮の転移温度 $\tilde{T}_{\mathrm{c}}$ 以上では $\tilde{\rho}$ は粒子数密度 $\rho$ に等しいが，$\tilde{T}_{\mathrm{c}}$ より低温では $\tilde{\rho} < \rho$ となる。ここで $\epsilon_{\mathrm{Z}}$（$> 0$）はゼーマンエネルギーを表す。
@@ -132,15 +132,15 @@ $$
 
 $$
 \begin{aligned}
-\rho &= A\int_0^{\infty} \mathrm{d}\epsilon\,\frac{\epsilon^{\frac{1}{2}}}{e^{\epsilon/(k_{\mathrm{B}} T_{\mathrm{c}})} - 1} \\
-&= A\left(k_{\mathrm{B}} T_{\mathrm{c}}\right)^{\frac{3}{2}}\int_0^{\infty} \mathrm{d}x\,\frac{x^{\frac{1}{2}}}{e^x - 1}
+\rho &= A\int_0^{\infty} d\epsilon\,\frac{\epsilon^{\frac{1}{2}}}{e^{\epsilon/(k_{\mathrm{B}} T_{\mathrm{c}})} - 1} \\
+&= A\left(k_{\mathrm{B}} T_{\mathrm{c}}\right)^{\frac{3}{2}}\int_0^{\infty} dx\,\frac{x^{\frac{1}{2}}}{e^x - 1}
 \end{aligned}
 $$
 
 ここで 
 
 $$
-I_{1/2} \equiv \int_0^{\infty} \mathrm{d}x\,\frac{x^{1/2}}{e^x - 1}
+I_{1/2} \equiv \int_0^{\infty} dx\,\frac{x^{1/2}}{e^x - 1}
 $$
 
  とおきます。問題文の仮定より $I_{1/2}$ は収束する正の無次元定数です。式 (3) の $A = \dfrac{m^{3/2}}{2^{1/2}\pi^2 \hbar^3}$ と $\lambda_{T_{\mathrm{c}}} = \left(\dfrac{2\pi\hbar^2}{m k_{\mathrm{B}} T_{\mathrm{c}}}\right)^{1/2}$ を用いて $\rho\lambda_{T_{\mathrm{c}}}^3$ を計算します。
@@ -169,15 +169,15 @@ $T < T_{\mathrm{c}}$ では $\mu = 0$ です。式 (5) において $x = \dfrac{
 
 $$
 \begin{aligned}
-E &= A\int_0^{\infty} \mathrm{d}\epsilon\,\frac{\epsilon^{\frac{3}{2}}}{e^{\epsilon/(k_{\mathrm{B}} T)} - 1} \\
-&= A\left(k_{\mathrm{B}} T\right)^{\frac{5}{2}}\int_0^{\infty} \mathrm{d}x\,\frac{x^{\frac{3}{2}}}{e^x - 1}
+E &= A\int_0^{\infty} d\epsilon\,\frac{\epsilon^{\frac{3}{2}}}{e^{\epsilon/(k_{\mathrm{B}} T)} - 1} \\
+&= A\left(k_{\mathrm{B}} T\right)^{\frac{5}{2}}\int_0^{\infty} dx\,\frac{x^{\frac{3}{2}}}{e^x - 1}
 \end{aligned}
 $$
 
 ここで 
 
 $$
-I_{3/2} \equiv \int_0^{\infty} \mathrm{d}x\,\frac{x^{3/2}}{e^x - 1}
+I_{3/2} \equiv \int_0^{\infty} dx\,\frac{x^{3/2}}{e^x - 1}
 $$
 
  は収束する正の定数です。よって $E = A I_{3/2} k_{\mathrm{B}}^{5/2} T^{5/2}$ となり，これを $T$ で偏微分すると定積熱容量 $C_V$ が得られます。
@@ -200,8 +200,8 @@ $$
 
 $$
 \begin{aligned}
-S(T) &= \int_0^T \frac{C_V(T')}{T'}\,\mathrm{d}T' \\
-&= \frac{5}{2} A I_{3/2} k_{\mathrm{B}}^{\frac{5}{2}} \int_0^T (T')^{\frac{1}{2}}\,\mathrm{d}T' \\
+S(T) &= \int_0^T \frac{C_V(T')}{T'}\,dT' \\
+&= \frac{5}{2} A I_{3/2} k_{\mathrm{B}}^{\frac{5}{2}} \int_0^T (T')^{\frac{1}{2}}\,dT' \\
 &= \frac{5}{3} A I_{3/2} k_{\mathrm{B}}^{\frac{5}{2}}\,T^{\frac{3}{2}}
 \end{aligned}
 $$

@@ -24,7 +24,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，解答に図�
 
 次に，粒子のスピンは無視して，以下の設問に答えよ。
 
-(3) 1粒子のとる軌道波動関数は，3次元自由空間における固有状態とする。一辺の長さが $L$ の箱に対して周期的境界条件を採用して，1粒子の固有状態および対応する固有エネルギーを求めよ。これから，状態密度 $D(E)$（エネルギーが $E$ と $E + \mathrm{d}E$ の間にある状態の数が $D(E)\mathrm{d}E$ となるような量）を求めよ。ただし，各粒子の質量を $m(>0)$ とし，最低エネルギー準位をエネルギーの原点とし，また $L$ は十分大きいとせよ。
+(3) 1粒子のとる軌道波動関数は，3次元自由空間における固有状態とする。一辺の長さが $L$ の箱に対して周期的境界条件を採用して，1粒子の固有状態および対応する固有エネルギーを求めよ。これから，状態密度 $D(E)$（エネルギーが $E$ と $E + dE$ の間にある状態の数が $D(E)dE$ となるような量）を求めよ。ただし，各粒子の質量を $m(>0)$ とし，最低エネルギー準位をエネルギーの原点とし，また $L$ は十分大きいとせよ。
 
 (4) 同種粒子 $N$ 個からなる理想気体を，設問3で考えた箱の中に入れる。温度 $T = 0$ においてどのような状態をとるかを，フェルミ気体，ボース気体のそれぞれの場合について述べ，全系のエネルギーを求めよ。系のハミルトニアンは
 
@@ -157,7 +157,7 @@ $$
 
 $$
 \begin{aligned}
-D(E) &= \frac{\mathrm{d}\Omega(E)}{\mathrm{d}E} \\
+D(E) &= \frac{d\Omega(E)}{dE} \\
 &= \frac{L^3}{6\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \cdot \frac{3}{2}E^{1/2} \\
 &= \frac{L^3}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{E}
 \end{aligned}
@@ -177,8 +177,8 @@ $$
 
 $$
 \begin{aligned}
-N &= \int_0^{E_{\mathrm{F}}} D(E)\,\mathrm{d}E \\
-&= \frac{L^3}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^{E_{\mathrm{F}}} E^{1/2}\,\mathrm{d}E \\
+N &= \int_0^{E_{\mathrm{F}}} D(E)\,dE \\
+&= \frac{L^3}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^{E_{\mathrm{F}}} E^{1/2}\,dE \\
 &= \frac{L^3}{6\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} E_{\mathrm{F}}^{3/2}
 \end{aligned}
 $$
@@ -193,8 +193,8 @@ $$
 
 $$
 \begin{aligned}
-E_{\mathrm{Fermi}} &= \int_0^{E_{\mathrm{F}}} E D(E)\,\mathrm{d}E \\
-&= \frac{L^3}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^{E_{\mathrm{F}}} E^{3/2}\,\mathrm{d}E \\
+E_{\mathrm{Fermi}} &= \int_0^{E_{\mathrm{F}}} E D(E)\,dE \\
+&= \frac{L^3}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \int_0^{E_{\mathrm{F}}} E^{3/2}\,dE \\
 &= \frac{L^3}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2} \cdot \frac{2}{5} E_{\mathrm{F}}^{5/2} \\
 &= \frac{3}{5} N E_{\mathrm{F}} \\
 &= \frac{3\hbar^2 N}{10m}\left(\frac{6\pi^2 N}{L^3}\right)^{2/3}
@@ -322,7 +322,7 @@ $\langle n_i \rangle$ を $\varepsilon_i \ge 0$ の関数として描くと，$\
 次に，ボース・アインシュタイン凝縮しているときの $\mu$ の値を求めます。励起状態にある粒子数の総和 $N_{\mathrm{ex}}$ は，3次元の状態密度 $D(\varepsilon) \propto \sqrt{\varepsilon}$ を用いて次のように評価することができます。
 
 $$
-N_{\mathrm{ex}}(T, \mu) = \int_0^\infty \frac{D(\varepsilon)}{e^{\beta(\varepsilon - \mu)} - 1}\,\mathrm{d}\varepsilon
+N_{\mathrm{ex}}(T, \mu) = \int_0^\infty \frac{D(\varepsilon)}{e^{\beta(\varepsilon - \mu)} - 1}\,d\varepsilon
 $$
 
 $\mu \le 0$ の範囲で $N_{\mathrm{ex}}(T, \mu)$ は $\mu = 0$ のときに最大値 $N_{\mathrm{ex}}(T, 0)$ をとり，この積分は有限値に収束します。温度が転移温度より低く，全粒子数 $N$ が $N_{\mathrm{ex}}(T, 0)$ を超えると，励起状態に入りきらない粒子 $N_0 = N - N_{\mathrm{ex}}$ が巨視的な個数だけ基底状態 $\varepsilon_0 = 0$ に凝縮します。基底状態の占有数は

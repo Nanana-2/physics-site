@@ -144,11 +144,11 @@ $$
 
 $$
 \begin{aligned}
-\int_a^b v^*(x)\mathcal{L}u(x)\,\mathrm{d}x
-&= \int_a^b v^*(x)\frac{\mathrm{d}}{\mathrm{d}x}\left[p(x)\frac{\mathrm{d}u(x)}{\mathrm{d}x}\right]\mathrm{d}x \\
-&= \left[v^*(x)p(x)\frac{\mathrm{d}u(x)}{\mathrm{d}x}\right]_a^b - \int_a^b \frac{\mathrm{d}v^*(x)}{\mathrm{d}x}p(x)\frac{\mathrm{d}u(x)}{\mathrm{d}x}\,\mathrm{d}x \\
-&= -\left[p(x)\frac{\mathrm{d}v^*(x)}{\mathrm{d}x}u(x)\right]_a^b + \int_a^b u(x)\frac{\mathrm{d}}{\mathrm{d}x}\left[p(x)\frac{\mathrm{d}v^*(x)}{\mathrm{d}x}\right]\mathrm{d}x \\
-&= \int_a^b u(x)\bigl(\mathcal{L}v(x)\bigr)^*\,\mathrm{d}x
+\int_a^b v^*(x)\mathcal{L}u(x)\,dx
+&= \int_a^b v^*(x)\frac{d}{dx}\left[p(x)\frac{du(x)}{dx}\right]dx \\
+&= \left[v^*(x)p(x)\frac{du(x)}{dx}\right]_a^b - \int_a^b \frac{dv^*(x)}{dx}p(x)\frac{du(x)}{dx}\,dx \\
+&= -\left[p(x)\frac{dv^*(x)}{dx}u(x)\right]_a^b + \int_a^b u(x)\frac{d}{dx}\left[p(x)\frac{dv^*(x)}{dx}\right]dx \\
+&= \int_a^b u(x)\bigl(\mathcal{L}v(x)\bigr)^*\,dx
 \end{aligned}
 $$
 
@@ -159,47 +159,47 @@ $$
 
 $$
 \begin{aligned}
-\int_a^b u^*(x)\mathcal{L}u(x)\,\mathrm{d}x &= \lambda\int_a^b |u(x)|^2 w(x)\,\mathrm{d}x \\
-\int_a^b u(x)\bigl(\mathcal{L}u(x)\bigr)^*\,\mathrm{d}x &= \lambda^*\int_a^b |u(x)|^2 w(x)\,\mathrm{d}x
+\int_a^b u^*(x)\mathcal{L}u(x)\,dx &= \lambda\int_a^b |u(x)|^2 w(x)\,dx \\
+\int_a^b u(x)\bigl(\mathcal{L}u(x)\bigr)^*\,dx &= \lambda^*\int_a^b |u(x)|^2 w(x)\,dx
 \end{aligned}
 $$
 
 両辺の差をとると，
 
 $$
-(\lambda - \lambda^*)\int_a^b |u(x)|^2 w(x)\,\mathrm{d}x = 0
+(\lambda - \lambda^*)\int_a^b |u(x)|^2 w(x)\,dx = 0
 $$
 
-となります。$a < x < b$ で $w(x) > 0$ かつ $u(x) \not\equiv 0$ なので $\displaystyle\int_a^b |u(x)|^2 w(x)\,\mathrm{d}x > 0$ です。よって $\lambda = \lambda^*$，すなわち $\lambda$ は実数です。
+となります。$a < x < b$ で $w(x) > 0$ かつ $u(x) \not\equiv 0$ なので $\displaystyle\int_a^b |u(x)|^2 w(x)\,dx > 0$ です。よって $\lambda = \lambda^*$，すなわち $\lambda$ は実数です。
 
 次に，直交性を示します。式 (5) で $u = u_1,\ v = u_2$ とおき，$\lambda_2^* = \lambda_2$ を用います。
 
 $$
 \begin{aligned}
-\int_a^b u_2^*(x)\mathcal{L}u_1(x)\,\mathrm{d}x &= \lambda_1\int_a^b u_1(x) u_2^*(x) w(x)\,\mathrm{d}x \\
-\int_a^b u_1(x)\bigl(\mathcal{L}u_2(x)\bigr)^*\,\mathrm{d}x &= \lambda_2\int_a^b u_1(x) u_2^*(x) w(x)\,\mathrm{d}x
+\int_a^b u_2^*(x)\mathcal{L}u_1(x)\,dx &= \lambda_1\int_a^b u_1(x) u_2^*(x) w(x)\,dx \\
+\int_a^b u_1(x)\bigl(\mathcal{L}u_2(x)\bigr)^*\,dx &= \lambda_2\int_a^b u_1(x) u_2^*(x) w(x)\,dx
 \end{aligned}
 $$
 
 両辺の差をとると，
 
 $$
-(\lambda_1 - \lambda_2)\int_a^b u_1(x) u_2^*(x) w(x)\,\mathrm{d}x = 0
+(\lambda_1 - \lambda_2)\int_a^b u_1(x) u_2^*(x) w(x)\,dx = 0
 $$
 
-となります。$\lambda_1 \neq \lambda_2$ より式 (7) $\displaystyle\int_a^b u_1(x) u_2^*(x) w(x)\,\mathrm{d}x = 0$ が成り立ちます。
+となります。$\lambda_1 \neq \lambda_2$ より式 (7) $\displaystyle\int_a^b u_1(x) u_2^*(x) w(x)\,dx = 0$ が成り立ちます。
 
 ### (4)
 式 (8) の両辺に $(1 - x^2)^{1/2}$ を掛けます。
 
 $$
-(1 - x^2)^{3/2}\frac{\mathrm{d}^2 U_N}{\mathrm{d}x^2} - 3x(1 - x^2)^{1/2}\frac{\mathrm{d}U_N}{\mathrm{d}x} + N(N + 2)(1 - x^2)^{1/2} U_N = 0
+(1 - x^2)^{3/2}\frac{d^2 U_N}{dx^2} - 3x(1 - x^2)^{1/2}\frac{dU_N}{dx} + N(N + 2)(1 - x^2)^{1/2} U_N = 0
 $$
 
-ここで $\dfrac{\mathrm{d}}{\mathrm{d}x}\bigl[(1 - x^2)^{3/2}\bigr] = -3x(1 - x^2)^{1/2}$ なので，最初の2項は1つの微分にまとまります。
+ここで $\dfrac{d}{dx}\bigl[(1 - x^2)^{3/2}\bigr] = -3x(1 - x^2)^{1/2}$ なので，最初の2項は1つの微分にまとまります。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}x}\left[(1 - x^2)^{3/2}\frac{\mathrm{d}U_N(x)}{\mathrm{d}x}\right] = -N(N + 2)(1 - x^2)^{1/2} U_N(x)
+\frac{d}{dx}\left[(1 - x^2)^{3/2}\frac{dU_N(x)}{dx}\right] = -N(N + 2)(1 - x^2)^{1/2} U_N(x)
 $$
 
 したがって，区間 $[a, b] = [-1, 1]$ において
@@ -213,9 +213,9 @@ $$
 非負整数 $M \neq N$ に対して $\lambda_M - \lambda_N = -(M - N)(M + N + 2) \neq 0$ なので，設問3の式 (7) および $U_N(x)$ が実関数であることから，積分 (9) は $0$ となります。したがって，
 
 $$
-\finalanswer{\int_{-1}^{1} U_M(x) U_N(x) (1 - x^2)^{1/2}\,\mathrm{d}x = 0 \qquad (M \neq N)}
+\finalanswer{\int_{-1}^{1} U_M(x) U_N(x) (1 - x^2)^{1/2}\,dx = 0 \qquad (M \neq N)}
 $$
 
 <aside class="rigor-note" markdown>
-漸化式 (2) と初期条件 $U_0(\xi) = 1,\ U_1(\xi) = 2\xi$ で定義される多項式 $U_N(\xi)$ は第2種チェビシェフ多項式と呼ばれ，$\xi = \cos\theta$ とおくと $U_N(\cos\theta) = \dfrac{\sin\bigl((N + 1)\theta\bigr)}{\sin\theta}$ と表されます。積分 (9) で $x = \cos\theta$ と変数変換すれば $\displaystyle\int_0^\pi \sin\bigl((M + 1)\theta\bigr)\sin\bigl((N + 1)\theta\bigr)\,\mathrm{d}\theta = \dfrac{\pi}{2}\delta_{MN}$ となり，$M \neq N$ で $0$ になることも直接確かめることができます。
+漸化式 (2) と初期条件 $U_0(\xi) = 1,\ U_1(\xi) = 2\xi$ で定義される多項式 $U_N(\xi)$ は第2種チェビシェフ多項式と呼ばれ，$\xi = \cos\theta$ とおくと $U_N(\cos\theta) = \dfrac{\sin\bigl((N + 1)\theta\bigr)}{\sin\theta}$ と表されます。積分 (9) で $x = \cos\theta$ と変数変換すれば $\displaystyle\int_0^\pi \sin\bigl((M + 1)\theta\bigr)\sin\bigl((N + 1)\theta\bigr)\,d\theta = \dfrac{\pi}{2}\delta_{MN}$ となり，$M \neq N$ で $0$ になることも直接確かめることができます。
 </aside>

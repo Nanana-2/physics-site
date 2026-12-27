@@ -194,7 +194,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\boldsymbol{v}(\theta)}{\mathrm{d}\theta} &= \boldsymbol{n}\times\boldsymbol{v}(\theta) \\
+\frac{d\boldsymbol{v}(\theta)}{d\theta} &= \boldsymbol{n}\times\boldsymbol{v}(\theta) \\
 &= A(\boldsymbol{n})\boldsymbol{v}(\theta)
 \end{aligned}
 $$
@@ -218,7 +218,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\tilde{\boldsymbol{v}}(\theta)}{\mathrm{d}\theta} &= \sum_{k=1}^{\infty} \frac{\theta^{k-1}}{(k - 1)!} A(\boldsymbol{n})^k \boldsymbol{v}_0 \\
+\frac{d\tilde{\boldsymbol{v}}(\theta)}{d\theta} &= \sum_{k=1}^{\infty} \frac{\theta^{k-1}}{(k - 1)!} A(\boldsymbol{n})^k \boldsymbol{v}_0 \\
 &= A(\boldsymbol{n})\left(\sum_{m=0}^{\infty} \frac{\theta^m}{m!} A(\boldsymbol{n})^m\right)\boldsymbol{v}_0 \\
 &= A(\boldsymbol{n})\tilde{\boldsymbol{v}}(\theta)
 \end{aligned}

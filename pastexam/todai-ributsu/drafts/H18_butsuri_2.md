@@ -27,7 +27,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 (4) 波数 $\vec{k}$ を持つ電磁波の角振動数は，$k = |\vec{k}|$ として $\omega = ck$ で与えられる。ここで $c$ は光速度である。箱内の電磁波の持つ全エネルギーは，すべてのとり得る角振動数についての和として書ける。このとき，全エネルギー $E$ を
 
 $$
-E = \int_{0}^{\infty} \varepsilon(k)\,\mathrm{d}k
+E = \int_{0}^{\infty} \varepsilon(k)\,dk
 $$
 
 という形に表したときの $\varepsilon(k)$ を求めよ。ただし，箱の一辺の長さ $L$ は十分長いとして，固有振動についての和を積分の形にしてよい。また，零点振動のエネルギーは無視せよ。（電磁波は横波であり，横波の偏光の方向が2通りあることも考慮せよ。）
@@ -120,21 +120,21 @@ $$
 
 ### (4)
 
-波数空間の第1象限 $k_x, k_y, k_z > 0$ において，1つの波数ベクトル $\vec{k}$ が占める体積は $\left(\dfrac{\pi}{L}\right)^3$ です。半径が $k$ から $k + \mathrm{d}k$ の間の球殻のうち第1象限に含まれる体積は $\dfrac{1}{8}\cdot 4\pi k^2\,\mathrm{d}k = \dfrac{\pi}{2}k^2\,\mathrm{d}k$ なので，波数の大きさが $k$ から $k + \mathrm{d}k$ の間にある偏光を含めたモード数 $\mathrm{d}N(k)$ は，偏光の2通りを掛けて次式になります。
+波数空間の第1象限 $k_x, k_y, k_z > 0$ において，1つの波数ベクトル $\vec{k}$ が占める体積は $\left(\dfrac{\pi}{L}\right)^3$ です。半径が $k$ から $k + dk$ の間の球殻のうち第1象限に含まれる体積は $\dfrac{1}{8}\cdot 4\pi k^2\,dk = \dfrac{\pi}{2}k^2\,dk$ なので，波数の大きさが $k$ から $k + dk$ の間にある偏光を含めたモード数 $dN(k)$ は，偏光の2通りを掛けて次式になります。
 
 $$
 \begin{aligned}
-\mathrm{d}N(k) &= 2\cdot\frac{\dfrac{\pi}{2}k^2\,\mathrm{d}k}{\left(\dfrac{\pi}{L}\right)^3} \\
-&= \frac{L^3}{\pi^2}k^2\,\mathrm{d}k
+dN(k) &= 2\cdot\frac{\dfrac{\pi}{2}k^2\,dk}{\left(\dfrac{\pi}{L}\right)^3} \\
+&= \frac{L^3}{\pi^2}k^2\,dk
 \end{aligned}
 $$
 
-設問2より零点振動のエネルギーを除いた1モードあたりの平均エネルギーは $\dfrac{\hbar\omega}{e^{\beta\hbar\omega} - 1} = \dfrac{\hbar ck}{e^{\hbar ck / (k_{\mathrm{B}}T)} - 1}$ です。これを $\mathrm{d}N(k)$ に掛けて積分すると全エネルギー $E$ になります。
+設問2より零点振動のエネルギーを除いた1モードあたりの平均エネルギーは $\dfrac{\hbar\omega}{e^{\beta\hbar\omega} - 1} = \dfrac{\hbar ck}{e^{\hbar ck / (k_{\mathrm{B}}T)} - 1}$ です。これを $dN(k)$ に掛けて積分すると全エネルギー $E$ になります。
 
 $$
 \begin{aligned}
-E &= \int_{0}^{\infty} \frac{\hbar ck}{e^{\hbar ck/(k_{\mathrm{B}}T)} - 1}\cdot\frac{L^3}{\pi^2}k^2\,\mathrm{d}k \\
-&= \int_{0}^{\infty} \frac{L^3 \hbar c}{\pi^2}\frac{k^3}{e^{\hbar ck/(k_{\mathrm{B}}T)} - 1}\,\mathrm{d}k
+E &= \int_{0}^{\infty} \frac{\hbar ck}{e^{\hbar ck/(k_{\mathrm{B}}T)} - 1}\cdot\frac{L^3}{\pi^2}k^2\,dk \\
+&= \int_{0}^{\infty} \frac{L^3 \hbar c}{\pi^2}\frac{k^3}{e^{\hbar ck/(k_{\mathrm{B}}T)} - 1}\,dk
 \end{aligned}
 $$
 
@@ -146,16 +146,16 @@ $$
 
 ### (5)
 
-無次元変数 $x = \dfrac{\hbar ck}{k_{\mathrm{B}}T}$ を導入します。$k = \dfrac{k_{\mathrm{B}}T}{\hbar c}x$，$\mathrm{d}k = \dfrac{k_{\mathrm{B}}T}{\hbar c}\,\mathrm{d}x$ を設問4の $E$ の積分に代入します。
+無次元変数 $x = \dfrac{\hbar ck}{k_{\mathrm{B}}T}$ を導入します。$k = \dfrac{k_{\mathrm{B}}T}{\hbar c}x$，$dk = \dfrac{k_{\mathrm{B}}T}{\hbar c}\,dx$ を設問4の $E$ の積分に代入します。
 
 $$
 \begin{aligned}
-E &= \frac{L^3 \hbar c}{\pi^2}\int_{0}^{\infty} \left(\frac{k_{\mathrm{B}}T}{\hbar c}\right)^3 \frac{x^3}{e^x - 1}\cdot\frac{k_{\mathrm{B}}T}{\hbar c}\,\mathrm{d}x \\
-&= \frac{L^3 k_{\mathrm{B}}^4}{\pi^2 \hbar^3 c^3}\left(\int_{0}^{\infty}\frac{x^3}{e^x - 1}\,\mathrm{d}x\right)T^4
+E &= \frac{L^3 \hbar c}{\pi^2}\int_{0}^{\infty} \left(\frac{k_{\mathrm{B}}T}{\hbar c}\right)^3 \frac{x^3}{e^x - 1}\cdot\frac{k_{\mathrm{B}}T}{\hbar c}\,dx \\
+&= \frac{L^3 k_{\mathrm{B}}^4}{\pi^2 \hbar^3 c^3}\left(\int_{0}^{\infty}\frac{x^3}{e^x - 1}\,dx\right)T^4
 \end{aligned}
 $$
 
-定積分 $\displaystyle \int_{0}^{\infty} \dfrac{x^3}{e^x - 1}\,\mathrm{d}x$ は温度 $T$ によらない正の定数です。したがって，全エネルギー $E$ は絶対温度 $T$ の4乗に比例します。
+定積分 $\displaystyle \int_{0}^{\infty} \dfrac{x^3}{e^x - 1}\,dx$ は温度 $T$ によらない正の定数です。したがって，全エネルギー $E$ は絶対温度 $T$ の4乗に比例します。
 
 $$
 \finalanswer{E \propto T^4}
@@ -173,7 +173,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\varepsilon}{\mathrm{d}k} &= \frac{L^3 \hbar c}{\pi^2}\left(3k^2 - \frac{\hbar c}{k_{\mathrm{B}}T}k^3\right)e^{-\hbar ck/(k_{\mathrm{B}}T)} \\
+\frac{d\varepsilon}{dk} &= \frac{L^3 \hbar c}{\pi^2}\left(3k^2 - \frac{\hbar c}{k_{\mathrm{B}}T}k^3\right)e^{-\hbar ck/(k_{\mathrm{B}}T)} \\
 &= \frac{L^3 \hbar c}{\pi^2}k^2\left(3 - \frac{\hbar ck}{k_{\mathrm{B}}T}\right)e^{-\hbar ck/(k_{\mathrm{B}}T)} = 0
 \end{aligned}
 $$

@@ -63,7 +63,7 @@ $$
 
 $$
 \begin{aligned}
-z_1(0) &= \sum_{\mu = \pm\mu_{\mathrm{B}}} \int_0^L \mathrm{d}x \int_{-\infty}^{\infty} \frac{\mathrm{d}p}{h}\exp\left(-\beta\frac{p^2}{2m}\right) \\
+z_1(0) &= \sum_{\mu = \pm\mu_{\mathrm{B}}} \int_0^L dx \int_{-\infty}^{\infty} \frac{dp}{h}\exp\left(-\beta\frac{p^2}{2m}\right) \\
 &= 2 \cdot \frac{L}{h}\sqrt{\frac{2\pi m}{\beta}} \\
 &= 2 L \sqrt{\frac{2\pi m k_{\mathrm{B}} T}{h^2}}
 \end{aligned}
@@ -188,7 +188,7 @@ $T = 0$，$H = 0$ では各スピン状態につき $|k| \le k_{\mathrm{F}}$ の
 
 $$
 \begin{aligned}
-N &= 2 \cdot \frac{L}{2\pi}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}} \mathrm{d}k \\
+N &= 2 \cdot \frac{L}{2\pi}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}} dk \\
 &= \frac{2 L k_{\mathrm{F}}}{\pi}
 \end{aligned}
 $$
@@ -197,7 +197,7 @@ $$
 
 $$
 \begin{aligned}
-U &= 2 \cdot \frac{L}{2\pi}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}} \frac{\hbar^2 k^2}{2m}\,\mathrm{d}k \\
+U &= 2 \cdot \frac{L}{2\pi}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}} \frac{\hbar^2 k^2}{2m}\,dk \\
 &= \frac{L\hbar^2}{\pi m}\cdot\frac{k_{\mathrm{F}}^3}{3} \\
 &= \frac{1}{3}\left(\frac{2 L k_{\mathrm{F}}}{\pi}\right)\left(\frac{\hbar^2 k_{\mathrm{F}}^2}{2m}\right) \\
 &= \frac{1}{3} N \varepsilon_{\mathrm{F}}

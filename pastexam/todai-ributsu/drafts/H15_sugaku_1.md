@@ -20,7 +20,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 定数ベクトル $\vec{v} = \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}$ を用いた微分方程式
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\vec{x} = \vec{v}\times\vec{x}
+\frac{d}{dt}\vec{x} = \vec{v}\times\vec{x}
 $$
 
 を考える。
@@ -29,7 +29,7 @@ $$
 (1) 上の方程式を行列 $A$ を用いて
 
 $$
-\frac{\mathrm{d}\vec{x}}{\mathrm{d}t} = A\cdot\vec{x}
+\frac{d\vec{x}}{dt} = A\cdot\vec{x}
 $$
 
 という形に書き換える。行列 $A$ を求めよ。
@@ -170,11 +170,11 @@ $$
 
 ### (4)
 
-$\vec{x}(t) = \sum_{i=1}^{3} q_i(t)\vec{e}_i$ を微分方程式 $\dfrac{\mathrm{d}\vec{x}}{\mathrm{d}t} = \vec{v}\times\vec{x}$ に代入し，設問 (2) の関係を用います。
+$\vec{x}(t) = \sum_{i=1}^{3} q_i(t)\vec{e}_i$ を微分方程式 $\dfrac{d\vec{x}}{dt} = \vec{v}\times\vec{x}$ に代入し，設問 (2) の関係を用います。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}q_1}{\mathrm{d}t}\vec{e}_1 + \frac{\mathrm{d}q_2}{\mathrm{d}t}\vec{e}_2 + \frac{\mathrm{d}q_3}{\mathrm{d}t}\vec{e}_3 &= q_1(\vec{v}\times\vec{e}_1) + q_2(\vec{v}\times\vec{e}_2) + q_3(\vec{v}\times\vec{e}_3) \\
+\frac{dq_1}{dt}\vec{e}_1 + \frac{dq_2}{dt}\vec{e}_2 + \frac{dq_3}{dt}\vec{e}_3 &= q_1(\vec{v}\times\vec{e}_1) + q_2(\vec{v}\times\vec{e}_2) + q_3(\vec{v}\times\vec{e}_3) \\
 &= \lambda q_1\vec{e}_2 - \lambda q_2\vec{e}_1
 \end{aligned}
 $$
@@ -182,19 +182,19 @@ $$
 $\vec{e}_1, \vec{e}_2, \vec{e}_3$ は線形独立なので，各成分の係数を比較して $q_i(t)$ に対する微分方程式が得られます。
 
 $$
-\frac{\mathrm{d}q_1}{\mathrm{d}t} = -\sqrt{6}\,q_2, \qquad \frac{\mathrm{d}q_2}{\mathrm{d}t} = \sqrt{6}\,q_1, \qquad \frac{\mathrm{d}q_3}{\mathrm{d}t} = 0
+\frac{dq_1}{dt} = -\sqrt{6}\,q_2, \qquad \frac{dq_2}{dt} = \sqrt{6}\,q_1, \qquad \frac{dq_3}{dt} = 0
 $$
 
 まず第3式より $q_3(t) = C_3$（$C_3$ は任意定数）です。第1式を時間 $t$ で微分して第2式を代入します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}^2 q_1}{\mathrm{d}t^2} &= -\lambda\frac{\mathrm{d}q_2}{\mathrm{d}t} \\
+\frac{d^2 q_1}{dt^2} &= -\lambda\frac{dq_2}{dt} \\
 &= -\lambda^2 q_1
 \end{aligned}
 $$
 
-これは角振動数 $\lambda = \sqrt{6}$ の単振動の方程式なので，任意定数 $C_1, C_2$ を用いて $q_1(t) = C_1\cos(\lambda t) - C_2\sin(\lambda t)$ と表すことができます。これを $q_2 = -\dfrac{1}{\lambda}\dfrac{\mathrm{d}q_1}{\mathrm{d}t}$ に代入します。
+これは角振動数 $\lambda = \sqrt{6}$ の単振動の方程式なので，任意定数 $C_1, C_2$ を用いて $q_1(t) = C_1\cos(\lambda t) - C_2\sin(\lambda t)$ と表すことができます。これを $q_2 = -\dfrac{1}{\lambda}\dfrac{dq_1}{dt}$ に代入します。
 
 $$
 \begin{aligned}
@@ -206,7 +206,7 @@ $$
 $\lambda = \sqrt{6}$ を代入すると，微分方程式と一般解はそれぞれ次式となります。
 
 $$
-\finalanswer{\frac{\mathrm{d}q_1}{\mathrm{d}t} = -\sqrt{6}\,q_2, \qquad \frac{\mathrm{d}q_2}{\mathrm{d}t} = \sqrt{6}\,q_1, \qquad \frac{\mathrm{d}q_3}{\mathrm{d}t} = 0}
+\finalanswer{\frac{dq_1}{dt} = -\sqrt{6}\,q_2, \qquad \frac{dq_2}{dt} = \sqrt{6}\,q_1, \qquad \frac{dq_3}{dt} = 0}
 $$
 
 $$

@@ -20,7 +20,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 ベクトルポテンシャル $\boldsymbol{A}(\boldsymbol{r}, t)$，スカラーポテンシャル $\varphi(\boldsymbol{r}, t)$ の電磁場内における粒子の運動を考える。この粒子の質量を $m$，電荷を $q$，位置ベクトルを $\boldsymbol{r} = (x, y, z)$ とすると，そのラグランジアンは
 
 $$
-L = \frac{1}{2}m\left|\frac{\mathrm{d}\boldsymbol{r}}{\mathrm{d}t}\right|^2 + q\frac{\mathrm{d}\boldsymbol{r}}{\mathrm{d}t}\cdot\boldsymbol{A} - q\varphi \tag{1}
+L = \frac{1}{2}m\left|\frac{d\boldsymbol{r}}{dt}\right|^2 + q\frac{d\boldsymbol{r}}{dt}\cdot\boldsymbol{A} - q\varphi \tag{1}
 $$
 
 で与えられる。
@@ -30,7 +30,7 @@ $$
 (2) 設問 1 で得られたオイラー・ラグランジュ方程式が，ローレンツ力のもとでの運動方程式：
 
 $$
-m\frac{\mathrm{d}^2\boldsymbol{r}}{\mathrm{d}t^2} = q\boldsymbol{E} + q\frac{\mathrm{d}\boldsymbol{r}}{\mathrm{d}t} \times \boldsymbol{B} \tag{2}
+m\frac{d^2\boldsymbol{r}}{dt^2} = q\boldsymbol{E} + q\frac{d\boldsymbol{r}}{dt} \times \boldsymbol{B} \tag{2}
 $$
 
 に帰着することを示し，電場 $\boldsymbol{E}$ および磁場 $\boldsymbol{B}$ をベクトルポテンシャル $\boldsymbol{A}$ とスカラーポテンシャル $\varphi$ を用いてそれぞれ書き下せ。
@@ -85,7 +85,7 @@ $$
 \end{aligned}
 $$
 
-，$\dot{x}_i = \dfrac{\mathrm{d}x_i}{\mathrm{d}t}$ と書きます。式 (1) のラグランジアンを $\dot{x}_i$ と $x_i$ で偏微分します。
+，$\dot{x}_i = \dfrac{dx_i}{dt}$ と書きます。式 (1) のラグランジアンを $\dot{x}_i$ と $x_i$ で偏微分します。
 
 $$
 \begin{aligned}
@@ -94,10 +94,10 @@ $$
 \end{aligned}
 $$
 
-オイラー・ラグランジュ方程式 $\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\partial L}{\partial \dot{x}_i}\right) - \dfrac{\partial L}{\partial x_i} = 0$ に代入すると，各成分 $i = 1, 2, 3$ について次式が得られます。
+オイラー・ラグランジュ方程式 $\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial \dot{x}_i}\right) - \dfrac{\partial L}{\partial x_i} = 0$ に代入すると，各成分 $i = 1, 2, 3$ について次式が得られます。
 
 $$
-\finalanswer{\frac{\mathrm{d}}{\mathrm{d}t}\left(m\frac{\mathrm{d}x_i}{\mathrm{d}t} + q A_i\right) - q\sum_{j=1}^3 \frac{\mathrm{d}x_j}{\mathrm{d}t}\frac{\partial A_j}{\partial x_i} + q\frac{\partial \varphi}{\partial x_i} = 0 \qquad (i = 1, 2, 3)}
+\finalanswer{\frac{d}{dt}\left(m\frac{dx_i}{dt} + q A_i\right) - q\sum_{j=1}^3 \frac{dx_j}{dt}\frac{\partial A_j}{\partial x_i} + q\frac{\partial \varphi}{\partial x_i} = 0 \qquad (i = 1, 2, 3)}
 $$
 
 ### (2)
@@ -105,7 +105,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}A_i}{\mathrm{d}t} &= \frac{\partial A_i}{\partial t} + \sum_{j=1}^3 \dot{x}_j \frac{\partial A_i}{\partial x_j}
+\frac{dA_i}{dt} &= \frac{\partial A_i}{\partial t} + \sum_{j=1}^3 \dot{x}_j \frac{\partial A_i}{\partial x_j}
 \end{aligned}
 $$
 
@@ -164,21 +164,21 @@ $$
 
 $$
 \begin{aligned}
-L' - L &= q\frac{\mathrm{d}\boldsymbol{r}}{\mathrm{d}t}\cdot\nabla\Lambda + q\frac{\partial\Lambda}{\partial t} \\
-&= \frac{\mathrm{d}}{\mathrm{d}t}\bigl(q\Lambda(\boldsymbol{r}, t)\bigr)
+L' - L &= q\frac{d\boldsymbol{r}}{dt}\cdot\nabla\Lambda + q\frac{\partial\Lambda}{\partial t} \\
+&= \frac{d}{dt}\bigl(q\Lambda(\boldsymbol{r}, t)\bigr)
 \end{aligned}
 $$
 
 $L'$ と $L$ の差は座標と時刻の関数 $q\Lambda(\boldsymbol{r}, t)$ の時間全微分になります。作用積分 
 
 $$
-S' = \int_{t_1}^{t_2} L'\,\mathrm{d}t
+S' = \int_{t_1}^{t_2} L'\,dt
 $$
 
  と 
 
 $$
-S = \int_{t_1}^{t_2} L\,\mathrm{d}t
+S = \int_{t_1}^{t_2} L\,dt
 $$
 
  の差は両端の時刻 $t_1, t_2$ での値 $[q\Lambda(\boldsymbol{r}, t)]_{t_1}^{t_2}$ だけになります。変分をとるとき両端の座標は固定されるので $\delta S' = \delta S$ となり，$L'$ は $L$ と同じオイラー・ラグランジュ方程式を与えます。
@@ -217,13 +217,13 @@ $$
 設問4の結果を式 (2) の $z$ 成分に代入します。$(\dot{\boldsymbol{r}} \times \boldsymbol{B})_z = 0$ なので，次式が得られます。
 
 $$
-m\frac{\mathrm{d}^2 z}{\mathrm{d}t^2} = -2q\alpha z
+m\frac{d^2 z}{dt^2} = -2q\alpha z
 $$
 
-$q > 0$，$\alpha > 0$ なので，$\omega_z = \sqrt{\dfrac{2q\alpha}{m}}$ とおくと $\dfrac{\mathrm{d}^2 z}{\mathrm{d}t^2} + \omega_z^2 z = 0$ となります。したがって，粒子は $z = 0$ を中心として角振動数 $\sqrt{\dfrac{2q\alpha}{m}}$ の単振動を行います。
+$q > 0$，$\alpha > 0$ なので，$\omega_z = \sqrt{\dfrac{2q\alpha}{m}}$ とおくと $\dfrac{d^2 z}{dt^2} + \omega_z^2 z = 0$ となります。したがって，粒子は $z = 0$ を中心として角振動数 $\sqrt{\dfrac{2q\alpha}{m}}$ の単振動を行います。
 
 $$
-\finalanswer{m\frac{\mathrm{d}^2 z}{\mathrm{d}t^2} = -2q\alpha z}
+\finalanswer{m\frac{d^2 z}{dt^2} = -2q\alpha z}
 $$
 
 ### (6)
@@ -231,8 +231,8 @@ $$
 
 $$
 \begin{aligned}
-m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} &= q\alpha x + qB\frac{\mathrm{d}y}{\mathrm{d}t} \\
-m\frac{\mathrm{d}^2 y}{\mathrm{d}t^2} &= q\alpha y - qB\frac{\mathrm{d}x}{\mathrm{d}t}
+m\frac{d^2 x}{dt^2} &= q\alpha x + qB\frac{dy}{dt} \\
+m\frac{d^2 y}{dt^2} &= q\alpha y - qB\frac{dx}{dt}
 \end{aligned}
 $$
 
@@ -291,5 +291,5 @@ $$
 と書かれます。したがって，$xy$ 平面上に射影した運動は，異なる2つの角振動数 $\Omega_+$ と $\Omega_-$ をもつ同方向の等速円運動の重ね合わせであり，粒子は原点の周りの有界な領域にとどまります。
 
 $$
-\finalanswer{m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} = q\alpha x + qB\frac{\mathrm{d}y}{\mathrm{d}t}, \qquad m\frac{\mathrm{d}^2 y}{\mathrm{d}t^2} = q\alpha y - qB\frac{\mathrm{d}x}{\mathrm{d}t}}
+\finalanswer{m\frac{d^2 x}{dt^2} = q\alpha x + qB\frac{dy}{dt}, \qquad m\frac{d^2 y}{dt^2} = q\alpha y - qB\frac{dx}{dt}}
 $$

@@ -38,7 +38,7 @@ $$
 (4) 探査機の $(x, y)$ 座標系における速度を $(v_x, v_y)$ とおくと，$v_x$ と $\phi$ の間に次の微分方程式が成立することを示せ。ただし，式 (1) を用いてよい。
 
 $$
-\mathrm{d}v_x = -\frac{GM}{vb}\cos\phi\,\mathrm{d}\phi \tag{2}
+dv_x = -\frac{GM}{vb}\cos\phi\,d\phi \tag{2}
 $$
 
 (5) 入射前後における角度変化 $\theta$ が $\tan\dfrac{\theta}{2} = \dfrac{GM}{v^2 b}$ で表わされることを示せ。ただし，式 (2) を用いてよい。
@@ -76,13 +76,13 @@ $$
 座標 $\phi$ に関するオイラー・ラグランジュ方程式を立てます。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial \dot{\phi}}\right) - \frac{\partial L}{\partial \phi} = 0
+\frac{d}{dt}\left(\frac{\partial L}{\partial \dot{\phi}}\right) - \frac{\partial L}{\partial \phi} = 0
 $$
 
 ポテンシャル $U(r)$ は $\phi$ を含まないため $\dfrac{\partial L}{\partial \phi} = 0$ であり，$\dfrac{\partial L}{\partial \dot{\phi}} = m r^2\dot{\phi}$ です。これらを代入します。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\bigl(m r^2\dot{\phi}\bigr) = 0
+\frac{d}{dt}\bigl(m r^2\dot{\phi}\bigr) = 0
 $$
 
 したがって，角運動量 $\ell = m r^2\dot{\phi}$ は時間によらず一定であり，角運動量保存則が成り立ちます。
@@ -134,29 +134,29 @@ $$
 位置ベクトル $\boldsymbol{r} = (r\cos\phi, r\sin\phi)$ にある探査機にはたらく万有引力の $x$ 成分は $F_x = -\dfrac{GMm}{r^2}\cos\phi$ です。$x$ 方向の運動方程式を立てます。
 
 $$
-m\frac{\mathrm{d}v_x}{\mathrm{d}t} = -\frac{GMm}{r^2}\cos\phi
+m\frac{dv_x}{dt} = -\frac{GMm}{r^2}\cos\phi
 $$
 
 両辺を $m$ で割ります。
 
 $$
-\frac{\mathrm{d}v_x}{\mathrm{d}t} = -\frac{GM}{r^2}\cos\phi
+\frac{dv_x}{dt} = -\frac{GM}{r^2}\cos\phi
 $$
 
-ここで式 (1) より $\dfrac{\mathrm{d}\phi}{\mathrm{d}t} = \dfrac{vb}{r^2}$ なので，合成関数の微分則から $\dfrac{\mathrm{d}v_x}{\mathrm{d}\phi}$ を求めます。
+ここで式 (1) より $\dfrac{d\phi}{dt} = \dfrac{vb}{r^2}$ なので，合成関数の微分則から $\dfrac{dv_x}{d\phi}$ を求めます。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}v_x}{\mathrm{d}\phi} &= \frac{\mathrm{d}v_x/\mathrm{d}t}{\mathrm{d}\phi/\mathrm{d}t} \\
+\frac{dv_x}{d\phi} &= \frac{dv_x/dt}{d\phi/dt} \\
 &= \frac{-\dfrac{GM}{r^2}\cos\phi}{\dfrac{vb}{r^2}} \\
 &= -\frac{GM}{vb}\cos\phi
 \end{aligned}
 $$
 
-両辺に $\mathrm{d}\phi$ を掛けると，式 (2) が成り立つことがわかります。
+両辺に $d\phi$ を掛けると，式 (2) が成り立つことがわかります。
 
 $$
-\mathrm{d}v_x = -\frac{GM}{vb}\cos\phi\,\mathrm{d}\phi
+dv_x = -\frac{GM}{vb}\cos\phi\,d\phi
 $$
 
 ### (5)
@@ -173,7 +173,7 @@ $$
 
 $$
 \begin{aligned}
-\int_{v_{x,\mathrm{in}}}^{v_{x,\mathrm{out}}} \mathrm{d}v_x &= v_{x,\mathrm{out}} - v_{x,\mathrm{in}} \\
+\int_{v_{x,\mathrm{in}}}^{v_{x,\mathrm{out}}} dv_x &= v_{x,\mathrm{out}} - v_{x,\mathrm{in}} \\
 &= 2v\cos\alpha
 \end{aligned}
 $$
@@ -182,7 +182,7 @@ $$
 
 $$
 \begin{aligned}
--\frac{GM}{vb}\int_{\alpha}^{2\pi - \alpha} \cos\phi\,\mathrm{d}\phi &= -\frac{GM}{vb}\bigl[\sin\phi\bigr]_{\alpha}^{2\pi - \alpha} \\
+-\frac{GM}{vb}\int_{\alpha}^{2\pi - \alpha} \cos\phi\,d\phi &= -\frac{GM}{vb}\bigl[\sin\phi\bigr]_{\alpha}^{2\pi - \alpha} \\
 &= -\frac{GM}{vb}\bigl(\sin(2\pi - \alpha) - \sin\alpha\bigr) \\
 &= -\frac{GM}{vb}(-2\sin\alpha) \\
 &= \frac{2GM}{vb}\sin\alpha

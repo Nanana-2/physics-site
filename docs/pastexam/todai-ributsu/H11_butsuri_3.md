@@ -79,8 +79,8 @@ $V$ 内で $\nabla\cdot\vec{E} = 0$ なので，$|\vec{E}|^2 = -\nabla\cdot(\phi
 
 $$
 \begin{aligned}
-\int_V |\vec{E}|^2\,\mathrm{d}V &= -\int_V \nabla\cdot(\phi\vec{E})\,\mathrm{d}V \\
-&= -\oint_{\partial V} \phi\vec{E}\cdot\mathrm{d}\vec{S}
+\int_V |\vec{E}|^2\,dV &= -\int_V \nabla\cdot(\phi\vec{E})\,dV \\
+&= -\oint_{\partial V} \phi\vec{E}\cdot d\vec{S}
 \end{aligned}
 $$
 
@@ -88,8 +88,8 @@ $$
 
 $$
 \begin{aligned}
-\int_V |\vec{E}|^2\,\mathrm{d}V &= -\phi_0 \oint_{\partial V} \vec{E}\cdot\mathrm{d}\vec{S} \\
-&= -\phi_0 \int_V (\nabla\cdot\vec{E})\,\mathrm{d}V \\
+\int_V |\vec{E}|^2\,dV &= -\phi_0 \oint_{\partial V} \vec{E}\cdot d\vec{S} \\
+&= -\phi_0 \int_V (\nabla\cdot\vec{E})\,dV \\
 &= 0
 \end{aligned}
 $$
@@ -117,7 +117,7 @@ $$
 定常電流に対するアンペールの法則は，任意の閉曲線 $C$ とそれを縁にもつ曲面 $S$ について次式で与えられます。
 
 $$
-\oint_C \frac{\vec{B}}{\mu_0}\cdot\mathrm{d}\vec{l} = \int_S \vec{j}\cdot\mathrm{d}\vec{S}
+\oint_C \frac{\vec{B}}{\mu_0}\cdot d\vec{l} = \int_S \vec{j}\cdot d\vec{S}
 $$
 
 ストークスの定理を左辺に用いると，微分形のアンペールの法則が得られます。
@@ -214,8 +214,8 @@ $$
 
 $$
 \begin{aligned}
-A_x(x, y, z, t) &= \int_{z_0}^{z} B_y(x, y, z', t)\,\mathrm{d}z' - \int_{y_0}^{y} B_z(x, y', z_0, t)\,\mathrm{d}y' \\
-A_y(x, y, z, t) &= -\int_{z_0}^{z} B_x(x, y, z', t)\,\mathrm{d}z'
+A_x(x, y, z, t) &= \int_{z_0}^{z} B_y(x, y, z', t)\,dz' - \int_{y_0}^{y} B_z(x, y', z_0, t)\,dy' \\
+A_y(x, y, z, t) &= -\int_{z_0}^{z} B_x(x, y, z', t)\,dz'
 \end{aligned}
 $$
 

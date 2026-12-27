@@ -122,7 +122,7 @@ $$
 ファラデーの法則 $\boldsymbol{\nabla}\times\boldsymbol{E} = -\dfrac{\partial\boldsymbol{B}}{\partial t}$ を面 $S$ 上で面積分し，左辺にストークスの定理を用います。
 
 $$
-\oint_{C} \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{\ell} = -\iint_{S} \frac{\partial\boldsymbol{B}}{\partial t}\cdot\hat{\boldsymbol{n}}_S\,\mathrm{d}S
+\oint_{C} \boldsymbol{E}\cdot d\boldsymbol{\ell} = -\iint_{S} \frac{\partial\boldsymbol{B}}{\partial t}\cdot\hat{\boldsymbol{n}}_S\,dS
 $$
 
 幅 $\delta \to 0$ の極限をとります。$x < 0$ の全電場は $\boldsymbol{E}_0 + \boldsymbol{E}_2$，$x > 0$ の全電場は $\boldsymbol{E}_1$ であり，境界に垂直な辺の寄与は $\delta \to 0$ で $0$ になります。また，$\dfrac{\partial\boldsymbol{B}}{\partial t}$ は有限なので右辺の面積分は面積 $\delta\Delta\ell \to 0$ とともに $0$ になります。したがって左辺は次式になります。
@@ -142,7 +142,7 @@ $$
 境界面 $x = 0$ をまたぐ底面積 $\Delta S$，厚さ $\delta$ の微小円柱領域 $V$ を考え，$\epsilon_0\boldsymbol{\nabla}\cdot\boldsymbol{E} = \rho$ を体積積分してガウスの発散定理を用います。
 
 $$
-\epsilon_0\iint_{\partial V} \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} = \iiint_{V} \rho\,\mathrm{d}V
+\epsilon_0\iint_{\partial V} \boldsymbol{E}\cdot d\boldsymbol{S} = \iiint_{V} \rho\,dV
 $$
 
 厚さ $\delta \to 0$ の極限では側面の寄与は $0$ になり，右辺は表面の誘導電荷 $\sigma(y, z, t)\Delta S$ に等しくなります。$x = +0$ 側の外向き法線は $+\hat{\boldsymbol{x}}$，$x = -0$ 側の外向き法線は $-\hat{\boldsymbol{x}}$ なので，次式が得られます。

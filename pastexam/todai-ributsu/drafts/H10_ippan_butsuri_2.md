@@ -98,8 +98,8 @@ $$
 
 $$
 \begin{aligned}
-V &= \int_a^b E(r)\,\mathrm{d}r \\
-&= \int_a^c \frac{\rho_1 I}{4\pi r^2}\,\mathrm{d}r + \int_c^b \frac{\rho_2 I}{4\pi r^2}\,\mathrm{d}r \\
+V &= \int_a^b E(r)\,dr \\
+&= \int_a^c \frac{\rho_1 I}{4\pi r^2}\,dr + \int_c^b \frac{\rho_2 I}{4\pi r^2}\,dr \\
 &= \frac{\rho_1 I}{4\pi}\left[-\frac{1}{r}\right]_a^c + \frac{\rho_2 I}{4\pi}\left[-\frac{1}{r}\right]_c^b \\
 &= \frac{I}{4\pi}\left\{\rho_1\left(\frac{1}{a} - \frac{1}{c}\right) + \rho_2\left(\frac{1}{c} - \frac{1}{b}\right)\right\}
 \end{aligned}

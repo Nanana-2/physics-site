@@ -69,7 +69,7 @@ $$
 
 ### (1)
 
-$x_0 = 0$ のとき系は軸対称であり，磁場は動径成分をもたず $B_r = 0$ であり，$B_\phi$ は $r$ のみに依存します。中心 O を中心とする半径 $r$ の円周に沿ってアンペールの法則 $\oint \boldsymbol{B}\cdot\mathrm{d}\boldsymbol{\ell} = \mu_0 I_{\mathrm{enc}}$ を用います。
+$x_0 = 0$ のとき系は軸対称であり，磁場は動径成分をもたず $B_r = 0$ であり，$B_\phi$ は $r$ のみに依存します。中心 O を中心とする半径 $r$ の円周に沿ってアンペールの法則 $\oint \boldsymbol{B}\cdot d\boldsymbol{\ell} = \mu_0 I_{\mathrm{enc}}$ を用います。
 
 $r < R$ では円周内を貫く電流は導線の $+I$ のみなので，$2\pi r B_\phi = \mu_0 I$ です。
 
@@ -98,7 +98,7 @@ $$
 
 #### (a)
 
-軸対称性より $E_\phi = 0$ であり，$E_r$ は $r$ のみに依存します。中心 O を軸とする半径 $r$，単位長さの円筒閉曲面に対してガウスの法則 $\iint \boldsymbol{E}\cdot\mathrm{d}\boldsymbol{S} = \dfrac{Q_{\mathrm{enc}}}{\epsilon_0}$ を用います。
+軸対称性より $E_\phi = 0$ であり，$E_r$ は $r$ のみに依存します。中心 O を軸とする半径 $r$，単位長さの円筒閉曲面に対してガウスの法則 $\iint \boldsymbol{E}\cdot d\boldsymbol{S} = \dfrac{Q_{\mathrm{enc}}}{\epsilon_0}$ を用います。
 
 $r < R$ では内部の単位長さあたりの電荷は $\lambda$ なので，$2\pi r E_r = \dfrac{\lambda}{\epsilon_0}$ です。一方，$r > R$ では接地された円筒導体の電位と無限遠の電位がいずれも $0$ で等しく，導体外部に電荷が存在しないため，電場は恒等的に $0$ です。
 
@@ -283,12 +283,12 @@ $$
 \end{aligned}
 $$
 
-$x > 0$ の半円筒（$-\dfrac{\pi}{2} \le \phi \le \dfrac{\pi}{2}$）および $x < 0$ の半円筒（$\dfrac{\pi}{2} \le \phi \le \dfrac{3\pi}{2}$）にわたって $\sigma R\,\mathrm{d}\phi$ を積分します。
+$x > 0$ の半円筒（$-\dfrac{\pi}{2} \le \phi \le \dfrac{\pi}{2}$）および $x < 0$ の半円筒（$\dfrac{\pi}{2} \le \phi \le \dfrac{3\pi}{2}$）にわたって $\sigma R\,d\phi$ を積分します。
 
 $$
 \begin{aligned}
-\lambda_+ &= \int_{-\pi/2}^{\pi/2} \sigma R\,\mathrm{d}\phi \\
-&\simeq -\frac{\lambda}{2\pi}\int_{-\pi/2}^{\pi/2} \left(1 + \frac{2x_0}{R}\cos\phi\right)\mathrm{d}\phi \\
+\lambda_+ &= \int_{-\pi/2}^{\pi/2} \sigma R\,d\phi \\
+&\simeq -\frac{\lambda}{2\pi}\int_{-\pi/2}^{\pi/2} \left(1 + \frac{2x_0}{R}\cos\phi\right)d\phi \\
 &= -\frac{\lambda}{2\pi}\left(\pi + \frac{4x_0}{R}\right) \\
 &= -\frac{\lambda}{2}\left(1 + \frac{4x_0}{\pi R}\right)
 \end{aligned}
@@ -296,8 +296,8 @@ $$
 
 $$
 \begin{aligned}
-\lambda_- &= \int_{\pi/2}^{3\pi/2} \sigma R\,\mathrm{d}\phi \\
-&\simeq -\frac{\lambda}{2\pi}\int_{\pi/2}^{3\pi/2} \left(1 + \frac{2x_0}{R}\cos\phi\right)\mathrm{d}\phi \\
+\lambda_- &= \int_{\pi/2}^{3\pi/2} \sigma R\,d\phi \\
+&\simeq -\frac{\lambda}{2\pi}\int_{\pi/2}^{3\pi/2} \left(1 + \frac{2x_0}{R}\cos\phi\right)d\phi \\
 &= -\frac{\lambda}{2\pi}\left(\pi - \frac{4x_0}{R}\right) \\
 &= -\frac{\lambda}{2}\left(1 - \frac{4x_0}{\pi R}\right)
 \end{aligned}

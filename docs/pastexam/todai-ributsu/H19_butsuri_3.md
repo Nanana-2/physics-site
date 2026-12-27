@@ -169,7 +169,7 @@ $$
 速度による偏微分を時間で微分します。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial\mathcal{L}}{\partial\dot{x}}\right) = m\ddot{x} - m\omega\dot{y}
+\frac{d}{dt}\left(\frac{\partial\mathcal{L}}{\partial\dot{x}}\right) = m\ddot{x} - m\omega\dot{y}
 $$
 
 座標 $x$ による偏微分も計算します。
@@ -178,7 +178,7 @@ $$
 \frac{\partial\mathcal{L}}{\partial x} = m\omega^2 x + m\omega\dot{y} - Gm\left(\frac{m_1(x + \mu_2 a)}{r_1^3} + \frac{m_2(x - \mu_1 a)}{r_2^3}\right)
 $$
 
-オイラー・ラグランジュ方程式 $\dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial\mathcal{L}}{\partial\dot{x}} - \dfrac{\partial\mathcal{L}}{\partial x} = 0$ に代入し，両辺を $m$ で割ります。
+オイラー・ラグランジュ方程式 $\dfrac{d}{dt}\dfrac{\partial\mathcal{L}}{\partial\dot{x}} - \dfrac{\partial\mathcal{L}}{\partial x} = 0$ に代入し，両辺を $m$ で割ります。
 
 $$
 \ddot{x} - 2\omega\dot{y} - \omega^2 x + G\left(\frac{m_1(x + \mu_2 a)}{r_1^3} + \frac{m_2(x - \mu_1 a)}{r_2^3}\right) = 0
@@ -193,7 +193,7 @@ $$
 速度による偏微分を時間で微分します。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial\mathcal{L}}{\partial\dot{y}}\right) = m\ddot{y} + m\omega\dot{x}
+\frac{d}{dt}\left(\frac{\partial\mathcal{L}}{\partial\dot{y}}\right) = m\ddot{y} + m\omega\dot{x}
 $$
 
 座標 $y$ による偏微分も計算します。
@@ -202,7 +202,7 @@ $$
 \frac{\partial\mathcal{L}}{\partial y} = m\omega^2 y - m\omega\dot{x} - Gm\left(\frac{m_1}{r_1^3} + \frac{m_2}{r_2^3}\right)y
 $$
 
-オイラー・ラグランジュ方程式 $\dfrac{\mathrm{d}}{\mathrm{d}t}\dfrac{\partial\mathcal{L}}{\partial\dot{y}} - \dfrac{\partial\mathcal{L}}{\partial y} = 0$ に代入し，両辺を $m$ で割ります。
+オイラー・ラグランジュ方程式 $\dfrac{d}{dt}\dfrac{\partial\mathcal{L}}{\partial\dot{y}} - \dfrac{\partial\mathcal{L}}{\partial y} = 0$ に代入し，両辺を $m$ で割ります。
 
 $$
 \ddot{y} + 2\omega\dot{x} - \omega^2 y + G\left(\frac{m_1}{r_1^3} + \frac{m_2}{r_2^3}\right)y = 0

@@ -31,7 +31,7 @@ $$
 (3) 任意の時間 $t$ に対して，(1) 式の解が $\left.\dfrac{\partial u(x, t)}{\partial x}\right|_{x \to \pm\infty} = 0$ を満たしているとする。このとき，以下の積分 $I$ が $t$ に依存しないことを示せ。ただし，$I$ は発散しないとする。
 
 $$
-I = \frac{1}{2}\int_{-\infty}^{+\infty}\left(\frac{1}{v^2}\left(\frac{\partial u}{\partial t}\right)^2 + \left(\frac{\partial u}{\partial x}\right)^2\right)\mathrm{d}x.
+I = \frac{1}{2}\int_{-\infty}^{+\infty}\left(\frac{1}{v^2}\left(\frac{\partial u}{\partial t}\right)^2 + \left(\frac{\partial u}{\partial x}\right)^2\right)dx.
 $$
 
 (4) $u(x, t)$ の初期条件として，$u(x, 0) = u_0(x)$，$\left.\dfrac{\partial u(x, t)}{\partial t}\right|_{t=0} = u_1(x)$ が与えられているとする。このとき，設問 (2) の結果を利用して，解 $u(x, t)$ を $u_0$ と $u_1$ を用いて表せ。
@@ -49,7 +49,7 @@ $$
 <div class="approach" markdown>
 変数を $\xi=x+vt$，$\eta=x-vt$ に変えると，左へ進む波と右へ進む波を別々の変数で表すことができます。そのため，波動方程式は $\xi$ と $\eta$ で1回ずつ微分した形になり，順に積分して一般解を作ることができます。
 
-$I$ が $t$ によらないことは，$\dfrac{\mathrm{d}I}{\mathrm{d}t}$ を計算して示します。時間の2階微分を波動方程式で空間の2階微分に置き換えると，被積分関数は $x$ についての全微分になり，$x\to\pm\infty$ での値だけが残ります。
+$I$ が $t$ によらないことは，$\dfrac{dI}{dt}$ を計算して示します。時間の2階微分を波動方程式で空間の2階微分に置き換えると，被積分関数は $x$ についての全微分になり，$x\to\pm\infty$ での値だけが残ります。
 
 初期条件は，$t=0$ での $u$ と $\dfrac{\partial u}{\partial t}$ の2つです。この2つから $f$ と $g$ の和と，微分の差がわかるので，連立して $f$ と $g$ を求めます。初期速度はローレンツ型なので，その積分は $\arctan$ で書くことができます。
 </div>
@@ -122,10 +122,10 @@ $$
 
 $$
 \begin{aligned}
-I(t)&=\int_{-\infty}^{\infty}F(x+vt)^2\,\mathrm{d}x
-+\int_{-\infty}^{\infty}G(x-vt)^2\,\mathrm{d}x\\
-&=\int_{-\infty}^{\infty}F(\xi)^2\,\mathrm{d}\xi
-+\int_{-\infty}^{\infty}G(\eta)^2\,\mathrm{d}\eta\\
+I(t)&=\int_{-\infty}^{\infty}F(x+vt)^2\,dx
++\int_{-\infty}^{\infty}G(x-vt)^2\,dx\\
+&=\int_{-\infty}^{\infty}F(\xi)^2\,d\xi
++\int_{-\infty}^{\infty}G(\eta)^2\,d\eta\\
 &=I(0)
 \end{aligned}
 $$
@@ -145,15 +145,15 @@ $$
 第2式を $0$ から $x$ まで積分します。積分定数を $C$ とおきます。
 
 $$
-f(x) - g(x) = \frac{1}{v}\int_0^x u_1(s)\,\mathrm{d}s + C
+f(x) - g(x) = \frac{1}{v}\int_0^x u_1(s)\,ds + C
 $$
 
 これと第1式の和と差から $f(x)$ と $g(x)$ を求めます。
 
 $$
 \begin{aligned}
-f(x) &= \frac{1}{2}u_0(x) + \frac{1}{2v}\int_0^x u_1(s)\,\mathrm{d}s + \frac{C}{2} \\
-g(x) &= \frac{1}{2}u_0(x) - \frac{1}{2v}\int_0^x u_1(s)\,\mathrm{d}s - \frac{C}{2}
+f(x) &= \frac{1}{2}u_0(x) + \frac{1}{2v}\int_0^x u_1(s)\,ds + \frac{C}{2} \\
+g(x) &= \frac{1}{2}u_0(x) - \frac{1}{2v}\int_0^x u_1(s)\,ds - \frac{C}{2}
 \end{aligned}
 $$
 
@@ -161,13 +161,13 @@ $$
 
 $$
 \begin{aligned}
-u(x, t) &= \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\left(\int_0^{x+vt} u_1(s)\,\mathrm{d}s - \int_0^{x-vt} u_1(s)\,\mathrm{d}s\right) \\
-&= \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\int_{x - vt}^{x + vt} u_1(s)\,\mathrm{d}s
+u(x, t) &= \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\left(\int_0^{x+vt} u_1(s)\,ds - \int_0^{x-vt} u_1(s)\,ds\right) \\
+&= \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\int_{x - vt}^{x + vt} u_1(s)\,ds
 \end{aligned}
 $$
 
 $$
-\finalanswer{u(x, t) = \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\int_{x - vt}^{x + vt} u_1(s)\,\mathrm{d}s}
+\finalanswer{u(x, t) = \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\int_{x - vt}^{x + vt} u_1(s)\,ds}
 $$
 
 ### (5)
@@ -175,8 +175,8 @@ $$
 
 $$
 \begin{aligned}
-u(x, t) &= \frac{1}{2v}\int_{x - vt}^{x + vt} \frac{v^2}{\pi}\frac{b}{(s - a)^2 + b^2}\,\mathrm{d}s \\
-&= \frac{v}{2\pi}\int_{(x - vt - a)/b}^{(x + vt - a)/b} \frac{\mathrm{d}w}{w^2 + 1} \\
+u(x, t) &= \frac{1}{2v}\int_{x - vt}^{x + vt} \frac{v^2}{\pi}\frac{b}{(s - a)^2 + b^2}\,ds \\
+&= \frac{v}{2\pi}\int_{(x - vt - a)/b}^{(x + vt - a)/b} \frac{dw}{w^2 + 1} \\
 &= \frac{v}{2\pi}\left[\arctan\!\left(\frac{x + vt - a}{b}\right) - \arctan\!\left(\frac{x - vt - a}{b}\right)\right]
 \end{aligned}
 $$

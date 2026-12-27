@@ -52,12 +52,12 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 
 ### (1)
 
-棒は一様なので，単位長さあたりの線密度は $\rho = \dfrac{M}{\ell}$ です。棒の中点を原点として棒に沿った座標を $-\dfrac{\ell}{2} \le s \le \dfrac{\ell}{2}$ の $s$ とすると，長さ $\mathrm{d}s$ の微小部分の質量は $\mathrm{d}m = \rho\,\mathrm{d}s = \dfrac{M}{\ell}\,\mathrm{d}s$ であり，回転軸からの距離は $|s|$ です。したがって中点を通り棒に垂直な軸まわりの慣性モーメント $I$ は次式のように積分できます。
+棒は一様なので，単位長さあたりの線密度は $\rho = \dfrac{M}{\ell}$ です。棒の中点を原点として棒に沿った座標を $-\dfrac{\ell}{2} \le s \le \dfrac{\ell}{2}$ の $s$ とすると，長さ $ds$ の微小部分の質量は $dm = \rho\,ds = \dfrac{M}{\ell}\,ds$ であり，回転軸からの距離は $|s|$ です。したがって中点を通り棒に垂直な軸まわりの慣性モーメント $I$ は次式のように積分できます。
 
 $$
 \begin{aligned}
-I &= \int_{-\ell/2}^{\ell/2} s^2\,\mathrm{d}m \\
-&= \frac{M}{\ell}\int_{-\ell/2}^{\ell/2} s^2\,\mathrm{d}s \\
+I &= \int_{-\ell/2}^{\ell/2} s^2\,dm \\
+&= \frac{M}{\ell}\int_{-\ell/2}^{\ell/2} s^2\,ds \\
 &= \frac{M}{\ell}\left[\frac{s^3}{3}\right]_{-\ell/2}^{\ell/2} \\
 &= \frac{M}{\ell}\cdot\frac{\ell^3}{12} \\
 &= \frac{1}{12} M \ell^2
@@ -133,7 +133,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}E}{\mathrm{d}t} &= M\dot{x}\ddot{x} + M\dot{y}\ddot{y} + I\dot{\theta}\ddot{\theta} + Mg\dot{y} \\
+\frac{dE}{dt} &= M\dot{x}\ddot{x} + M\dot{y}\ddot{y} + I\dot{\theta}\ddot{\theta} + Mg\dot{y} \\
 &= \dot{x} R_x + \dot{y}(R_y - Mg) - \frac{\ell}{2}\left(R_x\cos\theta + R_y\sin\theta\right)\dot{\theta} + Mg\dot{y} \\
 &= R_x\left(\dot{x} - \frac{\ell}{2}\cos\theta\,\dot{\theta}\right) + R_y\left(\dot{y} - \frac{\ell}{2}\sin\theta\,\dot{\theta}\right)
 \end{aligned}
@@ -148,7 +148,7 @@ $$
 が成り立つため，括弧内はいずれも恒等的に $0$ となります。したがって
 
 $$
-\frac{\mathrm{d}E}{\mathrm{d}t} = 0
+\frac{dE}{dt} = 0
 $$
 
 となり，力学的全エネルギー $E$ が保存することが運動方程式から示されました。これは滑らかな拘束面からの抗力が両端の変位方向と常に直交して仕事をしないことを表しています。

@@ -19,7 +19,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 時間・空間座標に依存する電荷分布 $\rho(\mathbf{r}', t')$ と電流分布 $\mathbf{j}(\mathbf{r}', t')$ がある。これらによって誘起される電磁ポテンシャルは，ローレンツ条件のもとで，次のように表せる。（以下，MKSA有理単位系を用いる。）
 
 $$
-\phi(\mathbf{r}, t) = \frac{1}{4\pi\varepsilon_0} \int \frac{\rho(\mathbf{r}', t')}{|\mathbf{r} - \mathbf{r}'|}\,\mathrm{d}^3 r', \qquad \mathbf{A}(\mathbf{r}, t) = \frac{\mu_0}{4\pi} \int \frac{\mathbf{j}(\mathbf{r}', t')}{|\mathbf{r} - \mathbf{r}'|}\,\mathrm{d}^3 r'. \tag{1}
+\phi(\mathbf{r}, t) = \frac{1}{4\pi\varepsilon_0} \int \frac{\rho(\mathbf{r}', t')}{|\mathbf{r} - \mathbf{r}'|}\,d^3 r', \qquad \mathbf{A}(\mathbf{r}, t) = \frac{\mu_0}{4\pi} \int \frac{\mathbf{j}(\mathbf{r}', t')}{|\mathbf{r} - \mathbf{r}'|}\,d^3 r'. \tag{1}
 $$
 
 $\varepsilon_0$ と $\mu_0$ は，それぞれ真空の誘電率と透磁率で，光速は $c = 1/\sqrt{\varepsilon_0\mu_0}$ と書ける。また，$t'$ は，$t, \mathbf{r}, \mathbf{r}', c$ で決まる量であり，次の設問で考察する。
@@ -85,7 +85,7 @@ $$
 
 ### (2)
 
-時刻 $t'$ に位置 $\mathbf{x}(t')$ にあり，速度 $\mathbf{v}(t') = \dfrac{\mathrm{d}\mathbf{x}(t')}{\mathrm{d}t'}$ で運動する電荷 $e$ の点粒子の電荷密度と電流密度は，3次元のディラックのデルタ関数 $\delta(\mathbf{r}' - \mathbf{x}(t'))$ を用いて次のように表されます。
+時刻 $t'$ に位置 $\mathbf{x}(t')$ にあり，速度 $\mathbf{v}(t') = \dfrac{d\mathbf{x}(t')}{dt'}$ で運動する電荷 $e$ の点粒子の電荷密度と電流密度は，3次元のディラックのデルタ関数 $\delta(\mathbf{r}' - \mathbf{x}(t'))$ を用いて次のように表されます。
 
 $$
 \finalanswer{\rho(\mathbf{r}', t') = e\,\delta\bigl(\mathbf{r}' - \mathbf{x}(t')\bigr), \qquad \mathbf{j}(\mathbf{r}', t') = e\,\mathbf{v}(t')\,\delta\bigl(\mathbf{r}' - \mathbf{x}(t')\bigr)}
@@ -116,9 +116,9 @@ $$
 
 $$
 \begin{aligned}
-\phi(\mathbf{r}, t) &\approx \frac{1}{4\pi\varepsilon_0 r} \int \rho\left(\mathbf{r}', t_0 + \frac{\hat{\mathbf{r}}\cdot\mathbf{r}'}{c}\right)\mathrm{d}^3 r' \\
-&\approx \frac{1}{4\pi\varepsilon_0 r} \int \left[\rho(\mathbf{r}', t_0) + \frac{\hat{\mathbf{r}}\cdot\mathbf{r}'}{c}\frac{\partial \rho(\mathbf{r}', t_0)}{\partial t_0}\right]\mathrm{d}^3 r' \\
-&= \frac{1}{4\pi\varepsilon_0 r}\left[\int \rho(\mathbf{r}', t_0)\,\mathrm{d}^3 r' + \frac{\hat{\mathbf{r}}}{c}\cdot\frac{\mathrm{d}}{\mathrm{d}t_0}\int \mathbf{r}'\rho(\mathbf{r}', t_0)\,\mathrm{d}^3 r'\right]
+\phi(\mathbf{r}, t) &\approx \frac{1}{4\pi\varepsilon_0 r} \int \rho\left(\mathbf{r}', t_0 + \frac{\hat{\mathbf{r}}\cdot\mathbf{r}'}{c}\right)d^3 r' \\
+&\approx \frac{1}{4\pi\varepsilon_0 r} \int \left[\rho(\mathbf{r}', t_0) + \frac{\hat{\mathbf{r}}\cdot\mathbf{r}'}{c}\frac{\partial \rho(\mathbf{r}', t_0)}{\partial t_0}\right]d^3 r' \\
+&= \frac{1}{4\pi\varepsilon_0 r}\left[\int \rho(\mathbf{r}', t_0)\,d^3 r' + \frac{\hat{\mathbf{r}}}{c}\cdot\frac{d}{dt_0}\int \mathbf{r}'\rho(\mathbf{r}', t_0)\,d^3 r'\right]
 \end{aligned}
 $$
 
@@ -126,8 +126,8 @@ $$
 
 $$
 \begin{aligned}
-\int \rho(\mathbf{r}', t_0)\,\mathrm{d}^3 r' &= e \\
-\int \mathbf{r}'\rho(\mathbf{r}', t_0)\,\mathrm{d}^3 r' &= e\,\mathbf{x}(t_0)
+\int \rho(\mathbf{r}', t_0)\,d^3 r' &= e \\
+\int \mathbf{r}'\rho(\mathbf{r}', t_0)\,d^3 r' &= e\,\mathbf{x}(t_0)
 \end{aligned}
 $$
 
@@ -141,8 +141,8 @@ $$
 
 $$
 \begin{aligned}
-c\mathbf{A}(\mathbf{r}, t) &\approx \frac{c\mu_0}{4\pi r} \int \mathbf{j}(\mathbf{r}', t_0)\,\mathrm{d}^3 r' \\
-&= \frac{1}{4\pi\varepsilon_0 c r} \int e\,\mathbf{v}(t_0)\,\delta\bigl(\mathbf{r}' - \mathbf{x}(t_0)\bigr)\,\mathrm{d}^3 r' \\
+c\mathbf{A}(\mathbf{r}, t) &\approx \frac{c\mu_0}{4\pi r} \int \mathbf{j}(\mathbf{r}', t_0)\,d^3 r' \\
+&= \frac{1}{4\pi\varepsilon_0 c r} \int e\,\mathbf{v}(t_0)\,\delta\bigl(\mathbf{r}' - \mathbf{x}(t_0)\bigr)\,d^3 r' \\
 &= \frac{e}{4\pi\varepsilon_0 r}\frac{\mathbf{v}(t_0)}{c}
 \end{aligned}
 $$
@@ -157,7 +157,7 @@ $$
 \nabla t_0 = -\frac{1}{c}\nabla r = -\frac{\hat{\mathbf{r}}}{c}, \qquad \frac{\partial t_0}{\partial t} = 1
 $$
 
-また $\dfrac{1}{r}$ や $\hat{\mathbf{r}} = \dfrac{\mathbf{r}}{r}$ を空間微分すると $O(1/r^2)$ の項が生じるため，遠方で $1/r$ に比例する主要項だけを取り出すには，$t_0$ に依存する $\mathbf{v}(t_0)$ だけを微分します。$\dfrac{\mathrm{d}\mathbf{v}(t_0)}{\mathrm{d}t_0} = \mathbf{a}(t_0)$ を用いて，$-\nabla\phi$ と $-\dfrac{\partial\mathbf{A}}{\partial t}$ の $1/r$ の項をそれぞれ計算します。
+また $\dfrac{1}{r}$ や $\hat{\mathbf{r}} = \dfrac{\mathbf{r}}{r}$ を空間微分すると $O(1/r^2)$ の項が生じるため，遠方で $1/r$ に比例する主要項だけを取り出すには，$t_0$ に依存する $\mathbf{v}(t_0)$ だけを微分します。$\dfrac{d\mathbf{v}(t_0)}{dt_0} = \mathbf{a}(t_0)$ を用いて，$-\nabla\phi$ と $-\dfrac{\partial\mathbf{A}}{\partial t}$ の $1/r$ の項をそれぞれ計算します。
 
 $$
 \begin{aligned}

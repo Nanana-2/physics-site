@@ -98,16 +98,16 @@ $$
 
 ### (2)
 
-座標表示では $\hat{x} \to x$，$\hat{p} \to -i\hbar\dfrac{\mathrm{d}}{\mathrm{d}x}$ です。条件 $a|0\rangle = 0$ を座標表示で書きます。
+座標表示では $\hat{x} \to x$，$\hat{p} \to -i\hbar\dfrac{d}{dx}$ です。条件 $a|0\rangle = 0$ を座標表示で書きます。
 
 $$
-\left(\sqrt{\frac{m\omega}{2\hbar}}x + \sqrt{\frac{\hbar}{2m\omega}}\frac{\mathrm{d}}{\mathrm{d}x}\right)\psi_0(x) = 0
+\left(\sqrt{\frac{m\omega}{2\hbar}}x + \sqrt{\frac{\hbar}{2m\omega}}\frac{d}{dx}\right)\psi_0(x) = 0
 $$
 
 両辺に $\sqrt{\dfrac{2m\omega}{\hbar}}$ を掛けて整理します。
 
 $$
-\frac{\mathrm{d}\psi_0}{\mathrm{d}x} = -\frac{m\omega}{\hbar}x\psi_0
+\frac{d\psi_0}{dx} = -\frac{m\omega}{\hbar}x\psi_0
 $$
 
 変数分離して積分すると，定数因子を除いた基底状態波動関数 $\psi_0(x)$ が得られます。
@@ -120,7 +120,7 @@ $$
 
 $$
 \begin{aligned}
-a^\dagger\psi_0(x) &= \sqrt{\frac{\hbar}{2m\omega}}\left(\frac{m\omega}{\hbar}x - \frac{\mathrm{d}}{\mathrm{d}x}\right)\exp\!\left(-\frac{m\omega}{2\hbar}x^2\right) \\
+a^\dagger\psi_0(x) &= \sqrt{\frac{\hbar}{2m\omega}}\left(\frac{m\omega}{\hbar}x - \frac{d}{dx}\right)\exp\!\left(-\frac{m\omega}{2\hbar}x^2\right) \\
 &= \sqrt{\frac{\hbar}{2m\omega}}\left(\frac{m\omega}{\hbar}x + \frac{m\omega}{\hbar}x\right)\exp\!\left(-\frac{m\omega}{2\hbar}x^2\right) \\
 &= \sqrt{\frac{2m\omega}{\hbar}}\,x\exp\!\left(-\frac{m\omega}{2\hbar}x^2\right)
 \end{aligned}

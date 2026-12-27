@@ -79,7 +79,7 @@ $$
 <div class="approach" markdown>
 初期分布が $\cos kx$ のように1つの波数だけを含むときは，解を $f(t)\cos kx$ の形におくことができます。こうすると，偏微分方程式は $f(t)$ についての常微分方程式になります。
 
-$t$ によらない解の方程式は，両辺に $\mathrm{d}u/\mathrm{d}x$ を掛けると全微分の形になり，1回積分することができます。この静的な解からの小さなずれ $z$ の方程式を立てると，静的な解の方程式を $x$ で微分した式と同じ形になるので，$\mathrm{d}u/\mathrm{d}x$ が $z$ の方程式の解になります。
+$t$ によらない解の方程式は，両辺に $du/dx$ を掛けると全微分の形になり，1回積分することができます。この静的な解からの小さなずれ $z$ の方程式を立てると，静的な解の方程式を $x$ で微分した式と同じ形になるので，$du/dx$ が $z$ の方程式の解になります。
 </div>
 
 ### (1)
@@ -108,28 +108,28 @@ $$
 $$
 
 ### (2)
-(i) 式 (3) の両辺に $\dfrac{\mathrm{d}u}{\mathrm{d}x}$ を掛けます。
+(i) 式 (3) の両辺に $\dfrac{du}{dx}$ を掛けます。
 
 $$
--\frac{\mathrm{d}u}{\mathrm{d}x}\frac{\mathrm{d}^2 u}{\mathrm{d}x^2} + 2\lambda^2\left(u^3 - u\right)\frac{\mathrm{d}u}{\mathrm{d}x} = 0
+-\frac{du}{dx}\frac{d^2 u}{dx^2} + 2\lambda^2\left(u^3 - u\right)\frac{du}{dx} = 0
 $$
 
 左辺を全微分の形にまとめます。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}x}\left[-\frac{1}{2}\left(\frac{\mathrm{d}u}{\mathrm{d}x}\right)^2 + \frac{\lambda^2}{2}\left(u^4 - 2u^2\right)\right] = 0
+\frac{d}{dx}\left[-\frac{1}{2}\left(\frac{du}{dx}\right)^2 + \frac{\lambda^2}{2}\left(u^4 - 2u^2\right)\right] = 0
 $$
 
 $x$ について積分し，積分定数を $-\dfrac{\lambda^2}{2}A$ とおくと，
 
 $$
-\left(\frac{\mathrm{d}u}{\mathrm{d}x}\right)^2 = \lambda^2\left(u^4 - 2u^2 + A\right)
+\left(\frac{du}{dx}\right)^2 = \lambda^2\left(u^4 - 2u^2 + A\right)
 $$
 
 $\lambda>0$ なので，両辺の平方根をとると式 (4) が得られます。
 
 $$
-\frac{\mathrm{d}u}{\mathrm{d}x} = \pm\lambda\sqrt{u^4 - 2u^2 + A}
+\frac{du}{dx} = \pm\lambda\sqrt{u^4 - 2u^2 + A}
 $$
 
 (ii) 式 (4) を2乗した式で $u\to1$ とすると，$(u')^2\to\lambda^2(A-1)$ です。$A<1$ では右辺が負になるため，実数解は境界条件を満たしません。$A>1$ では遠方で $|u'|$ が正の定数以上となり，連続な $u'$ の符号も変わらないため，$u$ は有限値に収束できません。したがって，
@@ -150,15 +150,15 @@ $$
 (iii) $A = 1$ を式 (4) に代入すると $u^4 - 2u^2 + 1 = (1 - u^2)^2$ です。$|u(x)| \le 1$ より $1 - u^2 \ge 0$ であり，境界条件 $u(-\infty) = -1,\ u(+\infty) = +1$ を満たす単調増加解を与えるため正符号をとります。
 
 $$
-\frac{\mathrm{d}u}{\mathrm{d}x} = \lambda\left(1 - u^2\right)
+\frac{du}{dx} = \lambda\left(1 - u^2\right)
 $$
 
 変数分離して部分分数分解により積分します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}u}{1 - u^2} &= \lambda\,\mathrm{d}x \\
-\frac{1}{2}\left(\frac{1}{1 - u} + \frac{1}{1 + u}\right)\mathrm{d}u &= \lambda\,\mathrm{d}x \\
+\frac{du}{1 - u^2} &= \lambda\,dx \\
+\frac{1}{2}\left(\frac{1}{1 - u} + \frac{1}{1 + u}\right)du &= \lambda\,dx \\
 \frac{1}{2}\ln\frac{1 + u}{1 - u} &= \lambda x + C
 \end{aligned}
 $$
@@ -184,8 +184,8 @@ $$
 
 $$
 \begin{aligned}
-\frac{\partial^2 z}{\partial t^2} - \frac{\mathrm{d}^2 u}{\mathrm{d}x^2} - \frac{\partial^2 z}{\partial x^2} + 2\lambda^2\left(u^3 + 3u^2 z - u - z\right) &\simeq 0 \\
-\left(-\frac{\mathrm{d}^2 u}{\mathrm{d}x^2} + 2\lambda^2(u^3 - u)\right) + \frac{\partial^2 z}{\partial t^2} - \frac{\partial^2 z}{\partial x^2} + 2\lambda^2\left(3u^2 - 1\right)z &= 0
+\frac{\partial^2 z}{\partial t^2} - \frac{d^2 u}{dx^2} - \frac{\partial^2 z}{\partial x^2} + 2\lambda^2\left(u^3 + 3u^2 z - u - z\right) &\simeq 0 \\
+\left(-\frac{d^2 u}{dx^2} + 2\lambda^2(u^3 - u)\right) + \frac{\partial^2 z}{\partial t^2} - \frac{\partial^2 z}{\partial x^2} + 2\lambda^2\left(3u^2 - 1\right)z &= 0
 \end{aligned}
 $$
 
@@ -206,20 +206,20 @@ $$
 (v) 式 (3) の両辺を $x$ で微分します。
 
 $$
--\frac{\mathrm{d}^2}{\mathrm{d}x^2}\left(\frac{\mathrm{d}u}{\mathrm{d}x}\right) + 2\lambda^2\left(3u^2 - 1\right)\frac{\mathrm{d}u}{\mathrm{d}x} = 0
+-\frac{d^2}{dx^2}\left(\frac{du}{dx}\right) + 2\lambda^2\left(3u^2 - 1\right)\frac{du}{dx} = 0
 $$
 
-式 (6) の $z_0(x, t) = e^{i\omega t}\dfrac{\mathrm{d}u}{\mathrm{d}x}$ を (iv) の偏微分方程式の左辺に代入します。
+式 (6) の $z_0(x, t) = e^{i\omega t}\dfrac{du}{dx}$ を (iv) の偏微分方程式の左辺に代入します。
 
 $$
 \begin{aligned}
 \frac{\partial^2 z_0}{\partial t^2} - \frac{\partial^2 z_0}{\partial x^2} + 2\lambda^2\left(3u^2 - 1\right)z_0
-&= e^{i\omega t}\left[-\omega^2\frac{\mathrm{d}u}{\mathrm{d}x} - \frac{\mathrm{d}^2}{\mathrm{d}x^2}\left(\frac{\mathrm{d}u}{\mathrm{d}x}\right) + 2\lambda^2\left(3u^2 - 1\right)\frac{\mathrm{d}u}{\mathrm{d}x}\right] \\
-&= -\omega^2 e^{i\omega t}\frac{\mathrm{d}u}{\mathrm{d}x}
+&= e^{i\omega t}\left[-\omega^2\frac{du}{dx} - \frac{d^2}{dx^2}\left(\frac{du}{dx}\right) + 2\lambda^2\left(3u^2 - 1\right)\frac{du}{dx}\right] \\
+&= -\omega^2 e^{i\omega t}\frac{du}{dx}
 \end{aligned}
 $$
 
-$\dfrac{\mathrm{d}u}{\mathrm{d}x} = \lambda\operatorname{sech}^2(\lambda x) \not\equiv 0$ なので，これが $0$ となるための必要十分条件は $\omega = 0$ です。よって $\omega = 0$ のとき $z_0(x, t)$ は (iv) の偏微分方程式の解となります。したがって，
+$\dfrac{du}{dx} = \lambda\operatorname{sech}^2(\lambda x) \not\equiv 0$ なので，これが $0$ となるための必要十分条件は $\omega = 0$ です。よって $\omega = 0$ のとき $z_0(x, t)$ は (iv) の偏微分方程式の解となります。したがって，
 
 $$
 \finalanswer{\omega = 0}
@@ -229,7 +229,7 @@ $$
 静的解の中心を $\delta x$ だけ動かした $u(x+\delta x)$ も解です。1次まで展開すると，
 
 $$
-u(x+\delta x)-u(x)\simeq\delta x\,\frac{\mathrm{d}u}{\mathrm{d}x}
+u(x+\delta x)-u(x)\simeq\delta x\,\frac{du}{dx}
 $$
 
 となるため，時間によらない微小変化は $u'$ に比例します。これは設問 (v) の $\omega=0$ と一致します。

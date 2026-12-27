@@ -199,7 +199,7 @@ $$
 |\psi_-^{(\lambda)}\rangle = -\sin\theta(\lambda)|1\rangle + \cos\theta(\lambda)|2\rangle
 $$
 
-ととることができます。時刻 $t$ に対する時間微分を $\dot{\theta}(t) = \dfrac{\mathrm{d}}{\mathrm{d}t}\theta(t/T) = \dfrac{1}{T}\theta'(t/T)$ とおくと，基底ベクトルの時間微分は次のようになります。
+ととることができます。時刻 $t$ に対する時間微分を $\dot{\theta}(t) = \dfrac{d}{dt}\theta(t/T) = \dfrac{1}{T}\theta'(t/T)$ とおくと，基底ベクトルの時間微分は次のようになります。
 
 $$
 \frac{\partial}{\partial t}|\psi_+^{(t/T)}\rangle = \dot{\theta}(t)\,|\psi_-^{(t/T)}\rangle,\qquad
@@ -216,21 +216,21 @@ $$
 正規直交基底 $|\psi_+^{(t/T)}\rangle,\ |\psi_-^{(t/T)}\rangle$ の係数を比較して次式を得ます。したがって，
 
 $$
-\finalanswer{i\hbar\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} c_+(t) \\ c_-(t) \end{pmatrix} = \begin{pmatrix} E_+(t/T) & i\hbar\,\dot{\theta}(t) \\ -i\hbar\,\dot{\theta}(t) & E_-(t/T) \end{pmatrix}\begin{pmatrix} c_+(t) \\ c_-(t) \end{pmatrix}}
+\finalanswer{i\hbar\frac{d}{dt}\begin{pmatrix} c_+(t) \\ c_-(t) \end{pmatrix} = \begin{pmatrix} E_+(t/T) & i\hbar\,\dot{\theta}(t) \\ -i\hbar\,\dot{\theta}(t) & E_-(t/T) \end{pmatrix}\begin{pmatrix} c_+(t) \\ c_-(t) \end{pmatrix}}
 $$
 
 
 
-(ii) 式 (7) より $c_\pm(t) = \tilde{c}_\pm(t)\exp\left(-\dfrac{i}{\hbar}\displaystyle\int_{-T}^{t} E_\pm(t'/T)\,\mathrm{d}t'\right)$ なので，時間微分は
+(ii) 式 (7) より $c_\pm(t) = \tilde{c}_\pm(t)\exp\left(-\dfrac{i}{\hbar}\displaystyle\int_{-T}^{t} E_\pm(t'/T)\,dt'\right)$ なので，時間微分は
 
 $$
-i\hbar\dot{c}_\pm(t) = \left(i\hbar\dot{\tilde{c}}_\pm(t) + E_\pm(t/T)\tilde{c}_\pm(t)\right)\exp\left(-\frac{i}{\hbar}\int_{-T}^{t} E_\pm(t'/T)\,\mathrm{d}t'\right)
+i\hbar\dot{c}_\pm(t) = \left(i\hbar\dot{\tilde{c}}_\pm(t) + E_\pm(t/T)\tilde{c}_\pm(t)\right)\exp\left(-\frac{i}{\hbar}\int_{-T}^{t} E_\pm(t'/T)\,dt'\right)
 $$
 
 となります。これを (i) の方程式に代入すると対角項 $E_\pm \tilde{c}_\pm$ が打ち消し合い，$\Delta E(\lambda) = E_+(\lambda) - E_-(\lambda)$ とおいて次式が得られます。したがって，
 
 $$
-\finalanswer{\frac{\mathrm{d}\tilde{c}_+(t)}{\mathrm{d}t} = \dot{\theta}(t)\,e^{\frac{i}{\hbar}\int_{-T}^{t}\Delta E(t'/T)\,\mathrm{d}t'}\,\tilde{c}_-(t),\qquad \frac{\mathrm{d}\tilde{c}_-(t)}{\mathrm{d}t} = -\dot{\theta}(t)\,e^{-\frac{i}{\hbar}\int_{-T}^{t}\Delta E(t'/T)\,\mathrm{d}t'}\,\tilde{c}_+(t)}
+\finalanswer{\frac{d\tilde{c}_+(t)}{dt} = \dot{\theta}(t)\,e^{\frac{i}{\hbar}\int_{-T}^{t}\Delta E(t'/T)\,dt'}\,\tilde{c}_-(t),\qquad \frac{d\tilde{c}_-(t)}{dt} = -\dot{\theta}(t)\,e^{-\frac{i}{\hbar}\int_{-T}^{t}\Delta E(t'/T)\,dt'}\,\tilde{c}_+(t)}
 $$
 
 ### (6)
@@ -239,24 +239,24 @@ $$
 $$
 \begin{aligned}
 \tilde{c}_-(T)
-&\simeq -\int_{-T}^{T} \dot{\theta}(t)\exp\left(-\frac{i}{\hbar}\int_{-T}^{t}\Delta E(t'/T)\,\mathrm{d}t'\right)\mathrm{d}t \\
-&= -\int_{-1}^{1} \frac{\mathrm{d}\theta(\lambda)}{\mathrm{d}\lambda}\,e^{-i\chi(\lambda)}\,\mathrm{d}\lambda
+&\simeq -\int_{-T}^{T} \dot{\theta}(t)\exp\left(-\frac{i}{\hbar}\int_{-T}^{t}\Delta E(t'/T)\,dt'\right)dt \\
+&= -\int_{-1}^{1} \frac{d\theta(\lambda)}{d\lambda}\,e^{-i\chi(\lambda)}\,d\lambda
 \end{aligned}
 $$
 
-ここで実関数 $\chi(\lambda)$ は $\chi(\lambda) = \dfrac{T}{\hbar}\displaystyle\int_{-1}^{\lambda}\Delta E(\lambda')\,\mathrm{d}\lambda'$ です。
+ここで実関数 $\chi(\lambda)$ は $\chi(\lambda) = \dfrac{T}{\hbar}\displaystyle\int_{-1}^{\lambda}\Delta E(\lambda')\,d\lambda'$ です。
 
 $\theta(\lambda)$ は主に $|\lambda|\lesssim V/\mathcal E$ の領域で変わり，外側では微分が小さくなります。$x=\mathcal E\lambda/V$ とおくと，この変化は幅が $\mathcal O(1)$ の区間で起こります。
 
 $$
-\tilde{c}_-(T) \simeq -\int_I \frac{\mathrm{d}\theta}{\mathrm{d}x}\,e^{-i\chi(x)}\,\mathrm{d}x
+\tilde{c}_-(T) \simeq -\int_I \frac{d\theta}{dx}\,e^{-i\chi(x)}\,dx
 $$
 
-区間 $I$ の上で $g(x) = \dfrac{\mathrm{d}\theta}{\mathrm{d}x}$ は緩やかに $\mathcal{O}(1)$ 程度変化する実関数です。一方，位相 $\chi(x)$ の変化率を問4の不等式 $\Delta E(\lambda) \ge 2V$ を用いて評価すると，
+区間 $I$ の上で $g(x) = \dfrac{d\theta}{dx}$ は緩やかに $\mathcal{O}(1)$ 程度変化する実関数です。一方，位相 $\chi(x)$ の変化率を問4の不等式 $\Delta E(\lambda) \ge 2V$ を用いて評価すると，
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\chi}{\mathrm{d}x} &= \frac{V}{\mathcal{E}}\frac{\mathrm{d}\chi}{\mathrm{d}\lambda} \\
+\frac{d\chi}{dx} &= \frac{V}{\mathcal{E}}\frac{d\chi}{d\lambda} \\
 &= \frac{TV}{\hbar\mathcal{E}}\Delta E(\lambda) \ge \frac{2TV^2}{\hbar\mathcal{E}} \gg 1
 \end{aligned}
 $$

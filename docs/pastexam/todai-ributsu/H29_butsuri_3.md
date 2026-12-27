@@ -98,12 +98,12 @@ $$
 定数項 $(m_1 + m_2)g\ell_1 + m_2 g\ell_2$ を除くと，問題文のラグランジアンが得られます。
 
 ### (4)
-設問3のラグランジアンに対して $\theta_1,\ \theta_2$ のオイラー・ラグランジュ方程式 $\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\partial L}{\partial\dot{\theta}_i}\right) - \dfrac{\partial L}{\partial\theta_i} = 0$ を用います。
+設問3のラグランジアンに対して $\theta_1,\ \theta_2$ のオイラー・ラグランジュ方程式 $\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial\dot{\theta}_i}\right) - \dfrac{\partial L}{\partial\theta_i} = 0$ を用います。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}}{\mathrm{d}t}\left[(m_1 + m_2)\ell_1^2\dot{\theta}_1 + m_2\ell_1\ell_2\dot{\theta}_2\right] + (m_1 + m_2)g\ell_1\theta_1 &= 0 \\
-\frac{\mathrm{d}}{\mathrm{d}t}\left[m_2\ell_2^2\dot{\theta}_2 + m_2\ell_1\ell_2\dot{\theta}_1\right] + m_2 g\ell_2\theta_2 &= 0
+\frac{d}{dt}\left[(m_1 + m_2)\ell_1^2\dot{\theta}_1 + m_2\ell_1\ell_2\dot{\theta}_2\right] + (m_1 + m_2)g\ell_1\theta_1 &= 0 \\
+\frac{d}{dt}\left[m_2\ell_2^2\dot{\theta}_2 + m_2\ell_1\ell_2\dot{\theta}_1\right] + m_2 g\ell_2\theta_2 &= 0
 \end{aligned}
 $$
 

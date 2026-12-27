@@ -144,10 +144,10 @@ $$
 次に，$L$ が十分大きいとして波数和を積分に置き換えます。
 
 $$
-\sum_{\boldsymbol{k}}\longrightarrow\frac{L^2}{(2\pi)^2}\int\mathrm{d}^2k
+\sum_{\boldsymbol{k}}\longrightarrow\frac{L^2}{(2\pi)^2}\int d^2k
 $$
 
-$\varepsilon=\dfrac{\hbar^2k^2}{2m}$ より $k\,\mathrm{d}k=\dfrac{m}{\hbar^2}\,\mathrm{d}\varepsilon$ です。状態密度は，
+$\varepsilon=\dfrac{\hbar^2k^2}{2m}$ より $k\,dk=\dfrac{m}{\hbar^2}\,d\varepsilon$ です。状態密度は，
 
 $$
 \begin{aligned}
@@ -161,8 +161,8 @@ $$
 $$
 \begin{aligned}
 \overline{N}
-&= \frac{m L^2}{2\pi\hbar^2}\int_0^{\infty}\frac{\mathrm{d}\varepsilon}{e^{\beta(\varepsilon - \mu)} + 1} \\
-&= \frac{m L^2}{2\pi\hbar^2}\int_0^{\infty}\frac{e^{-\beta(\varepsilon - \mu)}}{1 + e^{-\beta(\varepsilon - \mu)}}\,\mathrm{d}\varepsilon \\
+&= \frac{m L^2}{2\pi\hbar^2}\int_0^{\infty}\frac{d\varepsilon}{e^{\beta(\varepsilon - \mu)} + 1} \\
+&= \frac{m L^2}{2\pi\hbar^2}\int_0^{\infty}\frac{e^{-\beta(\varepsilon - \mu)}}{1 + e^{-\beta(\varepsilon - \mu)}}\,d\varepsilon \\
 &= \frac{m L^2}{2\pi\hbar^2}\left[-\frac{1}{\beta}\ln\!\left(1 + e^{-\beta(\varepsilon - \mu)}\right)\right]_0^{\infty} \\
 &= \frac{m L^2 k_{\mathrm{B}} T}{2\pi\hbar^2}\ln\!\left(1 + e^{\beta\mu}\right)
 \end{aligned}
@@ -217,7 +217,7 @@ $$
 \overline{N}_1(0) - \overline{N}_1(T)
 &\simeq \sum_{|\boldsymbol{k}| < K} e^{-\beta(\mu - \varepsilon_{1\boldsymbol{k}})}
 = e^{-\beta(\mu + \Delta)}\sum_{|\boldsymbol{k}| < K} e^{-\beta\frac{\hbar^2 |\boldsymbol{k}|^2}{2M}} \\
-&\simeq \frac{L^2}{(2\pi)^2} e^{-\beta(\mu + \Delta)}\int_0^{\infty} 2\pi k\, e^{-\beta\frac{\hbar^2 k^2}{2M}}\,\mathrm{d}k
+&\simeq \frac{L^2}{(2\pi)^2} e^{-\beta(\mu + \Delta)}\int_0^{\infty} 2\pi k\, e^{-\beta\frac{\hbar^2 k^2}{2M}}\,dk
 = \frac{M L^2 k_{\mathrm{B}} T}{2\pi\hbar^2} e^{-\beta(\mu + \Delta)}
 \end{aligned}
 $$
@@ -229,7 +229,7 @@ $$
 \overline{N}_2(T)
 &= \sum_{|\boldsymbol{k}| < K}\frac{1}{e^{\beta(\varepsilon_{2\boldsymbol{k}} - \mu)} + 1}
 \simeq e^{-\beta(\Delta - \mu)}\sum_{|\boldsymbol{k}| < K} e^{-\beta\frac{\hbar^2 |\boldsymbol{k}|^2}{2m}} \\
-&\simeq \frac{L^2}{(2\pi)^2} e^{-\beta(\Delta - \mu)}\int_0^{\infty} 2\pi k\, e^{-\beta\frac{\hbar^2 k^2}{2m}}\,\mathrm{d}k
+&\simeq \frac{L^2}{(2\pi)^2} e^{-\beta(\Delta - \mu)}\int_0^{\infty} 2\pi k\, e^{-\beta\frac{\hbar^2 k^2}{2m}}\,dk
 = \frac{m L^2 k_{\mathrm{B}} T}{2\pi\hbar^2} e^{-\beta(\Delta - \mu)}
 \end{aligned}
 $$
@@ -251,7 +251,7 @@ $$
 $$
 
 <aside class="rigor-note" markdown>
-2次元では状態密度が有効質量に比例するため，低温の化学ポテンシャルの温度勾配は $\dfrac{\mathrm{d}\mu}{\mathrm{d}T}\simeq\dfrac{1}{2}k_{\mathrm{B}}\ln(M/m)$ です。3次元では状態密度に現れる質量因子が $m^{3/2}$ となるため，$\mu(T)\simeq\dfrac{3}{4}k_{\mathrm{B}}T\ln(M/m)$ であり，温度勾配は $\dfrac{3}{4}k_{\mathrm{B}}\ln(M/m)$ になります。
+2次元では状態密度が有効質量に比例するため，低温の化学ポテンシャルの温度勾配は $\dfrac{d\mu}{dT}\simeq\dfrac{1}{2}k_{\mathrm{B}}\ln(M/m)$ です。3次元では状態密度に現れる質量因子が $m^{3/2}$ となるため，$\mu(T)\simeq\dfrac{3}{4}k_{\mathrm{B}}T\ln(M/m)$ であり，温度勾配は $\dfrac{3}{4}k_{\mathrm{B}}\ln(M/m)$ になります。
 
 $M>m$ では負のエネルギー帯の状態密度が正のエネルギー帯より大きいため，正孔数と励起粒子数が等しくなる化学ポテンシャルは，ギャップの中央 $0$ より正のエネルギー帯側にあります。2次元で $K\to\infty$ とした連続近似では，粒子数の条件をボルツマン近似なしで
 

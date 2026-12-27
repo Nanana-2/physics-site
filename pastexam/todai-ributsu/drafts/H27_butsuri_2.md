@@ -144,7 +144,7 @@ $|\cos k|$ は $k=0,\pm\pi$ で最大値 $1$ をとります。そのため，�
 
 $$
 \begin{aligned}
-\frac{2^L}{2\pi}\int_{-\infty}^{\infty}e^{ikx-Lk^2/2}\,\mathrm{d}k
+\frac{2^L}{2\pi}\int_{-\infty}^{\infty}e^{ikx-Lk^2/2}\,dk
 &= \frac{2^L}{2\pi}\sqrt{\frac{2\pi}{L}}\exp\left(-\frac{x^2}{2L}\right) \\
 &= \frac{2^L}{\sqrt{2\pi L}}\exp\left(-\frac{x^2}{2L}\right)
 \end{aligned}

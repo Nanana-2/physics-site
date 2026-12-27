@@ -33,7 +33,7 @@ $$
 中心対称場の中の運動では角運動量が保存されるので，波動関数 $\Psi$ の動径関数 $R_\ell(r)$ は次の方程式を満たす。
 
 $$
-\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(r^2\frac{\mathrm{d}R_\ell}{\mathrm{d}r}\right) - \frac{\ell(\ell + 1)}{r^2}R_\ell + \frac{2m}{\hbar^2}[E - U(r)]R_\ell = 0
+\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR_\ell}{dr}\right) - \frac{\ell(\ell + 1)}{r^2}R_\ell + \frac{2m}{\hbar^2}[E - U(r)]R_\ell = 0
 $$
 
 ここで $\ell$ は粒子の角運動量である。以下では角運動量 $\ell = 0$ の動径関数 $R_0(r)$ について考えよう。
@@ -76,7 +76,7 @@ $$
 (b) 動径関数 $R_0(r)$ は，$r \ge r_0$ の領域でしかも $r = r_0$ の近くでは近似的に次の方程式を満たす。
 
 $$
-\frac{\mathrm{d}^2 R_0}{\mathrm{d}r^2} + \frac{2}{r}\frac{\mathrm{d}R_0}{\mathrm{d}r} + \frac{\beta}{r^2}R_0 = 0
+\frac{d^2 R_0}{dr^2} + \frac{2}{r}\frac{dR_0}{dr} + \frac{\beta}{r^2}R_0 = 0
 $$
 
 ただし，$\beta = (2m/\hbar^2)\alpha$ である。この方程式の $r = r_0$ の近くの解を $R_0(r) \sim r^a$ と形を仮定して求めよ。ただし，その解は $\beta$ を用いて書くこと。
@@ -102,13 +102,13 @@ $\ell = 0$ の動径方程式は $u(r) = r R_0(r)$ と置換することで1次�
 $\ell = 0$ の動径方程式において，$u(r) = r R_0(r)$ と置きます。
 
 $$
-\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(r^2\frac{\mathrm{d}R_0}{\mathrm{d}r}\right) = \frac{1}{r}\frac{\mathrm{d}^2 u}{\mathrm{d}r^2}
+\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR_0}{dr}\right) = \frac{1}{r}\frac{d^2 u}{dr^2}
 $$
 
 したがって $u(r)$ の満たす方程式は次の通りです。
 
 $$
-\frac{\mathrm{d}^2 u}{\mathrm{d}r^2} + \frac{2m}{\hbar^2}[E - U(r)]u = 0
+\frac{d^2 u}{dr^2} + \frac{2m}{\hbar^2}[E - U(r)]u = 0
 $$
 
 $r \le r_0$ では $U(r) = -U_0$ であり，$-U_0 < E \le 0$ に対して正の波数
@@ -145,7 +145,7 @@ $$
 
 ### (1)(c)
 
-$R_0(r)$ と $\dfrac{\mathrm{d}R_0}{\mathrm{d}r}$ が $r = r_0$ で連続であることは，$u(r) = r R_0(r)$ と $u'(r)$ が $r = r_0$ で連続であることと同値です。接続条件を書き下します。
+$R_0(r)$ と $\dfrac{dR_0}{dr}$ が $r = r_0$ で連続であることは，$u(r) = r R_0(r)$ と $u'(r)$ が $r = r_0$ で連続であることと同値です。接続条件を書き下します。
 
 $$
 \begin{aligned}
@@ -199,7 +199,7 @@ $$
 $r \le r_0$ では $U(r) = -\dfrac{\alpha}{r_0^2}$ です。条件より $E$ を $U(r) = -\dfrac{\alpha}{r_0^2}$ に比べて無視すると，$u(r) = r R_0(r)$ の方程式は次のようになります。
 
 $$
-\frac{\mathrm{d}^2 u}{\mathrm{d}r^2} + \frac{2m\alpha}{\hbar^2 r_0^2}u = 0
+\frac{d^2 u}{dr^2} + \frac{2m\alpha}{\hbar^2 r_0^2}u = 0
 $$
 
 ここで $\beta = \dfrac{2m\alpha}{\hbar^2} > 0$ を用いると，波数は $k_0 = \dfrac{\sqrt{\beta}}{r_0}$ です。(1)(a) と同様に原点 $r = 0$ での有限性から $u(0) = 0$ となるため，$r \le r_0$ での動径関数 $R_0(r)$ は定数 $A$ を用いて次のように表されます。

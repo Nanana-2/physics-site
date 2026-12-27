@@ -16,7 +16,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 
 ## 問題
 
-気体の比熱においては，その体積を一定に保ちながら測る場合の定積比熱 $C_V = (\delta Q/\mathrm{d}T)_V$ と，圧力を一定に保ちながら測る場合の定圧比熱 $C_p = (\delta Q/\mathrm{d}T)_p$ とは値が異なる。但し，$T$ は温度，$V$ は体積，$p$ は圧力，$Q$ は熱量である。
+気体の比熱においては，その体積を一定に保ちながら測る場合の定積比熱 $C_V = (\delta Q/dT)_V$ と，圧力を一定に保ちながら測る場合の定圧比熱 $C_p = (\delta Q/dT)_p$ とは値が異なる。但し，$T$ は温度，$V$ は体積，$p$ は圧力，$Q$ は熱量である。
 {: .problem-lead }
 
 (1) 1モルの理想気体の状態方程式を書き，これを用いて理想気体1モルの $C_V$ と $C_p$ の関係を導け。但し，気体定数を $R$ とせよ。
@@ -24,7 +24,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 (2) 理想気体が準静的な断熱変化をするときに
 
 $$
-C_V\mathrm{d}T + p\mathrm{d}V = 0
+C_VdT + pdV = 0
 $$
 
 が成り立つことを示せ。
@@ -59,31 +59,31 @@ $$
 pV = RT
 $$
 
-熱力学第1法則より，準静的過程において系が吸収する微小熱量 $\delta Q$ は内部エネルギー $U$ の変化 $\mathrm{d}U$ と外部にする仕事 $p\mathrm{d}V$ の和で与えられます。
+熱力学第1法則より，準静的過程において系が吸収する微小熱量 $\delta Q$ は内部エネルギー $U$ の変化 $dU$ と外部にする仕事 $pdV$ の和で与えられます。
 
 $$
-\delta Q = \mathrm{d}U + p\mathrm{d}V
+\delta Q = dU + pdV
 $$
 
-体積一定の過程では $\mathrm{d}V = 0$ なので，定積モル比熱 $C_V$ は次式で表されます。
+体積一定の過程では $dV = 0$ なので，定積モル比熱 $C_V$ は次式で表されます。
 
 $$
-C_V = \left(\frac{\delta Q}{\mathrm{d}T}\right)_V = \left(\frac{\partial U}{\partial T}\right)_V
+C_V = \left(\frac{\delta Q}{dT}\right)_V = \left(\frac{\partial U}{\partial T}\right)_V
 $$
 
-理想気体の内部エネルギー $U$ は温度 $T$ のみの関数（$U = U(T)$）であるため，任意の過程において $\mathrm{d}U = C_V\mathrm{d}T$ が成り立ちます。
+理想気体の内部エネルギー $U$ は温度 $T$ のみの関数（$U = U(T)$）であるため，任意の過程において $dU = C_VdT$ が成り立ちます。
 
-一方，圧力一定の過程では状態方程式の微分 $p\mathrm{d}V + V\mathrm{d}p = R\mathrm{d}T$ で $\mathrm{d}p = 0$ とすると $p\mathrm{d}V = R\mathrm{d}T$ となります。したがって定圧過程での熱量は次の通りです。
+一方，圧力一定の過程では状態方程式の微分 $pdV + Vdp = RdT$ で $dp = 0$ とすると $pdV = RdT$ となります。したがって定圧過程での熱量は次の通りです。
 
 $$
 \begin{aligned}
-\delta Q &= \mathrm{d}U + p\mathrm{d}V \\
-&= C_V\mathrm{d}T + R\mathrm{d}T \\
-&= (C_V + R)\mathrm{d}T
+\delta Q &= dU + pdV \\
+&= C_VdT + RdT \\
+&= (C_V + R)dT
 \end{aligned}
 $$
 
-これを $\mathrm{d}T$ で割ると定圧モル比熱 $C_p = \left(\dfrac{\delta Q}{\mathrm{d}T}\right)_p$ が得られ，マイヤーの関係式が導かれます。
+これを $dT$ で割ると定圧モル比熱 $C_p = \left(\dfrac{\delta Q}{dT}\right)_p$ が得られ，マイヤーの関係式が導かれます。
 
 $$
 C_p - C_V = R
@@ -95,18 +95,18 @@ $$
 
 ### (2)
 
-(1) で示したように，理想気体の内部エネルギー $U$ は温度 $T$ のみの関数であり，任意の微小変化に対して $\mathrm{d}U = C_V\mathrm{d}T$ が成り立ちます。
+(1) で示したように，理想気体の内部エネルギー $U$ は温度 $T$ のみの関数であり，任意の微小変化に対して $dU = C_VdT$ が成り立ちます。
 
-準静的な断熱変化では外界との熱のやり取りがないため $\delta Q = 0$ です。これを熱力学第1法則 $\delta Q = \mathrm{d}U + p\mathrm{d}V$ に代入します。
+準静的な断熱変化では外界との熱のやり取りがないため $\delta Q = 0$ です。これを熱力学第1法則 $\delta Q = dU + pdV$ に代入します。
 
 $$
-0 = C_V\mathrm{d}T + p\mathrm{d}V
+0 = C_VdT + pdV
 $$
 
 したがって次式が成り立ちます。
 
 $$
-C_V\mathrm{d}T + p\mathrm{d}V = 0
+C_VdT + pdV = 0
 $$
 
 ### (3)
@@ -114,28 +114,28 @@ $$
 1モルの理想気体の状態方程式 $pV = RT$ の両辺の全微分をとると，
 
 $$
-p\mathrm{d}V + V\mathrm{d}p = R\mathrm{d}T
+pdV + Vdp = RdT
 $$
 
-より $\mathrm{d}T = \dfrac{p\mathrm{d}V + V\mathrm{d}p}{R}$ です。これを (2) の式に代入します。
+より $dT = \dfrac{pdV + Vdp}{R}$ です。これを (2) の式に代入します。
 
 $$
-C_V\frac{p\mathrm{d}V + V\mathrm{d}p}{R} + p\mathrm{d}V = 0
+C_V\frac{pdV + Vdp}{R} + pdV = 0
 $$
 
 両辺に $R$ を掛けて整理し，(1) のマイヤーの関係式 $C_V + R = C_p$ を用います。
 
 $$
 \begin{aligned}
-C_V V\mathrm{d}p + (C_V + R)p\mathrm{d}V &= 0 \\
-C_V V\mathrm{d}p + C_p p\mathrm{d}V &= 0
+C_V Vdp + (C_V + R)pdV &= 0 \\
+C_V Vdp + C_p pdV &= 0
 \end{aligned}
 $$
 
 両辺を $C_V pV$ で割って変数分離します。
 
 $$
-\frac{\mathrm{d}p}{p} + \frac{C_p}{C_V}\frac{\mathrm{d}V}{V} = 0
+\frac{dp}{p} + \frac{C_p}{C_V}\frac{dV}{V} = 0
 $$
 
 比熱比 $\gamma = \dfrac{C_p}{C_V}$ を定数として両辺を積分すると，積分定数 $C$ を用いて次式が得られます。

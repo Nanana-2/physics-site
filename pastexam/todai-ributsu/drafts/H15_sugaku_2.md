@@ -35,7 +35,7 @@ $$
 (4) (3) で求めた関数を，時間に対してフーリエ変換せよ。ただしここでフーリエ変換は，
 
 $$
-U(\omega, r) = \int_{-\infty}^{\infty} u(t, r)e^{i\omega t}\,\mathrm{d}t
+U(\omega, r) = \int_{-\infty}^{\infty} u(t, r)e^{i\omega t}\,dt
 $$
 
 と定義する。
@@ -113,7 +113,7 @@ $\left.\dfrac{\partial w}{\partial t}\right|_{t = 0}$ も $r$ の奇関数なの
 
 $$
 \begin{aligned}
-w(t, r) &= \frac{1}{2c}\int_{r - ct}^{r + ct} s\exp\!\left(-\frac{s^2}{2r_0^2}\right)\mathrm{d}s \\
+w(t, r) &= \frac{1}{2c}\int_{r - ct}^{r + ct} s\exp\!\left(-\frac{s^2}{2r_0^2}\right)ds \\
 &= \frac{1}{2c}\left[-r_0^2\exp\!\left(-\frac{s^2}{2r_0^2}\right)\right]_{r - ct}^{r + ct} \\
 &= \frac{r_0^2}{2c}\left\{\exp\!\left(-\frac{(r - ct)^2}{2r_0^2}\right) - \exp\!\left(-\frac{(r + ct)^2}{2r_0^2}\right)\right\}
 \end{aligned}
@@ -130,15 +130,15 @@ $$
 設問 (3) で得た解の表式は全実数 $t \in (-\infty, \infty)$ にわたって波動方程式を満たします。これをフーリエ変換の定義式に代入します。
 
 $$
-U(\omega, r) = \frac{r_0^2}{2cr}\left\{\int_{-\infty}^{\infty} \exp\!\left(-\frac{(ct - r)^2}{2r_0^2}\right)e^{i\omega t}\,\mathrm{d}t - \int_{-\infty}^{\infty} \exp\!\left(-\frac{(ct + r)^2}{2r_0^2}\right)e^{i\omega t}\,\mathrm{d}t\right\}
+U(\omega, r) = \frac{r_0^2}{2cr}\left\{\int_{-\infty}^{\infty} \exp\!\left(-\frac{(ct - r)^2}{2r_0^2}\right)e^{i\omega t}\,dt - \int_{-\infty}^{\infty} \exp\!\left(-\frac{(ct + r)^2}{2r_0^2}\right)e^{i\omega t}\,dt\right\}
 $$
 
-まず第1の積分 $I_+(r)$ について $\xi = ct - r$ と置換します。$t = \dfrac{\xi + r}{c}$，$\mathrm{d}t = \dfrac{\mathrm{d}\xi}{c}$ です。
+まず第1の積分 $I_+(r)$ について $\xi = ct - r$ と置換します。$t = \dfrac{\xi + r}{c}$，$dt = \dfrac{d\xi}{c}$ です。
 
 $$
 \begin{aligned}
-I_+(r) &= \frac{1}{c}e^{i\omega r/c}\int_{-\infty}^{\infty} \exp\!\left(-\frac{\xi^2}{2r_0^2} + i\frac{\omega}{c}\xi\right)\mathrm{d}\xi \\
-&= \frac{1}{c}e^{i\omega r/c}\exp\!\left(-\frac{r_0^2\omega^2}{2c^2}\right)\int_{-\infty}^{\infty} \exp\!\left\{-\frac{1}{2r_0^2}\left(\xi - i\frac{r_0^2\omega}{c}\right)^2\right\}\mathrm{d}\xi \\
+I_+(r) &= \frac{1}{c}e^{i\omega r/c}\int_{-\infty}^{\infty} \exp\!\left(-\frac{\xi^2}{2r_0^2} + i\frac{\omega}{c}\xi\right)d\xi \\
+&= \frac{1}{c}e^{i\omega r/c}\exp\!\left(-\frac{r_0^2\omega^2}{2c^2}\right)\int_{-\infty}^{\infty} \exp\!\left\{-\frac{1}{2r_0^2}\left(\xi - i\frac{r_0^2\omega}{c}\right)^2\right\}d\xi \\
 &= \frac{\sqrt{2\pi}\,r_0}{c}e^{i\omega r/c}\exp\!\left(-\frac{r_0^2\omega^2}{2c^2}\right)
 \end{aligned}
 $$
@@ -178,10 +178,10 @@ $$
 $u(t, 0)$ は $t$ の実奇関数なので，$g(\omega)$ は純虚数になります。虚部 $h(\omega) = \dfrac{g(\omega)}{i}$ を $\omega$ で微分します。
 
 $$
-\frac{\mathrm{d}h}{\mathrm{d}\omega} = \frac{\sqrt{2\pi}\,r_0^3}{c^3}\left(1 - \frac{r_0^2\omega^2}{c^2}\right)\exp\!\left(-\frac{r_0^2\omega^2}{2c^2}\right)
+\frac{dh}{d\omega} = \frac{\sqrt{2\pi}\,r_0^3}{c^3}\left(1 - \frac{r_0^2\omega^2}{c^2}\right)\exp\!\left(-\frac{r_0^2\omega^2}{2c^2}\right)
 $$
 
-$\dfrac{\mathrm{d}h}{\mathrm{d}\omega} = 0$ より $\omega = \pm\dfrac{c}{r_0}$ です。増減を調べると，虚部 $h(\omega)$ は $\omega = \dfrac{c}{r_0}$ で最大値，$\omega = -\dfrac{c}{r_0}$ で最小値をとります。また振幅 $|g(\omega)| = |h(\omega)|$ は $\omega = \pm\dfrac{c}{r_0}$ で最大値をとります。
+$\dfrac{dh}{d\omega} = 0$ より $\omega = \pm\dfrac{c}{r_0}$ です。増減を調べると，虚部 $h(\omega)$ は $\omega = \dfrac{c}{r_0}$ で最大値，$\omega = -\dfrac{c}{r_0}$ で最小値をとります。また振幅 $|g(\omega)| = |h(\omega)|$ は $\omega = \pm\dfrac{c}{r_0}$ で最大値をとります。
 
 したがって，虚部 $\operatorname{Im} g(\omega)$ が最大となる $\omega$ は次式となります。なお絶対値 $|g(\omega)|$ が最大となるのは $\omega = \pm\dfrac{c}{r_0}$ です。
 

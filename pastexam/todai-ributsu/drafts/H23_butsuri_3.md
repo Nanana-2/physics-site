@@ -36,7 +36,7 @@ $$
 
 (3) 設問2と同じ初期条件で粒子を放出したときの運動（位置と速度）を運動方程式を解いて求めよ。このとき $x, y$ 方向の運動に関しては，運動方程式を $u \equiv v_x + i v_y$（$v_x, v_y$ は速度の $x, y$ 成分）についての微分方程式に書き換えると簡単になる。さらに，得られた運動を設問2の場合と比較して，その特徴を述べ，運動の概略を図示せよ。
 
-今度は，電場が存在せず，磁束密度が，$\boldsymbol{B} = (0, 0, B(x))$，（$B(x) > 0$）のように $x$ 軸方向に非一様な場合を考える。ただし，非一様性は非常に小さく，磁束密度は原点付近で $\boldsymbol{B}(x) \approx \boldsymbol{B}(0) + x B'(0)\hat{\boldsymbol{z}}$ と近似できるとする。ここで，$\hat{\boldsymbol{z}}$ は $z$ 軸方向の単位ベクトルを表し，$B'(0) = \left.\dfrac{\mathrm{d}B(x)}{\mathrm{d}x}\right|_{x=0}$ である。
+今度は，電場が存在せず，磁束密度が，$\boldsymbol{B} = (0, 0, B(x))$，（$B(x) > 0$）のように $x$ 軸方向に非一様な場合を考える。ただし，非一様性は非常に小さく，磁束密度は原点付近で $\boldsymbol{B}(x) \approx \boldsymbol{B}(0) + x B'(0)\hat{\boldsymbol{z}}$ と近似できるとする。ここで，$\hat{\boldsymbol{z}}$ は $z$ 軸方向の単位ベクトルを表し，$B'(0) = \left.\dfrac{dB(x)}{dx}\right|_{x=0}$ である。
 {: .problem-lead }
 
 (4) 設問2と同じ初期条件で粒子を放出したとき，荷電粒子が受けるローレンツ力は近似的に
@@ -69,13 +69,13 @@ $\omega \equiv \dfrac{qB}{m} > 0$ とおきます。$\boldsymbol{E} = \boldsymbo
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}v_x}{\mathrm{d}t} &= \omega v_y \\
-\frac{\mathrm{d}v_y}{\mathrm{d}t} &= -\omega v_x \\
-\frac{\mathrm{d}v_z}{\mathrm{d}t} &= 0
+\frac{dv_x}{dt} &= \omega v_y \\
+\frac{dv_y}{dt} &= -\omega v_x \\
+\frac{dv_z}{dt} &= 0
 \end{aligned}
 $$
 
-$z$ 成分は初期条件 $z(0) = 0, v_z(0) = 0$ より $v_z(t) = 0$，$z(t) = 0$ です。$x, y$ 成分について $u = v_x + i v_y$ を導入すると $\dfrac{\mathrm{d}u}{\mathrm{d}t} = -i\omega u$ となり，初期条件 $u(0) = i v_0$ より $u(t) = i v_0 e^{-i\omega t}$ です。実部と虚部をとって速度と位置を求めます。
+$z$ 成分は初期条件 $z(0) = 0, v_z(0) = 0$ より $v_z(t) = 0$，$z(t) = 0$ です。$x, y$ 成分について $u = v_x + i v_y$ を導入すると $\dfrac{du}{dt} = -i\omega u$ となり，初期条件 $u(0) = i v_0$ より $u(t) = i v_0 e^{-i\omega t}$ です。実部と虚部をとって速度と位置を求めます。
 
 $$
 \begin{aligned}
@@ -120,21 +120,21 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}v_x}{\mathrm{d}t} &= \frac{qE}{m} + \omega v_y \\
-\frac{\mathrm{d}v_y}{\mathrm{d}t} &= -\omega v_x
+\frac{dv_x}{dt} &= \frac{qE}{m} + \omega v_y \\
+\frac{dv_y}{dt} &= -\omega v_x
 \end{aligned}
 $$
 
 となり，$z$ 成分は $v_z(t) = 0$，$z(t) = 0$ のままです。$u = v_x + i v_y$ についてまとめると次式になります。
 
 $$
-\frac{\mathrm{d}u}{\mathrm{d}t}=\frac{qE}{m}-i\omega u
+\frac{du}{dt}=\frac{qE}{m}-i\omega u
 $$
 
 $\omega=qB/m$ を使って定数項を吸収します。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\left(u+i\frac EB\right)
+\frac{d}{dt}\left(u+i\frac EB\right)
 =-i\omega\left(u+i\frac EB\right)
 $$
 
@@ -204,7 +204,7 @@ f_z(t) &= 0
 \end{aligned}
 $$
 
-1周期 $T = \dfrac{2\pi}{\omega_0}$ にわたる時間平均を計算します。$\dfrac{1}{T}\displaystyle\int_0^T \cos^2(\omega_0 t)\,\mathrm{d}t = \dfrac{1}{2}$，$\dfrac{1}{T}\displaystyle\int_0^T \cos(\omega_0 t)\sin(\omega_0 t)\,\mathrm{d}t = 0$ より，次式が得られます。
+1周期 $T = \dfrac{2\pi}{\omega_0}$ にわたる時間平均を計算します。$\dfrac{1}{T}\displaystyle\int_0^T \cos^2(\omega_0 t)\,dt = \dfrac{1}{2}$，$\dfrac{1}{T}\displaystyle\int_0^T \cos(\omega_0 t)\sin(\omega_0 t)\,dt = 0$ より，次式が得られます。
 
 $$
 \begin{aligned}

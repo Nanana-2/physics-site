@@ -74,23 +74,23 @@ $$
 $x$ は区間 $\left[0, \dfrac{a}{2}\right]$ で一様に分布するため，求める確率 $P(l)$ は $p(x)$ をこの区間で平均した値です。
 
 $$
-P(l) = \frac{2}{a}\int_0^{a/2} p(x)\,\mathrm{d}x
+P(l) = \frac{2}{a}\int_0^{a/2} p(x)\,dx
 $$
 
 (a) の結果を代入し，第2項の積分では変数変換 $u = a - x$ を行います。
 
 $$
 \begin{aligned}
-\int_0^{a/2}\left[\arcsin\left(\frac{x}{l}\right) + \arcsin\left(\frac{a - x}{l}\right)\right]\mathrm{d}x &= \int_0^{a/2}\arcsin\left(\frac{x}{l}\right)\mathrm{d}x + \int_{a/2}^{a}\arcsin\left(\frac{u}{l}\right)\mathrm{d}u \\
-&= \int_0^a \arcsin\left(\frac{x}{l}\right)\mathrm{d}x
+\int_0^{a/2}\left[\arcsin\left(\frac{x}{l}\right) + \arcsin\left(\frac{a - x}{l}\right)\right]dx &= \int_0^{a/2}\arcsin\left(\frac{x}{l}\right)dx + \int_{a/2}^{a}\arcsin\left(\frac{u}{l}\right)du \\
+&= \int_0^a \arcsin\left(\frac{x}{l}\right)dx
 \end{aligned}
 $$
 
-次に $t = \dfrac{x}{l}$ と置換し，部分積分を用いて $\int \arcsin t\,\mathrm{d}t = t\arcsin t + \sqrt{1 - t^2}$ を計算します。
+次に $t = \dfrac{x}{l}$ と置換し，部分積分を用いて $\int \arcsin t\,dt = t\arcsin t + \sqrt{1 - t^2}$ を計算します。
 
 $$
 \begin{aligned}
-\int_0^a \arcsin\left(\frac{x}{l}\right)\mathrm{d}x &= l\int_0^{a/l}\arcsin t\,\mathrm{d}t \\
+\int_0^a \arcsin\left(\frac{x}{l}\right)dx &= l\int_0^{a/l}\arcsin t\,dt \\
 &= l\left[t\arcsin t + \sqrt{1 - t^2}\right]_0^{a/l} \\
 &= a\arcsin\left(\frac{a}{l}\right) + \sqrt{l^2 - a^2} - l
 \end{aligned}

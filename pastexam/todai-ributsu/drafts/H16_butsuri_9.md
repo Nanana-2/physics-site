@@ -376,7 +376,7 @@ $n = 2$ の第2バンドでは $\dfrac{1}{2}k_c \le k \le \dfrac{3}{4}k_c$ で�
 
 $n = 3$ の第3バンドでは $\dfrac{5}{6}k_c \le k < k_c$ であり，エネルギー範囲は $\dfrac{25}{36}E_c \le E < E_c$ です。$k = \dfrac{5}{6}k_c$ で $\cos(qa) = 1$（$q = 0$），$k \to k_c$ で $\cos(qa) \to 0$（$q \to \pm\dfrac{\pi}{2a}$）となり，$E$ は $|q|$ とともに単調増加します。
 
-また，各バンド端 $q = 0, \pm\dfrac{\pi}{a}$ では $\sin(qa) = 0$ となるため，$\dfrac{\mathrm{d}E}{\mathrm{d}q} = 0$ で水平に接します。以上を還元ゾーン表示で描いた分散関係の概略図を次に示します。
+また，各バンド端 $q = 0, \pm\dfrac{\pi}{a}$ では $\sin(qa) = 0$ となるため，$\dfrac{dE}{dq} = 0$ で水平に接します。以上を還元ゾーン表示で描いた分散関係の概略図を次に示します。
 
 <figure class="problem-figure" markdown>
 ![分散関係E(q)の概略図](../../../docs/assets/figures/pastexam-todai-ributsu/H16_butsuri_9-s2-light.svg#only-light)

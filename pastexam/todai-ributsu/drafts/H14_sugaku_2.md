@@ -59,7 +59,7 @@ $$
 (4) 境界条件 (5) と $Y_{\ell m}(\theta, \varphi)$ の直交条件
 
 $$
-\int \mathrm{d}\Omega\,Y_{\ell' m'}^*(\theta, \varphi)Y_{\ell m}(\theta, \varphi) = \delta_{\ell'\ell}\delta_{m'm} \tag{6}
+\int d\Omega\,Y_{\ell' m'}^*(\theta, \varphi)Y_{\ell m}(\theta, \varphi) = \delta_{\ell'\ell}\delta_{m'm} \tag{6}
 $$
 
 から係数 $\alpha_{\ell m}, \beta_{\ell m}$ を決定せよ。
@@ -81,13 +81,13 @@ $$
 $U(r, \theta, \varphi) = R_\ell(r)Y_{\ell m}(\theta, \varphi)$ を式 (1) に代入し，式 (3) の固有値方程式 $\hat{L}^2 Y_{\ell m} = \ell(\ell + 1)Y_{\ell m}$ を用います。
 
 $$
-\left\{\frac{1}{r}\frac{\mathrm{d}^2}{\mathrm{d}r^2}\bigl(r R_\ell(r)\bigr) - \frac{\ell(\ell + 1)}{r^2}R_\ell(r)\right\}Y_{\ell m}(\theta, \varphi) = 0
+\left\{\frac{1}{r}\frac{d^2}{dr^2}\bigl(r R_\ell(r)\bigr) - \frac{\ell(\ell + 1)}{r^2}R_\ell(r)\right\}Y_{\ell m}(\theta, \varphi) = 0
 $$
 
-これがすべての $(\theta, \varphi)$ で成り立つため，波括弧の中が $0$ になります。さらに $\dfrac{1}{r}\dfrac{\mathrm{d}^2}{\mathrm{d}r^2}(r R_\ell) = \dfrac{\mathrm{d}^2 R_\ell}{\mathrm{d}r^2} + \dfrac{2}{r}\dfrac{\mathrm{d}R_\ell}{\mathrm{d}r}$ と展開すると，求める微分方程式は次式となります。
+これがすべての $(\theta, \varphi)$ で成り立つため，波括弧の中が $0$ になります。さらに $\dfrac{1}{r}\dfrac{d^2}{dr^2}(r R_\ell) = \dfrac{d^2 R_\ell}{dr^2} + \dfrac{2}{r}\dfrac{dR_\ell}{dr}$ と展開すると，求める微分方程式は次式となります。
 
 $$
-\finalanswer{\frac{\mathrm{d}^2 R_\ell}{\mathrm{d}r^2} + \frac{2}{r}\frac{\mathrm{d}R_\ell}{\mathrm{d}r} - \frac{\ell(\ell + 1)}{r^2}R_\ell = 0}
+\finalanswer{\frac{d^2 R_\ell}{dr^2} + \frac{2}{r}\frac{dR_\ell}{dr} - \frac{\ell(\ell + 1)}{r^2}R_\ell = 0}
 $$
 
 ### (2)

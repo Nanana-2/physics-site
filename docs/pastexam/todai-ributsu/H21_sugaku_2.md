@@ -20,17 +20,17 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 実変数 $t$ の関数 $f_1(t), f_2(t)$ が次の連立1階常微分方程式を満たす。
 
 $$
-i\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} f_1(t) \\ f_2(t) \end{pmatrix} = \begin{pmatrix} a(t) & b(t) \\ b(t) & c(t) \end{pmatrix}\begin{pmatrix} f_1(t) \\ f_2(t) \end{pmatrix} \tag{1}
+i\frac{d}{dt}\begin{pmatrix} f_1(t) \\ f_2(t) \end{pmatrix} = \begin{pmatrix} a(t) & b(t) \\ b(t) & c(t) \end{pmatrix}\begin{pmatrix} f_1(t) \\ f_2(t) \end{pmatrix} \tag{1}
 $$
 
 ただし $a(t), b(t), c(t)$ は $t$ の実関数であり，$i = \sqrt{-1}$ とする。
 
 (1) $|f_1(t)|^2 + |f_2(t)|^2$ が $t$ に依存しないことを示せ。
 
-(2) $f_1(t) = e^{-i\int_0^t a(\tau)\mathrm{d}\tau}\tilde{f}_1(t)$，$f_2(t) = e^{-i\int_0^t c(\tau)\mathrm{d}\tau}\tilde{f}_2(t)$ によって $\tilde{f}_1(t)$ と $\tilde{f}_2(t)$ を定義すると，これらが
+(2) $f_1(t) = e^{-i\int_0^t a(\tau)d\tau}\tilde{f}_1(t)$，$f_2(t) = e^{-i\int_0^t c(\tau)d\tau}\tilde{f}_2(t)$ によって $\tilde{f}_1(t)$ と $\tilde{f}_2(t)$ を定義すると，これらが
 
 $$
-i\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix} = \begin{pmatrix} 0 & \tilde{b}(t) \\ \tilde{b}(t)^* & 0 \end{pmatrix}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix}
+i\frac{d}{dt}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix} = \begin{pmatrix} 0 & \tilde{b}(t) \\ \tilde{b}(t)^* & 0 \end{pmatrix}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix}
 $$
 
 という形の常微分方程式を満たすことを示せ。またこのときの $\tilde{b}(t)$ の表式を求めよ。ただし $\tilde{b}(t)^*$ は $\tilde{b}(t)$ の複素共役を表す。
@@ -77,7 +77,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}}{\mathrm{d}t}\bigl(|f_1|^2 + |f_2|^2\bigr) &= \dot{f}_1^* f_1 + f_1^* \dot{f}_1 + \dot{f}_2^* f_2 + f_2^* \dot{f}_2 \\
+\frac{d}{dt}\bigl(|f_1|^2 + |f_2|^2\bigr) &= \dot{f}_1^* f_1 + f_1^* \dot{f}_1 + \dot{f}_2^* f_2 + f_2^* \dot{f}_2 \\
 &= i(a f_1^* + b f_2^*)f_1 - i f_1^*(a f_1 + b f_2) \\
 &\quad + i(b f_1^* + c f_2^*)f_2 - i f_2^*(b f_1 + c f_2) \\
 &= i\bigl(a|f_1|^2 + b f_2^* f_1 - a|f_1|^2 - b f_1^* f_2 + b f_1^* f_2 + c|f_2|^2 - b f_2^* f_1 - c|f_2|^2\bigr) \\
@@ -89,27 +89,27 @@ $$
 
 ### (2)
 
-$\displaystyle A(t) = \int_0^t a(\tau)\,\mathrm{d}\tau$，$\displaystyle C(t) = \int_0^t c(\tau)\,\mathrm{d}\tau$ とおくと，$f_1(t) = e^{-iA(t)}\tilde{f}_1(t)$，$f_2(t) = e^{-iC(t)}\tilde{f}_2(t)$ です。これらを $t$ で微分して $i$ を掛けます。
+$\displaystyle A(t) = \int_0^t a(\tau)\,d\tau$，$\displaystyle C(t) = \int_0^t c(\tau)\,d\tau$ とおくと，$f_1(t) = e^{-iA(t)}\tilde{f}_1(t)$，$f_2(t) = e^{-iC(t)}\tilde{f}_2(t)$ です。これらを $t$ で微分して $i$ を掛けます。
 
 $$
 \begin{aligned}
-i\frac{\mathrm{d}f_1}{\mathrm{d}t} &= i\left(-ia(t)e^{-iA(t)}\tilde{f}_1 + e^{-iA(t)}\frac{\mathrm{d}\tilde{f}_1}{\mathrm{d}t}\right) \\
-&= a(t)e^{-iA(t)}\tilde{f}_1 + ie^{-iA(t)}\frac{\mathrm{d}\tilde{f}_1}{\mathrm{d}t}
+i\frac{df_1}{dt} &= i\left(-ia(t)e^{-iA(t)}\tilde{f}_1 + e^{-iA(t)}\frac{d\tilde{f}_1}{dt}\right) \\
+&= a(t)e^{-iA(t)}\tilde{f}_1 + ie^{-iA(t)}\frac{d\tilde{f}_1}{dt}
 \end{aligned}
 $$
 
 同様に $f_2$ についても次式が得られます。
 
 $$
-i\frac{\mathrm{d}f_2}{\mathrm{d}t} = c(t)e^{-iC(t)}\tilde{f}_2 + ie^{-iC(t)}\frac{\mathrm{d}\tilde{f}_2}{\mathrm{d}t}
+i\frac{df_2}{dt} = c(t)e^{-iC(t)}\tilde{f}_2 + ie^{-iC(t)}\frac{d\tilde{f}_2}{dt}
 $$
 
 これらを式 (1) の2つの式に代入します。
 
 $$
 \begin{aligned}
-a(t)e^{-iA(t)}\tilde{f}_1 + ie^{-iA(t)}\frac{\mathrm{d}\tilde{f}_1}{\mathrm{d}t} &= a(t)e^{-iA(t)}\tilde{f}_1 + b(t)e^{-iC(t)}\tilde{f}_2 \\
-c(t)e^{-iC(t)}\tilde{f}_2 + ie^{-iC(t)}\frac{\mathrm{d}\tilde{f}_2}{\mathrm{d}t} &= b(t)e^{-iA(t)}\tilde{f}_1 + c(t)e^{-iC(t)}\tilde{f}_2
+a(t)e^{-iA(t)}\tilde{f}_1 + ie^{-iA(t)}\frac{d\tilde{f}_1}{dt} &= a(t)e^{-iA(t)}\tilde{f}_1 + b(t)e^{-iC(t)}\tilde{f}_2 \\
+c(t)e^{-iC(t)}\tilde{f}_2 + ie^{-iC(t)}\frac{d\tilde{f}_2}{dt} &= b(t)e^{-iA(t)}\tilde{f}_1 + c(t)e^{-iC(t)}\tilde{f}_2
 \end{aligned}
 $$
 
@@ -117,21 +117,21 @@ $$
 
 $$
 \begin{aligned}
-i\frac{\mathrm{d}\tilde{f}_1}{\mathrm{d}t} &= b(t)e^{i(A(t) - C(t))}\tilde{f}_2 \\
-i\frac{\mathrm{d}\tilde{f}_2}{\mathrm{d}t} &= b(t)e^{-i(A(t) - C(t))}\tilde{f}_1
+i\frac{d\tilde{f}_1}{dt} &= b(t)e^{i(A(t) - C(t))}\tilde{f}_2 \\
+i\frac{d\tilde{f}_2}{dt} &= b(t)e^{-i(A(t) - C(t))}\tilde{f}_1
 \end{aligned}
 $$
 
 ここで $\tilde{b}(t) = b(t)e^{i(A(t) - C(t))}$ とおきます。$a, b, c$ は実関数なので $A(t), C(t)$ も実関数であり，$\tilde{b}(t)^* = b(t)e^{-i(A(t) - C(t))}$ です。よって行列の形で書くと次式を満たします。
 
 $$
-i\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix} = \begin{pmatrix} 0 & \tilde{b}(t) \\ \tilde{b}(t)^* & 0 \end{pmatrix}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix}
+i\frac{d}{dt}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix} = \begin{pmatrix} 0 & \tilde{b}(t) \\ \tilde{b}(t)^* & 0 \end{pmatrix}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix}
 $$
 
 また，$\tilde{b}(t)$ の表式は次式となります。
 
 $$
-\finalanswer{\tilde{b}(t) = b(t)\exp\!\left(i\int_0^t \bigl(a(\tau) - c(\tau)\bigr)\,\mathrm{d}\tau\right)}
+\finalanswer{\tilde{b}(t) = b(t)\exp\!\left(i\int_0^t \bigl(a(\tau) - c(\tau)\bigr)\,d\tau\right)}
 $$
 
 ### (3)
@@ -139,15 +139,15 @@ $$
 $a(t) = c(t) = 0$，$b(t) = b_0$ のとき，式 (1) は次の2式になります。
 
 $$
-i\frac{\mathrm{d}f_1}{\mathrm{d}t} = b_0 f_2, \qquad i\frac{\mathrm{d}f_2}{\mathrm{d}t} = b_0 f_1
+i\frac{df_1}{dt} = b_0 f_2, \qquad i\frac{df_2}{dt} = b_0 f_1
 $$
 
 和 $g_+(t) = f_1(t) + f_2(t)$ と差 $g_-(t) = f_1(t) - f_2(t)$ を導入し，2式の和と差をとります。
 
 $$
 \begin{aligned}
-i\frac{\mathrm{d}g_+}{\mathrm{d}t} &= b_0 g_+ \\
-i\frac{\mathrm{d}g_-}{\mathrm{d}t} &= -b_0 g_-
+i\frac{dg_+}{dt} &= b_0 g_+ \\
+i\frac{dg_-}{dt} &= -b_0 g_-
 \end{aligned}
 $$
 
@@ -178,19 +178,19 @@ $$
 $a(t) = c(t) = 0$ のとき，式 (1) は
 
 $$
-i\frac{\mathrm{d}f_1}{\mathrm{d}t} = b(t)f_2, \qquad i\frac{\mathrm{d}f_2}{\mathrm{d}t} = b(t)f_1
+i\frac{df_1}{dt} = b(t)f_2, \qquad i\frac{df_2}{dt} = b(t)f_1
 $$
 
 です。設問3と同様に $g_\pm(t) = f_1(t) \pm f_2(t)$ とおくと，次式が得られます。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}g_+}{\mathrm{d}t} &= -i b(t) g_+ \\
-\frac{\mathrm{d}g_-}{\mathrm{d}t} &= i b(t) g_-
+\frac{dg_+}{dt} &= -i b(t) g_+ \\
+\frac{dg_-}{dt} &= i b(t) g_-
 \end{aligned}
 $$
 
-$b(t)$ は $t \to -\infty$ で十分はやく減衰するため，積分 $\displaystyle \Phi(t) = \int_{-\infty}^{t} b(\tau)\,\mathrm{d}\tau$ が収束します。各微分方程式を $-\infty$ から $t$ まで積分します。
+$b(t)$ は $t \to -\infty$ で十分はやく減衰するため，積分 $\displaystyle \Phi(t) = \int_{-\infty}^{t} b(\tau)\,d\tau$ が収束します。各微分方程式を $-\infty$ から $t$ まで積分します。
 
 $$
 \begin{aligned}
@@ -214,7 +214,7 @@ $$
 したがって，解 $f_1(t)$ は次式となります。
 
 $$
-\finalanswer{f_1(t) = f_1(-\infty)\cos\!\left(\int_{-\infty}^{t} b(\tau)\,\mathrm{d}\tau\right) - i f_2(-\infty)\sin\!\left(\int_{-\infty}^{t} b(\tau)\,\mathrm{d}\tau\right)}
+\finalanswer{f_1(t) = f_1(-\infty)\cos\!\left(\int_{-\infty}^{t} b(\tau)\,d\tau\right) - i f_2(-\infty)\sin\!\left(\int_{-\infty}^{t} b(\tau)\,d\tau\right)}
 $$
 
 ### (5)
@@ -237,13 +237,13 @@ $$
 ここで $\Phi(+\infty)$ を求めます。
 
 $$
-\Phi(+\infty) = \int_{-\infty}^{\infty} \frac{\beta\cos\omega t}{t^2 + t_0^2}\,\mathrm{d}t
+\Phi(+\infty) = \int_{-\infty}^{\infty} \frac{\beta\cos\omega t}{t^2 + t_0^2}\,dt
 $$
 
 $\dfrac{\beta\sin\omega t}{t^2 + t_0^2}$ は奇関数なので積分が $0$ です。よって，複素積分として次のように書くことができます。
 
 $$
-\Phi(+\infty) = \int_{-\infty}^{\infty} \frac{\beta e^{i\omega t}}{t^2 + t_0^2}\,\mathrm{d}t
+\Phi(+\infty) = \int_{-\infty}^{\infty} \frac{\beta e^{i\omega t}}{t^2 + t_0^2}\,dt
 $$
 
 複素変数 $z$ の関数 $h(z) = \dfrac{\beta e^{i\omega z}}{z^2 + t_0^2}$ を考えます。半径 $R > t_0$ に対して，実軸上の区間 $[-R, R]$ と上半平面の半円弧 $C_R$（$z = Re^{i\theta},\ 0 \le \theta \le \pi$）からなる閉経路を反時計回りに積分します。
@@ -262,7 +262,7 @@ $$
 
 $$
 \begin{aligned}
-\left|\int_{C_R} \frac{\beta e^{i\omega z}}{z^2 + t_0^2}\,\mathrm{d}z\right| &\le \int_0^\pi \frac{\beta}{R^2 - t_0^2} R\,\mathrm{d}\theta \\
+\left|\int_{C_R} \frac{\beta e^{i\omega z}}{z^2 + t_0^2}\,dz\right| &\le \int_0^\pi \frac{\beta}{R^2 - t_0^2} R\,d\theta \\
 &= \frac{\pi\beta R}{R^2 - t_0^2} \xrightarrow{R \to \infty} 0
 \end{aligned}
 $$

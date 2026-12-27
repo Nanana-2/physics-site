@@ -162,7 +162,7 @@ $E_r(r, z, t) = \mathcal{E}(r) e^{ikz - i\omega t}$ を代入すると，
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}}{\mathrm{d}r}\bigl(r\mathcal{E}(r)\bigr) &= 0 \\
+\frac{d}{dr}\bigl(r\mathcal{E}(r)\bigr) &= 0 \\
 \mathcal{E}(r) &= \frac{C}{r}
 \end{aligned}
 $$
@@ -214,8 +214,8 @@ $$
 $$
 \begin{aligned}
 \overline{P}
-&= \int_0^{2\pi}\mathrm{d}\theta \int_a^b \overline{S}_z(r)\,r\,\mathrm{d}r \\
-&= 2\pi \cdot \frac{1}{2}\sqrt{\frac{\epsilon}{\mu}}\,a^2 |E_0|^2 \int_a^b \frac{\mathrm{d}r}{r} \\
+&= \int_0^{2\pi}d\theta \int_a^b \overline{S}_z(r)\,r\,dr \\
+&= 2\pi \cdot \frac{1}{2}\sqrt{\frac{\epsilon}{\mu}}\,a^2 |E_0|^2 \int_a^b \frac{dr}{r} \\
 &= \pi\sqrt{\frac{\epsilon}{\mu}}\,a^2 |E_0|^2 \ln\left(\frac{b}{a}\right)
 \end{aligned}
 $$
@@ -237,8 +237,8 @@ $r=b$ の外側導体を基準とした $r=a$ の芯線の電圧 $V(z, t)$ は�
 
 $$
 \begin{aligned}
-V(z, t) &= -\int_b^a E_r(r, z, t)\,\mathrm{d}r \\
-&= \int_a^b \frac{a E_0}{r} e^{ikz - i\omega t}\,\mathrm{d}r \\
+V(z, t) &= -\int_b^a E_r(r, z, t)\,dr \\
+&= \int_a^b \frac{a E_0}{r} e^{ikz - i\omega t}\,dr \\
 &= a E_0 \ln\left(\frac{b}{a}\right) e^{ikz - i\omega t}
 \end{aligned}
 $$
@@ -254,7 +254,7 @@ $$
 
 $$
 \begin{aligned}
-\oint_{r=a} \boldsymbol{B}\cdot\mathrm{d}\boldsymbol{\ell} &= 2\pi a B_\theta(a, z, t) \\
+\oint_{r=a} \boldsymbol{B}\cdot d\boldsymbol{\ell} &= 2\pi a B_\theta(a, z, t) \\
 &= \mu I(z, t)
 \end{aligned}
 $$
@@ -290,8 +290,8 @@ $\omega(k) = \omega(k_0) + A(k - k_0)$ を $V(z, t)$ の積分に代入し，波
 $$
 \begin{aligned}
 V(z, t)
-&= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} v(k)\exp\Bigl[ikz - i\bigl(\omega(k_0) + A(k - k_0)\bigr)t\Bigr]\,\mathrm{d}k \\
-&= e^{-i(\omega(k_0) - A k_0)t} \cdot \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} v(k) e^{ik(z - At)}\,\mathrm{d}k \\
+&= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} v(k)\exp\Bigl[ikz - i\bigl(\omega(k_0) + A(k - k_0)\bigr)t\Bigr]\,dk \\
+&= e^{-i(\omega(k_0) - A k_0)t} \cdot \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} v(k) e^{ik(z - At)}\,dk \\
 &= e^{-i(\omega(k_0) - A k_0)t}\,V(z - At, 0)
 \end{aligned}
 $$

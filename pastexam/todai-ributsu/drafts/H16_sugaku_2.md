@@ -28,12 +28,12 @@ $$
 (2) (1) で得られた $u_k(x, t)$ を用いて，上の偏微分方程式の解を
 
 $$
-u(x, t) = \int_{-\infty}^{\infty} A_k u_k(x, t)\,\mathrm{d}k
+u(x, t) = \int_{-\infty}^{\infty} A_k u_k(x, t)\,dk
 $$
 
 とおく。与えられた関数 $f(x)$ に対し，初期条件 $u(x, 0) = f(x)$ をみたすように $A_k$ を $f(x)$ を用いて表わせ。ただし，$k$ についての積分は実行しなくてよい。
 
-(3) $\displaystyle\int_{-\infty}^{\infty} e^{iky} e^{-a^2 k^2 t}\,\mathrm{d}k$ を求めよ。ただし，$y$ は定数で，$t > 0$ とする。
+(3) $\displaystyle\int_{-\infty}^{\infty} e^{iky} e^{-a^2 k^2 t}\,dk$ を求めよ。ただし，$y$ は定数で，$t > 0$ とする。
 
 (4) (3) の結果を用いて (2) の $k$ についての積分を実行し，初期値問題の解 $u(x, t)$ を求めよ。
 
@@ -46,7 +46,7 @@ $$
 ただし，$U$ と $L(>0)$ は定数とする。このとき，$u(x, t)$ を $\operatorname{erf}(z)$ を用いて表わせ。ここで，すべての実数 $z$ について
 
 $$
-\operatorname{erf}(z) = \frac{2}{\sqrt{\pi}}\int_{0}^{z} e^{-y^2}\,\mathrm{d}y
+\operatorname{erf}(z) = \frac{2}{\sqrt{\pi}}\int_{0}^{z} e^{-y^2}\,dy
 $$
 
 と定義する。
@@ -88,13 +88,13 @@ $$
 設問 (1) より $u_k(x, t) = e^{ikx - a^2 k^2 t}$ なので，$t = 0$ を代入すると初期条件は次式になります。
 
 $$
-\int_{-\infty}^{\infty} A_k e^{ikx}\,\mathrm{d}k = f(x)
+\int_{-\infty}^{\infty} A_k e^{ikx}\,dk = f(x)
 $$
 
 フーリエ変換の反転公式を用いると，$A_k$ は $f(x)$ を用いて次のように表されます。
 
 $$
-\finalanswer{A_k = \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)e^{-ik\xi}\,\mathrm{d}\xi}
+\finalanswer{A_k = \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)e^{-ik\xi}\,d\xi}
 $$
 
 ### (3)
@@ -112,8 +112,8 @@ $$
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} e^{iky} e^{-a^2 k^2 t}\,\mathrm{d}k &= \exp\!\left(-\frac{y^2}{4a^2 t}\right)\int_{-\infty}^{\infty} \exp\!\left\{-a^2 t\left(k - \frac{iy}{2a^2 t}\right)^2\right\}\mathrm{d}k \\
-&= \exp\!\left(-\frac{y^2}{4a^2 t}\right)\int_{-\infty}^{\infty} e^{-a^2 t k^2}\,\mathrm{d}k \\
+\int_{-\infty}^{\infty} e^{iky} e^{-a^2 k^2 t}\,dk &= \exp\!\left(-\frac{y^2}{4a^2 t}\right)\int_{-\infty}^{\infty} \exp\!\left\{-a^2 t\left(k - \frac{iy}{2a^2 t}\right)^2\right\}dk \\
+&= \exp\!\left(-\frac{y^2}{4a^2 t}\right)\int_{-\infty}^{\infty} e^{-a^2 t k^2}\,dk \\
 &= \frac{\sqrt{\pi}}{a\sqrt{t}}\exp\!\left(-\frac{y^2}{4a^2 t}\right)
 \end{aligned}
 $$
@@ -121,17 +121,17 @@ $$
 したがって，求める積分は次式となります。
 
 $$
-\finalanswer{\int_{-\infty}^{\infty} e^{iky} e^{-a^2 k^2 t}\,\mathrm{d}k = \frac{\sqrt{\pi}}{a\sqrt{t}}\exp\!\left(-\frac{y^2}{4a^2 t}\right)}
+\finalanswer{\int_{-\infty}^{\infty} e^{iky} e^{-a^2 k^2 t}\,dk = \frac{\sqrt{\pi}}{a\sqrt{t}}\exp\!\left(-\frac{y^2}{4a^2 t}\right)}
 $$
 
 ### (4)
 
-設問 (2) で得た $A_k$ を $u(x, t) = \int_{-\infty}^{\infty} A_k e^{ikx - a^2 k^2 t}\,\mathrm{d}k$ に代入し，$k$ と $\xi$ の積分順序を入れ替えます。
+設問 (2) で得た $A_k$ を $u(x, t) = \int_{-\infty}^{\infty} A_k e^{ikx - a^2 k^2 t}\,dk$ に代入し，$k$ と $\xi$ の積分順序を入れ替えます。
 
 $$
 \begin{aligned}
-u(x, t) &= \int_{-\infty}^{\infty} \left(\frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)e^{-ik\xi}\,\mathrm{d}\xi\right) e^{ikx - a^2 k^2 t}\,\mathrm{d}k \\
-&= \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)\left(\int_{-\infty}^{\infty} e^{ik(x - \xi)} e^{-a^2 k^2 t}\,\mathrm{d}k\right)\mathrm{d}\xi
+u(x, t) &= \int_{-\infty}^{\infty} \left(\frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)e^{-ik\xi}\,d\xi\right) e^{ikx - a^2 k^2 t}\,dk \\
+&= \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)\left(\int_{-\infty}^{\infty} e^{ik(x - \xi)} e^{-a^2 k^2 t}\,dk\right)d\xi
 \end{aligned}
 $$
 
@@ -139,15 +139,15 @@ $$
 
 $$
 \begin{aligned}
-u(x, t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)\cdot\frac{\sqrt{\pi}}{a\sqrt{t}}\exp\!\left(-\frac{(x - \xi)^2}{4a^2 t}\right)\mathrm{d}\xi \\
-&= \frac{1}{2a\sqrt{\pi t}}\int_{-\infty}^{\infty} f(\xi)\exp\!\left(-\frac{(x - \xi)^2}{4a^2 t}\right)\mathrm{d}\xi
+u(x, t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)\cdot\frac{\sqrt{\pi}}{a\sqrt{t}}\exp\!\left(-\frac{(x - \xi)^2}{4a^2 t}\right)d\xi \\
+&= \frac{1}{2a\sqrt{\pi t}}\int_{-\infty}^{\infty} f(\xi)\exp\!\left(-\frac{(x - \xi)^2}{4a^2 t}\right)d\xi
 \end{aligned}
 $$
 
 したがって，初期値問題の解は次式となります。
 
 $$
-\finalanswer{u(x, t) = \frac{1}{2a\sqrt{\pi t}}\int_{-\infty}^{\infty} f(\xi)\exp\!\left(-\frac{(x - \xi)^2}{4a^2 t}\right)\mathrm{d}\xi}
+\finalanswer{u(x, t) = \frac{1}{2a\sqrt{\pi t}}\int_{-\infty}^{\infty} f(\xi)\exp\!\left(-\frac{(x - \xi)^2}{4a^2 t}\right)d\xi}
 $$
 
 ### (5)
@@ -155,15 +155,15 @@ $$
 与えられた $f(\xi)$ を設問 (4) の解に代入すると，積分範囲は $[-L, L]$ になります。
 
 $$
-u(x, t) = \frac{U}{2a\sqrt{\pi t}}\int_{-L}^{L} \exp\!\left(-\frac{(\xi - x)^2}{4a^2 t}\right)\mathrm{d}\xi
+u(x, t) = \frac{U}{2a\sqrt{\pi t}}\int_{-L}^{L} \exp\!\left(-\frac{(\xi - x)^2}{4a^2 t}\right)d\xi
 $$
 
-$y = \dfrac{\xi - x}{2a\sqrt{t}}$ と置換します。$\mathrm{d}\xi = 2a\sqrt{t}\,\mathrm{d}y$ であり，$\xi = -L$ で $y = \dfrac{-L - x}{2a\sqrt{t}} = -\dfrac{x + L}{2a\sqrt{t}}$，$\xi = L$ で $y = \dfrac{L - x}{2a\sqrt{t}}$ となります。
+$y = \dfrac{\xi - x}{2a\sqrt{t}}$ と置換します。$d\xi = 2a\sqrt{t}\,dy$ であり，$\xi = -L$ で $y = \dfrac{-L - x}{2a\sqrt{t}} = -\dfrac{x + L}{2a\sqrt{t}}$，$\xi = L$ で $y = \dfrac{L - x}{2a\sqrt{t}}$ となります。
 
 $$
 \begin{aligned}
-u(x, t) &= \frac{U}{\sqrt{\pi}}\int_{-(x + L)/(2a\sqrt{t})}^{(L - x)/(2a\sqrt{t})} e^{-y^2}\,\mathrm{d}y \\
-&= \frac{U}{2}\left\{\frac{2}{\sqrt{\pi}}\int_{0}^{(L - x)/(2a\sqrt{t})} e^{-y^2}\,\mathrm{d}y - \frac{2}{\sqrt{\pi}}\int_{0}^{-(x + L)/(2a\sqrt{t})} e^{-y^2}\,\mathrm{d}y\right\} \\
+u(x, t) &= \frac{U}{\sqrt{\pi}}\int_{-(x + L)/(2a\sqrt{t})}^{(L - x)/(2a\sqrt{t})} e^{-y^2}\,dy \\
+&= \frac{U}{2}\left\{\frac{2}{\sqrt{\pi}}\int_{0}^{(L - x)/(2a\sqrt{t})} e^{-y^2}\,dy - \frac{2}{\sqrt{\pi}}\int_{0}^{-(x + L)/(2a\sqrt{t})} e^{-y^2}\,dy\right\} \\
 &= \frac{U}{2}\left\{\operatorname{erf}\!\left(\frac{L - x}{2a\sqrt{t}}\right) - \operatorname{erf}\!\left(-\frac{x + L}{2a\sqrt{t}}\right)\right\}
 \end{aligned}
 $$

@@ -30,7 +30,7 @@ $$
 (1) $G(x, t)$ のフーリエ変換 $g(k, \omega)$ を次の式で定義する：
 
 $$
-G(x, t) = \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} g(k, \omega)e^{i(kx - \omega t)}\,\mathrm{d}k\,\mathrm{d}\omega \tag{2}
+G(x, t) = \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} g(k, \omega)e^{i(kx - \omega t)}\,dk\,d\omega \tag{2}
 $$
 
 このとき $g(k, \omega)$ の満たすべき方程式を式 (1) より導き，$g(k, \omega)$ を求めよ。
@@ -40,7 +40,7 @@ $$
 (3) 設問 (2) に続いて $k$ 積分を実行し，$G(x, t)$ を求めよ。ただし，
 
 $$
-\int_{-\infty}^{\infty} e^{-\alpha^2}\,\mathrm{d}\alpha = \sqrt{\pi} \tag{3}
+\int_{-\infty}^{\infty} e^{-\alpha^2}\,d\alpha = \sqrt{\pi} \tag{3}
 $$
 
 を用いてよい。
@@ -63,21 +63,21 @@ $\omega$ 積分では極が複素 $\omega$ 平面の下半平面 $\omega = -i\ka
 
 $$
 \begin{aligned}
-\left(\kappa^2\frac{\partial^2}{\partial x^2} - \frac{\partial}{\partial t}\right)G(x, t) &= \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} \bigl[\kappa^2(ik)^2 - (-i\omega)\bigr]g(k, \omega)e^{i(kx - \omega t)}\,\mathrm{d}k\,\mathrm{d}\omega \\
-&= \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} \bigl(-\kappa^2 k^2 + i\omega\bigr)g(k, \omega)e^{i(kx - \omega t)}\,\mathrm{d}k\,\mathrm{d}\omega
+\left(\kappa^2\frac{\partial^2}{\partial x^2} - \frac{\partial}{\partial t}\right)G(x, t) &= \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} \bigl[\kappa^2(ik)^2 - (-i\omega)\bigr]g(k, \omega)e^{i(kx - \omega t)}\,dk\,d\omega \\
+&= \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} \bigl(-\kappa^2 k^2 + i\omega\bigr)g(k, \omega)e^{i(kx - \omega t)}\,dk\,d\omega
 \end{aligned}
 $$
 
 一方，ディラックのデルタ関数のフーリエ積分表示は次の通りです。
 
 $$
-\delta(x)\delta(t) = \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{i(kx - \omega t)}\,\mathrm{d}k\,\mathrm{d}\omega
+\delta(x)\delta(t) = \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{i(kx - \omega t)}\,dk\,d\omega
 $$
 
 これらを式 (1) に代入します。
 
 $$
-\frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} \bigl(-\kappa^2 k^2 + i\omega\bigr)g(k, \omega)e^{i(kx - \omega t)}\,\mathrm{d}k\,\mathrm{d}\omega = -\frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{i(kx - \omega t)}\,\mathrm{d}k\,\mathrm{d}\omega
+\frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} \bigl(-\kappa^2 k^2 + i\omega\bigr)g(k, \omega)e^{i(kx - \omega t)}\,dk\,d\omega = -\frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{i(kx - \omega t)}\,dk\,d\omega
 $$
 
 フーリエ変換の一意性から，$g(k, \omega)$ が満たすべき方程式が得られます。
@@ -106,11 +106,11 @@ $$
 (1) の $g(k, \omega)$ を式 (2) に代入し，$\omega$ に関する積分 $I_\omega(k, t)$ を取り出します。
 
 $$
-G(x, t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{ikx} I_\omega(k, t)\,\mathrm{d}k
+G(x, t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} e^{ikx} I_\omega(k, t)\,dk
 $$
 
 $$
-I_\omega(k, t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{i e^{-i\omega t}}{\omega + i\kappa^2 k^2}\,\mathrm{d}\omega
+I_\omega(k, t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{i e^{-i\omega t}}{\omega + i\kappa^2 k^2}\,d\omega
 $$
 
 被積分関数は複素 $\omega$ 平面上に1位の極 $\omega_0 = -i\kappa^2 k^2$ をもちます。$k \neq 0$ のとき $\kappa > 0$ より $\operatorname{Im}\omega_0 = -\kappa^2 k^2 < 0$ であり，極は下半平面にあります。また $k = 0$ でも条件 $G(x, -\infty) = 0$ を満たすよう極を下半平面側に微小量 $-i\varepsilon$（$\varepsilon \to 0^+$）だけずらして $\omega_0 = -i(\kappa^2 k^2 + \varepsilon)$ と扱います。
@@ -132,7 +132,7 @@ $$
 したがって，$\omega$ 積分を行った結果は次の通りです。
 
 $$
-\finalanswer{G(x, t) = \begin{cases} \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{\infty} e^{-\kappa^2 k^2 t + ikx}\,\mathrm{d}k & (t > 0) \\[2ex] 0 & (t < 0) \end{cases}}
+\finalanswer{G(x, t) = \begin{cases} \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{\infty} e^{-\kappa^2 k^2 t + ikx}\,dk & (t > 0) \\[2ex] 0 & (t < 0) \end{cases}}
 $$
 
 ### (3)
@@ -150,14 +150,14 @@ $$
 これを (2) の積分に代入します。
 
 $$
-G(x, t) = \frac{1}{2\pi}\exp\left(-\frac{x^2}{4\kappa^2 t}\right)\int_{-\infty}^{\infty} \exp\left[-\kappa^2 t\left(k - \frac{ix}{2\kappa^2 t}\right)^2\right]\mathrm{d}k
+G(x, t) = \frac{1}{2\pi}\exp\left(-\frac{x^2}{4\kappa^2 t}\right)\int_{-\infty}^{\infty} \exp\left[-\kappa^2 t\left(k - \frac{ix}{2\kappa^2 t}\right)^2\right]dk
 $$
 
-ここで変数変換 $\alpha = \kappa\sqrt{t}\left(k - \dfrac{ix}{2\kappa^2 t}\right)$（$\mathrm{d}k = \dfrac{\mathrm{d}\alpha}{\kappa\sqrt{t}}$）を行います。被積分関数 $e^{-\alpha^2}$ は全複素平面で正則であり，$|\operatorname{Re}\alpha| \to \infty$ で $0$ に急速に減衰するため，コーシーの積分定理より実軸に平行な直線 $\operatorname{Im}\alpha = -\dfrac{x}{2\kappa\sqrt{t}}$ 上の積分は実軸上の積分と一致します。式 (3) を用いて計算します。
+ここで変数変換 $\alpha = \kappa\sqrt{t}\left(k - \dfrac{ix}{2\kappa^2 t}\right)$（$dk = \dfrac{d\alpha}{\kappa\sqrt{t}}$）を行います。被積分関数 $e^{-\alpha^2}$ は全複素平面で正則であり，$|\operatorname{Re}\alpha| \to \infty$ で $0$ に急速に減衰するため，コーシーの積分定理より実軸に平行な直線 $\operatorname{Im}\alpha = -\dfrac{x}{2\kappa\sqrt{t}}$ 上の積分は実軸上の積分と一致します。式 (3) を用いて計算します。
 
 $$
 \begin{aligned}
-G(x, t) &= \frac{1}{2\pi}\exp\left(-\frac{x^2}{4\kappa^2 t}\right)\cdot\frac{1}{\kappa\sqrt{t}}\int_{-\infty}^{\infty} e^{-\alpha^2}\,\mathrm{d}\alpha \\
+G(x, t) &= \frac{1}{2\pi}\exp\left(-\frac{x^2}{4\kappa^2 t}\right)\cdot\frac{1}{\kappa\sqrt{t}}\int_{-\infty}^{\infty} e^{-\alpha^2}\,d\alpha \\
 &= \frac{1}{2\pi\kappa\sqrt{t}}\exp\left(-\frac{x^2}{4\kappa^2 t}\right)\cdot\sqrt{\pi} \\
 &= \frac{1}{2\kappa\sqrt{\pi t}}\exp\left(-\frac{x^2}{4\kappa^2 t}\right)
 \end{aligned}
@@ -170,5 +170,5 @@ $$
 $$
 
 <aside class="rigor-note" markdown>
-得られた $G(x, t)$ を $t > 0$ で全空間について積分すると，$\int_{-\infty}^{\infty} G(x, t)\,\mathrm{d}x = 1$ となり，$t = 0$ に加えた強さ $1$ の熱量が時刻によらず保存されることが確かめられます。また $t \to 0^+$ の極限では分布の幅 $\sqrt{2}\kappa\sqrt{t}$ が $0$ に縮みながら全面積 $1$ を保つため，$G(x, t) \to \delta(x)$ となります。
+得られた $G(x, t)$ を $t > 0$ で全空間について積分すると，$\int_{-\infty}^{\infty} G(x, t)\,dx = 1$ となり，$t = 0$ に加えた強さ $1$ の熱量が時刻によらず保存されることが確かめられます。また $t \to 0^+$ の極限では分布の幅 $\sqrt{2}\kappa\sqrt{t}$ が $0$ に縮みながら全面積 $1$ を保つため，$G(x, t) \to \delta(x)$ となります。
 </aside>

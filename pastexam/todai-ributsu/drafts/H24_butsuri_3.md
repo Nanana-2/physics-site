@@ -67,7 +67,7 @@ $$
 固有角振動数 $\omega_0$ の単振動の復元力は $-m\omega_0^2 \boldsymbol{r}$ であり，電場から受ける力は $e\boldsymbol{E} = e\boldsymbol{E}_0 \cos\omega t$ です。電子の運動方程式は次のとおりです。
 
 $$
-\finalanswer{m\frac{\mathrm{d}^2\boldsymbol{r}}{\mathrm{d}t^2} = -m\omega_0^2 \boldsymbol{r} + e\boldsymbol{E}_0 \cos\omega t}
+\finalanswer{m\frac{d^2\boldsymbol{r}}{dt^2} = -m\omega_0^2 \boldsymbol{r} + e\boldsymbol{E}_0 \cos\omega t}
 $$
 
 ### (2)
@@ -85,7 +85,7 @@ $$
 
 $$
 \begin{aligned}
-\boldsymbol{v} &= \frac{\mathrm{d}\boldsymbol{r}}{\mathrm{d}t} \\
+\boldsymbol{v} &= \frac{d\boldsymbol{r}}{dt} \\
 &= -\omega\boldsymbol{R}\sin\omega t
 \end{aligned}
 $$

@@ -33,19 +33,19 @@ $$
 (2) ストークスの定理は，微分可能なベクトル場 $\boldsymbol{A}(\boldsymbol{x})$ の，閉曲線 $\mathrm{C}$ を一周する線積分と，$\mathrm{C}$ を縁とする面 $\mathrm{S}$ 上の面積分との関係を表し，次式で与えられる。
 
 $$
-\oint_{\mathrm{C}} \boldsymbol{A}(\boldsymbol{x})\cdot\mathrm{d}\boldsymbol{x} = \iint_{\mathrm{S}} \bigl[\nabla\times\boldsymbol{A}(\boldsymbol{x})\bigr]\cdot\boldsymbol{n}(\boldsymbol{x})\,\mathrm{d}S. \tag{3}
+\oint_{\mathrm{C}} \boldsymbol{A}(\boldsymbol{x})\cdot d\boldsymbol{x} = \iint_{\mathrm{S}} \bigl[\nabla\times\boldsymbol{A}(\boldsymbol{x})\bigr]\cdot\boldsymbol{n}(\boldsymbol{x})\,dS. \tag{3}
 $$
 
 ただし，ベクトル $\boldsymbol{n}(\boldsymbol{x})$ は，面 $\mathrm{S}$ 上の点 $\boldsymbol{x}$ におけるこの面の法線ベクトルである。この定理を用いて，$xy$ 平面上の任意の閉じた経路 $\mathrm{C}$ に関する線積分に対して，以下の二式が成り立つことを示せ。
 
 $$
-\oint_{\mathrm{C}} \bigl[u(x, y)\,\mathrm{d}x - v(x, y)\,\mathrm{d}y\bigr] = 0, \qquad \oint_{\mathrm{C}} \bigl[u(x, y)\,\mathrm{d}y + v(x, y)\,\mathrm{d}x\bigr] = 0. \tag{4}
+\oint_{\mathrm{C}} \bigl[u(x, y)\,dx - v(x, y)\,dy\bigr] = 0, \qquad \oint_{\mathrm{C}} \bigl[u(x, y)\,dy + v(x, y)\,dx\bigr] = 0. \tag{4}
 $$
 
 (3) $i$ を虚数単位とし，複素数 $z$ を $z = x + iy$ によって定義する。また，複素関数 $f(z)$ は実関数 $u(x, y),\ v(x, y)$ を用いて，$f(z) = u(x, y) + iv(x, y)$ のように表されるものとする。式 (4) が成り立っているとき，複素平面上の任意の閉じた経路 $\mathrm{C}$ に関する線積分に対して，以下の等式が成り立つことを示せ。
 
 $$
-\oint_{\mathrm{C}} f(z)\,\mathrm{d}z = 0. \tag{5}
+\oint_{\mathrm{C}} f(z)\,dz = 0. \tag{5}
 $$
 
 (4) 複素関数 $f(z)$ の例として，$f(z) = e^{-z^2}$ を考える。$f(x + iy)$ の実部を $u(x, y)$，虚部を $v(x, y)$ としたとき，式 (1) が成り立つことを示せ。
@@ -53,13 +53,13 @@ $$
 (5) 以上の結果を用いて，実数 $p$ に対して，定積分
 
 $$
-\int_{-\infty}^{\infty} e^{-x^2}\cos(2px)\,\mathrm{d}x \tag{6}
+\int_{-\infty}^{\infty} e^{-x^2}\cos(2px)\,dx \tag{6}
 $$
 
 を求めよ。ただし，
 
 $$
-\int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi} \tag{7}
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi} \tag{7}
 $$
 
 となることは既知としてよい。
@@ -118,8 +118,8 @@ $$
 
 $$
 \begin{aligned}
-\oint_{\mathrm{C}} \bigl[u(x, y)\,\mathrm{d}x - v(x, y)\,\mathrm{d}y\bigr] &= \oint_{\mathrm{C}} \boldsymbol{A}_1\cdot\mathrm{d}\boldsymbol{x} \\
-&= \iint_{\mathrm{S}} \bigl[\nabla\times\boldsymbol{A}_1\bigr]\cdot\boldsymbol{n}\,\mathrm{d}S \\
+\oint_{\mathrm{C}} \bigl[u(x, y)\,dx - v(x, y)\,dy\bigr] &= \oint_{\mathrm{C}} \boldsymbol{A}_1\cdot d\boldsymbol{x} \\
+&= \iint_{\mathrm{S}} \bigl[\nabla\times\boldsymbol{A}_1\bigr]\cdot\boldsymbol{n}\,dS \\
 &= 0
 \end{aligned}
 $$
@@ -137,8 +137,8 @@ $$
 
 $$
 \begin{aligned}
-\oint_{\mathrm{C}} \bigl[u(x, y)\,\mathrm{d}y + v(x, y)\,\mathrm{d}x\bigr] &= \oint_{\mathrm{C}} \boldsymbol{A}_2\cdot\mathrm{d}\boldsymbol{x} \\
-&= \iint_{\mathrm{S}} \bigl[\nabla\times\boldsymbol{A}_2\bigr]\cdot\boldsymbol{n}\,\mathrm{d}S \\
+\oint_{\mathrm{C}} \bigl[u(x, y)\,dy + v(x, y)\,dx\bigr] &= \oint_{\mathrm{C}} \boldsymbol{A}_2\cdot d\boldsymbol{x} \\
+&= \iint_{\mathrm{S}} \bigl[\nabla\times\boldsymbol{A}_2\bigr]\cdot\boldsymbol{n}\,dS \\
 &= 0
 \end{aligned}
 $$
@@ -147,12 +147,12 @@ $$
 
 ### (3)
 
-$z = x + iy$ より $\mathrm{d}z = \mathrm{d}x + i\,\mathrm{d}y$ です。$f(z)\,\mathrm{d}z$ を実部と虚部に展開して積分します。
+$z = x + iy$ より $dz = dx + i\,dy$ です。$f(z)\,dz$ を実部と虚部に展開して積分します。
 
 $$
 \begin{aligned}
-\oint_{\mathrm{C}} f(z)\,\mathrm{d}z &= \oint_{\mathrm{C}} \bigl(u(x, y) + iv(x, y)\bigr)(\mathrm{d}x + i\,\mathrm{d}y) \\
-&= \oint_{\mathrm{C}} \bigl[u(x, y)\,\mathrm{d}x - v(x, y)\,\mathrm{d}y\bigr] + i\oint_{\mathrm{C}} \bigl[u(x, y)\,\mathrm{d}y + v(x, y)\,\mathrm{d}x\bigr] \\
+\oint_{\mathrm{C}} f(z)\,dz &= \oint_{\mathrm{C}} \bigl(u(x, y) + iv(x, y)\bigr)(dx + i\,dy) \\
+&= \oint_{\mathrm{C}} \bigl[u(x, y)\,dx - v(x, y)\,dy\bigr] + i\oint_{\mathrm{C}} \bigl[u(x, y)\,dy + v(x, y)\,dx\bigr] \\
 &= 0 + i\cdot 0 \\
 &= 0
 \end{aligned}
@@ -206,7 +206,7 @@ $$
 
 ### (5)
 
-求める積分 $\displaystyle I(p) = \int_{-\infty}^{\infty} e^{-x^2}\cos(2px)\,\mathrm{d}x$ は $p$ の偶関数であり，$p = 0$ のときは式 (7) より $I(0) = \sqrt{\pi}$ です。そこで以下では $p > 0$ の場合を考えます。
+求める積分 $\displaystyle I(p) = \int_{-\infty}^{\infty} e^{-x^2}\cos(2px)\,dx$ は $p$ の偶関数であり，$p = 0$ のときは式 (7) より $I(0) = \sqrt{\pi}$ です。そこで以下では $p > 0$ の場合を考えます。
 
 $R > 0$ とし，複素平面上の4点 $-R,\ R,\ R + ip,\ -R + ip$ をこの順に反時計回りに結ぶ長方形の閉経路 $C$ をとります。
 
@@ -216,12 +216,12 @@ $R > 0$ とし，複素平面上の4点 $-R,\ R,\ R + ip,\ -R + ip$ をこの順
 <figcaption markdown="span">長方形の積分経路 $C$。</figcaption>
 </figure>
 
-設問3と設問4より，この閉経路 $C$ 上で $\oint_C e^{-z^2}\,\mathrm{d}z = 0$ が成り立ちます。各辺の積分に分解します。
+設問3と設問4より，この閉経路 $C$ 上で $\oint_C e^{-z^2}\,dz = 0$ が成り立ちます。各辺の積分に分解します。
 
 $$
 \begin{aligned}
-0 &= \int_{-R}^{R} e^{-x^2}\,\mathrm{d}x + \int_{0}^{p} e^{-(R + iy)^2} i\,\mathrm{d}y \\
-&\quad + \int_{R}^{-R} e^{-(x + ip)^2}\,\mathrm{d}x + \int_{p}^{0} e^{-(-R + iy)^2} i\,\mathrm{d}y
+0 &= \int_{-R}^{R} e^{-x^2}\,dx + \int_{0}^{p} e^{-(R + iy)^2} i\,dy \\
+&\quad + \int_{R}^{-R} e^{-(x + ip)^2}\,dx + \int_{p}^{0} e^{-(-R + iy)^2} i\,dy
 \end{aligned}
 $$
 
@@ -229,7 +229,7 @@ $$
 
 $$
 \begin{aligned}
-\left|\int_{0}^{p} e^{-(\pm R + iy)^2} i\,\mathrm{d}y\right| &\le \int_{0}^{p} e^{-R^2 + p^2}\,\mathrm{d}y \\
+\left|\int_{0}^{p} e^{-(\pm R + iy)^2} i\,dy\right| &\le \int_{0}^{p} e^{-R^2 + p^2}\,dy \\
 &= p\,e^{p^2} e^{-R^2} \xrightarrow{R \to \infty} 0
 \end{aligned}
 $$
@@ -238,26 +238,26 @@ $$
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x &= \int_{-\infty}^{\infty} e^{-(x + ip)^2}\,\mathrm{d}x \\
-&= \int_{-\infty}^{\infty} e^{-x^2 + p^2 - 2ipx}\,\mathrm{d}x \\
-&= e^{p^2}\int_{-\infty}^{\infty} e^{-x^2}\bigl(\cos(2px) - i\sin(2px)\bigr)\,\mathrm{d}x
+\int_{-\infty}^{\infty} e^{-x^2}\,dx &= \int_{-\infty}^{\infty} e^{-(x + ip)^2}\,dx \\
+&= \int_{-\infty}^{\infty} e^{-x^2 + p^2 - 2ipx}\,dx \\
+&= e^{p^2}\int_{-\infty}^{\infty} e^{-x^2}\bigl(\cos(2px) - i\sin(2px)\bigr)\,dx
 \end{aligned}
 $$
 
 左辺は式 (7) より $\sqrt{\pi}$ です。両辺の実部をとって $e^{p^2}$ で割ります。
 
 $$
-\sqrt{\pi}=e^{p^2}\int_{-\infty}^{\infty}e^{-x^2}\cos(2px)\,\mathrm{d}x
+\sqrt{\pi}=e^{p^2}\int_{-\infty}^{\infty}e^{-x^2}\cos(2px)\,dx
 $$
 
 正の因子 $e^{p^2}$ で割ると，次の式になります。
 
 $$
-\int_{-\infty}^{\infty}e^{-x^2}\cos(2px)\,\mathrm{d}x=\sqrt{\pi}e^{-p^2}
+\int_{-\infty}^{\infty}e^{-x^2}\cos(2px)\,dx=\sqrt{\pi}e^{-p^2}
 $$
 
 偶関数性より，この式は $p < 0$ および $p = 0$ を含むすべての実数 $p$ に対して成り立ちます。したがって，求める定積分は次式となります。
 
 $$
-\finalanswer{\int_{-\infty}^{\infty} e^{-x^2}\cos(2px)\,\mathrm{d}x = \sqrt{\pi}\,e^{-p^2}}
+\finalanswer{\int_{-\infty}^{\infty} e^{-x^2}\cos(2px)\,dx = \sqrt{\pi}\,e^{-p^2}}
 $$

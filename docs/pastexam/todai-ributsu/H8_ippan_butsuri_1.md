@@ -59,7 +59,7 @@ $$
 E(r) = \frac{Q}{2\pi\varepsilon_0 r} \qquad (a < r < b)
 $$
 
-次に円筒 $\mathrm{B}$ の外側 $r > b$ を考えます。円筒 $\mathrm{B}$ は接地されており，無限遠と円筒 $\mathrm{B}$ の電位はいずれも $0$ です。もし $r > b$ のガウス面内部に $0$ でない電荷が囲まれていれば $E(r) \propto 1/r$ となり，無限遠までの電位差 $\int_b^\infty E(r)\,\mathrm{d}r$ が発散してしまうため，円筒 $\mathrm{B}$ 上には静電誘導により単位長さあたり $-Q$ の電荷が誘起されます。よって $r > b$ のガウス面内部の総電荷は $Q L + (-Q L) = 0$ となり，円筒 $\mathrm{B}$ の外側では電場は $0$ です。なお円筒 $\mathrm{A}$ の内側 $r < a$ も総電荷が $0$ なので電場は $0$ です。
+次に円筒 $\mathrm{B}$ の外側 $r > b$ を考えます。円筒 $\mathrm{B}$ は接地されており，無限遠と円筒 $\mathrm{B}$ の電位はいずれも $0$ です。もし $r > b$ のガウス面内部に $0$ でない電荷が囲まれていれば $E(r) \propto 1/r$ となり，無限遠までの電位差 $\int_b^\infty E(r)\,dr$ が発散してしまうため，円筒 $\mathrm{B}$ 上には静電誘導により単位長さあたり $-Q$ の電荷が誘起されます。よって $r > b$ のガウス面内部の総電荷は $Q L + (-Q L) = 0$ となり，円筒 $\mathrm{B}$ の外側では電場は $0$ です。なお円筒 $\mathrm{A}$ の内側 $r < a$ も総電荷が $0$ なので電場は $0$ です。
 
 円筒の断面における電場の様子を図示すると次のようになります。電気力線は円筒 $\mathrm{A}$ の表面から放射状に外向きに出て円筒 $\mathrm{B}$ の内面で終端し，$r < a$ および $r > b$ では電場は存在しません。
 
@@ -76,8 +76,8 @@ $$
 
 $$
 \begin{aligned}
-V &= \int_a^b E(r)\,\mathrm{d}r \\
-&= \int_a^b \frac{Q}{2\pi\varepsilon_0 r}\,\mathrm{d}r \\
+V &= \int_a^b E(r)\,dr \\
+&= \int_a^b \frac{Q}{2\pi\varepsilon_0 r}\,dr \\
 &= \frac{Q}{2\pi\varepsilon_0}\ln\frac{b}{a}
 \end{aligned}
 $$
@@ -139,13 +139,13 @@ $$
 
 $$
 \begin{aligned}
-U_m &= \int_a^b \frac{B(r)^2}{2\mu_0}\cdot 2\pi r\,\mathrm{d}r \\
-&= \frac{\mu_0 I^2}{4\pi}\int_a^b \frac{\mathrm{d}r}{r} \\
+U_m &= \int_a^b \frac{B(r)^2}{2\mu_0}\cdot 2\pi r\,dr \\
+&= \frac{\mu_0 I^2}{4\pi}\int_a^b \frac{dr}{r} \\
 &= \frac{\mu_0 I^2}{4\pi}\ln\frac{b}{a}
 \end{aligned}
 $$
 
-電流 $I$ を一定に保ちながら内円筒半径 $a$ を微小量 $\mathrm{d}a$ だけ変化させると，磁束変化に伴う電源からの供給エネルギーを含めた力学的仮想仕事により，半径増加方向すなわち外向きにはたらく単位長さあたりの合力 $F_r$ は $F_r = +\left(\dfrac{\partial U_m}{\partial a}\right)_I$ で与えられます。
+電流 $I$ を一定に保ちながら内円筒半径 $a$ を微小量 $da$ だけ変化させると，磁束変化に伴う電源からの供給エネルギーを含めた力学的仮想仕事により，半径増加方向すなわち外向きにはたらく単位長さあたりの合力 $F_r$ は $F_r = +\left(\dfrac{\partial U_m}{\partial a}\right)_I$ で与えられます。
 
 $$
 F_r = \frac{\partial}{\partial a}\left(\frac{\mu_0 I^2}{4\pi}\ln\frac{b}{a}\right) = -\frac{\mu_0 I^2}{4\pi a}

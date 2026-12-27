@@ -31,7 +31,7 @@ $$
 但し，次の関係を用いて良い。
 
 $$
-\iint_S \left(\frac{\partial E_y}{\partial x} - \frac{\partial E_x}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y = \oint_C \mathbf{E}\cdot\mathrm{d}\mathbf{r} = \oint_C (E_x\,\mathrm{d}x + E_y\,\mathrm{d}y)
+\iint_S \left(\frac{\partial E_y}{\partial x} - \frac{\partial E_x}{\partial y}\right)dx\,dy = \oint_C \mathbf{E}\cdot d\mathbf{r} = \oint_C (E_x\,dx + E_y\,dy)
 $$
 
 ここで $S$ は閉じた道 $C$ で囲まれる領域の内部であり，線積分の向きは反時計回りである。
@@ -55,7 +55,7 @@ $$
 <div class="approach" markdown>
 グリーンの定理により $\dfrac{\partial E_y}{\partial x} - \dfrac{\partial E_x}{\partial y} = 0$ であれば任意の閉曲線に沿う線積分が $0$ になるため，固定した始点から任意の点 $(x, y)$ までの線積分は経路によらない一価関数 $\varphi(x, y)$ を定めます。この $\varphi$ を座標軸に沿った微小増分で偏微分すると $\mathbf{E} = \operatorname{grad}\varphi$ が得られます。
 
-後半では，接線方向が $\mathbf{E}$ に平行という条件を1階微分方程式 $E_y\,\mathrm{d}x - E_x\,\mathrm{d}y = 0$ に書き直します。この場では $\dfrac{\partial E_x}{\partial x} + \dfrac{\partial E_y}{\partial y} = 0$ も成り立つため完全微分方程式となり，そのまま積分して曲線群 $\psi(x, y) = a$ を求めることができます。
+後半では，接線方向が $\mathbf{E}$ に平行という条件を1階微分方程式 $E_y\,dx - E_x\,dy = 0$ に書き直します。この場では $\dfrac{\partial E_x}{\partial x} + \dfrac{\partial E_y}{\partial y} = 0$ も成り立つため完全微分方程式となり，そのまま積分して曲線群 $\psi(x, y) = a$ を求めることができます。
 </div>
 
 ### (1)
@@ -64,7 +64,7 @@ $$
 
 $$
 \begin{aligned}
-\oint_C \mathbf{E}\cdot\mathrm{d}\mathbf{r} &= \iint_S \left(\frac{\partial E_y}{\partial x} - \frac{\partial E_x}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y \\
+\oint_C \mathbf{E}\cdot d\mathbf{r} &= \iint_S \left(\frac{\partial E_y}{\partial x} - \frac{\partial E_x}{\partial y}\right)dx\,dy \\
 &= 0
 \end{aligned}
 $$
@@ -73,33 +73,33 @@ $$
 
 $$
 \begin{aligned}
-\int_{C_1} \mathbf{E}\cdot\mathrm{d}\mathbf{r} - \int_{C_2} \mathbf{E}\cdot\mathrm{d}\mathbf{r} &= \oint_C \mathbf{E}\cdot\mathrm{d}\mathbf{r} \\
+\int_{C_1} \mathbf{E}\cdot d\mathbf{r} - \int_{C_2} \mathbf{E}\cdot d\mathbf{r} &= \oint_C \mathbf{E}\cdot d\mathbf{r} \\
 &= 0
 \end{aligned}
 $$
 
-よって $\int_{C_1}\mathbf{E}\cdot\mathrm{d}\mathbf{r} = \int_{C_2}\mathbf{E}\cdot\mathrm{d}\mathbf{r}$ となり，$P_0$ から $P(x, y)$ への線積分は経路によらず終点 $(x, y)$ のみで定まります。そこでスカラー場 $\varphi(x, y)$ を次で定義します。
+よって $\int_{C_1}\mathbf{E}\cdot d\mathbf{r} = \int_{C_2}\mathbf{E}\cdot d\mathbf{r}$ となり，$P_0$ から $P(x, y)$ への線積分は経路によらず終点 $(x, y)$ のみで定まります。そこでスカラー場 $\varphi(x, y)$ を次で定義します。
 
 $$
-\varphi(x, y) = \int_{(x_0, y_0)}^{(x, y)} \bigl(E_x(x', y')\,\mathrm{d}x' + E_y(x', y')\,\mathrm{d}y'\bigr)
+\varphi(x, y) = \int_{(x_0, y_0)}^{(x, y)} \bigl(E_x(x', y')\,dx' + E_y(x', y')\,dy'\bigr)
 $$
 
-この $\varphi(x, y)$ の偏導関数を求めます。点 $(x, y)$ から $x$ 軸に平行に $(x + \Delta x, y)$ へ進む線分を経路の末尾に付け加えると，経路独立性より $\varphi(x + \Delta x, y) - \varphi(x, y)$ はその線分上の積分だけで表すことができます。この線分上では $y' = y$ が一定で $\mathrm{d}y' = 0$ です。
+この $\varphi(x, y)$ の偏導関数を求めます。点 $(x, y)$ から $x$ 軸に平行に $(x + \Delta x, y)$ へ進む線分を経路の末尾に付け加えると，経路独立性より $\varphi(x + \Delta x, y) - \varphi(x, y)$ はその線分上の積分だけで表すことができます。この線分上では $y' = y$ が一定で $dy' = 0$ です。
 
 $$
 \begin{aligned}
 \frac{\partial\varphi}{\partial x} &= \lim_{\Delta x \to 0}\frac{\varphi(x + \Delta x, y) - \varphi(x, y)}{\Delta x} \\
-&= \lim_{\Delta x \to 0}\frac{1}{\Delta x}\int_{x}^{x + \Delta x} E_x(x', y)\,\mathrm{d}x' \\
+&= \lim_{\Delta x \to 0}\frac{1}{\Delta x}\int_{x}^{x + \Delta x} E_x(x', y)\,dx' \\
 &= E_x(x, y)
 \end{aligned}
 $$
 
-同様に，$(x, y)$ から $y$ 軸に平行に $(x, y + \Delta y)$ へ進む線分を用いると $x' = x$ が一定で $\mathrm{d}x' = 0$ なので次が成り立ちます。
+同様に，$(x, y)$ から $y$ 軸に平行に $(x, y + \Delta y)$ へ進む線分を用いると $x' = x$ が一定で $dx' = 0$ なので次が成り立ちます。
 
 $$
 \begin{aligned}
 \frac{\partial\varphi}{\partial y} &= \lim_{\Delta y \to 0}\frac{\varphi(x, y + \Delta y) - \varphi(x, y)}{\Delta y} \\
-&= \lim_{\Delta y \to 0}\frac{1}{\Delta y}\int_{y}^{y + \Delta y} E_y(x, y')\,\mathrm{d}y' \\
+&= \lim_{\Delta y \to 0}\frac{1}{\Delta y}\int_{y}^{y + \Delta y} E_y(x, y')\,dy' \\
 &= E_y(x, y)
 \end{aligned}
 $$
@@ -143,12 +143,12 @@ $$
 
 ### (3)
 
-曲線 $\psi(x, y) = a$ 上の微小変位 $(\mathrm{d}x, \mathrm{d}y)$ は接線方向を向き，全微分は $\dfrac{\partial\psi}{\partial x}\mathrm{d}x + \dfrac{\partial\psi}{\partial y}\mathrm{d}y = 0$ を満たします。接線が $\mathbf{E} = (x^2 - y^2, -2xy)$ に平行である条件は次になります。
+曲線 $\psi(x, y) = a$ 上の微小変位 $(dx, dy)$ は接線方向を向き，全微分は $\dfrac{\partial\psi}{\partial x}dx + \dfrac{\partial\psi}{\partial y}dy = 0$ を満たします。接線が $\mathbf{E} = (x^2 - y^2, -2xy)$ に平行である条件は次になります。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}x}{x^2 - y^2} &= \frac{\mathrm{d}y}{-2xy} \\
-2xy\,\mathrm{d}x + (x^2 - y^2)\,\mathrm{d}y &= 0
+\frac{dx}{x^2 - y^2} &= \frac{dy}{-2xy} \\
+2xy\,dx + (x^2 - y^2)\,dy &= 0
 \end{aligned}
 $$
 
@@ -161,7 +161,7 @@ $$
 \end{aligned}
 $$
 
-$\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$ が成り立つため，左辺は完全微分 $\mathrm{d}\psi$ になっています。$\dfrac{\partial\psi}{\partial x} = 2xy$ を $x$ で積分します。ここで $g(y)$ は $y$ のみの関数です。
+$\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$ が成り立つため，左辺は完全微分 $d\psi$ になっています。$\dfrac{\partial\psi}{\partial x} = 2xy$ を $x$ で積分します。ここで $g(y)$ は $y$ のみの関数です。
 
 $$
 \psi(x, y) = x^2 y + g(y)

@@ -195,19 +195,19 @@ $$
 $E_z(x, y) = X(x)Y(y)$ と変数分離して式 (1) に代入し，$X(x)Y(y)$ で割ります。
 
 $$
-\frac{1}{X}\frac{\mathrm{d}^2 X}{\mathrm{d}x^2} + \frac{1}{Y}\frac{\mathrm{d}^2 Y}{\mathrm{d}y^2} + \gamma^2 = 0
+\frac{1}{X}\frac{d^2 X}{dx^2} + \frac{1}{Y}\frac{d^2 Y}{dy^2} + \gamma^2 = 0
 $$
 
 $x$ による微分を左辺へ集めます。
 
 $$
--\frac{1}{X}\frac{\mathrm{d}^2 X}{\mathrm{d}x^2} = \frac{1}{Y}\frac{\mathrm{d}^2 Y}{\mathrm{d}y^2} + \gamma^2
+-\frac{1}{X}\frac{d^2 X}{dx^2} = \frac{1}{Y}\frac{d^2 Y}{dy^2} + \gamma^2
 $$
 
 左辺は $x$ のみの関数，右辺は $y$ のみの関数なので，両辺は定数 $\alpha^2$ に等しくなります。$\beta^2 = \gamma^2 - \alpha^2$ とおくと，次の2つの常微分方程式が得られます。
 
 $$
-\frac{\mathrm{d}^2 X}{\mathrm{d}x^2} + \alpha^2 X = 0, \qquad \frac{\mathrm{d}^2 Y}{\mathrm{d}y^2} + \beta^2 Y = 0
+\frac{d^2 X}{dx^2} + \alpha^2 X = 0, \qquad \frac{d^2 Y}{dy^2} + \beta^2 Y = 0
 $$
 
 境界条件は $X(0)=0$，$X(a)=0$ および $Y(0)=0$，$Y(b)=0$ です。$\alpha^2 \le 0$ のときは $X(0)=0$，$X(a)=0$ を満たす $0$ でない解が存在しません。よって $\alpha^2 > 0$ であり，一般解 $X(x) = C_1\cos\alpha x + C_2\sin\alpha x$ に $X(0) = 0$ を課すと $C_1 = 0$，$X(a) = 0$ を課すと $\sin\alpha a = 0$ となります。したがって，整数 $m$ を用いて $\alpha = \dfrac{m\pi}{a}$ です。同様に $Y(0)=0$，$Y(b)=0$ から整数 $n$ を用いて $\beta = \dfrac{n\pi}{b}$ となり，次式が得られます。
@@ -323,7 +323,7 @@ $$
 
 $E_z = 0$ の場合，すなわち $E = 0$ とおいた解を調べます。
 
-まず $(m, n) = (0, 0)$ のときは $\alpha=0$，$\beta=0$ であり，$\gamma^2 = 0$ です。$B_z = B$ は $x, y$ によらない定数となります。このとき $\nabla\cdot\tilde{\boldsymbol{B}} = 0$ の式より $\dfrac{\partial B_x}{\partial x} + \dfrac{\partial B_y}{\partial y} + ikB = 0$ ですが，境界条件 $\boldsymbol{n}\cdot\tilde{\boldsymbol{B}} = 0$ を用いて導波管の断面全体で積分すると，ガウスの発散定理から $\displaystyle \iint \left(\dfrac{\partial B_x}{\partial x} + \dfrac{\partial B_y}{\partial y}\right)\mathrm{d}x\,\mathrm{d}y = 0$ です。よって $ikB = 0$ となり，$k \neq 0$ の伝搬波では $B = 0$ です。また $E_z=0$，$B_z=0$ かつ $\gamma^2 = 0$ の場合，断面内で $\nabla_\perp\cdot\boldsymbol{E} = 0$，$\nabla_\perp\times\boldsymbol{E} = \boldsymbol{0}$ を満たす電場は静電ポテンシャルの勾配で書かれますが，単連結な中空導波管の周囲全体で電位が等しいため $\boldsymbol{E} = \boldsymbol{0}$，$\boldsymbol{B} = \boldsymbol{0}$ となります。したがって $(0, 0)$ は $z$ 方向に伝搬する電磁波を与えません。
+まず $(m, n) = (0, 0)$ のときは $\alpha=0$，$\beta=0$ であり，$\gamma^2 = 0$ です。$B_z = B$ は $x, y$ によらない定数となります。このとき $\nabla\cdot\tilde{\boldsymbol{B}} = 0$ の式より $\dfrac{\partial B_x}{\partial x} + \dfrac{\partial B_y}{\partial y} + ikB = 0$ ですが，境界条件 $\boldsymbol{n}\cdot\tilde{\boldsymbol{B}} = 0$ を用いて導波管の断面全体で積分すると，ガウスの発散定理から $\displaystyle \iint \left(\dfrac{\partial B_x}{\partial x} + \dfrac{\partial B_y}{\partial y}\right)dx\,dy = 0$ です。よって $ikB = 0$ となり，$k \neq 0$ の伝搬波では $B = 0$ です。また $E_z=0$，$B_z=0$ かつ $\gamma^2 = 0$ の場合，断面内で $\nabla_\perp\cdot\boldsymbol{E} = 0$，$\nabla_\perp\times\boldsymbol{E} = \boldsymbol{0}$ を満たす電場は静電ポテンシャルの勾配で書かれますが，単連結な中空導波管の周囲全体で電位が等しいため $\boldsymbol{E} = \boldsymbol{0}$，$\boldsymbol{B} = \boldsymbol{0}$ となります。したがって $(0, 0)$ は $z$ 方向に伝搬する電磁波を与えません。
 
 次に $(m, n) = (1, 0), (0, 1), (1, 1)$ のときは $\gamma^2 > 0$ であり，$B \neq 0$ とすると設問4の式から $0$ でない電磁場が得られます。これらの電磁場が $z$ 方向に減衰せず伝搬するためには，波数 $k$ が $0$ でない実数，すなわち $k^2 > 0$ である必要があります。設問2より
 

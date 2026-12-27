@@ -319,7 +319,7 @@ $$
 まず，スピン上向きの $\psi_\uparrow$ を調べます。$f_\uparrow(w)$ は $w$ の多項式なので，$f_\uparrow \not\equiv 0$ ならば最高次の次数を $k\ (\ge 0)$ として $r \to \infty$ で $|f_\uparrow(w)| \sim |c_k| r^k$ となります。したがって $|\psi_\uparrow(x, y)|^2 \propto r^{2(k + N_\Phi)}$ となり，$k + N_\Phi > 0$ より2次元積分
 
 $$
-\int_R^{\infty} |\psi_\uparrow|^2\,r\,\mathrm{d}r \propto \int_R^{\infty} r^{2k + 2N_\Phi + 1}\,\mathrm{d}r = \infty
+\int_R^{\infty} |\psi_\uparrow|^2\,r\,dr \propto \int_R^{\infty} r^{2k + 2N_\Phi + 1}\,dr = \infty
 $$
 
 が発散します。ゆえに規格化可能なスピン上向きの $E = 0$ 束縛状態は存在しません。
@@ -327,7 +327,7 @@ $$
 次に，スピン下向きの $\psi_\downarrow$ を調べます。単項式基底 $f_\downarrow(\bar{w}) = \bar{w}^k\ (k = 0, 1, 2, \dots)$ を考えます。原点付近 $r < R$ では滑らかで有界なので，規格化可能性は $r \to \infty$ の積分収束条件のみで決まります。
 
 $$
-\int_R^{\infty} |\psi_\downarrow|^2\,r\,\mathrm{d}r \propto \int_R^{\infty} r^{2k - 2N_\Phi + 1}\,\mathrm{d}r
+\int_R^{\infty} |\psi_\downarrow|^2\,r\,dr \propto \int_R^{\infty} r^{2k - 2N_\Phi + 1}\,dr
 $$
 
 この積分が収束するための必要十分条件は，指数が $-1$ より小さいことです。

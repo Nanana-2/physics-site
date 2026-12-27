@@ -103,12 +103,12 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}S}{\mathrm{d}x} &= k\left(\tanh x - \tanh x - \frac{x}{\cosh^2 x}\right) \\
+\frac{dS}{dx} &= k\left(\tanh x - \tanh x - \frac{x}{\cosh^2 x}\right) \\
 &= -\frac{kx}{\cosh^2 x}
 \end{aligned}
 $$
 
-よって $x > 0$ で $\dfrac{\mathrm{d}S}{\mathrm{d}x} < 0$ であり，$S$ は $x$ の単調減少関数です。
+よって $x > 0$ で $\dfrac{dS}{dx} < 0$ であり，$S$ は $x$ の単調減少関数です。
 
 - (i) $H = 0$ のとき：すべての温度 $T > 0$ で $x = 0$ なので，$S(T) = k\ln 2$ の一定値になります。
 - (ii) $H$ が有限で小さいとき：$T \to 0^+$ で $x \to +\infty$ となるため $S \approx 2kx e^{-2x} \to 0$ と指数関数的に $0$ へ近づき，$T$ の上昇とともに単調増加して $T \gg \mu H/k$ で $k\ln 2$ に漸近します。
@@ -193,7 +193,7 @@ $$
 \finalanswer{T_f = T_i\sqrt{\frac{(\mu H_f)^2 + J^2 z/2}{(\mu H_i)^2 + J^2 z/2}}}
 $$
 
-このグラフの特徴を確認します。$H_f = H_i$ では $T_f = T_i$ です。$\mu H_f \gg |J|\sqrt{z}$ の領域では無相互作用の直線 $T_f = T_i \dfrac{H_f}{H_i}$ にほぼ沿って減少しますが，$H_f$ が小さくなると直線の上側へ離れ，$H_f = 0$ では水平な接線 $\left.\dfrac{\mathrm{d}T_f}{\mathrm{d}H_f}\right|_{H_f=0} = 0$ をもって有限の正の温度 $T_f(0)$ に到達します。
+このグラフの特徴を確認します。$H_f = H_i$ では $T_f = T_i$ です。$\mu H_f \gg |J|\sqrt{z}$ の領域では無相互作用の直線 $T_f = T_i \dfrac{H_f}{H_i}$ にほぼ沿って減少しますが，$H_f$ が小さくなると直線の上側へ離れ，$H_f = 0$ では水平な接線 $\left.\dfrac{dT_f}{dH_f}\right|_{H_f=0} = 0$ をもって有限の正の温度 $T_f(0)$ に到達します。
 
 $$
 T_f(0) = T_i\frac{|J|\sqrt{z/2}}{\sqrt{(\mu H_i)^2 + J^2 z/2}} \approx T_i\frac{|J|\sqrt{z/2}}{\mu H_i}
