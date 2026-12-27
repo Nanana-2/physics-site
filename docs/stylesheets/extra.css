@@ -528,7 +528,17 @@ body, input {
 /* 表紙：Creators API が返す公式の画像（scripts/refresh_book_images.py） */
 .md-typeset .book-cover { margin-top: .2rem; }
 .md-typeset .book-cover img { display: block; width: 100%; height: auto; box-shadow: 0 .15rem .5rem rgba(0, 0, 0, .18); }
-@media screen and (max-width: 30em) { .md-typeset .book-card { grid-template-columns: 4rem 1fr; gap: .8rem; } }
+/* スマホ：表紙の横には題名と著者だけを置き，紹介文とボタンは表紙の下で幅いっぱいに広げる */
+@media screen and (max-width: 30em) {
+  .md-typeset .book-card { grid-template-columns: 4.6rem 1fr; column-gap: .9rem; row-gap: 0; }
+  .md-typeset .book-card .book-info { display: contents; }
+  .md-typeset .book-card .book-cover { grid-column: 1; grid-row: 1 / span 2; }
+  .md-typeset .book-card .book-info > h3 { grid-column: 2; grid-row: 1; align-self: end; }
+  .md-typeset .book-card .book-info > .book-meta { grid-column: 2; grid-row: 2; align-self: start; }
+  .md-typeset .book-card .book-info > :not(h3, .book-meta) { grid-column: 1 / -1; }
+  .md-typeset .book-card .book-info > .book-meta + * { margin-top: 1rem; }
+  .md-typeset .book-card .book-info > a.book-btn { justify-self: start; }
+}
 .md-typeset .book-info h3 { margin: 0 0 .15rem; font-size: var(--fs-90); font-weight: 500; }
 .md-typeset .book-info .book-meta { margin: 0 0 .6rem; font-size: var(--fs-66); color: var(--md-default-fg-color--light); }
 .md-typeset .book-info p { margin: 0 0 .5rem; font-size: var(--fs-76); text-align: justify; text-justify: inter-character; }
