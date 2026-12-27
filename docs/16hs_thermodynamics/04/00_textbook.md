@@ -40,7 +40,7 @@ $$
 e = \frac{W}{Q_{\mathrm{in}}} = \frac{Q_{\mathrm{in}} - Q_{\mathrm{out}}}{Q_{\mathrm{in}}} = 1 - \frac{Q_{\mathrm{out}}}{Q_{\mathrm{in}}}
 $$
 
-作業物質を最初の体積へ戻すには，膨張時より低い圧力で圧縮しながら外部へ熱 $Q_{\mathrm{out}} > 0$ を捨てなければなりません。そのため熱効率 $e$ は必ず $1$ より小さくなります。
+作業物質を最初の体積へ戻すには，外部へ熱 $Q_{\mathrm{out}} > 0$ を捨てなければなりません。そのため熱効率 $e$ は必ず $1$ より小さくなります。
 
 <div class="tb-box" data-title="熱サイクルのエネルギー収支と熱効率" markdown>
 $$

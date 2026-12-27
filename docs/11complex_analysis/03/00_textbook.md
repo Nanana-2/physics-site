@@ -33,7 +33,13 @@ $$
 実数関数では無限回微分可能でもテイラー級数が元の関数と一致しない例がありますが，複素正則関数はそのような例外を許さず，中心 $z_0$ から最も近い特異点までの距離がそのまま**収束半径** $R$ を定めます。べき級数 $\sum_{n=0}^\infty a_n(z - z_0)^n$ の収束半径 $R$ は，係数の比やべき根から計算できます。
 
 $$
-\frac{1}{R} = \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right| = \limsup_{n \to \infty} |a_n|^{1/n}
+\frac{1}{R} = \limsup_{n \to \infty} |a_n|^{1/n}
+$$
+
+係数の比の極限があるときは，次の式も使うことができます。
+
+$$
+\frac{1}{R} = \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|
 $$
 
 <div class="textbook-problems" markdown>
