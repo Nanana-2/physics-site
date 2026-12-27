@@ -251,8 +251,8 @@
   {{ super() }}
   {% if page and page.is_homepage %}
     {#- トップページ：ヘッダーのすぐ下に，小さくサイト名と一行の説明 -#}
-    {#- 背景の帯（問題の図と問題文が横に流れる）。javascripts/home-motion.js が組み立てる。JS が動かないときは今までどおりの写真のヒーロー -#}
-    <div class="home-ring" aria-hidden="true" data-home-ring data-ring-base="{{ 'assets/images/ring/' | url }}"></div>
+    {#- 背景（サイトに載っている数式が横に流れる）。javascripts/home-motion.js が組み立てる。JS が動かないときは今までどおりの写真のヒーロー -#}
+    <div class="home-ring" aria-hidden="true" data-home-ring data-ring-base="{{ 'assets/images/eq/' | url }}"></div>
     <section class="home-hero" style="background-image: url('{{ hero_small }}');">
       <div class="home-hero__inner">
         <h1 class="home-hero__title home-hero__title--wordmark"><img src="{{ 'assets/wordmark.svg' | url }}" alt="{{ config.site_name }}" width="75" height="14"></h1>

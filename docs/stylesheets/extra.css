@@ -1926,28 +1926,27 @@ html { scroll-behavior: smooth; }
 /* ==========================================
    トップページの動き（javascripts/home-motion.js が body に .home-motion を付けたときだけ）
    ========================================== */
-/* 背景の帯と写真は画面に止めた層に置き，ページの中身はその上を流れる。帯は横に流れるだけで，操作には反応しない */
+/* 背景の数式は画面に止めた層に置き，ページの中身はその上を流れる。数式は横に流れるだけで，操作には反応しない */
 .home-ring { display: none; }
 .home-motion .home-ring {
   display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-  background-color: #121212; background-position: center; background-size: cover;
+  background: #0c0c0c;
 }
-.home-motion .home-ring::before { content: ""; position: absolute; inset: 0; background: #0d0d0d; }
-/* 帯の明るさは，上に重ねた暗い面で一様に落とす（タイルごとに filter を掛けない） */
-.home-motion .home-ring::after { content: ""; position: absolute; inset: 0; background: rgba(12, 12, 12, .88); }
 .home-ring__stage { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; }
 .home-ring.is-ready .home-ring__stage { opacity: 1; }
-.home-ring__row { position: absolute; left: 0; display: flex; width: max-content; animation: home-ring-slide 400s linear infinite; will-change: transform; }
+/* 数式は，分野の図を引き立たせるため，見えるか見えないかくらいの明るさにする */
+.home-ring__row { position: absolute; left: 0; opacity: .08; animation: home-ring-slide 400s linear infinite; will-change: transform; }
 @keyframes home-ring-slide { from { transform: translateX(0); } to { transform: translateX(var(--hr-shift)); } }
 @media (prefers-reduced-motion: reduce) { .home-ring__row { animation: none; } }
-.home-ring__tile { flex: none; border-radius: 3px; background: #fff center / cover no-repeat; }
+.home-ring__eq { position: absolute; max-width: none; }
 .home-motion { background: #121212; }
 .home-motion :is(.md-container, .md-main, .md-content) { background: transparent; }
 /* md-main に z-index を付けると，スマホのメニュー（md-main の中）が暗い幕（md-overlay）の下に潜って押せなくなるので付けない */
 .home-motion .md-main { position: relative; }
 .home-motion .md-footer { position: relative; z-index: 1; }
 .home-motion .home-hero { position: relative; z-index: 1; background: none !important; }
-.home-motion .home-hero::before { display: none; }
+/* 題名と説明文の後ろだけ，数式をさらに暗くする */
+.home-motion .home-hero::before { content: ""; display: block; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse min(32rem, 75%) 62% at 50% 55%, rgba(12, 12, 12, .8) 45%, rgba(12, 12, 12, 0)); }
 .home-motion .home-hero__inner { text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
 /* 検索窓は帯の上にじかに載るので，背景をぼかして透かすガラスの板にする */
 .home-motion .home-search .site-search__input {
@@ -2560,15 +2559,11 @@ html { scroll-behavior: smooth; }
 @media screen and (max-width: 44.9375em) { .md-typeset .book-pick > p.tb-prereq__label { padding-left: .6rem; padding-right: .6rem; letter-spacing: 0; white-space: nowrap; } }
 
 /* ==========================================
-   トップの「分野から選ぶ」「院試に挑戦」：ヒーローの背景（流れる図の帯）をそのまま続けた暗い面に載せる。
-   帯は上から少しずつ暗くし，図の枠と院試の箱は帯が透けない暗い灰色にする。どちらのモードでも暗い面
+   トップの「分野から選ぶ」「院試に挑戦」：ヒーローの背景（流れる数式）をそのまま続けた暗い面に載せる。
+   図の枠と院試の箱は数式が透けない暗い灰色にする。どちらのモードでも暗い面
    （home-motion.js が data-md-color-scheme="slate" を付ける）。図の注目する線は黄色（tools/figures/home_highlight.py）
    ========================================== */
 .home-fieldsdark { position: relative; z-index: 1; isolation: isolate; padding: 1rem 0 4.5rem; }
-.home-fieldsdark::before {
-  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw);
-  background: linear-gradient(rgba(12, 12, 12, 0), rgba(12, 12, 12, .6) 14rem);
-}
 .home-fieldsdark .md-typeset { color: #fff; }
 .md-typeset .home-fieldsdark h2.home-head { color: #fff; }
 .home-motion .home-fieldsdark + .home-sheet { margin-top: 0; padding-top: 1rem; }
