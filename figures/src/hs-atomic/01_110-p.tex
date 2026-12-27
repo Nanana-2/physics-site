@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Infinite potential walls at x = 0 and x = L (L = 3.2)
+  \fill[black!15] (-0.35, 0) rectangle (0, 2.0);
+  \fill[black!15] (3.2, 0) rectangle (3.55, 2.0);
+  \draw[line width=1.3pt] (0, 2.0) -- (0, 0) -- (3.2, 0) -- (3.2, 2.0);
+
+  \draw[->, line width=0.6pt] (-0.6, 0) -- (3.95, 0) node[right, font=\small] {$x$};
+  \node[below, font=\small] at (0, -0.06) {$0$};
+  \node[below, font=\small] at (3.2, -0.06) {$L$};
+
+  % Electron bouncing inside
+  \fill[black!75] (1.35, 0.75) circle (0.10);
+  \node[above, font=\small] at (1.35, 0.88) {$e^-\ (m)$};
+  \draw[->, line width=0.9pt, red!75!black] (1.48, 0.75) -- (2.25, 0.75) node[right, font=\small] {$p_n$};
+\end{tikzpicture}
+\end{document}

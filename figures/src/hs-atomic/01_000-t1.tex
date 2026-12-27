@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Thomson apparatus (crossed E and B + screen)
+  \begin{scope}[shift={(0,0)}]
+    \draw[line width=1.4pt] (0.5, 1.35) -- (2.3, 1.35);
+    \draw[line width=1.4pt] (0.5, 0.25) -- (2.3, 0.25);
+    \node[above, font=\scriptsize] at (1.4, 1.35) {$+$};
+    \node[below, font=\scriptsize] at (1.4, 0.25) {$-$};
+    \foreach \x in {0.9, 1.4, 1.9} {
+      \draw[line width=0.5pt, blue!70!black] (\x, 0.80) circle (0.09);
+      \draw[line width=0.5pt, blue!70!black] (\x-0.06, 0.74) -- (\x+0.06, 0.86);
+      \draw[line width=0.5pt, blue!70!black] (\x-0.06, 0.86) -- (\x+0.06, 0.74);
+    }
+    % Straight beam and deflected beam
+    \draw[->, line width=0.95pt] (-0.1, 0.80) -- (3.3, 0.80);
+    \draw[->, line width=0.85pt, dashed, red!75!black] (0.5, 0.80) .. controls (1.5, 0.82) .. (2.3, 1.05) -- (3.3, 1.45);
+    \draw[line width=1.3pt] (3.3, 0.1) -- (3.3, 1.65);
+    \node[below, font=\scriptsize] at (1.4, -0.08) {$E,\ B$};
+  \end{scope}
+
+  % Right: Millikan oil drop between plates
+  \begin{scope}[shift={(4.8, 0)}]
+    \draw[line width=1.4pt] (0.0, 1.45) -- (2.4, 1.45);
+    \draw[line width=1.4pt] (0.0, 0.15) -- (2.4, 0.15);
+    \node[right, font=\scriptsize] at (2.45, 1.45) {$+$};
+    \node[right, font=\scriptsize] at (2.45, 0.15) {$-$};
+    \fill[black!75] (1.2, 0.80) circle (0.10);
+    \draw[->, line width=0.85pt, red!75!black] (1.2, 0.92) -- (1.2, 1.32) node[right, font=\scriptsize] {$qE$};
+    \draw[->, line width=0.85pt] (1.2, 0.68) -- (1.2, 0.28) node[right, font=\scriptsize] {$mg$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

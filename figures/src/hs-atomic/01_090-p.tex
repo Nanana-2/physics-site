@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Top panel: X-ray tube voltage V_X and crystal Bragg reflection
+  \begin{scope}[shift={(0, 1.45)}]
+    \draw[dashed, line width=0.55pt] (0.0, 0) -- (3.4, 0);
+    \draw[dashed, line width=0.55pt] (0.0, -0.65) -- (3.4, -0.65);
+    \draw[<->, line width=0.55pt] (3.25, 0) -- (3.25, -0.65) node[midway, right, font=\small] {$d$};
+    \draw[->, decorate, decoration={snake, amplitude=1.6pt, segment length=5pt}, line width=0.9pt, blue!70!black] (0.3, 0.90) -- (1.7, 0.0);
+    \draw[->, decorate, decoration={snake, amplitude=1.6pt, segment length=5pt}, line width=0.9pt, blue!70!black] (1.7, 0.0) -- (3.1, 0.90);
+    \draw[line width=0.55pt] (0.95, 0) arc (180:147:0.75);
+    \node[font=\small] at (0.72, 0.22) {$\theta$};
+    \node[left, font=\small, blue!70!black] at (0.25, 0.90) {$\lambda_{\mathrm{X}}\ (V_{\mathrm{X}})$};
+  \end{scope}
+
+  % Bottom panel: Electron beam V_e and same crystal Bragg reflection
+  \begin{scope}[shift={(0, -0.65)}]
+    \draw[dashed, line width=0.55pt] (0.0, 0) -- (3.4, 0);
+    \draw[dashed, line width=0.55pt] (0.0, -0.65) -- (3.4, -0.65);
+    \draw[<->, line width=0.55pt] (3.25, 0) -- (3.25, -0.65) node[midway, right, font=\small] {$d$};
+    \draw[->, line width=1.0pt, red!75!black] (0.3, 0.90) -- (1.7, 0.0);
+    \draw[->, line width=1.0pt, red!75!black] (1.7, 0.0) -- (3.1, 0.90);
+    \draw[line width=0.55pt] (0.95, 0) arc (180:147:0.75);
+    \node[font=\small] at (0.72, 0.22) {$\theta$};
+    \node[left, font=\small, red!75!black] at (0.25, 0.90) {$\lambda_{\mathrm{e}}\ (V_{\mathrm{e}})$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

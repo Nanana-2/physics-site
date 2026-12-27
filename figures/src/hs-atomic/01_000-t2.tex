@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Photoelectric effect
+  \begin{scope}[shift={(0,0)}]
+    \fill[black!15] (0, -0.45) rectangle (2.6, 0.0);
+    \draw[line width=1.0pt] (0, 0) -- (2.6, 0);
+    \draw[->, decorate, decoration={snake, amplitude=1.8pt, segment length=5pt}, line width=0.85pt, blue!70!black] (0.3, 1.35) -- (1.25, 0.05);
+    \node[above left, font=\small, blue!70!black] at (0.85, 0.75) {$h\nu$};
+    \fill[black!75] (1.30, 0.0) circle (0.07);
+    \draw[->, line width=0.95pt, red!75!black] (1.35, 0.05) -- (2.25, 1.15) node[above right, font=\small] {$e^-\ (K_{\max})$};
+  \end{scope}
+
+  % Right: Compton scattering
+  \begin{scope}[shift={(4.6, 0.45)}]
+    \draw[->, decorate, decoration={snake, amplitude=1.8pt, segment length=5pt}, line width=0.85pt, blue!70!black] (-0.9, 0) -- (-0.12, 0);
+    \node[above, font=\small, blue!70!black] at (-0.5, 0.12) {$\lambda$};
+    \draw[dashed, line width=0.5pt] (0, 0) -- (1.7, 0);
+    \fill[black!75] (0, 0) circle (0.09);
+    \draw[->, decorate, decoration={snake, amplitude=1.8pt, segment length=6.5pt}, line width=0.85pt, blue!70!black] (0.10, 0.07) -- (1.35, 0.90) node[right, font=\small] {$\lambda'$};
+    \draw[->, line width=0.9pt, red!75!black] (0.08, -0.08) -- (1.05, -0.80) node[right, font=\small] {$e^-$};
+    \draw[line width=0.55pt] (0.55, 0) arc (0:34:0.55);
+    \node[font=\scriptsize] at (0.72, 0.18) {$\theta$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
