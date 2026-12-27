@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Horizontal mirror M along y=0, x in [0.5, 3.3], screen at x = 3.8
+  \fill[gray!25] (0.5,-0.16) rectangle (3.45,0);
+  \draw[line width=1.0pt] (0.5,0) -- (3.45,0);
+  \draw[line width=0.8pt] (0.5,-0.16) rectangle (3.45,0);
+  \node[below, font=\scriptsize] at (1.95,-0.18) {$\mathrm{M}$};
+
+  % Screen at x = 3.8
+  \fill[gray!25] (3.8,-0.20) rectangle (3.96,1.95);
+  \draw[line width=0.9pt] (3.8,-0.20) rectangle (3.96,1.95);
+
+  % Real source S at (0, 0.70), virtual source S' at (0, -0.70)
+  \fill (0,0.70) circle (1.8pt) node[left, font=\scriptsize] {$\mathrm{S}$};
+  \fill (0,-0.70) circle (1.6pt) node[left, font=\scriptsize] {$\mathrm{S}'$};
+  \draw[dashed, line width=0.45pt] (0,-0.70) -- (0,0.70);
+  \draw[dashed, line width=0.45pt] (-0.2,0) -- (3.8,0);
+
+  % Screen point P at (3.8, 1.45)
+  \fill (3.8,1.45) circle (1.7pt) node[right, font=\scriptsize] {$\mathrm{P}(y)$};
+
+  % Direct ray S -> P
+  \draw[->, line width=0.9pt] (0,0.70) -- (3.8,1.45);
+  % Reflected ray S -> bounce at (x_b, 0) where x_b = 3.8 * (0.70 / (0.70 + 1.45)) = 1.237
+  \draw[->, line width=0.9pt] (0,0.70) -- (1.24,0) -- (3.8,1.45);
+  \draw[dashed, line width=0.65pt] (0,-0.70) -- (1.24,0);
+
+  % Dimensions h, y, L
+  \draw[<->, line width=0.45pt] (-0.55,0) -- (-0.55,0.70) node[midway, left, font=\scriptsize] {$h$};
+  \draw[<->, line width=0.45pt] (-0.55,-0.70) -- (-0.55,0) node[midway, left, font=\scriptsize] {$h$};
+  \draw[<->, line width=0.45pt] (3.55,0) -- (3.55,1.45) node[midway, left, font=\scriptsize] {$y$};
+  \draw[<->, line width=0.45pt] (0,-0.95) -- (3.8,-0.95) node[midway, below, font=\scriptsize] {$L$};
+\end{tikzpicture}
+\end{document}

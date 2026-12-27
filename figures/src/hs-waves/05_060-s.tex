@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Newton rings reflected intensity I(x)/Imax = sin^2(pi * (x/r1)^2) for x in [-sqrt(3)*r1, sqrt(3)*r1]
+  % Scale x_plot = 1.25 * (x/r1): r1 -> 1.25, sqrt(2)*r1 -> 1.768, sqrt(3)*r1 -> 2.165
+  \def\sx{1.55}
+  \def\sy{1.85}
+  \draw[->, line width=0.45pt] (-2.30*\sx,0) -- (2.30*\sx,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.45pt] (0,-0.25) -- (0,1.25*\sy) node[above, font=\footnotesize] {$\dfrac{I(x)}{I_{\max}}$};
+
+  \draw[line width=1.1pt] plot[domain=-1.732:1.732, samples=300]
+    ({\x*\sx}, {\sy*sin(deg(3.14159*\x*\x))^2});
+
+  \fill (0,0) circle (1.6pt);
+  \node[below left, font=\scriptsize] at (0,-0.02) {$O$};
+  \node[left, font=\scriptsize] at (0,\sy) {$1$};
+  \draw[dotted, line width=0.4pt] (-0.25,\sy) -- (0.25,\sy);
+
+  \foreach \r/\lbl in {1.0/r_1, 1.414/r_2, 1.732/r_3} {
+    \fill (\r*\sx,0) circle (1.4pt);
+    \fill (-\r*\sx,0) circle (1.4pt);
+    \node[below, font=\scriptsize] at (\r*\sx,-0.05) {$\lbl$};
+    \node[below, font=\scriptsize] at (-\r*\sx,-0.05) {$-\lbl$};
+  }
+\end{tikzpicture}
+\end{document}

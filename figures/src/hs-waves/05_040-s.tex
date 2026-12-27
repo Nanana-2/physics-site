@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Plot I(d)/Imax = cos^2(pi * d / 2) for d in [0, 3.0] (in units of 10^-7 m)
+  \def\sx{1.25} % d=3.0 -> 3.75 cm
+  \def\sy{1.95} % I/Imax=1 -> 1.95 cm
+  \draw[->, line width=0.45pt] (-0.25,0) -- (3.35*\sx,0) node[right, font=\footnotesize] {$d\,[10^{-7}\,\mathrm{m}]$};
+  \draw[->, line width=0.45pt] (0,-0.25) -- (0,1.25*\sy) node[above, font=\footnotesize] {$\dfrac{I(d)}{I_{\max}}$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  \draw[line width=1.15pt] plot[domain=0:3.0, samples=100]
+    ({\x*\sx}, {\sy*cos(deg(3.14159*\x/2.0))^2});
+
+  \draw[dotted, line width=0.45pt] (0,\sy) -- (2.0*\sx,\sy) -- (2.0*\sx,0);
+  \fill (0,\sy) circle (1.6pt);
+  \fill (1.0*\sx,0) circle (1.6pt);
+  \fill (2.0*\sx,\sy) circle (1.6pt);
+  \fill (3.0*\sx,0) circle (1.6pt);
+
+  \node[left, font=\scriptsize] at (0,\sy) {$1$};
+  \node[below, font=\scriptsize] at (1.0*\sx,-0.04) {$1.0$};
+  \node[below, font=\scriptsize] at (2.0*\sx,-0.04) {$2.0$};
+  \node[below, font=\scriptsize] at (3.0*\sx,-0.04) {$3.0$};
+\end{tikzpicture}
+\end{document}

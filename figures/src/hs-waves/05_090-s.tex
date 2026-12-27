@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Grating vertical at x=0, normal horizontal along y=0
+  \draw[line width=1.3pt] (0,-1.6) -- (0,1.6);
+  \draw[dashed, line width=0.5pt] (-2.0,0) -- (2.7,0);
+  \draw[dashed, line width=0.45pt] (0,-2.35) arc[start angle=-90, end angle=90, radius=2.35];
+
+  % Incident ray from below-left at i = 30 deg: start (-2.1, -2.1*tan30) = (-2.1, -1.21) -> (0,0)
+  \draw[->, line width=1.0pt] (-2.1,-1.21) -- (0,0);
+  \draw[line width=0.45pt] (-0.75,0) arc[start angle=180, end angle=210, radius=0.75];
+  \node[font=\scriptsize] at (-1.22,-0.22) {$i=30^\circ$};
+
+  % Outgoing rays of radius 2.35:
+  % m=+1: sin theta = 0.75 (48.59 deg) -> (2.35*cos48.59, 2.35*sin48.59) = (1.554, 1.762)
+  % m=0:  sin theta = 0.50 (30.00 deg) -> (2.035, 1.175)
+  % m=-1: sin theta = 0.25 (14.48 deg) -> (2.275, 0.5875)
+  % m=-2: sin theta = 0.00 (0.00 deg)  -> (2.35, 0)
+  \draw[->, line width=0.95pt] (0,0) -- (1.55,1.76) node[above right, font=\scriptsize] {$m=+1\ (\sin\theta=0.75)$};
+  \draw[->, line width=0.95pt] (0,0) -- (2.04,1.18) node[right, font=\scriptsize] {$m=0\ (\sin\theta=0.50)$};
+  \draw[->, line width=0.95pt] (0,0) -- (2.28,0.59) node[right, font=\scriptsize] {$m=-1\ (\sin\theta=0.25)$};
+  \draw[->, line width=0.95pt] (0,0) -- (2.35,0.00) node[below right, font=\scriptsize] {$m=-2\ (\sin\theta=0)$};
+\end{tikzpicture}
+\end{document}

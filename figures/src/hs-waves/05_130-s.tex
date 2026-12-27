@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % N=4 interference intensity I(delta)/I0 = sin^2(2*delta)/sin^2(delta/2) on [0, 2pi]
+  % Scale delta = u * pi (u in [0, 2]), x = u * 2.1 cm -> 2pi is 4.2 cm
+  % y_scale: max = 16 -> 2.40 cm (0.15 cm per unit)
+  \def\sx{2.1}
+  \def\sy{0.15}
+  \draw[->, line width=0.45pt] (-0.25,0) -- (2.25*\sx,0) node[right, font=\footnotesize] {$\delta$};
+  \draw[->, line width=0.45pt] (0,-0.25) -- (0,18.2*\sy) node[above, font=\footnotesize] {$\dfrac{I(\delta)}{I_0}$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Left shoulder near 0, middle, right shoulder near 2pi
+  \draw[line width=1.15pt] plot[domain=0.02:1.98, samples=160]
+    ({\x*\sx}, {\sy*(sin(deg(2*3.14159*\x))/sin(deg(0.5*3.14159*\x)))^2});
+  \draw[line width=1.15pt] (0,16*\sy) -- (0.02*\sx,15.96*\sy);
+  \draw[line width=1.15pt] (1.98*\sx,15.96*\sy) -- (2.0*\sx,16*\sy);
+
+  \draw[dotted, line width=0.45pt] (0,16*\sy) -- (2.0*\sx,16*\sy) -- (2.0*\sx,0);
+  \fill (0,16*\sy) circle (1.6pt);
+  \fill (2.0*\sx,16*\sy) circle (1.6pt);
+  \node[left, font=\scriptsize] at (0,16*\sy) {$16$};
+
+  \foreach \u/\lbl in {0.5/\pi/2, 1.0/\pi, 1.5/3\pi/2, 2.0/2\pi} {
+    \fill (\u*\sx,0) circle (1.4pt);
+  }
+  \node[below, font=\scriptsize] at (0.5*\sx,-0.04) {$\dfrac{\pi}{2}$};
+  \node[below, font=\scriptsize] at (1.0*\sx,-0.04) {$\pi$};
+  \node[below, font=\scriptsize] at (1.5*\sx,-0.04) {$\dfrac{3\pi}{2}$};
+  \node[below, font=\scriptsize] at (2.0*\sx,-0.04) {$2\pi$};
+\end{tikzpicture}
+\end{document}
