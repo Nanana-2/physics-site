@@ -3,26 +3,42 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.9pt]
-  % y-t graph at x = 2.0 m: y(2.0, t) = +0.10 sin(2*pi*t / 2.0), T = 2.0 s
-  % Scale: 1.0 s -> 1.0 cm (0 to 4.0 s -> 4.0 cm)
-  \draw[->, line width=0.4pt] (-0.2,0) -- (4.6,0) node[right, font=\footnotesize] {$t\,[\mathrm{s}]$};
-  \draw[->, line width=0.4pt] (0,-1.25) -- (0,1.35) node[above, font=\footnotesize] {$y\,[\mathrm{m}]$};
+  % y-t graph at x = 2.0 m: y(2.0, t) = +0.10 sin(pi*t), T = 2.0 s
+  \def\sx{1.25}
+  \def\sy{0.95}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (4.4*\sx,0) node[right, font=\footnotesize] {$t\,[\mathrm{s}]$};
+  \draw[->, line width=0.4pt] (0,-1.35) -- (0,1.4) node[above, font=\footnotesize] {$y\,[\mathrm{m}]$};
   \node[below left, font=\footnotesize] at (0,0) {$O$};
 
-  % Sine wave in t: period = 2.0 cm, amplitude = 0.9 cm
-  \draw[line width=1.0pt] plot[domain=0:4.0, samples=90] (\x, {0.9*sin(deg(2*pi*\x/2.0))});
+  % Sine wave in t: period = 2.0 s, amplitude = 0.10 m
+  \draw[line width=1.1pt] plot[domain=0:4.0, samples=100] (\x*\sx, {\sy*sin(deg(pi*\x))});
 
-  % Guides
-  \draw[dashed, line width=0.35pt] (0,0.9) -- (0.5,0.9);
-  \draw[dashed, line width=0.35pt] (0,-0.9) -- (1.5,-0.9);
-  \draw[dashed, line width=0.35pt] (1.5,0) -- (1.5,-0.9);
-  \node[left, font=\scriptsize] at (0,0.9) {$0.10$};
-  \node[left, font=\scriptsize] at (0,-0.9) {$-0.10$};
+  % Horizontal guides for +/- 0.10
+  \draw[dashed, line width=0.35pt] (0,\sy) -- (2.5*\sx,\sy);
+  \draw[dashed, line width=0.35pt] (0,-\sy) -- (3.5*\sx,-\sy);
+  \node[left, font=\scriptsize] at (0,\sy) {$0.10$};
+  \node[left, font=\scriptsize] at (0,-\sy) {$-0.10$};
 
-  % Highlight t = 1.5 s
-  \fill (1.5,-0.9) circle (1.8pt);
-  \node[above, font=\scriptsize] at (1.5,0.03) {$1.5$};
-  \node[below left=-2pt, font=\scriptsize] at (2.0,0) {$2.0$};
-  \node[below left=-2pt, font=\scriptsize] at (4.0,0) {$4.0$};
+  % Vertical guides at peaks/troughs with labels outside extrema
+  \foreach \tp in {0.5, 2.5} {
+    \draw[dashed, line width=0.35pt] (\tp*\sx,0) -- (\tp*\sx,\sy);
+    \fill (\tp*\sx,\sy) circle (1.5pt);
+    \node[above, font=\scriptsize] at (\tp*\sx,\sy+0.03) {$\tp$};
+  }
+  \foreach \tn in {1.5, 3.5} {
+    \draw[dashed, line width=0.35pt] (\tn*\sx,0) -- (\tn*\sx,-\sy);
+    \fill (\tn*\sx,-\sy) circle (1.5pt);
+    \node[below, font=\scriptsize] at (\tn*\sx,-\sy-0.03) {$\tn$};
+  }
+
+  % Zero crossings placed on open side of curve
+  \foreach \tz in {1.0, 3.0} {
+    \fill (\tz*\sx,0) circle (1.4pt);
+    \node[above right=-1pt, font=\scriptsize] at (\tz*\sx,0.02) {$\tz$};
+  }
+  \foreach \tz in {2.0, 4.0} {
+    \fill (\tz*\sx,0) circle (1.4pt);
+    \node[below right=-1pt, font=\scriptsize] at (\tz*\sx,-0.02) {$\tz$};
+  }
 \end{tikzpicture}
 \end{document}
