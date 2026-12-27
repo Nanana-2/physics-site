@@ -2680,3 +2680,58 @@ html { scroll-behavior: smooth; }
   .md-tabs__list { padding-left: .5rem; }
   .site-burger { border-radius: 50%; }
 }
+
+/* 案B：題名・タブ・ボタンを別々の丸い形にして並べる（awarefy.com のヘッダーを参考にした）。
+   ヘッダー自体は透明にし，丸い形の1つずつにガラスの地を付ける */
+.md-header, [data-md-color-scheme="slate"] .md-header, .home-motion .md-header, [data-md-color-scheme="slate"].home-motion .md-header {
+  background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; border-radius: 0;
+}
+.md-header { --pill-bg: rgba(26, 26, 26, .86); --pill-h: 2.3rem; }
+[data-md-color-scheme="slate"] .md-header { --pill-bg: rgba(48, 48, 48, .82); }
+.home-motion .md-header, [data-md-color-scheme="slate"].home-motion .md-header { --pill-bg: rgba(58, 58, 58, .62); }
+.md-header .pill, .md-header__title, .md-header__option, .md-header__button.site-search__mobile, .md-header .site-burger, .md-tabs__item {
+  background-color: var(--pill-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+}
+.md-header__title, .md-header__option, .md-header__button.site-search__mobile, .md-header .site-burger { border-radius: 999px; box-shadow: 0 .3rem .9rem rgba(0, 0, 0, .14); }
+.md-header__option > label.md-header__button { background: none; }
+@media screen and (min-width: 76.25em) {
+  .md-header { width: calc(100% - 1.6rem); max-width: 61rem; height: 3.5rem; padding: 0; gap: .45rem; justify-content: center; }
+  .md-header__title { height: var(--pill-h); padding: 0 1rem; margin: 0 !important; }
+  .md-header__title .md-header__ellipsis { width: 6.6rem; height: var(--pill-h); }
+  .md-header__topic:first-child .md-ellipsis { transform: none; margin: .525rem 0; }
+  .md-tabs { flex: 0 1 auto; width: auto; display: flex; }
+  .md-tabs__list { width: auto; }
+  .md-tabs__item { flex: none; height: var(--pill-h); padding-left: .42rem; padding-right: .42rem; }
+  .md-tabs__item::after { bottom: .3rem; left: .42rem; right: .42rem; }
+  /* 分野のタブの帯と，参考文献一覧などの帯を分ける。「問題を探す」は虫眼鏡と同じ行き先なので帯からは外す */
+  .md-tabs__item:first-child { padding-left: .9rem; border-radius: 999px 0 0 999px; }
+  .md-tabs__item:first-child::after { left: .9rem; }
+  .md-tabs__item:has(+ .md-tabs__item--tool) { padding-right: .9rem; border-radius: 0 999px 999px 0; }
+  .md-tabs__item:has(+ .md-tabs__item--tool)::after { right: .9rem; }
+  .md-tabs__item--tool:not(.md-tabs__item--tool ~ .md-tabs__item--tool) { padding-left: .9rem; border-radius: 999px 0 0 999px; margin-left: .45rem !important; }
+  .md-tabs__item--tool:not(.md-tabs__item--tool ~ .md-tabs__item--tool)::after { left: .9rem; }
+  .md-tabs__item:last-child { padding-right: .9rem; border-radius: 0 999px 999px 0; }
+  .md-tabs__item:last-child::after { right: .9rem; }
+  .md-tabs__item--tool:has(> a[href$="tags/"]) { display: none; }
+  .md-header__option, .md-header__button.site-search__mobile { flex: none; width: var(--pill-h); height: var(--pill-h); margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .md-header__option > label.md-header__button { margin: 0; padding: 0; }
+}
+@media screen and (max-width: 76.234375em) {
+  .md-header__inner, .md-tabs { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+  .md-header__inner { gap: .35rem; padding: 0 .1rem; }
+  .md-header .site-burger { flex: none; width: 2.3rem; height: 2.3rem; margin: 0 !important; }
+  .md-header__title { height: 2.3rem; margin: 0 !important; padding: 0 1rem; flex: 1; min-width: 0; }
+  .md-header__title .md-header__ellipsis { height: 2.3rem; }
+  .md-header__topic { line-height: 2.3rem; }
+  .md-header__option, .md-header__button.site-search__mobile { width: 2.3rem; height: 2.3rem; margin: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .md-header__option > label.md-header__button { margin: 0; padding: 0; }
+  .md-tabs { margin-top: .3rem; overflow: visible; }
+  .md-tabs__list { padding-left: 0; }
+  .md-tabs__item { height: 2rem; }
+  .md-tabs__item:first-child { padding-left: .9rem; border-radius: 999px 0 0 999px; }
+  .md-tabs__item:last-child { padding-right: .9rem; border-radius: 0 999px 999px 0; }
+  .md-tabs__item:first-child::after { left: .9rem; }
+  .md-tabs__link { margin-top: .5rem; }
+  .md-tabs__item::after { bottom: .25rem; }
+}
