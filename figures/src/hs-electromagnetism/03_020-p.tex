@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Battery V on left
+  \draw (0, 0.1) -- (0, 1.05);
+  \draw (0, 1.35) -- (0, 2.3);
+  \draw[line width=1.4pt] (-0.20, 1.05) -- (0.20, 1.05);
+  \draw (-0.40, 1.35) -- (0.40, 1.35);
+  \node[left, font=\small] at (-0.42, 1.2) {$V$};
+
+  % Top wire with R_A
+  \draw (0, 2.3) -- (0.75, 2.3) -- (0.83, 2.45) -- (0.99, 2.15) -- (1.15, 2.45) -- (1.31, 2.15) -- (1.47, 2.45) -- (1.55, 2.3) -- (2.3, 2.3);
+  \node[above, font=\small] at (1.15, 2.48) {$R_{\mathrm{A}}$};
+
+  % Parallel block R_B1 (top) and R_B2 (bottom)
+  \draw (2.3, 2.3) -- (2.7, 2.3);
+  \draw (2.7, 2.8) -- (2.7, 1.8);
+  % Top R_B1
+  \draw (2.7, 2.8) -- (3.05, 2.8) -- (3.13, 2.95) -- (3.29, 2.65) -- (3.45, 2.95) -- (3.61, 2.65) -- (3.77, 2.95) -- (3.85, 2.8) -- (4.2, 2.8);
+  \node[above, font=\small] at (3.45, 2.98) {$R_{\mathrm{B}1}$};
+  % Bottom R_B2
+  \draw (2.7, 1.8) -- (3.05, 1.8) -- (3.13, 1.95) -- (3.29, 1.65) -- (3.45, 1.95) -- (3.61, 1.65) -- (3.77, 1.95) -- (3.85, 1.8) -- (4.2, 1.8);
+  \node[below, font=\small] at (3.45, 1.62) {$R_{\mathrm{B}2}$};
+
+  \draw (4.2, 2.8) -- (4.2, 1.8);
+  \draw (4.2, 2.3) -- (4.7, 2.3) -- (4.7, 0.1) -- (0, 0.1);
+\end{tikzpicture}
+\end{document}

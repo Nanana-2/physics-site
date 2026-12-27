@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left battery E1
+  \draw (0, 0) -- (0, 0.95);
+  \draw (0, 1.25) -- (0, 2.2);
+  \draw[line width=1.4pt] (-0.20, 0.95) -- (0.20, 0.95);
+  \draw (-0.38, 1.25) -- (0.38, 1.25);
+  \node[left, font=\small] at (-0.40, 1.1) {$E_1$};
+
+  % Top left R1
+  \draw (0, 2.2) -- (0.75, 2.2) -- (0.83, 2.34) -- (0.99, 2.06) -- (1.15, 2.34) -- (1.31, 2.06) -- (1.47, 2.34) -- (1.55, 2.2) -- (2.5, 2.2);
+  \node[above, font=\small] at (1.15, 2.38) {$R_1$};
+  \draw[->, line width=0.8pt] (1.80, 2.38) -- (2.25, 2.38) node[midway, above, font=\scriptsize] {$I_1$};
+
+  % Node A
+  \fill (2.5, 2.2) circle (1.8pt) node[above, font=\small] {$\mathrm{A}$};
+
+  % Center R3
+  \draw (2.5, 2.2) -- (2.5, 1.55) -- (2.64, 1.47) -- (2.36, 1.31) -- (2.64, 1.15) -- (2.36, 0.99) -- (2.64, 0.83) -- (2.5, 0.75) -- (2.5, 0);
+  \node[right, font=\small] at (2.66, 1.15) {$R_3$};
+  \draw[->, line width=0.8pt] (2.26, 1.90) -- (2.26, 1.45) node[midway, left, font=\scriptsize] {$I_3$};
+
+  % Top right R2
+  \draw (2.5, 2.2) -- (3.45, 2.2) -- (3.53, 2.34) -- (3.69, 2.06) -- (3.85, 2.34) -- (4.01, 2.06) -- (4.17, 2.34) -- (4.25, 2.2) -- (5.0, 2.2);
+  \node[above, font=\small] at (3.85, 2.38) {$R_2$};
+  \draw[->, line width=0.8pt] (3.20, 2.38) -- (2.75, 2.38) node[midway, above, font=\scriptsize] {$I_2$};
+
+  % Right battery E2
+  \draw (5.0, 0) -- (5.0, 0.95);
+  \draw (5.0, 1.25) -- (5.0, 2.2);
+  \draw[line width=1.4pt] (4.80, 0.95) -- (5.20, 0.95);
+  \draw (4.62, 1.25) -- (5.38, 1.25);
+  \node[right, font=\small] at (5.40, 1.1) {$E_2$};
+
+  % Bottom wire
+  \draw (0, 0) -- (5.0, 0);
+\end{tikzpicture}
+\end{document}

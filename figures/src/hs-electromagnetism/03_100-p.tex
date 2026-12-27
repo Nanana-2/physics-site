@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ladder nodes A0(0,1.6), A1(1.6,1.6), A2(3.2,1.6), A3(4.8,1.6)
+  % Bottom rail y=0
+  \draw (0.0, 0) -- (5.5, 0);
+  \draw (5.5, 1.6) -- (4.8, 1.6);
+
+  \foreach \k/\x in {0/0.0, 1/1.6, 2/3.2, 3/4.8} {
+    \fill (\x, 1.6) circle (1.6pt);
+    \fill (\x, 0.0) circle (1.6pt);
+    \node[above, font=\scriptsize] at (\x, 1.64) {$\mathrm{A}_{\k}$};
+    \node[below, font=\scriptsize] at (\x, -0.04) {$\mathrm{B}_{\k}$};
+  }
+
+  % Horizontal resistors R (3 stages shown)
+  \foreach \x in {0.0, 1.6, 3.2} {
+    \draw (\x, 1.6) -- (\x+0.35, 1.6) -- (\x+0.42, 1.72) -- (\x+0.56, 1.48) -- (\x+0.70, 1.72) -- (\x+0.84, 1.48) -- (\x+0.98, 1.72) -- (\x+1.12, 1.48) -- (\x+1.19, 1.6) -- (\x+1.6, 1.6);
+    \node[above, font=\scriptsize] at (\x+0.80, 1.74) {$R$};
+  }
+
+  % Vertical resistors 2R at A1, A2, A3
+  \foreach \x in {1.6, 3.2, 4.8} {
+    \draw (\x, 1.6) -- (\x, 1.22) -- (\x+0.12, 1.15) -- (\x-0.12, 1.01) -- (\x+0.12, 0.87) -- (\x-0.12, 0.73) -- (\x+0.12, 0.59) -- (\x-0.12, 0.45) -- (\x, 0.38) -- (\x, 0.0);
+    \node[right, font=\scriptsize] at (\x+0.12, 0.80) {$2R$};
+  }
+
+  % Continuation dots
+  \node[font=\small] at (5.9, 0.80) {$\dots$};
+\end{tikzpicture}
+\end{document}

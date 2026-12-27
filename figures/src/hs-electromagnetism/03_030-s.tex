@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes: r = 1.0 -> 4r = 4.0, peak at R=1.0 -> P_max = 1.80 (scale 7.2 * x / (x + 1)^2)
+  \draw[->, line width=0.75pt] (-0.2, 0) -- (4.5, 0) node[right, font=\small] {$R$};
+  \draw[->, line width=0.75pt] (0, -0.2) -- (0, 2.35) node[above, font=\small] {$P(R)$};
+  \node[below left, font=\scriptsize] at (0, 0) {$0$};
+
+  \draw[line width=1.1pt, domain=0:4.0, samples=80, smooth] plot (\x, {7.2*\x/((\x+1)*(\x+1))});
+
+  \draw[dashed, line width=0.5pt] (1.0, 0) -- (1.0, 1.80) -- (0, 1.80);
+  \fill (1.0, 1.80) circle (1.6pt);
+  \node[below, font=\scriptsize] at (1.0, -0.05) {$r$};
+  \node[below, font=\scriptsize] at (4.0, -0.05) {$4r$};
+  \node[left, font=\scriptsize] at (-0.05, 1.80) {$\dfrac{E^2}{4r}$};
+\end{tikzpicture}
+\end{document}

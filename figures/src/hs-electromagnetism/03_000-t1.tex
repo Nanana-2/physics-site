@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Wire cylinder
+  \draw[line width=0.85pt] (0, 0.35) -- (4.8, 0.35);
+  \draw[line width=0.85pt] (0, 1.45) -- (4.8, 1.45);
+  \draw[line width=0.85pt] (0, 0.90) ellipse (0.20 and 0.55);
+  \draw[line width=0.85pt] (4.8, 1.45) arc (90:-90:0.20 and 0.55);
+  \draw[dashed, line width=0.55pt] (4.8, 1.45) arc (90:270:0.20 and 0.55);
+
+  % Cross section at x = 2.4 with swept length v_bar * dt
+  \fill[black!12] (2.4, 0.90) ellipse (0.20 and 0.55);
+  \draw[line width=0.7pt] (2.4, 0.90) ellipse (0.20 and 0.55);
+  \draw[dashed, line width=0.6pt] (3.6, 0.90) ellipse (0.20 and 0.55);
+  \node[above, font=\scriptsize] at (2.4, 1.50) {$S$};
+  \draw[<->, line width=0.55pt] (2.4, 0.15) -- (3.6, 0.15) node[midway, below, font=\scriptsize] {$\overline{v}\,\Delta t$};
+
+  % Free electrons moving left
+  \foreach \x/\y in {1.1/0.65, 1.7/1.12, 2.9/0.75, 3.2/1.15, 4.1/0.92} {
+    \fill[black!20] (\x, \y) circle (0.11);
+    \draw[line width=0.65pt] (\x, \y) circle (0.11);
+    \node[font=\tiny] at (\x, \y) {$-$};
+    \draw[->, line width=0.6pt] (\x - 0.13, \y) -- (\x - 0.52, \y);
+  }
+  \node[font=\scriptsize] at (1.3, 1.78) {$\boldsymbol{E},\, I$};
+  \draw[->, line width=1.1pt] (0.5, 1.78) -- (1.0, 1.78);
+\end{tikzpicture}
+\end{document}
