@@ -34,13 +34,13 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 (ii) この方程式にフーリエ変換
 
 $$
-\phi_0(x) = \int_{-\infty}^{\infty}\frac{\mathrm{d}k}{2\pi} e^{-ikx}\phi_0(k), \qquad \text{(1)}
+\phi_0(x) = \int_{-\infty}^{\infty}\frac{dk}{2\pi} e^{-ikx}\phi_0(k), \qquad \text{(1)}
 $$
 
 を施し，$k$ 空間でのシュレディンガー方程式が次のように書けることを示せ。
 
 $$
-\frac{\hbar^2 k^2}{2m}\phi_0(k) - \frac{\hbar^2}{m\lambda_0}\int_{-\infty}^{\infty}\frac{\mathrm{d}k'}{2\pi}\phi_0(k') = E_0\phi_0(k). \qquad \text{(2)}
+\frac{\hbar^2 k^2}{2m}\phi_0(k) - \frac{\hbar^2}{m\lambda_0}\int_{-\infty}^{\infty}\frac{dk'}{2\pi}\phi_0(k') = E_0\phi_0(k). \qquad \text{(2)}
 $$
 
 (iii) $E_0$ を $-\dfrac{\hbar^2\kappa^2}{2m}$ と書くと，$\phi_0(k)$ は
@@ -52,7 +52,7 @@ $$
 と書ける。ここで，定数 $C_0$ は
 
 $$
-C_0 = \frac{2}{\lambda_0}\int_{-\infty}^{\infty}\frac{\mathrm{d}k}{2\pi}\phi_0(k), \qquad \text{(4)}
+C_0 = \frac{2}{\lambda_0}\int_{-\infty}^{\infty}\frac{dk}{2\pi}\phi_0(k), \qquad \text{(4)}
 $$
 
 である。式 (3) と式 (4) とを組み合わせて $\kappa$ を求めよ。また，$E_0$ を $\lambda_0$ の関数として与えよ。
@@ -142,18 +142,18 @@ $\lambda \ll a$ の強束縛極限では隣り合うイオン間の波動関数�
 質量 $m$ の1次元電子がポテンシャル $\Delta V(x) = -\dfrac{\hbar^2}{m\lambda_0}\delta(x)$ の中にあるときの時間に依存しないシュレーディンガー方程式は次の通りです。
 
 $$
-\finalanswer{-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\phi_0(x)}{\mathrm{d}x^2} - \frac{\hbar^2}{m\lambda_0}\delta(x)\phi_0(x) = E_0\phi_0(x)}
+\finalanswer{-\frac{\hbar^2}{2m}\frac{d^2\phi_0(x)}{dx^2} - \frac{\hbar^2}{m\lambda_0}\delta(x)\phi_0(x) = E_0\phi_0(x)}
 $$
 
 ### (1)(ii)
 
-式 (1) の逆変換は $\phi_0(k) = \int_{-\infty}^{\infty} e^{ikx}\phi_0(x)\,\mathrm{d}x$ です。(1)(i) の方程式の両辺に $e^{ikx}$ を掛けて $x$ について $-\infty$ から $+\infty$ まで積分します。
+式 (1) の逆変換は $\phi_0(k) = \int_{-\infty}^{\infty} e^{ikx}\phi_0(x)\,dx$ です。(1)(i) の方程式の両辺に $e^{ikx}$ を掛けて $x$ について $-\infty$ から $+\infty$ まで積分します。
 
 左辺第1項では，束縛状態が $|x| \to \infty$ で $\phi_0(x) \to 0$，$\phi_0'(x) \to 0$ を満たすことを用いて部分積分を2回行います。
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} e^{ikx}\left(-\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\phi_0(x)}{\mathrm{d}x^2}\right)\mathrm{d}x &= -\frac{\hbar^2}{2m}\int_{-\infty}^{\infty} (ik)^2 e^{ikx}\phi_0(x)\,\mathrm{d}x \\
+\int_{-\infty}^{\infty} e^{ikx}\left(-\frac{\hbar^2}{2m}\frac{d^2\phi_0(x)}{dx^2}\right)dx &= -\frac{\hbar^2}{2m}\int_{-\infty}^{\infty} (ik)^2 e^{ikx}\phi_0(x)\,dx \\
 &= \frac{\hbar^2 k^2}{2m}\phi_0(k)
 \end{aligned}
 $$
@@ -162,15 +162,15 @@ $$
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} e^{ikx}\left(-\frac{\hbar^2}{m\lambda_0}\delta(x)\phi_0(x)\right)\mathrm{d}x &= -\frac{\hbar^2}{m\lambda_0}\phi_0(0) \\
-&= -\frac{\hbar^2}{m\lambda_0}\int_{-\infty}^{\infty}\frac{\mathrm{d}k'}{2\pi}\phi_0(k')
+\int_{-\infty}^{\infty} e^{ikx}\left(-\frac{\hbar^2}{m\lambda_0}\delta(x)\phi_0(x)\right)dx &= -\frac{\hbar^2}{m\lambda_0}\phi_0(0) \\
+&= -\frac{\hbar^2}{m\lambda_0}\int_{-\infty}^{\infty}\frac{dk'}{2\pi}\phi_0(k')
 \end{aligned}
 $$
 
 右辺は $E_0\phi_0(k)$ となるため，以上をまとめると式 (2) が得られます。
 
 $$
-\frac{\hbar^2 k^2}{2m}\phi_0(k) - \frac{\hbar^2}{m\lambda_0}\int_{-\infty}^{\infty}\frac{\mathrm{d}k'}{2\pi}\phi_0(k') = E_0\phi_0(k)
+\frac{\hbar^2 k^2}{2m}\phi_0(k) - \frac{\hbar^2}{m\lambda_0}\int_{-\infty}^{\infty}\frac{dk'}{2\pi}\phi_0(k') = E_0\phi_0(k)
 $$
 
 ### (1)(iii)
@@ -179,7 +179,7 @@ $\kappa > 0$ とします。式 (3) を式 (4) に代入して積分を計算し
 
 $$
 \begin{aligned}
-C_0 &= \frac{2}{\lambda_0}\int_{-\infty}^{\infty}\frac{\mathrm{d}k}{2\pi}\frac{C_0}{k^2 + \kappa^2} \\
+C_0 &= \frac{2}{\lambda_0}\int_{-\infty}^{\infty}\frac{dk}{2\pi}\frac{C_0}{k^2 + \kappa^2} \\
 &= \frac{C_0}{\pi\lambda_0}\left[\frac{1}{\kappa}\arctan\left(\frac{k}{\kappa}\right)\right]_{-\infty}^{\infty} \\
 &= \frac{C_0}{\pi\lambda_0}\cdot\frac{\pi}{\kappa} \\
 &= \frac{C_0}{\kappa\lambda_0}
@@ -207,7 +207,7 @@ $$
 式 (3) に $\kappa = \dfrac{1}{\lambda_0}$ を代入し，式 (1) によってフーリエ逆変換します。
 
 $$
-\phi_0(x) = C_0\int_{-\infty}^{\infty}\frac{\mathrm{d}k}{2\pi}\frac{e^{-ikx}}{k^2 + \kappa^2}
+\phi_0(x) = C_0\int_{-\infty}^{\infty}\frac{dk}{2\pi}\frac{e^{-ikx}}{k^2 + \kappa^2}
 $$
 
 被積分関数は複素 $k$ 平面において $k = \pm i\kappa$ に1位の極をもちます。$x \ge 0$ のときは下半面の半円弧で閉経路を閉じ，$k = -i\kappa$ の留数に $-2\pi i$ を掛けて計算します。
@@ -239,12 +239,12 @@ $$
 
 ### (2)(i)
 
-ポテンシャル $V_{\mathrm{ion}}(x) = -\dfrac{\hbar^2}{m\lambda}\sum_{n=-\infty}^{\infty}\delta(x - na)$ を含むシュレーディンガー方程式の両辺に $e^{ikx}$ を掛けて全実軸で積分します。運動エネルギー項は (1)(ii) と同じく $\dfrac{\hbar^2 k^2}{2m}\phi(k)$ になります。ポテンシャル項に式 (1) と同様のフーリエ表示 $\phi(na) = \int_{-\infty}^{\infty}\dfrac{\mathrm{d}k'}{2\pi} e^{-ik' na}\phi(k')$ を代入して変形します。
+ポテンシャル $V_{\mathrm{ion}}(x) = -\dfrac{\hbar^2}{m\lambda}\sum_{n=-\infty}^{\infty}\delta(x - na)$ を含むシュレーディンガー方程式の両辺に $e^{ikx}$ を掛けて全実軸で積分します。運動エネルギー項は (1)(ii) と同じく $\dfrac{\hbar^2 k^2}{2m}\phi(k)$ になります。ポテンシャル項に式 (1) と同様のフーリエ表示 $\phi(na) = \int_{-\infty}^{\infty}\dfrac{dk'}{2\pi} e^{-ik' na}\phi(k')$ を代入して変形します。
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} e^{ikx} V_{\mathrm{ion}}(x)\phi(x)\,\mathrm{d}x &= -\frac{\hbar^2}{m\lambda}\sum_{n=-\infty}^{\infty} e^{ikna}\phi(na) \\
-&= -\frac{\hbar^2}{m\lambda}\int_{-\infty}^{\infty}\frac{\mathrm{d}k'}{2\pi}\phi(k')\sum_{n=-\infty}^{\infty} e^{in(k - k')a}
+\int_{-\infty}^{\infty} e^{ikx} V_{\mathrm{ion}}(x)\phi(x)\,dx &= -\frac{\hbar^2}{m\lambda}\sum_{n=-\infty}^{\infty} e^{ikna}\phi(na) \\
+&= -\frac{\hbar^2}{m\lambda}\int_{-\infty}^{\infty}\frac{dk'}{2\pi}\phi(k')\sum_{n=-\infty}^{\infty} e^{in(k - k')a}
 \end{aligned}
 $$
 
@@ -261,7 +261,7 @@ $$
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} e^{ikx} V_{\mathrm{ion}}(x)\phi(x)\,\mathrm{d}x &= -\frac{\hbar^2}{m\lambda a}\sum_{n=-\infty}^{\infty}\phi\left(k - \frac{2\pi}{a}n\right)
+\int_{-\infty}^{\infty} e^{ikx} V_{\mathrm{ion}}(x)\phi(x)\,dx &= -\frac{\hbar^2}{m\lambda a}\sum_{n=-\infty}^{\infty}\phi\left(k - \frac{2\pi}{a}n\right)
 \end{aligned}
 $$
 
@@ -401,7 +401,7 @@ $\lambda \ll a$ のもとでは，完全結晶中の電子の最低エネルギ�
 一方 $a \ll \lambda_0$ のときは不純物ポテンシャル $\Delta V(x) = -\dfrac{\hbar^2}{m\lambda_0}\delta(x)$ が弱いため，不純物に束縛された電子の波動関数は多くの格子定数 $a$ にわたって広がります。そこで有効質量近似を用い，(1) の自由電子の運動エネルギーの質量 $m$ を結晶中の有効質量 $m^*$ に置き換えた有効シュレーディンガー方程式を考えます。
 
 $$
--\frac{\hbar^2}{2m^*}\frac{\mathrm{d}^2 F(x)}{\mathrm{d}x^2} - \frac{\hbar^2}{m\lambda_0}\delta(x) F(x) = (\bar{E}_0 - \varepsilon_0)F(x)
+-\frac{\hbar^2}{2m^*}\frac{d^2 F(x)}{dx^2} - \frac{\hbar^2}{m\lambda_0}\delta(x) F(x) = (\bar{E}_0 - \varepsilon_0)F(x)
 $$
 
 ここで $-\dfrac{\hbar^2}{m\lambda_0} = -\dfrac{\hbar^2}{m^*\lambda_0^*}$ と書き直すと，有効な長さパラメータは $\lambda_0^* = \dfrac{m}{m^*}\lambda_0$ となります。(1)(iii) の結果を用いると，バンド底 $\varepsilon_0$ からの束縛エネルギーは $-\dfrac{\hbar^2}{2m^*(\lambda_0^*)^2}$ となるため，エネルギー固有値 $\bar{E}_0$ は次のように予測されます。

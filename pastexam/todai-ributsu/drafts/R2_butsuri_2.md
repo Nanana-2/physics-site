@@ -119,7 +119,7 @@ $$
 $$
 \begin{aligned}
 Z(T, V, N)
-&= \frac{1}{h^{3N} N!} V^N \left(\int_{-\infty}^{\infty} e^{-\frac{\beta p^2}{2m}}\,\mathrm{d}p\right)^{3N} \\
+&= \frac{1}{h^{3N} N!} V^N \left(\int_{-\infty}^{\infty} e^{-\frac{\beta p^2}{2m}}\,dp\right)^{3N} \\
 &= \frac{V^N}{h^{3N} N!}\left(\sqrt{2\pi m k_{\mathrm{B}} T}\right)^{3N} \\
 &= \frac{V^N}{N!}\left(\frac{2\pi m k_{\mathrm{B}} T}{h^2}\right)^{\frac{3N}{2}}
 \end{aligned}
@@ -167,7 +167,7 @@ F(T, V, N)
 \end{aligned}
 $$
 
-熱力学関係式 (1) より $\mathrm{d}F = -S\,\mathrm{d}T - P\,\mathrm{d}V + \mu\,\mathrm{d}N$ なので，$S = -\left(\dfrac{\partial F}{\partial T}\right)_{V,N}$ を計算します。
+熱力学関係式 (1) より $dF = -S\,dT - P\,dV + \mu\,dN$ なので，$S = -\left(\dfrac{\partial F}{\partial T}\right)_{V,N}$ を計算します。
 
 $$
 \begin{aligned}
@@ -228,13 +228,13 @@ $$
 よって式 (7) が成り立ちます。
 
 ### (7)
-$L$ が十分大きいとき，波数空間の1状態あたりの体積は $\left(\dfrac{2\pi}{L}\right)^3 = \dfrac{(2\pi)^3}{V}$ なので，和を積分 $\displaystyle\sum_{\boldsymbol{k}} \to \dfrac{V}{(2\pi)^3}\int \mathrm{d}^3k$ に置き換えます。式 (9) を用いて $N = \overline{N}$ を計算します。
+$L$ が十分大きいとき，波数空間の1状態あたりの体積は $\left(\dfrac{2\pi}{L}\right)^3 = \dfrac{(2\pi)^3}{V}$ なので，和を積分 $\displaystyle\sum_{\boldsymbol{k}} \to \dfrac{V}{(2\pi)^3}\int d^3k$ に置き換えます。式 (9) を用いて $N = \overline{N}$ を計算します。
 
 $$
 \begin{aligned}
 N
-&\approx \frac{V}{(2\pi)^3}\int_{-\infty}^{\infty}\mathrm{d}k_x \int_{-\infty}^{\infty}\mathrm{d}k_y \int_{-\infty}^{\infty}\mathrm{d}k_z \, \exp\left[-\beta\left(\frac{\hbar^2}{2m}(k_x^2 + k_y^2 + k_z^2) - \mu\right)\right] \\
-&= \frac{V}{(2\pi)^3} e^{\beta\mu} \left(\int_{-\infty}^{\infty} e^{-\frac{\beta\hbar^2}{2m}k_x^2}\,\mathrm{d}k_x\right)^3 \\
+&\approx \frac{V}{(2\pi)^3}\int_{-\infty}^{\infty}dk_x \int_{-\infty}^{\infty}dk_y \int_{-\infty}^{\infty}dk_z \, \exp\left[-\beta\left(\frac{\hbar^2}{2m}(k_x^2 + k_y^2 + k_z^2) - \mu\right)\right] \\
+&= \frac{V}{(2\pi)^3} e^{\beta\mu} \left(\int_{-\infty}^{\infty} e^{-\frac{\beta\hbar^2}{2m}k_x^2}\,dk_x\right)^3 \\
 &= \frac{V}{(2\pi)^3} e^{\beta\mu} \left(\sqrt{\frac{2\pi m}{\beta\hbar^2}}\right)^3 \\
 &= V e^{\beta\mu} \left(\frac{2\pi m k_{\mathrm{B}} T}{h^2}\right)^{\frac{3}{2}}
 \end{aligned}
@@ -253,7 +253,7 @@ $$
 $$
 
 ### (8)
-グランドポテンシャル $J(T, V, \mu) = -k_{\mathrm{B}} T \ln\Xi(T, V, \mu)$ は $\mathrm{d}J = -S\,\mathrm{d}T - P\,\mathrm{d}V - \overline{N}\,\mathrm{d}\mu$ を満たすため，エントロピーは $S = -\left(\dfrac{\partial J}{\partial T}\right)_{V,\mu}$ で与えられます。
+グランドポテンシャル $J(T, V, \mu) = -k_{\mathrm{B}} T \ln\Xi(T, V, \mu)$ は $dJ = -S\,dT - P\,dV - \overline{N}\,d\mu$ を満たすため，エントロピーは $S = -\left(\dfrac{\partial J}{\partial T}\right)_{V,\mu}$ で与えられます。
 
 高温領域（$|\mu| \gg k_{\mathrm{B}} T,\ \mu < 0$）ではすべての $\boldsymbol{k}$ について $e^{-\beta(\varepsilon_{\boldsymbol{k}} - \mu)} \ll 1$ なので，$\ln\left(1 + e^{-\beta(\varepsilon_{\boldsymbol{k}} - \mu)}\right) \approx e^{-\beta(\varepsilon_{\boldsymbol{k}} - \mu)}$ と近似することができます。問7の積分結果を用いると，
 
@@ -290,8 +290,8 @@ $$
 
 $$
 \begin{aligned}
-S(T) &= \int_0^T \frac{C_V(T')}{T'}\,\mathrm{d}T' \\
-&= \int_0^T \gamma\,\mathrm{d}T' \\
+S(T) &= \int_0^T \frac{C_V(T')}{T'}\,dT' \\
+&= \int_0^T \gamma\,dT' \\
 &= \gamma T
 \end{aligned}
 $$

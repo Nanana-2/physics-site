@@ -88,8 +88,8 @@ $$
 $$
 \begin{aligned}
 \operatorname{erf}(x)
-&= \frac{2}{\sqrt{\pi}} \int_0^x \left(\sum_{n=0}^{\infty} \frac{(-\xi^2)^n}{n!}\right)\mathrm{d}\xi \\
-&= \frac{2}{\sqrt{\pi}} \sum_{n=0}^{\infty} \frac{(-1)^n}{n!} \int_0^x \xi^{2n}\,\mathrm{d}\xi \\
+&= \frac{2}{\sqrt{\pi}} \int_0^x \left(\sum_{n=0}^{\infty} \frac{(-\xi^2)^n}{n!}\right)d\xi \\
+&= \frac{2}{\sqrt{\pi}} \sum_{n=0}^{\infty} \frac{(-1)^n}{n!} \int_0^x \xi^{2n}\,d\xi \\
 &= \frac{2}{\sqrt{\pi}} \sum_{n=0}^{\infty} \frac{(-1)^n}{n!\,(2n + 1)} x^{2n + 1}
 \end{aligned}
 $$
@@ -100,27 +100,27 @@ $$
 \finalanswer{\operatorname{erf}(x) = \frac{2}{\sqrt{\pi}} \sum_{n=0}^{\infty} \frac{(-1)^n}{n!\,(2n + 1)} x^{2n + 1}}
 $$
 
-(ii) $\displaystyle\int_0^{\infty} e^{-\xi^2}\,\mathrm{d}\xi = \dfrac{\sqrt{\pi}}{2}$ を用いて，誤差関数を $x > 0$ で次のように書き換えます。
+(ii) $\displaystyle\int_0^{\infty} e^{-\xi^2}\,d\xi = \dfrac{\sqrt{\pi}}{2}$ を用いて，誤差関数を $x > 0$ で次のように書き換えます。
 
 $$
-\operatorname{erf}(x) = 1 - \frac{2}{\sqrt{\pi}} \int_x^{\infty} e^{-\xi^2}\,\mathrm{d}\xi
+\operatorname{erf}(x) = 1 - \frac{2}{\sqrt{\pi}} \int_x^{\infty} e^{-\xi^2}\,d\xi
 $$
 
-ヒントに従い $\xi^2=\eta$ と変数変換します。$\xi=\sqrt\eta$，$\mathrm{d}\xi=\dfrac12\eta^{-1/2}\mathrm{d}\eta$ を使い，部分積分します。
+ヒントに従い $\xi^2=\eta$ と変数変換します。$\xi=\sqrt\eta$，$d\xi=\dfrac12\eta^{-1/2}d\eta$ を使い，部分積分します。
 
 $$
 \begin{aligned}
-\int_x^{\infty} e^{-\xi^2}\,\mathrm{d}\xi
-&= \frac{1}{2}\int_{x^2}^{\infty} \eta^{-\frac{1}{2}} e^{-\eta}\,\mathrm{d}\eta \\
-&= \frac{1}{2}\left[-\eta^{-\frac{1}{2}} e^{-\eta}\right]_{x^2}^{\infty} - \frac{1}{4}\int_{x^2}^{\infty} \eta^{-\frac{3}{2}} e^{-\eta}\,\mathrm{d}\eta \\
-&= \frac{e^{-x^2}}{2x} - \frac{1}{4}\int_{x^2}^{\infty} \eta^{-\frac{3}{2}} e^{-\eta}\,\mathrm{d}\eta
+\int_x^{\infty} e^{-\xi^2}\,d\xi
+&= \frac{1}{2}\int_{x^2}^{\infty} \eta^{-\frac{1}{2}} e^{-\eta}\,d\eta \\
+&= \frac{1}{2}\left[-\eta^{-\frac{1}{2}} e^{-\eta}\right]_{x^2}^{\infty} - \frac{1}{4}\int_{x^2}^{\infty} \eta^{-\frac{3}{2}} e^{-\eta}\,d\eta \\
+&= \frac{e^{-x^2}}{2x} - \frac{1}{4}\int_{x^2}^{\infty} \eta^{-\frac{3}{2}} e^{-\eta}\,d\eta
 \end{aligned}
 $$
 
 右辺第2項の積分は $\eta \ge x^2$ で $\eta^{-3/2} \le x^{-3}$ なので，
 
 $$
-0 < \frac{1}{4}\int_{x^2}^{\infty} \eta^{-\frac{3}{2}} e^{-\eta}\,\mathrm{d}\eta \le \frac{1}{4x^3}\int_{x^2}^{\infty} e^{-\eta}\,\mathrm{d}\eta = \frac{e^{-x^2}}{4x^3}
+0 < \frac{1}{4}\int_{x^2}^{\infty} \eta^{-\frac{3}{2}} e^{-\eta}\,d\eta \le \frac{1}{4x^3}\int_{x^2}^{\infty} e^{-\eta}\,d\eta = \frac{e^{-x^2}}{4x^3}
 $$
 
 と評価され，$x \to \infty$ で第1項 $\dfrac{e^{-x^2}}{2x}$ に対して $O(x^{-3}e^{-x^2})$ の微小項となります。これを元の式に代入すると，
@@ -145,14 +145,14 @@ $$
 よって $\tilde{u}(k, t)$ が満たす微分方程式と初期条件は次のとおりです。したがって，
 
 $$
-\finalanswer{\frac{\partial\tilde{u}(k, t)}{\partial t} = \left(-ick - \frac{\lambda}{2}k^2\right)\tilde{u}(k, t),\qquad \tilde{u}(k, 0) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-ikx} U(x)\,\mathrm{d}x}
+\finalanswer{\frac{\partial\tilde{u}(k, t)}{\partial t} = \left(-ick - \frac{\lambda}{2}k^2\right)\tilde{u}(k, t),\qquad \tilde{u}(k, 0) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-ikx} U(x)\,dx}
 $$
 
 (iii) 初期条件 $U(x) = \delta(x)$ に対する $\tilde{G}(k, 0)$ は次のようになります。
 
 $$
 \begin{aligned}
-\tilde{G}(k, 0) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-ikx}\delta(x)\,\mathrm{d}x \\
+\tilde{G}(k, 0) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-ikx}\delta(x)\,dx \\
 &= \frac{1}{\sqrt{2\pi}}
 \end{aligned}
 $$
@@ -168,8 +168,8 @@ $$
 $$
 \begin{aligned}
 G(x, t)
-&= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{ikx}\,\tilde{G}(k, t)\,\mathrm{d}k \\
-&= \frac{1}{2\pi}\int_{-\infty}^{\infty} \exp\left[-\frac{1}{2}(\lambda t)k^2 + i(x - ct)k\right]\mathrm{d}k \\
+&= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{ikx}\,\tilde{G}(k, t)\,dk \\
+&= \frac{1}{2\pi}\int_{-\infty}^{\infty} \exp\left[-\frac{1}{2}(\lambda t)k^2 + i(x - ct)k\right]dk \\
 &= \frac{1}{2\pi}\sqrt{\frac{2\pi}{\lambda t}}\exp\left(-\frac{(x - ct)^2}{2\lambda t}\right) \\
 &= \frac{1}{\sqrt{2\pi\lambda t}}\exp\left(-\frac{(x - ct)^2}{2\lambda t}\right)
 \end{aligned}
@@ -186,18 +186,18 @@ $$
 $$
 \begin{aligned}
 u(x, t)
-&= \int_{-\infty}^{\infty} G(x - x', t) U(x')\,\mathrm{d}x' \\
-&= \int_{-\infty}^{0} \frac{1}{\sqrt{2\pi\lambda t}}\exp\left(-\frac{(x - x' - ct)^2}{2\lambda t}\right)\mathrm{d}x'
+&= \int_{-\infty}^{\infty} G(x - x', t) U(x')\,dx' \\
+&= \int_{-\infty}^{0} \frac{1}{\sqrt{2\pi\lambda t}}\exp\left(-\frac{(x - x' - ct)^2}{2\lambda t}\right)dx'
 \end{aligned}
 $$
 
-積分変数を $\xi=\dfrac{x-x'-ct}{\sqrt{2\lambda t}}$ とおくと，$\mathrm{d}x'=-\sqrt{2\lambda t}\,\mathrm{d}\xi$ です。$x'=-\infty$ では $\xi=+\infty$，$x'=0$ では $\xi=\dfrac{x-ct}{\sqrt{2\lambda t}}$ なので，
+積分変数を $\xi=\dfrac{x-x'-ct}{\sqrt{2\lambda t}}$ とおくと，$dx'=-\sqrt{2\lambda t}\,d\xi$ です。$x'=-\infty$ では $\xi=+\infty$，$x'=0$ では $\xi=\dfrac{x-ct}{\sqrt{2\lambda t}}$ なので，
 
 $$
 \begin{aligned}
 u(x, t)
-&= \frac{1}{\sqrt{\pi}}\int_{\frac{x - ct}{\sqrt{2\lambda t}}}^{\infty} e^{-\xi^2}\,\mathrm{d}\xi \\
-&= \frac{1}{\sqrt{\pi}}\left(\int_0^{\infty} e^{-\xi^2}\,\mathrm{d}\xi - \int_0^{\frac{x - ct}{\sqrt{2\lambda t}}} e^{-\xi^2}\,\mathrm{d}\xi\right) \\
+&= \frac{1}{\sqrt{\pi}}\int_{\frac{x - ct}{\sqrt{2\lambda t}}}^{\infty} e^{-\xi^2}\,d\xi \\
+&= \frac{1}{\sqrt{\pi}}\left(\int_0^{\infty} e^{-\xi^2}\,d\xi - \int_0^{\frac{x - ct}{\sqrt{2\lambda t}}} e^{-\xi^2}\,d\xi\right) \\
 &= \frac{1}{2}\left[1 - \operatorname{erf}\left(\frac{x - ct}{\sqrt{2\lambda t}}\right)\right]
 \end{aligned}
 $$

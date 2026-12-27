@@ -154,20 +154,20 @@ a^* &= \frac{\hbar^2 \varepsilon}{\mu e^2} \\
 \end{aligned}
 $$
 
-基底状態の波動関数は式 (5) で $a \to a^*$ とした $\psi_{100}^*(\mathbf{r}) = R_{10}^*(r)Y_{00}$ です。球面調和関数の規格化 $\int |Y_{00}|^2\,\mathrm{d}\Omega = 1$ を用いて，$r$ の期待値 $\langle r \rangle$ を計算します。
+基底状態の波動関数は式 (5) で $a \to a^*$ とした $\psi_{100}^*(\mathbf{r}) = R_{10}^*(r)Y_{00}$ です。球面調和関数の規格化 $\int |Y_{00}|^2\,d\Omega = 1$ を用いて，$r$ の期待値 $\langle r \rangle$ を計算します。
 
 $$
 \begin{aligned}
-\langle r \rangle &= \int_0^\infty r |R_{10}^*(r)|^2 r^2\,\mathrm{d}r \\
-&= \frac{4}{(a^*)^3}\int_0^\infty r^3 \exp\left(-\frac{2r}{a^*}\right)\mathrm{d}r
+\langle r \rangle &= \int_0^\infty r |R_{10}^*(r)|^2 r^2\,dr \\
+&= \frac{4}{(a^*)^3}\int_0^\infty r^3 \exp\left(-\frac{2r}{a^*}\right)dr
 \end{aligned}
 $$
 
-ここで変数変換 $u = \dfrac{2r}{a^*}$ を行うと，$r = \dfrac{a^*}{2}u$，$\mathrm{d}r = \dfrac{a^*}{2}\,\mathrm{d}u$ となります。ガンマ関数の公式 $\int_0^\infty u^3 e^{-u}\,\mathrm{d}u = 6$ を用います。
+ここで変数変換 $u = \dfrac{2r}{a^*}$ を行うと，$r = \dfrac{a^*}{2}u$，$dr = \dfrac{a^*}{2}\,du$ となります。ガンマ関数の公式 $\int_0^\infty u^3 e^{-u}\,du = 6$ を用います。
 
 $$
 \begin{aligned}
-\langle r \rangle &= \frac{4}{(a^*)^3}\left(\frac{a^*}{2}\right)^4 \int_0^\infty u^3 e^{-u}\,\mathrm{d}u \\
+\langle r \rangle &= \frac{4}{(a^*)^3}\left(\frac{a^*}{2}\right)^4 \int_0^\infty u^3 e^{-u}\,du \\
 &= \frac{4 a^*}{16}\cdot 6 \\
 &= \frac{3}{2}a^* \\
 &= \frac{3(m_e + m_h)\varepsilon\hbar^2}{2 m_e m_h e^2}
@@ -184,7 +184,7 @@ $$
 
 $$
 \begin{aligned}
-\langle n'\ell' m' | H' | n\ell m \rangle &= -\lambda \int \psi_{n'\ell' m'}^*(\mathbf{r})\,\delta^3(\mathbf{r})\,\psi_{n\ell m}(\mathbf{r})\,\mathrm{d}^3r \\
+\langle n'\ell' m' | H' | n\ell m \rangle &= -\lambda \int \psi_{n'\ell' m'}^*(\mathbf{r})\,\delta^3(\mathbf{r})\,\psi_{n\ell m}(\mathbf{r})\,d^3r \\
 &= -\lambda\,\psi_{n'\ell' m'}^*(\mathbf{0})\psi_{n\ell m}(\mathbf{0})
 \end{aligned}
 $$

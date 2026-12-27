@@ -21,14 +21,14 @@ $H_n(x)$（$n = 0, 1, 2, \dots$）を $x$ の $n$ 次の多項式で次の性質
 $$
 \begin{aligned}
 H_n(x) &= x^n + (\text{$n$ より低次の多項式}) \\
-\int_{-\infty}^{\infty} \mathrm{d}x\, e^{-x^2} H_n(x) H_m(x) &= 0 \qquad (n \neq m)
+\int_{-\infty}^{\infty} dx\, e^{-x^2} H_n(x) H_m(x) &= 0 \qquad (n \neq m)
 \end{aligned}
 $$
 
 (1) $n = 1, 2, 3$ について $H_n(x)$ を具体的に構成せよ。ただし次の積分公式を用いて良い。
 
 $$
-\int_{-\infty}^{\infty} \mathrm{d}x\, x^{2m} e^{-x^2} = \sqrt{\pi}\frac{(2m)!}{4^m m!} \qquad (m = 0, 1, 2, \dots)
+\int_{-\infty}^{\infty} dx\, x^{2m} e^{-x^2} = \sqrt{\pi}\frac{(2m)!}{4^m m!} \qquad (m = 0, 1, 2, \dots)
 $$
 
 一般に $n$ 次の多項式 $P(x)$ は $H_\ell(x)$ を用いて $P(x) = \sum_{\ell=0}^{n} c_\ell H_\ell(x)$ と展開できることに注意し，次の設問に答えよ。
@@ -40,7 +40,7 @@ $$
 $$
 \begin{aligned}
 x H_n(x) &= H_{n+1}(x) + a_n H_{n-1}(x) \\
-\frac{\mathrm{d}}{\mathrm{d}x} H_n(x) &= n H_{n-1}(x)
+\frac{d}{dx} H_n(x) &= n H_{n-1}(x)
 \end{aligned}
 $$
 
@@ -61,7 +61,7 @@ $$
 重み $e^{-x^2}$ 付きの内積を次のように記します。
 
 $$
-\langle f, g \rangle = \int_{-\infty}^{\infty} e^{-x^2} f(x) g(x)\,\mathrm{d}x
+\langle f, g \rangle = \int_{-\infty}^{\infty} e^{-x^2} f(x) g(x)\,dx
 $$
 
 与えられた積分公式より，偶べきのモーメントは次の値になります。
@@ -145,8 +145,8 @@ $$
 
 $$
 \begin{aligned}
-\langle g_k, H_m \rangle &= \int_{-\infty}^{\infty} e^{-x^2} H_k(-x) H_m(x)\,\mathrm{d}x - (-1)^k \langle H_k, H_m \rangle \\
-&= \int_{-\infty}^{\infty} e^{-t^2} H_k(t) H_m(-t)\,\mathrm{d}t - (-1)^k \langle H_k, H_m \rangle \\
+\langle g_k, H_m \rangle &= \int_{-\infty}^{\infty} e^{-x^2} H_k(-x) H_m(x)\,dx - (-1)^k \langle H_k, H_m \rangle \\
+&= \int_{-\infty}^{\infty} e^{-t^2} H_k(t) H_m(-t)\,dt - (-1)^k \langle H_k, H_m \rangle \\
 &= (-1)^m \langle H_k, H_m \rangle - (-1)^k \langle H_k, H_m \rangle \\
 &= 0
 \end{aligned}
@@ -160,7 +160,7 @@ $$
 \langle g_k, H_m \rangle = c_m \langle H_m, H_m \rangle
 $$
 
-$H_m(x)$ は最高次係数 $1$ の多項式なので恒等的に $0$ ではなく，$\langle H_m, H_m \rangle = \int_{-\infty}^{\infty} e^{-x^2}\{H_m(x)\}^2\,\mathrm{d}x > 0$ です。よってすべての $m = 0, 1, \dots, k - 1$ に対して $c_m = 0$ となり，$g_k(x) \equiv 0$ すなわち $H_k(-x) - (-1)^k H_k(x) = 0$ が成り立ちます。
+$H_m(x)$ は最高次係数 $1$ の多項式なので恒等的に $0$ ではなく，$\langle H_m, H_m \rangle = \int_{-\infty}^{\infty} e^{-x^2}\{H_m(x)\}^2\,dx > 0$ です。よってすべての $m = 0, 1, \dots, k - 1$ に対して $c_m = 0$ となり，$g_k(x) \equiv 0$ すなわち $H_k(-x) - (-1)^k H_k(x) = 0$ が成り立ちます。
 
 以上より，帰納法によってすべての $n = 0, 1, 2, \dots$ で $H_n(-x) - (-1)^n H_n(x) = 0$ が証明されます。
 
@@ -191,7 +191,7 @@ $$
 x H_n(x) = H_{n+1}(x) + a_n H_{n-1}(x)
 $$
 
-次に第2の漸化式を示します。$H_n'(x) = \dfrac{\mathrm{d}}{\mathrm{d}x}H_n(x)$ は最高次の項が $n x^{n-1}$ である $n - 1$ 次の多項式なので，最高次係数を比較して次のように展開されます。
+次に第2の漸化式を示します。$H_n'(x) = \dfrac{d}{dx}H_n(x)$ は最高次の項が $n x^{n-1}$ である $n - 1$ 次の多項式なので，最高次係数を比較して次のように展開されます。
 
 $$
 H_n'(x) = n H_{n-1}(x) + \sum_{\ell=0}^{n-2} d_\ell H_\ell(x)
@@ -201,9 +201,9 @@ $$
 
 $$
 \begin{aligned}
-d_m \langle H_m, H_m \rangle &= \int_{-\infty}^{\infty} e^{-x^2} H_n'(x) H_m(x)\,\mathrm{d}x \\
-&= \left[e^{-x^2} H_n(x) H_m(x)\right]_{-\infty}^{\infty} - \int_{-\infty}^{\infty} H_n(x)\frac{\mathrm{d}}{\mathrm{d}x}\bigl(e^{-x^2} H_m(x)\bigr)\,\mathrm{d}x \\
-&= \int_{-\infty}^{\infty} e^{-x^2} H_n(x)\bigl(2x H_m(x) - H_m'(x)\bigr)\,\mathrm{d}x
+d_m \langle H_m, H_m \rangle &= \int_{-\infty}^{\infty} e^{-x^2} H_n'(x) H_m(x)\,dx \\
+&= \left[e^{-x^2} H_n(x) H_m(x)\right]_{-\infty}^{\infty} - \int_{-\infty}^{\infty} H_n(x)\frac{d}{dx}\bigl(e^{-x^2} H_m(x)\bigr)\,dx \\
+&= \int_{-\infty}^{\infty} e^{-x^2} H_n(x)\bigl(2x H_m(x) - H_m'(x)\bigr)\,dx
 \end{aligned}
 $$
 
@@ -212,7 +212,7 @@ $$
 よって求める第2の漸化式が得られます。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}x} H_n(x) = n H_{n-1}(x)
+\frac{d}{dx} H_n(x) = n H_{n-1}(x)
 $$
 
 <aside class="rigor-note" markdown>

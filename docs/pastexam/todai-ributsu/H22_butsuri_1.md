@@ -57,8 +57,8 @@ $|x| \ge L$ ではポテンシャルが無限大なので $\psi(x) = 0$ です�
 
 $$
 \begin{aligned}
--\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2} &= E\psi \\
-\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2} + k^2\psi &= 0
+-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} &= E\psi \\
+\frac{d^2\psi}{dx^2} + k^2\psi &= 0
 \end{aligned}
 $$
 
@@ -79,11 +79,11 @@ $$
 規格化条件を課すと，偶関数の余弦の係数と奇関数の正弦の係数は，それぞれ絶対値が $1/\sqrt L$ となります。
 
 $$
-\int_{-L}^L\cos^2\!\left(\frac{n\pi x}{2L}\right)\mathrm{d}x=L\quad(n=1,3,5,\dots),
+\int_{-L}^L\cos^2\!\left(\frac{n\pi x}{2L}\right)dx=L\quad(n=1,3,5,\dots),
 $$
 
 $$
-\int_{-L}^L\sin^2\!\left(\frac{n\pi x}{2L}\right)\mathrm{d}x=L\quad(n=2,4,6,\dots)
+\int_{-L}^L\sin^2\!\left(\frac{n\pi x}{2L}\right)dx=L\quad(n=2,4,6,\dots)
 $$
 
 各状態の残る係数を実数正に選びます。エネルギーは，$E_n=\hbar^2k_n^2/(2m)$ に $k_n=n\pi/(2L)$ を代入して求めます。
@@ -110,7 +110,7 @@ $V_1 \delta(x)$ を摂動ハミルトニアン $\hat{H}' = V_1 \delta(x)$ とみ
 
 $$
 \begin{aligned}
-E_1^{(1)} &= \int_{-L}^{L} \bigl|\psi_1^{(0)}(x)\bigr|^2 V_1\delta(x)\,\mathrm{d}x \\
+E_1^{(1)} &= \int_{-L}^{L} \bigl|\psi_1^{(0)}(x)\bigr|^2 V_1\delta(x)\,dx \\
 &= V_1 \bigl|\psi_1^{(0)}(0)\bigr|^2 \\
 &= \frac{V_1}{L}
 \end{aligned}

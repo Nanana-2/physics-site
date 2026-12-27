@@ -27,7 +27,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 (3) 設問2で求めた運動エネルギーについて，光の電場の1周期 $T = 2\pi/\omega$ にわたる平均を求めよ。また，求めた平均が取りうる最小値を明示し，その物理的意味を簡潔に説明せよ。時間に依存するある物理量 $u(t)$ の1周期にわたる平均 $\langle u(t) \rangle$ は，
 
 $$
-\langle u(t) \rangle = \frac{1}{T}\int_{t}^{t + T} u(t')\,\mathrm{d}t'
+\langle u(t) \rangle = \frac{1}{T}\int_{t}^{t + T} u(t')\,dt'
 $$
 
 で定義される。
@@ -79,14 +79,14 @@ $$
 磁場からの力を無視すると，電子には $x$ 方向の電気力のみがはたらきます。時刻 $t = t_0$ で速度が $0$ なので $y, z$ 方向の速度は常に $0$ であり，$x$ 方向の運動方程式は次式になります。
 
 $$
-m\frac{\mathrm{d}v_x}{\mathrm{d}t} = -e E_0\sin\omega t
+m\frac{dv_x}{dt} = -e E_0\sin\omega t
 $$
 
 両辺を $t_0$ から $t$ まで積分し，$v_x(t_0) = 0$ を用います。
 
 $$
 \begin{aligned}
-v_x(t) &= -\frac{e E_0}{m}\int_{t_0}^{t} \sin\omega t'\,\mathrm{d}t' \\
+v_x(t) &= -\frac{e E_0}{m}\int_{t_0}^{t} \sin\omega t'\,dt' \\
 &= -\frac{e E_0}{m}\left[-\frac{\cos\omega t'}{\omega}\right]_{t_0}^{t} \\
 &= \frac{e E_0}{m\omega}\bigl(\cos\omega t - \cos\omega t_0\bigr)
 \end{aligned}
@@ -110,14 +110,14 @@ $$
 
 $$
 \begin{aligned}
-\frac{1}{T}\int_{t}^{t + T} \cos\omega t'\,\mathrm{d}t' &= \frac{1}{T}\left[\frac{\sin\omega t'}{\omega}\right]_{t}^{t + 2\pi/\omega} \\
+\frac{1}{T}\int_{t}^{t + T} \cos\omega t'\,dt' &= \frac{1}{T}\left[\frac{\sin\omega t'}{\omega}\right]_{t}^{t + 2\pi/\omega} \\
 &= 0
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-\frac{1}{T}\int_{t}^{t + T} \cos^2\omega t'\,\mathrm{d}t' &= \frac{1}{T}\int_{t}^{t + T} \frac{1 + \cos 2\omega t'}{2}\,\mathrm{d}t' \\
+\frac{1}{T}\int_{t}^{t + T} \cos^2\omega t'\,dt' &= \frac{1}{T}\int_{t}^{t + T} \frac{1 + \cos 2\omega t'}{2}\,dt' \\
 &= \frac{1}{2}
 \end{aligned}
 $$

@@ -23,7 +23,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 (1) $\alpha$ を実数としたときに次の積分を複素積分の方法を用いて求めよ。
 
 $$
-\int_0^\infty \mathrm{d}x\,\frac{\sin \alpha x}{x}
+\int_0^\infty dx\,\frac{\sin \alpha x}{x}
 $$
 
 (2) 区間 $[-\pi, \pi]$ で定義された関数 $f(x) = |x|$ のフーリエ級数展開を次のように表わしたとする：
@@ -59,7 +59,7 @@ $$
 求める積分を $I(\alpha)$ とおきます。
 
 $$
-I(\alpha) = \int_0^\infty \frac{\sin\alpha x}{x}\,\mathrm{d}x
+I(\alpha) = \int_0^\infty \frac{\sin\alpha x}{x}\,dx
 $$
 
 $\alpha = 0$ のときは被積分関数が恒等的に $0$ なので，$I(0) = 0$ です。また $\alpha < 0$ のときは $\sin(\alpha x) = -\sin(|\alpha| x)$ より $I(\alpha) = -I(|\alpha|)$ が成り立ちます。したがって，以下では $\alpha > 0$ の場合を求めます。
@@ -67,7 +67,7 @@ $\alpha = 0$ のときは被積分関数が恒等的に $0$ なので，$I(0) = 
 被積分関数は偶関数であるため，次式が成り立ちます。
 
 $$
-I(\alpha) = \frac{1}{2}\lim_{\substack{\varepsilon \to +0 \\ R \to \infty}} \left(\int_{-R}^{-\varepsilon} + \int_{\varepsilon}^{R}\right)\frac{\sin\alpha x}{x}\,\mathrm{d}x
+I(\alpha) = \frac{1}{2}\lim_{\substack{\varepsilon \to +0 \\ R \to \infty}} \left(\int_{-R}^{-\varepsilon} + \int_{\varepsilon}^{R}\right)\frac{\sin\alpha x}{x}\,dx
 $$
 
 複素関数 $g(z) = \dfrac{e^{i\alpha z}}{z}$ を考え，次の4つの部分からなる反時計回りの閉曲線 $C = L_1 + C_\varepsilon + L_2 + C_R$ に沿って積分します。
@@ -80,54 +80,54 @@ $$
 $g(z)$ は閉曲線 $C$ の内部および周上で正則なので，コーシーの積分定理より次式が成り立ちます。
 
 $$
-\int_{L_1} g(z)\,\mathrm{d}z + \int_{C_\varepsilon} g(z)\,\mathrm{d}z + \int_{L_2} g(z)\,\mathrm{d}z + \int_{C_R} g(z)\,\mathrm{d}z = 0
+\int_{L_1} g(z)\,dz + \int_{C_\varepsilon} g(z)\,dz + \int_{L_2} g(z)\,dz + \int_{C_R} g(z)\,dz = 0
 $$
 
 まず $L_1$ と $L_2$ の和を計算します。$L_1$ の積分で $x \mapsto -x$ と変数変換すると，$\cos(\alpha x)/x$ の奇関数部分が打ち消し合い，虚部だけが残ります。
 
 $$
 \begin{aligned}
-\int_{L_1} g(z)\,\mathrm{d}z + \int_{L_2} g(z)\,\mathrm{d}z &= \int_{\varepsilon}^{R}\frac{e^{i\alpha x} - e^{-i\alpha x}}{x}\,\mathrm{d}x \\
-&= 2i\int_{\varepsilon}^{R}\frac{\sin\alpha x}{x}\,\mathrm{d}x
+\int_{L_1} g(z)\,dz + \int_{L_2} g(z)\,dz &= \int_{\varepsilon}^{R}\frac{e^{i\alpha x} - e^{-i\alpha x}}{x}\,dx \\
+&= 2i\int_{\varepsilon}^{R}\frac{\sin\alpha x}{x}\,dx
 \end{aligned}
 $$
 
-次に小半円 $C_\varepsilon$ 上の積分を計算します。$z = \varepsilon e^{i\theta}$，$\mathrm{d}z = i\varepsilon e^{i\theta}\,\mathrm{d}\theta$ を代入すると，
+次に小半円 $C_\varepsilon$ 上の積分を計算します。$z = \varepsilon e^{i\theta}$，$dz = i\varepsilon e^{i\theta}\,d\theta$ を代入すると，
 
 $$
-\int_{C_\varepsilon}\frac{e^{i\alpha z}}{z}\,\mathrm{d}z = i\int_{\pi}^{0} e^{i\alpha\varepsilon e^{i\theta}}\,\mathrm{d}\theta
+\int_{C_\varepsilon}\frac{e^{i\alpha z}}{z}\,dz = i\int_{\pi}^{0} e^{i\alpha\varepsilon e^{i\theta}}\,d\theta
 $$
 
 となります。$\varepsilon \to +0$ のとき被積分関数は $[0, \pi]$ 上で $1$ に一様収束するため，極限は次の通りです。
 
 $$
-\lim_{\varepsilon \to +0}\int_{C_\varepsilon}\frac{e^{i\alpha z}}{z}\,\mathrm{d}z = -i\pi
+\lim_{\varepsilon \to +0}\int_{C_\varepsilon}\frac{e^{i\alpha z}}{z}\,dz = -i\pi
 $$
 
 続いて大半円 $C_R$ 上の積分をジョルダンの補題に従って評価します。$z = R e^{i\theta}$ を代入し，$0 \le \theta \le \dfrac{\pi}{2}$ で成り立つ不等式 $\sin\theta \ge \dfrac{2}{\pi}\theta$ を用います。
 
 $$
 \begin{aligned}
-\left|\int_{C_R}\frac{e^{i\alpha z}}{z}\,\mathrm{d}z\right| &\le \int_0^\pi \left|e^{i\alpha R(\cos\theta + i\sin\theta)}\right|\mathrm{d}\theta \\
-&= \int_0^\pi e^{-\alpha R\sin\theta}\,\mathrm{d}\theta \\
-&= 2\int_0^{\pi/2} e^{-\alpha R\sin\theta}\,\mathrm{d}\theta \\
-&\le 2\int_0^{\pi/2} e^{-2\alpha R\theta/\pi}\,\mathrm{d}\theta \\
+\left|\int_{C_R}\frac{e^{i\alpha z}}{z}\,dz\right| &\le \int_0^\pi \left|e^{i\alpha R(\cos\theta + i\sin\theta)}\right|d\theta \\
+&= \int_0^\pi e^{-\alpha R\sin\theta}\,d\theta \\
+&= 2\int_0^{\pi/2} e^{-\alpha R\sin\theta}\,d\theta \\
+&\le 2\int_0^{\pi/2} e^{-2\alpha R\theta/\pi}\,d\theta \\
 &= \frac{\pi}{\alpha R}\left(1 - e^{-\alpha R}\right)
 \end{aligned}
 $$
 
-$\alpha > 0$ より，$R \to \infty$ の極限で $\int_{C_R} g(z)\,\mathrm{d}z \to 0$ となります。
+$\alpha > 0$ より，$R \to \infty$ の極限で $\int_{C_R} g(z)\,dz \to 0$ となります。
 
 以上の結果をコーシーの積分定理の式に代入し，$\varepsilon \to +0$，$R \to \infty$ の極限をとります。
 
 $$
-2i\int_0^\infty \frac{\sin\alpha x}{x}\,\mathrm{d}x - i\pi = 0
+2i\int_0^\infty \frac{\sin\alpha x}{x}\,dx - i\pi = 0
 $$
 
 したがって $\alpha > 0$ のとき $I(\alpha) = \dfrac{\pi}{2}$ です。$\alpha = 0$ および $\alpha < 0$ の場合を合わせて結論が得られます。
 
 $$
-\finalanswer{\int_0^\infty \frac{\sin\alpha x}{x}\,\mathrm{d}x =
+\finalanswer{\int_0^\infty \frac{\sin\alpha x}{x}\,dx =
 \begin{cases}
 \dfrac{\pi}{2} & (\alpha > 0) \\[8pt]
 0 & (\alpha = 0) \\[8pt]
@@ -141,7 +141,7 @@ $f(x) = |x|$ は区間 $[-\pi, \pi]$ 上の偶関数です。$b_n$（$n = 1, 2, 
 
 $$
 \begin{aligned}
-b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} |x|\sin nx\,\mathrm{d}x \\
+b_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} |x|\sin nx\,dx \\
 &= 0 \qquad (n = 1, 2, \dots)
 \end{aligned}
 $$
@@ -150,8 +150,8 @@ $$
 
 $$
 \begin{aligned}
-a_0 &= \frac{1}{\pi}\int_{-\pi}^{\pi} |x|\,\mathrm{d}x \\
-&= \frac{2}{\pi}\int_0^\pi x\,\mathrm{d}x \\
+a_0 &= \frac{1}{\pi}\int_{-\pi}^{\pi} |x|\,dx \\
+&= \frac{2}{\pi}\int_0^\pi x\,dx \\
 &= \frac{2}{\pi}\left[\frac{x^2}{2}\right]_0^\pi \\
 &= \pi
 \end{aligned}
@@ -161,9 +161,9 @@ $$
 
 $$
 \begin{aligned}
-a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} |x|\cos nx\,\mathrm{d}x \\
-&= \frac{2}{\pi}\int_0^\pi x\cos nx\,\mathrm{d}x \\
-&= \frac{2}{\pi}\left\{\left[\frac{x\sin nx}{n}\right]_0^\pi - \int_0^\pi \frac{\sin nx}{n}\,\mathrm{d}x\right\} \\
+a_n &= \frac{1}{\pi}\int_{-\pi}^{\pi} |x|\cos nx\,dx \\
+&= \frac{2}{\pi}\int_0^\pi x\cos nx\,dx \\
+&= \frac{2}{\pi}\left\{\left[\frac{x\sin nx}{n}\right]_0^\pi - \int_0^\pi \frac{\sin nx}{n}\,dx\right\} \\
 &= \frac{2}{\pi}\left[\frac{\cos nx}{n^2}\right]_0^\pi \\
 &= \frac{2}{\pi n^2}\bigl((-1)^n - 1\bigr)
 \end{aligned}

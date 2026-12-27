@@ -103,10 +103,10 @@ $$
 \end{aligned}
 $$
 
-オイラー・ラグランジュ方程式 $\dfrac{\mathrm{d}}{\mathrm{d}t}\left(\dfrac{\partial\mathcal{L}}{\partial\dot{q}}\right) - \dfrac{\partial\mathcal{L}}{\partial q} = 0$ を $r$ と $\varphi$ について書きます。したがって，
+オイラー・ラグランジュ方程式 $\dfrac{d}{dt}\left(\dfrac{\partial\mathcal{L}}{\partial\dot{q}}\right) - \dfrac{\partial\mathcal{L}}{\partial q} = 0$ を $r$ と $\varphi$ について書きます。したがって，
 
 $$
-\finalanswer{\mu\frac{\mathrm{d}^2 r}{\mathrm{d}t^2} - \mu r\left(\frac{\mathrm{d}\varphi}{\mathrm{d}t}\right)^2 + \frac{G\mu M}{r^2} = 0,\qquad \frac{\mathrm{d}}{\mathrm{d}t}\left(\mu r^2\frac{\mathrm{d}\varphi}{\mathrm{d}t}\right) = 0}
+\finalanswer{\mu\frac{d^2 r}{dt^2} - \mu r\left(\frac{d\varphi}{dt}\right)^2 + \frac{G\mu M}{r^2} = 0,\qquad \frac{d}{dt}\left(\mu r^2\frac{d\varphi}{dt}\right) = 0}
 $$
 
 ### (2)
@@ -124,7 +124,7 @@ $$
 したがって，
 
 $$
-\finalanswer{E = \frac{1}{2}\mu\left(\frac{\mathrm{d}r}{\mathrm{d}t}\right)^2 + \frac{1}{2}\mu r^2\left(\frac{\mathrm{d}\varphi}{\mathrm{d}t}\right)^2 - \frac{G\mu M}{r},\qquad J = \mu r^2\frac{\mathrm{d}\varphi}{\mathrm{d}t}}
+\finalanswer{E = \frac{1}{2}\mu\left(\frac{dr}{dt}\right)^2 + \frac{1}{2}\mu r^2\left(\frac{d\varphi}{dt}\right)^2 - \frac{G\mu M}{r},\qquad J = \mu r^2\frac{d\varphi}{dt}}
 $$
 
 ### (3)
@@ -132,7 +132,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}J}{\mathrm{d}t} &= \frac{\mathrm{d}}{\mathrm{d}t}\left(\mu r^2\dot{\varphi}\right) \\
+\frac{dJ}{dt} &= \frac{d}{dt}\left(\mu r^2\dot{\varphi}\right) \\
 &= 0
 \end{aligned}
 $$
@@ -143,9 +143,9 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}E}{\mathrm{d}t} &= \mu\dot{r}\ddot{r} + \mu r\dot{r}\dot{\varphi}^2 + \mu r^2\dot{\varphi}\ddot{\varphi} + \frac{G\mu M}{r^2}\dot{r} \\
+\frac{dE}{dt} &= \mu\dot{r}\ddot{r} + \mu r\dot{r}\dot{\varphi}^2 + \mu r^2\dot{\varphi}\ddot{\varphi} + \frac{G\mu M}{r^2}\dot{r} \\
 &= \dot{r}\left(\mu\ddot{r} - \mu r\dot{\varphi}^2 + \frac{G\mu M}{r^2}\right) + \dot{\varphi}\left(2\mu r\dot{r}\dot{\varphi} + \mu r^2\ddot{\varphi}\right) \\
-&= \dot{r}\left(\mu\ddot{r} - \mu r\dot{\varphi}^2 + \frac{G\mu M}{r^2}\right) + \dot{\varphi}\frac{\mathrm{d}}{\mathrm{d}t}\left(\mu r^2\dot{\varphi}\right) \\
+&= \dot{r}\left(\mu\ddot{r} - \mu r\dot{\varphi}^2 + \frac{G\mu M}{r^2}\right) + \dot{\varphi}\frac{d}{dt}\left(\mu r^2\dot{\varphi}\right) \\
 &= 0
 \end{aligned}
 $$
@@ -156,14 +156,14 @@ $$
 $\mu,M$ を定数として，式 (3) の $E=-\dfrac{G\mu M}{2a}$ を時間 $t$ で微分します。
 
 $$
-\frac{\mathrm{d}E}{\mathrm{d}t} = \frac{G\mu M}{2a^2}\frac{\mathrm{d}a}{\mathrm{d}t}
+\frac{dE}{dt} = \frac{G\mu M}{2a^2}\frac{da}{dt}
 $$
 
-これを式 (4), (5) の $\dfrac{\mathrm{d}E}{\mathrm{d}t} = -\dfrac{32 G^4 \mu^2 M^3}{5 c^5 a^5}$ に代入して $\dfrac{\mathrm{d}a}{\mathrm{d}t}$ について解きます。
+これを式 (4), (5) の $\dfrac{dE}{dt} = -\dfrac{32 G^4 \mu^2 M^3}{5 c^5 a^5}$ に代入して $\dfrac{da}{dt}$ について解きます。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}a}{\mathrm{d}t} &= -\frac{2a^2}{G\mu M}\cdot\frac{32 G^4 \mu^2 M^3}{5 c^5 a^5} \\
+\frac{da}{dt} &= -\frac{2a^2}{G\mu M}\cdot\frac{32 G^4 \mu^2 M^3}{5 c^5 a^5} \\
 &= -\frac{64 G^3 \mu M^2}{5 c^5 a^3}
 \end{aligned}
 $$
@@ -171,7 +171,7 @@ $$
 したがって，
 
 $$
-\finalanswer{\frac{\mathrm{d}a}{\mathrm{d}t} = -\frac{64 G^3 \mu M^2}{5 c^5 a^3}}
+\finalanswer{\frac{da}{dt} = -\frac{64 G^3 \mu M^2}{5 c^5 a^3}}
 $$
 
 ### (5)
@@ -179,8 +179,8 @@ $$
 
 $$
 \begin{aligned}
-P^{5/3}\,\mathrm{d}P &= -A P_{\mathrm{c}}^{5/3}\,\mathrm{d}t \\
-\int_{P_0}^{0} P^{5/3}\,\mathrm{d}P &= -A P_{\mathrm{c}}^{5/3}\int_{0}^{\tau_{\mathrm{GW}}} \mathrm{d}t \\
+P^{5/3}\,dP &= -A P_{\mathrm{c}}^{5/3}\,dt \\
+\int_{P_0}^{0} P^{5/3}\,dP &= -A P_{\mathrm{c}}^{5/3}\int_{0}^{\tau_{\mathrm{GW}}} dt \\
 -\frac{3}{8}P_0^{8/3} &= -A P_{\mathrm{c}}^{5/3}\tau_{\mathrm{GW}}
 \end{aligned}
 $$
@@ -196,16 +196,16 @@ $$
 
 $$
 \begin{aligned}
-\frac{2}{P}\frac{\mathrm{d}P}{\mathrm{d}t} &= \frac{3}{a}\frac{\mathrm{d}a}{\mathrm{d}t} \\
-\frac{\mathrm{d}P}{\mathrm{d}t} &= \frac{3P}{2a}\frac{\mathrm{d}a}{\mathrm{d}t}
+\frac{2}{P}\frac{dP}{dt} &= \frac{3}{a}\frac{da}{dt} \\
+\frac{dP}{dt} &= \frac{3P}{2a}\frac{da}{dt}
 \end{aligned}
 $$
 
-となります。これに問4の $\dfrac{\mathrm{d}a}{\mathrm{d}t}$ と式 (7) から得られる $a = \left(\dfrac{GM}{4\pi^2}\right)^{1/3} P^{2/3}$ を代入します。
+となります。これに問4の $\dfrac{da}{dt}$ と式 (7) から得られる $a = \left(\dfrac{GM}{4\pi^2}\right)^{1/3} P^{2/3}$ を代入します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}P}{\mathrm{d}t}
+\frac{dP}{dt}
 &= \frac{3P}{2a}\left(-\frac{64 G^3 \mu M^2}{5 c^5 a^3}\right) \\
 &= -\frac{96}{5}\frac{G^3 \mu M^2 P}{c^5 a^4} \\
 &= -\frac{96}{5}\frac{G^3 \mu M^2 P}{c^5}\left(\frac{4\pi^2}{GM}\right)^{4/3} P^{-8/3} \\

@@ -169,11 +169,11 @@ $$
 
 ### (4)
 
-ハイゼンベルグ表示における任意の時刻 $t$ で正準交換関係 $[\mathbf{x}(t), \mathbf{p}(t)] = i\hbar$ が成り立ちます。ハミルトニアン $\mathbf{H}$ は時間に依存せず $\mathbf{H} = \dfrac{\mathbf{p}(t)^2}{2m} + \dfrac{m\omega^2}{2}\mathbf{x}(t)^2$ と書くことができます。ハイゼンベルグ方程式 $\dfrac{\mathrm{d}\mathbf{A}}{\mathrm{d}t} = \dfrac{1}{i\hbar}[\mathbf{A}, \mathbf{H}]$ を計算します。
+ハイゼンベルグ表示における任意の時刻 $t$ で正準交換関係 $[\mathbf{x}(t), \mathbf{p}(t)] = i\hbar$ が成り立ちます。ハミルトニアン $\mathbf{H}$ は時間に依存せず $\mathbf{H} = \dfrac{\mathbf{p}(t)^2}{2m} + \dfrac{m\omega^2}{2}\mathbf{x}(t)^2$ と書くことができます。ハイゼンベルグ方程式 $\dfrac{d\mathbf{A}}{dt} = \dfrac{1}{i\hbar}[\mathbf{A}, \mathbf{H}]$ を計算します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\mathbf{x}(t)}{\mathrm{d}t} &= \frac{1}{i\hbar}\left[\mathbf{x}(t),\ \frac{\mathbf{p}(t)^2}{2m}\right] \\
+\frac{d\mathbf{x}(t)}{dt} &= \frac{1}{i\hbar}\left[\mathbf{x}(t),\ \frac{\mathbf{p}(t)^2}{2m}\right] \\
 &= \frac{1}{2mi\hbar}\Bigl(\mathbf{p}(t)[\mathbf{x}(t), \mathbf{p}(t)] + [\mathbf{x}(t), \mathbf{p}(t)]\mathbf{p}(t)\Bigr) \\
 &= \frac{1}{2mi\hbar}\bigl(2i\hbar\mathbf{p}(t)\bigr) \\
 &= \frac{\mathbf{p}(t)}{m}
@@ -182,7 +182,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\mathbf{p}(t)}{\mathrm{d}t} &= \frac{1}{i\hbar}\left[\mathbf{p}(t),\ \frac{m\omega^2}{2}\mathbf{x}(t)^2\right] \\
+\frac{d\mathbf{p}(t)}{dt} &= \frac{1}{i\hbar}\left[\mathbf{p}(t),\ \frac{m\omega^2}{2}\mathbf{x}(t)^2\right] \\
 &= \frac{m\omega^2}{2i\hbar}\Bigl(\mathbf{x}(t)[\mathbf{p}(t), \mathbf{x}(t)] + [\mathbf{p}(t), \mathbf{x}(t)]\mathbf{x}(t)\Bigr) \\
 &= \frac{m\omega^2}{2i\hbar}\bigl(-2i\hbar\mathbf{x}(t)\bigr) \\
 &= -m\omega^2\mathbf{x}(t)
@@ -192,7 +192,7 @@ $$
 したがって，ハイゼンベルグ方程式は次式となります。
 
 $$
-\finalanswer{\frac{\mathrm{d}\mathbf{x}(t)}{\mathrm{d}t} = \frac{\mathbf{p}(t)}{m}, \qquad \frac{\mathrm{d}\mathbf{p}(t)}{\mathrm{d}t} = -m\omega^2\mathbf{x}(t)}
+\finalanswer{\frac{d\mathbf{x}(t)}{dt} = \frac{\mathbf{p}(t)}{m}, \qquad \frac{d\mathbf{p}(t)}{dt} = -m\omega^2\mathbf{x}(t)}
 $$
 
 ### (5)
@@ -201,7 +201,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}^2\mathbf{x}(t)}{\mathrm{d}t^2} &= \frac{1}{m}\frac{\mathrm{d}\mathbf{p}(t)}{\mathrm{d}t} \\
+\frac{d^2\mathbf{x}(t)}{dt^2} &= \frac{1}{m}\frac{d\mathbf{p}(t)}{dt} \\
 &= -\omega^2\mathbf{x}(t)
 \end{aligned}
 $$

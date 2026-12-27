@@ -39,7 +39,7 @@ $$
 と書ける。このとき，動径関数は
 
 $$
-\left\{\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}r^2\frac{\mathrm{d}}{\mathrm{d}r} - \frac{\ell(\ell + 1)}{r^2}\right\}f_\ell(r) = 0
+\left\{\frac{1}{r^2}\frac{d}{dr}r^2\frac{d}{dr} - \frac{\ell(\ell + 1)}{r^2}\right\}f_\ell(r) = 0
 $$
 
 に従う。この方程式の液滴内部で正則な解は $f_\ell(r) = r^\ell$ であることを示せ。その際，他の独立解は原点（$r = 0$）で正則でないことを確かめよ。
@@ -58,7 +58,7 @@ $$
 \frac{\partial}{\partial t}R(\theta, \varphi, t) = -\left.\frac{\partial}{\partial r}\chi(r, \theta, \varphi, t)\right|_{r = R}
 $$
 
-の関係が成り立つとして，速度ポテンシャル $\chi(\vec{r}, t)$ を $\dot{q}(t)$（$\equiv \dfrac{\mathrm{d}q}{\mathrm{d}t}$）を用いて表せ。ただし，変形は微小なので，右辺で $r = R$ を $r = R_0$ と近似して良いものとする。
+の関係が成り立つとして，速度ポテンシャル $\chi(\vec{r}, t)$ を $\dot{q}(t)$（$\equiv \dfrac{dq}{dt}$）を用いて表せ。ただし，変形は微小なので，右辺で $r = R$ を $r = R_0$ と近似して良いものとする。
 
 (ii) 液滴内部の速度分布 $(v_x, v_y, v_z)$ を，$Y_{20}(\theta, \varphi) = \sqrt{\dfrac{5}{16\pi}}(3\cos^2\theta - 1)$ を使って求めよ。次に，液滴内部の全運動エネルギーを計算せよ。ただし，積分は，変形が小さいとして，半径 $R_0$ の球内で行えば良い。
 
@@ -146,7 +146,7 @@ $$
 動径方程式を展開します。
 
 $$
-\frac{\mathrm{d}^2 f_\ell}{\mathrm{d}r^2} + \frac{2}{r}\frac{\mathrm{d}f_\ell}{\mathrm{d}r} - \frac{\ell(\ell + 1)}{r^2}f_\ell = 0
+\frac{d^2 f_\ell}{dr^2} + \frac{2}{r}\frac{df_\ell}{dr} - \frac{\ell(\ell + 1)}{r^2}f_\ell = 0
 $$
 
 これはオイラー型の2階線形常微分方程式なので，$f_\ell(r) = r^\alpha$ を代入します。
@@ -222,22 +222,22 @@ $$
 
 $$
 \begin{aligned}
-T &= \frac{1}{2}\rho_0\int_{r \le R_0} (v_x^2 + v_y^2 + v_z^2)\,\mathrm{d}^3r \\
-&= \frac{1}{2}\rho_0\frac{5\dot{q}^2}{16\pi R_0^2}\int_{r \le R_0} (x^2 + y^2 + 4z^2)\,\mathrm{d}^3r
+T &= \frac{1}{2}\rho_0\int_{r \le R_0} (v_x^2 + v_y^2 + v_z^2)\,d^3r \\
+&= \frac{1}{2}\rho_0\frac{5\dot{q}^2}{16\pi R_0^2}\int_{r \le R_0} (x^2 + y^2 + 4z^2)\,d^3r
 \end{aligned}
 $$
 
-球領域 $r \le R_0$ の対称性より，$\int_{r \le R_0} x^2\,\mathrm{d}^3r$，$\int_{r \le R_0} y^2\,\mathrm{d}^3r$，$\int_{r \le R_0} z^2\,\mathrm{d}^3r$ はすべて等しく，それぞれの値は次の通りです。
+球領域 $r \le R_0$ の対称性より，$\int_{r \le R_0} x^2\,d^3r$，$\int_{r \le R_0} y^2\,d^3r$，$\int_{r \le R_0} z^2\,d^3r$ はすべて等しく，それぞれの値は次の通りです。
 
 $$
 \begin{aligned}
-\int_{r \le R_0} x^2\,\mathrm{d}^3r &= \frac{1}{3}\int_{r \le R_0} r^2\,\mathrm{d}^3r \\
-&= \frac{1}{3}\int_0^{R_0} 4\pi r^4\,\mathrm{d}r \\
+\int_{r \le R_0} x^2\,d^3r &= \frac{1}{3}\int_{r \le R_0} r^2\,d^3r \\
+&= \frac{1}{3}\int_0^{R_0} 4\pi r^4\,dr \\
 &= \frac{4\pi}{15}R_0^5
 \end{aligned}
 $$
 
-したがって $\int_{r \le R_0}(x^2 + y^2 + 4z^2)\,\mathrm{d}^3r$ は $6 \cdot \dfrac{4\pi}{15}R_0^5$ すなわち $\dfrac{8\pi}{5}R_0^5$ となります。これを $T$ の式に代入します。
+したがって $\int_{r \le R_0}(x^2 + y^2 + 4z^2)\,d^3r$ は $6 \cdot \dfrac{4\pi}{15}R_0^5$ すなわち $\dfrac{8\pi}{5}R_0^5$ となります。これを $T$ の式に代入します。
 
 $$
 \begin{aligned}
@@ -297,7 +297,7 @@ $\hat{a}_{\mathrm{H}}(t) = e^{i\hat{H}t/\hbar}\hat{a}e^{-i\hat{H}t/\hbar}$ を�
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\hat{a}_{\mathrm{H}}(t)}{\mathrm{d}t} &= \frac{i}{\hbar}e^{i\hat{H}t/\hbar}[\hat{H}, \hat{a}]e^{-i\hat{H}t/\hbar} \\
+\frac{d\hat{a}_{\mathrm{H}}(t)}{dt} &= \frac{i}{\hbar}e^{i\hat{H}t/\hbar}[\hat{H}, \hat{a}]e^{-i\hat{H}t/\hbar} \\
 &= i\omega e^{i\hat{H}t/\hbar}[\hat{a}^\dagger\hat{a}, \hat{a}]e^{-i\hat{H}t/\hbar}
 \end{aligned}
 $$
@@ -306,7 +306,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\hat{a}_{\mathrm{H}}(t)}{\mathrm{d}t} &= -i\omega e^{i\hat{H}t/\hbar}\hat{a}e^{-i\hat{H}t/\hbar} \\
+\frac{d\hat{a}_{\mathrm{H}}(t)}{dt} &= -i\omega e^{i\hat{H}t/\hbar}\hat{a}e^{-i\hat{H}t/\hbar} \\
 &= -i\omega\hat{a}_{\mathrm{H}}(t)
 \end{aligned}
 $$

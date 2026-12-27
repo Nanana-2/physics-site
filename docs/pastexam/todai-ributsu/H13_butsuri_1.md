@@ -105,7 +105,7 @@ $$
 時間によらない1次元シュレディンガー方程式は次の通りです。
 
 $$
--\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\psi(x)}{\mathrm{d}x^2} + U(x)\psi(x) = E\psi(x)
+-\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2} + U(x)\psi(x) = E\psi(x)
 $$
 
 束縛状態では $-U_0 < E < 0$ です。正の定数 $k$ と $\kappa$ を次で定めます。
@@ -118,8 +118,8 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2} + k^2\psi &= 0 \qquad (|x| < a) \\
-\frac{\mathrm{d}^2\psi}{\mathrm{d}x^2} - \kappa^2\psi &= 0 \qquad (|x| > a)
+\frac{d^2\psi}{dx^2} + k^2\psi &= 0 \qquad (|x| < a) \\
+\frac{d^2\psi}{dx^2} - \kappa^2\psi &= 0 \qquad (|x| > a)
 \end{aligned}
 $$
 
@@ -131,7 +131,7 @@ $$
 \psi(x) = \begin{cases} A\cos(kx) & (|x| \le a) \\ B e^{-\kappa|x|} & (|x| > a) \end{cases}
 $$
 
-境界 $x = a$ で $\psi(x)$ と $\dfrac{\mathrm{d}\psi}{\mathrm{d}x}$ が連続になる条件を書きます。
+境界 $x = a$ で $\psi(x)$ と $\dfrac{d\psi}{dx}$ が連続になる条件を書きます。
 
 $$
 \begin{aligned}
@@ -249,8 +249,8 @@ $$
 
 $$
 \begin{aligned}
-\int_{-a}^{a} |\psi(x)|^2\,\mathrm{d}x &= 2\int_0^a \cos^2(kx)\,\mathrm{d}x \\
-&= \int_0^a \bigl(1 + \cos(2kx)\bigr)\,\mathrm{d}x \\
+\int_{-a}^{a} |\psi(x)|^2\,dx &= 2\int_0^a \cos^2(kx)\,dx \\
+&= \int_0^a \bigl(1 + \cos(2kx)\bigr)\,dx \\
 &= a + \frac{\sin(2ka)}{2k}
 \end{aligned}
 $$
@@ -259,7 +259,7 @@ $$
 
 $$
 \begin{aligned}
-\int_{|x| > a} |\psi(x)|^2\,\mathrm{d}x &= 2\cos^2(ka)\int_a^\infty e^{-2\kappa(x-a)}\,\mathrm{d}x \\
+\int_{|x| > a} |\psi(x)|^2\,dx &= 2\cos^2(ka)\int_a^\infty e^{-2\kappa(x-a)}\,dx \\
 &= 2\cos^2(ka)\cdot\frac{1}{2\kappa} \\
 &= \frac{\cos^2(ka)}{\kappa}
 \end{aligned}

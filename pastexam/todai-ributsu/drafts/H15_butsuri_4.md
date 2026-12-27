@@ -52,11 +52,11 @@ $$
 
 ### (1)
 
-円板の中心を原点とし，円板を含む面を $xy$ 平面，面に垂直な軸を $z$ 軸とします。半径 $r$ から $r + \mathrm{d}r$ の薄い円環の質量は $\mathrm{d}m = 2\pi r d\rho\,\mathrm{d}r$ なので，$z$ 軸まわりの慣性モーメント $I_z$ は次式になります。
+円板の中心を原点とし，円板を含む面を $xy$ 平面，面に垂直な軸を $z$ 軸とします。半径 $r$ から $r + dr$ の薄い円環の質量は $dm = 2\pi r d\rho\,dr$ なので，$z$ 軸まわりの慣性モーメント $I_z$ は次式になります。
 
 $$
 \begin{aligned}
-I_z &= \int_{0}^{a} r^2\,(2\pi r d\rho)\,\mathrm{d}r \\
+I_z &= \int_{0}^{a} r^2\,(2\pi r d\rho)\,dr \\
 &= 2\pi\rho d\left[\frac{r^4}{4}\right]_{0}^{a} \\
 &= \frac{1}{2}\pi\rho d a^4
 \end{aligned}
@@ -70,12 +70,12 @@ $$
 
 ### (2)
 
-球の中心を原点とし，$z$ 軸に垂直な面で球を厚さ $\mathrm{d}z$ の薄い円板に分割します。高さ $z$（$-a \le z \le a$）にある円板の半径は $\sqrt{a^2 - z^2}$ なので，設問 (1) の $I_z$ の結果を用いて $z$ 軸まわりの慣性モーメント $I$ を積分します。
+球の中心を原点とし，$z$ 軸に垂直な面で球を厚さ $dz$ の薄い円板に分割します。高さ $z$（$-a \le z \le a$）にある円板の半径は $\sqrt{a^2 - z^2}$ なので，設問 (1) の $I_z$ の結果を用いて $z$ 軸まわりの慣性モーメント $I$ を積分します。
 
 $$
 \begin{aligned}
-I &= \int_{-a}^{a} \frac{1}{2}\pi\rho\bigl(a^2 - z^2\bigr)^2\,\mathrm{d}z \\
-&= \pi\rho\int_{0}^{a} \bigl(a^4 - 2a^2 z^2 + z^4\bigr)\mathrm{d}z \\
+I &= \int_{-a}^{a} \frac{1}{2}\pi\rho\bigl(a^2 - z^2\bigr)^2\,dz \\
+&= \pi\rho\int_{0}^{a} \bigl(a^4 - 2a^2 z^2 + z^4\bigr)dz \\
 &= \pi\rho\left[a^4 z - \frac{2}{3}a^2 z^3 + \frac{1}{5}z^5\right]_{0}^{a} \\
 &= \frac{8}{15}\pi\rho a^5
 \end{aligned}
@@ -99,13 +99,13 @@ $$
 質量中心の並進の運動方程式と重心まわりの回転の運動方程式を立てます。
 
 $$
-M\frac{\mathrm{d}v}{\mathrm{d}t} = -\mu' Mg, \qquad I\frac{\mathrm{d}\omega}{\mathrm{d}t} = a\mu' Mg
+M\frac{dv}{dt} = -\mu' Mg, \qquad I\frac{d\omega}{dt} = a\mu' Mg
 $$
 
 $I = \dfrac{2}{5}Ma^2$ を代入してそれぞれの加速度を求めます。
 
 $$
-\frac{\mathrm{d}v}{\mathrm{d}t} = -\mu' g, \qquad \frac{\mathrm{d}\omega}{\mathrm{d}t} = \frac{5\mu' g}{2a}
+\frac{dv}{dt} = -\mu' g, \qquad \frac{d\omega}{dt} = \frac{5\mu' g}{2a}
 $$
 
 初期条件 $v(0) = v_0$，$\omega(0) = 0$ のもとで時刻 $t$ まで積分します。
@@ -170,28 +170,28 @@ $$
 斜面に沿って上向きに座標 $s$ をとり，斜面を上る向きの回転角速度を $\omega$ とします。斜面から球にはたらく静止摩擦力を斜面上向きを正として $f$ とおきます。並進と回転の運動方程式は次式です。
 
 $$
-M\frac{\mathrm{d}^2 s}{\mathrm{d}t^2} = -Mg\sin\theta + f, \qquad I\frac{\mathrm{d}\omega}{\mathrm{d}t} = -af
+M\frac{d^2 s}{dt^2} = -Mg\sin\theta + f, \qquad I\frac{d\omega}{dt} = -af
 $$
 
-滑らずに転がる条件 $\dfrac{\mathrm{d}^2 s}{\mathrm{d}t^2} = a\dfrac{\mathrm{d}\omega}{\mathrm{d}t}$ と $I = \dfrac{2}{5}Ma^2$ を第2式に代入して $f$ を表します。
+滑らずに転がる条件 $\dfrac{d^2 s}{dt^2} = a\dfrac{d\omega}{dt}$ と $I = \dfrac{2}{5}Ma^2$ を第2式に代入して $f$ を表します。
 
 $$
-f = -\frac{2}{5}M\frac{\mathrm{d}^2 s}{\mathrm{d}t^2}
+f = -\frac{2}{5}M\frac{d^2 s}{dt^2}
 $$
 
 これを第1式に代入します。
 
 $$
-M\frac{\mathrm{d}^2 s}{\mathrm{d}t^2} = -Mg\sin\theta - \frac{2}{5}M\frac{\mathrm{d}^2 s}{\mathrm{d}t^2}
+M\frac{d^2 s}{dt^2} = -Mg\sin\theta - \frac{2}{5}M\frac{d^2 s}{dt^2}
 $$
 
 移項して整理します。
 
 $$
-\frac{7}{5}M\frac{\mathrm{d}^2 s}{\mathrm{d}t^2} = -Mg\sin\theta
+\frac{7}{5}M\frac{d^2 s}{dt^2} = -Mg\sin\theta
 $$
 
-よって $\dfrac{\mathrm{d}^2 s}{\mathrm{d}t^2} = -\dfrac{5}{7}g\sin\theta$ であり，必要な静止摩擦力 $f$ は次式になります。
+よって $\dfrac{d^2 s}{dt^2} = -\dfrac{5}{7}g\sin\theta$ であり，必要な静止摩擦力 $f$ は次式になります。
 
 $$
 \begin{aligned}

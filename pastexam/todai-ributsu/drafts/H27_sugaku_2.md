@@ -88,13 +88,13 @@ $G$ を時間に戻す $\omega$ の積分では，$t < t'$ のときと $t>t'$ �
 $f(t, x)$ の $x$ に関するフーリエ変換を $\hat{f}(t, k)$ とし，逆変換を
 
 $$
-f(t, x) = \int_{-\infty}^{\infty} \frac{\mathrm{d}k}{2\pi}\,\hat{f}(t, k) e^{-ikx}
+f(t, x) = \int_{-\infty}^{\infty} \frac{dk}{2\pi}\,\hat{f}(t, k) e^{-ikx}
 $$
 
 と表します。これを $S(t, x) = 0$ の式 (1) に代入します。
 
 $$
-\int_{-\infty}^{\infty} \frac{\mathrm{d}k}{2\pi}\left(\frac{\partial\hat{f}(t, k)}{\partial t} + \lambda k^2\hat{f}(t, k)\right)e^{-ikx} = 0
+\int_{-\infty}^{\infty} \frac{dk}{2\pi}\left(\frac{\partial\hat{f}(t, k)}{\partial t} + \lambda k^2\hat{f}(t, k)\right)e^{-ikx} = 0
 $$
 
 フーリエ変換の一意性より，各 $k$ に対して
@@ -111,8 +111,8 @@ $$
 $$
 \begin{aligned}
 \left(\frac{\partial}{\partial t} - \lambda\frac{\partial^2}{\partial x^2}\right)f(t, x)
-&= \int_{-\infty}^{\infty}\mathrm{d}t'\int_{-\infty}^{\infty}\mathrm{d}x'\left[\left(\frac{\partial}{\partial t} - \lambda\frac{\partial^2}{\partial x^2}\right)G(t, x, t', x')\right]S(t', x') \\
-&= \int_{-\infty}^{\infty}\mathrm{d}t'\int_{-\infty}^{\infty}\mathrm{d}x'\,\delta(t - t')\delta(x - x')S(t', x') \\
+&= \int_{-\infty}^{\infty}dt'\int_{-\infty}^{\infty}dx'\left[\left(\frac{\partial}{\partial t} - \lambda\frac{\partial^2}{\partial x^2}\right)G(t, x, t', x')\right]S(t', x') \\
+&= \int_{-\infty}^{\infty}dt'\int_{-\infty}^{\infty}dx'\,\delta(t - t')\delta(x - x')S(t', x') \\
 &= S(t, x)
 \end{aligned}
 $$
@@ -125,8 +125,8 @@ $$
 $$
 \begin{aligned}
 \left(\frac{\partial}{\partial t} - \lambda\frac{\partial^2}{\partial x^2}\right)G(t, x, t', x')
-&= C\int_{-\infty}^{\infty}\frac{\mathrm{d}\omega}{2\pi}\int_{-\infty}^{\infty}\frac{\mathrm{d}k}{2\pi}\,\frac{i\omega + \lambda k^2}{\omega - i\alpha\lambda k^2} e^{i\omega(t - t') - ik(x - x')} \\
-&= iC\int_{-\infty}^{\infty}\frac{\mathrm{d}\omega}{2\pi}\int_{-\infty}^{\infty}\frac{\mathrm{d}k}{2\pi}\,\frac{\omega - i\lambda k^2}{\omega - i\alpha\lambda k^2} e^{i\omega(t - t') - ik(x - x')}
+&= C\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\int_{-\infty}^{\infty}\frac{dk}{2\pi}\,\frac{i\omega + \lambda k^2}{\omega - i\alpha\lambda k^2} e^{i\omega(t - t') - ik(x - x')} \\
+&= iC\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\int_{-\infty}^{\infty}\frac{dk}{2\pi}\,\frac{\omega - i\lambda k^2}{\omega - i\alpha\lambda k^2} e^{i\omega(t - t') - ik(x - x')}
 \end{aligned}
 $$
 
@@ -134,7 +134,7 @@ $\alpha = 1$ と選ぶと分子と分母が約分されて $1$ となり，さ�
 
 $$
 \begin{aligned}
-\left(\frac{\partial}{\partial t} - \lambda\frac{\partial^2}{\partial x^2}\right)G(t, x, t', x') &= \left(\int_{-\infty}^{\infty}\frac{\mathrm{d}\omega}{2\pi} e^{i\omega(t - t')}\right)\left(\int_{-\infty}^{\infty}\frac{\mathrm{d}k}{2\pi} e^{-ik(x - x')}\right) \\
+\left(\frac{\partial}{\partial t} - \lambda\frac{\partial^2}{\partial x^2}\right)G(t, x, t', x') &= \left(\int_{-\infty}^{\infty}\frac{d\omega}{2\pi} e^{i\omega(t - t')}\right)\left(\int_{-\infty}^{\infty}\frac{dk}{2\pi} e^{-ik(x - x')}\right) \\
 &= \delta(t - t')\delta(x - x')
 \end{aligned}
 $$
@@ -149,7 +149,7 @@ $$
 問3の結果より，$\omega$ に関する積分は
 
 $$
-I_\omega(t - t', k) = -i\int_{-\infty}^{\infty}\frac{\mathrm{d}\omega}{2\pi}\frac{e^{i\omega(t - t')}}{\omega - i\lambda k^2}
+I_\omega(t - t', k) = -i\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\frac{e^{i\omega(t - t')}}{\omega - i\lambda k^2}
 $$
 
 です。被積分関数の極は $\omega = i\lambda k^2$ であり，$k \neq 0$ かつ $\lambda > 0$ より複素 $\omega$ 平面の上半平面 $\operatorname{Im}\omega > 0$ にあります。 $k=0$ は $k\to0$ の極限で扱い，実軸上の極には $\omega-i0^+$ の処方を用います。
@@ -168,7 +168,7 @@ $$
 したがって，$\omega$ についての積分結果は
 
 $$
-\finalanswer{-i\int_{-\infty}^{\infty}\frac{\mathrm{d}\omega}{2\pi}\frac{e^{i\omega(t - t')}}{\omega - i\lambda k^2} = \begin{cases} 0 & (t < t') \\ e^{-\lambda k^2(t - t')} & (t > t') \end{cases}}
+\finalanswer{-i\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\frac{e^{i\omega(t - t')}}{\omega - i\lambda k^2} = \begin{cases} 0 & (t < t') \\ e^{-\lambda k^2(t - t')} & (t > t') \end{cases}}
 $$
 
 ### (5)
@@ -179,8 +179,8 @@ $t > t'$ のときは，問4の結果を $k$ で積分し，平方完成と式 (
 $$
 \begin{aligned}
 G(t, x, t', x')
-&= \int_{-\infty}^{\infty}\frac{\mathrm{d}k}{2\pi}\exp\bigl[-\lambda(t - t')k^2 - ik(x - x')\bigr] \\
-&= \frac{1}{2\pi}\exp\left[-\frac{(x - x')^2}{4\lambda(t - t')}\right]\int_{-\infty}^{\infty}\exp\left[-\lambda(t - t')\left(k + \frac{i(x - x')}{2\lambda(t - t')}\right)^2\right]\mathrm{d}k \\
+&= \int_{-\infty}^{\infty}\frac{dk}{2\pi}\exp\bigl[-\lambda(t - t')k^2 - ik(x - x')\bigr] \\
+&= \frac{1}{2\pi}\exp\left[-\frac{(x - x')^2}{4\lambda(t - t')}\right]\int_{-\infty}^{\infty}\exp\left[-\lambda(t - t')\left(k + \frac{i(x - x')}{2\lambda(t - t')}\right)^2\right]dk \\
 &= \frac{1}{2\pi}\sqrt{\frac{\pi}{\lambda(t - t')}}\exp\left[-\frac{(x - x')^2}{4\lambda(t - t')}\right] \\
 &= \frac{1}{\sqrt{4\pi\lambda(t - t')}}\exp\left[-\frac{(x - x')^2}{4\lambda(t - t')}\right]
 \end{aligned}
@@ -199,9 +199,9 @@ $t > 0$ のときは $t'$ 積分により $t' = 0$ が選ばれ，$\cos(px') = \
 
 $$
 \begin{aligned}
-f(t, x) &= \int_{-\infty}^{\infty} G(t, x, 0, x')\cos(px')\,\mathrm{d}x' \\
-&= \operatorname{Re}\left[\frac{1}{\sqrt{4\pi\lambda t}}\int_{-\infty}^{\infty}\exp\left(-\frac{(x' - x)^2}{4\lambda t} + ipx'\right)\mathrm{d}x'\right] \\
-&= \operatorname{Re}\left[\frac{e^{ipx}}{\sqrt{4\pi\lambda t}}\int_{-\infty}^{\infty}\exp\left(-\frac{u^2}{4\lambda t} + ipu\right)\mathrm{d}u\right] \\
+f(t, x) &= \int_{-\infty}^{\infty} G(t, x, 0, x')\cos(px')\,dx' \\
+&= \operatorname{Re}\left[\frac{1}{\sqrt{4\pi\lambda t}}\int_{-\infty}^{\infty}\exp\left(-\frac{(x' - x)^2}{4\lambda t} + ipx'\right)dx'\right] \\
+&= \operatorname{Re}\left[\frac{e^{ipx}}{\sqrt{4\pi\lambda t}}\int_{-\infty}^{\infty}\exp\left(-\frac{u^2}{4\lambda t} + ipu\right)du\right] \\
  &= \operatorname{Re}\left[e^{ipx}\,e^{-\lambda p^2 t}\right] \\
 &= e^{-\lambda p^2 t}\cos(px)
 \end{aligned}

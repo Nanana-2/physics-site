@@ -85,7 +85,7 @@ $$
 両辺を $x = -\epsilon$ から $x = \epsilon$（$\epsilon > 0$）まで積分します。
 
 $$
-\int_{-\epsilon}^{\epsilon} \psi''(x)\,\mathrm{d}x - v\int_{-\epsilon}^{\epsilon} \delta(x)\psi(x)\,\mathrm{d}x = -\frac{2mE}{\hbar^2}\int_{-\epsilon}^{\epsilon}\psi(x)\,\mathrm{d}x
+\int_{-\epsilon}^{\epsilon} \psi''(x)\,dx - v\int_{-\epsilon}^{\epsilon} \delta(x)\psi(x)\,dx = -\frac{2mE}{\hbar^2}\int_{-\epsilon}^{\epsilon}\psi(x)\,dx
 $$
 
 左辺第1項は $\psi'(\epsilon) - \psi'(-\epsilon)$，第2項は $-v\psi(0)$ です。波動関数 $\psi(x)$ は $x = 0$ で連続かつ有界なので，$\epsilon \to 0+$ の極限で右辺の積分は $0$ に収束します。よって次式が得られます。

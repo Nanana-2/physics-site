@@ -194,7 +194,7 @@ $$
 m(T) \approx \pm\sqrt{3\left(1 - \frac{T}{T_c}\right)} \quad (T \to T_c - 0)
 $$
 
-となり，$T = T_c$ で $\dfrac{\mathrm{d}m}{\mathrm{d}T}$ が発散する特異点をもつことが確かめられます。
+となり，$T = T_c$ で $\dfrac{dm}{dT}$ が発散する特異点をもつことが確かめられます。
 
 $$
 \finalanswer{T_c = \frac{6J}{k_{\mathrm{B}}}}

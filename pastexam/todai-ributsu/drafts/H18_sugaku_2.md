@@ -19,10 +19,10 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 以下の積分を考える。
 
 $$
-S = \int_{x_0}^{x_1} F\bigl(y(x), y'(x)\bigr)\,\mathrm{d}x. \tag{1}
+S = \int_{x_0}^{x_1} F\bigl(y(x), y'(x)\bigr)\,dx. \tag{1}
 $$
 
-ここで，$y'(x) \equiv \mathrm{d}y(x)/\mathrm{d}x$ である。また，$F(y, y')$ および $y(x)$ は，いずれの変数についても何回でも微分可能な連続かつ一価な関数とする。さらに，曲線 $y = y(x)$ の端点は，$y(x_0) = y_0,\ y(x_1) = y_1$ のように固定されているものとする。以下の設問に答えよ。
+ここで，$y'(x) \equiv dy(x)/dx$ である。また，$F(y, y')$ および $y(x)$ は，いずれの変数についても何回でも微分可能な連続かつ一価な関数とする。さらに，曲線 $y = y(x)$ の端点は，$y(x_0) = y_0,\ y(x_1) = y_1$ のように固定されているものとする。以下の設問に答えよ。
 
 (i) 積分 $S$ が曲線 $y = y(x)$ の変化に対して極値をとるための十分条件となる微分方程式を，関数 $y(x)$ の微小変分 $\delta y(x)$ を考える事で導出せよ。
 
@@ -56,37 +56,37 @@ $$
 
 原本では十分条件とありますが，1次変分から導くオイラー・ラグランジュ方程式は，一般には極値の必要条件です。方程式を満たす曲線では1次変分が $0$ になりますが，極小か極大かの判定には高次の変分の確認が必要です。
 
-端点固定の変分は，$\delta y(x_0)=0$，$\delta y(x_1)=0$ を満たします。$\delta y'=\mathrm{d}(\delta y)/\mathrm{d}x$ を用い，第2項を部分積分して1次変分を計算します。
+端点固定の変分は，$\delta y(x_0)=0$，$\delta y(x_1)=0$ を満たします。$\delta y'=d(\delta y)/dx$ を用い，第2項を部分積分して1次変分を計算します。
 
 $$
 \begin{aligned}
-\delta S &= \int_{x_0}^{x_1} \left(\frac{\partial F}{\partial y}\delta y + \frac{\partial F}{\partial y'}\delta y'\right)\mathrm{d}x \\
-&= \int_{x_0}^{x_1} \frac{\partial F}{\partial y}\delta y\,\mathrm{d}x + \left[\frac{\partial F}{\partial y'}\delta y\right]_{x_0}^{x_1} - \int_{x_0}^{x_1} \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial F}{\partial y'}\right)\delta y\,\mathrm{d}x \\
-&= \int_{x_0}^{x_1} \left\{\frac{\partial F}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial F}{\partial y'}\right)\right\}\delta y(x)\,\mathrm{d}x
+\delta S &= \int_{x_0}^{x_1} \left(\frac{\partial F}{\partial y}\delta y + \frac{\partial F}{\partial y'}\delta y'\right)dx \\
+&= \int_{x_0}^{x_1} \frac{\partial F}{\partial y}\delta y\,dx + \left[\frac{\partial F}{\partial y'}\delta y\right]_{x_0}^{x_1} - \int_{x_0}^{x_1} \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right)\delta y\,dx \\
+&= \int_{x_0}^{x_1} \left\{\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right)\right\}\delta y(x)\,dx
 \end{aligned}
 $$
 
 ここで境界条件 $\delta y(x_0)=0$，$\delta y(x_1)=0$ より境界項が $0$ になります。任意の微小変分 $\delta y(x)$ に対して停留条件 $\delta S = 0$ が成り立つためには，変分法の基本補題より被積分関数の中括弧内が恒等的に $0$ でなければなりません。
 
 $$
-\finalanswer{\frac{\partial F}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial F}{\partial y'}\right) = 0}
+\finalanswer{\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) = 0}
 $$
 
 ### (ii)
 
-$F - y'\dfrac{\partial F}{\partial y'}$ を $x$ で全微分します。$F(y, y')$ は $x$ を陽に含まないため，$\dfrac{\mathrm{d}F}{\mathrm{d}x} = \dfrac{\partial F}{\partial y}y' + \dfrac{\partial F}{\partial y'}y''$ です。
+$F - y'\dfrac{\partial F}{\partial y'}$ を $x$ で全微分します。$F(y, y')$ は $x$ を陽に含まないため，$\dfrac{dF}{dx} = \dfrac{\partial F}{\partial y}y' + \dfrac{\partial F}{\partial y'}y''$ です。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}}{\mathrm{d}x}\left(F - y'\frac{\partial F}{\partial y'}\right) &= \left(\frac{\partial F}{\partial y}y' + \frac{\partial F}{\partial y'}y''\right) - y''\frac{\partial F}{\partial y'} - y'\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial F}{\partial y'}\right) \\
-&= y'\left\{\frac{\partial F}{\partial y} - \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial F}{\partial y'}\right)\right\}
+\frac{d}{dx}\left(F - y'\frac{\partial F}{\partial y'}\right) &= \left(\frac{\partial F}{\partial y}y' + \frac{\partial F}{\partial y'}y''\right) - y''\frac{\partial F}{\partial y'} - y'\frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right) \\
+&= y'\left\{\frac{\partial F}{\partial y} - \frac{d}{dx}\left(\frac{\partial F}{\partial y'}\right)\right\}
 \end{aligned}
 $$
 
 設問 (i) のオイラー・ラグランジュ方程式より右辺の中括弧内は $0$ なので，次式が成り立ちます。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}x}\left(F - y'\frac{\partial F}{\partial y'}\right) = 0
+\frac{d}{dx}\left(F - y'\frac{\partial F}{\partial y'}\right) = 0
 $$
 
 したがって，$x$ によらない定数 $C$ を用いて $F - y'\dfrac{\partial F}{\partial y'} = C$ と変形することができます。
@@ -95,13 +95,13 @@ $$
 曲線の弧長要素は次のとおりです。
 
 $$
-\mathrm{d}s=\sqrt{1+y'(x)^2}\,\mathrm{d}x
+ds=\sqrt{1+y'(x)^2}\,dx
 $$
 
 回転の半径は $|y(x)|$ なので，一般の回転面の面積は次の式です。
 
 $$
-\finalanswer{S=2\pi\int_{x_0}^{x_1}|y(x)|\sqrt{1+y'(x)^2}\,\mathrm{d}x}
+\finalanswer{S=2\pi\int_{x_0}^{x_1}|y(x)|\sqrt{1+y'(x)^2}\,dx}
 $$
 
 端点で $y_0,y_1>0$ という条件だけでは，途中でも $y>0$ とは限りません。以下では，軸を横切らない正の半径関数 $y(x)>0$ を考え，$|y|=y$ として停留曲線を求めます。
@@ -120,7 +120,7 @@ $$
 
 $$
 \begin{aligned}
-0&=\frac{\partial F}{\partial y}-\frac{\mathrm{d}}{\mathrm{d}x}\frac{\partial F}{\partial y'}\\
+0&=\frac{\partial F}{\partial y}-\frac{d}{dx}\frac{\partial F}{\partial y'}\\
 &=\frac{2\pi}{(1+y'^2)^{3/2}}\bigl(1+y'^2-yy''\bigr)
 \end{aligned}
 $$
@@ -154,7 +154,7 @@ $$
 $y>c$ の区間で1階の式を変数分離します。
 
 $$
-\frac{\mathrm{d}y}{\sqrt{y^2-c^2}}=\pm\frac{\mathrm{d}x}{c}
+\frac{dy}{\sqrt{y^2-c^2}}=\pm\frac{dx}{c}
 $$
 
 $y=c\cosh t$ とおくと，積分して $t=\pm(x-b)/c$ です。$\cosh$ は偶関数なので，両方の符号から同じ関数が得られます。$y=c$ の折り返し点では元の2階方程式から $y''=1/c$ となり，次の関数で滑らかにつながります。

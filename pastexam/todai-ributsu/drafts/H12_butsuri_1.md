@@ -29,7 +29,7 @@ $$
 の中に質量 $m$ の粒子が一個入っている系を考える。このように，1次元シュレーディンガー方程式でポテンシャルエネルギーが1次元座標 $x$ の関数として $V(x) = V(-x)$ を満たすとき，ハミルトニアン
 
 $$
-H(x) = -\frac{\hbar^2}{2m}\frac{\mathrm{d}^2}{\mathrm{d}x^2} + V(x)
+H(x) = -\frac{\hbar^2}{2m}\frac{d^2}{dx^2} + V(x)
 $$
 
 の固有関数 $\Psi$ は，$\Psi(x) = \Psi(-x)$ であるパリティが偶のものと $\Psi(x) = -\Psi(-x)$ であるパリティが奇のものに分かれることに注意して，以下の問いに答えよ。但し $\hbar$ はプランク定数である。
@@ -81,8 +81,8 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}^2\Psi}{\mathrm{d}x^2} + k^2\Psi &= 0 \qquad (d < |x| < d + a) \\
-\frac{\mathrm{d}^2\Psi}{\mathrm{d}x^2} - \kappa^2\Psi &= 0 \qquad (|x| < d)
+\frac{d^2\Psi}{dx^2} + k^2\Psi &= 0 \qquad (d < |x| < d + a) \\
+\frac{d^2\Psi}{dx^2} - \kappa^2\Psi &= 0 \qquad (|x| < d)
 \end{aligned}
 $$
 
@@ -191,11 +191,11 @@ f(E_1) &\approx -2\overline{\kappa}e^{-2\overline{\kappa}d}
 \end{aligned}
 $$
 
-一方，$E_0$ と $E_1$ は $\overline{E}_0$ に近いため，$f(E)$ を $\overline{E}_0$ の周りに1次展開すると $f(E_1) - f(E_0) \approx f'(\overline{E}_0)(E_1 - E_0)$ です。導関数 $f'(E)$ を $\dfrac{\mathrm{d}k}{\mathrm{d}E} = \dfrac{m}{\hbar^2 k}$ および $\dfrac{\mathrm{d}\kappa}{\mathrm{d}E} = -\dfrac{m}{\hbar^2\kappa}$ を用いて計算します。
+一方，$E_0$ と $E_1$ は $\overline{E}_0$ に近いため，$f(E)$ を $\overline{E}_0$ の周りに1次展開すると $f(E_1) - f(E_0) \approx f'(\overline{E}_0)(E_1 - E_0)$ です。導関数 $f'(E)$ を $\dfrac{dk}{dE} = \dfrac{m}{\hbar^2 k}$ および $\dfrac{d\kappa}{dE} = -\dfrac{m}{\hbar^2\kappa}$ を用いて計算します。
 
 $$
 \begin{aligned}
-f'(E) &= \frac{\mathrm{d}k}{\mathrm{d}E}\left(\cot(ka) - \frac{ka}{\sin^2(ka)}\right) + \frac{\mathrm{d}\kappa}{\mathrm{d}E} \\
+f'(E) &= \frac{dk}{dE}\left(\cot(ka) - \frac{ka}{\sin^2(ka)}\right) + \frac{d\kappa}{dE} \\
 &= \frac{m}{\hbar^2 k}\left(\cot(ka) - ka\bigl(1 + \cot^2(ka)\bigr)\right) - \frac{m}{\hbar^2\kappa}
 \end{aligned}
 $$

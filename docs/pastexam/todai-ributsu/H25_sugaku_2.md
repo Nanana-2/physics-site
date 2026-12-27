@@ -77,12 +77,12 @@ $$
 (i) $\xi_1 > 0$ に対して
 
 $$
-\phi(\xi_1, \xi_2) = \int_{-\infty}^{\infty} f(y) e^{-y^2 \xi_1} e^{i y \xi_2}\,\mathrm{d}y
+\phi(\xi_1, \xi_2) = \int_{-\infty}^{\infty} f(y) e^{-y^2 \xi_1} e^{i y \xi_2}\,dy
 $$
 
 は，式 (3) を満たすことを示せ。ここで $i$ は虚数単位，また，$f(y)$ は実変数 $y$ の関数であり，この積分の収束条件を満たすとする。
 
-(ii) $\xi_1 = 0$ で $\phi(\xi_1, \xi_2) = \delta(\xi_2)$ の場合に，$\xi_1 > 0$ に対して，この方程式の解を求めよ。ここで $\delta(x)$ はデルタ関数である。また，$\displaystyle\int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}$ であることは既知としてよい。
+(ii) $\xi_1 = 0$ で $\phi(\xi_1, \xi_2) = \delta(\xi_2)$ の場合に，$\xi_1 > 0$ に対して，この方程式の解を求めよ。ここで $\delta(x)$ はデルタ関数である。また，$\displaystyle\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$ であることは既知としてよい。
 
 (5) 式 (4) において $F = 0$ の場合を考える。
 
@@ -253,9 +253,9 @@ $\xi_1 > 0$ のもとで，積分記号下の微分を行います。
 
 $$
 \begin{aligned}
-\frac{\partial\phi}{\partial\xi_1} &= \int_{-\infty}^{\infty} (-y^2) f(y) e^{-y^2 \xi_1} e^{i y \xi_2}\,\mathrm{d}y \\
-\frac{\partial^2\phi}{\partial\xi_2^2} &= \int_{-\infty}^{\infty} (iy)^2 f(y) e^{-y^2 \xi_1} e^{i y \xi_2}\,\mathrm{d}y \\
-&= \int_{-\infty}^{\infty} (-y^2) f(y) e^{-y^2 \xi_1} e^{i y \xi_2}\,\mathrm{d}y
+\frac{\partial\phi}{\partial\xi_1} &= \int_{-\infty}^{\infty} (-y^2) f(y) e^{-y^2 \xi_1} e^{i y \xi_2}\,dy \\
+\frac{\partial^2\phi}{\partial\xi_2^2} &= \int_{-\infty}^{\infty} (iy)^2 f(y) e^{-y^2 \xi_1} e^{i y \xi_2}\,dy \\
+&= \int_{-\infty}^{\infty} (-y^2) f(y) e^{-y^2 \xi_1} e^{i y \xi_2}\,dy
 \end{aligned}
 $$
 
@@ -270,7 +270,7 @@ $\xi_1 = 0$ の条件を設問 (4)(i) の表式に代入します。
 
 $$
 \begin{aligned}
-\phi(0, \xi_2) &= \int_{-\infty}^{\infty} f(y) e^{i y \xi_2}\,\mathrm{d}y \\
+\phi(0, \xi_2) &= \int_{-\infty}^{\infty} f(y) e^{i y \xi_2}\,dy \\
 &= \delta(\xi_2)
 \end{aligned}
 $$
@@ -278,7 +278,7 @@ $$
 初期条件は分布として解釈します。デルタ関数のフーリエ表示は
 
 $$
-\delta(\xi_2)=\frac1{2\pi}\int_{\mathbb R}e^{iy\xi_2}\,\mathrm{d}y
+\delta(\xi_2)=\frac1{2\pi}\int_{\mathbb R}e^{iy\xi_2}\,dy
 $$
 
 なので，係数は $f(y)=\dfrac1{2\pi}$ です。$\xi_1=0$ での積分は通常の収束積分ではなく，$\xi_1\downarrow0$ での分布の極限です。
@@ -296,9 +296,9 @@ $$
 
 $$
 \begin{aligned}
-\int_{\mathbb R}e^{-a(y-ib)^2}\,\mathrm{d}y
-&=\int_{\mathbb R+ib}e^{-a(z-ib)^2}\,\mathrm{d}z\\
-&=\int_{\mathbb R}e^{-au^2}\,\mathrm{d}u\\
+\int_{\mathbb R}e^{-a(y-ib)^2}\,dy
+&=\int_{\mathbb R+ib}e^{-a(z-ib)^2}\,dz\\
+&=\int_{\mathbb R}e^{-au^2}\,du\\
 &=\sqrt{\frac\pi a}
 \end{aligned}
 $$
@@ -307,7 +307,7 @@ $$
 
 $$
 \begin{aligned}
-\phi(\xi_1, \xi_2) &= \frac{1}{2\pi}\exp\!\left(-\frac{\xi_2^2}{4\xi_1}\right)\int_{-\infty}^{\infty} \exp\!\left[-\xi_1\left(y - \frac{i\xi_2}{2\xi_1}\right)^2\right]\mathrm{d}y \\
+\phi(\xi_1, \xi_2) &= \frac{1}{2\pi}\exp\!\left(-\frac{\xi_2^2}{4\xi_1}\right)\int_{-\infty}^{\infty} \exp\!\left[-\xi_1\left(y - \frac{i\xi_2}{2\xi_1}\right)^2\right]dy \\
 &= \frac{1}{2\pi}\exp\!\left(-\frac{\xi_2^2}{4\xi_1}\right)\sqrt{\frac{\pi}{\xi_1}} \\
 &= \frac{1}{2\sqrt{\pi\xi_1}}\exp\!\left(-\frac{\xi_2^2}{4\xi_1}\right)
 \end{aligned}

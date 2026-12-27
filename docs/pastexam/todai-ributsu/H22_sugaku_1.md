@@ -99,7 +99,7 @@ $$
 残差 $\boldsymbol{r}=\boldsymbol{0}$ なら，すでに解に達しているので反復を終了します。以下では $\boldsymbol{r}\ne\boldsymbol{0}$ とします。$\boldsymbol{r} \neq \boldsymbol{0}$ のとき $\|\boldsymbol{r}\|_A^2 > 0$ なので，この $\alpha$ の2次関数は微分が $0$ になる点で最小値をとります。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}\alpha}f(\boldsymbol{x}^{(m)}+\alpha\boldsymbol{r})
+\frac{d}{d\alpha}f(\boldsymbol{x}^{(m)}+\alpha\boldsymbol{r})
 =-\|\boldsymbol{r}\|^2+\alpha\|\boldsymbol{r}\|_A^2
 $$
 

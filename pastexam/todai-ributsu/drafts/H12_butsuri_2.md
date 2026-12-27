@@ -66,10 +66,10 @@ $$
 外部磁場がなく，電磁波の磁場による力を無視すると，電場 $\mathbf{E} \propto e^{i(kz - \omega t)}$ のもとでの電子の運動方程式は次の通りです。
 
 $$
-m\frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} = -e\mathbf{E}
+m\frac{d\mathbf{v}}{dt} = -e\mathbf{E}
 $$
 
-定常振動解として速度も $\mathbf{v} \propto e^{i(kz - \omega t)}$ とおくと，$\dfrac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} = -i\omega\mathbf{v}$ です。これを代入して $\mathbf{v}$ を求めます。
+定常振動解として速度も $\mathbf{v} \propto e^{i(kz - \omega t)}$ とおくと，$\dfrac{d\mathbf{v}}{dt} = -i\omega\mathbf{v}$ です。これを代入して $\mathbf{v}$ を求めます。
 
 $$
 \begin{aligned}
@@ -152,7 +152,7 @@ $\omega < \omega_p$ のとき，$k^2 = \dfrac{\omega^2 - \omega_p^2}{c^2} < 0$ �
 一定磁場 $\mathbf{B}_0 = B_0\hat{\mathbf{z}}$ がかかっているときの電子の運動方程式は次の通りです。
 
 $$
-m\frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} = -e\bigl(\mathbf{E} + \mathbf{v} \times \mathbf{B}_0\bigr)
+m\frac{d\mathbf{v}}{dt} = -e\bigl(\mathbf{E} + \mathbf{v} \times \mathbf{B}_0\bigr)
 $$
 
 右回り（$+$）および左回り（$-$）の円偏光基底ベクトル $\mathbf{e}_\pm = \dfrac{1}{\sqrt{2}}(\hat{\mathbf{x}} \pm i\hat{\mathbf{y}})$ に対して，外積 $\mathbf{e}_\pm \times \hat{\mathbf{z}}$ を計算します。$\hat{\mathbf{x}} \times \hat{\mathbf{z}} = -\hat{\mathbf{y}}$，$\hat{\mathbf{y}} \times \hat{\mathbf{z}} = \hat{\mathbf{x}}$ を用います。

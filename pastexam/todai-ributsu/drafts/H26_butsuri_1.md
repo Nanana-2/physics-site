@@ -35,10 +35,10 @@ $$
 (1) この基底状態は球対称性を持つ s 波状態となり，その波動関数 $\psi(r)$ は動径座標 $r$ のみの関数となる。長さの次元を持つ定数 $r_0$ と，エネルギーの次元を持つ定数 $E_0$ を適当に選んで，$r = r_0 \rho$，$E = -E_0 \varepsilon$ とおくと，基底状態のシュレーディンガー方程式は，無次元変数 $\rho$ と無次元エネルギー $\varepsilon$ を使って，
 
 $$
-\left[\frac{\mathrm{d}^2}{\mathrm{d}\rho^2} + \frac{2}{\rho}\frac{\mathrm{d}}{\mathrm{d}\rho} + \frac{2}{\rho}\right]\psi = \varepsilon\psi \tag{1}
+\left[\frac{d^2}{d\rho^2} + \frac{2}{\rho}\frac{d}{d\rho} + \frac{2}{\rho}\right]\psi = \varepsilon\psi \tag{1}
 $$
 
-と書くことができる。このとき，$r_0$ と $E_0$ を，$m$，$q$，$\epsilon_0$，$\hbar$ を用いて表せ。必要であれば，任意の $r$ のみの関数 $f(r)$ にたいし，$\nabla^2 f(r) = \left(\dfrac{\mathrm{d}^2}{\mathrm{d}r^2} + \dfrac{2}{r}\dfrac{\mathrm{d}}{\mathrm{d}r}\right) f(r)$ となることを用いよ。
+と書くことができる。このとき，$r_0$ と $E_0$ を，$m$，$q$，$\epsilon_0$，$\hbar$ を用いて表せ。必要であれば，任意の $r$ のみの関数 $f(r)$ にたいし，$\nabla^2 f(r) = \left(\dfrac{d^2}{dr^2} + \dfrac{2}{r}\dfrac{d}{dr}\right) f(r)$ となることを用いよ。
 
 (2) (1) 式の節なし解 $\psi(r) = c e^{-\rho} = c e^{-r/r_0}$ は基底状態の波動関数を与える。ここで，定数 $c$ は波動関数の規格化因子を表す。基底状態のエネルギー $E$ と粒子の動径座標の拡がりの大きさ $\sqrt{\langle r^2 \rangle}$ を，それぞれ，$E_0$ と $r_0$ を用いて表せ。ここで，$\langle r^2 \rangle$ は $r^2$ の期待値を表す。
 
@@ -71,12 +71,12 @@ $$
 </div>
 
 ### (1)
-球対称な波動関数 $\psi(r)$ に対するシュレーディンガー方程式 $H\psi = E\psi$ に $r = r_0 \rho$，$E = -E_0 \varepsilon$ を代入します。$\dfrac{\mathrm{d}}{\mathrm{d}r} = \dfrac{1}{r_0}\dfrac{\mathrm{d}}{\mathrm{d}\rho}$ より，次式が得られます。
+球対称な波動関数 $\psi(r)$ に対するシュレーディンガー方程式 $H\psi = E\psi$ に $r = r_0 \rho$，$E = -E_0 \varepsilon$ を代入します。$\dfrac{d}{dr} = \dfrac{1}{r_0}\dfrac{d}{d\rho}$ より，次式が得られます。
 
 $$
 \begin{aligned}
--\frac{\hbar^2}{2m r_0^2}\left(\frac{\mathrm{d}^2}{\mathrm{d}\rho^2} + \frac{2}{\rho}\frac{\mathrm{d}}{\mathrm{d}\rho}\right)\psi - \frac{q^2}{4\pi\epsilon_0 r_0 \rho}\psi &= -E_0 \varepsilon \psi \\
-\frac{\hbar^2}{2m r_0^2 E_0}\left(\frac{\mathrm{d}^2}{\mathrm{d}\rho^2} + \frac{2}{\rho}\frac{\mathrm{d}}{\mathrm{d}\rho}\right)\psi + \frac{q^2}{4\pi\epsilon_0 r_0 E_0}\frac{1}{\rho}\psi &= \varepsilon\psi
+-\frac{\hbar^2}{2m r_0^2}\left(\frac{d^2}{d\rho^2} + \frac{2}{\rho}\frac{d}{d\rho}\right)\psi - \frac{q^2}{4\pi\epsilon_0 r_0 \rho}\psi &= -E_0 \varepsilon \psi \\
+\frac{\hbar^2}{2m r_0^2 E_0}\left(\frac{d^2}{d\rho^2} + \frac{2}{\rho}\frac{d}{d\rho}\right)\psi + \frac{q^2}{4\pi\epsilon_0 r_0 E_0}\frac{1}{\rho}\psi &= \varepsilon\psi
 \end{aligned}
 $$
 
@@ -104,7 +104,7 @@ $$
 $$
 
 ### (2)
-$\psi(\rho) = c e^{-\rho}$ に対して $\dfrac{\mathrm{d}\psi}{\mathrm{d}\rho} = -\psi$，$\dfrac{\mathrm{d}^2\psi}{\mathrm{d}\rho^2} = \psi$ です。これを (1) 式の左辺に代入すると，
+$\psi(\rho) = c e^{-\rho}$ に対して $\dfrac{d\psi}{d\rho} = -\psi$，$\dfrac{d^2\psi}{d\rho^2} = \psi$ です。これを (1) 式の左辺に代入すると，
 
 $$
 \left(1 - \frac{2}{\rho} + \frac{2}{\rho}\right)\psi = \psi
@@ -112,12 +112,12 @@ $$
 
 となります。よって $\varepsilon = 1$ であり，基底状態のエネルギーは $E = -E_0$ です。
 
-次に，$\langle r^2 \rangle$ を球座標の体積要素 $\mathrm{d}^3 r = 4\pi r^2\,\mathrm{d}r$ を用いて計算します。ガンマ関数の公式 $\displaystyle\int_0^\infty \rho^n e^{-2\rho}\,\mathrm{d}\rho = \dfrac{n!}{2^{n+1}}$ を用いると，
+次に，$\langle r^2 \rangle$ を球座標の体積要素 $d^3 r = 4\pi r^2\,dr$ を用いて計算します。ガンマ関数の公式 $\displaystyle\int_0^\infty \rho^n e^{-2\rho}\,d\rho = \dfrac{n!}{2^{n+1}}$ を用いると，
 
 $$
 \begin{aligned}
-\langle r^2 \rangle &= \frac{\int_0^\infty r^2 |\psi(r)|^2 \cdot 4\pi r^2\,\mathrm{d}r}{\int_0^\infty |\psi(r)|^2 \cdot 4\pi r^2\,\mathrm{d}r} \\
-&= r_0^2\,\frac{\int_0^\infty \rho^4 e^{-2\rho}\,\mathrm{d}\rho}{\int_0^\infty \rho^2 e^{-2\rho}\,\mathrm{d}\rho} \\
+\langle r^2 \rangle &= \frac{\int_0^\infty r^2 |\psi(r)|^2 \cdot 4\pi r^2\,dr}{\int_0^\infty |\psi(r)|^2 \cdot 4\pi r^2\,dr} \\
+&= r_0^2\,\frac{\int_0^\infty \rho^4 e^{-2\rho}\,d\rho}{\int_0^\infty \rho^2 e^{-2\rho}\,d\rho} \\
  &= r_0^2\,\frac{4!/2^5}{2!/2^3} \\
 &= r_0^2\,\frac{24/32}{2/8} \\
 &= 3r_0^2

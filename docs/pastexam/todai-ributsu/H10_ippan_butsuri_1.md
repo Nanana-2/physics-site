@@ -29,7 +29,7 @@ m\ddot{x} &= mg\sin\theta - F \qquad &\text{(i)} \\
 \end{aligned}
 $$
 
-但し，$\ddot{\ } \equiv \mathrm{d}^2/\mathrm{d}t^2$，$\dot{\ } \equiv \mathrm{d}/\mathrm{d}t$ である。
+但し，$\ddot{\ } \equiv d^2/dt^2$，$\dot{\ } \equiv d/dt$ である。
 
 (2) 上の方程式 (i)，(ii)，(iii) を用いて回転体の全エネルギー，
 
@@ -78,14 +78,14 @@ $$
 全エネルギー $E = \dfrac{1}{2}m\dot{x}^2 + \dfrac{1}{2}I\dot{\alpha}^2 - mgx\sin\theta$ を時刻 $t$ で微分します。
 
 $$
-\frac{\mathrm{d}E}{\mathrm{d}t} = m\dot{x}\ddot{x} + I\dot{\alpha}\ddot{\alpha} - mg\dot{x}\sin\theta
+\frac{dE}{dt} = m\dot{x}\ddot{x} + I\dot{\alpha}\ddot{\alpha} - mg\dot{x}\sin\theta
 $$
 
 ここに (i) $m\ddot{x} = mg\sin\theta - F$ および (ii) $I\ddot{\alpha} = rF$ を代入します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}E}{\mathrm{d}t} &= \dot{x}(mg\sin\theta - F) + \dot{\alpha}(rF) - mg\dot{x}\sin\theta \\
+\frac{dE}{dt} &= \dot{x}(mg\sin\theta - F) + \dot{\alpha}(rF) - mg\dot{x}\sin\theta \\
 &= F(r\dot{\alpha} - \dot{x})
 \end{aligned}
 $$
@@ -93,7 +93,7 @@ $$
 滑らずに転がる条件 (iii) $\dot{x} = r\dot{\alpha}$ より $r\dot{\alpha} - \dot{x} = 0$ となるため，次式が成り立ちます。
 
 $$
-\frac{\mathrm{d}E}{\mathrm{d}t} = 0
+\frac{dE}{dt} = 0
 $$
 
 よって，全エネルギー $E$ は時間によらず保存することが確認されます。

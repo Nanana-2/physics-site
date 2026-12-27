@@ -89,7 +89,7 @@ $$
 領域 $-a < x < a$ において，時間に依存しないシュレーディンガー方程式は次式になります。
 
 $$
--\frac{\hbar^2}{2m}\frac{\mathrm{d}^2\phi_n(x)}{\mathrm{d}x^2} + U(x)\phi_n(x) = E_n\phi_n(x)
+-\frac{\hbar^2}{2m}\frac{d^2\phi_n(x)}{dx^2} + U(x)\phi_n(x) = E_n\phi_n(x)
 $$
 
 壁の外側 $|x| \ge a$ ではポテンシャルが無限大なので粒子は存在できず，$\phi_n(x) = 0$ です。波動関数の連続性より，境界条件は次式になります。
@@ -98,7 +98,7 @@ $$
 \phi_n(-a) = 0, \qquad \phi_n(a) = 0
 $$
 
-$U(x) = 0$ のとき，方程式は $\dfrac{\mathrm{d}^2\phi_n}{\mathrm{d}x^2} + k_n^2\phi_n = 0$ となります。ここで $k_n = \dfrac{\sqrt{2mE_n}}{\hbar} > 0$ とおきました。この一般解は定数 $A, B$ を用いて
+$U(x) = 0$ のとき，方程式は $\dfrac{d^2\phi_n}{dx^2} + k_n^2\phi_n = 0$ となります。ここで $k_n = \dfrac{\sqrt{2mE_n}}{\hbar} > 0$ とおきました。この一般解は定数 $A, B$ を用いて
 
 $$
 \phi_n(x) = A\cos(k_n x) + B\sin(k_n x)
@@ -128,13 +128,13 @@ $$
 
 $$
 \begin{aligned}
-1 &= \int_{-a}^{a} |A|^2 \cos^2\!\left(\frac{\pi x}{2a}\right)\mathrm{d}x \\
-&= |A|^2 \int_{-a}^{a} \frac{1 + \cos(\pi x / a)}{2}\,\mathrm{d}x \\
+1 &= \int_{-a}^{a} |A|^2 \cos^2\!\left(\frac{\pi x}{2a}\right)dx \\
+&= |A|^2 \int_{-a}^{a} \frac{1 + \cos(\pi x / a)}{2}\,dx \\
 &= |A|^2 a
 \end{aligned}
 $$
 
-正の定数として $A = \dfrac{1}{\sqrt{a}}$ をとります。同様に $n = 1$ では $k_1 = \dfrac{\pi}{a}$ の奇関数 $\phi_1(x) = B\sin\!\left(\dfrac{\pi x}{a}\right)$ であり，$\displaystyle \int_{-a}^{a}\sin^2\!\left(\dfrac{\pi x}{a}\right)\mathrm{d}x = a$ なので $B = \dfrac{1}{\sqrt{a}}$ です。
+正の定数として $A = \dfrac{1}{\sqrt{a}}$ をとります。同様に $n = 1$ では $k_1 = \dfrac{\pi}{a}$ の奇関数 $\phi_1(x) = B\sin\!\left(\dfrac{\pi x}{a}\right)$ であり，$\displaystyle \int_{-a}^{a}\sin^2\!\left(\dfrac{\pi x}{a}\right)dx = a$ なので $B = \dfrac{1}{\sqrt{a}}$ です。
 
 したがって，エネルギー固有値と $n = 0, 1$ の固有波動関数は次式となります。
 
@@ -164,9 +164,9 @@ $$
 
 $$
 \begin{aligned}
-E_n^{(1)} &= \int_{-a}^{a} |\phi_n(x)|^2 U(x)\,\mathrm{d}x \\
-&= -w\int_{0}^{a} |\phi_n(x)|^2\,\mathrm{d}x \\
-&= -\frac{w}{2}\int_{-a}^{a} |\phi_n(x)|^2\,\mathrm{d}x \\
+E_n^{(1)} &= \int_{-a}^{a} |\phi_n(x)|^2 U(x)\,dx \\
+&= -w\int_{0}^{a} |\phi_n(x)|^2\,dx \\
+&= -\frac{w}{2}\int_{-a}^{a} |\phi_n(x)|^2\,dx \\
 &= -\frac{w}{2}
 \end{aligned}
 $$
@@ -187,13 +187,13 @@ $$
 
 規格化による $\phi_0(x)$ の係数の補正は $w^2$ の次数から現れるため，$w$ の1次までで $\phi_0(x)$ の確率振幅は $c_0 = 1$ です。
 
-次に $\phi_1(x)$ の確率振幅 $c_1 = \dfrac{\langle\phi_1|H'|\phi_0\rangle}{E_0^{(0)} - E_1^{(0)}}$ を求めます。まず行列要素 $\langle\phi_1|H'|\phi_0\rangle$ を計算します。$\theta = \dfrac{\pi x}{a}$ と置換すると $\mathrm{d}x = \dfrac{a}{\pi}\,\mathrm{d}\theta$ です。
+次に $\phi_1(x)$ の確率振幅 $c_1 = \dfrac{\langle\phi_1|H'|\phi_0\rangle}{E_0^{(0)} - E_1^{(0)}}$ を求めます。まず行列要素 $\langle\phi_1|H'|\phi_0\rangle$ を計算します。$\theta = \dfrac{\pi x}{a}$ と置換すると $dx = \dfrac{a}{\pi}\,d\theta$ です。
 
 $$
 \begin{aligned}
-\langle\phi_1|H'|\phi_0\rangle &= \int_{0}^{a} \frac{1}{\sqrt{a}}\sin\!\left(\frac{\pi x}{a}\right)(-w)\frac{1}{\sqrt{a}}\cos\!\left(\frac{\pi x}{2a}\right)\mathrm{d}x \\
-&= -\frac{w}{a}\cdot\frac{a}{\pi}\int_{0}^{\pi} \sin\theta\cos\frac{\theta}{2}\,\mathrm{d}\theta \\
-&= -\frac{w}{2\pi}\int_{0}^{\pi}\left(\sin\frac{3\theta}{2} + \sin\frac{\theta}{2}\right)\mathrm{d}\theta \\
+\langle\phi_1|H'|\phi_0\rangle &= \int_{0}^{a} \frac{1}{\sqrt{a}}\sin\!\left(\frac{\pi x}{a}\right)(-w)\frac{1}{\sqrt{a}}\cos\!\left(\frac{\pi x}{2a}\right)dx \\
+&= -\frac{w}{a}\cdot\frac{a}{\pi}\int_{0}^{\pi} \sin\theta\cos\frac{\theta}{2}\,d\theta \\
+&= -\frac{w}{2\pi}\int_{0}^{\pi}\left(\sin\frac{3\theta}{2} + \sin\frac{\theta}{2}\right)d\theta \\
 &= -\frac{w}{2\pi}\left[-\frac{2}{3}\cos\frac{3\theta}{2} - 2\cos\frac{\theta}{2}\right]_{0}^{\pi} \\
 &= -\frac{w}{2\pi}\left(0 - \left(-\frac{2}{3} - 2\right)\right) \\
 &= -\frac{4w}{3\pi}
@@ -229,7 +229,7 @@ $$
 波動関数 $\phi_0(x)$ に対する座標 $x$ の期待値 $\langle x \rangle$ は次式です。
 
 $$
-\langle x \rangle = \int_{-a}^{a} x|\phi_0(x)|^2\,\mathrm{d}x
+\langle x \rangle = \int_{-a}^{a} x|\phi_0(x)|^2\,dx
 $$
 
 設問2より $\phi_0(-x) = \phi_0(x)$ なので $|\phi_0(x)|^2$ は偶関数です。したがって被積分関数 $x|\phi_0(x)|^2$ は奇関数となり，原点に関して対称な区間 $[-a, a]$ で積分すると $0$ になります。
@@ -251,13 +251,13 @@ $$
 \end{aligned}
 $$
 
-行列要素 $\langle\phi_0|x|\phi_1\rangle$ を計算します。被積分関数 $x\phi_0(x)\phi_1(x)$ は偶関数なので，$0$ から $a$ までの積分の2倍になります。$\theta = \dfrac{\pi x}{a}$ と置換すると $x = \dfrac{a}{\pi}\theta$，$\mathrm{d}x = \dfrac{a}{\pi}\,\mathrm{d}\theta$ です。
+行列要素 $\langle\phi_0|x|\phi_1\rangle$ を計算します。被積分関数 $x\phi_0(x)\phi_1(x)$ は偶関数なので，$0$ から $a$ までの積分の2倍になります。$\theta = \dfrac{\pi x}{a}$ と置換すると $x = \dfrac{a}{\pi}\theta$，$dx = \dfrac{a}{\pi}\,d\theta$ です。
 
 $$
 \begin{aligned}
-\langle\phi_0|x|\phi_1\rangle &= \frac{2}{a}\int_{0}^{a} x\cos\!\left(\frac{\pi x}{2a}\right)\sin\!\left(\frac{\pi x}{a}\right)\mathrm{d}x \\
-&= \frac{2a}{\pi^2}\int_{0}^{\pi} \theta\cdot\frac{1}{2}\left(\sin\frac{3\theta}{2} + \sin\frac{\theta}{2}\right)\mathrm{d}\theta \\
-&= \frac{a}{\pi^2}\left(\int_{0}^{\pi} \theta\sin\frac{3\theta}{2}\,\mathrm{d}\theta + \int_{0}^{\pi} \theta\sin\frac{\theta}{2}\,\mathrm{d}\theta\right)
+\langle\phi_0|x|\phi_1\rangle &= \frac{2}{a}\int_{0}^{a} x\cos\!\left(\frac{\pi x}{2a}\right)\sin\!\left(\frac{\pi x}{a}\right)dx \\
+&= \frac{2a}{\pi^2}\int_{0}^{\pi} \theta\cdot\frac{1}{2}\left(\sin\frac{3\theta}{2} + \sin\frac{\theta}{2}\right)d\theta \\
+&= \frac{a}{\pi^2}\left(\int_{0}^{\pi} \theta\sin\frac{3\theta}{2}\,d\theta + \int_{0}^{\pi} \theta\sin\frac{\theta}{2}\,d\theta\right)
 \end{aligned}
 $$
 
@@ -265,7 +265,7 @@ $k = \dfrac{3}{2}, \dfrac{1}{2}$ に対して $\cos(k\pi) = 0$ なので，部�
 
 $$
 \begin{aligned}
-\int_{0}^{\pi} \theta\sin(k\theta)\,\mathrm{d}\theta &= \left[-\frac{\theta\cos(k\theta)}{k}\right]_{0}^{\pi} + \frac{1}{k}\int_{0}^{\pi}\cos(k\theta)\,\mathrm{d}\theta \\
+\int_{0}^{\pi} \theta\sin(k\theta)\,d\theta &= \left[-\frac{\theta\cos(k\theta)}{k}\right]_{0}^{\pi} + \frac{1}{k}\int_{0}^{\pi}\cos(k\theta)\,d\theta \\
 &= 0 + \left[\frac{\sin(k\theta)}{k^2}\right]_{0}^{\pi} \\
 &= \frac{\sin(k\pi)}{k^2}
 \end{aligned}
@@ -312,7 +312,7 @@ $$
 に対する1次の摂動エネルギー $E_n^{(1)}$ を求めます。
 
 $$
-E_n^{(1)} = \int_{-a}^{a} \left(-\frac{ux}{a}\right)|\phi_n(x)|^2\,\mathrm{d}x
+E_n^{(1)} = \int_{-a}^{a} \left(-\frac{ux}{a}\right)|\phi_n(x)|^2\,dx
 $$
 
 設問2より $|\phi_0(x)|^2$ と $|\phi_1(x)|^2$ はともに偶関数であり，$U(x) = -\dfrac{ux}{a}$ は奇関数です。よって被積分関数 $-\dfrac{ux}{a}|\phi_n(x)|^2$ は奇関数となり，区間 $[-a, a]$ での積分は $0$ になります。

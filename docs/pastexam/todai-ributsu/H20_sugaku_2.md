@@ -20,7 +20,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，図を描き�
 $n = 0, 1, 2, \cdots$ に対して，関数 $f_n(x)$ を
 
 $$
-f_n(x) = e^{x^2}\frac{\mathrm{d}^n}{\mathrm{d}x^n}\left(e^{-x^2}\right)
+f_n(x) = e^{x^2}\frac{d^n}{dx^n}\left(e^{-x^2}\right)
 $$
 
 と定義する。以下の設問に答えよ。
@@ -30,7 +30,7 @@ $$
 (ii) $n > 1$ に対して，
 
 $$
-\int_{-\infty}^{\infty} x f_n(x) e^{-x^2}\,\mathrm{d}x
+\int_{-\infty}^{\infty} x f_n(x) e^{-x^2}\,dx
 $$
 
 を求めよ。
@@ -38,13 +38,13 @@ $$
 (iii) 一般の $n$ に対して，
 
 $$
-\int_{-\infty}^{\infty} x^n f_n(x) e^{-x^2}\,\mathrm{d}x
+\int_{-\infty}^{\infty} x^n f_n(x) e^{-x^2}\,dx
 $$
 
 を求めよ。ただし，必要であれば，
 
 $$
-\int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}
+\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}
 $$
 
 を用いてよい。
@@ -52,7 +52,7 @@ $$
 (iv) $z$ を複素数とするとき，
 
 $$
-e^{-z^2} = \frac{1}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\,\mathrm{d}\omega
+e^{-z^2} = \frac{1}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\,d\omega
 $$
 
 が成り立つ。ここで，複素平面上の積分経路 $C$ は，図1のような $z$ を中心とした半径 $1$ の反時計回りの円周であるとする。このことを用いて，
@@ -78,7 +78,7 @@ $$
 という式を満たす。このことを用いて，関数 $f_n(x)$ が
 
 $$
-\frac{\mathrm{d}^2}{\mathrm{d}z^2}f_n(z) - 2z\frac{\mathrm{d}}{\mathrm{d}z}f_n(z) + \lambda f_n(z) = 0
+\frac{d^2}{dz^2}f_n(z) - 2z\frac{d}{dz}f_n(z) + \lambda f_n(z) = 0
 $$
 
 という微分方程式を満たすということを示し，そのときの $\lambda$ を求めよ。
@@ -97,11 +97,11 @@ $$
 
 ### (i)
 
-$f_n(x)$ の定義式より，$\dfrac{\mathrm{d}^n}{\mathrm{d}x^n}(e^{-x^2}) = f_n(x)e^{-x^2}$ です。この両辺をさらに $x$ で微分します。
+$f_n(x)$ の定義式より，$\dfrac{d^n}{dx^n}(e^{-x^2}) = f_n(x)e^{-x^2}$ です。この両辺をさらに $x$ で微分します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}^{n+1}}{\mathrm{d}x^{n+1}}(e^{-x^2}) &= \frac{\mathrm{d}}{\mathrm{d}x}\bigl(f_n(x)e^{-x^2}\bigr) \\
+\frac{d^{n+1}}{dx^{n+1}}(e^{-x^2}) &= \frac{d}{dx}\bigl(f_n(x)e^{-x^2}\bigr) \\
 &= \bigl(f_n'(x) - 2x f_n(x)\bigr)e^{-x^2}
 \end{aligned}
 $$
@@ -128,15 +128,15 @@ $$
 
 ### (ii)
 
-定義より $f_n(x)e^{-x^2} = \dfrac{\mathrm{d}^n}{\mathrm{d}x^n}(e^{-x^2})$ です。任意の非負整数 $k$ に対して $\dfrac{\mathrm{d}^k}{\mathrm{d}x^k}(e^{-x^2}) = f_k(x)e^{-x^2}$ は多項式と $e^{-x^2}$ の積なので，$x \to \pm\infty$ で $0$ に収束します。同様に $x \cdot \dfrac{\mathrm{d}^k}{\mathrm{d}x^k}(e^{-x^2})$ も $x \to \pm\infty$ で $0$ に収束します。
+定義より $f_n(x)e^{-x^2} = \dfrac{d^n}{dx^n}(e^{-x^2})$ です。任意の非負整数 $k$ に対して $\dfrac{d^k}{dx^k}(e^{-x^2}) = f_k(x)e^{-x^2}$ は多項式と $e^{-x^2}$ の積なので，$x \to \pm\infty$ で $0$ に収束します。同様に $x \cdot \dfrac{d^k}{dx^k}(e^{-x^2})$ も $x \to \pm\infty$ で $0$ に収束します。
 
 $n > 1$ すなわち $n \ge 2$ のとき，部分積分を1回行います。
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} x f_n(x)e^{-x^2}\,\mathrm{d}x &= \int_{-\infty}^{\infty} x \frac{\mathrm{d}^n}{\mathrm{d}x^n}\left(e^{-x^2}\right)\,\mathrm{d}x \\
-&= \left[x\frac{\mathrm{d}^{n-1}}{\mathrm{d}x^{n-1}}\left(e^{-x^2}\right)\right]_{-\infty}^{\infty} - \int_{-\infty}^{\infty} \frac{\mathrm{d}^{n-1}}{\mathrm{d}x^{n-1}}\left(e^{-x^2}\right)\,\mathrm{d}x \\
-&= 0 - \left[\frac{\mathrm{d}^{n-2}}{\mathrm{d}x^{n-2}}\left(e^{-x^2}\right)\right]_{-\infty}^{\infty} \\
+\int_{-\infty}^{\infty} x f_n(x)e^{-x^2}\,dx &= \int_{-\infty}^{\infty} x \frac{d^n}{dx^n}\left(e^{-x^2}\right)\,dx \\
+&= \left[x\frac{d^{n-1}}{dx^{n-1}}\left(e^{-x^2}\right)\right]_{-\infty}^{\infty} - \int_{-\infty}^{\infty} \frac{d^{n-1}}{dx^{n-1}}\left(e^{-x^2}\right)\,dx \\
+&= 0 - \left[\frac{d^{n-2}}{dx^{n-2}}\left(e^{-x^2}\right)\right]_{-\infty}^{\infty} \\
 &= 0
 \end{aligned}
 $$
@@ -144,23 +144,23 @@ $$
 ここで $n \ge 2$ より $n - 2 \ge 0$ なので，最後の境界項も $0$ になります。したがって，求める積分の値は次式となります。
 
 $$
-\finalanswer{\int_{-\infty}^{\infty} x f_n(x)e^{-x^2}\,\mathrm{d}x = 0}
+\finalanswer{\int_{-\infty}^{\infty} x f_n(x)e^{-x^2}\,dx = 0}
 $$
 
 ### (iii)
 
-$n = 0$ のときは $f_0(x) = 1$ なので，積分は $\displaystyle \int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}$ です。
+$n = 0$ のときは $f_0(x) = 1$ なので，積分は $\displaystyle \int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$ です。
 
-$n \ge 1$ のとき，$\displaystyle I_n = \int_{-\infty}^{\infty} x^n \dfrac{\mathrm{d}^n}{\mathrm{d}x^n}(e^{-x^2})\,\mathrm{d}x$ に対して部分積分を繰り返します。任意の非負整数 $j, k$ に対して $x^j \dfrac{\mathrm{d}^k}{\mathrm{d}x^k}(e^{-x^2}) = x^j f_k(x)e^{-x^2}$ は $x \to \pm\infty$ で $0$ になるため，各段階の境界項はすべて $0$ になります。
+$n \ge 1$ のとき，$\displaystyle I_n = \int_{-\infty}^{\infty} x^n \dfrac{d^n}{dx^n}(e^{-x^2})\,dx$ に対して部分積分を繰り返します。任意の非負整数 $j, k$ に対して $x^j \dfrac{d^k}{dx^k}(e^{-x^2}) = x^j f_k(x)e^{-x^2}$ は $x \to \pm\infty$ で $0$ になるため，各段階の境界項はすべて $0$ になります。
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} x^n f_n(x)e^{-x^2}\,\mathrm{d}x &= \int_{-\infty}^{\infty} x^n \frac{\mathrm{d}^n}{\mathrm{d}x^n}\left(e^{-x^2}\right)\,\mathrm{d}x \\
-&= \left[x^n\frac{\mathrm{d}^{n-1}}{\mathrm{d}x^{n-1}}\left(e^{-x^2}\right)\right]_{-\infty}^{\infty} - n\int_{-\infty}^{\infty} x^{n-1}\frac{\mathrm{d}^{n-1}}{\mathrm{d}x^{n-1}}\left(e^{-x^2}\right)\,\mathrm{d}x \\
-&= (-1)n\int_{-\infty}^{\infty} x^{n-1}\frac{\mathrm{d}^{n-1}}{\mathrm{d}x^{n-1}}\left(e^{-x^2}\right)\,\mathrm{d}x \\
-&= (-1)^2 n(n - 1)\int_{-\infty}^{\infty} x^{n-2}\frac{\mathrm{d}^{n-2}}{\mathrm{d}x^{n-2}}\left(e^{-x^2}\right)\,\mathrm{d}x \\
+\int_{-\infty}^{\infty} x^n f_n(x)e^{-x^2}\,dx &= \int_{-\infty}^{\infty} x^n \frac{d^n}{dx^n}\left(e^{-x^2}\right)\,dx \\
+&= \left[x^n\frac{d^{n-1}}{dx^{n-1}}\left(e^{-x^2}\right)\right]_{-\infty}^{\infty} - n\int_{-\infty}^{\infty} x^{n-1}\frac{d^{n-1}}{dx^{n-1}}\left(e^{-x^2}\right)\,dx \\
+&= (-1)n\int_{-\infty}^{\infty} x^{n-1}\frac{d^{n-1}}{dx^{n-1}}\left(e^{-x^2}\right)\,dx \\
+&= (-1)^2 n(n - 1)\int_{-\infty}^{\infty} x^{n-2}\frac{d^{n-2}}{dx^{n-2}}\left(e^{-x^2}\right)\,dx \\
 &\ \,\vdots \\
-&= (-1)^n n!\int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x \\
+&= (-1)^n n!\int_{-\infty}^{\infty} e^{-x^2}\,dx \\
 &= (-1)^n n!\sqrt{\pi}
 \end{aligned}
 $$
@@ -168,7 +168,7 @@ $$
 この結果は $n = 0$ のときも $(-1)^0 0!\sqrt{\pi} = \sqrt{\pi}$ として成り立ちます。したがって，一般の $n$ に対する積分の値は次式となります。
 
 $$
-\finalanswer{\int_{-\infty}^{\infty} x^n f_n(x)e^{-x^2}\,\mathrm{d}x = (-1)^n n!\sqrt{\pi}}
+\finalanswer{\int_{-\infty}^{\infty} x^n f_n(x)e^{-x^2}\,dx = (-1)^n n!\sqrt{\pi}}
 $$
 
 ### (iv)
@@ -176,25 +176,25 @@ $$
 与えられたコーシーの積分公式
 
 $$
-e^{-z^2} = \frac{1}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\,\mathrm{d}\omega
+e^{-z^2} = \frac{1}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\,d\omega
 $$
 
-微分する点の近傍でも，同じ固定した円周を用いてコーシーの積分公式が成り立ちます。その円周を固定して，両辺を $z$ で $n$ 回微分します。$\dfrac{\mathrm{d}^n}{\mathrm{d}z^n}(\omega - z)^{-1} = \dfrac{n!}{(\omega - z)^{n+1}}$ より，次式が得られます。
+微分する点の近傍でも，同じ固定した円周を用いてコーシーの積分公式が成り立ちます。その円周を固定して，両辺を $z$ で $n$ 回微分します。$\dfrac{d^n}{dz^n}(\omega - z)^{-1} = \dfrac{n!}{(\omega - z)^{n+1}}$ より，次式が得られます。
 
 $$
-\frac{\mathrm{d}^n}{\mathrm{d}z^n}\left(e^{-z^2}\right) = \frac{n!}{2\pi i}\oint_C \frac{e^{-\omega^2}}{(\omega - z)^{n+1}}\,\mathrm{d}\omega
+\frac{d^n}{dz^n}\left(e^{-z^2}\right) = \frac{n!}{2\pi i}\oint_C \frac{e^{-\omega^2}}{(\omega - z)^{n+1}}\,d\omega
 $$
 
 両辺に $e^{z^2}\dfrac{t^n}{n!}$ を掛けると，次式になります。
 
 $$
-\frac{t^n}{n!}f_n(z) = \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\left(\frac{t}{\omega - z}\right)^n\,\mathrm{d}\omega
+\frac{t^n}{n!}f_n(z) = \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\left(\frac{t}{\omega - z}\right)^n\,d\omega
 $$
 
 $n = 0$ から $\infty$ まで和をとり，和と積分の順序を入れ替えます。
 
 $$
-\sum_{n=0}^{\infty} \frac{t^n}{n!}f_n(z) = \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\left(\sum_{n=0}^{\infty}\left(\frac{t}{\omega - z}\right)^n\right)\mathrm{d}\omega
+\sum_{n=0}^{\infty} \frac{t^n}{n!}f_n(z) = \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\left(\sum_{n=0}^{\infty}\left(\frac{t}{\omega - z}\right)^n\right)d\omega
 $$
 
 経路 $C$ は $z$ を中心とする半径 $1$ の円周なので，$C$ 上の任意の点 $\omega$ で $|\omega - z| = 1$ です。したがって $|t| < 1$ のとき $\left|\dfrac{t}{\omega - z}\right| = |t| < 1$ となり，括弧内の無限等比級数は次のように収束します。
@@ -210,8 +210,8 @@ $$
 
 $$
 \begin{aligned}
-\sum_{n=0}^{\infty} \frac{t^n}{n!}f_n(z) &= \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\cdot\frac{\omega - z}{\omega - (z + t)}\,\mathrm{d}\omega \\
-&= \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - (z + t)}\,\mathrm{d}\omega
+\sum_{n=0}^{\infty} \frac{t^n}{n!}f_n(z) &= \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\cdot\frac{\omega - z}{\omega - (z + t)}\,d\omega \\
+&= \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - (z + t)}\,d\omega
 \end{aligned}
 $$
 
@@ -233,8 +233,8 @@ $$
 
 $$
 \begin{aligned}
-\frac{\partial}{\partial z}e^{-t^2 - 2zt} &= \sum_{n=0}^{\infty} \frac{t^n}{n!}\frac{\mathrm{d}f_n(z)}{\mathrm{d}z} \\
-\frac{\partial^2}{\partial z^2}e^{-t^2 - 2zt} &= \sum_{n=0}^{\infty} \frac{t^n}{n!}\frac{\mathrm{d}^2 f_n(z)}{\mathrm{d}z^2} \\
+\frac{\partial}{\partial z}e^{-t^2 - 2zt} &= \sum_{n=0}^{\infty} \frac{t^n}{n!}\frac{df_n(z)}{dz} \\
+\frac{\partial^2}{\partial z^2}e^{-t^2 - 2zt} &= \sum_{n=0}^{\infty} \frac{t^n}{n!}\frac{d^2 f_n(z)}{dz^2} \\
 t\frac{\partial}{\partial t}e^{-t^2 - 2zt} &= t\sum_{n=1}^{\infty} \frac{n t^{n-1}}{n!}f_n(z) \\
 &= \sum_{n=0}^{\infty} \frac{t^n}{n!}\,n f_n(z)
 \end{aligned}
@@ -243,19 +243,19 @@ $$
 これらを与えられた偏微分方程式に代入し，左辺へ移項します。
 
 $$
-\sum_{n=0}^{\infty} \frac{t^n}{n!}\left(\frac{\mathrm{d}^2 f_n(z)}{\mathrm{d}z^2} - 2z\frac{\mathrm{d}f_n(z)}{\mathrm{d}z}\right) = \sum_{n=0}^{\infty} \frac{t^n}{n!}\bigl(-2n f_n(z)\bigr)
+\sum_{n=0}^{\infty} \frac{t^n}{n!}\left(\frac{d^2 f_n(z)}{dz^2} - 2z\frac{df_n(z)}{dz}\right) = \sum_{n=0}^{\infty} \frac{t^n}{n!}\bigl(-2n f_n(z)\bigr)
 $$
 
 右辺の和を左辺へ移します。
 
 $$
-\sum_{n=0}^{\infty} \frac{t^n}{n!}\left(\frac{\mathrm{d}^2 f_n(z)}{\mathrm{d}z^2} - 2z\frac{\mathrm{d}f_n(z)}{\mathrm{d}z} + 2n f_n(z)\right) = 0
+\sum_{n=0}^{\infty} \frac{t^n}{n!}\left(\frac{d^2 f_n(z)}{dz^2} - 2z\frac{df_n(z)}{dz} + 2n f_n(z)\right) = 0
 $$
 
 この等式は $|t| < 1$ のすべての $t$ に対して恒等的に成り立つので，べき級数展開の一意性より各 $t^n$ の係数はすべて $0$ になります。
 
 $$
-\frac{\mathrm{d}^2}{\mathrm{d}z^2}f_n(z) - 2z\frac{\mathrm{d}}{\mathrm{d}z}f_n(z) + 2n f_n(z) = 0
+\frac{d^2}{dz^2}f_n(z) - 2z\frac{d}{dz}f_n(z) + 2n f_n(z) = 0
 $$
 
 したがって，$f_n(z)$ は与えられた微分方程式を満たし，そのときの $\lambda$ は次式となります。

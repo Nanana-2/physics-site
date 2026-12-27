@@ -39,7 +39,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，図を描き�
 (5) この系の，温度 $T$ における単量体1個あたりの熱容量を $c(T)$ とする。積分
 
 $$
-\int_0^{\infty} \frac{c(T)}{T}\,\mathrm{d}T
+\int_0^{\infty} \frac{c(T)}{T}\,dT
 $$
 
 の値を求めよ。
@@ -57,7 +57,7 @@ $$
 
 温度 $T$ の熱平衡でも，単量体は互いに独立です。そのため，1個の単量体の2つの状態のボルツマン因子から確率を作り，長さやエントロピーをその確率で表します。
 
-熱容量とエントロピーは $\mathrm{d}s=\dfrac{c}{T}\,\mathrm{d}T$ で結びついています。この関係から，$\dfrac{c(T)}{T}$ の積分は $T=0$ と $T=\infty$ のエントロピーの差として求めます。
+熱容量とエントロピーは $ds=\dfrac{c}{T}\,dT$ で結びついています。この関係から，$\dfrac{c(T)}{T}$ の積分は $T=0$ と $T=\infty$ のエントロピーの差として求めます。
 </div>
 
 ### (1)
@@ -150,11 +150,11 @@ $$
 $$
 
 ### (5)
-熱容量とエントロピーの関係式 $\dfrac{\mathrm{d}s}{\mathrm{d}T} = \dfrac{c(T)}{T}$ を用いて積分を計算し，設問3の結果を代入します。
+熱容量とエントロピーの関係式 $\dfrac{ds}{dT} = \dfrac{c(T)}{T}$ を用いて積分を計算し，設問3の結果を代入します。
 
 $$
 \begin{aligned}
-\int_0^{\infty} \frac{c(T)}{T}\,\mathrm{d}T &= \int_0^{\infty} \frac{\mathrm{d}s}{\mathrm{d}T}\,\mathrm{d}T \\
+\int_0^{\infty} \frac{c(T)}{T}\,dT &= \int_0^{\infty} \frac{ds}{dT}\,dT \\
 &= s(T = \infty) - s(T = 0) \\
 &= k_{\mathrm{B}}\log 2 - 0 \\
 &= k_{\mathrm{B}}\log 2
@@ -162,7 +162,7 @@ $$
 $$
 
 $$
-\finalanswer{\int_0^{\infty} \frac{c(T)}{T}\,\mathrm{d}T = k_{\mathrm{B}}\log 2}
+\finalanswer{\int_0^{\infty} \frac{c(T)}{T}\,dT = k_{\mathrm{B}}\log 2}
 $$
 
 ### (6)

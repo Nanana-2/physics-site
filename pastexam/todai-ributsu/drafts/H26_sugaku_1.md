@@ -21,7 +21,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 (1) 微分方程式
 
 $$
-\frac{\mathrm{d}y}{\mathrm{d}x} = -\alpha y
+\frac{dy}{dx} = -\alpha y
 $$
 
 を満たす関数 $y(x)$ を求めよ。$y(b) = A$ とする。$\alpha, b, A$ は実定数である。
@@ -30,8 +30,8 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}y_1}{\mathrm{d}x} &= -\alpha y_1 \\
-\frac{\mathrm{d}y_2}{\mathrm{d}x} &= \beta y_1 - \gamma y_2
+\frac{dy_1}{dx} &= -\alpha y_1 \\
+\frac{dy_2}{dx} &= \beta y_1 - \gamma y_2
 \end{aligned}
 $$
 
@@ -41,8 +41,8 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}y_1}{\mathrm{d}x} &= -c y_1 + \sqrt{3}\, c y_2 \\
-\frac{\mathrm{d}y_2}{\mathrm{d}x} &= \sqrt{3}\, c y_1 - 3 c y_2
+\frac{dy_1}{dx} &= -c y_1 + \sqrt{3}\, c y_2 \\
+\frac{dy_2}{dx} &= \sqrt{3}\, c y_1 - 3 c y_2
 \end{aligned}
 $$
 
@@ -59,7 +59,7 @@ $$
 (5) 非斉次微分方程式
 
 $$
-\frac{\mathrm{d}y}{\mathrm{d}x} = -\alpha(1 - \beta y) y
+\frac{dy}{dx} = -\alpha(1 - \beta y) y
 $$
 
 を満たす関数 $y(x)$ を求めよ。$\alpha, \beta$ は正定数である。$y(0) = A$ とする。ここで，$A$ は正定数である。
@@ -81,8 +81,8 @@ $$
 
 $$
 \begin{aligned}
-e^{\alpha x}\frac{\mathrm{d}y}{\mathrm{d}x} + \alpha e^{\alpha x} y &= 0 \\
-\frac{\mathrm{d}}{\mathrm{d}x}\left(e^{\alpha x} y\right) &= 0
+e^{\alpha x}\frac{dy}{dx} + \alpha e^{\alpha x} y &= 0 \\
+\frac{d}{dx}\left(e^{\alpha x} y\right) &= 0
 \end{aligned}
 $$
 
@@ -97,8 +97,8 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}}{\mathrm{d}x}\left(e^{\gamma x} y_2\right) &= \beta A e^{(\gamma - \alpha) x} \\
-e^{\gamma x} y_2(x) - y_2(0) &= \beta A \int_0^x e^{(\gamma - \alpha) s}\,\mathrm{d}s \\
+\frac{d}{dx}\left(e^{\gamma x} y_2\right) &= \beta A e^{(\gamma - \alpha) x} \\
+e^{\gamma x} y_2(x) - y_2(0) &= \beta A \int_0^x e^{(\gamma - \alpha) s}\,ds \\
 &= \frac{\beta A}{\gamma - \alpha}\left(e^{(\gamma - \alpha)x} - 1\right)
 \end{aligned}
 $$
@@ -127,7 +127,7 @@ $$
 方程式を行列形式で書きます。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}x}\begin{pmatrix} y_1 \\ y_2 \end{pmatrix} = c M \begin{pmatrix} y_1 \\ y_2 \end{pmatrix}, \qquad M = \begin{pmatrix} -1 & \sqrt{3} \\ \sqrt{3} & -3 \end{pmatrix}
+\frac{d}{dx}\begin{pmatrix} y_1 \\ y_2 \end{pmatrix} = c M \begin{pmatrix} y_1 \\ y_2 \end{pmatrix}, \qquad M = \begin{pmatrix} -1 & \sqrt{3} \\ \sqrt{3} & -3 \end{pmatrix}
 $$
 
 $M$ の固有方程式は
@@ -171,7 +171,7 @@ $-a < x < a$ の領域で変数分離解 $y(x, t) = X(x) T(t)$ を仮定し，�
 
 $$
 \begin{aligned}
-\frac{1}{T(t)}\frac{\mathrm{d}T}{\mathrm{d}t} &= \frac{1}{X(x)}\frac{\mathrm{d}^2 X}{\mathrm{d}x^2} \\
+\frac{1}{T(t)}\frac{dT}{dt} &= \frac{1}{X(x)}\frac{d^2 X}{dx^2} \\
 &= -k^2
 \end{aligned}
 $$
@@ -197,12 +197,12 @@ $$
 $$
 
 ### (5)
-$y(0) = A > 0$ であり，$y \equiv 0$ は方程式の解であるため，解の一意性より解の存在区間内で $y(x) \neq 0$ です。そこで $u(x) = \dfrac{1}{y(x)}$ と変数変換します。$\dfrac{\mathrm{d}y}{\mathrm{d}x} = -\dfrac{1}{u^2}\dfrac{\mathrm{d}u}{\mathrm{d}x}$ より，方程式は次のように 1 階線形常微分方程式に変形されます。
+$y(0) = A > 0$ であり，$y \equiv 0$ は方程式の解であるため，解の一意性より解の存在区間内で $y(x) \neq 0$ です。そこで $u(x) = \dfrac{1}{y(x)}$ と変数変換します。$\dfrac{dy}{dx} = -\dfrac{1}{u^2}\dfrac{du}{dx}$ より，方程式は次のように 1 階線形常微分方程式に変形されます。
 
 $$
 \begin{aligned}
--\frac{1}{u^2}\frac{\mathrm{d}u}{\mathrm{d}x} &= -\alpha\left(1 - \frac{\beta}{u}\right)\frac{1}{u} \\
-\frac{\mathrm{d}u}{\mathrm{d}x} &= \alpha(u - \beta)
+-\frac{1}{u^2}\frac{du}{dx} &= -\alpha\left(1 - \frac{\beta}{u}\right)\frac{1}{u} \\
+\frac{du}{dx} &= \alpha(u - \beta)
 \end{aligned}
 $$
 

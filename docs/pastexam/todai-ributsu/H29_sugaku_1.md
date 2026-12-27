@@ -75,8 +75,8 @@ $F(s)$ から $f(t)$ に戻す逆変換は，式 (1) の複素積分です。$t>
 
 $$
 \begin{aligned}
-F(s) &= \int_0^{\infty} t e^{-st}\,\mathrm{d}t \\
-&= \left[-\frac{t}{s}e^{-st}\right]_0^{\infty} + \frac{1}{s}\int_0^{\infty} e^{-st}\,\mathrm{d}t \\
+F(s) &= \int_0^{\infty} t e^{-st}\,dt \\
+&= \left[-\frac{t}{s}e^{-st}\right]_0^{\infty} + \frac{1}{s}\int_0^{\infty} e^{-st}\,dt \\
 &= \frac{1}{s}\left[-\frac{1}{s}e^{-st}\right]_0^{\infty} \\
 &= \frac{1}{s^2}
 \end{aligned}
@@ -92,7 +92,7 @@ $$
 
 $$
 \begin{aligned}
-F(s) &= \frac{1}{2i}\int_0^{\infty} \left(e^{-(s - i\omega)t} - e^{-(s + i\omega)t}\right)\mathrm{d}t \\
+F(s) &= \frac{1}{2i}\int_0^{\infty} \left(e^{-(s - i\omega)t} - e^{-(s + i\omega)t}\right)dt \\
 &= \frac{1}{2i}\left(\frac{1}{s - i\omega} - \frac{1}{s + i\omega}\right) \\
 &= \frac{1}{2i}\cdot\frac{2i\omega}{s^2 + \omega^2} \\
 &= \frac{\omega}{s^2 + \omega^2}
@@ -105,13 +105,13 @@ $$
 \finalanswer{F(s) = \frac{\omega}{s^2 + \omega^2} \qquad (\operatorname{Re} s > 0)}
 $$
 
-(iii) $f(t) = \sqrt{t}$ のとき，同様に収束条件は $\operatorname{Re} s > 0$ です。まず実数 $s>0$ に対して $st=u^2$ とおきます。$t=u^2/s$，$\mathrm{d}t=2u\,\mathrm{d}u/s$ なので，ガウス積分 $\displaystyle\int_0^{\infty} e^{-u^2}\,\mathrm{d}u = \dfrac{\sqrt{\pi}}{2}$ と部分積分を用います。
+(iii) $f(t) = \sqrt{t}$ のとき，同様に収束条件は $\operatorname{Re} s > 0$ です。まず実数 $s>0$ に対して $st=u^2$ とおきます。$t=u^2/s$，$dt=2u\,du/s$ なので，ガウス積分 $\displaystyle\int_0^{\infty} e^{-u^2}\,du = \dfrac{\sqrt{\pi}}{2}$ と部分積分を用います。
 
 $$
 \begin{aligned}
-F(s) &= \int_0^{\infty} \sqrt{t}\,e^{-st}\,\mathrm{d}t \\
-&= \frac{2}{s^{3/2}}\int_0^{\infty} u^2 e^{-u^2}\,\mathrm{d}u \\
-&= \frac{2}{s^{3/2}}\left(\left[-\frac{u}{2}e^{-u^2}\right]_0^{\infty} + \frac{1}{2}\int_0^{\infty} e^{-u^2}\,\mathrm{d}u\right) \\
+F(s) &= \int_0^{\infty} \sqrt{t}\,e^{-st}\,dt \\
+&= \frac{2}{s^{3/2}}\int_0^{\infty} u^2 e^{-u^2}\,du \\
+&= \frac{2}{s^{3/2}}\left(\left[-\frac{u}{2}e^{-u^2}\right]_0^{\infty} + \frac{1}{2}\int_0^{\infty} e^{-u^2}\,du\right) \\
 &= \frac{1}{s^{3/2}}\cdot\frac{\sqrt{\pi}}{2} \\
 &= \frac{\sqrt{\pi}}{2 s^{3/2}}
 \end{aligned}
@@ -129,18 +129,18 @@ $$
 $$
 \begin{aligned}
 L[(f_1 * f_2)(t)]
-&= \int_0^{\infty} e^{-st}\left(\int_0^t f_1(t - t') f_2(t')\,\mathrm{d}t'\right)\mathrm{d}t \\
-&= \int_0^{\infty} f_2(t')\left(\int_{t'}^{\infty} e^{-st} f_1(t - t')\,\mathrm{d}t\right)\mathrm{d}t'
+&= \int_0^{\infty} e^{-st}\left(\int_0^t f_1(t - t') f_2(t')\,dt'\right)dt \\
+&= \int_0^{\infty} f_2(t')\left(\int_{t'}^{\infty} e^{-st} f_1(t - t')\,dt\right)dt'
 \end{aligned}
 $$
 
-内側の積分で $u=t-t'$ とおきます。$\mathrm{d}t=\mathrm{d}u$ であり，$t=t'$ は $u=0$ に対応します。
+内側の積分で $u=t-t'$ とおきます。$dt=du$ であり，$t=t'$ は $u=0$ に対応します。
 
 $$
 \begin{aligned}
 L[(f_1 * f_2)(t)]
-&= \int_0^{\infty} f_2(t') e^{-st'}\left(\int_0^{\infty} e^{-su} f_1(u)\,\mathrm{d}u\right)\mathrm{d}t' \\
-&= \left(\int_0^{\infty} e^{-su} f_1(u)\,\mathrm{d}u\right)\left(\int_0^{\infty} e^{-st'} f_2(t')\,\mathrm{d}t'\right) \\
+&= \int_0^{\infty} f_2(t') e^{-st'}\left(\int_0^{\infty} e^{-su} f_1(u)\,du\right)dt' \\
+&= \left(\int_0^{\infty} e^{-su} f_1(u)\,du\right)\left(\int_0^{\infty} e^{-st'} f_2(t')\,dt'\right) \\
 &= F_1(s) F_2(s)
 \end{aligned}
 $$
@@ -180,7 +180,7 @@ $t > 0$ のとき，直線 $s = \gamma + iy\ (-R \le y \le R)$ とその左側�
 $$
 \begin{aligned}
 f(t) &= \operatorname{Res}_{s = 1}\left[\frac{s e^{st}}{(s - 1)^2}\right] \\
-&= \lim_{s \to 1}\frac{\mathrm{d}}{\mathrm{d}s}\left(s e^{st}\right) \\
+&= \lim_{s \to 1}\frac{d}{ds}\left(s e^{st}\right) \\
 &= \lim_{s \to 1}\left(e^{st} + st e^{st}\right) \\
 &= (1 + t)e^t
 \end{aligned}
@@ -197,8 +197,8 @@ $$
 
 $$
 \begin{aligned}
-\sin t+\int_0^t\sin(t-t')t'\,\mathrm{d}t'
-&=\sin t+\left[t'\cos(t-t')\right]_0^t-\int_0^t\cos(t-t')\,\mathrm{d}t'\\
+\sin t+\int_0^t\sin(t-t')t'\,dt'
+&=\sin t+\left[t'\cos(t-t')\right]_0^t-\int_0^t\cos(t-t')\,dt'\\
 &=\sin t+t-\sin t\\
 &=t
 \end{aligned}

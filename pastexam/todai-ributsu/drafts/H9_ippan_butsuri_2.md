@@ -20,11 +20,11 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 電荷 $q$，質量 $m$ の荷電粒子の位置ベクトルを $\mathbf{r}(t) = (x(t), y(t), z(t))$ で表わす。粒子の速度は光速度と比べて十分小さいとして以下の設問に答えよ。
 {: .problem-lead }
 
-(1) 一様な静磁場 $\mathbf{B} = (0, 0, B)$ がかかっているときの荷電粒子の運動で，時刻 $t = 0$ での初期条件 $\mathbf{r} = (0, 0, 0)$，$\mathrm{d}\mathbf{r}/\mathrm{d}t = (v_0, 0, u_0)$ を満たすものを求めよ。
+(1) 一様な静磁場 $\mathbf{B} = (0, 0, B)$ がかかっているときの荷電粒子の運動で，時刻 $t = 0$ での初期条件 $\mathbf{r} = (0, 0, 0)$，$d\mathbf{r}/dt = (v_0, 0, u_0)$ を満たすものを求めよ。
 
-(2) 上記静磁場と振動数 $\omega = qB/m$ をもつ電場 $\mathbf{E} = (E\cos\omega t, -E\sin\omega t, 0)$ がかかっているとき，運動方程式の解で，時刻 $t = 0$ での初期条件 $\mathbf{r} = (0, 0, 0)$，$\mathrm{d}\mathbf{r}/\mathrm{d}t = (0, 0, 0)$ を満たすものを求めよ。この場合，運動方程式は複素変数 $\mathrm{d}x/\mathrm{d}t + i\mathrm{d}y/\mathrm{d}t$ を用いると扱いやすい。
+(2) 上記静磁場と振動数 $\omega = qB/m$ をもつ電場 $\mathbf{E} = (E\cos\omega t, -E\sin\omega t, 0)$ がかかっているとき，運動方程式の解で，時刻 $t = 0$ での初期条件 $\mathbf{r} = (0, 0, 0)$，$d\mathbf{r}/dt = (0, 0, 0)$ を満たすものを求めよ。この場合，運動方程式は複素変数 $dx/dt + idy/dt$ を用いると扱いやすい。
 
-(3) (2) について，運動エネルギー $K$ の変化率 $\mathrm{d}K/\mathrm{d}t$ を求めよ。また，電場 $\mathbf{E}$ と粒子の速度 $\mathbf{v}$ の関係に注目して，この結果を説明せよ。
+(3) (2) について，運動エネルギー $K$ の変化率 $dK/dt$ を求めよ。また，電場 $\mathbf{E}$ と粒子の速度 $\mathbf{v}$ の関係に注目して，この結果を説明せよ。
 
 > 出典：東京大学大学院理学系研究科物理学専攻 平成9年度 一般教育科目 物理学 第2問（引用元：<https://www.phys.s.u-tokyo.ac.jp/>）。Web掲載にあたり数式をテキスト化し，小問番号の表記を整えています。解答・解説は当サイトが独自に作成したもので，東京大学が公表したものではありません。
 
@@ -77,14 +77,14 @@ $$
 
 $$
 \begin{aligned}
-x(t) &= \int_0^t v_0 \cos\omega t'\,\mathrm{d}t' \\
+x(t) &= \int_0^t v_0 \cos\omega t'\,dt' \\
 &= \frac{v_0}{\omega}\sin\omega t
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-y(t) &= \int_0^t (-v_0 \sin\omega t')\,\mathrm{d}t' \\
+y(t) &= \int_0^t (-v_0 \sin\omega t')\,dt' \\
 &= \frac{v_0}{\omega}(\cos\omega t - 1)
 \end{aligned}
 $$
@@ -118,7 +118,7 @@ $$
 両辺に積分因子 $e^{i\omega t}$ を掛けると，左辺は完全微分になります。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\left(e^{i\omega t} w\right) = \frac{qE}{m}
+\frac{d}{dt}\left(e^{i\omega t} w\right) = \frac{qE}{m}
 $$
 
 初期条件 $w(0) = 0$ のもとで $0$ から $t$ まで積分すると $e^{i\omega t} w(t) = \dfrac{qE}{m}t$ となり，複素速度は次のように求まります。
@@ -134,8 +134,8 @@ $$
 
 $$
 \begin{aligned}
-\zeta(t) &= \frac{qE}{m}\int_0^t t' e^{-i\omega t'}\,\mathrm{d}t' \\
-&= \frac{qE}{m}\left[\frac{i}{\omega}t' e^{-i\omega t'}\right]_0^t - \frac{i qE}{m\omega}\int_0^t e^{-i\omega t'}\,\mathrm{d}t' \\
+\zeta(t) &= \frac{qE}{m}\int_0^t t' e^{-i\omega t'}\,dt' \\
+&= \frac{qE}{m}\left[\frac{i}{\omega}t' e^{-i\omega t'}\right]_0^t - \frac{i qE}{m\omega}\int_0^t e^{-i\omega t'}\,dt' \\
 &= \frac{qE}{m\omega^2}\left(i\omega t e^{-i\omega t} + e^{-i\omega t} - 1\right)
 \end{aligned}
 $$
@@ -176,7 +176,7 @@ $$
 これを時間 $t$ で微分すると，運動エネルギーの変化率が求まります。
 
 $$
-\frac{\mathrm{d}K}{\mathrm{d}t} = \frac{q^2 E^2}{m} t
+\frac{dK}{dt} = \frac{q^2 E^2}{m} t
 $$
 
 次に，電場 $\mathbf{E}(t)$ と粒子の速度 $\mathbf{v}(t)$ の関係に注目してこの結果を説明します。$\mathbf{E}(t) = (E\cos\omega t, -E\sin\omega t, 0)$ と $\mathbf{v}(t)$ を比較すると，すべての時刻 $t \ge 0$ で
@@ -189,14 +189,14 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}K}{\mathrm{d}t} &= q\mathbf{E} \cdot \mathbf{v} \\
+\frac{dK}{dt} &= q\mathbf{E} \cdot \mathbf{v} \\
 &= q\mathbf{E} \cdot \left(\frac{qt}{m}\mathbf{E}\right) \\
 &= \frac{q^2 E^2}{m} t
 \end{aligned}
 $$
 
-と表されます。一定の大きさの力 $|qE|$ が常に進行方向にはたらき続けるサイクロトロン共鳴の状態にあるため，粒子の速さは $|qE|t/m$ と時間に比例して増大し，その結果として単位時間あたりに電場がする仕事率 $\mathrm{d}K/\mathrm{d}t$ も時間に比例して増大します。
+と表されます。一定の大きさの力 $|qE|$ が常に進行方向にはたらき続けるサイクロトロン共鳴の状態にあるため，粒子の速さは $|qE|t/m$ と時間に比例して増大し，その結果として単位時間あたりに電場がする仕事率 $dK/dt$ も時間に比例して増大します。
 
 $$
-\finalanswer{\frac{\mathrm{d}K}{\mathrm{d}t} = \frac{q^2 E^2}{m} t}
+\finalanswer{\frac{dK}{dt} = \frac{q^2 E^2}{m} t}
 $$

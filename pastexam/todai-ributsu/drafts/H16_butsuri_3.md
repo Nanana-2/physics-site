@@ -40,7 +40,7 @@ $$
 \vec{p} = \frac{m\vec{v}}{\sqrt{1 - (v^2/c^2)}}, \qquad \mathcal{E} = \frac{mc^2}{\sqrt{1 - (v^2/c^2)}}
 $$
 
-で与えられる。ここで $v = |\vec{v}|$ である。また，相対論的な場合も式 (1) で与えられるローレンツ力 $\vec{F}$ を使って運動方程式は $\mathrm{d}\vec{p}/\mathrm{d}t = \vec{F}$ と書ける。
+で与えられる。ここで $v = |\vec{v}|$ である。また，相対論的な場合も式 (1) で与えられるローレンツ力 $\vec{F}$ を使って運動方程式は $d\vec{p}/dt = \vec{F}$ と書ける。
 
 (4) 設問1と同じく一様な磁場だけがあり，電場がない場合，粒子の速度が相対論的のときも，運動方程式の両辺と速度 $\vec{v}$ との内積をとることによって粒子の速さ $v$ が運動中一定であることを示せ。
 
@@ -65,14 +65,14 @@ $$
 $\vec{E} = \vec{0}$，$\vec{B} = (0, 0, B)$ のとき，$\vec{v}\times\vec{B} = (v_y B, -v_x B, 0)$ です。$\omega = \dfrac{qB}{m}$ とおくと，運動方程式の各成分は次式になります。
 
 $$
-\frac{\mathrm{d}v_x}{\mathrm{d}t} = \omega v_y, \qquad \frac{\mathrm{d}v_y}{\mathrm{d}t} = -\omega v_x, \qquad \frac{\mathrm{d}v_z}{\mathrm{d}t} = 0
+\frac{dv_x}{dt} = \omega v_y, \qquad \frac{dv_y}{dt} = -\omega v_x, \qquad \frac{dv_z}{dt} = 0
 $$
 
 複素速度 $w(t) = v_x(t) + i v_y(t)$ を導入すると，最初の2式は1つの式にまとまります。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}w}{\mathrm{d}t} &= \omega v_y - i\omega v_x \\
+\frac{dw}{dt} &= \omega v_y - i\omega v_x \\
 &= -i\omega(v_x + i v_y) \\
 &= -i\omega w
 \end{aligned}
@@ -88,14 +88,14 @@ $$
 
 $$
 \begin{aligned}
-x(t) &= \int_{0}^{t} v_0\cos(\omega t')\,\mathrm{d}t' \\
+x(t) &= \int_{0}^{t} v_0\cos(\omega t')\,dt' \\
 &= \frac{v_0}{\omega}\sin(\omega t)
 \end{aligned}
 $$
 
 $$
 \begin{aligned}
-y(t) &= \int_{0}^{t} \bigl(-v_0\sin(\omega t')\bigr)\,\mathrm{d}t' \\
+y(t) &= \int_{0}^{t} \bigl(-v_0\sin(\omega t')\bigr)\,dt' \\
 &= \frac{v_0}{\omega}\bigl(\cos(\omega t) - 1\bigr)
 \end{aligned}
 $$
@@ -111,14 +111,14 @@ $$
 $\vec{E} = (-E\sin(\Omega t), -E\cos(\Omega t), 0)$ を加えると，運動方程式の $x, y, z$ 成分は次式になります。
 
 $$
-\frac{\mathrm{d}v_x}{\mathrm{d}t} = \omega v_y - \frac{qE}{m}\sin(\Omega t), \qquad \frac{\mathrm{d}v_y}{\mathrm{d}t} = -\omega v_x - \frac{qE}{m}\cos(\Omega t), \qquad \frac{\mathrm{d}v_z}{\mathrm{d}t} = 0
+\frac{dv_x}{dt} = \omega v_y - \frac{qE}{m}\sin(\Omega t), \qquad \frac{dv_y}{dt} = -\omega v_x - \frac{qE}{m}\cos(\Omega t), \qquad \frac{dv_z}{dt} = 0
 $$
 
 $v_z(0) = 0$ より $v_z(t) = 0$ です。設問1と同様に $w(t) = v_x(t) + i v_y(t)$ を導入し，運動方程式を1本にまとめます。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}w}{\mathrm{d}t} &= -i\omega w - \frac{qE}{m}\bigl(\sin(\Omega t) + i\cos(\Omega t)\bigr) \\
+\frac{dw}{dt} &= -i\omega w - \frac{qE}{m}\bigl(\sin(\Omega t) + i\cos(\Omega t)\bigr) \\
 &= -i\omega w - i\frac{qE}{m}\bigl(\cos(\Omega t) - i\sin(\Omega t)\bigr) \\
 &= -i\omega w - i\frac{qE}{m}e^{-i\Omega t}
 \end{aligned}
@@ -127,7 +127,7 @@ $$
 両辺に $e^{i\omega t}$ を掛けてまとめます。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\bigl(e^{i\omega t}w(t)\bigr) = -i\frac{qE}{m}e^{i(\omega - \Omega)t}
+\frac{d}{dt}\bigl(e^{i\omega t}w(t)\bigr) = -i\frac{qE}{m}e^{i(\omega - \Omega)t}
 $$
 
 初期条件 $w(0) = v_0$ のもとで $0$ から $t$ まで積分します。$\Omega \neq \omega$ の場合と $\Omega = \omega$ の場合に分けて計算します。
@@ -208,7 +208,7 @@ $qE \neq 0$ より第2項は $t^2$ に比例して正の値をとりながら単
 
 ### (4)
 
-電場がないときの相対論的運動方程式は $\dfrac{\mathrm{d}\vec{p}}{\mathrm{d}t} = q(\vec{v}\times\vec{B})$ です。両辺と速度 $\vec{v}$ の内積をとります。
+電場がないときの相対論的運動方程式は $\dfrac{d\vec{p}}{dt} = q(\vec{v}\times\vec{B})$ です。両辺と速度 $\vec{v}$ の内積をとります。
 
 右辺は $\vec{v}\times\vec{B}$ が $\vec{v}$ に垂直なため $0$ です。
 
@@ -216,26 +216,26 @@ $$
 \vec{v}\cdot\bigl(q(\vec{v}\times\vec{B})\bigr) = 0
 $$
 
-左辺を $\gamma = \left(1 - \dfrac{v^2}{c^2}\right)^{-1/2}$ を用いて計算します。$\vec{p} = m\gamma\vec{v}$ であり，$\dfrac{\mathrm{d}\gamma}{\mathrm{d}t} = \gamma^3\dfrac{\vec{v}\cdot\dot{\vec{v}}}{c^2}$ です。
+左辺を $\gamma = \left(1 - \dfrac{v^2}{c^2}\right)^{-1/2}$ を用いて計算します。$\vec{p} = m\gamma\vec{v}$ であり，$\dfrac{d\gamma}{dt} = \gamma^3\dfrac{\vec{v}\cdot\dot{\vec{v}}}{c^2}$ です。
 
 $$
 \begin{aligned}
-\vec{v}\cdot\frac{\mathrm{d}\vec{p}}{\mathrm{d}t} &= \vec{v}\cdot\left(m\gamma\dot{\vec{v}} + m\gamma^3\frac{\vec{v}\cdot\dot{\vec{v}}}{c^2}\vec{v}\right) \\
+\vec{v}\cdot\frac{d\vec{p}}{dt} &= \vec{v}\cdot\left(m\gamma\dot{\vec{v}} + m\gamma^3\frac{\vec{v}\cdot\dot{\vec{v}}}{c^2}\vec{v}\right) \\
 &= m\gamma(\vec{v}\cdot\dot{\vec{v}})\left(1 + \gamma^2\frac{v^2}{c^2}\right) \\
 &= m\gamma(\vec{v}\cdot\dot{\vec{v}})\left(1 + \frac{v^2/c^2}{1 - v^2/c^2}\right) \\
 &= m\gamma^3(\vec{v}\cdot\dot{\vec{v}}) \\
-&= \frac{\mathrm{d}}{\mathrm{d}t}\bigl(\gamma mc^2\bigr)
+&= \frac{d}{dt}\bigl(\gamma mc^2\bigr)
 \end{aligned}
 $$
 
-したがって $\dfrac{\mathrm{d}\mathcal{E}}{\mathrm{d}t} = 0$ となり，エネルギー $\mathcal{E} = \dfrac{mc^2}{\sqrt{1 - v^2/c^2}}$ は運動中一定です。$\mathcal{E}$ は $v \ge 0$ の単調増加関数なので，粒子の速さ $v$ も運動中一定です。
+したがって $\dfrac{d\mathcal{E}}{dt} = 0$ となり，エネルギー $\mathcal{E} = \dfrac{mc^2}{\sqrt{1 - v^2/c^2}}$ は運動中一定です。$\mathcal{E}$ は $v \ge 0$ の単調増加関数なので，粒子の速さ $v$ も運動中一定です。
 
 ### (5)
 
 設問4より，粒子の速さ $v$ は初期値 $v_0$ のまま一定なので，ローレンツ因子 $\gamma_0 = \dfrac{1}{\sqrt{1 - v_0^2/c^2}}$ も時間によらない定数になります。したがって，相対論的運動方程式は次のように書くことができます。
 
 $$
-\gamma_0 m\frac{\mathrm{d}\vec{v}}{\mathrm{d}t} = q(\vec{v}\times\vec{B})
+\gamma_0 m\frac{d\vec{v}}{dt} = q(\vec{v}\times\vec{B})
 $$
 
 これは設問1の非相対論的運動方程式において，質量 $m$ を $\gamma_0 m$ に置き換えたものと全く同じです。角周波数を

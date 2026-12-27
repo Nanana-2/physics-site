@@ -66,8 +66,8 @@ $$
 
 $$
 \begin{aligned}
-Z_{\mathrm{cl}} &= \frac{1}{h^2}\int_{0}^{\pi} \mathrm{d}\theta \int_{0}^{2\pi} \mathrm{d}\phi \int_{-\infty}^{\infty} \mathrm{d}p_\theta \int_{-\infty}^{\infty} \mathrm{d}p_\phi \,\exp\!\left\{-\frac{1}{2Ik_{\mathrm{B}}T}\left(p_\theta^2 + \frac{p_\phi^2}{\sin^2\theta}\right)\right\} \\
-&= \frac{1}{h^2}\int_{0}^{\pi} \mathrm{d}\theta \int_{0}^{2\pi} \mathrm{d}\phi \,\sqrt{2\pi I k_{\mathrm{B}}T}\cdot\sqrt{2\pi I k_{\mathrm{B}}T}\sin\theta \\
+Z_{\mathrm{cl}} &= \frac{1}{h^2}\int_{0}^{\pi} d\theta \int_{0}^{2\pi} d\phi \int_{-\infty}^{\infty} dp_\theta \int_{-\infty}^{\infty} dp_\phi \,\exp\!\left\{-\frac{1}{2Ik_{\mathrm{B}}T}\left(p_\theta^2 + \frac{p_\phi^2}{\sin^2\theta}\right)\right\} \\
+&= \frac{1}{h^2}\int_{0}^{\pi} d\theta \int_{0}^{2\pi} d\phi \,\sqrt{2\pi I k_{\mathrm{B}}T}\cdot\sqrt{2\pi I k_{\mathrm{B}}T}\sin\theta \\
 &= \frac{4\pi\cdot 2\pi I k_{\mathrm{B}}T}{h^2} \\
 &= \frac{2I k_{\mathrm{B}}T}{\hbar^2}
 \end{aligned}

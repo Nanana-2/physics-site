@@ -113,8 +113,8 @@ $$
 $$
 \begin{aligned}
 Z(T, V, N)
-&= \frac{1}{N!\,h^{3N}}\int \mathrm{d}^{3N}r\,\mathrm{d}^{3N}p\,e^{-\beta\mathcal{H}} \\
-&= \frac{V^N}{N!\,h^{3N}}\left(\int_{-\infty}^{\infty} e^{-\frac{\beta}{2m}p^2}\,\mathrm{d}p\right)^{3N} \\
+&= \frac{1}{N!\,h^{3N}}\int d^{3N}r\,d^{3N}p\,e^{-\beta\mathcal{H}} \\
+&= \frac{V^N}{N!\,h^{3N}}\left(\int_{-\infty}^{\infty} e^{-\frac{\beta}{2m}p^2}\,dp\right)^{3N} \\
 &= \frac{V^N}{N!}\left(\frac{2\pi m}{\beta h^2}\right)^{\frac{3N}{2}}
 \end{aligned}
 $$
@@ -157,7 +157,7 @@ $$
 
 $$
 \begin{aligned}
-\Delta S(T_0, T_0/2) &= \int_{T_0/2}^{T_0} \frac{3Nk_{\mathrm{B}}}{2T'}\,\mathrm{d}T' \\
+\Delta S(T_0, T_0/2) &= \int_{T_0/2}^{T_0} \frac{3Nk_{\mathrm{B}}}{2T'}\,dT' \\
 &= \frac{3}{2}Nk_{\mathrm{B}}\ln\frac{T_0}{T_0/2} \\
 &= \frac{3}{2}Nk_{\mathrm{B}}\ln 2
 \end{aligned}
@@ -293,8 +293,8 @@ $$
 $$
 \begin{aligned}
 \Delta S(T_0, T_0/2)
-&= \int_{T_0/2}^{T_0} \frac{C_V(T')}{T'}\,\mathrm{d}T' \\
-&\simeq k_{\mathrm{B}}\int_{\frac{\Delta\epsilon}{k_{\mathrm{B}}T_0}}^{\frac{2\Delta\epsilon}{k_{\mathrm{B}}T_0}} x\,e^{-x}\,\mathrm{d}x \\
+&= \int_{T_0/2}^{T_0} \frac{C_V(T')}{T'}\,dT' \\
+&\simeq k_{\mathrm{B}}\int_{\frac{\Delta\epsilon}{k_{\mathrm{B}}T_0}}^{\frac{2\Delta\epsilon}{k_{\mathrm{B}}T_0}} x\,e^{-x}\,dx \\
 &= k_{\mathrm{B}}\left[\left(1 + \frac{\Delta\epsilon}{k_{\mathrm{B}}T_0}\right)e^{-\frac{\Delta\epsilon}{k_{\mathrm{B}}T_0}} - \left(1 + \frac{2\Delta\epsilon}{k_{\mathrm{B}}T_0}\right)e^{-\frac{2\Delta\epsilon}{k_{\mathrm{B}}T_0}}\right]
 \end{aligned}
 $$
@@ -311,7 +311,7 @@ $$
 
 $$
 \begin{aligned}
-\Omega_{\mathrm{cl}}(U)&\propto V^N\int_0^{p_U}a_{3N}p^{3N-1}\,\mathrm{d}p\\
+\Omega_{\mathrm{cl}}(U)&\propto V^N\int_0^{p_U}a_{3N}p^{3N-1}\,dp\\
 &\propto V^Np_U^{3N}\\
 &\propto U^{3N/2}
 \end{aligned}

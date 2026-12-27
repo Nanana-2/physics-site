@@ -59,7 +59,7 @@ $$
 (4) 波動関数を $\psi = R(r)\Theta(\theta)$ と変数分離し，シュレーディンガー方程式に代入する。$\theta$ 方向の方程式を解くと，$R(r)$ に関する微分方程式は
 
 $$
-\frac{\mathrm{d}^2 R}{\mathrm{d}r^2} + \frac{1}{r}\frac{\mathrm{d}R}{\mathrm{d}r} + \left(2E - r^2 - \frac{n^2}{r^2}\right)R = 0
+\frac{d^2 R}{dr^2} + \frac{1}{r}\frac{dR}{dr} + \left(2E - r^2 - \frac{n^2}{r^2}\right)R = 0
 $$
 
 となることを導け。ここで $E$ はハミルトニアン $\mathcal{H}$ の固有値を表す。また，$n$ は角度方向の量子数であるが，それがどのような値をとるべきか，理由とともに述べよ。
@@ -67,7 +67,7 @@ $$
 (5) 設問2で求めた $\psi_0$ を用いて $R(r) = f(r)\psi_0(r)$ と書き換えると，$f(r)$ に対する微分方程式は
 
 $$
-\frac{\mathrm{d}^2 f}{\mathrm{d}r^2} + \frac{1}{r}(1 - 2r^2)\frac{\mathrm{d}f}{\mathrm{d}r} + \left(2E - 2 - \frac{n^2}{r^2}\right)f = 0
+\frac{d^2 f}{dr^2} + \frac{1}{r}(1 - 2r^2)\frac{df}{dr} + \left(2E - 2 - \frac{n^2}{r^2}\right)f = 0
 $$
 
 となる。$f(r)$ を
@@ -247,19 +247,19 @@ $$
 $\psi(r, \theta) = R(r)\Theta(\theta)$ を代入し，両辺を $R(r)\Theta(\theta)$ で割ってから $r^2$ を掛けます。
 
 $$
-\frac{r^2}{R}\left(\frac{\mathrm{d}^2 R}{\mathrm{d}r^2} + \frac{1}{r}\frac{\mathrm{d}R}{\mathrm{d}r} + (2E - r^2)R\right) + \frac{1}{\Theta}\frac{\mathrm{d}^2\Theta}{\mathrm{d}\theta^2} = 0
+\frac{r^2}{R}\left(\frac{d^2 R}{dr^2} + \frac{1}{r}\frac{dR}{dr} + (2E - r^2)R\right) + \frac{1}{\Theta}\frac{d^2\Theta}{d\theta^2} = 0
 $$
 
 角度に関する項を右辺へ移します。
 
 $$
-\frac{r^2}{R}\left(\frac{\mathrm{d}^2 R}{\mathrm{d}r^2} + \frac{1}{r}\frac{\mathrm{d}R}{\mathrm{d}r} + (2E - r^2)R\right) = -\frac{1}{\Theta}\frac{\mathrm{d}^2\Theta}{\mathrm{d}\theta^2}
+\frac{r^2}{R}\left(\frac{d^2 R}{dr^2} + \frac{1}{r}\frac{dR}{dr} + (2E - r^2)R\right) = -\frac{1}{\Theta}\frac{d^2\Theta}{d\theta^2}
 $$
 
 左辺は $r$ のみの関数，右辺は $\theta$ のみの関数なので，両辺は定数に等しくなります。その分離定数を $n^2$ とおくと，$\theta$ に関する方程式は
 
 $$
-\frac{\mathrm{d}^2\Theta}{\mathrm{d}\theta^2} + n^2\Theta = 0
+\frac{d^2\Theta}{d\theta^2} + n^2\Theta = 0
 $$
 
 です。この一般解は $n \neq 0$ で $\Theta(\theta) = A e^{in\theta} + B e^{-in\theta}$，$n = 0$ で $\Theta(\theta) = A + B\theta$ となります。波動関数 $\psi(r, \theta)$ は同じ空間点を表す角度 $\theta$ と $\theta + 2\pi$ で同じ値をとる1価関数でなければならないため，周期条件 $\Theta(\theta + 2\pi) = \Theta(\theta)$ が課されます。この条件から，$n = 0$ では $B = 0$ となり，$n \neq 0$ では $e^{\pm 2\pi i n} = 1$ すなわち $n$ が整数であることが必要です。
@@ -267,7 +267,7 @@ $$
 また，動径方向の方程式を $r^2$ で割って $R(r)$ を掛けると次式が導かれます。
 
 $$
-\frac{\mathrm{d}^2 R}{\mathrm{d}r^2} + \frac{1}{r}\frac{\mathrm{d}R}{\mathrm{d}r} + \left(2E - r^2 - \frac{n^2}{r^2}\right)R = 0
+\frac{d^2 R}{dr^2} + \frac{1}{r}\frac{dR}{dr} + \left(2E - r^2 - \frac{n^2}{r^2}\right)R = 0
 $$
 
 波動関数の1価性から，角度方向の量子数は整数です。
@@ -282,8 +282,8 @@ $\displaystyle f(r) = \sum_{s=0}^{\infty} f_s r^{s+\alpha}$ を微分します�
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}f}{\mathrm{d}r} &= \sum_{s=0}^{\infty} (s + \alpha) f_s r^{s + \alpha - 1} \\
-\frac{\mathrm{d}^2 f}{\mathrm{d}r^2} &= \sum_{s=0}^{\infty} (s + \alpha)(s + \alpha - 1) f_s r^{s + \alpha - 2}
+\frac{df}{dr} &= \sum_{s=0}^{\infty} (s + \alpha) f_s r^{s + \alpha - 1} \\
+\frac{d^2 f}{dr^2} &= \sum_{s=0}^{\infty} (s + \alpha)(s + \alpha - 1) f_s r^{s + \alpha - 2}
 \end{aligned}
 $$
 

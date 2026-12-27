@@ -23,7 +23,7 @@ exam_modified: Web掲載にあたり数式をテキスト化しています。
 (i) 領域 $x \in [0, 1]$ で定義された連続関数 $u(x)$ に対する微分方程式
 
 $$
-\frac{\mathrm{d}^2 u}{\mathrm{d}x^2} = -\delta(x - y), \qquad 0 < y < 1
+\frac{d^2 u}{dx^2} = -\delta(x - y), \qquad 0 < y < 1
 $$
 
 を境界条件 $u(0) = u(1) = 0$ の下で解け。ここで $\delta(x)$ はデルタ関数である。
@@ -31,7 +31,7 @@ $$
 (ii) 上で得られた解 $u(x)$ を $G(x, y)$ と書く。このとき領域 $x \in [0, 1]$ で定義される，より一般的な微分方程式
 
 $$
-\frac{\mathrm{d}^2 v}{\mathrm{d}x^2} = \rho(x)
+\frac{d^2 v}{dx^2} = \rho(x)
 $$
 
 の解 $v(x)$ を $G(x, y)$ を用いて書き下せ。ただし境界条件は $v(0) = v(1) = 0$ とし，右辺の $\rho(x)$ は $\rho(0) = \rho(1) = 0$ を満たす任意関数とする。
@@ -63,10 +63,10 @@ $$
 を，定義域 $\mathbb{R}^d$，境界条件 $\lim_{|\boldsymbol{x}|\to\infty} u(\boldsymbol{x}) = 0$ の下で考える。発散定理
 
 $$
-\int_V \mathrm{d}^d x\,\nabla \cdot \boldsymbol{F} = \int_{\partial V} \mathrm{d}S\,\boldsymbol{n} \cdot \boldsymbol{F}
+\int_V d^d x\,\nabla \cdot \boldsymbol{F} = \int_{\partial V} dS\,\boldsymbol{n} \cdot \boldsymbol{F}
 $$
 
-を用いて解 $u(\boldsymbol{x})$ を求めよ。ここで $V$ は $\mathbb{R}^d$ 内のなめらかな境界 $\partial V$ を持つ有界な領域，$\boldsymbol{F}$ はベクトル値関数，$\boldsymbol{n}$ は $\partial V$ 上の単位法線ベクトル，$\mathrm{d}S$ は $\partial V$ の超面積要素である。（必要であれば $d$ 次元空間内の半径 $1$ の超球面 $\sum_{i=1}^d (x_i)^2 = 1$ の超面積が $\dfrac{2\pi^{d/2}}{\Gamma(d/2)}$ であることを用いても良い。ここで $\Gamma(z)$ はガンマ関数である。）
+を用いて解 $u(\boldsymbol{x})$ を求めよ。ここで $V$ は $\mathbb{R}^d$ 内のなめらかな境界 $\partial V$ を持つ有界な領域，$\boldsymbol{F}$ はベクトル値関数，$\boldsymbol{n}$ は $\partial V$ 上の単位法線ベクトル，$dS$ は $\partial V$ の超面積要素である。（必要であれば $d$ 次元空間内の半径 $1$ の超球面 $\sum_{i=1}^d (x_i)^2 = 1$ の超面積が $\dfrac{2\pi^{d/2}}{\Gamma(d/2)}$ であることを用いても良い。ここで $\Gamma(z)$ はガンマ関数である。）
 
 > 出典：東京大学大学院理学系研究科物理学専攻 平成23年度修士課程入学試験 数学 第2問（引用元：<https://www.phys.s.u-tokyo.ac.jp/>）。Web掲載にあたり数式をテキスト化しています。解答・解説は当サイトが独自に作成したもので，東京大学が公表したものではありません。
 
@@ -85,7 +85,7 @@ $d\geq3$ のポアソン方程式では，右辺のデルタ関数も境界条�
 </div>
 
 ### (1)(i)
-$x \neq y$ では $\dfrac{\mathrm{d}^2 u}{\mathrm{d}x^2} = 0$ なので，$u(x)$ は $[0, y]$ と $[y, 1]$ のそれぞれで1次関数です。境界条件 $u(0) = 0$，$u(1) = 0$ より，定数 $c_1, c_2$ を用いて次のように置くことができます。
+$x \neq y$ では $\dfrac{d^2 u}{dx^2} = 0$ なので，$u(x)$ は $[0, y]$ と $[y, 1]$ のそれぞれで1次関数です。境界条件 $u(0) = 0$，$u(1) = 0$ より，定数 $c_1, c_2$ を用いて次のように置くことができます。
 
 $$
 u(x) = \begin{cases} c_1 x & (0 \le x \le y) \\ c_2(1 - x) & (y \le x \le 1) \end{cases}
@@ -115,15 +115,15 @@ $$
 $G(x, y)$ は $\dfrac{\partial^2 G(x, y)}{\partial x^2} = -\delta(x - y)$ および $G(0,y)=0$，$G(1,y)=0$ を満たします。符号に注意して
 
 $$
-v(x) = -\int_0^1 G(x, y)\rho(y)\,\mathrm{d}y
+v(x) = -\int_0^1 G(x, y)\rho(y)\,dy
 $$
 
 とおくと，境界条件 $v(0) = v(1) = 0$ を満たし，2階微分は次のようになります。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}^2 v}{\mathrm{d}x^2} &= -\int_0^1 \frac{\partial^2 G(x, y)}{\partial x^2}\rho(y)\,\mathrm{d}y \\
-&= -\int_0^1 \bigl(-\delta(x - y)\bigr)\rho(y)\,\mathrm{d}y \\
+\frac{d^2 v}{dx^2} &= -\int_0^1 \frac{\partial^2 G(x, y)}{\partial x^2}\rho(y)\,dy \\
+&= -\int_0^1 \bigl(-\delta(x - y)\bigr)\rho(y)\,dy \\
 &= \rho(x)
 \end{aligned}
 $$
@@ -131,7 +131,7 @@ $$
 したがって求める解は次のとおりです。
 
 $$
-\finalanswer{v(x) = -\int_0^1 G(x, y)\rho(y)\,\mathrm{d}y}
+\finalanswer{v(x) = -\int_0^1 G(x, y)\rho(y)\,dy}
 $$
 
 ### (2)(i)
@@ -188,7 +188,7 @@ $$
 
 $$
 \begin{aligned}
-a_0 &= \frac{2}{\pi}\int_0^{\pi} \theta\,\mathrm{d}\theta \\
+a_0 &= \frac{2}{\pi}\int_0^{\pi} \theta\,d\theta \\
 &= \frac{2}{\pi}\left[\frac{\theta^2}{2}\right]_0^{\pi} \\
 &= \pi
 \end{aligned}
@@ -196,7 +196,7 @@ $$
 
 $$
 \begin{aligned}
-a_n &= \frac{2}{\pi}\int_0^{\pi} \theta\cos(n\theta)\,\mathrm{d}\theta \\
+a_n &= \frac{2}{\pi}\int_0^{\pi} \theta\cos(n\theta)\,d\theta \\
 &= \frac{2}{\pi}\left[\frac{\theta\sin(n\theta)}{n} + \frac{\cos(n\theta)}{n^2}\right]_0^{\pi} \\
 &= \frac{2}{\pi n^2}\bigl((-1)^n - 1\bigr)
 \end{aligned}
@@ -221,8 +221,8 @@ $$
 
 $$
 \begin{aligned}
-\int_V\mathrm{d}^d x\,\nabla\cdot\nabla u(\boldsymbol{x})
-&=-\int_V\mathrm{d}^d x\prod_{a=1}^d\delta(x_a)\\
+\int_Vd^d x\,\nabla\cdot\nabla u(\boldsymbol{x})
+&=-\int_Vd^d x\prod_{a=1}^d\delta(x_a)\\
 &=-1
 \end{aligned}
 $$
@@ -230,7 +230,7 @@ $$
 発散定理により，球面上の流束も $-1$ です。
 
 $$
-\int_{\partial V}\mathrm{d}S\,\boldsymbol{n}\cdot\nabla u=-1
+\int_{\partial V}dS\,\boldsymbol{n}\cdot\nabla u=-1
 $$
 
 球面上では $\boldsymbol{n}\cdot\nabla u=u'(R)$ なので，面積を掛けると次の式になります。
@@ -249,7 +249,7 @@ $d \ge 3$ なので $2 - d < 0$ であり，$\displaystyle \lim_{r \to \infty} u
 
 $$
 \begin{aligned}
-u(r)&=\frac{1}{S_d}\int_r^\infty R^{1-d}\,\mathrm{d}R\\
+u(r)&=\frac{1}{S_d}\int_r^\infty R^{1-d}\,dR\\
 &=\frac{1}{S_d}\left[\frac{R^{2-d}}{2-d}\right]_r^\infty\\
 &=\frac{1}{(d-2)S_d r^{d-2}}\\
 &=\frac{\Gamma(d/2)}{2(d-2)\pi^{d/2}|\boldsymbol{x}|^{d-2}}

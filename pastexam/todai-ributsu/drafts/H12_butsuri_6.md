@@ -100,7 +100,7 @@ $$
 
 $$
 \begin{aligned}
-D_{3\mathrm{D}}(E) &= \frac{\mathrm{d}N_{3\mathrm{D}}(E)}{\mathrm{d}E} \\
+D_{3\mathrm{D}}(E) &= \frac{dN_{3\mathrm{D}}(E)}{dE} \\
 &= \frac{L^3}{6\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\cdot\frac{3}{2}E^{1/2} \\
 &= \frac{L^3}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{E}
 \end{aligned}
@@ -126,7 +126,7 @@ $$
 
 $$
 \begin{aligned}
-D_{2\mathrm{D}}(E) &= \frac{\mathrm{d}N_{2\mathrm{D}}(E)}{\mathrm{d}E} \\
+D_{2\mathrm{D}}(E) &= \frac{dN_{2\mathrm{D}}(E)}{dE} \\
 &= \frac{mL^2}{2\pi\hbar^2} \qquad (E > 0)
 \end{aligned}
 $$
@@ -155,11 +155,11 @@ $$
 V(x) = \frac{V_0}{2}\left(e^{iGx} + e^{-iGx}\right)
 $$
 
-無摂動ハミルトニアン $H_0 = -\dfrac{\hbar^2}{2m}\dfrac{\mathrm{d}^2}{\mathrm{d}x^2}$ の固有状態は $|k\rangle = \dfrac{1}{\sqrt{L}}e^{ikx}$，固有エネルギーは $E^{(0)}(k) = \dfrac{\hbar^2 k^2}{2m}$ です。摂動 $V$ の行列要素 $\langle k'|V|k\rangle$ を計算します。
+無摂動ハミルトニアン $H_0 = -\dfrac{\hbar^2}{2m}\dfrac{d^2}{dx^2}$ の固有状態は $|k\rangle = \dfrac{1}{\sqrt{L}}e^{ikx}$，固有エネルギーは $E^{(0)}(k) = \dfrac{\hbar^2 k^2}{2m}$ です。摂動 $V$ の行列要素 $\langle k'|V|k\rangle$ を計算します。
 
 $$
 \begin{aligned}
-\langle k'|V|k\rangle &= \frac{V_0}{2L}\int_0^L e^{i(k - k')x}\left(e^{iGx} + e^{-iGx}\right)\mathrm{d}x \\
+\langle k'|V|k\rangle &= \frac{V_0}{2L}\int_0^L e^{i(k - k')x}\left(e^{iGx} + e^{-iGx}\right)dx \\
 &= \frac{V_0}{2}\left(\delta_{k',\, k + G} + \delta_{k',\, k - G}\right)
 \end{aligned}
 $$

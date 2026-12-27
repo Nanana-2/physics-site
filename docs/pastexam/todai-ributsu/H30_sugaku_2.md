@@ -115,7 +115,7 @@ $$
 ## 解答・解説
 
 <div class="approach" markdown>
-問1の解は，速さ $1$ で動く座標 $x-t$ で見ると時間によりません。問2の方程式は，$u\,\mathrm{d}u/\mathrm{d}x$ と $\mathrm{d}^2u/\mathrm{d}x^2$ がどちらも全微分の形に書けるので，1回積分して1階の方程式にすることができます。
+問1の解は，速さ $1$ で動く座標 $x-t$ で見ると時間によりません。問2の方程式は，$u\,du/dx$ と $d^2u/dx^2$ がどちらも全微分の形に書けるので，1回積分して1階の方程式にすることができます。
 
 問3では，$u$ を関数 $s$ の $x$ 微分で書くと，方程式 (2) は $s$ についての方程式 (3) になります。さらに $s$ を関数 $\phi$ の対数で書くと，連鎖律から出る $(\partial\phi/\partial x)^2$ の項が $(\partial s/\partial x)^2$ の項と打ち消し合います。そのため，$\phi$ は線形の拡散方程式を満たし，フーリエ変換で解くことができます。
 </div>
@@ -128,30 +128,30 @@ $$
 $$
 
 ### (2)
-(i) $u\dfrac{\mathrm{d}u}{\mathrm{d}x} = \dfrac{\mathrm{d}}{\mathrm{d}x}\left(\dfrac{1}{2}u^2\right)$ に注意すると，式 (1) は次のように変形されます。
+(i) $u\dfrac{du}{dx} = \dfrac{d}{dx}\left(\dfrac{1}{2}u^2\right)$ に注意すると，式 (1) は次のように変形されます。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{1}{2}u^2 - \frac{\mathrm{d}u}{\mathrm{d}x}\right) = 0
+\frac{d}{dx}\left(\frac{1}{2}u^2 - \frac{du}{dx}\right) = 0
 $$
 
 したがって，$F$ は定数倍および定数項の任意性を除いて次のように与えられます。
 
 $$
-\finalanswer{F = \frac{1}{2}u^2 - \frac{\mathrm{d}u}{\mathrm{d}x}}
+\finalanswer{F = \frac{1}{2}u^2 - \frac{du}{dx}}
 $$
 
 (ii) (i) の積分定数を $C$ とすると，$u'=u^2/2-C$ です。$u$ が境界値 $\pm W$ に近づくと，右辺は $W^2/2-C$ に近づきます。この値が0でなければ $u$ は有限値に収束できないので，$C=W^2/2$ です。
 
 $$
-\frac{\mathrm{d}u}{\mathrm{d}x} = \frac{1}{2}\left(u^2 - W^2\right)
+\frac{du}{dx} = \frac{1}{2}\left(u^2 - W^2\right)
 $$
 
 $-W < u < W$ で変数分離して部分分数分解により積分します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}u}{u^2 - W^2} &= \frac{1}{2}\mathrm{d}x \\
-\frac{1}{2W}\left(\frac{1}{u - W} - \frac{1}{u + W}\right)\mathrm{d}u &= \frac{1}{2}\mathrm{d}x \\
+\frac{du}{u^2 - W^2} &= \frac{1}{2}dx \\
+\frac{1}{2W}\left(\frac{1}{u - W} - \frac{1}{u + W}\right)du &= \frac{1}{2}dx \\
 \frac{1}{2W}\ln\frac{W - u}{W + u} &= \frac{x}{2} + C_0
 \end{aligned}
 $$
@@ -233,7 +233,7 @@ $$
 もう一度積分すると，$C_1,C_2$ を任意定数として対数解が得られます。$S'\equiv0$ という定数解もあるため，最終結果は
 
 $$
-\finalanswer{D\frac{\mathrm{d}^2S}{\mathrm{d}\phi^2}+\frac12\left(\frac{\mathrm{d}S}{\mathrm{d}\phi}\right)^2=0}
+\finalanswer{D\frac{d^2S}{d\phi^2}+\frac12\left(\frac{dS}{d\phi}\right)^2=0}
 $$
 
 です。解は，
@@ -253,7 +253,7 @@ $$
 (iii) フーリエ変換の表式を式 (4) に代入し，積分記号下で微分します。
 
 $$
-\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\left(\frac{\partial\tilde{\phi}(t, k)}{\partial t} + Dk^2\tilde{\phi}(t, k)\right)e^{ikx}\,\mathrm{d}k = 0
+\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\left(\frac{\partial\tilde{\phi}(t, k)}{\partial t} + Dk^2\tilde{\phi}(t, k)\right)e^{ikx}\,dk = 0
 $$
 
 フーリエ変換の一意性より，$\tilde{\phi}(t, k)$ が満たす微分方程式は次のとおりです。

@@ -57,7 +57,7 @@ $$
 1次元の確率密度の流れ $j(x)$ は次式で定義されます。
 
 $$
-j(x) = \frac{\hbar}{2mi}\left(\psi^*\frac{\mathrm{d}\psi}{\mathrm{d}x} - \psi\frac{\mathrm{d}\psi^*}{\mathrm{d}x}\right)
+j(x) = \frac{\hbar}{2mi}\left(\psi^*\frac{d\psi}{dx} - \psi\frac{d\psi^*}{dx}\right)
 $$
 
 入射波 $\psi_{\mathrm{in}} = e^{ikx}$，反射波 $\psi_{\mathrm{ref}} = R e^{-ikx}$，透過波 $\psi_{\mathrm{tr}} = T e^{ikx}$ のそれぞれについて計算します。
@@ -96,7 +96,7 @@ j_- &= \frac{\hbar}{2mi}\Bigl((e^{-ikx} + R^* e^{ikx})ik(e^{ikx} - Re^{-ikx}) - 
 \end{aligned}
 $$
 
-定常状態の連続の式より $\dfrac{\mathrm{d}j}{\mathrm{d}x} = 0$ なので，$x < -a/2$ での流れ $j_-$ と $x > a/2$ での流れ $j_{\mathrm{tr}}$ は等しくなります。
+定常状態の連続の式より $\dfrac{dj}{dx} = 0$ なので，$x < -a/2$ での流れ $j_-$ と $x > a/2$ での流れ $j_{\mathrm{tr}}$ は等しくなります。
 
 $$
 \frac{\hbar k}{m}\bigl(1 - |R|^2\bigr) = \frac{\hbar k}{m}|T|^2
@@ -114,7 +114,7 @@ $$
 
 ### (3)
 
-エネルギー固有値を $E$ とします。井戸の外側 $|x| > a/2$ では $V(x) = 0$ なので $E = \dfrac{\hbar^2 k^2}{2m}$ です。井戸の内側 $-a/2 \le x \le a/2$ では $V(x) = -V_0$ なので，シュレーディンガー方程式 $-\dfrac{\hbar^2}{2m}\dfrac{\mathrm{d}^2\psi}{\mathrm{d}x^2} - V_0\psi = E\psi$ に $\psi = \alpha e^{ipx} + \beta e^{-ipx}$ を代入すると次式が成り立ちます。
+エネルギー固有値を $E$ とします。井戸の外側 $|x| > a/2$ では $V(x) = 0$ なので $E = \dfrac{\hbar^2 k^2}{2m}$ です。井戸の内側 $-a/2 \le x \le a/2$ では $V(x) = -V_0$ なので，シュレーディンガー方程式 $-\dfrac{\hbar^2}{2m}\dfrac{d^2\psi}{dx^2} - V_0\psi = E\psi$ に $\psi = \alpha e^{ipx} + \beta e^{-ipx}$ を代入すると次式が成り立ちます。
 
 $$
 \frac{\hbar^2 p^2}{2m} - V_0 = \frac{\hbar^2 k^2}{2m}

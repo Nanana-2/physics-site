@@ -21,7 +21,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 未知関数 $x(t)$ に関する常微分方程式
 
 $$
-\frac{\mathrm{d}^2 x(t)}{\mathrm{d}t^2} + 2\alpha\frac{\mathrm{d}x(t)}{\mathrm{d}t} + \beta^2 x(t) = f(t)
+\frac{d^2 x(t)}{dt^2} + 2\alpha\frac{dx(t)}{dt} + \beta^2 x(t) = f(t)
 $$
 
 について以下の設問に答えよ。ここで，$\alpha$ および $\beta$ は正の定数とする。
@@ -50,7 +50,7 @@ $$
 ## 解答・解説
 
 <div class="approach" markdown>
-定数係数の線形常微分方程式にフーリエ変換を行うと，時間微分 $\dfrac{\mathrm{d}}{\mathrm{d}t}$ が $-i\omega$ の掛け算に変わり，微分方程式が代数方程式 $x(\omega) = C(\omega)f(\omega)$ になります。
+定数係数の線形常微分方程式にフーリエ変換を行うと，時間微分 $\dfrac{d}{dt}$ が $-i\omega$ の掛け算に変わり，微分方程式が代数方程式 $x(\omega) = C(\omega)f(\omega)$ になります。
 
 $f(t) = \delta(t)$ のときのフーリエ逆変換では，被積分関数の極は $\alpha > 0$ と $\beta > 0$ のため必ず複素 $\omega$ 平面の下半平面に現れます。$t < 0$ では上半平面，$t > 0$ では下半平面に半円を閉じて留数定理を用いると，極の配置に応じて3通りの解が導かれます。
 </div>
@@ -60,22 +60,22 @@ $f(t) = \delta(t)$ のときのフーリエ逆変換では，被積分関数の�
 関数 $g(t)$ のフーリエ変換と逆変換を次で定めます。
 
 $$
-g(\omega) = \int_{-\infty}^{\infty} g(t) e^{i\omega t}\,\mathrm{d}t, \qquad g(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} g(\omega) e^{-i\omega t}\,\mathrm{d}\omega
+g(\omega) = \int_{-\infty}^{\infty} g(t) e^{i\omega t}\,dt, \qquad g(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} g(\omega) e^{-i\omega t}\,d\omega
 $$
 
-この定義のもとで，$x(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} x(\omega)e^{-i\omega t}\,\mathrm{d}\omega$ を時間 $t$ で1階および2階微分します。
+この定義のもとで，$x(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} x(\omega)e^{-i\omega t}\,d\omega$ を時間 $t$ で1階および2階微分します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}x(t)}{\mathrm{d}t} &= \frac{1}{2\pi}\int_{-\infty}^{\infty} (-i\omega)x(\omega) e^{-i\omega t}\,\mathrm{d}\omega \\
-\frac{\mathrm{d}^2 x(t)}{\mathrm{d}t^2} &= \frac{1}{2\pi}\int_{-\infty}^{\infty} (-\omega^2)x(\omega) e^{-i\omega t}\,\mathrm{d}\omega
+\frac{dx(t)}{dt} &= \frac{1}{2\pi}\int_{-\infty}^{\infty} (-i\omega)x(\omega) e^{-i\omega t}\,d\omega \\
+\frac{d^2 x(t)}{dt^2} &= \frac{1}{2\pi}\int_{-\infty}^{\infty} (-\omega^2)x(\omega) e^{-i\omega t}\,d\omega
 \end{aligned}
 $$
 
-これらともとの常微分方程式の右辺 $f(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} f(\omega) e^{-i\omega t}\,\mathrm{d}\omega$ を方程式に代入します。
+これらともとの常微分方程式の右辺 $f(t) = \dfrac{1}{2\pi}\int_{-\infty}^{\infty} f(\omega) e^{-i\omega t}\,d\omega$ を方程式に代入します。
 
 $$
-\frac{1}{2\pi}\int_{-\infty}^{\infty} \bigl(-\omega^2 - 2i\alpha\omega + \beta^2\bigr) x(\omega) e^{-i\omega t}\,\mathrm{d}\omega = \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\omega) e^{-i\omega t}\,\mathrm{d}\omega
+\frac{1}{2\pi}\int_{-\infty}^{\infty} \bigl(-\omega^2 - 2i\alpha\omega + \beta^2\bigr) x(\omega) e^{-i\omega t}\,d\omega = \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\omega) e^{-i\omega t}\,d\omega
 $$
 
 フーリエ変換の一意性から，各 $\omega$ について次が成り立ちます。
@@ -102,7 +102,7 @@ $f(t) = \delta(t)$ のフーリエ変換は次になります。
 
 $$
 \begin{aligned}
-f(\omega) &= \int_{-\infty}^{\infty} \delta(t) e^{i\omega t}\,\mathrm{d}t \\
+f(\omega) &= \int_{-\infty}^{\infty} \delta(t) e^{i\omega t}\,dt \\
 &= 1
 \end{aligned}
 $$
@@ -110,7 +110,7 @@ $$
 よって (1) の結果から $x(\omega) = C(\omega)$ となり，フーリエ逆変換は次の形になります。
 
 $$
-x(t) = -\frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{e^{-i\omega t}}{\omega^2 + 2i\alpha\omega - \beta^2}\,\mathrm{d}\omega
+x(t) = -\frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{e^{-i\omega t}}{\omega^2 + 2i\alpha\omega - \beta^2}\,d\omega
 $$
 
 分母の2次方程式 $\omega^2 + 2i\alpha\omega - \beta^2 = 0$ の根を解の公式で求めます。
@@ -180,7 +180,7 @@ $$
 
 $$
 \begin{aligned}
-\operatorname{Res}_{\omega = -i\alpha}\left(\frac{e^{-i\omega t}}{(\omega + i\alpha)^2}\right) &= \left.\frac{\mathrm{d}}{\mathrm{d}\omega}\left(e^{-i\omega t}\right)\right|_{\omega = -i\alpha} \\
+\operatorname{Res}_{\omega = -i\alpha}\left(\frac{e^{-i\omega t}}{(\omega + i\alpha)^2}\right) &= \left.\frac{d}{d\omega}\left(e^{-i\omega t}\right)\right|_{\omega = -i\alpha} \\
 &= \left.(-i t e^{-i\omega t})\right|_{\omega = -i\alpha} \\
 &= -i t e^{-\alpha t}
 \end{aligned}
@@ -229,5 +229,5 @@ $$
 $$
 
 <aside class="rigor-note" markdown>
-(1) でフーリエ変換の符号規約を $g(\omega) = \int_{-\infty}^{\infty} g(t)e^{-i\omega t}\,\mathrm{d}t$ と選んだ場合は，$C(\omega) = \dfrac{1}{-\omega^2 + 2i\alpha\omega + \beta^2}$ となります。このとき極はすべて上半平面に現れ，$t > 0$ で上半平面，$t < 0$ で下半平面の閉経路をとることで，(2) の実空間の解 $x(t)$ はまったく同じ式になります。また，得られた3つの解はいずれも $x(0^+) = 0$，$\dot{x}(0^+) = 1$ を満たしており，(i) と (iii) で $\alpha \to \beta$ の極限をとると (ii) の $t e^{-\alpha t}$ に一致します。
+(1) でフーリエ変換の符号規約を $g(\omega) = \int_{-\infty}^{\infty} g(t)e^{-i\omega t}\,dt$ と選んだ場合は，$C(\omega) = \dfrac{1}{-\omega^2 + 2i\alpha\omega + \beta^2}$ となります。このとき極はすべて上半平面に現れ，$t > 0$ で上半平面，$t < 0$ で下半平面の閉経路をとることで，(2) の実空間の解 $x(t)$ はまったく同じ式になります。また，得られた3つの解はいずれも $x(0^+) = 0$，$\dot{x}(0^+) = 1$ を満たしており，(i) と (iii) で $\alpha \to \beta$ の極限をとると (ii) の $t e^{-\alpha t}$ に一致します。
 </aside>

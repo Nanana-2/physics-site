@@ -20,7 +20,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 磁場中におかれた単振り子の一次元振動について考える。図に示すように，振り子は導線を円形にしたリングと，それを吊るす絶縁体のワイヤーからできている。導線の太さはリングの半径 $R$ に比べて十分細い。静止状態でのリングの中心軸を $x$ 軸にとり，リングの $x$ 座標の平衡位置からのずれを $x(t)$ とする。振り子の振幅は十分小さく，リングの中心軸は常に $x$ 軸に一致しているとみなせるとする。磁場がないときのリングの運動方程式は
 
 $$
-m\left(\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} + \omega_0^2 x\right) = f(t) \qquad \text{(1)}
+m\left(\frac{d^2 x}{dt^2} + \omega_0^2 x\right) = f(t) \qquad \text{(1)}
 $$
 
 とあらわすことができる。ここで $m$ は振り子の質量，$\omega_0$ は固有角振動数，$f(t)$ は外力である。図のように $x$ 軸に沿って細長い棒磁石が置かれており，$x$ 軸に関して軸対称な磁場をつくっている。磁束密度のリングの中心から半径方向の成分を $B_r$，$x$ 方向の成分を $B_x$ とする。リングの導線の位置での磁場に関して，$B_r$ は振動の範囲以内では一様とみなせるとする。このような磁場中におかれたリングの振動について，以下の問題に答えよ。ただし，(1) から (3) の問題においては，リングのインダクタンスは無視できるものとする。
@@ -36,7 +36,7 @@ $$
 (2) (a) 運動にともない，リングに発生する誘導起電力 $e$ が
 
 $$
-e = -2\pi R B_r \frac{\mathrm{d}x}{\mathrm{d}t} \qquad \text{(2)}
+e = -2\pi R B_r \frac{dx}{dt} \qquad \text{(2)}
 $$
 
 となることを示せ。
@@ -75,32 +75,32 @@ $$
 
 誘導起電力 $e$ は，磁場のガウスの法則 $\nabla \cdot \mathbf{B} = 0$ とファラデーの電磁誘導の法則から導く方法と，導線内の自由電子にはたらくローレンツ力から直接求める方法のいずれでも示せます。
 
-まずファラデーの法則を用いて示します。リングが位置 $x$ から $x + \mathrm{d}x$ へ微小変位したとき，半径 $R$ で厚さ $\mathrm{d}x$ の円柱領域を考えます。この円柱の表面は位置 $x$ の円板，位置 $x + \mathrm{d}x$ の円板，および半径 $R$・幅 $\mathrm{d}x$ の側面からなります。磁場の発散が $0$ であることから，この閉曲面を貫く全磁束は $0$ です。$x$ 軸正方向を向いて円板を貫く磁束を $\Phi(x)$ とすると，円柱表面から外向きに出る全磁束について次式が成り立ちます。
+まずファラデーの法則を用いて示します。リングが位置 $x$ から $x + dx$ へ微小変位したとき，半径 $R$ で厚さ $dx$ の円柱領域を考えます。この円柱の表面は位置 $x$ の円板，位置 $x + dx$ の円板，および半径 $R$・幅 $dx$ の側面からなります。磁場の発散が $0$ であることから，この閉曲面を貫く全磁束は $0$ です。$x$ 軸正方向を向いて円板を貫く磁束を $\Phi(x)$ とすると，円柱表面から外向きに出る全磁束について次式が成り立ちます。
 
 $$
--\Phi(x) + \Phi(x + \mathrm{d}x) + 2\pi R B_r\,\mathrm{d}x = 0
+-\Phi(x) + \Phi(x + dx) + 2\pi R B_r\,dx = 0
 $$
 
 すなわち磁束の空間変化は
 
 $$
-\frac{\mathrm{d}\Phi}{\mathrm{d}x} = -2\pi R B_r
+\frac{d\Phi}{dx} = -2\pi R B_r
 $$
 
 です。ファラデーの電磁誘導の法則より，$x$ 軸正方向に対して右ねじの向きを正とした誘導起電力 $e$ は次のように求まります。
 
 $$
 \begin{aligned}
-e &= -\frac{\mathrm{d}\Phi}{\mathrm{d}t} \\
-&= -\frac{\mathrm{d}\Phi}{\mathrm{d}x}\frac{\mathrm{d}x}{\mathrm{d}t} \\
-&= 2\pi R B_r \frac{\mathrm{d}x}{\mathrm{d}t}
+e &= -\frac{d\Phi}{dt} \\
+&= -\frac{d\Phi}{dx}\frac{dx}{dt} \\
+&= 2\pi R B_r \frac{dx}{dt}
 \end{aligned}
 $$
 
 右ねじと逆向きすなわち $x$ 軸正方向から見て反時計回りの向きを正にとれば，
 
 $$
-e = -2\pi R B_r \frac{\mathrm{d}x}{\mathrm{d}t}
+e = -2\pi R B_r \frac{dx}{dt}
 $$
 
 となります。ローレンツ力から見る場合も，速度 $\mathbf{v} = (\dot{x}, 0, 0)$ と磁束密度の動径成分 $\mathbf{B}_r = B_r \hat{\mathbf{e}}_r$ の外積は円周方向の単位ベクトル $\hat{\mathbf{e}}_\phi$ を用いて $\mathbf{v} \times \mathbf{B}_r = \dot{x} B_r \hat{\mathbf{e}}_\phi$ となるため，一周積分すると同じ大きさ $2\pi R B_r \dot{x}$ が得られ，向きを左ねじ方向に選べば式 (2) に一致します。
@@ -110,15 +110,15 @@ $$
 自己インダクタンスを無視すると，リングに流れる誘導電流 $I$ はオームの法則より
 
 $$
-I = \frac{e}{r} = -\frac{2\pi R B_r}{r}\frac{\mathrm{d}x}{\mathrm{d}t}
+I = \frac{e}{r} = -\frac{2\pi R B_r}{r}\frac{dx}{dt}
 $$
 
-です。円周上の微小線素 $\mathrm{d}\mathbf{l}$ に磁場が及ぼすアンペール力は $I\,\mathrm{d}\mathbf{l} \times \mathbf{B}$ です。$B_x$ 成分による力は半径方向を向き円周全体で積分すると軸対称性から打ち消し合って $0$ になります。一方，動径成分 $B_r$ による力は $x$ 方向を向き，レンツの法則より常に運動を妨げる向きにはたらきます。その $x$ 成分の合力 $F_{\mathrm{em}}$ は
+です。円周上の微小線素 $d\mathbf{l}$ に磁場が及ぼすアンペール力は $I\,d\mathbf{l} \times \mathbf{B}$ です。$B_x$ 成分による力は半径方向を向き円周全体で積分すると軸対称性から打ち消し合って $0$ になります。一方，動径成分 $B_r$ による力は $x$ 方向を向き，レンツの法則より常に運動を妨げる向きにはたらきます。その $x$ 成分の合力 $F_{\mathrm{em}}$ は
 
 $$
 \begin{aligned}
 F_{\mathrm{em}} &= 2\pi R I B_r \\
-&= -\frac{(2\pi R B_r)^2}{r}\frac{\mathrm{d}x}{\mathrm{d}t}
+&= -\frac{(2\pi R B_r)^2}{r}\frac{dx}{dt}
 \end{aligned}
 $$
 
@@ -127,7 +127,7 @@ $$
 これを磁場がないときの運動方程式 (1) に加えることで，磁場中でのリングの運動方程式が得られます。
 
 $$
-\finalanswer{m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} + \frac{(2\pi R B_r)^2}{r}\frac{\mathrm{d}x}{\mathrm{d}t} + m\omega_0^2 x = f(t)}
+\finalanswer{m\frac{d^2 x}{dt^2} + \frac{(2\pi R B_r)^2}{r}\frac{dx}{dt} + m\omega_0^2 x = f(t)}
 $$
 
 ### (3)
@@ -141,7 +141,7 @@ $$
 と定義すると，運動方程式は次式になります。
 
 $$
-\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} + 2\gamma\frac{\mathrm{d}x}{\mathrm{d}t} + \omega_0^2 x = \frac{p_0}{m}\delta(t)
+\frac{d^2 x}{dt^2} + 2\gamma\frac{dx}{dt} + \omega_0^2 x = \frac{p_0}{m}\delta(t)
 $$
 
 $t < 0$ でリングは平衡位置に静止しているため $x(0^-) = 0$，$\dot{x}(0^-) = 0$ です。運動方程式を $t = 0$ を挟む微小な区間 $[-\epsilon, +\epsilon]$ で積分して $\epsilon \to 0^+$ の極限をとると，変位 $x(t)$ は連続で速度 $\dot{x}(t)$ が不連続に跳躍します。
@@ -187,7 +187,7 @@ $$
 リングの自己インダクタンス $L$ を考慮すると，回路方程式は次のようになります。
 
 $$
-L\frac{\mathrm{d}I}{\mathrm{d}t} + r I = e = -2\pi R B_r \frac{\mathrm{d}x}{\mathrm{d}t}
+L\frac{dI}{dt} + r I = e = -2\pi R B_r \frac{dx}{dt}
 $$
 
 角振動数 $\omega$ の振動を考えると，時間微分は $\omega$ 倍の大きさとなるため，インダクタンスによる逆起電力 $L\dot{I}$ の大きさは $\omega L |I|$，抵抗による電圧降下 $r I$ の大きさは $r |I|$ です。したがってインダクタンスによる効果が主となる条件は，抵抗が誘導リアクタンスに比べて十分小さいこと，すなわち磁場がないときの固有角振動数 $\omega_0$ を用いて次式が成り立つときです。
@@ -201,7 +201,7 @@ $$
 $r \ll \omega_0 L$ として抵抗項 $r I$ を無視すると，回路方程式は次式になります。
 
 $$
-L\frac{\mathrm{d}I}{\mathrm{d}t} = -2\pi R B_r \frac{\mathrm{d}x}{\mathrm{d}t}
+L\frac{dI}{dt} = -2\pi R B_r \frac{dx}{dt}
 $$
 
 平衡位置 $x = 0$ で電流が流れていない初期状態からこれを時間で積分すると，誘導電流 $I$ はリングの変位 $x$ に比例することがわかります。
@@ -222,7 +222,7 @@ $$
 となり，変位 $x$ に比例する復元力としてはたらきます。したがって磁場中でのリングの運動方程式は次式となります。
 
 $$
-m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} + \left(m\omega_0^2 + \frac{(2\pi R B_r)^2}{L}\right) x = f(t)
+m\frac{d^2 x}{dt^2} + \left(m\omega_0^2 + \frac{(2\pi R B_r)^2}{L}\right) x = f(t)
 $$
 
 この結果から，式 (1) で表される振動は次のような影響を受けます。第1に，抵抗によるジュール発熱がなくなるため速度に比例する減衰項が消滅し，振り子は減衰せずに振動を続けます。第2に，電磁誘導による復元力が元の復元力に加わるため，固有角振動数が $\omega_0$ から
@@ -234,5 +234,5 @@ $$
 へと増加します。
 
 $$
-\finalanswer{m\frac{\mathrm{d}^2 x}{\mathrm{d}t^2} + \left(m\omega_0^2 + \frac{(2\pi R B_r)^2}{L}\right) x = f(t)}
+\finalanswer{m\frac{d^2 x}{dt^2} + \left(m\omega_0^2 + \frac{(2\pi R B_r)^2}{L}\right) x = f(t)}
 $$

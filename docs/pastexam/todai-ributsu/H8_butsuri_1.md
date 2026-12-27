@@ -83,21 +83,21 @@ $$
 です。ここに $\Psi(r, \theta, \phi) = R_\ell(r) Y_{\ell m}(\theta, \phi)$ と極座標のラプラシアンを代入し，固有値方程式 $\hat{\Lambda} Y_{\ell m} = -\ell(\ell + 1) Y_{\ell m}$ を用います。
 
 $$
-\left\{-\frac{\hbar^2}{2m}\left[\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(r^2\frac{\mathrm{d}R_\ell}{\mathrm{d}r}\right) - \frac{\ell(\ell + 1)}{r^2}R_\ell\right] + V(r)R_\ell\right\}Y_{\ell m}(\theta, \phi) = E R_\ell(r) Y_{\ell m}(\theta, \phi)
+\left\{-\frac{\hbar^2}{2m}\left[\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR_\ell}{dr}\right) - \frac{\ell(\ell + 1)}{r^2}R_\ell\right] + V(r)R_\ell\right\}Y_{\ell m}(\theta, \phi) = E R_\ell(r) Y_{\ell m}(\theta, \phi)
 $$
 
 両辺を $Y_{\ell m}(\theta, \phi)$ で割ると，$R_\ell(r)$ が従う動径方程式が得られます。
 
 $$
-\finalanswer{-\frac{\hbar^2}{2m}\left[\frac{1}{r^2}\frac{\mathrm{d}}{\mathrm{d}r}\left(r^2\frac{\mathrm{d}R_\ell}{\mathrm{d}r}\right) - \frac{\ell(\ell + 1)}{r^2}R_\ell\right] + V(r)R_\ell(r) = E R_\ell(r)}
+\finalanswer{-\frac{\hbar^2}{2m}\left[\frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR_\ell}{dr}\right) - \frac{\ell(\ell + 1)}{r^2}R_\ell\right] + V(r)R_\ell(r) = E R_\ell(r)}
 $$
 
 ### (2)(a)
 
-s 状態すなわち $\ell = 0$ について $u(r) = r R_0(r)$ とおきます。$\dfrac{1}{r^2}\dfrac{\mathrm{d}}{\mathrm{d}r}\left(r^2\dfrac{\mathrm{d}R_0}{\mathrm{d}r}\right) = \dfrac{1}{r}\dfrac{\mathrm{d}^2 u}{\mathrm{d}r^2}$ なので，動径方程式は次の1次元型の方程式になります。
+s 状態すなわち $\ell = 0$ について $u(r) = r R_0(r)$ とおきます。$\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\dfrac{dR_0}{dr}\right) = \dfrac{1}{r}\dfrac{d^2 u}{dr^2}$ なので，動径方程式は次の1次元型の方程式になります。
 
 $$
--\frac{\hbar^2}{2m}\frac{\mathrm{d}^2 u}{\mathrm{d}r^2} + V(r) u(r) = E u(r)
+-\frac{\hbar^2}{2m}\frac{d^2 u}{dr^2} + V(r) u(r) = E u(r)
 $$
 
 原点 $r = 0$ で $R_0(r) = u(r)/r$ が発散しないためには境界条件 $u(0) = 0$ が必要です。束縛エネルギーを $\varepsilon > 0$ として $E = -\varepsilon$ とおき，波数パラメータ
@@ -149,17 +149,17 @@ $$
 
 ### (2)(b)
 
-球面調和関数 $Y_{00}(\theta, \phi) = \dfrac{1}{\sqrt{4\pi}}$ は立体角について規格化されているため，半径 $r$ から $r + \mathrm{d}r$ の球殻内に粒子を見いだす確率は $|R_0(r)|^2 r^2\,\mathrm{d}r = |u(r)|^2\,\mathrm{d}r$ に比例します。したがって井戸の外 $r > a$ に粒子が存在する確率 $P(r > a)$ は次式で与えられます。
+球面調和関数 $Y_{00}(\theta, \phi) = \dfrac{1}{\sqrt{4\pi}}$ は立体角について規格化されているため，半径 $r$ から $r + dr$ の球殻内に粒子を見いだす確率は $|R_0(r)|^2 r^2\,dr = |u(r)|^2\,dr$ に比例します。したがって井戸の外 $r > a$ に粒子が存在する確率 $P(r > a)$ は次式で与えられます。
 
 $$
-P(r > a) = \frac{\displaystyle\int_a^\infty |u(r)|^2\,\mathrm{d}r}{\displaystyle\int_0^a |u(r)|^2\,\mathrm{d}r + \int_a^\infty |u(r)|^2\,\mathrm{d}r}
+P(r > a) = \frac{\displaystyle\int_a^\infty |u(r)|^2\,dr}{\displaystyle\int_0^a |u(r)|^2\,dr + \int_a^\infty |u(r)|^2\,dr}
 $$
 
 境界での値 $u_a = u(a)$ を用いて，$A\sin(Ka) = u_a$ および $B e^{-\kappa a} = u_a$ より各領域の積分を厳密に計算します。まず井戸の外側 $r > a$ の積分です。
 
 $$
 \begin{aligned}
-\int_a^\infty |u(r)|^2\,\mathrm{d}r &= B^2 \int_a^\infty e^{-2\kappa r}\,\mathrm{d}r \\
+\int_a^\infty |u(r)|^2\,dr &= B^2 \int_a^\infty e^{-2\kappa r}\,dr \\
 &= B^2 \frac{e^{-2\kappa a}}{2\kappa} \\
 &= \frac{u_a^2}{2\kappa}
 \end{aligned}
@@ -169,7 +169,7 @@ $$
 
 $$
 \begin{aligned}
-\int_0^a |u(r)|^2\,\mathrm{d}r &= A^2 \int_0^a \sin^2(Kr)\,\mathrm{d}r \\
+\int_0^a |u(r)|^2\,dr &= A^2 \int_0^a \sin^2(Kr)\,dr \\
 &= A^2 \left(\frac{a}{2} - \frac{\sin(2Ka)}{4K}\right) \\
 &= \frac{u_a^2}{\sin^2(Ka)}\left(\frac{a}{2} - \frac{\sin(Ka)\cos(Ka)}{2K}\right) \\
 &= u_a^2 \left[\frac{a}{2}\left(1 + \cot^2(Ka)\right) - \frac{\cot(Ka)}{2K}\right] \\
@@ -181,7 +181,7 @@ $$
 
 $$
 \begin{aligned}
-\int_0^\infty |u(r)|^2\,\mathrm{d}r &= u_a^2 \left[\frac{1}{2\kappa} + \frac{\kappa}{2K^2} + \frac{a}{2}\left(1 + \frac{\kappa^2}{K^2}\right)\right] \\
+\int_0^\infty |u(r)|^2\,dr &= u_a^2 \left[\frac{1}{2\kappa} + \frac{\kappa}{2K^2} + \frac{a}{2}\left(1 + \frac{\kappa^2}{K^2}\right)\right] \\
 &= \frac{u_a^2}{2\kappa}\left(1 + \frac{\kappa^2}{K^2}\right)(1 + \kappa a)
 \end{aligned}
 $$

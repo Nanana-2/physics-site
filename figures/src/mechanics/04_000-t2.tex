@@ -13,18 +13,18 @@
   \node[right, font=\footnotesize] at (3.75, 1.55) {$v$};
 
   % --- Bottom: at time t + dt ---
-  \node[left, font=\footnotesize] at (-0.05, 0.25) {$t+\mathrm{d}t$};
+  \node[left, font=\footnotesize] at (-0.05, 0.25) {$t+dt$};
   % Ejected gas puff at left
   \filldraw[fill=black!8, draw=black!70, dashed, line width=0.7pt] (1.42, 0.25) ellipse (0.48 and 0.22);
-  \node[font=\scriptsize] at (1.42, 0.25) {$-\mathrm{d}m$};
+  \node[font=\scriptsize] at (1.42, 0.25) {$-dm$};
   \draw[->, line width=0.85pt] (0.88, 0.25) -- (0.18, 0.25);
   \node[below=2pt, font=\footnotesize] at (0.52, 0.20) {$v - u$};
 
   % Rocket slightly further right
   \filldraw[fill=black!12, draw=black, line width=0.8pt]
     (2.15, 0.02) -- (3.25, 0.02) -- (3.75, 0.25) -- (3.25, 0.48) -- (2.15, 0.48) -- cycle;
-  \node[font=\scriptsize] at (2.80, 0.25) {$m+\mathrm{d}m$};
+  \node[font=\scriptsize] at (2.80, 0.25) {$m+dm$};
   \draw[->, line width=0.9pt] (3.85, 0.25) -- (4.75, 0.25);
-  \node[right, font=\footnotesize] at (4.75, 0.25) {$v+\mathrm{d}v$};
+  \node[right, font=\footnotesize] at (4.75, 0.25) {$v+dv$};
 \end{tikzpicture}
 \end{document}

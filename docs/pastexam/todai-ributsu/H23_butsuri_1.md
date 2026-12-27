@@ -28,8 +28,8 @@ $$
 
 $$
 \begin{aligned}
-\langle\boldsymbol{p}|\psi\rangle &= \frac{1}{(2\pi)^{3/2}}\int \mathrm{d}^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}}\langle\boldsymbol{x}|\psi\rangle \\
-\langle\boldsymbol{p}|\hat{O}|\boldsymbol{p}'\rangle &= \frac{1}{(2\pi)^3}\iint \mathrm{d}^3 x\,\mathrm{d}^3 x'\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x} + i\boldsymbol{p}'\cdot\boldsymbol{x}'}\langle\boldsymbol{x}|\hat{O}|\boldsymbol{x}'\rangle
+\langle\boldsymbol{p}|\psi\rangle &= \frac{1}{(2\pi)^{3/2}}\int d^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}}\langle\boldsymbol{x}|\psi\rangle \\
+\langle\boldsymbol{p}|\hat{O}|\boldsymbol{p}'\rangle &= \frac{1}{(2\pi)^3}\iint d^3 x\,d^3 x'\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x} + i\boldsymbol{p}'\cdot\boldsymbol{x}'}\langle\boldsymbol{x}|\hat{O}|\boldsymbol{x}'\rangle
 \end{aligned}
 $$
 
@@ -39,7 +39,7 @@ $$
 (2) 運動量表示でのシュレーディンガー方程式
 
 $$
-\frac{\boldsymbol{p}^2}{2m}\langle\boldsymbol{p}|\psi\rangle + \int \mathrm{d}^3 p'\,\langle\boldsymbol{p}|\hat{V}|\boldsymbol{p}'\rangle\langle\boldsymbol{p}'|\psi\rangle = E\langle\boldsymbol{p}|\psi\rangle
+\frac{\boldsymbol{p}^2}{2m}\langle\boldsymbol{p}|\psi\rangle + \int d^3 p'\,\langle\boldsymbol{p}|\hat{V}|\boldsymbol{p}'\rangle\langle\boldsymbol{p}'|\psi\rangle = E\langle\boldsymbol{p}|\psi\rangle
 $$
 
 においても，ポテンシャルが運動量の関数 $h(\boldsymbol{p})$ を用いて分離型
@@ -75,7 +75,7 @@ $$
 (5) 設問4で与えられた $h(\boldsymbol{p})$ の場合に，$|\nu|$ を $\lambda$ と $\mu$ を用いて表し，束縛状態が存在するために $\lambda$ が満たすべき条件を求めよ。必要なら，次の公式を用いてもよい。
 
 $$
-\int \mathrm{d}^3 p\,\frac{1}{(\boldsymbol{p}^2 + \nu^2)(\boldsymbol{p}^2 + \mu^2)^2} = \frac{\pi^2}{|\mu|(|\mu| + |\nu|)^2}
+\int d^3 p\,\frac{1}{(\boldsymbol{p}^2 + \nu^2)(\boldsymbol{p}^2 + \mu^2)^2} = \frac{\pi^2}{|\mu|(|\mu| + |\nu|)^2}
 $$
 
 (6) 設問4で与えられた $h(\boldsymbol{p})$ の場合に，座標表示での束縛状態の波動関数 $\langle\boldsymbol{x}|\psi\rangle$ を求めよ。ただし，規格化はしなくてもよい。また，その概略を図示せよ。
@@ -98,7 +98,7 @@ $\boldsymbol{p}$ によらない積分は定数 $C$ を含みます。求めた�
 座標固有状態の完全性関係は次のとおりです。
 
 $$
-\int\mathrm{d}^3x\,|\boldsymbol{x}\rangle\langle\boldsymbol{x}|=1
+\int d^3x\,|\boldsymbol{x}\rangle\langle\boldsymbol{x}|=1
 $$
 
 座標状態と運動量状態の内積は，問題文の関係の複素共役をとります。
@@ -115,8 +115,8 @@ $$
 
 $$
 \begin{aligned}
-\langle\boldsymbol{p}|\psi\rangle &= \int \mathrm{d}^3 x\,\langle\boldsymbol{p}|\boldsymbol{x}\rangle\langle\boldsymbol{x}|\psi\rangle \\
-&= \frac{1}{(2\pi)^{3/2}}\int \mathrm{d}^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}}\langle\boldsymbol{x}|\psi\rangle
+\langle\boldsymbol{p}|\psi\rangle &= \int d^3 x\,\langle\boldsymbol{p}|\boldsymbol{x}\rangle\langle\boldsymbol{x}|\psi\rangle \\
+&= \frac{1}{(2\pi)^{3/2}}\int d^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}}\langle\boldsymbol{x}|\psi\rangle
 \end{aligned}
 $$
 
@@ -124,8 +124,8 @@ $$
 
 $$
 \begin{aligned}
-\langle\boldsymbol{p}|\hat{O}|\boldsymbol{p}'\rangle &= \iint \mathrm{d}^3 x\,\mathrm{d}^3 x'\,\langle\boldsymbol{p}|\boldsymbol{x}\rangle\langle\boldsymbol{x}|\hat{O}|\boldsymbol{x}'\rangle\langle\boldsymbol{x}'|\boldsymbol{p}'\rangle \\
-&= \frac{1}{(2\pi)^3}\iint \mathrm{d}^3 x\,\mathrm{d}^3 x'\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x} + i\boldsymbol{p}'\cdot\boldsymbol{x}'}\langle\boldsymbol{x}|\hat{O}|\boldsymbol{x}'\rangle
+\langle\boldsymbol{p}|\hat{O}|\boldsymbol{p}'\rangle &= \iint d^3 x\,d^3 x'\,\langle\boldsymbol{p}|\boldsymbol{x}\rangle\langle\boldsymbol{x}|\hat{O}|\boldsymbol{x}'\rangle\langle\boldsymbol{x}'|\boldsymbol{p}'\rangle \\
+&= \frac{1}{(2\pi)^3}\iint d^3 x\,d^3 x'\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x} + i\boldsymbol{p}'\cdot\boldsymbol{x}'}\langle\boldsymbol{x}|\hat{O}|\boldsymbol{x}'\rangle
 \end{aligned}
 $$
 
@@ -136,15 +136,15 @@ $$
 
 $$
 \begin{aligned}
-\langle\boldsymbol{p}|\hat{V}|\boldsymbol{p}'\rangle &= \frac{1}{(2\pi)^3}\iint \mathrm{d}^3 x\,\mathrm{d}^3 x'\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x} + i\boldsymbol{p}'\cdot\boldsymbol{x}'}\left(-\frac{\lambda}{2m} g(\boldsymbol{x}) g(\boldsymbol{x}')\right) \\
-&= -\frac{1}{(2\pi)^3}\frac{\lambda}{2m}\left(\int \mathrm{d}^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}} g(\boldsymbol{x})\right)\left(\int \mathrm{d}^3 x'\, e^{-i(-\boldsymbol{p}')\cdot\boldsymbol{x}'} g(\boldsymbol{x}')\right)
+\langle\boldsymbol{p}|\hat{V}|\boldsymbol{p}'\rangle &= \frac{1}{(2\pi)^3}\iint d^3 x\,d^3 x'\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x} + i\boldsymbol{p}'\cdot\boldsymbol{x}'}\left(-\frac{\lambda}{2m} g(\boldsymbol{x}) g(\boldsymbol{x}')\right) \\
+&= -\frac{1}{(2\pi)^3}\frac{\lambda}{2m}\left(\int d^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}} g(\boldsymbol{x})\right)\left(\int d^3 x'\, e^{-i(-\boldsymbol{p}')\cdot\boldsymbol{x}'} g(\boldsymbol{x}')\right)
 \end{aligned}
 $$
 
 ここで 
 
 $$
-h(\boldsymbol{p}) \equiv \int \mathrm{d}^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}} g(\boldsymbol{x})
+h(\boldsymbol{p}) \equiv \int d^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}} g(\boldsymbol{x})
 $$
 
  と定義すれば，次式が得られます。
@@ -157,19 +157,19 @@ $$
 運動量表示のシュレーディンガー方程式に $E = -\dfrac{\nu^2}{2m}$ と設問2の結果を代入します。
 
 $$
-\frac{\boldsymbol{p}^2}{2m}\langle\boldsymbol{p}|\psi\rangle - \frac{1}{(2\pi)^3}\frac{\lambda}{2m} h(\boldsymbol{p})\int \mathrm{d}^3 p'\, h(-\boldsymbol{p}')\langle\boldsymbol{p}'|\psi\rangle = -\frac{\nu^2}{2m}\langle\boldsymbol{p}|\psi\rangle
+\frac{\boldsymbol{p}^2}{2m}\langle\boldsymbol{p}|\psi\rangle - \frac{1}{(2\pi)^3}\frac{\lambda}{2m} h(\boldsymbol{p})\int d^3 p'\, h(-\boldsymbol{p}')\langle\boldsymbol{p}'|\psi\rangle = -\frac{\nu^2}{2m}\langle\boldsymbol{p}|\psi\rangle
 $$
 
 $\nu^2$ の項を左辺に，積分の項を右辺に移します。
 
 $$
-\frac{\boldsymbol{p}^2 + \nu^2}{2m}\langle\boldsymbol{p}|\psi\rangle = \frac{1}{(2\pi)^3}\frac{\lambda}{2m} h(\boldsymbol{p})\int \mathrm{d}^3 p'\, h(-\boldsymbol{p}')\langle\boldsymbol{p}'|\psi\rangle
+\frac{\boldsymbol{p}^2 + \nu^2}{2m}\langle\boldsymbol{p}|\psi\rangle = \frac{1}{(2\pi)^3}\frac{\lambda}{2m} h(\boldsymbol{p})\int d^3 p'\, h(-\boldsymbol{p}')\langle\boldsymbol{p}'|\psi\rangle
 $$
 
 右辺の積分は $\boldsymbol{p}$ によらない定数なので，
 
 $$
-C \equiv \frac{\lambda}{(2\pi)^3}\int \mathrm{d}^3 p'\, h(-\boldsymbol{p}')\langle\boldsymbol{p}'|\psi\rangle
+C \equiv \frac{\lambda}{(2\pi)^3}\int d^3 p'\, h(-\boldsymbol{p}')\langle\boldsymbol{p}'|\psi\rangle
 $$
 
  とおきます。両辺に $2m$ を掛けて $\boldsymbol{p}^2 + \nu^2 > 0$ で割ると，次式が得られます。
@@ -183,11 +183,11 @@ $p = |\boldsymbol{p}|$，$r = |\boldsymbol{x}|$ とおき，$\boldsymbol{p}$ の
 
 $$
 \begin{aligned}
-h(\boldsymbol{p}) &= \int \mathrm{d}^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}}\frac{e^{-\mu r}}{4\pi r} \\
-&= \int_0^{\infty} r^2\,\mathrm{d}r \int_0^{\pi}\sin\theta\,\mathrm{d}\theta \int_0^{2\pi}\mathrm{d}\phi\, e^{-ipr\cos\theta}\frac{e^{-\mu r}}{4\pi r} \\
-&= \frac{1}{2}\int_0^{\infty} r e^{-\mu r}\left(\int_{-1}^{1} e^{-ipr t}\,\mathrm{d}t\right)\mathrm{d}r \\
-&= \frac{1}{2}\int_0^{\infty} r e^{-\mu r}\left[\frac{e^{-ipr t}}{-ipr}\right]_{-1}^{1}\mathrm{d}r \\
-&= \frac{1}{2ip}\int_0^{\infty} \left(e^{-(\mu - ip) r} - e^{-(\mu + ip) r}\right)\mathrm{d}r \\
+h(\boldsymbol{p}) &= \int d^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}}\frac{e^{-\mu r}}{4\pi r} \\
+&= \int_0^{\infty} r^2\,dr \int_0^{\pi}\sin\theta\,d\theta \int_0^{2\pi}d\phi\, e^{-ipr\cos\theta}\frac{e^{-\mu r}}{4\pi r} \\
+&= \frac{1}{2}\int_0^{\infty} r e^{-\mu r}\left(\int_{-1}^{1} e^{-ipr t}\,dt\right)dr \\
+&= \frac{1}{2}\int_0^{\infty} r e^{-\mu r}\left[\frac{e^{-ipr t}}{-ipr}\right]_{-1}^{1}dr \\
+&= \frac{1}{2ip}\int_0^{\infty} \left(e^{-(\mu - ip) r} - e^{-(\mu + ip) r}\right)dr \\
 &= \frac{1}{2ip}\left(\frac{1}{\mu - ip} - \frac{1}{\mu + ip}\right) \\
 &= \frac{1}{2ip}\cdot\frac{2ip}{\mu^2 + p^2} \\
 &= \frac{1}{\boldsymbol{p}^2 + \mu^2}
@@ -198,7 +198,7 @@ $$
 
 $$
 \begin{aligned}
-h(\boldsymbol{0})&=\int_0^\infty re^{-\mu r}\,\mathrm{d}r\\
+h(\boldsymbol{0})&=\int_0^\infty re^{-\mu r}\,dr\\
 &=\frac1{\mu^2}
 \end{aligned}
 $$
@@ -219,8 +219,8 @@ $$
 
 $$
 \begin{aligned}
-C &= \frac{\lambda}{(2\pi)^3}\int \mathrm{d}^3 p'\, h(-\boldsymbol{p}')\cdot C\frac{h(\boldsymbol{p}')}{(\boldsymbol{p}')^2 + \nu^2} \\
-&= \frac{\lambda C}{(2\pi)^3}\int \mathrm{d}^3 p'\,\frac{1}{\bigl((\boldsymbol{p}')^2 + \nu^2\bigr)\bigl((\boldsymbol{p}')^2 + \mu^2\bigr)^2}
+C &= \frac{\lambda}{(2\pi)^3}\int d^3 p'\, h(-\boldsymbol{p}')\cdot C\frac{h(\boldsymbol{p}')}{(\boldsymbol{p}')^2 + \nu^2} \\
+&= \frac{\lambda C}{(2\pi)^3}\int d^3 p'\,\frac{1}{\bigl((\boldsymbol{p}')^2 + \nu^2\bigr)\bigl((\boldsymbol{p}')^2 + \mu^2\bigr)^2}
 \end{aligned}
 $$
 
@@ -263,26 +263,26 @@ $$
 $$
 
 ### (6)
-運動量固有状態の完全性関係 $\displaystyle\int \mathrm{d}^3 p\,|\boldsymbol{p}\rangle\langle\boldsymbol{p}| = 1$ を用いて，座標表示の波動関数を求めます。
+運動量固有状態の完全性関係 $\displaystyle\int d^3 p\,|\boldsymbol{p}\rangle\langle\boldsymbol{p}| = 1$ を用いて，座標表示の波動関数を求めます。
 
 $$
 \begin{aligned}
-\langle\boldsymbol{x}|\psi\rangle &= \int \mathrm{d}^3 p\,\langle\boldsymbol{x}|\boldsymbol{p}\rangle\langle\boldsymbol{p}|\psi\rangle \\
-&= \frac{C}{(2\pi)^{3/2}}\int \mathrm{d}^3 p\,\frac{e^{i\boldsymbol{p}\cdot\boldsymbol{x}}}{(\boldsymbol{p}^2 + \nu^2)(\boldsymbol{p}^2 + \mu^2)}
+\langle\boldsymbol{x}|\psi\rangle &= \int d^3 p\,\langle\boldsymbol{x}|\boldsymbol{p}\rangle\langle\boldsymbol{p}|\psi\rangle \\
+&= \frac{C}{(2\pi)^{3/2}}\int d^3 p\,\frac{e^{i\boldsymbol{p}\cdot\boldsymbol{x}}}{(\boldsymbol{p}^2 + \nu^2)(\boldsymbol{p}^2 + \mu^2)}
 \end{aligned}
 $$
 
 設問4の結果を逆フーリエ変換すると，任意の正定数 $\alpha > 0$ に対して
 
 $$
-\int \frac{\mathrm{d}^3 p}{(2\pi)^3}\frac{e^{i\boldsymbol{p}\cdot\boldsymbol{x}}}{\boldsymbol{p}^2 + \alpha^2} = \frac{e^{-\alpha r}}{4\pi r}
+\int \frac{d^3 p}{(2\pi)^3}\frac{e^{i\boldsymbol{p}\cdot\boldsymbol{x}}}{\boldsymbol{p}^2 + \alpha^2} = \frac{e^{-\alpha r}}{4\pi r}
 $$
 
 が成り立ちます。$|\nu| \neq \mu$ のとき被積分関数を部分分数に分解してこの公式を用います。
 
 $$
 \begin{aligned}
-\langle\boldsymbol{x}|\psi\rangle &= \frac{(2\pi)^{3/2} C}{\mu^2 - \nu^2}\int \frac{\mathrm{d}^3 p}{(2\pi)^3} e^{i\boldsymbol{p}\cdot\boldsymbol{x}}\left(\frac{1}{\boldsymbol{p}^2 + \nu^2} - \frac{1}{\boldsymbol{p}^2 + \mu^2}\right) \\
+\langle\boldsymbol{x}|\psi\rangle &= \frac{(2\pi)^{3/2} C}{\mu^2 - \nu^2}\int \frac{d^3 p}{(2\pi)^3} e^{i\boldsymbol{p}\cdot\boldsymbol{x}}\left(\frac{1}{\boldsymbol{p}^2 + \nu^2} - \frac{1}{\boldsymbol{p}^2 + \mu^2}\right) \\
 &= \frac{(2\pi)^{3/2} C}{4\pi(\mu^2 - \nu^2)}\,\frac{e^{-|\nu| r} - e^{-\mu r}}{r}
 \end{aligned}
 $$
@@ -302,8 +302,8 @@ $$
 
 $$
 \begin{aligned}
-f(r)&=\int_0^1 e^{-[a+(\mu-a)s]r}\,\mathrm{d}s,\\
-f'(r)&=-\int_0^1 [a+(\mu-a)s]e^{-[a+(\mu-a)s]r}\,\mathrm{d}s<0
+f(r)&=\int_0^1 e^{-[a+(\mu-a)s]r}\,ds,\\
+f'(r)&=-\int_0^1 [a+(\mu-a)s]e^{-[a+(\mu-a)s]r}\,ds<0
 \end{aligned}
 $$
 

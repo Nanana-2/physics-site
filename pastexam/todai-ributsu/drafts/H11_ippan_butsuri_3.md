@@ -26,7 +26,7 @@ $$
 に従う。ここで $k$ は，断熱過程での $\rho$ に対する圧力 $P$ の変化率
 
 $$
-k = \left.\frac{\mathrm{d}P}{\mathrm{d}\rho}\right|_{\text{断熱過程}}
+k = \left.\frac{dP}{d\rho}\right|_{\text{断熱過程}}
 $$
 
 である。
@@ -97,7 +97,7 @@ SI単位系で厳密に書く場合，分子量 $M$ は無次元量でありモ�
 
 $$
 \begin{aligned}
-k &= \left.\frac{\mathrm{d}P}{\mathrm{d}\rho}\right|_{S} \\
+k &= \left.\frac{dP}{d\rho}\right|_{S} \\
 &= \gamma C \rho^{\gamma - 1} \\
 &= \gamma\frac{P}{\rho}
 \end{aligned}

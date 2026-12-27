@@ -154,7 +154,7 @@ $$
 よって式 (5) および式 (6) が導かれます。
 
 ### (4)
-導線を流れる電流は $+z$ 向きに $I(t) = I_0 e^{i\omega t}$ なので，$z=+d/2$ の上の導体球の電荷 $+q(t)$ について電荷保存則 $\dfrac{\mathrm{d}q}{\mathrm{d}t} = I_0 e^{i\omega t}$ が成り立ちます。定常振動解を $q(t) \propto e^{i\omega t}$ とおいて積分します。
+導線を流れる電流は $+z$ 向きに $I(t) = I_0 e^{i\omega t}$ なので，$z=+d/2$ の上の導体球の電荷 $+q(t)$ について電荷保存則 $\dfrac{dq}{dt} = I_0 e^{i\omega t}$ が成り立ちます。定常振動解を $q(t) \propto e^{i\omega t}$ とおいて積分します。
 
 $$
 \begin{aligned}
@@ -176,7 +176,7 @@ $$
 $$
 \begin{aligned}
 \boldsymbol{A}(\boldsymbol{r}, t)
-&\simeq \frac{\mu_0}{4\pi r}\int_{-d/2}^{d/2} \mathrm{d}z'\,I_0 e^{i\omega\left(t - \frac{r}{c}\right)}\boldsymbol{e}_z \\
+&\simeq \frac{\mu_0}{4\pi r}\int_{-d/2}^{d/2} dz'\,I_0 e^{i\omega\left(t - \frac{r}{c}\right)}\boldsymbol{e}_z \\
 &= \frac{\mu_0 I_0 d}{4\pi r}e^{i(\omega t - kr)}\boldsymbol{e}_z
 \end{aligned}
 $$

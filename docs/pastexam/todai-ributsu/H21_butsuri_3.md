@@ -213,14 +213,14 @@ $$
 ラグランジアン $L = \dfrac{1}{2}m(\dot{r}^2 + r^2\dot{\phi}^2) - U(r)$ は角度 $\phi$ を陽に含まないため，$\dfrac{\partial L}{\partial \phi} = 0$ です。また，$\dot{\phi}$ による偏微分は $\dfrac{\partial L}{\partial \dot{\phi}} = mr^2\dot{\phi}$ です。これらを $\phi$ に関するオイラー・ラグランジュ方程式に代入します。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot\phi}\right)
+\frac{d}{dt}\left(\frac{\partial L}{\partial\dot\phi}\right)
 -\frac{\partial L}{\partial\phi}=0
 $$
 
 上の偏微分を代入します。
 
 $$
-\frac{\mathrm{d}}{\mathrm{d}t}(mr^2\dot\phi)=0
+\frac{d}{dt}(mr^2\dot\phi)=0
 $$
 
 時間微分が $0$ なので，$mr^2\dot{\phi}$ は時間によらず一定です。
@@ -327,14 +327,14 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\psi}{\mathrm{d}\theta} &= 2\cdot\frac{\dfrac{\cos\theta}{n}}{\sqrt{1 - \dfrac{\sin^2\theta}{n^2}}} - 2 \\
+\frac{d\psi}{d\theta} &= 2\cdot\frac{\dfrac{\cos\theta}{n}}{\sqrt{1 - \dfrac{\sin^2\theta}{n^2}}} - 2 \\
 &= 2\left(\frac{\cos\theta}{\sqrt{n^2 - \sin^2\theta}} - 1\right)
 \end{aligned}
 $$
 
-$0 < n < 1$ より $n^2 - \sin^2\theta < 1 - \sin^2\theta = \cos^2\theta$ なので，$\sqrt{n^2 - \sin^2\theta} < \cos\theta$ です。したがって $\dfrac{\mathrm{d}\psi}{\mathrm{d}\theta} > 0$ となり，$\psi(\theta)$ は単調増加します。
+$0 < n < 1$ より $n^2 - \sin^2\theta < 1 - \sin^2\theta = \cos^2\theta$ なので，$\sqrt{n^2 - \sin^2\theta} < \cos\theta$ です。したがって $\dfrac{d\psi}{d\theta} > 0$ となり，$\psi(\theta)$ は単調増加します。
 
-次に $\arcsin n \le \theta \le \dfrac{\pi}{2}$ の範囲では $\psi(\theta) = \pi - 2\theta$ なので，$\dfrac{\mathrm{d}\psi}{\mathrm{d}\theta} = -2 < 0$ となり単調減少します。
+次に $\arcsin n \le \theta \le \dfrac{\pi}{2}$ の範囲では $\psi(\theta) = \pi - 2\theta$ なので，$\dfrac{d\psi}{d\theta} = -2 < 0$ となり単調減少します。
 
 よって，$\psi(\theta)$ は臨界角 $\theta_{\mathrm{c}} = \arcsin n$ で最大値 $\psi_{\max} = \pi - 2\theta_{\mathrm{c}}$ をとります。このときの $\sin^2\dfrac{\psi_{\max}}{2}$ を計算します。
 

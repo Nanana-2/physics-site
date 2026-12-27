@@ -27,7 +27,7 @@ y y'' + x'^2 - y'^2 &= 0
 \right\} \qquad \text{(1)}
 $$
 
-ただし，関数 $x(s)$ は2階微分可能で，$x' = \mathrm{d}x/\mathrm{d}s$，$x'' = \mathrm{d}^2x/\mathrm{d}s^2$ および $x'^2 = (\mathrm{d}x/\mathrm{d}s)^2$ である。関数 $y(s)$ についても同様である。以下の設問に答えよ。
+ただし，関数 $x(s)$ は2階微分可能で，$x' = dx/ds$，$x'' = d^2x/ds^2$ および $x'^2 = (dx/ds)^2$ である。関数 $y(s)$ についても同様である。以下の設問に答えよ。
 {: .problem-lead }
 
 (a) 新しい変数
@@ -98,7 +98,7 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}}{\mathrm{d}s}(X^2 + Y^2) &= 2 X X' + 2 Y Y' \\
+\frac{d}{ds}(X^2 + Y^2) &= 2 X X' + 2 Y Y' \\
 &= 2 X (X Y) + 2 Y (-X^2) \\
 &= 2 X^2 Y - 2 X^2 Y \\
 &= 0
@@ -155,11 +155,11 @@ $$
 
 が成り立ちます。また $x' = \pm \dfrac{y^2}{R}$ より $x(s)$ は単調であり，$Y' = -\dfrac{y^2}{R^2} < 0$ より $Y(s)$ は狭義単調減少します。
 
-曲線の方程式を求めるため，$Y \neq 0$ の区間で $\dfrac{\mathrm{d}x}{\mathrm{d}y}$ を計算します。
+曲線の方程式を求めるため，$Y \neq 0$ の区間で $\dfrac{dx}{dy}$ を計算します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}x}{\mathrm{d}y} &= \frac{x'}{y'} \\
+\frac{dx}{dy} &= \frac{x'}{y'} \\
 &= \frac{X}{Y}
 \end{aligned}
 $$
@@ -214,7 +214,7 @@ $$
 全体を描きます。
 
 <aside class="rigor-note" markdown>
-この微分方程式 (1) は，上半平面 $y > 0$ にリーマン計量 $\mathrm{d}\ell^2 = \dfrac{\mathrm{d}x^2 + \mathrm{d}y^2}{y^2}$ を入れた双曲幾何学のポアンカレ上半平面モデルにおける測地線方程式であり，条件 $X^2 + Y^2 = 1$ はパラメータ $s$ が双曲弧長であることを表します。
+この微分方程式 (1) は，上半平面 $y > 0$ にリーマン計量 $d\ell^2 = \dfrac{dx^2 + dy^2}{y^2}$ を入れた双曲幾何学のポアンカレ上半平面モデルにおける測地線方程式であり，条件 $X^2 + Y^2 = 1$ はパラメータ $s$ が双曲弧長であることを表します。
 </aside>
 
 $$

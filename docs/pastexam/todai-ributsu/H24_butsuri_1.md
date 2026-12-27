@@ -235,11 +235,11 @@ $$
 $$
 
 ### (5)
-$|\psi(t)\rangle = e^{i\mathcal{H}_1 t}|\varphi(t)\rangle$ を $t$ で微分し，シュレーディンガー方程式 $i\dfrac{\mathrm{d}}{\mathrm{d}t}|\varphi(t)\rangle = (\mathcal{H}_1 + \mathcal{H}_2)|\varphi(t)\rangle$ を代入します。
+$|\psi(t)\rangle = e^{i\mathcal{H}_1 t}|\varphi(t)\rangle$ を $t$ で微分し，シュレーディンガー方程式 $i\dfrac{d}{dt}|\varphi(t)\rangle = (\mathcal{H}_1 + \mathcal{H}_2)|\varphi(t)\rangle$ を代入します。
 
 $$
 \begin{aligned}
-i\frac{\mathrm{d}}{\mathrm{d}t}|\psi(t)\rangle &= -\mathcal{H}_1 e^{i\mathcal{H}_1 t}|\varphi(t)\rangle + e^{i\mathcal{H}_1 t} i\frac{\mathrm{d}}{\mathrm{d}t}|\varphi(t)\rangle \\
+i\frac{d}{dt}|\psi(t)\rangle &= -\mathcal{H}_1 e^{i\mathcal{H}_1 t}|\varphi(t)\rangle + e^{i\mathcal{H}_1 t} i\frac{d}{dt}|\varphi(t)\rangle \\
 &= -\mathcal{H}_1 e^{i\mathcal{H}_1 t}|\varphi(t)\rangle + e^{i\mathcal{H}_1 t}(\mathcal{H}_1 + \mathcal{H}_2)|\varphi(t)\rangle \\
 &= e^{i\mathcal{H}_1 t}\mathcal{H}_2 e^{-i\mathcal{H}_1 t}|\psi(t)\rangle
 \end{aligned}
@@ -276,14 +276,14 @@ $$
 したがって，$|\psi(t)\rangle$ の時間発展方程式は次のとおりです。
 
 $$
-\finalanswer{i\frac{\mathrm{d}}{\mathrm{d}t}|\psi(t)\rangle = -a_0\bigl(S_x \cos(\omega - a)t - S_y \sin(\omega - a)t\bigr)|\psi(t)\rangle}
+\finalanswer{i\frac{d}{dt}|\psi(t)\rangle = -a_0\bigl(S_x \cos(\omega - a)t - S_y \sin(\omega - a)t\bigr)|\psi(t)\rangle}
 $$
 
 ### (6)
 $\omega = a$ を設問5の方程式に代入すると，時間依存性が消えて次式になります。
 
 $$
-i\frac{\mathrm{d}}{\mathrm{d}t}|\psi(t)\rangle = -a_0 S_x|\psi(t)\rangle
+i\frac{d}{dt}|\psi(t)\rangle = -a_0 S_x|\psi(t)\rangle
 $$
 
 初期条件は 

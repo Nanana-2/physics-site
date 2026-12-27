@@ -84,14 +84,14 @@ $$
 無限遠を基準 $\phi(\infty) = 0$ とすると，距離 $r$ での静電ポテンシャル $\phi(r)$ は次式で与えられます。
 
 $$
-\phi(r) = \int_r^\infty E(r')\,\mathrm{d}r'
+\phi(r) = \int_r^\infty E(r')\,dr'
 $$
 
 まず球外（$r \ge a$）で積分を計算します。
 
 $$
 \begin{aligned}
-\phi(r) &= \int_r^\infty \frac{\rho a^3}{3\varepsilon_0 r'^2}\,\mathrm{d}r' \\
+\phi(r) &= \int_r^\infty \frac{\rho a^3}{3\varepsilon_0 r'^2}\,dr' \\
 &= \frac{\rho a^3}{3\varepsilon_0}\left[-\frac{1}{r'}\right]_r^\infty \\
 &= \frac{\rho a^3}{3\varepsilon_0 r}
 \end{aligned}
@@ -101,7 +101,7 @@ $$
 
 $$
 \begin{aligned}
-\phi(r) &= \int_r^a \frac{\rho}{3\varepsilon_0}r'\,\mathrm{d}r' + \phi(a) \\
+\phi(r) &= \int_r^a \frac{\rho}{3\varepsilon_0}r'\,dr' + \phi(a) \\
 &= \frac{\rho}{6\varepsilon_0}(a^2 - r^2) + \frac{\rho a^2}{3\varepsilon_0} \\
 &= \frac{\rho}{6\varepsilon_0}(3a^2 - r^2)
 \end{aligned}
@@ -133,13 +133,13 @@ $$
 \end{aligned}
 $$
 
-ここに無限遠から電荷 $\mathrm{d}q = 4\pi r^2 \rho\,\mathrm{d}r$ を運んで厚さ $\mathrm{d}r$ の薄い球殻を貼り付けるのに要する仕事 $\mathrm{d}W_1$ を計算します。
+ここに無限遠から電荷 $dq = 4\pi r^2 \rho\,dr$ を運んで厚さ $dr$ の薄い球殻を貼り付けるのに要する仕事 $dW_1$ を計算します。
 
 $$
 \begin{aligned}
-\mathrm{d}W_1 &= \phi_{\mathrm{surf}}(r)\,\mathrm{d}q \\
-&= \frac{\rho r^2}{3\varepsilon_0}\cdot 4\pi r^2 \rho\,\mathrm{d}r \\
-&= \frac{4\pi\rho^2}{3\varepsilon_0}r^4\,\mathrm{d}r
+dW_1 &= \phi_{\mathrm{surf}}(r)\,dq \\
+&= \frac{\rho r^2}{3\varepsilon_0}\cdot 4\pi r^2 \rho\,dr \\
+&= \frac{4\pi\rho^2}{3\varepsilon_0}r^4\,dr
 \end{aligned}
 $$
 
@@ -147,7 +147,7 @@ $$
 
 $$
 \begin{aligned}
-W_1 &= \int_0^a \frac{4\pi\rho^2}{3\varepsilon_0}r^4\,\mathrm{d}r \\
+W_1 &= \int_0^a \frac{4\pi\rho^2}{3\varepsilon_0}r^4\,dr \\
 &= \frac{4\pi\rho^2}{3\varepsilon_0}\cdot\frac{a^5}{5} \\
 &= \frac{4\pi\rho^2 a^5}{15\varepsilon_0}
 \end{aligned}
@@ -165,8 +165,8 @@ $$
 
 $$
 \begin{aligned}
-W_{\mathrm{in}} &= \int_0^a \frac{1}{2}\varepsilon_0 \left(\frac{\rho r}{3\varepsilon_0}\right)^2 \cdot 4\pi r^2\,\mathrm{d}r \\
-&= \frac{2\pi\rho^2}{9\varepsilon_0}\int_0^a r^4\,\mathrm{d}r \\
+W_{\mathrm{in}} &= \int_0^a \frac{1}{2}\varepsilon_0 \left(\frac{\rho r}{3\varepsilon_0}\right)^2 \cdot 4\pi r^2\,dr \\
+&= \frac{2\pi\rho^2}{9\varepsilon_0}\int_0^a r^4\,dr \\
 &= \frac{2\pi\rho^2 a^5}{45\varepsilon_0}
 \end{aligned}
 $$
@@ -175,8 +175,8 @@ $$
 
 $$
 \begin{aligned}
-W_{\mathrm{out}} &= \int_a^\infty \frac{1}{2}\varepsilon_0 \left(\frac{\rho a^3}{3\varepsilon_0 r^2}\right)^2 \cdot 4\pi r^2\,\mathrm{d}r \\
-&= \frac{2\pi\rho^2 a^6}{9\varepsilon_0}\int_a^\infty \frac{1}{r^2}\,\mathrm{d}r \\
+W_{\mathrm{out}} &= \int_a^\infty \frac{1}{2}\varepsilon_0 \left(\frac{\rho a^3}{3\varepsilon_0 r^2}\right)^2 \cdot 4\pi r^2\,dr \\
+&= \frac{2\pi\rho^2 a^6}{9\varepsilon_0}\int_a^\infty \frac{1}{r^2}\,dr \\
 &= \frac{2\pi\rho^2 a^6}{9\varepsilon_0}\cdot\frac{1}{a} \\
 &= \frac{2\pi\rho^2 a^5}{9\varepsilon_0}
 \end{aligned}

@@ -32,7 +32,7 @@ $$
 
 を適用することによって，箱の中の電子状態を表わす固有関数と固有エネルギーを求めよ。
 
-(2) 状態密度 $g(\varepsilon)$ を求めよ。状態密度とは，エネルギーが $\varepsilon$ と $\varepsilon + \mathrm{d}\varepsilon$ の範囲にある単位体積あたりの電子状態の数を $g(\varepsilon)\mathrm{d}\varepsilon$ と表したときの $g(\varepsilon)$ である。
+(2) 状態密度 $g(\varepsilon)$ を求めよ。状態密度とは，エネルギーが $\varepsilon$ と $\varepsilon + d\varepsilon$ の範囲にある単位体積あたりの電子状態の数を $g(\varepsilon)d\varepsilon$ と表したときの $g(\varepsilon)$ である。
 
 (3) 温度 $T = 0$ における化学ポテンシャル（フェルミ準位）$\mu_0$ と，電子の数密度 $n = N/L^3$ との関係を求めよ。
 
@@ -78,7 +78,7 @@ $$
 k_x = \frac{2\pi}{L}n_x, \qquad k_y = \frac{2\pi}{L}n_y, \qquad k_z = \frac{2\pi}{L}n_z \qquad (n_x, n_y, n_z = 0, \pm 1, \pm 2, \dots)
 $$
 
-箱の体積 $L^3$ にわたる規格化条件 $\int_0^L\int_0^L\int_0^L |\psi_{\boldsymbol{k}}|^2\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z = 1$ より $|C|^2 L^3 = 1$ なので，$C = \dfrac{1}{L^{3/2}}$ です。また各波数 $\boldsymbol{k}$ には上向きと下向きの2つのスピン状態があります。以上より，固有関数と固有エネルギーは次式となります。
+箱の体積 $L^3$ にわたる規格化条件 $\int_0^L\int_0^L\int_0^L |\psi_{\boldsymbol{k}}|^2\,dx\,dy\,dz = 1$ より $|C|^2 L^3 = 1$ なので，$C = \dfrac{1}{L^{3/2}}$ です。また各波数 $\boldsymbol{k}$ には上向きと下向きの2つのスピン状態があります。以上より，固有関数と固有エネルギーは次式となります。
 
 $$
 \finalanswer{\psi_{\boldsymbol{k}}(\boldsymbol{r}) = \frac{1}{L^{3/2}}e^{i\boldsymbol{k}\cdot\boldsymbol{r}}, \qquad \varepsilon_{\boldsymbol{k}} = \frac{\hbar^2 \boldsymbol{k}^2}{2m} = \frac{2\pi^2\hbar^2}{mL^2}(n_x^2 + n_y^2 + n_z^2) \quad (n_x, n_y, n_z \in \mathbb{Z})}
@@ -101,7 +101,7 @@ $$
 
 $$
 \begin{aligned}
-g(\varepsilon) &= \frac{\mathrm{d}G(\varepsilon)}{\mathrm{d}\varepsilon} \\
+g(\varepsilon) &= \frac{dG(\varepsilon)}{d\varepsilon} \\
 &= \frac{1}{3\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\cdot\frac{3}{2}\varepsilon^{1/2} \\
 &= \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon}
 \end{aligned}
@@ -119,8 +119,8 @@ $$
 
 $$
 \begin{aligned}
-n &= \int_{0}^{\mu_0} g(\varepsilon)\,\mathrm{d}\varepsilon \\
-&= \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\int_{0}^{\mu_0} \varepsilon^{1/2}\,\mathrm{d}\varepsilon \\
+n &= \int_{0}^{\mu_0} g(\varepsilon)\,d\varepsilon \\
+&= \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\int_{0}^{\mu_0} \varepsilon^{1/2}\,d\varepsilon \\
 &= \frac{1}{3\pi^2}\left(\frac{2m\mu_0}{\hbar^2}\right)^{3/2}
 \end{aligned}
 $$
@@ -145,7 +145,7 @@ $$
 
 ### (4)
 
-波数 $\boldsymbol{k}$ の電子が単位体積あたりに占める状態密度は，スピン縮退度 $2$ を含めて $\dfrac{2}{(2\pi)^3}\,\mathrm{d}k_x\,\mathrm{d}k_y\,\mathrm{d}k_z$ です。温度 $T$ でその状態が占有されている確率はフェルミ分布関数 $f(\varepsilon) = \dfrac{1}{e^{(\varepsilon - \mu)/(k_{\mathrm{B}}T)} + 1}$ です。ここで $\varepsilon = \dfrac{\hbar^2(k_x^2 + k_y^2 + k_z^2)}{2m}$ です。
+波数 $\boldsymbol{k}$ の電子が単位体積あたりに占める状態密度は，スピン縮退度 $2$ を含めて $\dfrac{2}{(2\pi)^3}\,dk_x\,dk_y\,dk_z$ です。温度 $T$ でその状態が占有されている確率はフェルミ分布関数 $f(\varepsilon) = \dfrac{1}{e^{(\varepsilon - \mu)/(k_{\mathrm{B}}T)} + 1}$ です。ここで $\varepsilon = \dfrac{\hbar^2(k_x^2 + k_y^2 + k_z^2)}{2m}$ です。
 
 金属表面から $+z$ 方向に外部へ飛び出すためには，$z$ 方向の速度が正であり，かつ $z$ 方向の運動エネルギーがポテンシャル障壁 $V$ を超えている必要があります。
 
@@ -158,7 +158,7 @@ $$
 この領域の電子は単位時間・単位面積あたり $v_z = \dfrac{\hbar k_z}{m}$ の流束で表面を通過するため，外部へ流れ出す電子の数 $J_n$ は次の3次元波数積分で表されます。
 
 $$
-\finalanswer{J_n = \frac{2}{(2\pi)^3}\int_{-\infty}^{\infty}\mathrm{d}k_x\int_{-\infty}^{\infty}\mathrm{d}k_y\int_{\sqrt{2mV}/\hbar}^{\infty}\mathrm{d}k_z\, v_z f(\varepsilon)}
+\finalanswer{J_n = \frac{2}{(2\pi)^3}\int_{-\infty}^{\infty}dk_x\int_{-\infty}^{\infty}dk_y\int_{\sqrt{2mV}/\hbar}^{\infty}dk_z\, v_z f(\varepsilon)}
 $$
 
 ### (5)
@@ -176,23 +176,23 @@ $$
 これを設問4の積分に代入すると，$k_x, k_y, k_z$ の3つの積分の積に分離されます。
 
 $$
-J_n = \frac{2}{(2\pi)^3}\exp\!\left(\frac{\mu}{k_{\mathrm{B}}T}\right)\left(\int_{-\infty}^{\infty} e^{-\frac{\hbar^2 k_x^2}{2mk_{\mathrm{B}}T}}\,\mathrm{d}k_x\right)\left(\int_{-\infty}^{\infty} e^{-\frac{\hbar^2 k_y^2}{2mk_{\mathrm{B}}T}}\,\mathrm{d}k_y\right)\left(\int_{\sqrt{2mV}/\hbar}^{\infty} \frac{\hbar k_z}{m}e^{-\frac{\hbar^2 k_z^2}{2mk_{\mathrm{B}}T}}\,\mathrm{d}k_z\right)
+J_n = \frac{2}{(2\pi)^3}\exp\!\left(\frac{\mu}{k_{\mathrm{B}}T}\right)\left(\int_{-\infty}^{\infty} e^{-\frac{\hbar^2 k_x^2}{2mk_{\mathrm{B}}T}}\,dk_x\right)\left(\int_{-\infty}^{\infty} e^{-\frac{\hbar^2 k_y^2}{2mk_{\mathrm{B}}T}}\,dk_y\right)\left(\int_{\sqrt{2mV}/\hbar}^{\infty} \frac{\hbar k_z}{m}e^{-\frac{\hbar^2 k_z^2}{2mk_{\mathrm{B}}T}}\,dk_z\right)
 $$
 
 まず $k_x$ と $k_y$ のガウス積分は同じ値になります。
 
 $$
 \begin{aligned}
-\int_{-\infty}^{\infty} e^{-\frac{\hbar^2 k_x^2}{2mk_{\mathrm{B}}T}}\,\mathrm{d}k_x &= \int_{-\infty}^{\infty} e^{-\frac{\hbar^2 k_y^2}{2mk_{\mathrm{B}}T}}\,\mathrm{d}k_y \\
+\int_{-\infty}^{\infty} e^{-\frac{\hbar^2 k_x^2}{2mk_{\mathrm{B}}T}}\,dk_x &= \int_{-\infty}^{\infty} e^{-\frac{\hbar^2 k_y^2}{2mk_{\mathrm{B}}T}}\,dk_y \\
 &= \sqrt{\frac{2\pi m k_{\mathrm{B}}T}{\hbar^2}}
 \end{aligned}
 $$
 
-次に $k_z$ の積分は，$\varepsilon_z = \dfrac{\hbar^2 k_z^2}{2m}$ と置換します。$\mathrm{d}\varepsilon_z = \dfrac{\hbar^2 k_z}{m}\,\mathrm{d}k_z$ より $\dfrac{\hbar k_z}{m}\,\mathrm{d}k_z = \dfrac{1}{\hbar}\,\mathrm{d}\varepsilon_z$ であり，積分区間は $V \le \varepsilon_z < \infty$ になります。
+次に $k_z$ の積分は，$\varepsilon_z = \dfrac{\hbar^2 k_z^2}{2m}$ と置換します。$d\varepsilon_z = \dfrac{\hbar^2 k_z}{m}\,dk_z$ より $\dfrac{\hbar k_z}{m}\,dk_z = \dfrac{1}{\hbar}\,d\varepsilon_z$ であり，積分区間は $V \le \varepsilon_z < \infty$ になります。
 
 $$
 \begin{aligned}
-\int_{\sqrt{2mV}/\hbar}^{\infty} \frac{\hbar k_z}{m}e^{-\frac{\hbar^2 k_z^2}{2mk_{\mathrm{B}}T}}\,\mathrm{d}k_z &= \frac{1}{\hbar}\int_{V}^{\infty} e^{-\frac{\varepsilon_z}{k_{\mathrm{B}}T}}\,\mathrm{d}\varepsilon_z \\
+\int_{\sqrt{2mV}/\hbar}^{\infty} \frac{\hbar k_z}{m}e^{-\frac{\hbar^2 k_z^2}{2mk_{\mathrm{B}}T}}\,dk_z &= \frac{1}{\hbar}\int_{V}^{\infty} e^{-\frac{\varepsilon_z}{k_{\mathrm{B}}T}}\,d\varepsilon_z \\
 &= \frac{1}{\hbar}\left[-k_{\mathrm{B}}T e^{-\frac{\varepsilon_z}{k_{\mathrm{B}}T}}\right]_{V}^{\infty} \\
 &= \frac{k_{\mathrm{B}}T}{\hbar}\exp\!\left(-\frac{V}{k_{\mathrm{B}}T}\right)
 \end{aligned}

@@ -102,7 +102,7 @@ $\beta=\dfrac{1}{k_{\mathrm B}T}$ とおきます。振動子は互いに独立�
 
 $$
 \begin{aligned}
-Z_1 &= \frac{1}{h}\int_{-\infty}^{\infty} e^{-\frac{\beta p^2}{2m}}\,\mathrm{d}p \int_{-\infty}^{\infty} e^{-\frac{\beta m\omega^2}{2}X^2}\,\mathrm{d}X \\
+Z_1 &= \frac{1}{h}\int_{-\infty}^{\infty} e^{-\frac{\beta p^2}{2m}}\,dp \int_{-\infty}^{\infty} e^{-\frac{\beta m\omega^2}{2}X^2}\,dX \\
 &= \frac{1}{h}\sqrt{\frac{2\pi m}{\beta}}\sqrt{\frac{2\pi}{\beta m\omega^2}} \\
 &= \frac{2\pi}{h\beta\omega}
 \end{aligned}
@@ -124,7 +124,7 @@ $$
 
 $$
 \begin{aligned}
-\langle X^2 \rangle &= \frac{\int_{-\infty}^{\infty} X^2 e^{-\alpha X^2}\,\mathrm{d}X}{\int_{-\infty}^{\infty} e^{-\alpha X^2}\,\mathrm{d}X} \\
+\langle X^2 \rangle &= \frac{\int_{-\infty}^{\infty} X^2 e^{-\alpha X^2}\,dX}{\int_{-\infty}^{\infty} e^{-\alpha X^2}\,dX} \\
 &= \frac{1}{2\alpha} \\
 &= \frac{1}{\beta m\omega^2} \\
 &= \frac{k_{\mathrm{B}}T}{m\omega^2}
@@ -254,12 +254,12 @@ $$
 
 と近似します。多くのモードが熱励起される大きな $N$ を考え，和を $\ell$ の積分に置き換えて上限を $\infty$ に伸ばします。
 
-積分変数を $x=\dfrac{\beta\hbar\pi\omega}{N}\ell$ とすると，$\mathrm{d}\ell=\dfrac{Nk_{\mathrm B}T}{\pi\hbar\omega}\mathrm{d}x$ です。式 (7) の積分を用います。
+積分変数を $x=\dfrac{\beta\hbar\pi\omega}{N}\ell$ とすると，$d\ell=\dfrac{Nk_{\mathrm B}T}{\pi\hbar\omega}dx$ です。式 (7) の積分を用います。
 
 $$
 \begin{aligned}
-C_{1\mathrm{Q}} &\simeq \frac{k_{\mathrm{B}}}{N}\int_0^{\infty} \frac{\left(\frac{\beta\hbar\pi\omega}{N}\ell\right)^2 e^{\frac{\beta\hbar\pi\omega}{N}\ell}}{\left(e^{\frac{\beta\hbar\pi\omega}{N}\ell} - 1\right)^2}\,\mathrm{d}\ell \\
-&= \frac{k_{\mathrm{B}}}{N}\cdot\frac{N k_{\mathrm{B}}T}{\pi\hbar\omega}\int_0^{\infty}\frac{x^2 e^x}{(e^x - 1)^2}\,\mathrm{d}x \\
+C_{1\mathrm{Q}} &\simeq \frac{k_{\mathrm{B}}}{N}\int_0^{\infty} \frac{\left(\frac{\beta\hbar\pi\omega}{N}\ell\right)^2 e^{\frac{\beta\hbar\pi\omega}{N}\ell}}{\left(e^{\frac{\beta\hbar\pi\omega}{N}\ell} - 1\right)^2}\,d\ell \\
+&= \frac{k_{\mathrm{B}}}{N}\cdot\frac{N k_{\mathrm{B}}T}{\pi\hbar\omega}\int_0^{\infty}\frac{x^2 e^x}{(e^x - 1)^2}\,dx \\
 &= \frac{k_{\mathrm{B}}^2 T}{\pi\hbar\omega}\cdot\frac{\pi^2}{3} \\
 &= \frac{\pi k_{\mathrm{B}}^2}{3\hbar\omega} T
 \end{aligned}

@@ -67,7 +67,7 @@ $$
 
 ### (2)
 
-導線は無限に長く軸対称なので，磁束密度 $\mathbf{B}$ は $z$ 軸を中心とする同心円の接線方向，すなわち電流の向きに対して右ねじの向きである $+\hat{\boldsymbol{\phi}}$ 方向を向き，大きさ $B(r)$ は中心からの距離 $r$ のみに依存します。半径 $r$ の円周 $C$ に沿ってアンペールの法則 $\oint_C \mathbf{B}\cdot\mathrm{d}\mathbf{l} = \mu_0 I_{\mathrm{enc}}$ を用います。
+導線は無限に長く軸対称なので，磁束密度 $\mathbf{B}$ は $z$ 軸を中心とする同心円の接線方向，すなわち電流の向きに対して右ねじの向きである $+\hat{\boldsymbol{\phi}}$ 方向を向き，大きさ $B(r)$ は中心からの距離 $r$ のみに依存します。半径 $r$ の円周 $C$ に沿ってアンペールの法則 $\oint_C \mathbf{B}\cdot d\mathbf{l} = \mu_0 I_{\mathrm{enc}}$ を用います。
 
 導線の内部（$r \le a$）では，円 $C$ の内側を貫く電流は $I_{\mathrm{enc}} = \pi r^2 j$ であり，$j = \rho_- v$ を代入すると $\pi r^2 \rho_- v$ です。
 
@@ -156,7 +156,7 @@ $$
 
 $$
 \begin{aligned}
-\oint \mathbf{E}\cdot\mathrm{d}\mathbf{S} &= -E(r) \cdot 2\pi r\ell \\
+\oint \mathbf{E}\cdot d\mathbf{S} &= -E(r) \cdot 2\pi r\ell \\
 &= -\frac{\mu_0 \rho_- v^2}{2}r \cdot 2\pi r\ell \\
 &= -\pi r^2 \ell \mu_0 \rho_- v^2
 \end{aligned}

@@ -246,22 +246,22 @@ $$
 ### (5)
 $n \gg 1$ の高エネルギー領域では古典的転回点 $|x|$ が大きくなり，$\lambda x^4 \gg \dfrac{1}{2}m\omega^2 x^2$ となるため，全ポテンシャルは4次項 $U(x) \simeq \lambda x^4$ で近似することができます。
 
-ボーア・ゾンマーフェルトの量子化条件を用います。古典的転回点を $\pm x_0$ とおくと，$\lambda x_0^4=E_n$ です。したがって $x_0=(E_n/\lambda)^{1/4}$ となります。1周期にわたる作用積分 $\oint p\,\mathrm{d}x$ を変数変換 $x=x_0u$ で評価します。
+ボーア・ゾンマーフェルトの量子化条件を用います。古典的転回点を $\pm x_0$ とおくと，$\lambda x_0^4=E_n$ です。したがって $x_0=(E_n/\lambda)^{1/4}$ となります。1周期にわたる作用積分 $\oint p\,dx$ を変数変換 $x=x_0u$ で評価します。
 
 $$
 \begin{aligned}
-\oint p\,\mathrm{d}x
-&= 4\int_0^{x_0} \sqrt{2m\left(E_n - \lambda x^4\right)}\,\mathrm{d}x \\
-&= 4\sqrt{2m E_n}\left(\frac{E_n}{\lambda}\right)^{\frac{1}{4}} \int_0^1 \sqrt{1 - u^4}\,\mathrm{d}u \\
+\oint p\,dx
+&= 4\int_0^{x_0} \sqrt{2m\left(E_n - \lambda x^4\right)}\,dx \\
+&= 4\sqrt{2m E_n}\left(\frac{E_n}{\lambda}\right)^{\frac{1}{4}} \int_0^1 \sqrt{1 - u^4}\,du \\
 &= C\, E_n^{\frac{3}{4}}
 \end{aligned}
 $$
 
-ここで $C = 4\sqrt{2m}\,\lambda^{-1/4}\displaystyle\int_0^1 \sqrt{1 - u^4}\,\mathrm{d}u$ は $E_n$ によらない正の定数です。量子化条件
+ここで $C = 4\sqrt{2m}\,\lambda^{-1/4}\displaystyle\int_0^1 \sqrt{1 - u^4}\,du$ は $E_n$ によらない正の定数です。量子化条件
 
 $$
 \begin{aligned}
-\oint p\,\mathrm{d}x &= 2\pi\hbar\left(n + \dfrac{1}{2}\right) \\
+\oint p\,dx &= 2\pi\hbar\left(n + \dfrac{1}{2}\right) \\
 &\simeq 2\pi\hbar n
 \end{aligned}
 $$

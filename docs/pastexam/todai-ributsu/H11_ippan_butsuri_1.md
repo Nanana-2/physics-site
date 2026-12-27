@@ -60,10 +60,10 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 
 ### (2)
 
-原子核を原点とする荷電粒子の位置ベクトルを $\mathbf{r}$，速度ベクトルを $\mathbf{v} = \dfrac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}$ とすると，運動量は $\mathbf{p} = m\mathbf{v}$ です。したがって原子核の周りの角運動量 $\mathbf{L}$ は次のように表されます。
+原子核を原点とする荷電粒子の位置ベクトルを $\mathbf{r}$，速度ベクトルを $\mathbf{v} = \dfrac{d\mathbf{r}}{dt}$ とすると，運動量は $\mathbf{p} = m\mathbf{v}$ です。したがって原子核の周りの角運動量 $\mathbf{L}$ は次のように表されます。
 
 $$
-\finalanswer{\mathbf{L} = \mathbf{r} \times m\frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t}}
+\finalanswer{\mathbf{L} = \mathbf{r} \times m\frac{d\mathbf{r}}{dt}}
 $$
 
 ### (3)
@@ -72,12 +72,12 @@ $$
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\mathbf{L}}{\mathrm{d}t} &= \frac{\mathrm{d}\mathbf{r}}{\mathrm{d}t} \times m\mathbf{v} + \mathbf{r} \times m\frac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} \\
+\frac{d\mathbf{L}}{dt} &= \frac{d\mathbf{r}}{dt} \times m\mathbf{v} + \mathbf{r} \times m\frac{d\mathbf{v}}{dt} \\
 &= \mathbf{v} \times m\mathbf{v} + \mathbf{r} \times \mathbf{F}
 \end{aligned}
 $$
 
-ここで運動方程式 $m\dfrac{\mathrm{d}\mathbf{v}}{\mathrm{d}t} = \mathbf{F}$ を用いました。第1項は同一ベクトルの外積なので $\mathbf{v} \times m\mathbf{v} = \mathbf{0}$ です。
+ここで運動方程式 $m\dfrac{d\mathbf{v}}{dt} = \mathbf{F}$ を用いました。第1項は同一ベクトルの外積なので $\mathbf{v} \times m\mathbf{v} = \mathbf{0}$ です。
 
 また荷電粒子に働くクーロン力 $\mathbf{F}$ は，原子核からの距離 $r = |\mathbf{r}|$ を用いて
 
@@ -88,7 +88,7 @@ $$
 と表される中心力であり，$\mathbf{r}$ と平行です。したがって第2項の力のモーメントも $\mathbf{r} \times \mathbf{F} = \mathbf{0}$ となります。
 
 $$
-\frac{\mathrm{d}\mathbf{L}}{\mathrm{d}t} = \mathbf{0}
+\frac{d\mathbf{L}}{dt} = \mathbf{0}
 $$
 
 よって，角運動量 $\mathbf{L}$ は時間によらず保存します。
@@ -113,7 +113,7 @@ $$
 
 ### (5)
 
-荷電粒子が原子核に最も近づく点では，原子核からの距離 $r(t)$ が極小となるため，動径方向の速度成分は $\dfrac{\mathrm{d}r}{\mathrm{d}t} = 0$ です。したがって，最近接点では速度ベクトル $\mathbf{v}_s$ と位置ベクトル $\mathbf{r}_s$ は互いに直交します。
+荷電粒子が原子核に最も近づく点では，原子核からの距離 $r(t)$ が極小となるため，動径方向の速度成分は $\dfrac{dr}{dt} = 0$ です。したがって，最近接点では速度ベクトル $\mathbf{v}_s$ と位置ベクトル $\mathbf{r}_s$ は互いに直交します。
 
 この点における角運動量の大きさは $L = m v_s s$ となります。(3) と (4) の角運動量保存則より，次式が成り立ちます。
 

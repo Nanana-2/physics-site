@@ -24,12 +24,12 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 (3) $A$ を $n$ 次実対称行列として，次の微分方程式を考える。
 
 $$
-\frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = A\boldsymbol{x}
+\frac{d\boldsymbol{x}}{dt} = A\boldsymbol{x}
 $$
 
-このとき，スカラー関数 $\Phi(\boldsymbol{x})$ を用いて $\dfrac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = -\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x})$ と書けることを $\Phi(\boldsymbol{x})$ の具体形とともに示せ。ただし，$\dfrac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = \left(\dfrac{\mathrm{d}x_1}{\mathrm{d}t}, \cdots, \dfrac{\mathrm{d}x_n}{\mathrm{d}t}\right)^T$，$\nabla_{\boldsymbol{x}}\Phi = \left(\dfrac{\partial\Phi}{\partial x_1}, \cdots, \dfrac{\partial\Phi}{\partial x_n}\right)^T$ である。
+このとき，スカラー関数 $\Phi(\boldsymbol{x})$ を用いて $\dfrac{d\boldsymbol{x}}{dt} = -\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x})$ と書けることを $\Phi(\boldsymbol{x})$ の具体形とともに示せ。ただし，$\dfrac{d\boldsymbol{x}}{dt} = \left(\dfrac{dx_1}{dt}, \cdots, \dfrac{dx_n}{dt}\right)^T$，$\nabla_{\boldsymbol{x}}\Phi = \left(\dfrac{\partial\Phi}{\partial x_1}, \cdots, \dfrac{\partial\Phi}{\partial x_n}\right)^T$ である。
 
-(4) 設問 (3) で軌道 $\boldsymbol{x}(t)$ に沿った $\Phi$ の微分 $\mathrm{d}\Phi(\boldsymbol{x}(t))/\mathrm{d}t$ は，$\dfrac{\mathrm{d}\Phi(\boldsymbol{x}(t))}{\mathrm{d}t} \le 0$ を満たすことを示せ。また，任意の $\boldsymbol{x}(\boldsymbol{x} \neq \boldsymbol{0})$ に対し $\Phi > 0$ が成り立つならば，解軌道は最終的に $\boldsymbol{x} = \boldsymbol{0}$ に漸近することを示せ。
+(4) 設問 (3) で軌道 $\boldsymbol{x}(t)$ に沿った $\Phi$ の微分 $d\Phi(\boldsymbol{x}(t))/dt$ は，$\dfrac{d\Phi(\boldsymbol{x}(t))}{dt} \le 0$ を満たすことを示せ。また，任意の $\boldsymbol{x}(\boldsymbol{x} \neq \boldsymbol{0})$ に対し $\Phi > 0$ が成り立つならば，解軌道は最終的に $\boldsymbol{x} = \boldsymbol{0}$ に漸近することを示せ。
 
 > 出典：東京大学大学院理学系研究科物理学専攻 平成17年度 数学 第1問（引用元：<https://www.phys.s.u-tokyo.ac.jp/>）。Web掲載にあたり数式をテキスト化し，小問番号の表記を整えています。解答・解説は当サイトが独自に作成したもので，東京大学が公表したものではありません。
 
@@ -40,7 +40,7 @@ $$
 <div class="approach" markdown>
 実対称行列は実直交行列によって対角化することができ，固有ベクトルを列に並べた直交変換で2次形式から交差項を消すことができます。
 
-実対称行列 $A$ による線形微分方程式 $\mathrm{d}\boldsymbol{x}/\mathrm{d}t = A\boldsymbol{x}$ は，2次形式 $\Phi(\boldsymbol{x}) = -\dfrac{1}{2}\boldsymbol{x}^T A\boldsymbol{x}$ の負の勾配として書くことができます。このとき $\Phi$ の正定値性は $A$ のすべての固有値が負であることと同値になるため，直交対角化によって解の長時間挙動を直接求めることができます。
+実対称行列 $A$ による線形微分方程式 $d\boldsymbol{x}/dt = A\boldsymbol{x}$ は，2次形式 $\Phi(\boldsymbol{x}) = -\dfrac{1}{2}\boldsymbol{x}^T A\boldsymbol{x}$ の負の勾配として書くことができます。このとき $\Phi$ の正定値性は $A$ のすべての固有値が負であることと同値になるため，直交対角化によって解の長時間挙動を直接求めることができます。
 </div>
 
 ### (1)
@@ -156,7 +156,7 @@ $$
 \end{aligned}
 $$
 
-ここで $a_{ji} = a_{ij}$ を用いました。したがって $-\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x}) = A\boldsymbol{x}$ となり，微分方程式は $\dfrac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = -\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x})$ と書くことができます。なお $\Phi(\boldsymbol{x})$ には任意の定数を加えても同じ勾配を与えます。
+ここで $a_{ji} = a_{ij}$ を用いました。したがって $-\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x}) = A\boldsymbol{x}$ となり，微分方程式は $\dfrac{d\boldsymbol{x}}{dt} = -\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x})$ と書くことができます。なお $\Phi(\boldsymbol{x})$ には任意の定数を加えても同じ勾配を与えます。
 
 $$
 \finalanswer{\Phi(\boldsymbol{x}) = -\frac{1}{2}\boldsymbol{x}^T A\boldsymbol{x}}
@@ -164,18 +164,18 @@ $$
 
 ### (4)
 
-軌道 $\boldsymbol{x}(t)$ に沿った $\Phi(\boldsymbol{x}(t))$ の時間微分を合成関数の微分則と設問 (3) の関係 $\dfrac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = -\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x})$ を用いて計算します。
+軌道 $\boldsymbol{x}(t)$ に沿った $\Phi(\boldsymbol{x}(t))$ の時間微分を合成関数の微分則と設問 (3) の関係 $\dfrac{d\boldsymbol{x}}{dt} = -\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x})$ を用いて計算します。
 
 $$
 \begin{aligned}
-\frac{\mathrm{d}\Phi(\boldsymbol{x}(t))}{\mathrm{d}t} &= \sum_{i=1}^{n} \frac{\partial\Phi}{\partial x_i}\frac{\mathrm{d}x_i}{\mathrm{d}t} \\
-&= \bigl(\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x}(t))\bigr)^T \frac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} \\
+\frac{d\Phi(\boldsymbol{x}(t))}{dt} &= \sum_{i=1}^{n} \frac{\partial\Phi}{\partial x_i}\frac{dx_i}{dt} \\
+&= \bigl(\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x}(t))\bigr)^T \frac{d\boldsymbol{x}}{dt} \\
 &= -\bigl(\nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x}(t))\bigr)^T \nabla_{\boldsymbol{x}}\Phi(\boldsymbol{x}(t)) \\
 &= -\sum_{i=1}^{n} \left(\frac{\partial\Phi}{\partial x_i}\right)^2 \le 0
 \end{aligned}
 $$
 
-これにより $\dfrac{\mathrm{d}\Phi(\boldsymbol{x}(t))}{\mathrm{d}t} \le 0$ が成り立ちます。
+これにより $\dfrac{d\Phi(\boldsymbol{x}(t))}{dt} \le 0$ が成り立ちます。
 
 次に，$\Phi(\boldsymbol{x}) = -\dfrac{1}{2}\boldsymbol{x}^T A\boldsymbol{x}$ が任意の $\boldsymbol{x} \neq \boldsymbol{0}$ に対して $\Phi(\boldsymbol{x}) > 0$ を満たす場合を考えます。$A$ は実対称行列なので，実直交行列 $P$ を用いて $P^T A P = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ と対角化することができます。$\boldsymbol{x} = P\boldsymbol{y}$ と変換すると，$\Phi(\boldsymbol{x})$ は次式になります。
 
@@ -188,16 +188,16 @@ $$
 
 任意の $\boldsymbol{y} \neq \boldsymbol{0}$ に対して $\Phi > 0$ が成り立つため，各 $k = 1, \dots, n$ について $y_k = 1$，他の成分を $0$ と選ぶと $-\dfrac{1}{2}\lambda_k > 0$，すなわちすべての固有値が $\lambda_k < 0$ となります。
 
-微分方程式 $\dfrac{\mathrm{d}\boldsymbol{x}}{\mathrm{d}t} = A\boldsymbol{x}$ に $\boldsymbol{x} = P\boldsymbol{y}$ を代入し，左から $P^T$ を掛けます。
+微分方程式 $\dfrac{d\boldsymbol{x}}{dt} = A\boldsymbol{x}$ に $\boldsymbol{x} = P\boldsymbol{y}$ を代入し，左から $P^T$ を掛けます。
 
 $$
-\frac{\mathrm{d}\boldsymbol{y}}{\mathrm{d}t} = P^T A P\boldsymbol{y}
+\frac{d\boldsymbol{y}}{dt} = P^T A P\boldsymbol{y}
 $$
 
 これを各成分ごとに書くと，次式になります。
 
 $$
-\frac{\mathrm{d}y_i}{\mathrm{d}t} = \lambda_i y_i \qquad (i = 1, \dots, n)
+\frac{dy_i}{dt} = \lambda_i y_i \qquad (i = 1, \dots, n)
 $$
 
 各成分を積分すると $y_i(t) = y_i(0)e^{\lambda_i t}$ が得られます。すべての $i$ で $\lambda_i < 0$ なので，$t \to \infty$ の極限で $y_i(t) \to 0$ となります。したがって $\boldsymbol{x}(t) = P\boldsymbol{y}(t) \to \boldsymbol{0}$ となり，解軌道は最終的に $\boldsymbol{x} = \boldsymbol{0}$ に漸近します。
