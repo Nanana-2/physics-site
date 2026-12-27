@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Concave lens setup at a = 2f: f = 1.2, a = 2.4, h = 0.75
+  \draw[line width=0.5pt] (-3.0,0) -- (2.0,0);
+  \draw[line width=1.0pt] (-0.22,1.15) -- (0.22,1.15) to[bend right=10] (0.22,-1.15) -- (-0.22,-1.15) to[bend right=10] (-0.22,1.15);
+  \node[below right, font=\scriptsize] at (0.14,-0.04) {$\mathrm{O}$};
+  \fill (-1.2,0) circle (1.5pt) node[below, font=\scriptsize] {$\mathrm{F}$};
+  \fill (1.2,0) circle (1.5pt) node[below, font=\scriptsize] {$\mathrm{F}'$};
+
+  % Object PQ at x = -2.4
+  \draw[->, line width=1.2pt] (-2.4,0) -- (-2.4,0.75);
+  \node[below, font=\scriptsize] at (-2.4,0) {$\mathrm{P}$};
+  \node[above, font=\scriptsize] at (-2.4,0.75) {$\mathrm{Q}$};
+  \draw[<->, line width=0.45pt] (-2.4,-0.55) -- (0,-0.55) node[midway, below, font=\scriptsize] {$2f$};
+\end{tikzpicture}
+\end{document}

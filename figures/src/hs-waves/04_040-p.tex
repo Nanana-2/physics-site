@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Equilateral prism A = 60 deg: vertices (-1.5, 0), (1.5, 0), (0, 2.598)
+  \fill[gray!18] (-1.5,0) -- (1.5,0) -- (0,2.598) -- cycle;
+  \draw[line width=0.95pt] (-1.5,0) -- (1.5,0) -- (0,2.598) -- cycle;
+  \draw[line width=0.45pt] (-0.22,2.217) arc[start angle=-120, end angle=-60, radius=0.44];
+  \node[font=\scriptsize] at (0,2.00) {$A$};
+
+  % Left face: P=(-0.75, 1.299); right face: Q=(0.75, 1.299)
+  % Left face normal dir: (-cos30, sin30) = (-0.866, 0.5)
+  % Right face normal dir: (cos30, sin30) = (0.866, 0.5)
+  % Intersection of normals N at (0, 0.866)
+  \draw[dashed, line width=0.45pt] (-1.53,1.75) -- (0.15,0.78);
+  \draw[dashed, line width=0.45pt] (1.53,1.75) -- (-0.15,0.78);
+
+  % Incident ray: i1 = 48 deg from normal (approx slope +0.3): (-2.15, 0.65) -> (-0.75, 1.299)
+  \draw[->, line width=1.0pt] (-2.15,0.68) -- (-0.75,1.299);
+  % Extension of incident ray forward
+  \draw[dashed, line width=0.65pt] (-0.75,1.299) -- (1.25,2.18);
+  % Inside ray P -> Q (slightly tilted down, say Q=(0.82, 1.178))
+  \draw[->, line width=1.0pt] (-0.75,1.299) -- (0.82,1.18);
+  % Exit ray Q -> (2.15, 0.25)
+  \draw[->, line width=1.0pt] (0.82,1.18) -- (2.15,0.22);
+  % Backward extension of exit ray to meet incident extension
+  % Incident line: y - 1.299 = 0.442(x + 0.75); Exit line: y - 1.18 = -0.722(x - 0.82)
+  % Intersection around x = 0.146, y = 1.695
+  \draw[dashed, line width=0.65pt] (0.82,1.18) -- (0.05,1.74);
+
+  % Deviation angle delta arc at (0.11, 1.68)
+  \draw[line width=0.45pt] (0.58,1.89) arc[start angle=24, end angle=-36, radius=0.52];
+  \node[font=\scriptsize] at (0.76,1.67) {$\delta$};
+
+  % Angle labels
+  \node[font=\scriptsize] at (-1.52,1.28) {$i_1$};
+  \node[font=\scriptsize] at (-0.42,1.08) {$r_1$};
+  \node[font=\scriptsize] at (0.42,0.96) {$r_2$};
+  \node[font=\scriptsize] at (1.58,1.04) {$i_2$};
+
+  \node[above left, font=\scriptsize] at (-0.70,1.44) {$\mathrm{P}$};
+  \node[above right, font=\scriptsize] at (0.85,1.32) {$\mathrm{Q}$};
+  \node[below, font=\scriptsize] at (0,0.72) {$\mathrm{N}$};
+\end{tikzpicture}
+\end{document}

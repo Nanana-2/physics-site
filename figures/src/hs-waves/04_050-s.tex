@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Two layers: oil y in [-0.7, 0] (d, n2=1.5), water y in [-2.3, -0.7] (H, n1=4/3)
+  \fill[gray!26] (-1.8,-0.70) rectangle (2.3,0);
+  \fill[gray!14] (-1.8,-2.30) rectangle (2.3,-0.70);
+  \draw[line width=0.8pt] (-1.8,0) -- (2.3,0);
+  \draw[line width=0.6pt] (-1.8,-0.70) -- (2.3,-0.70);
+  \draw[line width=0.8pt] (-1.8,-2.30) -- (2.3,-2.30);
+
+  % Coin P at (0, -2.30)
+  \fill (0,-2.30) circle (2.0pt) node[below, font=\scriptsize] {$\mathrm{P}$};
+  \draw[->, line width=0.9pt] (0,-2.30) -- (0,1.05);
+
+  % Oblique ray: P(0,-2.30) -> (0.52, -0.70) [slope dx/dy = 0.325]
+  % -> in oil steeper (n2 > n1): (0.70, 0) [dx = 0.18, slope 0.257]
+  % -> in air shallower: slope dx/dy = 0.50 -> at y=1.0, x=1.20
+  % Backward extension of air ray: x = 0.70 + 0.50*y -> hits x=0 at y = -1.40 (H'_tot)!
+  \draw[->, line width=0.9pt] (0,-2.30) -- (0.52,-0.70);
+  \draw[->, line width=0.9pt] (0.52,-0.70) -- (0.70,0);
+  \draw[->, line width=0.9pt] (0.70,0) -- (1.25,1.10);
+  \draw[dashed, line width=0.7pt] (0,-1.40) -- (0.70,0);
+  \fill (0,-1.40) circle (1.8pt) node[left, font=\scriptsize] {$\mathrm{P}'$};
+
+  % Dimension arrows
+  \draw[<->, line width=0.5pt] (-1.45,-0.70) -- (-1.45,0) node[midway, left, font=\scriptsize] {$d$};
+  \draw[<->, line width=0.5pt] (-1.45,-2.30) -- (-1.45,-0.70) node[midway, left, font=\scriptsize] {$H$};
+  \draw[<->, line width=0.5pt] (-0.58,-1.40) -- (-0.58,0);
+  \node[left, font=\scriptsize] at (-0.60,-1.05) {$H_{\mathrm{tot}}'$};
+
+  \node[right, font=\scriptsize] at (1.55,-0.35) {$n_2$};
+  \node[right, font=\scriptsize] at (1.55,-1.50) {$n_1$};
+\end{tikzpicture}
+\end{document}

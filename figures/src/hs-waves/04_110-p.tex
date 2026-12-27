@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Concave spherical mirror: center C = (-2.2, 0), vertex O = (0, 0), R = 2.2
+  \draw[line width=0.5pt] (-2.9,0) -- (0.4,0);
+  % Mirror backing and reflective front arc from -34 to +34 deg
+  \draw[line width=1.1pt] (-2.2,0) ++(-34:2.2) arc[start angle=-34, end angle=34, radius=2.2];
+  % Hatch ticks on back side of mirror
+  \foreach \ang in {-30,-22,-14,-6,2,10,18,26} {
+    \draw[line width=0.45pt] (-2.2,0) ++(\ang:2.2) -- ++(\ang+20:0.13);
+  }
+
+  \fill (-2.2,0) circle (1.6pt) node[below, font=\scriptsize] {$\mathrm{C}$};
+  \fill (0,0) circle (1.6pt) node[below right, font=\scriptsize] {$\mathrm{O}$};
+
+  % Parallel ray at y = 0.85 -> hits circle at x_A = -2.2 + sqrt(2.2^2 - 0.85^2) = -0.171, y_A = 0.85
+  % theta = asin(0.85/2.2) = 22.73 deg -> CF = R/(2 cos theta) = 1.1927 -> F = (-1.007, 0)
+  \draw[->, line width=0.9pt] (-2.7,0.85) -- (-0.171,0.85);
+  \draw[->, line width=0.9pt] (-0.171,0.85) -- (-1.007,0) -- (-1.65,-0.65);
+  \fill (-1.007,0) circle (1.6pt) node[below, font=\scriptsize] {$\mathrm{F}$};
+
+  % Normal radius C -> A
+  \draw[dashed, line width=0.5pt] (-2.2,0) -- (-0.171,0.85);
+  \node[above right, font=\scriptsize] at (-0.171,0.85) {$\mathrm{A}$};
+
+  % Angle labels theta
+  \draw[line width=0.45pt] (-0.67,0.85) arc[start angle=180, end angle=203, radius=0.50];
+  \node[font=\scriptsize] at (-0.85,0.98) {$\theta$};
+  \draw[line width=0.45pt] (-1.65,0) arc[start angle=0, end angle=22.7, radius=0.55];
+  \node[font=\scriptsize] at (-1.42,0.16) {$\theta$};
+
+  % Height h bracket
+  \draw[<->, line width=0.45pt] (-2.55,0) -- (-2.55,0.85) node[midway, left, font=\scriptsize] {$h$};
+\end{tikzpicture}
+\end{document}

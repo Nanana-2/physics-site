@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Convex lens L at x=0, plane mirror M at x=2.6, object PQ at x=-1.7
+  \draw[line width=0.5pt] (-2.3,0) -- (3.1,0);
+  \draw[line width=1.0pt] (0,-1.15) to[bend left=18] (0,1.15) to[bend left=18] (0,-1.15);
+  \node[above, font=\scriptsize] at (0,1.18) {$\mathrm{L}$};
+  \node[below left, font=\scriptsize] at (-0.18,-0.04) {$\mathrm{O}$};
+
+  % Object PQ
+  \draw[->, line width=1.2pt] (-1.7,0) -- (-1.7,0.55);
+  \node[below, font=\scriptsize] at (-1.7,0) {$\mathrm{P}$};
+  \node[above, font=\scriptsize] at (-1.7,0.55) {$\mathrm{Q}$};
+
+  % Plane mirror M at x = 2.6
+  \fill[gray!25] (2.6,-1.15) rectangle (2.78,1.15);
+  \draw[line width=1.0pt] (2.6,-1.15) -- (2.6,1.15);
+  \draw[line width=0.8pt] (2.6,-1.15) rectangle (2.78,1.15);
+  \node[above, font=\scriptsize] at (2.68,1.18) {$\mathrm{M}$};
+
+  \draw[<->, line width=0.45pt] (-1.7,-1.35) -- (0,-1.35) node[midway, below, font=\scriptsize] {$a$};
+  \draw[<->, line width=0.45pt] (0,-1.35) -- (2.6,-1.35) node[midway, below, font=\scriptsize] {$d$};
+\end{tikzpicture}
+\end{document}

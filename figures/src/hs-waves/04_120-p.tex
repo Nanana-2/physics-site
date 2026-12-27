@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Fermat's principle: A(0, y1) -> P(x, 0) -> B(L, -y2)
+  \fill[gray!18] (-0.4,-1.55) rectangle (3.8,0);
+  \draw[->, line width=0.5pt] (-0.4,0) -- (3.9,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.5pt] (0,-1.55) -- (0,1.75) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Points A=(0, 1.35), P=(2.0, 0), B=(3.0, -1.25)
+  \fill (0,1.35) circle (1.8pt) node[left, font=\scriptsize] {$\mathrm{A}(0,y_1)$};
+  \fill (2.0,0) circle (1.8pt) node[below left, font=\scriptsize] {$\mathrm{P}(x,0)$};
+  \fill (3.0,-1.25) circle (1.8pt) node[below, font=\scriptsize] {$\mathrm{B}(L,-y_2)$};
+
+  % Normal at P
+  \draw[dashed, line width=0.45pt] (2.0,-1.25) -- (2.0,1.25);
+
+  % Light path
+  \draw[->, line width=1.0pt] (0,1.35) -- (2.0,0);
+  \draw[->, line width=1.0pt] (2.0,0) -- (3.0,-1.25);
+
+  % Angles theta1, theta2
+  \draw[line width=0.45pt] (2.0,0.45) arc[start angle=90, end angle=146, radius=0.45];
+  \node[font=\scriptsize] at (1.76,0.62) {$\theta_1$};
+  \draw[line width=0.45pt] (2.0,-0.45) arc[start angle=-90, end angle=-51, radius=0.45];
+  \node[font=\scriptsize] at (2.21,-0.62) {$\theta_2$};
+
+  \node[right, font=\scriptsize] at (0.35,1.25) {$n_1$};
+  \node[left, font=\scriptsize] at (1.70,-1.25) {$n_2$};
+  \draw[dotted, line width=0.45pt] (3.0,0) -- (3.0,-1.25);
+  \node[above, font=\scriptsize] at (3.0,0.04) {$L$};
+\end{tikzpicture}
+\end{document}
