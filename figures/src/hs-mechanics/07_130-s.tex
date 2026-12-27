@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\sx{2.7}
+  \def\sy{1.15}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.18*\sx,0) node[right, font=\footnotesize] {$t\,[\mathrm{s}]$};
+  \draw[->, line width=0.4pt] (0,-1.38*\sy) -- (0,1.45*\sy) node[above, font=\footnotesize] {$x\,[\mathrm{m}]$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  \draw[line width=1.15pt] plot[domain=0:2.0, samples=110] (\x*\sx, {\sy*sin(deg(pi*\x + pi/6))});
+
+  % Guides
+  \draw[dashed, line width=0.4pt] (0,1*\sy) -- ({1/3*\sx},1*\sy);
+  \draw[dashed, line width=0.4pt] (0,-1*\sy) -- ({4/3*\sx},-1*\sy);
+  \draw[dotted, line width=0.45pt] (0,0.5*\sy) -- (2.0*\sx,0.5*\sy) -- (2.0*\sx,0);
+  \draw[dotted, line width=0.45pt] ({1/3*\sx},0) -- ({1/3*\sx},1*\sy);
+  \draw[dotted, line width=0.45pt] ({4/3*\sx},0) -- ({4/3*\sx},-1*\sy);
+
+  % Key points
+  \fill (0,0.5*\sy) circle (1.5pt);
+  \fill ({1/3*\sx},1*\sy) circle (1.6pt);
+  \fill ({5/6*\sx},0) circle (1.5pt);
+  \fill ({4/3*\sx},-1*\sy) circle (1.6pt);
+  \fill ({11/6*\sx},0) circle (1.5pt);
+  \fill (2.0*\sx,0.5*\sy) circle (1.5pt);
+
+  \node[left, font=\scriptsize] at (0,1*\sy) {$0.20$};
+  \node[left, font=\scriptsize] at (0,0.5*\sy) {$0.10$};
+  \node[left, font=\scriptsize] at (0,-1*\sy) {$-0.20$};
+
+  \node[above, font=\scriptsize] at ({1/3*\sx},1*\sy+0.04) {$1/3$};
+  \node[above right=-1pt, font=\scriptsize] at ({5/6*\sx},0.03) {$5/6$};
+  \node[below, font=\scriptsize] at ({4/3*\sx},-1*\sy-0.04) {$4/3$};
+  \node[below left=-2pt, font=\scriptsize] at ({11/6*\sx},-0.03) {$11/6$};
+  \node[below right=-1pt, font=\scriptsize] at (2.0*\sx,-0.03) {$2.0$};
+\end{tikzpicture}
+\end{document}

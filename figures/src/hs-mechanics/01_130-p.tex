@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % a-t graph: [0,4)->+2.0, [4,8)->0, [8,12]->-2.0
+  \def\sx{0.38}
+  \def\sy{0.55}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (13.2*\sx,0) node[right, font=\footnotesize] {$t\,[\mathrm{s}]$};
+  \draw[->, line width=0.4pt] (0,-2.7*\sy) -- (0,2.8*\sy) node[above, font=\footnotesize] {$a\,[\mathrm{m/s^2}]$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Segments
+  \draw[line width=1.15pt] (0,2.0*\sy) -- (4*\sx,2.0*\sy);
+  \draw[line width=1.15pt] (4*\sx,0) -- (8*\sx,0);
+  \draw[line width=1.15pt] (8*\sx,-2.0*\sy) -- (12*\sx,-2.0*\sy);
+
+  % Guides & open/closed dots
+  \draw[dotted, line width=0.45pt] (4*\sx,2.0*\sy) -- (4*\sx,0);
+  \draw[dotted, line width=0.45pt] (8*\sx,0) -- (8*\sx,-2.0*\sy);
+  \draw[dotted, line width=0.45pt] (0,-2.0*\sy) -- (8*\sx,-2.0*\sy);
+  \draw[dotted, line width=0.45pt] (12*\sx,0) -- (12*\sx,-2.0*\sy);
+
+  % Ticks
+  \node[left, font=\scriptsize] at (0,2.0*\sy) {$2.0$};
+  \node[left, font=\scriptsize] at (0,-2.0*\sy) {$-2.0$};
+  \node[below, font=\scriptsize] at (4*\sx,-0.04) {$4.0$};
+  \node[above, font=\scriptsize] at (8*\sx,0.04) {$8.0$};
+  \node[above, font=\scriptsize] at (12*\sx,0.04) {$12$};
+\end{tikzpicture}
+\end{document}

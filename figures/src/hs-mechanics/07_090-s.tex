@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\sx{2.3}
+  \def\sy{2.2}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.35*\sx,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.80*\sy) -- (0,1.22*\sy) node[above, font=\footnotesize] {$x$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Center lines +d/5 and -d/5
+  \draw[dashed, line width=0.5pt] (0,0.2*\sy) -- (1.0*\sx,0.2*\sy);
+  \draw[dashed, line width=0.5pt] (1.0*\sx,-0.2*\sy) -- (2.0*\sx,-0.2*\sy);
+  \draw[dotted, line width=0.45pt] (0,-0.2*\sy) -- (1.0*\sx,-0.2*\sy);
+  \draw[dotted, line width=0.45pt] (0,-0.6*\sy) -- (1.0*\sx,-0.6*\sy) -- (1.0*\sx,0);
+  \draw[dotted, line width=0.45pt] (2.0*\sx,0.2*\sy) -- (2.0*\sx,0);
+  \draw[dotted, line width=0.45pt] (1.0*\sx,0.2*\sy) -- (2.0*\sx,0.2*\sy);
+
+  % Curve
+  \draw[line width=1.15pt] plot[domain=0:1.0, samples=70] (\x*\sx, {\sy*(0.2 + 0.8*cos(deg(pi*\x)))});
+  \draw[line width=1.15pt] plot[domain=1.0:2.0, samples=70] (\x*\sx, {\sy*(-0.2 - 0.4*cos(deg(pi*(\x-1.0))))});
+  \draw[line width=1.15pt] (2.0*\sx,0.2*\sy) -- (2.22*\sx,0.2*\sy);
+
+  % Key dots
+  \fill (0,1*\sy) circle (1.6pt);
+  \fill (1.0*\sx,-0.6*\sy) circle (1.6pt);
+  \fill (2.0*\sx,0.2*\sy) circle (1.6pt);
+
+  % Labels cleanly spaced
+  \node[left, font=\scriptsize] at (0,1*\sy) {$d$};
+  \node[left, font=\scriptsize] at (0,0.2*\sy) {$d/5$};
+  \node[left, font=\scriptsize] at (0,-0.2*\sy) {$-d/5$};
+  \node[left, font=\scriptsize] at (0,-0.6*\sy) {$-3d/5$};
+  \node[above, font=\scriptsize] at (1.0*\sx,0.22*\sy) {$\pi\sqrt{\dfrac{m}{k}}$};
+  \node[below, font=\scriptsize] at (2.0*\sx,-0.24*\sy) {$2\pi\sqrt{\dfrac{m}{k}}$};
+\end{tikzpicture}
+\end{document}

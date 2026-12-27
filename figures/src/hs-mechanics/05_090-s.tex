@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\sx{2.5}
+  \def\sy{2.1}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (1.58*\sx,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.72*\sy) -- (0,1.22*\sy) node[above, font=\footnotesize] {$v$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Common velocity V = v0/4 horizontal dotted line
+  \draw[dotted, line width=0.45pt] (0,0.25*\sy) -- (1.45*\sx,0.25*\sy);
+  \draw[dotted, line width=0.45pt] (0.5*\sx,0) -- (0.5*\sx,0.25*\sy);
+  \draw[dotted, line width=0.45pt] (\sx,-0.5*\sy) -- (\sx,0.5*\sy);
+  \draw[dotted, line width=0.45pt] (0,0.5*\sy) -- (\sx,0.5*\sy);
+  \draw[dotted, line width=0.45pt] (0,-0.5*\sy) -- (\sx,-0.5*\sy);
+
+  % v_A (solid)
+  \draw[line width=1.15pt] plot[domain=0:1.0, samples=70] (\x*\sx, {\sy*(0.25 + 0.75*cos(deg(pi*\x)))});
+  \draw[line width=1.15pt] (\sx,-0.5*\sy) -- (1.42*\sx,-0.5*\sy);
+
+  % v_B (dashed)
+  \draw[dashed, line width=1.05pt] plot[domain=0:1.0, samples=70] (\x*\sx, {\sy*(0.25 - 0.25*cos(deg(pi*\x)))});
+  \draw[dashed, line width=1.05pt] (\sx,0.5*\sy) -- (1.42*\sx,0.5*\sy);
+
+  % Key dots
+  \fill (0,1*\sy) circle (1.5pt);
+  \fill (0.5*\sx,0.25*\sy) circle (1.6pt);
+  \fill (\sx,0.5*\sy) circle (1.5pt);
+  \fill (\sx,-0.5*\sy) circle (1.5pt);
+
+  % Labels cleanly spaced
+  \node[left, font=\scriptsize] at (0,1*\sy) {$v_0$};
+  \node[left, font=\scriptsize] at (0,0.5*\sy) {$v_0/2$};
+  \node[left, font=\scriptsize] at (0,0.25*\sy) {$v_0/4$};
+  \node[left, font=\scriptsize] at (0,-0.5*\sy) {$-v_0/2$};
+  \node[below, font=\scriptsize] at (0.5*\sx,-0.04) {$t_1/2$};
+  \node[above right=-1pt, font=\scriptsize] at (\sx,0.03) {$t_1$};
+  \node[right, font=\scriptsize] at (1.42*\sx,0.5*\sy) {$v_B$};
+  \node[right, font=\scriptsize] at (1.42*\sx,-0.5*\sy) {$v_A$};
+\end{tikzpicture}
+\end{document}

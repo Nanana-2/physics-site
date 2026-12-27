@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % v-t graph: trapezoid (0,0)->(4,8)->(8,8)->(12,0)
+  \def\sx{0.38}
+  \def\sy{0.22}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (13.2*\sx,0) node[right, font=\footnotesize] {$t\,[\mathrm{s}]$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,10.2*\sy) node[above, font=\footnotesize] {$v\,[\mathrm{m/s}]$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  \draw[line width=1.15pt] (0,0) -- (4*\sx,8*\sy) -- (8*\sx,8*\sy) -- (12*\sx,0);
+
+  \draw[dotted, line width=0.45pt] (0,8*\sy) -- (4*\sx,8*\sy) -- (4*\sx,0);
+  \draw[dotted, line width=0.45pt] (8*\sx,8*\sy) -- (8*\sx,0);
+  \fill (4*\sx,8*\sy) circle (1.6pt);
+  \fill (8*\sx,8*\sy) circle (1.6pt);
+  \fill (12*\sx,0) circle (1.6pt);
+
+  \node[left, font=\scriptsize] at (0,8*\sy) {$8.0$};
+  \node[below, font=\scriptsize] at (4*\sx,-0.04) {$4.0$};
+  \node[below, font=\scriptsize] at (8*\sx,-0.04) {$8.0$};
+  \node[below, font=\scriptsize] at (12*\sx,-0.04) {$12$};
+\end{tikzpicture}
+\end{document}
