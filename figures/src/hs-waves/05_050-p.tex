@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Bottom flat glass plate y in [-0.35, 0], top tilted glass plate from (0,0) to (3.8, 0.75)
+  \fill[gray!22] (0,-0.35) rectangle (3.8,0);
+  \draw[line width=0.85pt] (0,-0.35) rectangle (3.8,0);
+
+  % Foil at right end x=3.8, height D=0.75
+  \fill[gray!50] (3.65,0) rectangle (3.8,0.75);
+  \draw[line width=0.8pt] (3.65,0) rectangle (3.8,0.75);
+
+  % Upper glass plate tilted: thickness ~0.32
+  \fill[gray!22] (0,0) -- (3.8,0.75) -- (3.74,1.07) -- (-0.06,0.32) -- cycle;
+  \draw[line width=0.85pt] (0,0) -- (3.8,0.75) -- (3.74,1.07) -- (-0.06,0.32) -- cycle;
+
+  % Incident & reflected rays at x = 2.0 (h = 2.0/3.8 * 0.75 = 0.395)
+  \draw[->, line width=0.9pt] (1.92,1.65) -- (1.92,0.38);
+  \draw[->, line width=0.9pt] (2.08,0) -- (2.08,1.65);
+  \draw[line width=0.9pt] (1.92,0.38) -- (1.92,0) -- (2.08,0);
+
+  % Annotations L, D, x, h(x)
+  \draw[<->, line width=0.45pt] (0,-0.65) -- (3.8,-0.65) node[midway, below, font=\scriptsize] {$L$};
+  \draw[<->, line width=0.45pt] (4.05,0) -- (4.05,0.75) node[midway, right, font=\scriptsize] {$D$};
+  \draw[<->, line width=0.45pt] (0,-0.25) -- (2.0,-0.25);
+  \node[below, font=\scriptsize] at (1.0,-0.32) {$x$};
+  \node[right, font=\scriptsize] at (2.12,0.22) {$h(x)$};
+\end{tikzpicture}
+\end{document}

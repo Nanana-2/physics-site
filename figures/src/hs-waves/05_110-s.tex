@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Plot (sin(alpha)/alpha)^2 on [-3pi, 3pi]
+  % Scale alpha = u * pi (u in [-3, 3]), x = u * 0.85 cm -> 3pi is 2.55 cm
+  \def\sx{0.85}
+  \def\sy{2.05}
+  \draw[->, line width=0.45pt] (-3.35*\sx,0) -- (3.35*\sx,0) node[right, font=\footnotesize] {$\alpha$};
+  \draw[->, line width=0.45pt] (0,-0.25) -- (0,1.22*\sy) node[above, font=\footnotesize] {$\dfrac{I(\alpha)}{I_0}$};
+
+  \draw[line width=1.15pt] plot[domain=-3.0:-0.03, samples=100]
+    ({\x*\sx}, {\sy*(sin(deg(3.14159*\x))/(3.14159*\x))^2});
+  \draw[line width=1.15pt] plot[domain=0.03:3.0, samples=100]
+    ({\x*\sx}, {\sy*(sin(deg(3.14159*\x))/(3.14159*\x))^2});
+  \draw[line width=1.15pt] (-0.03*\sx,\sy*0.997) -- (0.03*\sx,\sy*0.997);
+
+  \fill (0,\sy) circle (1.5pt);
+  \node[above left, font=\scriptsize] at (-0.02,\sy) {$1$};
+  \node[below left, font=\scriptsize] at (0,-0.02) {$O$};
+
+  \foreach \u/\lbl in {-3/-3\pi, -2/-2\pi, -1/-\pi, 1/\pi, 2/2\pi, 3/3\pi} {
+    \fill (\u*\sx,0) circle (1.3pt);
+    \node[below, font=\scriptsize] at (\u*\sx,-0.05) {$\lbl$};
+  }
+\end{tikzpicture}
+\end{document}

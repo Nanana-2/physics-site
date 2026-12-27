@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axis for sin theta in [0, 1.0], scale 5.6 cm = 1.0
+  \def\sx{5.6}
+  \draw[->, line width=0.5pt] (-0.2,0) -- (1.12*\sx,0) node[right, font=\footnotesize] {$\sin\theta$};
+  \foreach \v/\lbl in {0/0, 0.20/0.20, 0.375/0.375, 0.40/0.40, 0.60/0.60, 0.75/0.75, 1.00/1.00} {
+    \draw[line width=0.45pt] (\v*\sx,-0.07) -- (\v*\sx,0.07);
+  }
+  \node[below, font=\scriptsize] at (0,-0.08) {$0$};
+  \node[below, font=\scriptsize] at (0.20*\sx,-0.08) {$0.20$};
+  \draw[dotted, line width=0.45pt] (0.375*\sx,-0.07) -- (0.325*\sx,-0.36);
+  \node[below, font=\scriptsize] at (0.315*\sx,-0.36) {$0.375$};
+  \node[below, font=\scriptsize] at (0.40*\sx,-0.08) {$0.40$};
+  \node[below, font=\scriptsize] at (0.60*\sx,-0.08) {$0.60$};
+  \node[below, font=\scriptsize] at (0.75*\sx,-0.08) {$0.75$};
+  \node[below, font=\scriptsize] at (1.00*\sx,-0.08) {$1.00$};
+
+  % m = 0 line at sin theta = 0
+  \draw[line width=1.6pt] (0,0.28) -- (0,0.68);
+  \node[above, font=\scriptsize] at (0,0.70) {$m=0$};
+
+  % m = 1: [0.20, 0.375] at y = 0.45
+  \fill[gray!28] (0.20*\sx,0.34) rectangle (0.375*\sx,0.58);
+  \draw[line width=0.8pt] (0.20*\sx,0.34) rectangle (0.375*\sx,0.58);
+  \node[above, font=\scriptsize] at (0.2875*\sx,0.60) {$m=1$};
+
+  % m = 2: [0.40, 0.75] at y = 0.45
+  \fill[gray!28] (0.40*\sx,0.34) rectangle (0.75*\sx,0.58);
+  \draw[line width=0.8pt] (0.40*\sx,0.34) rectangle (0.75*\sx,0.58);
+  \node[above, font=\scriptsize] at (0.575*\sx,0.60) {$m=2$};
+
+  % m = 3: [0.60, 1.00] at y = 1.05 (stacked above to show overlap [0.60, 0.75])
+  \fill[gray!18] (0.60*\sx,0.92) rectangle (1.00*\sx,1.16);
+  \draw[line width=0.8pt] (0.60*\sx,0.92) rectangle (1.00*\sx,1.16);
+  \node[above, font=\scriptsize] at (0.80*\sx,1.18) {$m=3$};
+
+  % Overlap bracket [0.60, 0.75]
+  \draw[dotted, line width=0.5pt] (0.60*\sx,0.58) -- (0.60*\sx,0.92);
+  \draw[dotted, line width=0.5pt] (0.75*\sx,0.58) -- (0.75*\sx,0.92);
+\end{tikzpicture}
+\end{document}

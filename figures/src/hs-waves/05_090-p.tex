@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Grating along x=0, S1 at (0, 0.75), S2 at (0, -0.75) -> d = 1.50
+  \draw[line width=1.4pt] (0,0.85) -- (0,1.45);
+  \draw[line width=1.4pt] (0,-0.65) -- (0,0.65);
+  \draw[line width=1.4pt] (0,-1.45) -- (0,-0.85);
+  \node[above left, font=\scriptsize] at (-0.04,0.82) {$\mathrm{S}_1$};
+  \node[below right, font=\scriptsize] at (0.04,-0.82) {$\mathrm{S}_2$};
+
+  % Normals at S1 and S2
+  \draw[dashed, line width=0.45pt] (-1.8,0.75) -- (2.1,0.75);
+  \draw[dashed, line width=0.45pt] (-1.8,-0.75) -- (2.1,-0.75);
+
+  % Incident rays coming from below-left at angle i = 26 deg: dir = (cos26, sin26) = (0.899, 0.438)
+  % Ray 1 -> S1(0, 0.75): start (-1.6, 0.75 - 1.6*0.4877) = (-1.6, -0.03)
+  % Ray 2 -> S2(0, -0.75): start (-1.6, -0.75 - 1.6*0.4877) = (-1.6, -1.53)
+  \draw[->, line width=0.85pt] (-1.55,-0.006) -- (0,0.75);
+  \draw[->, line width=0.85pt] (-1.55,-1.506) -- (0,-0.75);
+
+  % Perpendicular wavefront from S2(0, -0.75) onto Ray 1:
+  \draw[dotted, line width=0.55pt] (0,-0.75) -- (-0.591,0.462);
+  \draw[line width=1.15pt] (-0.591,0.462) -- (0,0.75);
+
+  % Outgoing rays at theta = 40 deg: dir = (cos40, sin40) = (0.766, 0.643)
+  \draw[->, line width=0.85pt] (0,0.75) -- (1.75, {0.75 + 1.75*0.839});
+  \draw[->, line width=0.85pt] (0,-0.75) -- (1.75, {-0.75 + 1.75*0.839});
+
+  % Perpendicular wavefront from S1(0, 0.75) onto Ray 2 outgoing:
+  \draw[dotted, line width=0.55pt] (0,0.75) -- (0.738,-0.130);
+  \draw[line width=1.15pt] (0,-0.75) -- (0.738,-0.130);
+
+  % Angle arcs i and theta
+  \draw[line width=0.45pt] (-0.65,0.75) arc[start angle=180, end angle=206, radius=0.65];
+  \node[font=\scriptsize] at (-0.85,0.56) {$i$};
+  \draw[line width=0.45pt] (0.58,0.75) arc[start angle=0, end angle=40, radius=0.58];
+  \node[font=\scriptsize] at (0.78,1.00) {$\theta$};
+  \node[left, font=\scriptsize] at (-0.02,0) {$d$};
+\end{tikzpicture}
+\end{document}

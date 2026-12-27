@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Double slit at x=0 (S1 at +0.65, S2 at -0.65), thin glass plate at x in [0.15, 0.45] behind S1
+  \draw[dashed, line width=0.45pt] (-1.2,0) -- (4.0,0);
+  \draw[line width=1.4pt] (0,0.73) -- (0,1.25);
+  \draw[line width=1.4pt] (0,-0.57) -- (0,0.57);
+  \draw[line width=1.4pt] (0,-1.25) -- (0,-0.73);
+  \node[above left, font=\scriptsize] at (-0.04,0.72) {$\mathrm{S}_1$};
+  \node[below left, font=\scriptsize] at (-0.04,-0.72) {$\mathrm{S}_2$};
+
+  % Glass plate behind S1
+  \fill[gray!28] (0.20,0.32) rectangle (0.50,1.02);
+  \draw[line width=0.8pt] (0.20,0.32) rectangle (0.50,1.02);
+  \node[font=\scriptsize] at (0.35,0.48) {$n$};
+  \draw[dotted, line width=0.45pt] (0.20,1.02) -- (0.20,1.32);
+  \draw[dotted, line width=0.45pt] (0.50,1.02) -- (0.50,1.32);
+  \draw[line width=0.45pt] (0.20,1.25) -- (0.50,1.25);
+  \draw[->, line width=0.45pt] (-0.06,1.25) -- (0.20,1.25);
+  \draw[->, line width=0.45pt] (0.76,1.25) -- (0.50,1.25);
+  \node[above, font=\scriptsize] at (0.35,1.28) {$t$};
+
+  % Screen
+  \fill[gray!25] (3.6,-1.40) rectangle (3.76,1.40);
+  \draw[line width=0.9pt] (3.6,-1.40) rectangle (3.76,1.40);
+  \node[below right, font=\scriptsize] at (3.76,-0.02) {$\mathrm{O}$};
+
+  % Point P(x)
+  \fill (3.6,0.95) circle (1.8pt) node[right, font=\scriptsize] {$\mathrm{P}(x)$};
+  \draw[->, line width=0.85pt] (-1.05,0.65) -- (0,0.65) -- (3.6,0.95);
+  \draw[->, line width=0.85pt] (-1.05,-0.65) -- (0,-0.65) -- (3.6,0.95);
+
+  \draw[<->, line width=0.45pt] (-0.38,-0.65) -- (-0.38,0.65);
+  \node[left, font=\scriptsize] at (-0.40,0.26) {$d$};
+  \draw[<->, line width=0.45pt] (3.32,0) -- (3.32,0.95) node[midway, left, font=\scriptsize] {$x$};
+  \draw[<->, line width=0.45pt] (0,-1.52) -- (3.6,-1.52) node[midway, below, font=\scriptsize] {$L$};
+\end{tikzpicture}
+\end{document}

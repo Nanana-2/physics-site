@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Grating along x=0 with 3 openings at y = 0.70, 0, -0.70
+  \draw[line width=1.4pt] (0,0.78) -- (0,1.25);
+  \draw[line width=1.4pt] (0,0.08) -- (0,0.62);
+  \draw[line width=1.4pt] (0,-0.62) -- (0,-0.08);
+  \draw[line width=1.4pt] (0,-1.25) -- (0,-0.78);
+  \draw[<->, line width=0.45pt] (-0.30,0) -- (-0.30,0.70) node[midway, left, font=\scriptsize] {$d$};
+
+  % Normal incident parallel rays
+  \foreach \y in {-0.70, 0, 0.70} {
+    \draw[->, line width=0.8pt] (-1.45,\y) -- (-0.08,\y);
+  }
+
+  % Diffracted rays at theta = 28 deg
+  \foreach \y in {-0.70, 0, 0.70} {
+    \draw[->, line width=0.85pt] (0,\y) -- (2.15, {\y + 2.15*0.5317});
+  }
+  \draw[dashed, line width=0.45pt] (0,0) -- (1.85,0);
+  \draw[line width=0.45pt] (0.65,0) arc[start angle=0, end angle=28, radius=0.65];
+  \node[font=\scriptsize] at (0.85,0.22) {$\theta$};
+
+  % Path difference d sin theta between y=0 and y=-0.70
+  \draw[dotted, line width=0.55pt] (0,0) -- (0.329,-0.618);
+  \draw[line width=1.1pt] (0,-0.70) -- (0.329,-0.618);
+\end{tikzpicture}
+\end{document}
