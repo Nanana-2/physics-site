@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: K and L shell transition with K-shell screening
+  \begin{scope}[shift={(0, 0.9)}]
+    \fill[red!75!black] (0, 0) circle (0.13);
+    \node[below, font=\scriptsize, red!75!black] at (0, -0.14) {$+Ze$};
+    \draw[line width=0.8pt] (0, 0) circle (0.65);
+    \draw[line width=0.8pt] (0, 0) circle (1.25);
+
+    % Remaining K-shell electron
+    \fill[black!85] (-0.65, 0) circle (0.075);
+    \node[left, font=\scriptsize] at (-0.68, 0) {$e^-$};
+    % Empty hole on K-shell right
+    \draw[dashed, line width=0.75pt] (0.65, 0) circle (0.08);
+    % L-shell electron transitioning into K-shell hole
+    \fill[blue!70!black] (1.25, 0) circle (0.075);
+    \draw[->, line width=0.95pt, blue!70!black] (1.16, 0) -- (0.75, 0);
+    \draw[->, decorate, decoration={snake, amplitude=1.4pt, segment length=4.5pt}, line width=0.85pt, red!75!black] (0.95, 0.15) -- (1.75, 0.75) node[right, font=\scriptsize] {$K_\alpha$};
+
+    \node[above, font=\scriptsize] at (0, 0.66) {$\mathrm{K}$};
+    \node[above, font=\scriptsize] at (0, 1.26) {$\mathrm{L}$};
+  \end{scope}
+
+  % Right: Moseley plot sqrt(nu_Kalpha) vs Z
+  \begin{scope}[shift={(3.2, -0.2)}]
+    \draw[->, line width=0.65pt] (-0.2, 0) -- (3.3, 0) node[right, font=\small] {$Z$};
+    \draw[->, line width=0.65pt] (0, -0.2) -- (0, 2.2) node[above, font=\small] {$\sqrt{\nu_{K\alpha}}$};
+    \draw[line width=1.15pt, blue!70!black] (0.35, 0) -- (2.9, 1.95);
+    \fill (0.35, 0) circle (0.05);
+    \node[below, font=\small] at (0.35, -0.05) {$1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

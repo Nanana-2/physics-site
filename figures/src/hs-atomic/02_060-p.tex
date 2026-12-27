@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Center of mass G at (0, 0)
+  \fill (0, 0) circle (0.055);
+  \node[below left, font=\small] at (0, -0.02) {$\mathrm{G}$};
+
+  % Nucleus orbit (small radius r_N = 0.50) and Electron orbit (large radius r_e = 1.60)
+  \draw[dashed, line width=0.6pt, red!75!black] (0, 0) circle (0.50);
+  \draw[dashed, line width=0.6pt, blue!70!black] (0, 0) circle (1.60);
+
+  % Line joining nucleus (-r_N, 0) and electron (+r_e, 0) tilted by 25 deg
+  \coordinate (N) at ({-0.50*cos(25)}, {-0.50*sin(25)});
+  \coordinate (E) at ({1.60*cos(25)}, {1.60*sin(25)});
+  \draw[line width=0.7pt] (N) -- (E);
+
+  % Nucleus (+Ze, M)
+  \fill[red!75!black] (N) circle (0.12);
+  \node[below left, font=\small, red!75!black] at (N) {$+Ze,\ M$};
+
+  % Electron (-e, m)
+  \fill[blue!70!black] (E) circle (0.09);
+  \node[above right, font=\small, blue!70!black] at (E) {$-e,\ m$};
+
+  % Labels r_N, r_e, and angular speed omega_n
+  \node[above left, font=\scriptsize] at (-0.22, -0.05) {$r_{\mathrm{N}}$};
+  \node[below right, font=\scriptsize] at (0.75, 0.30) {$r_{\mathrm{e}}$};
+  \draw[->, line width=0.75pt] ({1.85*cos(15)}, {1.85*sin(15)}) arc (15:48:1.85) node[above right, font=\small] {$\omega_n$};
+\end{tikzpicture}
+\end{document}
