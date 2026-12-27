@@ -5,26 +5,26 @@
 \begin{tikzpicture}[>=Stealth, line width=0.9pt]
   % Axes
   \draw[->, line width=0.75pt] (-0.2, 0) -- (4.6, 0) node[right, font=\small] {$y$};
-  \draw[->, line width=0.75pt] (0, -0.2) -- (0, 2.7) node[above, font=\small] {$V(y)$};
+  \draw[->, line width=0.75pt] (0, -0.2) -- (0, 2.75) node[above, font=\small] {$V(y)$};
   \node[below left, font=\scriptsize] at (0, 0) {$0$};
 
-  % Key coordinates: y1 = d-b-x = 1.6, y2 = d-x = 2.6, d = 3.8, V_mid = 1.07, V_top = 2.2
   % Shaded metal region
-  \fill[black!10] (1.6, 0) rectangle (2.6, 2.4);
+  \fill[black!10] (1.6, 0) rectangle (2.6, 2.45);
 
   % V(y) curve
-  \draw[line width=1.1pt] (0, 0) -- (1.6, 1.25) -- (2.6, 1.25) -- (3.8, 2.20);
+  \draw[line width=1.1pt] (0, 0) -- (1.6, 1.25) -- (2.6, 1.25) -- (3.8, 2.25);
 
   % Dashed guides
-  \draw[dashed, line width=0.5pt] (1.6, 0) -- (1.6, 1.25);
+  \draw[dashed, line width=0.5pt] (1.6, 0) -- (1.6, 1.25) -- (0, 1.25);
   \draw[dashed, line width=0.5pt] (2.6, 0) -- (2.6, 1.25);
-  \draw[dashed, line width=0.5pt] (3.8, 0) -- (3.8, 2.20) -- (0, 2.20);
+  \draw[dashed, line width=0.5pt] (3.8, 0) -- (3.8, 2.25) -- (0, 2.25);
 
   % Labels
-  \node[below, font=\scriptsize] at (1.6, -0.05) {$d-b-x$};
-  \node[below, font=\scriptsize] at (2.7, -0.05) {$d-x$};
+  \node[below, font=\scriptsize] at (1.52, -0.05) {$d-b-x$};
+  \node[below, font=\scriptsize] at (2.72, -0.05) {$d-x$};
   \node[below, font=\scriptsize] at (3.8, -0.05) {$d$};
-  \node[left, font=\scriptsize] at (-0.05, 2.20) {$V$};
-  \node[font=\scriptsize] at (2.1, 1.45) {$E=0$};
+  \node[left, font=\scriptsize] at (-0.05, 1.25) {$\dfrac{d-b-x}{d-b}V$};
+  \node[left, font=\scriptsize] at (-0.05, 2.25) {$V$};
+  \node[font=\scriptsize] at (2.1, 1.46) {$E=0$};
 \end{tikzpicture}
 \end{document}
