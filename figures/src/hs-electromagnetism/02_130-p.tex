@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Ceiling
+  \fill[black!15] (0.8, 3.05) rectangle (3.6, 3.22);
+  \draw (0.8, 3.05) -- (3.6, 3.05);
+
+  % Spring
+  \draw[decorate, decoration={coil, aspect=0.45, segment length=3.2pt, amplitude=4.5pt}] (2.2, 3.05) -- (2.2, 1.85);
+  \node[right, font=\small] at (2.42, 2.48) {$k$};
+
+  % Upper movable plate (equilibrium dashed at d0, moved down to d0-x)
+  \draw[dashed, line width=0.55pt] (1.0, 2.00) rectangle (3.4, 2.15);
+  \fill[black!15] (1.0, 1.70) rectangle (3.4, 1.85);
+  \draw (1.0, 1.70) rectangle (3.4, 1.85);
+
+  % Fixed lower plate
+  \fill[black!15] (1.0, 0.40) rectangle (3.4, 0.55);
+  \draw (1.0, 0.40) rectangle (3.4, 0.55);
+
+  % Battery V
+  \draw (1.0, 1.78) -- (0.0, 1.78) -- (0.0, 1.25);
+  \draw (0.0, 0.95) -- (0.0, 0.48) -- (1.0, 0.48);
+  \draw (-0.36, 1.25) -- (0.36, 1.25);
+  \draw[line width=1.4pt] (-0.18, 0.95) -- (0.18, 0.95);
+  \node[left, font=\small] at (-0.38, 1.1) {$V$};
+
+  % Dimensions d0, x, d0-x
+  \draw[<->, line width=0.55pt] (3.75, 1.70) -- (3.75, 2.00) node[midway, right, font=\scriptsize] {$x$};
+  \draw[<->, line width=0.55pt] (4.35, 0.55) -- (4.35, 2.00) node[midway, right, font=\scriptsize] {$d_0$};
+  \draw[<->, line width=0.55pt] (3.75, 0.55) -- (3.75, 1.70) node[midway, right, font=\scriptsize] {$d_0 - x$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Three plates A, B, C at x = 1.0, 2.0, 4.0
+  \draw[line width=1.4pt] (1.0, 0.8) -- (1.0, 2.3);
+  \draw[line width=1.4pt] (2.0, 0.8) -- (2.0, 2.3);
+  \draw[line width=1.4pt] (4.0, 0.8) -- (4.0, 2.3);
+
+  \node[above, font=\small] at (1.0, 2.32) {$\mathrm{A}$};
+  \node[above, font=\small] at (2.0, 2.32) {$\mathrm{B}\,(+Q)$};
+  \node[above, font=\small] at (4.0, 2.32) {$\mathrm{C}$};
+
+  % Gaps d, 2d
+  \draw[<->, line width=0.55pt] (1.0, 1.45) -- (2.0, 1.45) node[midway, above, font=\scriptsize] {$d$};
+  \draw[<->, line width=0.55pt] (2.0, 1.45) -- (4.0, 1.45) node[midway, above, font=\scriptsize] {$2d$};
+
+  % Left ground via S1
+  \draw (1.0, 1.55) -- (0.4, 1.55) -- (0.4, 1.15);
+  \fill (0.4, 1.15) circle (1.4pt);
+  \draw (0.4, 1.15) -- (0.62, 0.72);
+  \fill (0.4, 0.68) circle (1.4pt);
+  \node[left, font=\scriptsize] at (0.35, 0.92) {$\mathrm{S}_1$};
+  \draw (0.4, 0.68) -- (0.4, 0.35);
+  \draw (0.15, 0.35) -- (0.65, 0.35);
+  \draw (0.23, 0.25) -- (0.57, 0.25);
+  \draw (0.31, 0.15) -- (0.49, 0.15);
+
+  % Right ground via S2
+  \draw (4.0, 1.55) -- (4.6, 1.55) -- (4.6, 1.15);
+  \fill (4.6, 1.15) circle (1.4pt);
+  \draw (4.6, 1.15) -- (4.82, 0.72);
+  \fill (4.6, 0.68) circle (1.4pt);
+  \node[right, font=\scriptsize] at (4.80, 0.92) {$\mathrm{S}_2$};
+  \draw (4.6, 0.68) -- (4.6, 0.35);
+  \draw (4.35, 0.35) -- (4.85, 0.35);
+  \draw (4.43, 0.25) -- (4.77, 0.25);
+  \draw (4.51, 0.15) -- (4.69, 0.15);
+\end{tikzpicture}
+\end{document}

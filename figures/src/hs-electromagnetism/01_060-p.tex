@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Spherical shell R inside Gaussian sphere r
+  \begin{scope}
+    \fill[black!12] (0,0) circle (0.68);
+    \draw[line width=1.0pt] (0,0) circle (0.68);
+    \draw[dashed, line width=0.7pt] (0,0) circle (1.28);
+
+    \draw[->, line width=0.45pt] (0,0) -- (225:0.68) node[midway, below right, font=\scriptsize, xshift=-2pt, yshift=3pt] {$R$};
+    \draw[->, line width=0.45pt] (0,0) -- (325:1.28) node[midway, above right, font=\scriptsize] {$r$};
+
+    \foreach \ang in {30, 90, 150, 270} {
+      \draw[->, line width=0.65pt] (\ang:0.82) -- (\ang:1.58);
+    }
+    \node[font=\scriptsize] at (0,0.28) {$+Q$};
+    \node[below, font=\scriptsize] at (0,-1.45) {(a)};
+  \end{scope}
+
+  % Right: Infinite charged sheet +sigma pierced by Gaussian cylinder
+  \begin{scope}[xshift=3.8cm]
+    % Tilted parallelogram plane
+    \fill[black!12] (-0.55,-1.05) -- (0.35,-0.55) -- (0.35,1.05) -- (-0.55,0.55) -- cycle;
+    \draw[line width=0.8pt] (-0.55,-1.05) -- (0.35,-0.55) -- (0.35,1.05) -- (-0.55,0.55) -- cycle;
+    \node[above, font=\scriptsize] at (-0.10,0.86) {$+\sigma$};
+
+    % Gaussian cylinder piercing sheet horizontally
+    \draw[dashed, line width=0.6pt] (-1.20,-0.25) -- (1.00,-0.25);
+    \draw[dashed, line width=0.6pt] (-1.20,0.25) -- (1.00,0.25);
+    \draw[dashed, line width=0.6pt] (-0.10,0) ellipse (0.14 and 0.25);
+    \draw[line width=0.7pt] (-1.20,0) ellipse (0.14 and 0.25);
+    \draw[line width=0.7pt] (1.00,0) ellipse (0.14 and 0.25);
+
+    % Field arrows out both sides
+    \draw[->, line width=0.85pt] (1.00,0) -- (1.58,0) node[right, font=\scriptsize] {$\boldsymbol{E}$};
+    \draw[->, line width=0.85pt] (-1.20,0) -- (-1.78,0) node[left, font=\scriptsize] {$\boldsymbol{E}$};
+    \node[above, font=\scriptsize] at (1.00,0.27) {$S$};
+    \node[below, font=\scriptsize] at (-0.10,-1.45) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

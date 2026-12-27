@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Battery on left
+  \draw (0, 0.2) -- (0, 1.05);
+  \draw (0, 1.35) -- (0, 2.2);
+  \draw[line width=1.4pt] (-0.20, 1.05) -- (0.20, 1.05);
+  \draw (-0.40, 1.35) -- (0.40, 1.35);
+  \node[left, font=\small] at (-0.42, 1.2) {$V$};
+
+  % Wires
+  \draw (0, 2.2) -- (2.1, 2.2) -- (2.1, 1.55);
+  \draw (0, 0.2) -- (2.8, 0.2) -- (2.8, 0.65);
+
+  % Initial upper plate (solid) and pulled position (dashed)
+  \fill[black!15] (1.6, 1.40) rectangle (4.0, 1.55);
+  \draw (1.6, 1.40) rectangle (4.0, 1.55);
+  \draw[dashed, line width=0.7pt] (1.6, 2.00) rectangle (4.0, 2.15);
+
+  % Fixed lower plate
+  \fill[black!15] (1.6, 0.50) rectangle (4.0, 0.65);
+  \draw (1.6, 0.50) rectangle (4.0, 0.65);
+
+  % External force arrow pulling up
+  \draw[->, line width=1.2pt] (3.1, 1.55) -- (3.1, 2.50) node[right, font=\small] {$F_{\mathrm{ext}}$};
+
+  % Distance d -> 2d
+  \draw[<->, line width=0.55pt] (4.35, 0.65) -- (4.35, 1.40) node[midway, right, font=\scriptsize] {$d$};
+  \draw[<->, line width=0.55pt] (4.95, 0.65) -- (4.95, 2.00) node[midway, right, font=\scriptsize] {$2d$};
+\end{tikzpicture}
+\end{document}

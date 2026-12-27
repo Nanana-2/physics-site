@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Upper graph: E(r)
+  \begin{scope}[yshift=2.60cm]
+    \draw[->, line width=0.4pt] (-0.2,0) -- (4.3,0) node[right, font=\scriptsize] {$r$};
+    \draw[->, line width=0.4pt] (0,-0.2) -- (0,1.75) node[above, font=\scriptsize] {$E(r)$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Dashed boundary r = a
+    \draw[dashed, line width=0.4pt] (1.45,0) -- (1.45,1.40);
+    \node[below, font=\scriptsize] at (1.45,-0.02) {$a$};
+    \draw[dashed, line width=0.4pt] (0,1.35) -- (1.45,1.35);
+    \node[left, font=\scriptsize] at (0,1.35) {$\dfrac{kQ}{a^2}$};
+
+    % E(r) curve
+    \draw[line width=1.1pt] (0,0) -- (1.45,0);
+    \draw[line width=1.1pt, domain=1.45:4.05, samples=50]
+      plot (\x, {1.35 * (1.45/\x)^2});
+    \draw[fill=black] (1.45,1.35) circle (1.3pt);
+    \draw[line width=0.7pt] (1.45,0) circle (1.5pt);
+  \end{scope}
+
+  % Lower graph: V(r)
+  \begin{scope}
+    \draw[->, line width=0.4pt] (-0.2,0) -- (4.3,0) node[right, font=\scriptsize] {$r$};
+    \draw[->, line width=0.4pt] (0,-0.2) -- (0,1.75) node[above, font=\scriptsize] {$V(r)$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dashed, line width=0.4pt] (1.45,0) -- (1.45,1.35);
+    \node[below, font=\scriptsize] at (1.45,-0.02) {$a$};
+    \node[left, font=\scriptsize] at (0,1.35) {$\dfrac{kQ}{a}$};
+
+    % V(r) curve
+    \draw[line width=1.1pt] (0,1.35) -- (1.45,1.35);
+    \draw[line width=1.1pt, domain=1.45:4.05, samples=50]
+      plot (\x, {1.35 * (1.45/\x)});
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Capacitor plates of length L
+  \fill[black!15] (0.5, 1.35) rectangle (4.1, 1.53);
+  \draw (0.5, 1.35) rectangle (4.1, 1.53);
+  \fill[black!15] (0.5, 0.20) rectangle (4.1, 0.38);
+  \draw (0.5, 0.20) rectangle (4.1, 0.38);
+
+  % Dielectric slab inserted by length x from right
+  \fill[black!22] (2.4, 0.38) rectangle (5.6, 1.35);
+  \draw (2.4, 0.38) rectangle (5.6, 1.35);
+  \node[font=\small] at (4.9, 0.86) {$\varepsilon_{\mathrm{r}}$};
+
+  % Dimensions L, x, d
+  \draw[<->, line width=0.55pt] (0.5, 1.75) -- (4.1, 1.75) node[midway, above, font=\small] {$L$};
+  \draw[<->, line width=0.55pt] (2.4, -0.05) -- (4.1, -0.05) node[midway, below, font=\small] {$x$};
+  \draw[dashed, line width=0.45pt] (2.4, 0.38) -- (2.4, -0.15);
+  \draw[dashed, line width=0.45pt] (4.1, 0.20) -- (4.1, -0.15);
+  \draw[<->, line width=0.55pt] (0.20, 0.38) -- (0.20, 1.35) node[midway, left, font=\small] {$d$};
+\end{tikzpicture}
+\end{document}

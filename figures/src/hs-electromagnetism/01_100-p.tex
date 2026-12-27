@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-2.1,0) -- (3.0,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.8) -- (0,2.25) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % -q at (-a, 0) and +q at (a, 0)
+  \fill[black!15] (-0.95,0) circle (0.24);
+  \draw (-0.95,0) circle (0.24);
+  \node[font=\scriptsize] at (-0.95,0) {$-q$};
+  \node[below, font=\scriptsize] at (-0.95,-0.28) {$-a$};
+
+  \fill[black!15] (0.95,0) circle (0.24);
+  \draw (0.95,0) circle (0.24);
+  \node[font=\scriptsize] at (0.95,0) {$+q$};
+  \node[below, font=\scriptsize] at (0.95,-0.28) {$a$};
+
+  % Sample far point (x, 0) and (0, y)
+  \fill (2.35,0) circle (1.5pt);
+  \node[below, font=\scriptsize] at (2.35,-0.06) {$(x,0)$};
+  \fill (0,1.75) circle (1.5pt);
+  \node[right, font=\scriptsize] at (0.06,1.75) {$(0,y)$};
+\end{tikzpicture}
+\end{document}

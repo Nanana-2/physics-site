@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.55,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.35) -- (0,1.05) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Plates lightly shown
+  \draw[line width=0.7pt] (0,0.72) -- (2.1,0.72);
+  \draw[line width=0.7pt] (0,-0.72) -- (2.1,-0.72);
+  \draw[dashed, line width=0.4pt] (2.1,-1.25) -- (2.1,0.72);
+  \draw[line width=1.3pt] (4.1,-1.30) -- (4.1,0.85);
+
+  % Midpoint l/2 = 1.05, l = 2.1, l+L = 4.1
+  \draw[line width=0.4pt] (1.05,-0.05) -- (1.05,0.05);
+  \node[above, font=\scriptsize] at (1.05,0.05) {$\dfrac{l}{2}$};
+  \node[above right, font=\scriptsize] at (2.10,0.04) {$l$};
+  \node[above right, font=\scriptsize] at (4.10,0.04) {$l+L$};
+
+  % Parabolic segment 0 <= x <= 2.1: y = -0.08 x^2 -> at 2.1, y1=-0.3528, slope=-0.336
+  \draw[line width=1.15pt, domain=0:2.1, samples=40]
+    plot (\x, {-0.08 * \x * \x});
+  % Straight line l <= x <= l+L
+  \draw[line width=1.15pt] (2.1,-0.3528) -- (4.1,-1.0248);
+  % Tangent extension back to (l/2, 0) = (1.05, 0)
+  \draw[dashed, line width=0.65pt] (1.05,0) -- (2.1,-0.3528);
+
+  \fill (1.05,0) circle (1.5pt);
+  \fill (2.1,-0.3528) circle (1.5pt);
+  \node[below left, font=\scriptsize] at (2.06,-0.38) {$y_1$};
+  \fill (4.1,-1.0248) circle (1.5pt);
+  \node[right, font=\scriptsize] at (4.14,-1.02) {$Y$};
+
+  % Angle theta at (2.1, -0.3528)
+  \draw[dashed, line width=0.4pt] (2.1,-0.3528) -- (3.05,-0.3528);
+  \draw[line width=0.5pt] (2.82,-0.3528) arc (0:-18.5:0.72);
+  \node[right, font=\scriptsize] at (2.86,-0.49) {$\theta$};
+\end{tikzpicture}
+\end{document}

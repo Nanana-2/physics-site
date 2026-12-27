@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes (a = 0.72, 4a = 2.88)
+  \draw[->, line width=0.4pt] (-3.15,0) -- (3.25,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.05) -- (0,2.15) node[above, font=\scriptsize] {$V(x)$};
+  \node[below right, font=\scriptsize] at (0.02,-0.02) {$O$};
+
+  % Asymptotes at x = -a (-0.72) and x = +a (0.72)
+  \draw[dashed, line width=0.45pt] (-0.72,-1.95) -- (-0.72,1.95);
+  \draw[dashed, line width=0.45pt] (0.72,-1.95) -- (0.72,1.95);
+  \node[above right, font=\scriptsize] at (0.72,0.02) {$a$};
+  \node[below left, font=\scriptsize] at (-0.72,-0.02) {$-a$};
+  \draw[line width=0.4pt] (-2.88,-0.05) -- (-2.88,0.05);
+  \node[above, font=\scriptsize] at (-2.88,0.05) {$-4a$};
+  \draw[line width=0.4pt] (2.88,-0.05) -- (2.88,0.05);
+  \node[below, font=\scriptsize] at (2.88,-0.05) {$4a$};
+
+  % V(x) = 0.30*(1/|x-0.72| - 1/|x+0.72|) clipped neatly within [-1.85, 1.85]
+  \draw[line width=1.1pt, domain=-2.88:-0.87, samples=60]
+    plot (\x, {0.26*(1/(0.72-\x) - 1/(-\x-0.72))});
+  \draw[line width=1.1pt, domain=-0.57:0.57, samples=60]
+    plot (\x, {0.26*(1/(0.72-\x) - 1/(\x+0.72))});
+  \draw[line width=1.1pt, domain=0.87:2.88, samples=60]
+    plot (\x, {0.26*(1/(\x-0.72) - 1/(\x+0.72))});
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Upper plate (+Q)
+  \fill[black!15] (0, 1.35) rectangle (3.6, 1.55);
+  \draw (0, 1.35) rectangle (3.6, 1.55);
+  \node[right, font=\small] at (3.7, 1.45) {$+Q$};
+  \foreach \x in {0.45, 1.05, 1.65, 2.25, 2.85, 3.15} {
+    \node[font=\tiny] at (\x, 1.24) {$+$};
+  }
+
+  % Lower plate (-Q)
+  \fill[black!15] (0, 0.0) rectangle (3.6, 0.20);
+  \draw (0, 0.0) rectangle (3.6, 0.20);
+  \node[right, font=\small] at (3.7, 0.10) {$-Q$};
+  \foreach \x in {0.45, 1.05, 1.65, 2.25, 2.85, 3.15} {
+    \node[font=\tiny] at (\x, 0.31) {$-$};
+  }
+
+  % Uniform electric field lines
+  \foreach \x in {0.6, 1.2, 1.8, 2.4, 3.0} {
+    \draw[->, line width=0.65pt] (\x, 1.15) -- (\x, 0.40);
+  }
+  \node[fill=white, inner sep=1pt, font=\small] at (1.8, 0.78) {$E = \dfrac{V}{d}$};
+
+  % Distance d
+  \draw[<->, line width=0.6pt] (-0.45, 0.20) -- (-0.45, 1.35) node[midway, left, font=\small] {$d$};
+  \draw[dashed, line width=0.45pt] (-0.55, 1.35) -- (0, 1.35);
+  \draw[dashed, line width=0.45pt] (-0.55, 0.20) -- (0, 0.20);
+
+  % Area label
+  \node[above, font=\small] at (1.8, 1.60) {$S$};
+\end{tikzpicture}
+\end{document}

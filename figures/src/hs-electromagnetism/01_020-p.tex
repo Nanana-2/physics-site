@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-1.2,0) -- (5.1,0) node[right, font=\scriptsize] {$x$};
+
+  % Ticks and labels
+  \draw[line width=0.4pt] (1.2,-0.06) -- (1.2,0.06);
+  \node[below, font=\scriptsize] at (1.2,-0.12) {$\mathrm{M}\left(\dfrac{a}{2}\right)$};
+  \draw[line width=0.4pt] (4.2,-0.06) -- (4.2,0.06);
+  \node[below, font=\scriptsize] at (4.2,-0.12) {$x_0$};
+
+  % +4q at O(0,0)
+  \fill[black!15] (0,0) circle (0.28);
+  \draw (0,0) circle (0.28);
+  \node[font=\scriptsize] at (0,0) {$+4q$};
+  \node[below, font=\scriptsize] at (0,-0.32) {$\mathrm{O}(0)$};
+
+  % -q at A(2.4, 0)
+  \fill[black!15] (2.4,0) circle (0.24);
+  \draw (2.4,0) circle (0.24);
+  \node[font=\scriptsize] at (2.4,0) {$-q$};
+  \node[below, font=\scriptsize] at (2.4,-0.32) {$\mathrm{A}(a)$};
+\end{tikzpicture}
+\end{document}

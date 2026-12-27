@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Equipotential dashed circles
+  \draw[dashed, line width=0.55pt] (0,0) circle (0.70);
+  \draw[dashed, line width=0.55pt] (0,0) circle (1.25);
+  \draw[dashed, line width=0.55pt] (0,0) circle (1.85);
+
+  % Radial electric field lines (8 directions)
+  \foreach \ang in {0, 45, 90, 135, 180, 225, 270, 315} {
+    \draw[->, line width=0.75pt] (\ang:0.24) -- (\ang:2.20);
+  }
+
+  % Point charge +Q at center
+  \fill[black!15] (0,0) circle (0.22);
+  \draw[line width=0.9pt] (0,0) circle (0.22);
+  \node[font=\scriptsize] at (0,0) {$+Q$};
+
+  % Equipotential labels
+  \node[font=\scriptsize] at (66:0.86) {$V_1$};
+  \node[font=\scriptsize] at (66:1.42) {$V_2$};
+  \node[font=\scriptsize] at (66:2.03) {$V_3$};
+  \node[right, font=\scriptsize] at (1.55,-1.55) {$V_1 > V_2 > V_3$};
+
+  % Right-angle marker at (1.25, 0)
+  \draw[line width=0.45pt] (1.25,0.12) -- (1.37,0.12) -- (1.37,0);
+\end{tikzpicture}
+\end{document}

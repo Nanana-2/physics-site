@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Upper plate (+Q)
+  \fill[black!15] (0, 1.40) rectangle (3.4, 1.60);
+  \draw (0, 1.40) rectangle (3.4, 1.60);
+  \node[right, font=\small] at (3.5, 1.50) {$+Q$};
+
+  % Lower plate (-Q)
+  \fill[black!15] (0, 0.20) rectangle (3.4, 0.40);
+  \draw (0, 0.20) rectangle (3.4, 0.40);
+  \node[right, font=\small] at (3.5, 0.30) {$-Q$};
+
+  % Field lines from upper plate
+  \foreach \x in {0.6, 1.2, 2.2, 2.8} {
+    \draw[->, line width=0.6pt] (\x, 1.35) -- (\x, 0.45);
+  }
+
+  % Attraction force F on lower plate
+  \draw[->, line width=1.25pt] (1.7, 0.40) -- (1.7, 0.95) node[right, font=\small] {$F$};
+  \draw[<->, line width=0.55pt] (-0.35, 0.40) -- (-0.35, 1.40) node[midway, left, font=\small] {$d$};
+\end{tikzpicture}
+\end{document}

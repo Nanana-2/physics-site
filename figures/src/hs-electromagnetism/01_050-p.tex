@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[dashed, line width=0.45pt] (-0.8,0) -- (4.4,0);
+
+  % Charge +Q at O
+  \fill[black!15] (0,0) circle (0.26);
+  \draw (0,0) circle (0.26);
+  \node[font=\scriptsize] at (0,0) {$+Q$};
+  \node[below, font=\scriptsize] at (0,-0.30) {$\mathrm{O}$};
+
+  % Incoming particle P(+q, m) at x=3.4
+  \fill[black!15] (3.4,0) circle (0.23);
+  \draw (3.4,0) circle (0.23);
+  \node[font=\scriptsize] at (3.4,0) {$+q$};
+  \node[below, font=\scriptsize] at (3.4,-0.28) {$\mathrm{P}\,(m)$};
+  \draw[->, line width=0.95pt] (3.12,0.34) -- (2.20,0.34) node[midway, above, font=\scriptsize] {$v_0$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Equilateral triangle ABC: B(-1.4,0), C(1.4,0), A(0, 2.425)
+  \coordinate (B) at (-1.4,0);
+  \coordinate (C) at (1.4,0);
+  \coordinate (A) at (0,2.425);
+  \coordinate (M) at (0,0);
+
+  \draw[line width=0.7pt] (B) -- (C) -- (A) -- cycle;
+  \draw[dashed, line width=0.45pt] (M) -- (A);
+
+  % Force arrows from A along BA and CA extensions
+  \draw[->, line width=0.8pt] (A) -- (0.55,3.38) node[right, font=\scriptsize] {$\boldsymbol{F}_{\mathrm{B}}$};
+  \draw[->, line width=0.8pt] (A) -- (-0.55,3.38) node[left, font=\scriptsize] {$\boldsymbol{F}_{\mathrm{C}}$};
+  \draw[->, line width=1.15pt] (A) -- (0,4.15) node[right, font=\scriptsize] {$\boldsymbol{F}$};
+  \draw[dashed, line width=0.45pt] (0.55,3.38) -- (0,4.15) -- (-0.55,3.38);
+
+  % Charges
+  \foreach \pt/\lbl/\pos in {A/+q/left, B/+q/below, C/+q/below} {
+    \fill[black!15] (\pt) circle (0.22);
+    \draw (\pt) circle (0.22);
+    \node[font=\scriptsize] at (\pt) {\lbl};
+  }
+  \node[left, font=\scriptsize] at (-0.25,2.42) {$\mathrm{A}$};
+  \node[left, font=\scriptsize] at (-1.65,0) {$\mathrm{B}$};
+  \node[right, font=\scriptsize] at (1.65,0) {$\mathrm{C}$};
+  \node[below, font=\scriptsize] at (0,-0.06) {$\mathrm{M}$};
+
+  % Side lengths
+  \node[left, font=\scriptsize] at (-0.75,1.28) {$a$};
+  \node[right, font=\scriptsize] at (0.75,1.28) {$a$};
+  \node[below, font=\scriptsize] at (0.72,-0.06) {$a$};
+\end{tikzpicture}
+\end{document}

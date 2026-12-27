@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Conducting sphere A (radius r1=0.68)
+  \fill[black!15] (-1.8,0) circle (0.68);
+  \draw[line width=0.95pt] (-1.8,0) circle (0.68);
+  \draw[->, line width=0.45pt] (-1.8,0) -- (-1.8-0.48,0.48) node[midway, above right, font=\scriptsize, xshift=-2pt, yshift=-3pt] {$r_1$};
+  \node[below, font=\scriptsize] at (-1.8,-0.74) {$\mathrm{A}\,(+Q)$};
+
+  % Conducting sphere B (radius r2=0.42)
+  \fill[black!15] (1.8,0) circle (0.42);
+  \draw[line width=0.95pt] (1.8,0) circle (0.42);
+  \draw[->, line width=0.45pt] (1.8,0) -- (1.8+0.30,0.30) node[above right, font=\scriptsize, xshift=-2pt, yshift=-2pt] {$r_2$};
+  \node[below, font=\scriptsize] at (1.8,-0.48) {$\mathrm{B}\,(0)$};
+
+  % Thin connecting wire with open switch S
+  \draw[line width=0.7pt] (-1.8,0.68) -- (-1.8,1.15) -- (-0.28,1.15);
+  \draw[line width=0.7pt] (0.28,1.15) -- (1.8,1.15) -- (1.8,0.42);
+  \fill (-0.28,1.15) circle (1.4pt);
+  \fill (0.28,1.15) circle (1.4pt);
+  \draw[line width=0.9pt] (-0.28,1.15) -- (0.22,1.42);
+  \node[below, font=\scriptsize] at (0,1.08) {$\mathrm{S}$};
+\end{tikzpicture}
+\end{document}

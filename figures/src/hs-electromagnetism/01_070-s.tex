@@ -1,0 +1,72 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Upper graph: E(r) with a=0.80, b=1.45, c=2.05
+  \begin{scope}[yshift=2.55cm]
+    \draw[->, line width=0.4pt] (-0.2,0) -- (4.35,0) node[right, font=\scriptsize] {$r$};
+    \draw[->, line width=0.4pt] (0,-0.2) -- (0,1.90) node[above, font=\scriptsize] {$E(r)$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Dashed verticals at a, b, c, 2c
+    \draw[dashed, line width=0.4pt] (0.80,0) -- (0.80,1.65);
+    \draw[dashed, line width=0.4pt] (1.45,0) -- (1.45,0.52);
+    \draw[dashed, line width=0.4pt] (2.05,0) -- (2.05,0.28);
+    \draw[dashed, line width=0.4pt] (4.10,0) -- (4.10,0.12);
+
+    \node[below, font=\scriptsize] at (0.80,-0.02) {$a$};
+    \node[below, font=\scriptsize] at (1.45,-0.02) {$b$};
+    \node[below, font=\scriptsize] at (2.05,-0.02) {$c$};
+    \node[below, font=\scriptsize] at (4.10,-0.02) {$2c$};
+
+    \draw[dashed, line width=0.4pt] (0,1.60) -- (0.80,1.60);
+    \node[left, font=\scriptsize] at (0,1.60) {$\dfrac{kQ}{a^2}$};
+
+    % E(r) curve segments
+    \draw[line width=1.1pt] (0,0) -- (0.80,0);
+    \draw[line width=1.1pt, domain=0.80:1.45, samples=30]
+      plot (\x, {1.60 * (0.80/\x)^2});
+    \draw[line width=1.1pt] (1.45,0) -- (2.05,0);
+    \draw[line width=1.1pt, domain=2.05:4.10, samples=40]
+      plot (\x, {1.60 * (0.80/\x)^2});
+
+    % Open/closed dots at boundaries
+    \draw[fill=black] (0.80,0) circle (1.3pt);
+    \draw[line width=0.7pt] (0.80,1.60) circle (1.4pt);
+    \draw[line width=0.7pt] (1.45,0.487) circle (1.4pt);
+    \draw[fill=black] (1.45,0) circle (1.3pt);
+    \draw[fill=black] (2.05,0) circle (1.3pt);
+    \draw[line width=0.7pt] (2.05,0.244) circle (1.4pt);
+  \end{scope}
+
+  % Lower graph: V(r)
+  \begin{scope}
+    \draw[->, line width=0.4pt] (-0.2,0) -- (4.35,0) node[right, font=\scriptsize] {$r$};
+    \draw[->, line width=0.4pt] (0,-0.2) -- (0,1.55) node[above, font=\scriptsize] {$V(r)$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dashed, line width=0.4pt] (0.80,0) -- (0.80,1.157);
+    \draw[dashed, line width=0.4pt] (1.45,0) -- (1.45,0.539);
+    \draw[dashed, line width=0.4pt] (2.05,0) -- (2.05,0.539);
+    \draw[dashed, line width=0.4pt] (4.10,0) -- (4.10,0.269);
+
+    \node[below, font=\scriptsize] at (0.80,-0.02) {$a$};
+    \node[below, font=\scriptsize] at (1.45,-0.02) {$b$};
+    \node[below, font=\scriptsize] at (2.05,-0.02) {$c$};
+    \node[below, font=\scriptsize] at (4.10,-0.02) {$2c$};
+
+    \node[left, font=\scriptsize] at (0,1.157) {$V_a$};
+    \draw[dashed, line width=0.4pt] (0,0.539) -- (1.45,0.539);
+    \node[left, font=\scriptsize] at (0,0.539) {$\dfrac{kQ}{c}$};
+
+    % V(r) continuous curve: kQ_scale = 1.104 (1.104/2.05 = 0.5385)
+    \draw[line width=1.1pt] (0,1.157) -- (0.80,1.157);
+    \draw[line width=1.1pt, domain=0.80:1.45, samples=30]
+      plot (\x, {1.104/\x - 0.2229});
+    \draw[line width=1.1pt] (1.45,0.5385) -- (2.05,0.5385);
+    \draw[line width=1.1pt, domain=2.05:4.10, samples=40]
+      plot (\x, {1.104/\x});
+  \end{scope}
+\end{tikzpicture}
+\end{document}

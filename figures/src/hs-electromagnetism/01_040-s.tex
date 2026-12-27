@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.5,0) -- (4.2,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.80) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Equipotential dashed lines at x=0, 1.5, 3.0
+  \draw[dashed, line width=0.7pt] (0,0) -- (0,2.25);
+  \draw[dashed, line width=0.7pt] (1.5,-0.1) -- (1.5,2.25);
+  \draw[dashed, line width=0.7pt] (3.0,-0.1) -- (3.0,2.25);
+
+  \node[below, font=\scriptsize] at (1.5,-0.12) {$d$};
+  \node[below, font=\scriptsize] at (3.0,-0.12) {$2d$};
+
+  \node[above, font=\scriptsize] at (0.45,2.24) {$V=0$};
+  \node[above, font=\scriptsize] at (1.5,2.24) {$V=-Ed$};
+  \node[above, font=\scriptsize] at (3.05,2.24) {$V=-2Ed$};
+
+  % Electric field lines (solid arrows)
+  \foreach \y in {0.45, 1.05, 1.65} {
+    \draw[->, line width=0.8pt] (-0.35,\y) -- (3.85,\y);
+  }
+  \node[right, font=\scriptsize] at (3.85,1.65) {$\boldsymbol{E}$};
+
+  % Perpendicular mark at (1.5, 1.05)
+  \draw[line width=0.45pt] (1.5,1.19) -- (1.64,1.19) -- (1.64,1.05);
+\end{tikzpicture}
+\end{document}
