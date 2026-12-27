@@ -2681,6 +2681,9 @@ html { scroll-behavior: smooth; }
 @media screen and (max-width: 76.234375em) {
   /* スマホ：(メニュー) [題名] (表示の切り替え) (虫眼鏡) を並べ，その下に分野のタブを丸い帯で置く */
   .md-header { width: calc(100% - 1.6rem); }
+  /* 幅 960〜1220px でも検索窓は置かず，虫眼鏡から「問題を探す」へ移る */
+  .md-header .site-search { display: none; }
+  .md-header__button.site-search__mobile { display: inline-flex; }
   .md-header__inner { gap: .35rem; padding: 0 .1rem; }
   .md-header .site-burger { flex: none; width: var(--pill-h); height: var(--pill-h); margin: 0 !important; }
   .md-header__title { flex: 1; min-width: 0; height: var(--pill-h); margin: 0 0 0 .3rem !important; padding: 0 1rem; }
