@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Moving conductor rod with resistor R and magnetic braking force
+  \begin{scope}[shift={(0,0)}]
+    \draw[line width=0.9pt] (0, 0) -- (2.8, 0);
+    \draw[line width=0.9pt] (0, 1.5) -- (2.8, 1.5);
+    \draw[line width=0.9pt] (0, 0) -- (0, 0.45) -- (-0.14, 0.54) -- (0.14, 0.66) -- (-0.14, 0.78) -- (0.14, 0.90) -- (-0.14, 1.02) -- (0, 1.10) -- (0, 1.5);
+    \node[left, font=\small] at (-0.16, 0.75) {$R$};
+
+    \draw[line width=2.2pt, black!75] (1.9, -0.15) -- (1.9, 1.65);
+    \draw[->, line width=0.95pt] (1.9, 0.8) -- (2.65, 0.8) node[right, font=\small] {$\boldsymbol{v}$};
+    \draw[->, line width=0.95pt, red!75!black] (1.82, 0.45) -- (1.05, 0.45) node[above, font=\scriptsize] {$\boldsymbol{F}_{\mathrm{mag}}$};
+    \draw[->, line width=0.85pt] (0.55, 1.68) -- (1.25, 1.68) node[midway, above, font=\scriptsize] {$I$};
+  \end{scope}
+
+  % Right: Self inductance L and Mutual inductance M
+  \begin{scope}[shift={(4.8, 0.95)}]
+    % Coil L
+    \draw[line width=0.9pt] (-0.9, 0) -- (-0.5, 0);
+    \foreach \x in {-0.5, -0.25, 0.0, 0.25} {
+      \draw[line width=0.9pt] (\x, 0) arc (180:0:0.125 and 0.22);
+    }
+    \draw[line width=0.9pt] (0.5, 0) -- (0.9, 0);
+    \node[above, font=\small] at (0, 0.26) {$L$};
+    \draw[->, line width=0.75pt] (-0.85, -0.22) -- (-0.35, -0.22) node[midway, below, font=\scriptsize] {$I$};
+    \node[below, font=\scriptsize] at (0.35, -0.18) {$V_L = -L\frac{dI}{dt}$};
+
+    % Mutual inductance M
+    \begin{scope}[shift={(0, -1.05)}]
+      \foreach \x in {-0.65, -0.45, -0.25} {
+        \draw[line width=0.9pt] (\x, 0) arc (180:0:0.10 and 0.20);
+      }
+      \foreach \x in {0.05, 0.25, 0.45} {
+        \draw[line width=0.9pt] (\x, 0) arc (180:0:0.10 and 0.20);
+      }
+      \node[above, font=\small] at (0, 0.24) {$M$};
+      \node[left, font=\scriptsize] at (-0.7, 0) {$I_1$};
+      \node[right, font=\scriptsize] at (0.7, 0) {$V_2$};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

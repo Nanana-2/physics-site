@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Magnetic field out of page (\odot)
+  \foreach \x in {-2.1, -1.0, 1.0, 2.1} {
+    \foreach \y in {-1.8, 1.8} {
+      \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
+      \fill[blue!70!black] (\x, \y) circle (0.032);
+    }
+  }
+  \node[right, font=\small, blue!70!black] at (2.25, 1.8) {$\boldsymbol{B}$};
+
+  % Circular conductor rail radius L = 1.6
+  \draw[line width=1.1pt] (0, 0) circle (1.6);
+  \fill (0, 0) circle (0.055);
+  \node[below left, font=\small] at (0, 0) {$\mathrm{O}$};
+
+  % Rotating bar OA at 35 degrees
+  \draw[line width=2.2pt, black!75] (0, 0) -- (1.31, 0.92) node[above right, font=\small] {$\mathrm{A}$};
+  \node[above left, font=\small] at (0.65, 0.46) {$L$};
+
+  % CCW rotation arrow omega
+  \draw[->, line width=0.85pt, red!75!black] (1.35, 1.25) arc (43:78:1.85);
+  \node[above, font=\small, red!75!black] at (0.85, 1.80) {$\omega$};
+
+  % External branch with resistor R from O to point C on bottom of rail
+  \fill (0, -1.6) circle (0.055);
+  \node[below left, font=\small] at (0, -1.6) {$\mathrm{C}$};
+  \draw[line width=0.9pt] (0, 0) -- (-0.45, -0.45) -- (-0.45, -0.75)
+    -- (-0.58, -0.82) -- (-0.32, -0.92) -- (-0.58, -1.02) -- (-0.32, -1.12) -- (-0.45, -1.20)
+    -- (-0.45, -1.6) -- (0, -1.6);
+  \node[left, font=\small] at (-0.60, -0.98) {$R$};
+\end{tikzpicture}
+\end{document}

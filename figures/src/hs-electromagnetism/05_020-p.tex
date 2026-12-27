@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Uniform B out of page (\odot)
+  \foreach \x in {0.6, 1.6, 2.6, 3.6} {
+    \foreach \y in {0.35, 1.45} {
+      \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
+      \fill[blue!70!black] (\x, \y) circle (0.032);
+    }
+  }
+  \node[above right, font=\small, blue!70!black] at (3.65, 1.50) {$\boldsymbol{B}$};
+
+  % U-rail and resistor R on left
+  \draw[line width=1.0pt] (4.0, 0) -- (0, 0) -- (0, 0.55) -- (-0.15, 0.65) -- (0.15, 0.77) -- (-0.15, 0.89) -- (0.15, 1.01) -- (-0.15, 1.13) -- (0, 1.23) -- (0, 1.8) -- (4.0, 1.8);
+  \node[left, font=\small] at (-0.18, 0.90) {$R$};
+
+  % Distance l
+  \draw[<->, line width=0.55pt] (4.15, 0) -- (4.15, 1.8) node[midway, right, font=\small] {$l$};
+
+  % Moving bar PQ
+  \draw[line width=2.4pt, black!75] (2.4, -0.18) -- (2.4, 1.98);
+  \node[above, font=\small] at (2.4, 1.98) {$\mathrm{P}$};
+  \node[below, font=\small] at (2.4, -0.18) {$\mathrm{Q}$};
+
+  % Velocity v and external force F
+  \draw[->, line width=0.95pt] (2.5, 1.15) -- (3.35, 1.15) node[above, font=\small] {$\boldsymbol{v}$};
+  \draw[->, line width=0.95pt, red!75!black] (2.5, 0.60) -- (3.35, 0.60) node[below, font=\small] {$\boldsymbol{F}$};
+\end{tikzpicture}
+\end{document}

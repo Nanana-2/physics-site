@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Circular coil radius a, N turns, resistance R, B into page (\otimes)
+  \begin{scope}[shift={(0,0)}]
+    \foreach \x in {-1.2, 0.0, 1.2} {
+      \foreach \y in {-1.1, 0.0, 1.1} {
+        \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
+        \draw[line width=0.5pt, blue!70!black] (\x-0.07, \y-0.07) -- (\x+0.07, \y+0.07);
+        \draw[line width=0.5pt, blue!70!black] (\x-0.07, \y+0.07) -- (\x+0.07, \y-0.07);
+      }
+    }
+    \node[above right, font=\small, blue!70!black] at (1.25, 1.1) {$\boldsymbol{B}$};
+
+    \draw[line width=1.4pt] (0, 0) circle (0.95);
+    \draw[->, line width=0.6pt] (0, 0) -- (0.67, 0.67) node[midway, above left, font=\small] {$a$};
+    \node[below, font=\small] at (0, -1.35) {$N,\ R$};
+  \end{scope}
+
+  % Right: B(t) graph over 0 <= t <= 4 t0
+  \begin{scope}[shift={(3.2, -0.9)}]
+    \draw[->, line width=0.65pt] (-0.25, 0) -- (4.4, 0) node[right, font=\small] {$t$};
+    \draw[->, line width=0.65pt] (0, -0.25) -- (0, 2.3) node[above, font=\small] {$B(t)$};
+    \node[below left, font=\small] at (0, 0) {$0$};
+
+    \draw[line width=1.15pt, blue!70!black] (0, 0) -- (0.9, 1.7) -- (1.8, 1.7) -- (3.6, 0);
+
+    \draw[dashed, line width=0.5pt] (0.9, 0) -- (0.9, 1.7) -- (0, 1.7);
+    \draw[dashed, line width=0.5pt] (1.8, 0) -- (1.8, 1.7);
+
+    \node[left, font=\small] at (0, 1.7) {$B_0$};
+    \node[below, font=\small] at (0.9, -0.05) {$t_0$};
+    \node[below, font=\small] at (1.8, -0.05) {$2t_0$};
+    \node[below, font=\small] at (3.6, -0.05) {$4t_0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
