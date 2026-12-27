@@ -1,0 +1,47 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.markings}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % P-T cycle: A(T0, P0) -> B(2T0, 2P0) -> C(4T0, 2P0) -> D(2T0, P0) -> A
+  \def\sx{1.05}
+  \def\sy{1.10}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (4.65*\sx,0) node[right, font=\footnotesize] {$T$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.55*\sy) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Dashed rays to origin
+  \draw[dashed, line width=0.55pt] (0,0) -- (1*\sx,1*\sy);
+  \draw[dashed, line width=0.55pt] (0,0) -- (2*\sx,1*\sy);
+
+  % Cycle edges
+  \begin{scope}[decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    \draw[line width=1.15pt, postaction={decorate}] (1*\sx,1*\sy) -- (2*\sx,2*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (2*\sx,2*\sy) -- (4*\sx,2*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (4*\sx,2*\sy) -- (2*\sx,1*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (2*\sx,1*\sy) -- (1*\sx,1*\sy);
+  \end{scope}
+
+  % Guides & dots
+  \draw[dotted, line width=0.45pt] (0,1*\sy) -- (1*\sx,1*\sy) -- (1*\sx,0);
+  \draw[dotted, line width=0.45pt] (2*\sx,1*\sy) -- (2*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,2*\sy) -- (2*\sx,2*\sy);
+  \draw[dotted, line width=0.45pt] (4*\sx,2*\sy) -- (4*\sx,0);
+
+  \fill (1*\sx,1*\sy) circle (1.6pt);
+  \fill (2*\sx,2*\sy) circle (1.6pt);
+  \fill (4*\sx,2*\sy) circle (1.6pt);
+  \fill (2*\sx,1*\sy) circle (1.6pt);
+
+  \node[above left=-1pt, font=\footnotesize] at (1*\sx,1*\sy) {$\mathrm{A}$};
+  \node[above left=-1pt, font=\footnotesize] at (2*\sx,2*\sy) {$\mathrm{B}$};
+  \node[above right=-1pt, font=\footnotesize] at (4*\sx,2*\sy) {$\mathrm{C}$};
+  \node[below right=-1pt, font=\footnotesize] at (2*\sx,1*\sy) {$\mathrm{D}$};
+
+  \node[below, font=\scriptsize] at (1*\sx,-0.04) {$T_0$};
+  \node[below, font=\scriptsize] at (2*\sx,-0.04) {$2T_0$};
+  \node[below, font=\scriptsize] at (4*\sx,-0.04) {$4T_0$};
+  \node[left, font=\scriptsize] at (0,1*\sy) {$P_0$};
+  \node[left, font=\scriptsize] at (0,2*\sy) {$2P_0$};
+\end{tikzpicture}
+\end{document}

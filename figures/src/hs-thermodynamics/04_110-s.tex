@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.markings, patterns}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % P-V conversion of 04_110: rectangle A(V0, P0) -> B(V0, 2P0) -> C(2V0, 2P0) -> D(2V0, P0) -> A
+  \def\sx{1.75}
+  \def\sy{1.20}
+  \draw[->, line width=0.4pt] (-0.25,0) -- (2.6*\sx,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.55*\sy) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded area W
+  \fill[black!12] (1*\sx,1*\sy) rectangle (2*\sx,2*\sy);
+
+  % Cycle edges
+  \begin{scope}[decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}]
+    \draw[line width=1.15pt, postaction={decorate}] (1*\sx,1*\sy) -- (1*\sx,2*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (1*\sx,2*\sy) -- (2*\sx,2*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (2*\sx,2*\sy) -- (2*\sx,1*\sy);
+    \draw[line width=1.15pt, postaction={decorate}] (2*\sx,1*\sy) -- (1*\sx,1*\sy);
+  \end{scope}
+
+  % Guides & dots
+  \draw[dotted, line width=0.45pt] (0,1*\sy) -- (1*\sx,1*\sy) -- (1*\sx,0);
+  \draw[dotted, line width=0.45pt] (0,2*\sy) -- (1*\sx,2*\sy);
+  \draw[dotted, line width=0.45pt] (2*\sx,1*\sy) -- (2*\sx,0);
+
+  \fill (1*\sx,1*\sy) circle (1.6pt);
+  \fill (1*\sx,2*\sy) circle (1.6pt);
+  \fill (2*\sx,2*\sy) circle (1.6pt);
+  \fill (2*\sx,1*\sy) circle (1.6pt);
+
+  \node[below left=-1pt, font=\footnotesize] at (1*\sx,1*\sy) {$\mathrm{A}$};
+  \node[above left=-1pt, font=\footnotesize] at (1*\sx,2*\sy) {$\mathrm{B}$};
+  \node[above right=-1pt, font=\footnotesize] at (2*\sx,2*\sy) {$\mathrm{C}$};
+  \node[below right=-1pt, font=\footnotesize] at (2*\sx,1*\sy) {$\mathrm{D}$};
+  \node[font=\footnotesize] at (1.5*\sx,1.5*\sy) {$W$};
+
+  \node[below, font=\scriptsize] at (1*\sx,-0.04) {$V_0$};
+  \node[below, font=\scriptsize] at (2*\sx,-0.04) {$2V_0$};
+  \node[left, font=\scriptsize] at (0,1*\sy) {$P_0$};
+  \node[left, font=\scriptsize] at (0,2*\sy) {$2P_0$};
+\end{tikzpicture}
+\end{document}
