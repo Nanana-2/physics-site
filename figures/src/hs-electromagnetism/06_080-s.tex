@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes: omega t from 0 to 4 pi (scale x = 0.36 * angle)
+  \draw[->, line width=0.65pt] (-0.3, 0) -- (5.0, 0) node[right, font=\small] {$\omega t$};
+  \draw[->, line width=0.65pt] (0, -0.3) -- (0, 2.05) node[above, font=\small] {$V_R(t)$};
+  \node[below left, font=\small] at (0, 0) {$0$};
+
+  % Half-wave rectified waveform (amplitude 1.50)
+  \draw[line width=1.2pt, blue!70!black]
+    plot[domain=0:3.1416, samples=60] ({0.36*\x}, {1.50*sin(\x r)});
+  \draw[line width=1.2pt, blue!70!black] ({0.36*3.1416}, 0) -- ({0.36*6.2832}, 0);
+  \draw[line width=1.2pt, blue!70!black]
+    plot[domain=6.2832:9.4248, samples=60] ({0.36*\x}, {1.50*sin(\x r)});
+  \draw[line width=1.2pt, blue!70!black] ({0.36*9.4248}, 0) -- ({0.36*12.5664}, 0);
+
+  \draw[dashed, line width=0.5pt] (0, 1.50) -- ({0.36*7.854}, 1.50);
+  \node[left, font=\small] at (0, 1.50) {$V_0$};
+
+  \node[below, font=\small] at ({0.36*3.1416}, -0.05) {$\pi$};
+  \node[below, font=\small] at ({0.36*6.2832}, -0.05) {$2\pi$};
+  \node[below, font=\small] at ({0.36*9.4248}, -0.05) {$3\pi$};
+  \node[below, font=\small] at ({0.36*12.5664}, -0.05) {$4\pi$};
+\end{tikzpicture}
+\end{document}

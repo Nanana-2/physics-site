@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: RLC series voltage phasors
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, line width=0.6pt] (-0.3, 0) -- (2.8, 0) node[right, font=\scriptsize] {$I_0$};
+    \draw[->, line width=1.0pt] (0, 0) -- (1.6, 0) node[below, font=\small] {$V_{R0}$};
+    \draw[->, line width=1.0pt, blue!70!black] (0, 0) -- (0, 1.45) node[left, font=\small] {$V_{L0}$};
+    \draw[->, line width=1.0pt, red!75!black] (0, 0) -- (0, -0.60) node[left, font=\small] {$V_{C0}$};
+    \draw[dashed, line width=0.5pt] (1.6, 0) -- (1.6, 0.85) -- (0, 0.85);
+    \draw[->, line width=1.15pt] (0, 0) -- (1.6, 0.85) node[above right, font=\small] {$V_0$};
+    \draw[line width=0.55pt] (0.55, 0) arc (0:28:0.55);
+    \node[font=\scriptsize] at (0.72, 0.18) {$\phi$};
+  \end{scope}
+
+  % Right: LC oscillation loop
+  \begin{scope}[shift={(4.8, -0.65)}]
+    \draw (0, 0) -- (0, 0.60);
+    \draw[line width=1.2pt] (-0.28, 0.60) -- (0.28, 0.60);
+    \draw[line width=1.2pt] (-0.28, 0.84) -- (0.28, 0.84);
+    \draw (0, 0.84) -- (0, 1.50);
+    \node[left, font=\small] at (-0.30, 0.72) {$C$};
+    \node[above right, font=\scriptsize] at (0.05, 0.86) {$+Q$};
+
+    \draw (0, 1.50) -- (2.2, 1.50) -- (2.2, 1.15);
+    \foreach \y in {1.15, 0.90, 0.65, 0.40} {
+      \draw[line width=0.95pt] (2.2, \y) arc (90:-90:0.18 and 0.125);
+    }
+    \draw (2.2, 0.15) -- (2.2, 0) -- (0, 0);
+    \node[right, font=\small] at (2.42, 0.72) {$L$};
+    \draw[->, line width=0.85pt, blue!70!black] (0.65, 1.66) -- (1.45, 1.66) node[midway, above, font=\scriptsize] {$I$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
