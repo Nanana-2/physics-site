@@ -50,7 +50,7 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="外積による力のモーメントと回転の運動方程式" markdown>
-平面内の回転は回転軸の向きが紙面に垂直な1通りに定まるため，正負の符号付きスカラー $M = Fr\sin\theta$ だけで扱うことができます。これを一般の3次元空間へ広げ，位置ベクトル $\boldsymbol{r}$ と力ベクトル $\boldsymbol{F}$ の外積 $\boldsymbol{N} = \boldsymbol{r} \times \boldsymbol{F}$ を力のモーメントと定義すると，大きさと同時に回転軸の向きも1つのベクトルにまとまります。並進の運動方程式 $\dfrac{d\boldsymbol{p}}{dt} = \boldsymbol{F}$ に対して回転の運動方程式 $\dfrac{d\boldsymbol{L}}{dt} = \boldsymbol{N}$ が成り立ち，剛体のつり合いの条件は，運動量 $\boldsymbol{p}$ と角運動量 $\boldsymbol{L}$ がともに時間変化しない $\boldsymbol{F} = \boldsymbol{0}$，$\boldsymbol{N} = \boldsymbol{0}$ の場合に他なりません。
+平面内の回転は回転軸が紙面に垂直な1通りに定まるため，符号付きスカラー $M = Fr\sin\theta$ だけで扱うことができます。3次元空間へ広げると，位置ベクトル $\boldsymbol{r}$ と力 $\boldsymbol{F}$ の外積 $\boldsymbol{N} = \boldsymbol{r} \times \boldsymbol{F}$ で力のモーメントが定義され，大きさと回転軸の向きが1つにまとまります。並進の式 $\dfrac{d\boldsymbol{p}}{dt} = \boldsymbol{F}$ に対して回転では $\dfrac{d\boldsymbol{L}}{dt} = \boldsymbol{N}$ が成り立ち，剛体のつり合いは $\boldsymbol{F} = \boldsymbol{0}$ かつ $\boldsymbol{N} = \boldsymbol{0}$ の場合に他なりません。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -71,7 +71,7 @@ $$
 x_G = \frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}
 $$
 
-一様な板から一部をくり抜いた図形の重心を求めるときは，元の板全体の質量 $M$ の重心と，くり抜いた部分に負の質量 $-m$ を置いたときの重心とを合成して計算することができます。1本の糸で剛体を吊るして静止させたときは，張力の作用線と重力の作用線が一致するように重心の真上に支点がきます。
+一様な板から一部をくり抜いた図形の重心を求めるときは，元の板全体の質量 $M$ の重心と，くり抜いた部分に負の質量 $-m$ を置いたときの重心を合成して計算することができます。1本の糸で剛体を吊るして静止させると，重心の真上に支点がきます。
 
 床の上に置かれた直方体の上端を横に押していくと，傾く前から垂直抗力の作用点が少しずつ端へ寄っていきます。作用点が底面の端に達した瞬間が倒れる限界であり，それより先に最大静止摩擦力に達すれば倒れずに滑り出します。
 
@@ -89,13 +89,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="連続体の重心積分と慣性モーメントによる回転運動を見る" markdown>
-なめらかな曲線で囲まれた板や立体の重心を求めるときは，重積分を用いて質点の和を連続な積分 $\boldsymbol{r}_G = \dfrac{1}{M}\displaystyle\int \boldsymbol{r}\,dm$ に置き換えます。くり抜きの問題で負の質量を置ける理由も，集合の差に対する積分の線形性として次のように表せるからです。
+なめらかな曲線で囲まれた板や立体の重心を求めるときは，重積分を用いて質点の和を連続な積分 $\boldsymbol{r}_G = \dfrac{1}{M}\displaystyle\int \boldsymbol{r}\,dm$ に置き換えます。くり抜きの問題で負の質量を置ける理由も，集合の差に対する積分の線形性として次のように表されるからです。
 
 $$
 \int_{D \setminus D'} \boldsymbol{r}\,dm = \int_D \boldsymbol{r}\,dm - \int_{D'} \boldsymbol{r}\,dm
 $$
 
-さらに剛体が倒れたあとの回転運動では，並進の質量にあたる量として慣性モーメント $I = \displaystyle\int \rho^2\,dm$ を導入し，回転の方程式 $I\ddot{\theta} = N$ から角加速度を求めることができます。
+剛体が倒れたあとの回転では，慣性モーメント $I = \displaystyle\int \rho^2\,dm$ を導入して方程式 $I\ddot{\theta} = N$ から角加速度を求めることができます。
 </aside>
 
 <div class="textbook-problems" markdown>

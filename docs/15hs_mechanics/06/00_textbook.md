@@ -4,7 +4,7 @@ type: textbook
 
 # 慣性力と円運動の基本事項
 
-第2章までは，地面に対して静止した観測者（慣性系）から運動方程式を立ててきました。しかし加速しながら走る電車の中や回転する円盤の上では，観測者自身が加速しているため，物体に実在の力だけでは説明できない見かけの力が働くように見えます。
+第2章までは，地面に対して静止した慣性系の観測者から運動方程式を立ててきました。しかし加速しながら走る電車の中や回転する円盤の上では，観測者自身が加速しているため，物体に実在の力だけでは説明できない見かけの力が働くように見えます。
 
 この見かけの力である**慣性力**を使うと，加速する乗り物の中の運動を静止時の力のつり合いと同じ形で扱うことができます。この章ではまず慣性力と見かけの重力を整理し，続いて向きを変え続ける運動である**円運動**の方程式と遠心力，鉛直面内の円運動を学びます。
 
@@ -18,9 +18,9 @@ type: textbook
 
 ## 慣性力と等速円運動
 
-加速度 $\boldsymbol{a}_0$ で並進運動している乗り物の中の観測者から質量 $m$ の物体を見ると，実在の力 $\boldsymbol{F}$ に加えて，観測者の加速度と逆向きで大きさ $ma_0$ の見かけの力 $-m\boldsymbol{a}_0$ が働いているように見えます。これを**慣性力**といいます。この観測者から見た物体の加速度を $\boldsymbol{a}'$ とすると，運動方程式は $m\boldsymbol{a}' = \boldsymbol{F} - m\boldsymbol{a}_0$ となります。
+加速度 $\boldsymbol{a}_0$ で並進する乗り物の中の観測者が質量 $m$ の物体を見ると，実在の力 $\boldsymbol{F}$ に加えて見かけの力 $-m\boldsymbol{a}_0$ が働いているように見えます。この観測者の加速度と逆向きで大きさ $ma_0$ の見かけの力を**慣性力**といい，観測者から見た物体の加速度 $\boldsymbol{a}'$ に対して運動方程式は $m\boldsymbol{a}' = \boldsymbol{F} - m\boldsymbol{a}_0$ となります。
 
-加速する乗り物の中で物体が静止しているとき（$\boldsymbol{a}' = \boldsymbol{0}$）は，重力 $m\boldsymbol{g}$ と慣性力 $-m\boldsymbol{a}_0$ を合わせた見かけの重力 $m(\boldsymbol{g} - \boldsymbol{a}_0)$ が，張力や垂直抗力と釣り合っています。
+加速する乗り物の中で物体が $\boldsymbol{a}' = \boldsymbol{0}$ で静止しているときは，重力 $m\boldsymbol{g}$ と慣性力 $-m\boldsymbol{a}_0$ を合わせた見かけの重力 $m(\boldsymbol{g} - \boldsymbol{a}_0)$ が，張力や垂直抗力と釣り合っています。
 
 次に，半径 $r$ の円周上を一定の速さ $v$ で回る**等速円運動**を考えます。単位時間あたりの回転角を**角速度** $\omega$，1周する時間を**周期** $T$ といい，$v = r\omega$ および $T = \dfrac{2\pi}{\omega} = \dfrac{2\pi r}{v}$ が成り立ちます。
 
@@ -30,7 +30,7 @@ $$
 m\frac{v^2}{r} = F, \qquad mr\omega^2 = F
 $$
 
-物体と一緒に回る回転座標系から見ると物体は静止しているため，実在の向心力と釣り合うように円の中心から外向きに大きさ $mr\omega^2 = \dfrac{mv^2}{r}$ の慣性力が働いているように見えます。これを**遠心力**といいます。
+物体と回る回転座標系から見ると物体は静止しています。そこで実在の向心力と釣り合うように，円の中心から外向きに大きさ $mr\omega^2 = \dfrac{mv^2}{r}$ の慣性力である**遠心力**が働いているように見えます。
 
 <figure class="problem-figure" markdown>
 ![加速する電車内の慣性力と等速円運動の向心力・遠心力](../../assets/figures/hs-mechanics/06_000-t1-light.svg#only-light)
@@ -42,7 +42,7 @@ $$
 \boldsymbol{F}_{\mathrm{in}} = -m\boldsymbol{a}_0, \qquad m\frac{v^2}{r} = mr\omega^2 = F, \qquad v = r\omega, \qquad T = \frac{2\pi}{\omega}
 $$
 
-慣性系からは中心向きに運動方程式 $mr\omega^2 = F$ を立て，物体とともに動く非慣性系からは外向きの慣性力（遠心力）を含めた力のつり合いを立てます。
+慣性系からは中心向きに運動方程式 $mr\omega^2 = F$ を立て，物体とともに動く非慣性系からは外向きの遠心力を含めた力のつり合いを立てます。
 </div>
 
 <aside class="rigor-note" data-summary="回転座標系における運動方程式と遠心力・コリオリ力" markdown>
@@ -52,7 +52,7 @@ $$
 m\boldsymbol{a}' = \boldsymbol{F} - 2m(\boldsymbol{\omega} \times \boldsymbol{v}') - m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \boldsymbol{r})
 $$
 
-回転座標系から見て静止している場合（$\boldsymbol{v}' = \boldsymbol{0}$）には右辺第3項の遠心力 $-m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \boldsymbol{r})$ だけが現れます。一方，回転座標系の中で物体が動いているとき（$\boldsymbol{v}' \neq \boldsymbol{0}$）には，速度に直交して進路を曲げる**コリオリ力** $-2m(\boldsymbol{\omega} \times \boldsymbol{v}')$ も現れます。
+回転座標系から見て $\boldsymbol{v}' = \boldsymbol{0}$ で静止している場合には右辺第3項の遠心力 $-m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \boldsymbol{r})$ だけが現れます。一方，回転座標系の中で物体が $\boldsymbol{v}' \neq \boldsymbol{0}$ で動いているときには，速度に直交して進路を曲げる**コリオリ力** $-2m(\boldsymbol{\omega} \times \boldsymbol{v}')$ も現れます。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -73,11 +73,11 @@ $$
 このとき各瞬間で次の2つの条件を組み合わせて解きます。
 
 1. 任意の2点間で**力学的エネルギー保存則**を立てて，角度と速さ $v$ の関係を求める。
-2. 注目する点で**円運動の中心向きの運動方程式** $m\dfrac{v^2}{r} = F_c$ を立てて，向心力 $F_c$ に含まれる張力 $T$ や垂直抗力 $N$ を求める。
+2. 考える点で**円運動の中心向きの運動方程式** $m\dfrac{v^2}{r} = F_c$ を立てて，向心力 $F_c$ に含まれる張力 $T$ や垂直抗力 $N$ を求める。
 
 糸がたるまない条件は $T \ge 0$ であり，曲面から離れない条件は $N \ge 0$ です。$T = 0$ や $N = 0$ となった瞬間以降，物体は束縛を失って放物運動を行います。
 
-円周上の運動をより一般的に表すには，半径方向の単位ベクトル $\boldsymbol{e}_r = (\cos\theta, \sin\theta)$ と接線方向の単位ベクトル $\boldsymbol{e}_\theta = (-\sin\theta, \cos\theta)$ を用いると便利です。位置ベクトル $\boldsymbol{r} = r\boldsymbol{e}_r$ を時刻 $t$ で微分することで，速さと加速度の接線成分・向心成分が統一的に導かれます。
+円周上の運動を一般的に表すには，半径方向の単位ベクトル $\boldsymbol{e}_r = (\cos\theta, \sin\theta)$ と接線方向の $\boldsymbol{e}_\theta = (-\sin\theta, \cos\theta)$ を用います。位置ベクトル $\boldsymbol{r} = r\boldsymbol{e}_r$ を時刻 $t$ で微分することで，速さと加速度の接線成分・向心成分が統一的に導かれます。
 
 <figure class="problem-figure" markdown>
 ![鉛直面内の円運動と極座標の単位ベクトル](../../assets/figures/hs-mechanics/06_000-t2-light.svg#only-light)
@@ -89,11 +89,11 @@ $$
 \frac{1}{2}mv_1^2 + mgh_1 = \frac{1}{2}mv_2^2 + mgh_2, \qquad m\frac{v^2}{R} = F_c
 $$
 
-力学的エネルギー保存則で速さ $v$ を角度で表し，中心向きの運動方程式から張力 $T$ や垂直抗力 $N$ を求めて束縛が保たれる条件（$T \ge 0$，$N \ge 0$）を調べます。
+力学的エネルギー保存則で速さ $v$ を角度で表し，中心向きの運動方程式から張力 $T$ や垂直抗力 $N$ を求めて，束縛が保たれる条件 $T \ge 0$ および $N \ge 0$ を調べます。
 </div>
 
 <aside class="rigor-note" data-summary="極座標における速度と加速度の微分導出" markdown>
-半径 $r$ が一定の円運動では，$\boldsymbol{e}_r$ と $\boldsymbol{e}_\theta$ の時間微分が $\dot{\boldsymbol{e}}_r = \dot{\theta}\boldsymbol{e}_\theta$，$\dot{\boldsymbol{e}}_\theta = -\dot{\theta}\boldsymbol{e}_r$ となるため，位置 $\boldsymbol{r} = r\boldsymbol{e}_r$ を2回微分すると加速度ベクトルが得られます。
+半径 $r$ が一定の円運動では，$\dot{\boldsymbol{e}}_r = \dot{\theta}\boldsymbol{e}_\theta$ かつ $\dot{\boldsymbol{e}}_\theta = -\dot{\theta}\boldsymbol{e}_r$ となります。そこで位置 $\boldsymbol{r} = r\boldsymbol{e}_r$ を2回微分すると加速度ベクトルが得られます。
 
 $$
 \boldsymbol{a} = -r\dot{\theta}^2 \boldsymbol{e}_r + r\ddot{\theta}\boldsymbol{e}_\theta
