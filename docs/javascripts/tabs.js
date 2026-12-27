@@ -27,12 +27,18 @@ document.addEventListener("DOMContentLoaded", () => {
   try { localStorage.setItem("tabs-peek", "1"); } catch (e) {}
 });
 
-// 「物理数学」のタブ：ページへ移らず，タブの下に分野の一覧を縦に開く。
+// 「物理数学」「高校物理」のタブ：ページへ移らず，タブの下に分野の一覧を縦に開く。
 // マウスのある端末では触れた時点で開き，離れると閉じる。スマホなどはタップで開閉する。
 document.addEventListener("DOMContentLoaded", () => {
-  const toggle = document.querySelector(".md-tabs__menu-toggle");
   const tabs = document.querySelector(".md-tabs");
-  if (!toggle || !tabs) return;
+  if (!tabs) return;
+  tabs.querySelectorAll(".md-tabs__menu-toggle").forEach((toggle) => setupTabMenu(toggle, tabs));
+});
+
+// 開いている一覧は1つだけにする（ほかのタブの一覧を開いたら閉じる）
+const tabMenuClosers = [];
+
+function setupTabMenu(toggle, tabs) {
   const item = toggle.closest(".md-tabs__item");
   const menu = document.getElementById(toggle.getAttribute("aria-controls"));
   if (!menu) return;
@@ -52,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     toggle.setAttribute("aria-expanded", String(open));
     item.classList.toggle("md-tabs__item--open", open);
     if (open) {
+      tabMenuClosers.forEach((close) => { if (close !== closeThis) close(); });
       menu.hidden = false;
       place();
       requestAnimationFrame(() => menu.classList.add("is-open"));
@@ -61,6 +68,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (reduce) done(); else setTimeout(done, 220);
     }
   };
+  const closeThis = () => setOpen(false);
+  tabMenuClosers.push(closeThis);
   toggle.addEventListener("click", (e) => { e.stopPropagation(); setOpen(!isOpen()); });
   document.addEventListener("click", (e) => { if (isOpen() && !menu.contains(e.target)) setOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) { setOpen(false); toggle.focus(); } });
@@ -73,4 +82,4 @@ document.addEventListener("DOMContentLoaded", () => {
   const leave = () => { if (!hover.matches) return; clearTimeout(timer); timer = setTimeout(() => setOpen(false), 180); };
   for (const el of [item, menu]) { el.addEventListener("mouseenter", enter); el.addEventListener("mouseleave", leave); }
   menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) setOpen(false); });
-});
+}

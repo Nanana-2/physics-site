@@ -12,6 +12,11 @@ import xml.etree.ElementTree as ET
 SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
 SUBJECT_SITEMAPS = {
+    "15hs_mechanics": "sitemap-hs-mechanics.xml",
+    "16hs_thermodynamics": "sitemap-hs-thermodynamics.xml",
+    "17hs_waves": "sitemap-hs-waves.xml",
+    "18hs_electromagnetism": "sitemap-hs-electromagnetism.xml",
+    "19hs_atomic": "sitemap-hs-atomic.xml",
     "01mechanics": "sitemap-mechanics.xml",
     "02electromagnetism": "sitemap-electromagnetism.xml",
     "03thermodynamics": "sitemap-thermodynamics.xml",

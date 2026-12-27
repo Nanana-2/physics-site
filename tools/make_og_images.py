@@ -26,6 +26,11 @@ PARTS = ROOT / "tools/og"
 RING = sorted((DOCS / "assets/images/ring").glob("*.webp"))
 
 SUBJECTS = {
+    "15hs_mechanics": "高校力学",
+    "16hs_thermodynamics": "高校熱力学",
+    "17hs_waves": "高校波動",
+    "18hs_electromagnetism": "高校電磁気学",
+    "19hs_atomic": "高校原子物理",
     "01mechanics": "力学",
     "02electromagnetism": "電磁気学",
     "03thermodynamics": "熱力学",

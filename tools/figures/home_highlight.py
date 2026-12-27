@@ -17,6 +17,11 @@ YELLOW = "#f2c200"
 
 # 図ごとに黄色にする線の番号
 MARK = {
+    "hs-mechanics/01_070-p": [4],                         # 放物線の軌道
+    "hs-thermodynamics/04_000-t1": [4, 5, 6, 7],          # 熱機関のサイクル
+    "hs-waves/02_000-t1": [3, 8, 13],                     # 弦の定常波
+    "hs-electromagnetism/01_000-t1": list(range(3, 19)),  # 電気力線
+    "hs-atomic/01_050-p": [4],                            # X線のスペクトル
     "mechanics/05_020-p": [98, 99],                       # 糸とおもり
     "electromagnetism/07_000-t2": list(range(6, 19)),     # 電場の波と矢印
     "thermodynamics/03_050-p": list(range(0, 8)),         # カルノーサイクル

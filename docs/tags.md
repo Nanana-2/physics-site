@@ -16,6 +16,11 @@ hide:
 
   <div class="finder__subjects" data-finder-subjects role="group" aria-label="分野">
     <button type="button" class="finder__subject is-on" data-subject="">すべて</button>
+    <button type="button" class="finder__subject finder__subject--15hs_mechanics" data-subject="15hs_mechanics">高校力学</button>
+    <button type="button" class="finder__subject finder__subject--16hs_thermodynamics" data-subject="16hs_thermodynamics">高校熱力学</button>
+    <button type="button" class="finder__subject finder__subject--17hs_waves" data-subject="17hs_waves">高校波動</button>
+    <button type="button" class="finder__subject finder__subject--18hs_electromagnetism" data-subject="18hs_electromagnetism">高校電磁気学</button>
+    <button type="button" class="finder__subject finder__subject--19hs_atomic" data-subject="19hs_atomic">高校原子物理</button>
     <button type="button" class="finder__subject finder__subject--01mechanics" data-subject="01mechanics">力学</button>
     <button type="button" class="finder__subject finder__subject--02electromagnetism" data-subject="02electromagnetism">電磁気学</button>
     <button type="button" class="finder__subject finder__subject--03thermodynamics" data-subject="03thermodynamics">熱力学</button>

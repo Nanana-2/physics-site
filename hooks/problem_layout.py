@@ -20,6 +20,11 @@ import material
 import yaml
 
 SUBJECT_DIRS = (
+    "15hs_mechanics",
+    "16hs_thermodynamics",
+    "17hs_waves",
+    "18hs_electromagnetism",
+    "19hs_atomic",
     "01mechanics",
     "02electromagnetism",
     "03thermodynamics",
@@ -131,6 +136,8 @@ def on_page_content(html, page, config, files):
         return _home(html, page, config)
     if page.file.src_uri == "physmath.md":
         return _physmath(html, config)
+    if page.file.src_uri == "hsphys.md":
+        return _physmath(html, config, HS_SUBJECTS)
     if page.file.src_uri == "pastexam/index.md":
         return html + _exam_top(page, config)
     if re.fullmatch(r"pastexam/[^/]+/index\.md", page.file.src_uri):
@@ -253,8 +260,24 @@ def _related_index(docs: Path) -> dict:
             for other in group:
                 if other != key and other not in index[key]:
                     index[key].append(other)
+    # 高校物理の問題は，本文に書いた大学の問題へのリンクをそのまま関連にする（逆向きにも足す）。
+    # related_problems.txt のグループとは違い，リンク先の大学の問題どうしはつながない
+    for slug, *_ in HS_SUBJECTS:
+        for md in sorted((docs / slug).glob("*/[0-9][0-9]_[0-9]*.md")):
+            key = f"{slug}/{md.stem}"
+            for subject, stem in HS_LINK.findall(md.read_text(encoding="utf-8")):
+                other = f"{subject}/{stem}"
+                if not (docs / subject / stem[:2] / f"{stem}.md").exists():
+                    continue
+                for a, b in ((key, other), (other, key)):
+                    index.setdefault(a, [])
+                    if b not in index[a]:
+                        index[a].append(b)
     _related_cache["index"] = index
     return index
+
+
+HS_LINK = re.compile(r"\]\(\.\./\.\./((?:0[1-9]|1[0-4])[a-z_]+)/\d\d/(\d\d_\d+)\.md")
 
 
 def _problem_info(docs: Path, key: str):
@@ -321,7 +344,7 @@ def _related_html(page, config) -> str:
     src = page.file.src_uri
     docs = Path(config["docs_dir"])
     here = page.url.rstrip("/") or "."
-    names = {slug: name for slug, name, _, _ in (*HOME_SUBJECTS, *MATH_SUBJECTS)}
+    names = {slug: name for slug, name, _, _ in (*HS_SUBJECTS, *HOME_SUBJECTS, *MATH_SUBJECTS)}
     exam_links = _exam_links()
 
     def main_link(key):
@@ -344,8 +367,13 @@ def _related_html(page, config) -> str:
     if not m:
         return ""
     key = f"{m.group(1)}/{m.group(2)}"
-    # 他の分野の問題を先に，最大5つ
-    others = sorted(_related_index(docs).get(key, []), key=lambda k: k.split("/")[0] == m.group(1))[:5]
+    # 他の分野の問題を先に，最大5つ。大学の問題のページでは，高校物理の問題をいちばん後ろにする
+    hs = tuple(slug for slug, *_ in HS_SUBJECTS)
+    here_hs = m.group(1) in hs
+    others = sorted(
+        _related_index(docs).get(key, []),
+        key=lambda k: (not here_hs and k.startswith(hs), k.split("/")[0] == m.group(1)),
+    )[:5]
     links = [main_link(k) for k in others]
     links += [exam_link(k) for k in exam_links["reverse"].get(key, [])[:3]]
     return _related_section("関連", links) if links else ""
@@ -800,6 +828,14 @@ def _books(html: str) -> str:
 
 # ---- トップページ：分野のタイル（問題数と難易度の割合のバー），難易度の入口，運営者のカード ----
 
+# 高校物理：トップでは大学の物理の上に置く
+HS_SUBJECTS = (
+    ("15hs_mechanics", "高校力学", "", "運動の表し方から円運動・単振動，万有引力まで"),
+    ("16hs_thermodynamics", "高校熱力学", "", "熱と温度，気体の法則から熱力学第一法則・熱機関まで"),
+    ("17hs_waves", "高校波動", "", "波の表し方から弦・気柱，ドップラー効果，レンズまで"),
+    ("18hs_electromagnetism", "高校電磁気学", "", "静電気・コンデンサーから直流回路，電磁誘導，交流まで"),
+    ("19hs_atomic", "高校原子物理", "", "電子と光子，原子の構造から原子核・素粒子まで"),
+)
 HOME_SUBJECTS = (
     ("01mechanics", "力学", "apple-whole", "運動方程式・剛体から解析力学まで"),
     ("02electromagnetism", "電磁気学", "magnet", "静電場・静磁場からマクスウェル方程式，放射まで"),
@@ -821,6 +857,11 @@ MATH_SUBJECTS = (
 # トップの分野のタイルに載せる代表の問題の図（docs/assets/figures/ からのパス，-home.svg を付ける前）。
 # 図を替えたら tools/figures/home_highlight.py の MARK も直して流し直す
 HOME_FIGS = {
+    "15hs_mechanics": "hs-mechanics/01_070-p",
+    "16hs_thermodynamics": "hs-thermodynamics/04_000-t1",
+    "17hs_waves": "hs-waves/02_000-t1",
+    "18hs_electromagnetism": "hs-electromagnetism/01_000-t1",
+    "19hs_atomic": "hs-atomic/01_050-p",
     "01mechanics": "mechanics/05_020-p",
     "02electromagnetism": "electromagnetism/07_000-t2",
     "03thermodynamics": "thermodynamics/03_050-p",
@@ -887,13 +928,13 @@ def _level_legend() -> str:
     ) + "</p>"
 
 
-def _physmath(html: str, config) -> str:
-    """物理数学の一覧：カードを，トップの物理数学の欄と同じタイルに置き換える。"""
+def _physmath(html: str, config, group=None) -> str:
+    """物理数学・高校物理の一覧：カードを，トップの欄と同じタイルに置き換える。"""
     grid = CARD_GRID.search(html)
     if not grid:
         return html
     docs = Path(config["docs_dir"])
-    subjects = [m for m in MATH_SUBJECTS if (docs / m[0]).is_dir()]
+    subjects = [m for m in (group or MATH_SUBJECTS) if (docs / m[0]).is_dir()]
     counts = {slug: _level_counts(docs, slug) for slug, *_ in subjects}
     tiles = f'<div class="home-tiles">{_subject_tiles(subjects, counts, "../")}</div>' + _level_legend()
     return html[: grid.start()] + tiles + html[grid.end() :]
@@ -902,7 +943,8 @@ def _physmath(html: str, config) -> str:
 def _home(html: str, page, config) -> str:
     docs = Path(config["docs_dir"])
     math_subjects = [m for m in MATH_SUBJECTS if (docs / m[0]).is_dir()]
-    counts = {slug: _level_counts(docs, slug) for slug, *_ in (*HOME_SUBJECTS, *math_subjects)}
+    hs_subjects = [m for m in HS_SUBJECTS if (docs / m[0]).is_dir()]
+    counts = {slug: _level_counts(docs, slug) for slug, *_ in (*hs_subjects, *HOME_SUBJECTS, *math_subjects)}
     page.meta["problem_total"] = sum(sum(c.values()) for c in counts.values())
 
     sections = {}
@@ -911,6 +953,7 @@ def _home(html: str, page, config) -> str:
 
     tiles = _subject_tiles(HOME_SUBJECTS, counts, figs=True)
     math_tiles = _subject_tiles(math_subjects, counts, figs=True)
+    hs_tiles = _subject_tiles(hs_subjects, counts, figs=True)
     legend = _level_legend()
 
     levels = ""
@@ -952,7 +995,9 @@ def _home(html: str, page, config) -> str:
     exam_single = " home-tiles--single" if exam_tiles.count('class="home-tile"') == 1 else ""
     return (
         _home_heading("分野から選ぶ", "fields")
-        + f'<h3 class="home-subhead">物理</h3><div class="home-tiles">{tiles}</div>'
+        # 高校物理は大学の物理の上に置く。高校物理を置いたので，大学の欄の見出しは「大学物理」にする
+        + (f'<h3 class="home-subhead">高校物理</h3><div class="home-tiles">{hs_tiles}</div>' if hs_tiles else "")
+        + f'<h3 class="home-subhead">{"大学物理" if hs_tiles else "物理"}</h3><div class="home-tiles">{tiles}</div>'
         + (f'<h3 class="home-subhead">物理数学</h3><div class="home-tiles home-tiles--4">{math_tiles}</div>' if math_tiles else "")
         + legend
         # 院試過去問の入口：大学ごとのタイル（略称と年度の範囲）

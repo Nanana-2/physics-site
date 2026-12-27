@@ -9,6 +9,11 @@ import yaml
 
 
 SUBJECT_DIRS = (
+    "15hs_mechanics",
+    "16hs_thermodynamics",
+    "17hs_waves",
+    "18hs_electromagnetism",
+    "19hs_atomic",
     "01mechanics",
     "02electromagnetism",
     "03thermodynamics",
