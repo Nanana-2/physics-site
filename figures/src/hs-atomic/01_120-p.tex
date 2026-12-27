@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Incoming electron beam along +x
+  \foreach \y in {-0.32, 0.0, 0.32} {
+    \draw[->, line width=0.8pt, blue!70!black] (-1.2, \y) -- (0.65, \y);
+  }
+  \node[above, font=\small, blue!70!black] at (-0.3, 0.38) {$m,\ v$};
+
+  % Single slit width a at x = 0.80
+  \draw[line width=2.0pt] (0.80, -1.55) -- (0.80, -0.45);
+  \draw[line width=2.0pt] (0.80, 0.45) -- (0.80, 1.55);
+  \draw[<->, line width=0.55pt] (0.50, -0.45) -- (0.50, 0.45) node[midway, left, font=\small] {$a$};
+
+  % Center axis
+  \draw[->, line width=0.55pt, dashed] (0.80, 0) -- (4.35, 0) node[right, font=\small] {$x$};
+
+  % First diffraction minimum rays at +-theta1 (to y = +-1.15 on screen x = 4.0)
+  \draw[line width=0.95pt, red!75!black] (0.80, 0) -- (4.0, 1.15);
+  \draw[line width=0.95pt, red!75!black] (0.80, 0) -- (4.0, -1.15);
+  \draw[line width=0.55pt] (1.65, 0) arc (0:19.8:0.85);
+  \node[font=\small] at (1.95, 0.22) {$\theta_1$};
+
+  % Screen at x = 4.0
+  \draw[line width=1.5pt] (4.0, -1.55) -- (4.0, 1.55);
+  \draw[<->, line width=0.55pt] (0.80, -1.75) -- (4.0, -1.75) node[midway, below, font=\small] {$L$};
+
+  % Central bright band width w
+  \fill (4.0, 1.15) circle (0.05);
+  \fill (4.0, -1.15) circle (0.05);
+  \draw[<->, line width=0.6pt] (4.25, -1.15) -- (4.25, 1.15) node[midway, right, font=\small] {$w$};
+\end{tikzpicture}
+\end{document}

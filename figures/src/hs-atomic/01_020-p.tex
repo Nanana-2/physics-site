@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Parallel metal plates spacing d, voltage V (+ top, - bottom)
+  \draw[line width=1.4pt] (0.5, 2.0) -- (3.8, 2.0);
+  \draw[line width=1.4pt] (0.5, 0.0) -- (3.8, 0.0);
+  \draw[<->, line width=0.55pt] (4.05, 0.0) -- (4.05, 2.0) node[midway, right, font=\small] {$d$};
+
+  % Voltage source V on left
+  \draw (0.5, 2.0) -- (0.0, 2.0) -- (0.0, 1.15);
+  \draw[line width=0.85pt] (-0.28, 1.15) -- (0.28, 1.15); % + top
+  \draw[line width=1.5pt] (-0.16, 0.90) -- (0.16, 0.90); % - bottom
+  \draw (0.0, 0.90) -- (0.0, 0.0) -- (0.5, 0.0);
+  \node[left, font=\small] at (-0.30, 1.02) {$V$};
+
+  % Charged oil droplet -q, m
+  \fill[black!75] (2.15, 1.00) circle (0.13);
+  \node[right, font=\small] at (2.30, 1.00) {$-q,\ m$};
+  \draw[->, line width=0.9pt, red!75!black] (2.15, 1.16) -- (2.15, 1.78) node[left, font=\scriptsize] {$qE$};
+  \draw[->, line width=0.9pt] (2.15, 0.84) -- (2.15, 0.25) node[left, font=\scriptsize] {$mg$};
+\end{tikzpicture}
+\end{document}

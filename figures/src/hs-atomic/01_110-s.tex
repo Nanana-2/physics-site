@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Stacked 3 standing wave modes n=1, 2, 3 on 0 <= x <= 3.2
+  \draw[line width=0.8pt] (0, -0.45) -- (0, 3.35);
+  \draw[line width=0.8pt] (3.2, -0.45) -- (3.2, 3.35);
+  \node[below, font=\small] at (0, -0.48) {$0$};
+  \node[below, font=\small] at (3.2, -0.48) {$L$};
+
+  % n = 1 (at y = 0.0)
+  \draw[dashed, line width=0.45pt] (0, 0.0) -- (3.2, 0.0);
+  \draw[line width=1.1pt, blue!70!black] plot[domain=0:3.2, samples=80] (\x, {0.42*sin(180*\x/3.2)});
+  \draw[line width=0.8pt, dashed, blue!70!black] plot[domain=0:3.2, samples=80] (\x, {-0.42*sin(180*\x/3.2)});
+  \node[right, font=\small] at (3.3, 0.0) {$n = 1$};
+
+  % n = 2 (at y = 1.35)
+  \begin{scope}[shift={(0, 1.35)}]
+    \draw[dashed, line width=0.45pt] (0, 0) -- (3.2, 0);
+    \draw[line width=1.1pt, blue!70!black] plot[domain=0:3.2, samples=90] (\x, {0.42*sin(360*\x/3.2)});
+    \draw[line width=0.8pt, dashed, blue!70!black] plot[domain=0:3.2, samples=90] (\x, {-0.42*sin(360*\x/3.2)});
+    \fill (1.6, 0) circle (0.045);
+    \node[right, font=\small] at (3.3, 0.0) {$n = 2$};
+  \end{scope}
+
+  % n = 3 (at y = 2.70)
+  \begin{scope}[shift={(0, 2.70)}]
+    \draw[dashed, line width=0.45pt] (0, 0) -- (3.2, 0);
+    \draw[line width=1.1pt, blue!70!black] plot[domain=0:3.2, samples=100] (\x, {0.42*sin(540*\x/3.2)});
+    \draw[line width=0.8pt, dashed, blue!70!black] plot[domain=0:3.2, samples=100] (\x, {-0.42*sin(540*\x/3.2)});
+    \fill (1.067, 0) circle (0.045);
+    \fill (2.133, 0) circle (0.045);
+    \node[right, font=\small] at (3.3, 0.0) {$n = 3$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

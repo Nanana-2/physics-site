@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Axes: lambda horizontal, Intensity I vertical
+  \draw[->, line width=0.65pt] (-0.25, 0) -- (5.0, 0) node[right, font=\small] {$\lambda$};
+  \draw[->, line width=0.65pt] (0, -0.25) -- (0, 2.75) node[above, font=\small] {$I(\lambda)$};
+  \node[below left, font=\small] at (0, 0) {$0$};
+
+  % Continuous spectrum + sharp peaks at K_beta (x=1.85) and K_alpha (x=2.75), starting at lambda_min = 0.80
+  \draw[line width=1.1pt, blue!70!black]
+    (0.80, 0) .. controls (1.05, 0.90) and (1.40, 1.05) .. (1.76, 1.02)
+    -- (1.85, 2.05) -- (1.94, 0.98)
+    .. controls (2.25, 0.90) and (2.50, 0.82) .. (2.66, 0.78)
+    -- (2.75, 2.45) -- (2.84, 0.74)
+    .. controls (3.35, 0.55) and (4.00, 0.30) .. (4.60, 0.14);
+
+  \draw[dashed, line width=0.5pt] (1.85, 0) -- (1.85, 2.05);
+  \draw[dashed, line width=0.5pt] (2.75, 0) -- (2.75, 2.45);
+
+  \node[below, font=\small] at (0.80, -0.05) {$\lambda_{\min}$};
+  \node[below, font=\small] at (1.85, -0.05) {$\lambda_{K\beta}$};
+  \node[below, font=\small] at (2.75, -0.05) {$\lambda_{K\alpha}$};
+\end{tikzpicture}
+\end{document}

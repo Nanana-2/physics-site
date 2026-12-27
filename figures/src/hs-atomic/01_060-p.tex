@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Lattice planes spaced by d = 0.85
+  \foreach \y in {0.0, -0.85, -1.70} {
+    \draw[dashed, line width=0.55pt] (-0.3, \y) -- (4.5, \y);
+    \foreach \x in {0.2, 1.15, 2.1, 3.05, 4.0} {
+      \fill[black!70] (\x, \y) circle (0.065);
+    }
+  }
+  \draw[<->, line width=0.55pt] (4.35, 0.0) -- (4.35, -0.85) node[midway, right, font=\small] {$d$};
+
+  % Upper ray reflecting at A = (2.1, 0.0) with glancing angle theta = 32 deg
+  \draw[->, line width=1.0pt, blue!70!black] (0.5, 1.00) -- (2.1, 0.0);
+  \draw[->, line width=1.0pt, blue!70!black] (2.1, 0.0) -- (3.7, 1.00);
+  \node[above, font=\small] at (2.1, 0.06) {$\mathrm{A}$};
+
+  % Lower ray reflecting at B = (2.1, -0.85)
+  \draw[->, line width=1.0pt, red!75!black] (0.0, 0.46) -- (2.1, -0.85);
+  \draw[->, line width=1.0pt, red!75!black] (2.1, -0.85) -- (4.2, 0.46);
+  \node[below, font=\small] at (2.1, -0.90) {$\mathrm{B}$};
+
+  % Perpendiculars from A to lower incident and reflected rays
+  % Unit vector of incident ray (2.1, -1.3125)/norm = (0.848, -0.530)
+  \draw[dashed, line width=0.55pt] (2.1, 0.0) -- (1.65, -0.57);
+  \draw[dashed, line width=0.55pt] (2.1, 0.0) -- (2.55, -0.57);
+
+  \draw[line width=0.55pt] (1.30, 0.0) arc (180:148:0.80);
+  \node[font=\small] at (1.05, 0.24) {$\theta$};
+  \draw[line width=0.55pt] (1.30, -0.85) arc (180:148:0.80);
+  \node[font=\small] at (1.05, -0.61) {$\theta$};
+\end{tikzpicture}
+\end{document}
