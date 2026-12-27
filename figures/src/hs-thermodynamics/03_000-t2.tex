@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (0,0) -- (4.8,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.4) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Initial state (V0, P0) = (1.5, 2.3)
+  \def\vzero{1.5}
+  \def\pzero{2.3}
+  \draw[dashed, line width=0.4pt] (\vzero,0) -- (\vzero,\pzero);
+  \draw[dashed, line width=0.4pt] (0,\pzero) -- (\vzero,\pzero);
+  \node[below, font=\footnotesize] at (\vzero,0) {$V_0$};
+  \node[left, font=\footnotesize] at (0,\pzero) {$P_0$};
+
+  % 1. Isobaric: (1.5, 2.3) -> (3.9, 2.3)
+  \draw[->, line width=0.9pt] (\vzero,\pzero) -- (3.9,\pzero) node[right, font=\scriptsize] {$P=\mathrm{const.}$};
+
+  % 2. Isothermal: P*V = 1.5*2.3 = 3.45 -> from 1.5 to 4.1
+  \draw[->, line width=0.9pt] plot[domain=1.5:4.0, samples=40] (\x, {3.45/\x});
+  \node[right, font=\scriptsize] at (4.0,{3.45/4.0+0.06}) {$PV=\mathrm{const.}$};
+
+  % 3. Adiabatic: P*V^(5/3) = 2.3 * 1.5^(5/3) = 4.5205 -> from 1.5 to 3.6
+  \draw[->, dashed, dash pattern=on 4pt off 2.5pt, line width=0.9pt]
+    plot[domain=1.5:3.6, samples=40] (\x, {4.5205/(\x^(1.6667))});
+  \node[below right=-2pt, font=\scriptsize] at (3.55,0.52) {$PV^\gamma=\mathrm{const.}$};
+
+  % 4. Isochoric: (1.5, 2.3) -> (1.5, 0.7)
+  \draw[->, line width=0.9pt] (\vzero,\pzero) -- (\vzero,0.75);
+  \node[left, font=\scriptsize] at (\vzero-0.02,1.15) {$V=\mathrm{const.}$};
+
+  % Initial point dot
+  \fill (\vzero,\pzero) circle (2pt);
+\end{tikzpicture}
+\end{document}

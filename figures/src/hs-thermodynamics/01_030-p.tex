@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Temperature-time/heat graph for ice -> water -> steam
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.2,0) node[right, font=\small] {$Q$};
+  \draw[->, line width=0.4pt] (0,-0.75) -- (0,2.7) node[above, font=\small] {$t\,[^\circ\mathrm{C}]$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Curve from -20 C to 120 C:
+  % (0,-0.4) -> (0.6,0) -> (1.9,0) -> (3.3,1.6) -> (4.8,1.6)
+  \draw[line width=1.05pt] (0,-0.45) -- (0.6,0) -- (1.9,0) -- (3.3,1.75) -- (4.6,1.75);
+
+  \node[left, font=\footnotesize] at (0,-0.45) {$-20$};
+  \draw[dashed, line width=0.45pt] (0,1.75) -- (3.3,1.75);
+  \node[left, font=\footnotesize] at (0,1.75) {$100$};
+
+  % Segment markings along Q axis
+  \draw[dashed, line width=0.45pt] (1.9,0) -- (1.9,-0.35);
+  \draw[dashed, line width=0.45pt] (3.3,1.75) -- (3.3,0);
+  \draw[dashed, line width=0.45pt] (4.6,1.75) -- (4.6,0);
+
+  \node[below, font=\scriptsize] at (0.6,-0.02) {$Q_1$};
+  \node[below, font=\scriptsize] at (1.9,-0.35) {$Q_2$};
+  \node[below, font=\scriptsize] at (3.3,-0.02) {$Q_3$};
+  \node[below, font=\scriptsize] at (4.6,-0.02) {$Q_4$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes: V0 = 1.6, 2V0 = 3.2; P0 = 2.4, P0/2 = 1.2
+  \draw[->, line width=0.4pt] (0,0) -- (4.3,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.1) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded area under isotherm P*V = 1.6*2.4 = 3.84 from 1.6 to 3.2
+  \fill[black!12] plot[domain=1.6:3.2, samples=40] (\x, {3.84/\x}) -- (3.2,0) -- (1.6,0) -- cycle;
+
+  % Dashed guide box for P0 and P0/2 comparison
+  \draw[dashed, line width=0.45pt] (1.6,2.4) -- (3.2,2.4) -- (3.2,0);
+  \draw[dashed, line width=0.45pt] (0,2.4) -- (1.6,2.4);
+  \draw[dashed, line width=0.45pt] (0,1.2) -- (3.2,1.2);
+  \draw[dashed, line width=0.45pt] (1.6,0) -- (1.6,2.4);
+
+  % Isotherm A(1.6,2.4) -> B(3.2,1.2)
+  \draw[line width=0.45pt, dashed] plot[domain=1.15:1.6, samples=15] (\x, {3.84/\x});
+  \draw[->, line width=1.0pt] plot[domain=1.6:3.2, samples=40] (\x, {3.84/\x});
+  \draw[line width=0.45pt, dashed] plot[domain=3.2:3.9, samples=15] (\x, {3.84/\x});
+
+  % Points A and B
+  \fill (1.6,2.4) circle (2pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{A}$};
+  \fill (3.2,1.2) circle (2pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{B}$};
+
+  % Labels
+  \node[below, font=\footnotesize] at (1.6,0) {$V_0$};
+  \node[below, font=\footnotesize] at (3.2,0) {$2V_0$};
+  \node[left, font=\footnotesize] at (0,2.4) {$P_0$};
+  \node[left, font=\footnotesize] at (0,1.2) {$\frac{1}{2}P_0$};
+  \node[font=\footnotesize] at (2.4,0.65) {$W$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Cylinder of length L with piston moving right at speed u
+  \fill[black!10] (0,0) rectangle (3.1,2.0);
+  \draw[line width=0.95pt] (4.2,2.0) -- (0,2.0) -- (0,0) -- (4.2,0);
+
+  % Piston at x = 3.1
+  \fill[black!30] (3.1,0) rectangle (3.35,2.0);
+  \draw[line width=0.9pt] (3.1,0) rectangle (3.35,2.0);
+  \draw[->, line width=0.95pt] (3.35,1.0) -- (4.05,1.0) node[above, font=\footnotesize] {$u$};
+
+  \draw[<->, line width=0.5pt] (0,-0.30) -- (3.1,-0.30) node[midway, below, font=\footnotesize] {$L$};
+
+  % Molecule approaching piston at v_x and rebounding at v'_x
+  \coordinate (M) at (1.55,1.35);
+  \fill (M) circle (2.6pt);
+  \draw[->, line width=0.9pt] (M) -- (2.65,1.35) node[midway, above, font=\footnotesize] {$v_x$};
+  \draw[->, line width=0.9pt, dashed] (2.95,0.65) -- (1.85,0.65) node[midway, below, font=\footnotesize] {$v'_x$};
+\end{tikzpicture}
+\end{document}

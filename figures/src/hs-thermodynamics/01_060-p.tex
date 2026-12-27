@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical cylinder with piston of mass M, area S, and weight m on top
+  \fill[black!10] (0,0) rectangle (1.8,1.5);
+  \draw[line width=0.95pt] (0,2.65) -- (0,0) -- (1.8,0) -- (1.8,2.65);
+
+  % Piston (height 1.5 to 1.75)
+  \fill[black!28] (0,1.5) rectangle (1.8,1.75);
+  \draw[line width=0.85pt] (0,1.5) rectangle (1.8,1.75);
+  \node[font=\footnotesize] at (0.9,1.625) {$M,\, S$};
+
+  % Optional weight m on piston
+  \fill[black!40] (0.55,1.75) rectangle (1.25,2.15);
+  \draw[line width=0.8pt] (0.55,1.75) rectangle (1.25,2.15);
+  \node[font=\footnotesize] at (0.9,1.95) {$m$};
+
+  % Atmospheric pressure arrow above
+  \draw[->, line width=0.85pt] (0.32,2.55) -- (0.32,1.82);
+  \node[right, font=\footnotesize] at (0.35,2.38) {$P_0$};
+
+  % Gas height h
+  \draw[<->, line width=0.55pt] (2.15,0) -- (2.15,1.5) node[midway, right, font=\footnotesize] {$h$};
+
+  % Gas state inside
+  \node[font=\footnotesize] at (0.9,0.75) {$n,\, T$};
+\end{tikzpicture}
+\end{document}

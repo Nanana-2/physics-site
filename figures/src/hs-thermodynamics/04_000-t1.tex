@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % P-V closed clockwise cycle showing net work W, Qin, Qout
+  \draw[->, line width=0.4pt] (0,0) -- (4.7,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.2) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded cycle interior (clockwise loop between (1.1,1.6) and (3.7,1.4))
+  \fill[black!12]
+    (1.1,1.6) .. controls (1.4,2.65) and (3.1,2.65) .. (3.7,1.45)
+    .. controls (3.3,0.75) and (1.6,0.75) .. (1.1,1.6) -- cycle;
+
+  % Upper expansion branch (A -> B)
+  \draw[->, line width=1.0pt] (1.1,1.6) .. controls (1.4,2.65) and (3.1,2.65) .. (3.7,1.45);
+  % Lower compression branch (B -> A)
+  \draw[->, line width=1.0pt] (3.7,1.45) .. controls (3.3,0.75) and (1.6,0.75) .. (1.1,1.6);
+
+  % Guide lines for Vmin and Vmax
+  \draw[dashed, line width=0.4pt] (1.1,0) -- (1.1,1.6);
+  \draw[dashed, line width=0.4pt] (3.7,0) -- (3.7,1.45);
+  \node[below, font=\footnotesize] at (1.1,0) {$V_1$};
+  \node[below, font=\footnotesize] at (3.7,0) {$V_2$};
+
+  % Net work label
+  \node[font=\footnotesize] at (2.4,1.62) {$W$};
+
+  % Heat arrows Qin and Qout
+  \draw[->, line width=0.8pt] (2.3,2.95) -- (2.3,2.42);
+  \node[right, font=\footnotesize] at (2.35,2.78) {$Q_{\mathrm{in}}$};
+  \draw[->, line width=0.8pt] (2.45,0.92) -- (2.45,0.38);
+  \node[right, font=\footnotesize] at (2.5,0.58) {$Q_{\mathrm{out}}$};
+\end{tikzpicture}
+\end{document}

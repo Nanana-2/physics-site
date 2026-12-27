@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: cylinder with gas + liquid water at bottom
+  \fill[black!10] (0,0.35) rectangle (1.6,1.65);
+  \fill[black!25] (0,0) rectangle (1.6,0.35);
+  \draw[line width=0.7pt] (0,0.35) -- (1.6,0.35);
+  \draw[line width=0.95pt] (0,2.35) -- (0,0) -- (1.6,0) -- (1.6,2.35);
+  % Piston
+  \fill[black!35] (0,1.65) rectangle (1.6,1.88);
+  \draw[line width=0.85pt] (0,1.65) rectangle (1.6,1.88);
+  \draw[line width=0.7pt] (0.8,1.88) -- (0.8,2.45);
+  \node[font=\footnotesize] at (0.8,1.0) {$P,\, V,\, T$};
+
+  % Right: saturated vapor pressure curve P_s(T)
+  \begin{scope}[xshift=2.45cm, yshift=0.15cm]
+    \draw[->, line width=0.4pt] (-0.15,0) -- (2.9,0) node[right, font=\small] {$T$};
+    \draw[->, line width=0.4pt] (0,-0.15) -- (0,2.15) node[above, font=\small] {$P$};
+    \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+    % Exponential-like saturation curve
+    \draw[line width=1.0pt, smooth, samples=50, domain=0.25:2.55]
+      plot (\x, {0.18*exp(0.92*\x)});
+
+    \draw[dashed, line width=0.45pt] (1.6,0) -- (1.6,0.785) -- (0,0.785);
+    \node[below, font=\scriptsize] at (1.6,0) {$T_0$};
+    \node[left, font=\scriptsize] at (0,0.785) {$P_{\mathrm{s}}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

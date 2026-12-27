@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Heating curve: heat Q (horizontal) vs temperature t (vertical)
+  \draw[->, line width=0.4pt] (-0.2,0) -- (5.5,0) node[right, font=\small] {$Q$};
+  \draw[->, line width=0.4pt] (0,-0.55) -- (0,2.95) node[above, font=\small] {$t$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Curve segments:
+  % (0,-0.35) -> (0.7, 0.7) [ice warming]
+  % (0.7,0.7) -> (1.7, 0.7) [melting plateau]
+  % (1.7,0.7) -> (2.8, 1.9) [water warming]
+  % (2.8,1.9) -> (4.6, 1.9) [boiling plateau]
+  % (4.6,1.9) -> (5.2, 2.6) [steam warming]
+  \draw[line width=1.05pt] (0,-0.35) -- (0.7,0.7) -- (1.7,0.7) -- (2.8,1.9) -- (4.6,1.9) -- (5.2,2.6);
+
+  % Dashed temperature levels
+  \draw[dashed, line width=0.45pt] (0,0.7) -- (0.7,0.7);
+  \draw[dashed, line width=0.45pt] (0,1.9) -- (2.8,1.9);
+  \node[left, font=\footnotesize] at (0,0.7) {$t_{\mathrm{m}}$};
+  \node[left, font=\footnotesize] at (0,1.9) {$t_{\mathrm{b}}$};
+
+  % Latent heat brackets
+  \draw[<->, line width=0.55pt] (0.7,0.45) -- (1.7,0.45) node[midway, below, font=\scriptsize] {$Q_{\mathrm{f}}$};
+  \draw[<->, line width=0.55pt] (2.8,1.65) -- (4.6,1.65) node[midway, below, font=\scriptsize] {$Q_{\mathrm{v}}$};
+
+  % Markers at kinks
+  \fill (0.7,0.7) circle (1.8pt);
+  \fill (1.7,0.7) circle (1.8pt);
+  \fill (2.8,1.9) circle (1.8pt);
+  \fill (4.6,1.9) circle (1.8pt);
+\end{tikzpicture}
+\end{document}

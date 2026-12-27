@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Stacked (a) heat flow TH -> TC and (b) free expansion V0 -> 2V0
+  % Top panel (a)
+  \node[left, font=\footnotesize] at (-0.2,2.2) {(a)};
+  \fill[black!12] (0.2,1.8) rectangle (1.3,2.6);
+  \draw[line width=0.8pt] (0.2,1.8) rectangle (1.3,2.6);
+  \node[font=\footnotesize] at (0.75,2.2) {$T_{\mathrm{H}}$};
+
+  \draw[->, line width=0.9pt] (1.3,2.2) -- (2.9,2.2) node[midway, above, font=\footnotesize] {$dQ$};
+
+  \fill[black!12] (2.9,1.8) rectangle (4.0,2.6);
+  \draw[line width=0.8pt] (2.9,1.8) rectangle (4.0,2.6);
+  \node[font=\footnotesize] at (3.45,2.2) {$T_{\mathrm{C}}$};
+
+  % Bottom panel (b)
+  \node[left, font=\footnotesize] at (-0.2,0.55) {(b)};
+  \draw[line width=1.2pt] (0.2,0) rectangle (4.0,1.1);
+  \draw[dashed, line width=0.8pt] (2.1,0) -- (2.1,1.1);
+  \fill[black!12] (0.24,0.04) rectangle (2.06,1.06);
+  \node[font=\footnotesize] at (1.15,0.55) {$V_0,\; T_0$};
+  \node[font=\footnotesize] at (3.05,0.55) {$V_0$};
+\end{tikzpicture}
+\end{document}

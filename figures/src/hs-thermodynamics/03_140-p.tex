@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Vertical altitude axis z
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.1) node[above, font=\footnotesize] {$z$};
+  \draw[line width=0.6pt] (-0.3,0) -- (5.05,0);
+
+  % Horizontal dashed levels z and z + Delta z (only from z-axis to circle edge)
+  \draw[dashed, line width=0.4pt] (0,0.9) -- (1.24,0.9);
+  \draw[dashed, line width=0.4pt] (0,2.3) -- (1.14,2.3);
+  \node[left, font=\footnotesize] at (0,0.9) {$z$};
+  \node[left, font=\footnotesize] at (0,2.3) {$z+\Delta z$};
+
+  % Lower air parcel (smaller)
+  \fill[black!12] (1.6,0.9) circle (0.36);
+  \draw[line width=0.8pt] (1.6,0.9) circle (0.36);
+  \node[right, font=\scriptsize] at (2.06,0.9) {$P,\; T$};
+
+  % Rising arrow
+  \draw[->, line width=0.8pt] (1.6,1.34) -- (1.6,1.76);
+
+  % Upper air parcel (expanded)
+  \fill[black!12] (1.6,2.3) circle (0.46);
+  \draw[line width=0.8pt] (1.6,2.3) circle (0.46);
+  \node[right, font=\scriptsize] at (2.15,2.3) {$P+\Delta P,\; T+\Delta T$};
+
+  % Gravity arrow g placed cleanly to the right of labels
+  \draw[->, line width=0.7pt] (4.85,2.5) -- (4.85,1.7) node[midway, right, font=\footnotesize] {$g$};
+\end{tikzpicture}
+\end{document}

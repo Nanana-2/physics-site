@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (0,0) -- (4.3,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.2) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Triangle A(1.2,0.95) -> B(3.4,2.55) -> C(3.4,0.95) -> A
+  \def\va{1.2}
+  \def\vb{3.4}
+  \def\pa{0.95}
+  \def\pb{2.55}
+
+  \fill[black!12] (\va,\pa) -- (\vb,\pb) -- (\vb,\pa) -- cycle;
+
+  % Guides
+  \draw[dashed, line width=0.4pt] (\va,0) -- (\va,\pa);
+  \draw[dashed, line width=0.4pt] (\vb,0) -- (\vb,\pa);
+  \draw[dashed, line width=0.4pt] (0,\pa) -- (\va,\pa);
+  \draw[dashed, line width=0.4pt] (0,\pb) -- (\vb,\pb);
+
+  % Cycle edges with arrows
+  \draw[->, line width=1.0pt] (\va,\pa) -- (\vb,\pb);
+  \draw[->, line width=1.0pt] (\vb,\pb) -- (\vb,\pa);
+  \draw[->, line width=1.0pt] (\vb,\pa) -- (\va,\pa);
+
+  % State points
+  \fill (\va,\pa) circle (2pt) node[below left=-1pt, font=\footnotesize] {$\mathrm{A}$};
+  \fill (\vb,\pb) circle (2pt) node[above right=-1pt, font=\footnotesize] {$\mathrm{B}$};
+  \fill (\vb,\pa) circle (2pt) node[below right=-1pt, font=\footnotesize] {$\mathrm{C}$};
+
+  % Axis labels
+  \node[below, font=\footnotesize] at (\va,0) {$V_0$};
+  \node[below, font=\footnotesize] at (\vb,0) {$rV_0$};
+  \node[left, font=\footnotesize] at (0,\pa) {$P_0$};
+  \node[left, font=\footnotesize] at (0,\pb) {$pP_0$};
+\end{tikzpicture}
+\end{document}

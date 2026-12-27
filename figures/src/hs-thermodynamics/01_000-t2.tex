@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % P-V diagram showing two isotherms T1 < T2 and state points A, B
+  \draw[->, line width=0.4pt] (-0.2,0) -- (4.6,0) node[right, font=\small] {$V$};
+  \draw[->, line width=0.4pt] (0,-0.2) -- (0,3.2) node[above, font=\small] {$P$};
+  \node[below left=-1pt, font=\footnotesize] at (0,0) {$O$};
+
+  % Isotherm T1: P = 1.6 / V
+  \draw[dashed, line width=0.8pt, smooth, samples=70, domain=0.62:4.1]
+    plot (\x, {1.6/\x});
+  \node[above right, font=\footnotesize] at (3.75,0.43) {$T_1$};
+
+  % Isotherm T2: P = 3.2 / V
+  \draw[line width=1.0pt, smooth, samples=70, domain=1.12:4.1]
+    plot (\x, {3.2/\x});
+  \node[above right, font=\footnotesize] at (3.75,0.88) {$T_2$};
+
+  % State point A on T1 at V1 = 1.25 => P1 = 1.28
+  \coordinate (A) at (1.25,1.28);
+  % State point B on T2 at V2 = 2.5 => P2 = 1.28 (isobaric) or V2 = 2.0 => P2 = 1.6
+  \coordinate (B) at (2.2,1.4545);
+
+  \draw[->, line width=0.85pt] (A) -- (B);
+  \fill (A) circle (2.4pt);
+  \fill (B) circle (2.4pt);
+  \node[below left=1pt, font=\footnotesize] at (A) {$\mathrm{A}$};
+  \node[above right=1pt, font=\footnotesize] at (B) {$\mathrm{B}$};
+
+  % Coordinate dashed lines
+  \draw[dashed, line width=0.45pt] (1.25,0) -- (A);
+  \draw[dashed, line width=0.45pt] (0,1.28) -- (A);
+  \node[below, font=\footnotesize] at (1.25,0) {$V_1$};
+  \node[left, font=\footnotesize] at (0,1.28) {$P_1$};
+
+  \draw[dashed, line width=0.45pt] (2.2,0) -- (B);
+  \draw[dashed, line width=0.45pt] (0,1.4545) -- (B);
+  \node[below, font=\footnotesize] at (2.2,0) {$V_2$};
+  \node[left, font=\footnotesize] at (0,1.4545) {$P_2$};
+\end{tikzpicture}
+\end{document}

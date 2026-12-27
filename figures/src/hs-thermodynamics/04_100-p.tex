@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Composite engine E + Carnot refrigerator C_rev between TH and TC
+  \fill[black!10] (0,2.5) rectangle (4.4,3.1);
+  \draw[line width=0.8pt] (0,2.5) rectangle (4.4,3.1);
+  \node[font=\footnotesize] at (2.2,2.8) {$T_{\mathrm{H}}$};
+
+  \fill[black!10] (0,-0.15) rectangle (4.4,0.45);
+  \draw[line width=0.8pt] (0,-0.15) rectangle (4.4,0.45);
+  \node[font=\footnotesize] at (2.2,0.15) {$T_{\mathrm{C}}$};
+
+  % Engine E on left
+  \draw[line width=1.0pt] (1.1,1.48) circle (0.46);
+  \node[font=\footnotesize] at (1.1,1.48) {$\mathrm{E}$};
+  \draw[->, line width=0.9pt] (1.1,2.5) -- (1.1,1.96);
+  \node[left, font=\scriptsize] at (1.05,2.23) {$Q_{\mathrm{H}}$};
+  \draw[->, line width=0.9pt] (1.1,1.02) -- (1.1,0.48);
+  \node[left, font=\scriptsize] at (1.05,0.75) {$Q_{\mathrm{C}}$};
+
+  % Carnot refrigerator C_rev on right
+  \draw[line width=1.0pt] (3.3,1.48) circle (0.46);
+  \node[font=\footnotesize] at (3.3,1.48) {$\mathrm{C}_{\mathrm{rev}}$};
+  \draw[->, line width=0.9pt] (3.3,0.48) -- (3.3,1.0);
+  \node[right, font=\scriptsize] at (3.35,0.74) {$Q'_{\mathrm{C}}$};
+  \draw[->, line width=0.9pt] (3.3,1.96) -- (3.3,2.48);
+  \node[right, font=\scriptsize] at (3.35,2.22) {$Q'_{\mathrm{H}}$};
+
+  % Work arrow W from E to C_rev
+  \draw[->, line width=0.9pt] (1.58,1.48) -- (2.82,1.48) node[midway, above, font=\footnotesize] {$W$};
+\end{tikzpicture}
+\end{document}

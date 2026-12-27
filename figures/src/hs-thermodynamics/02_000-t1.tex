@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % 3D perspective cube of side L
+  \def\s{2.0}
+  \def\dx{0.65}
+  \def\dy{0.48}
+
+  % Right wall shaded (x = s)
+  \fill[black!12] (\s,0) -- (\s+\dx,\dy) -- (\s+\dx,\s+\dy) -- (\s,\s) -- cycle;
+
+  % Back edges
+  \draw[dashed, line width=0.55pt] (0,0) -- (\dx,\dy);
+  \draw[dashed, line width=0.55pt] (\dx,\dy) -- (\s+\dx,\dy);
+  \draw[dashed, line width=0.55pt] (\dx,\dy) -- (\dx,\s+\dy);
+
+  % Front square and outer edges
+  \draw[line width=0.9pt] (0,0) rectangle (\s,\s);
+  \draw[line width=0.9pt] (0,\s) -- (\dx,\s+\dy) -- (\s+\dx,\s+\dy) -- (\s+\dx,\dy) -- (\s,0);
+  \draw[line width=0.9pt] (\s,\s) -- (\s+\dx,\s+\dy);
+
+  % Side labels
+  \draw[<->, line width=0.5pt] (0,-0.28) -- (\s,-0.28) node[midway, below, font=\footnotesize] {$L$};
+  \draw[<->, line width=0.5pt] (\s+0.12,-0.15) -- (\s+\dx+0.12,\dy-0.15) node[midway, below right=-2pt, font=\footnotesize] {$L$};
+  \draw[<->, line width=0.5pt] (\s+\dx+0.28,\dy) -- (\s+\dx+0.28,\s+\dy) node[midway, right, font=\footnotesize] {$L$};
+
+  % Molecule and collision on right wall
+  \coordinate (M) at (1.15,1.15);
+  \coordinate (W) at (2.28,1.25);
+  \draw[->, line width=0.9pt] (M) -- (W);
+  \draw[->, line width=0.9pt] (W) -- (1.25,1.62);
+  \fill (M) circle (2.6pt);
+  \fill (W) circle (1.8pt);
+  \node[below left=-1pt, font=\footnotesize] at (M) {$m$};
+  \node[below right=-2pt, font=\scriptsize] at (1.72,1.16) {$\boldsymbol{v}$};
+
+  % Coordinate triad at bottom left
+  \draw[->, line width=0.45pt] (-0.85,0.2) -- (-0.3,0.2) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.45pt] (-0.85,0.2) -- (-0.85,0.75) node[above, font=\scriptsize] {$y$};
+\end{tikzpicture}
+\end{document}

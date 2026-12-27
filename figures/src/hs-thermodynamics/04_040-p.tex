@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Otto cycle: V2=1.2, V1=3.2; gamma=1.4 visual
+  % 1=(3.2, 0.55) -> adiabatic 1->2: P(x)=0.55*(3.2/x)^1.4 -> at x=1.2, P2=0.55*(3.2/1.2)^1.4 = 2.17
+  % 2->3 isochoric heating: (1.2, 2.17) -> (1.2, 2.85)
+  % 3->4 adiabatic expansion: P(x)=2.85*(1.2/x)^1.4 -> at x=3.2, P4=2.85*(1.2/3.2)^1.4 = 0.72 -> wait 2.17 and 2.85, 0.55 and 0.72 look a bit thin!
+  % Let's pick P1=0.5, P2=1.55, P3=2.85, P4=0.92 (using exponent 1.35: (3.2/1.2)^1.35 = 3.76; 0.45*3.76 = 1.69; 2.85/3.76 = 0.76 -> wait: let V2=1.1, V1=3.3 -> r=3, 3^1.4=4.655: P1=0.38 -> P2=1.77, P3=2.85 -> P4=0.61! Even cleaner: P1=0.45, P2=1.70, P3=2.85, P4=0.75 with exponent 1.21)
+  % Actually let's use exact gamma = 7/5 = 1.4 with V2=1.2, V1=3.6 (r=3 -> 3^1.4 = 4.655):
+  % P1 = 0.36 -> P2 = 1.676; P3 = 2.85 -> P4 = 0.612!
+  \draw[->, line width=0.4pt] (0,0) -- (4.4,0) node[right, font=\footnotesize] {$V$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.2) node[above, font=\footnotesize] {$P$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Shaded interior
+  \fill[black!12]
+    plot[domain=3.6:1.2, samples=30] (\x, {0.36*(3.6/\x)^(1.4)}) --
+    (1.2,2.85) --
+    plot[domain=1.2:3.6, samples=30] (\x, {2.85*(1.2/\x)^(1.4)}) --
+    (3.6,0.36) -- cycle;
+
+  % Guides
+  \draw[dashed, line width=0.4pt] (1.2,0) -- (1.2,1.676);
+  \draw[dashed, line width=0.4pt] (3.6,0) -- (3.6,0.36);
+
+  % 1->2 adiabatic compression (dashed)
+  \draw[->, dashed, dash pattern=on 4pt off 2.5pt, line width=0.9pt] plot[domain=3.6:1.2, samples=30] (\x, {0.36*(3.6/\x)^(1.4)});
+  % 2->3 isochoric heating
+  \draw[->, line width=1.0pt] (1.2,1.676) -- (1.2,2.85);
+  % 3->4 adiabatic expansion (dashed)
+  \draw[->, dashed, dash pattern=on 4pt off 2.5pt, line width=0.9pt] plot[domain=1.2:3.6, samples=30] (\x, {2.85*(1.2/\x)^(1.4)});
+  % 4->1 isochoric cooling
+  \draw[->, line width=1.0pt] (3.6,0.612) -- (3.6,0.36);
+
+  % Points 1, 2, 3, 4
+  \fill (3.6,0.36) circle (1.8pt) node[right, font=\footnotesize] {$1$};
+  \fill (1.2,1.676) circle (1.8pt) node[left, font=\footnotesize] {$2$};
+  \fill (1.2,2.85) circle (1.8pt) node[above left=-1pt, font=\footnotesize] {$3$};
+  \fill (3.6,0.612) circle (1.8pt) node[above left=-1pt, font=\footnotesize] {$4$};
+
+  % Axis labels
+  \node[below, font=\footnotesize] at (1.2,0) {$V_2$};
+  \node[below, font=\footnotesize] at (3.6,0) {$V_1$};
+
+  % Heat arrows
+  \draw[->, line width=0.8pt] (0.70,2.26) -- (1.14,2.26);
+  \node[above, font=\scriptsize] at (0.72,2.28) {$Q_{\mathrm{in}}$};
+  \draw[->, line width=0.8pt] (3.68,0.48) -- (4.15,0.48);
+  \node[right, font=\scriptsize] at (4.15,0.48) {$Q_{\mathrm{out}}$};
+\end{tikzpicture}
+\end{document}

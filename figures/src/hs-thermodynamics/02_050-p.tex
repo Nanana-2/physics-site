@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Monatomic gas molecules in container of volume V, temperature T, n mol
+  \fill[black!8] (0,0) rectangle (3.5,2.2);
+  \draw[line width=0.95pt] (0,0) rectangle (3.5,2.2);
+  \node[above, font=\footnotesize] at (1.75,2.25) {$n,\, T$};
+
+  % Single spherical atom with 3 translational axes (x, y, z) emphasized
+  \coordinate (A) at (1.55,1.10);
+  \draw[->, line width=0.75pt] (A) -- (2.25,1.10) node[right, font=\scriptsize] {$v_x$};
+  \draw[->, line width=0.75pt] (A) -- (1.55,1.75) node[above, font=\scriptsize] {$v_y$};
+  \draw[->, line width=0.75pt] (A) -- (1.08,0.68) node[below left=-2pt, font=\scriptsize] {$v_z$};
+  \fill (A) circle (3.2pt);
+
+  % Neighboring molecules
+  \fill (0.65,1.65) circle (2.2pt);
+  \draw[->, line width=0.65pt] (0.65,1.65) -- (0.98,1.92);
+  \fill (2.75,0.55) circle (2.2pt);
+  \draw[->, line width=0.65pt] (2.75,0.55) -- (3.12,0.72);
+  \fill (2.85,1.65) circle (2.2pt);
+  \draw[->, line width=0.65pt] (2.85,1.65) -- (2.52,1.88);
+\end{tikzpicture}
+\end{document}
