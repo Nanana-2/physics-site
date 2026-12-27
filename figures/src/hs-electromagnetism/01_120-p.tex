@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes in 3D oblique view
+  \draw[->, line width=0.4pt] (0,0) -- (0,2.45) node[above, font=\scriptsize] {$z$};
+  \draw[->, line width=0.4pt] (0,0) -- (2.1,0) node[right, font=\scriptsize] {$y$};
+  \draw[->, line width=0.4pt] (0,0) -- (-1.35,-0.72) node[below left, font=\scriptsize] {$x$};
+  \node[below left, font=\scriptsize] at (0.04,-0.02) {$O$};
+
+  % Tilted ring in xy-plane: ellipse rx=1.45, ry=0.48
+  \draw[line width=1.15pt] (0,0) ellipse (1.45 and 0.48);
+  \draw[->, line width=0.45pt] (0,0) -- (1.45,0) node[midway, below, font=\scriptsize] {$a$};
+
+  % Small charge element dq at (1.16, 0.288) on ring: x_ang = 37 deg -> (1.45 cos37, 0.48 sin37) = (1.158, 0.289)
+  \fill (1.158,0.289) circle (1.7pt);
+  \node[right, font=\scriptsize] at (1.22,0.34) {$dq$};
+
+  % Point P(0, 0, z) at (0, 1.80)
+  \fill (0,1.80) circle (1.6pt);
+  \node[left, font=\scriptsize] at (-0.06,1.82) {$\mathrm{P}(0,0,z)$};
+
+  % Distance line from dq to P
+  \draw[dashed, line width=0.6pt] (1.158,0.289) -- (0,1.80)
+    node[midway, right, font=\scriptsize, xshift=1pt] {$\sqrt{a^2+z^2}$};
+
+  % Field dE arrow along z at P
+  \draw[->, line width=0.8pt] (0,1.80) -- (-0.42,2.35) node[left, font=\scriptsize] {$d\boldsymbol{E}$};
+  \node[above left, font=\scriptsize] at (-1.35,0.18) {$Q$};
+\end{tikzpicture}
+\end{document}

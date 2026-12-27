@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Outer shell: outer radius c=1.75, inner radius b=1.18 (annulus filled black!12)
+  \fill[black!12, even odd rule] (0,0) circle (1.75) (0,0) circle (1.18);
+  \draw[line width=0.85pt] (0,0) circle (1.75);
+  \draw[line width=0.85pt] (0,0) circle (1.18);
+
+  % Inner conducting sphere: radius a=0.55
+  \fill[black!18] (0,0) circle (0.55);
+  \draw[line width=0.85pt] (0,0) circle (0.55);
+  \node[font=\scriptsize] at (0,0.24) {$+Q$};
+
+  % Radii arrows
+  \draw[->, line width=0.45pt] (0,0) -- (235:0.55) node[below left, font=\scriptsize, xshift=3pt, yshift=3pt] {$a$};
+  \draw[->, line width=0.45pt] (0,0) -- (168:1.18) node[pos=0.75, above, font=\scriptsize] {$b$};
+  \draw[->, line width=0.45pt] (0,0) -- (10:1.75) node[pos=0.82, above, font=\scriptsize] {$c$};
+
+  % Surface charge annotations
+  \node[font=\scriptsize] at (90:0.95) {$Q_{\mathrm{in}}$};
+  \node[font=\scriptsize] at (315:1.95) {$Q_{\mathrm{out}}$};
+\end{tikzpicture}
+\end{document}

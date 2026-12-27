@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top plate (+sigma_0)
+  \fill[black!22] (-2.2,1.20) rectangle (2.2,1.38);
+  \draw[line width=0.8pt] (-2.2,1.20) rectangle (2.2,1.38);
+  \node[above, font=\scriptsize] at (0,1.40) {$+\sigma_0$};
+
+  % Bottom plate (-sigma_0)
+  \fill[black!22] (-2.2,-1.38) rectangle (2.2,-1.20);
+  \draw[line width=0.8pt] (-2.2,-1.38) rectangle (2.2,-1.20);
+  \node[below, font=\scriptsize] at (0,-1.40) {$-\sigma_0$};
+
+  % Dielectric slab
+  \fill[black!10] (-2.0,-0.62) rectangle (2.0,0.62);
+  \draw[line width=0.85pt] (-2.0,-0.62) rectangle (2.0,0.62);
+  \node[right, font=\scriptsize] at (2.06,0) {$\varepsilon_{\mathrm{r}}$};
+
+  % Polarization charges on top/bottom surfaces of dielectric
+  \foreach \x in {-1.5, -0.5, 0.5, 1.5} {
+    \node[font=\scriptsize] at (\x,0.47) {$-$};
+    \node[font=\scriptsize] at (\x,-0.47) {$+$};
+  }
+  \node[right, font=\scriptsize] at (2.06,0.52) {$-\sigma_{\mathrm{p}}$};
+  \node[right, font=\scriptsize] at (2.06,-0.52) {$+\sigma_{\mathrm{p}}$};
+
+  % Electric field arrows
+  \foreach \x in {-1.1, 0, 1.1} {
+    \draw[->, line width=0.65pt] (\x,1.16) -- (\x,0.68);
+    \draw[->, line width=0.65pt] (\x,-0.68) -- (\x,-1.16);
+  }
+  \draw[->, line width=0.75pt] (0,0.28) -- (0,-0.28) node[midway, right, font=\scriptsize] {$E$};
+  \node[left, font=\scriptsize] at (-1.18,0.92) {$E_0$};
+\end{tikzpicture}
+\end{document}

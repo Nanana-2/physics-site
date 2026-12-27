@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.9,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.55) -- (0,2.75) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Charges at (0, 1.05) and (0, -1.05)
+  \fill[black!15] (0,1.05) circle (0.25);
+  \draw (0,1.05) circle (0.25);
+  \node[font=\scriptsize] at (0,1.05) {$+Q$};
+  \node[left, font=\scriptsize] at (-0.28,1.05) {$a$};
+
+  \fill[black!15] (0,-1.05) circle (0.25);
+  \draw (0,-1.05) circle (0.25);
+  \node[font=\scriptsize] at (0,-1.05) {$-Q$};
+  \node[left, font=\scriptsize] at (-0.28,-1.05) {$-a$};
+
+  % Points A(1.05,0), B(2.35,0), C(0, 2.10)
+  \fill (1.05,0) circle (1.5pt);
+  \node[below, font=\scriptsize] at (0.98,-0.06) {$\mathrm{A}(a,0)$};
+  \fill (2.35,0) circle (1.5pt);
+  \node[below, font=\scriptsize] at (2.48,-0.06) {$\mathrm{B}(\sqrt{3}a,0)$};
+  \fill (0,2.10) circle (1.5pt);
+  \node[left, font=\scriptsize] at (-0.08,2.12) {$\mathrm{C}(0,2a)$};
+
+  % Path A -> B -> C
+  \draw[->, dashed, line width=0.8pt] (1.05,0.08) -- (2.30,0.08);
+  \draw[->, dashed, line width=0.8pt] (2.35,0.06) -- (0.12,2.04);
+\end{tikzpicture}
+\end{document}

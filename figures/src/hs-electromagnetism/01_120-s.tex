@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-3.1,0) -- (3.2,0) node[right, font=\scriptsize] {$z$};
+  \draw[->, line width=0.4pt] (0,-1.55) -- (0,1.65) node[above, font=\scriptsize] {$E_z(z)$};
+  \node[below right, font=\scriptsize] at (0.02,-0.02) {$O$};
+
+  % a = 1.0 -> z_max = a/sqrt(2) = 0.707; scale peak to 1.25: max of z/(1+z^2)^{3/2} is 2/(3 sqrt(3)) = 0.3849 -> coeff = 3.25
+  \draw[line width=1.1pt, domain=-2.9:2.9, samples=100]
+    plot (\x, {3.25 * \x / ((1 + \x*\x)^1.5)});
+
+  % Peak guide lines at +/- 0.707
+  \draw[dashed, line width=0.4pt] (0.707,0) -- (0.707,1.251);
+  \draw[dashed, line width=0.4pt] (-0.707,0) -- (-0.707,-1.251);
+  \node[below, font=\scriptsize] at (0.72,-0.04) {$\dfrac{a}{\sqrt{2}}$};
+  \node[above, font=\scriptsize] at (-0.75,0.04) {$-\dfrac{a}{\sqrt{2}}$};
+\end{tikzpicture}
+\end{document}
