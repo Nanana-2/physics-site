@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Single slit of width a (y in [-0.95, 0.95]), paired strips k (at +0.72) and k+N (at -0.23) separated by a/2 = 0.95
+  \draw[line width=1.4pt] (0,0.95) -- (0,1.50);
+  \draw[line width=1.4pt] (0,-1.50) -- (0,-0.95);
+  \draw[dashed, line width=0.45pt] (-2.0,0) -- (2.3,0);
+
+  % Incident normal plane wave
+  \foreach \y in {-0.65, 0, 0.65} {
+    \draw[->, line width=0.75pt] (-1.95,\y) -- (-1.25,\y);
+  }
+
+  % Width a bracket
+  \draw[<->, line width=0.45pt] (-0.82,-0.95) -- (-0.82,0.95);
+  \node[left, font=\scriptsize] at (-0.84,0.34) {$a$};
+
+  % Paired strips at y = +0.72 and y = -0.23 (sep = 0.95 = a/2)
+  \fill (0,0.72) circle (1.5pt);
+  \fill (0,-0.23) circle (1.5pt);
+  \draw[<->, line width=0.45pt] (-0.14,-0.23) -- (-0.14,0.72);
+  \node[left, font=\scriptsize] at (-0.16,0.34) {$a/2$};
+
+  % Diffracted rays at theta = 26 deg: (0.899, 0.438)
+  \draw[->, line width=0.9pt] (0,0.72) -- (2.25, {0.72 + 2.25*0.4877});
+  \draw[->, line width=0.9pt] (0,-0.23) -- (2.25, {-0.23 + 2.25*0.4877});
+  \draw[dashed, line width=0.45pt] (0,0.72) -- (1.35,0.72);
+  \draw[line width=0.45pt] (0.55,0.72) arc[start angle=0, end angle=26, radius=0.55];
+  \node[font=\scriptsize] at (0.74,0.88) {$\theta$};
+
+  % Path difference (a/2) sin theta
+  \draw[dotted, line width=0.55pt] (0,0.72) -- ({0.95*0.438*0.899}, {-0.23 + 0.95*0.438*0.438});
+  \draw[line width=1.15pt] (0,-0.23) -- ({0.95*0.438*0.899}, {-0.23 + 0.95*0.438*0.438});
+\end{tikzpicture}
+\end{document}

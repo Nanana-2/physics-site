@@ -1,0 +1,48 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Thin film with phase shift pi vs 0
+  \begin{scope}[xshift=0cm]
+    \fill[gray!20] (-1.5,-0.9) rectangle (1.8,0);
+    \draw[line width=0.85pt] (-1.5,0) -- (1.8,0);
+    \draw[line width=0.85pt] (-1.5,-0.9) -- (1.8,-0.9);
+    \node[left, font=\scriptsize] at (-0.9,0.28) {$n_0$};
+    \node[left, font=\scriptsize] at (-0.9,-0.45) {$n\,(>n_0)$};
+    \node[left, font=\scriptsize] at (-0.9,-1.18) {$n_0$};
+
+    % Incident ray -> A(-0.5, 0) -> R1(0.25, 1.0)
+    \draw[->, line width=0.95pt] (-1.25,1.0) -- (-0.5,0);
+    \draw[->, line width=0.95pt] (-0.5,0) -- (0.25,1.0);
+    % Refracted inside -> B(-0.1, -0.9) -> C(0.3, 0) -> R2(1.05, 1.0)
+    \draw[->, line width=0.95pt] (-0.5,0) -- (-0.1,-0.9);
+    \draw[->, line width=0.95pt] (-0.1,-0.9) -- (0.3,0);
+    \draw[->, line width=0.95pt] (0.3,0) -- (1.05,1.0);
+
+    \node[font=\scriptsize] at (-0.50,0.42) {$\pi$};
+    \node[below, font=\scriptsize] at (-0.1,-0.92) {$0$};
+    \draw[<->, line width=0.45pt] (1.4,-0.9) -- (1.4,0) node[midway, right, font=\scriptsize] {$d$};
+  \end{scope}
+
+  % Right: Newton's rings air gap
+  \begin{scope}[xshift=4.2cm, yshift=-0.9cm]
+    \draw[line width=0.85pt] (-1.6,0) -- (1.6,0);
+    % Lens sphere centered at (0, 2.5) radius R = 2.5 -> bottom at (0,0)
+    \draw[line width=1.0pt] (0,2.5) ++(-122:2.5) arc[start angle=-122, end angle=-58, radius=2.5];
+    \draw[line width=0.8pt] (-1.32,1.10) -- (1.32,1.10);
+    \draw[dashed, line width=0.45pt] (0,0) -- (0,2.5);
+    \fill (0,2.5) circle (1.4pt) node[above, font=\scriptsize] {$\mathrm{C}$};
+
+    % Point at r = 1.0 -> y = 2.5 - sqrt(2.5^2 - 1.0^2) = 0.209
+    \draw[dotted, line width=0.5pt] (1.0,0) -- (1.0,0.21);
+    \draw[dashed, line width=0.45pt] (0,2.5) -- (1.0,0.21);
+    \node[left, font=\scriptsize] at (0.48,1.50) {$R$};
+    \draw[<->, line width=0.45pt] (0,-0.25) -- (1.0,-0.25) node[midway, below, font=\scriptsize] {$r$};
+    \draw[line width=0.45pt] (1.15,0) -- (1.15,0.21);
+    \draw[->, line width=0.45pt] (1.15,-0.28) -- (1.15,0);
+    \draw[->, line width=0.45pt] (1.15,0.49) -- (1.15,0.21);
+    \node[right, font=\scriptsize] at (1.18,0.11) {$d$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

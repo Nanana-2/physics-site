@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Magnetic field out of page (\odot)
+  \foreach \x in {0.8, 2.0, 3.2} {
+    \foreach \y in {-1.2, 0.0, 1.2} {
+      \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
+      \fill[blue!70!black] (\x, \y) circle (0.032);
+    }
+  }
+  \node[above right, font=\small, blue!70!black] at (3.25, 1.25) {$\boldsymbol{B}$};
+
+  % Radiation source on left
+  \fill[black!75] (-0.45, -0.22) rectangle (0.0, 0.22);
+  \draw (0, 0) -- (0.2, 0);
+
+  % Track 1: curves upward (beta-)
+  \draw[->, line width=1.05pt, blue!70!black] (0.0, 0.04) .. controls (1.5, 0.20) .. (3.2, 1.40) node[right, font=\small] {$1$};
+  % Track 2: straight (gamma)
+  \draw[->, line width=1.05pt] (0.0, 0.0) -- (3.5, 0.0) node[right, font=\small] {$2$};
+  % Track 3: curves downward (alpha)
+  \draw[->, line width=1.05pt, red!75!black] (0.0, -0.04) .. controls (1.7, -0.14) .. (3.4, -0.85) node[right, font=\small] {$3$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: C1 with +Q0
+  \draw (0, 0) -- (0, 0.75);
+  \draw[line width=1.2pt] (-0.28, 0.75) -- (0.28, 0.75);
+  \draw[line width=1.2pt] (-0.28, 1.00) -- (0.28, 1.00);
+  \draw (0, 1.00) -- (0, 1.85);
+  \node[left, font=\small] at (-0.30, 0.88) {$C_1$};
+  \node[above right, font=\scriptsize] at (0.12, 1.02) {$+Q_0$};
+
+  % Top: Switch S + Coil L
+  \draw (0, 1.85) -- (0.60, 1.85);
+  \fill (0.60, 1.85) circle (0.045);
+  \draw[line width=1.0pt] (0.60, 1.85) -- (1.15, 2.15);
+  \fill (1.20, 1.85) circle (0.045);
+  \node[above, font=\small] at (0.90, 2.15) {$\mathrm{S}$};
+
+  \draw (1.20, 1.85) -- (1.80, 1.85);
+  \foreach \x in {1.80, 2.05, 2.30, 2.55} {
+    \draw[line width=0.95pt] (\x, 1.85) arc (180:0:0.125 and 0.22);
+  }
+  \draw (2.80, 1.85) -- (3.60, 1.85);
+  \node[above, font=\small] at (2.30, 2.12) {$L$};
+
+  % Right: C2 (initially 0)
+  \draw (3.60, 1.85) -- (3.60, 1.00);
+  \draw[line width=1.2pt] (3.32, 1.00) -- (3.88, 1.00);
+  \draw[line width=1.2pt] (3.32, 0.75) -- (3.88, 0.75);
+  \draw (3.60, 0.75) -- (3.60, 0) -- (0, 0);
+  \node[right, font=\small] at (3.90, 0.88) {$C_2$};
+  \node[above left, font=\scriptsize] at (3.48, 1.02) {$q_2$};
+\end{tikzpicture}
+\end{document}

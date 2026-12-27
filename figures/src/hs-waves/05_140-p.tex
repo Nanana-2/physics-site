@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Crystal planes at y = 0.70 and y = -0.50 (d = 1.20)
+  \def\d{1.20}
+  \draw[dashed, line width=0.6pt] (-2.3,0.6) -- (2.3,0.6);
+  \draw[dashed, line width=0.6pt] (-2.3,-0.6) -- (2.3,-0.6);
+  \foreach \x in {-1.8,-0.9,0,0.9,1.8} {
+    \fill (\x,0.6) circle (2.0pt);
+    \fill (\x,-0.6) circle (2.0pt);
+  }
+  \draw[<->, line width=0.45pt] (-2.05,-0.6) -- (-2.05,0.6) node[midway, left, font=\scriptsize] {$d$};
+
+  % Upper X-ray: (-1.7, 1.73) -> A(0, 0.6) -> (1.7, 1.73) (glancing angle theta = 33.7 deg, slope 0.667)
+  \draw[->, line width=0.95pt] (-1.65,1.70) -- (0,0.6);
+  \draw[->, line width=0.95pt] (0,0.6) -- (1.65,1.70);
+  \node[above, font=\scriptsize] at (0,0.68) {$\mathrm{A}$};
+
+  % Lower X-ray parallel: passes B(0, -0.6) -> (1.65, 0.50)?
+  % Same angle 33.7 deg: starts (-1.65, 0.50) -> (0, -0.6)? Wait: 1.65*0.667 = 1.10 -> (-1.65, 0.50) hits (0, -0.6) cleanly!
+  % Wait: let's start lower ray slightly earlier (-2.1, 0.80) -> (0, -0.6) -> (2.1, 0.80)
+  \draw[->, line width=0.95pt] (-2.10,0.80) -- (0,-0.6);
+  \draw[->, line width=0.95pt] (0,-0.6) -- (2.10,0.80);
+
+  % Perpendicular drops from A(0, 0.6) onto incoming & outgoing lower ray:
+  % Incoming unit dir = (0.832, -0.555). Foot = (0,0.6) projected onto (0,-0.6) + t*(0.832, -0.555):
+  % dot((0,1.2), (0.832, -0.555)) = -0.666 -> Foot1 = (-0.554, -0.231)
+  % Outgoing unit dir = (0.832, +0.555). Foot2 = (+0.554, -0.231)
+  \draw[dotted, line width=0.55pt] (0,0.6) -- (-0.554,-0.231);
+  \draw[dotted, line width=0.55pt] (0,0.6) -- (0.554,-0.231);
+  \draw[line width=1.2pt] (-0.554,-0.231) -- (0,-0.6) -- (0.554,-0.231);
+
+  % Angles theta
+  \draw[line width=0.45pt] (-0.65,0.6) arc[start angle=180, end angle=146, radius=0.65];
+  \node[font=\scriptsize] at (-0.82,0.78) {$\theta$};
+  \draw[line width=0.45pt] (-0.65,-0.6) arc[start angle=180, end angle=146, radius=0.65];
+  \node[font=\scriptsize] at (-0.82,-0.42) {$\theta$};
+\end{tikzpicture}
+\end{document}

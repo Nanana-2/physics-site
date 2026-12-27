@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Horizontal wavelength axis lambda (m)
+  \draw[->, line width=0.65pt] (-0.2, 0) -- (6.2, 0) node[right, font=\small] {$\lambda$};
+
+  % Lyman series m=1 (UV: ~91 to 121 nm -> x = 0.5 to 1.0)
+  \draw[dashed, line width=0.5pt] (0.45, -0.1) -- (0.45, 1.55);
+  \foreach \x in {0.52, 0.60, 0.72, 1.00} {
+    \draw[line width=1.1pt, blue!70!black] (\x, 0) -- (\x, 1.45);
+  }
+  \node[above, font=\scriptsize, blue!70!black] at (0.72, 1.50) {$m=1$};
+  \node[below, font=\scriptsize] at (1.00, -0.05) {$\lambda_{\mathrm{L1}}$};
+
+  % Balmer series m=2 (Visible: ~365 to 656 nm -> x = 2.0 to 3.4)
+  \draw[dashed, line width=0.5pt] (1.95, -0.1) -- (1.95, 1.55);
+  \foreach \x in {2.05, 2.20, 2.50, 3.35} {
+    \draw[line width=1.1pt, red!75!black] (\x, 0) -- (\x, 1.45);
+  }
+  \node[above, font=\scriptsize, red!75!black] at (2.65, 1.50) {$m=2$};
+  \node[below, font=\scriptsize] at (1.95, -0.05) {$\lambda_{\min}$};
+  \node[below, font=\scriptsize] at (3.35, -0.05) {$\lambda_{\mathrm{B1}}$};
+
+  % Paschen series m=3 (IR: ~820 to 1875 nm -> x = 4.2 to 5.6)
+  \draw[dashed, line width=0.5pt] (4.15, -0.1) -- (4.15, 1.55);
+  \foreach \x in {4.25, 4.45, 4.80, 5.50} {
+    \draw[line width=1.1pt, black!70] (\x, 0) -- (\x, 1.45);
+  }
+  \node[above, font=\scriptsize] at (4.85, 1.50) {$m=3$};
+\end{tikzpicture}
+\end{document}

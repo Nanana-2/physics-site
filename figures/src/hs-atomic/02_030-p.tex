@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Circular orbit radius r_n around proton +e
+  \draw[dashed, line width=0.55pt] (0, 0) circle (1.35);
+  \draw[line width=1.0pt, blue!70!black]
+    plot[domain=0:360, samples=180] ({(1.35 + 0.14*sin(5*\x))*cos(\x)}, {(1.35 + 0.14*sin(5*\x))*sin(\x)});
+
+  \fill[red!75!black] (0, 0) circle (0.12);
+  \node[below, font=\small, red!75!black] at (0, -0.14) {$+e$};
+
+  % Electron at angle 35 deg
+  \coordinate (E) at ({1.35*cos(35)}, {1.35*sin(35)});
+  \fill[black!85] (E) circle (0.09);
+  \node[right, font=\small] at (1.18, 0.72) {$-e,\ m$};
+
+  % Radius r_n and tangent velocity v_n
+  \draw[dashed, line width=0.55pt] (0, 0) -- (E) node[midway, below right, font=\small] {$r_n$};
+  \draw[->, line width=0.95pt, red!75!black] (E) -- ({1.35*cos(35) - 0.85*sin(35)}, {1.35*sin(35) + 0.85*cos(35)}) node[above left, font=\small] {$\boldsymbol{v}_n$};
+\end{tikzpicture}
+\end{document}

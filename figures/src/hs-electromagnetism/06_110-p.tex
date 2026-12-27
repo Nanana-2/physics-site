@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Bottom AC source V_tilde(t)
+  \draw (0, 0) -- (1.85, 0);
+  \draw[line width=0.9pt] (2.15, 0) circle (0.30);
+  \draw[line width=0.8pt] (1.98, 0) .. controls (2.07, 0.20) and (2.23, -0.20) .. (2.32, 0);
+  \draw (2.45, 0) -- (4.30, 0);
+  \node[below, font=\small] at (2.15, -0.34) {$\tilde{V}(t) = V_0 e^{i\omega t}$};
+
+  % Left and right vertical wires up to top branch y = 1.85
+  \draw (0, 0) -- (0, 1.85);
+  \draw (4.30, 0) -- (4.30, 1.85);
+
+  % Top left: Resistor R
+  \draw (0, 1.85) -- (0.60, 1.85) -- (0.68, 1.99) -- (0.80, 1.71) -- (0.92, 1.99) -- (1.04, 1.71) -- (1.16, 1.99) -- (1.24, 1.85) -- (1.85, 1.85);
+  \node[above, font=\small] at (0.92, 2.02) {$R$};
+  \draw[->, line width=0.85pt] (0.12, 2.05) -- (0.55, 2.05) node[midway, above, font=\scriptsize] {$I(t)$};
+
+  % Parallel L and C between x = 1.85 and x = 3.85
+  % Upper parallel branch: Coil L at y = 2.40
+  \draw (1.85, 1.85) -- (1.85, 2.40) -- (2.30, 2.40);
+  \foreach \x in {2.30, 2.55, 2.80, 3.05} {
+    \draw[line width=0.95pt] (\x, 2.40) arc (180:0:0.125 and 0.22);
+  }
+  \draw (3.30, 2.40) -- (3.85, 2.40) -- (3.85, 1.85) -- (4.30, 1.85);
+  \node[above, font=\small] at (2.80, 2.66) {$L$};
+
+  % Lower parallel branch: Capacitor C at y = 1.30
+  \draw (1.85, 1.85) -- (1.85, 1.30) -- (2.70, 1.30);
+  \draw[line width=1.2pt] (2.70, 1.04) -- (2.70, 1.56);
+  \draw[line width=1.2pt] (2.94, 1.04) -- (2.94, 1.56);
+  \draw (2.94, 1.30) -- (3.85, 1.30) -- (3.85, 1.85);
+  \node[below, font=\small] at (2.82, 1.02) {$C$};
+\end{tikzpicture}
+\end{document}

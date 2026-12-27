@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Flat glass plate y in [-0.35, 0]
+  \fill[gray!22] (-2.1,-0.35) rectangle (2.1,0);
+  \draw[line width=0.85pt] (-2.1,-0.35) rectangle (2.1,0);
+
+  % Plano-convex lens centered at (0, 2.8), R = 2.8
+  \draw[line width=1.0pt] (0,2.8) ++(-128:2.8) arc[start angle=-128, end angle=-52, radius=2.8];
+  \draw[line width=0.95pt] (-1.72,1.08) -- (1.72,1.08);
+  \draw[dashed, line width=0.45pt] (0,0) -- (0,2.8);
+  \fill (0,2.8) circle (1.5pt) node[above, font=\scriptsize] {$\mathrm{C}$};
+
+  % Radius r = 1.25 -> y = 2.8 - sqrt(2.8^2 - 1.25^2) = 0.294
+  \draw[dashed, line width=0.45pt] (0,2.8) -- (1.25,0.294);
+  \node[right, font=\scriptsize] at (0.62,1.72) {$R$};
+  \draw[->, line width=0.85pt] (1.25,1.85) -- (1.25,0);
+  \draw[->, line width=0.85pt] (1.37,0) -- (1.37,1.85);
+
+  \draw[<->, line width=0.45pt] (0,-0.55) -- (1.25,-0.55) node[midway, below, font=\scriptsize] {$r$};
+  \draw[line width=0.45pt] (1.52,0) -- (1.52,0.294);
+  \draw[->, line width=0.45pt] (1.52,-0.28) -- (1.52,0);
+  \draw[->, line width=0.45pt] (1.52,0.58) -- (1.52,0.294);
+  \node[right, font=\scriptsize] at (1.56,0.15) {$d$};
+\end{tikzpicture}
+\end{document}
