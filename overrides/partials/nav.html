@@ -11,8 +11,8 @@
     <p class="drawer__heading side-heading"><span class="side-heading__icon">{% include ".icons/fontawesome/solid/compass.svg" %}</span>分野・ページ</p>
     <ul class="drawer__links">
       {% for item in nav %}
-        {% if item.title == '物理数学' and item.children %}
-          {#- 物理数学はその場で開いて分野を選ぶ（一覧ページへは飛ばさない） -#}
+        {% if item.title in ('物理数学', '高校物理') and item.children %}
+          {#- 物理数学・高校物理はその場で開いて分野を選ぶ（一覧ページへは飛ばさない） -#}
           <li>
             <details class="drawer__group"{% if item.active %} open{% endif %}>
               <summary class="drawer__link drawer__toggle{% if item.active %} is-current{% endif %}">

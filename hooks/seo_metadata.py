@@ -14,6 +14,11 @@ import yaml
 
 
 SUBJECT_NAMES = {
+    "15hs_mechanics": "高校力学",
+    "16hs_thermodynamics": "高校熱力学",
+    "17hs_waves": "高校波動",
+    "18hs_electromagnetism": "高校電磁気学",
+    "19hs_atomic": "高校原子物理",
     "01mechanics": "力学",
     "02electromagnetism": "電磁気学",
     "03thermodynamics": "熱力学",
@@ -31,8 +36,8 @@ SUBJECT_NAMES = {
 }
 
 PAGE_DESCRIPTIONS = {
-    "index.md": "力学・電磁気学・熱力学・量子力学・統計力学・物性物理学と物理数学の演習問題と解答・解説を掲載する問題集サイト、Practice Physics です。",
-    "tags.md": "大学物理の演習問題を、分野・章・難易度・キーワードから絞り込んで探せます。",
+    "index.md": "高校物理から，大学の力学・電磁気学・熱力学・量子力学・統計力学・物性物理学と物理数学の演習問題と解答・解説を掲載する問題集サイト、Practice Physics です。",
+    "tags.md": "高校物理・大学物理・物理数学の演習問題を、分野・章・難易度・キーワードから絞り込んで探せます。",
     "exam.md": "好きな問題を8問まで選んで、問題用紙と解答・解説を印刷できます。",
     "tag-index.md": "Practice Physics で使用している基本・標準・発展の難易度タグを確認できます。",
     "books.md": "大学物理の学習と演習問題の作成で参考にした教科書・参考書を、分野別に紹介します。",
