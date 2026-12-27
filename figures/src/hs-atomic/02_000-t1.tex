@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Rutherford scattering by nucleus +Ze
+  \begin{scope}[shift={(0,0)}]
+    \fill[red!75!black] (1.6, 0) circle (0.11);
+    \node[below right, font=\small, red!75!black] at (1.65, -0.05) {$+Ze$};
+
+    % Nearly undeflected upper path
+    \draw[->, line width=0.8pt, blue!70!black] (-0.8, 0.95) .. controls (1.2, 0.96) .. (2.9, 1.35);
+    % Largely deflected middle path
+    \draw[->, line width=0.95pt, blue!70!black] (-0.8, 0.42) .. controls (0.85, 0.45) .. (0.3, 1.55);
+    % Head-on rebounding path
+    \draw[->, line width=0.95pt, blue!70!black] (-0.8, 0.0) -- (1.05, 0.0);
+    \draw[->, line width=0.85pt, dashed, blue!70!black] (1.05, -0.10) -- (-0.7, -0.10);
+    \node[left, font=\small] at (-0.85, 0.42) {$\alpha$};
+  \end{scope}
+
+  % Right: Hydrogen spectral lines along wavelength lambda
+  \begin{scope}[shift={(4.4, -0.5)}]
+    \draw[->, line width=0.65pt] (-0.2, 0) -- (3.6, 0) node[right, font=\small] {$\lambda$};
+    % Lyman lines (UV)
+    \foreach \x in {0.35, 0.48, 0.65, 0.90} {
+      \draw[line width=1.1pt, blue!70!black] (\x, 0) -- (\x, 1.35);
+    }
+    % Balmer lines (Visible)
+    \foreach \x in {1.45, 1.65, 1.95, 2.55} {
+      \draw[line width=1.1pt, red!75!black] (\x, 0) -- (\x, 1.35);
+    }
+    \node[above, font=\scriptsize, blue!70!black] at (0.62, 1.40) {$m=1$};
+    \node[above, font=\scriptsize, red!75!black] at (1.95, 1.40) {$m=2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

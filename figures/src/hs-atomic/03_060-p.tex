@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Proton H-1 + stationary Li-7
+  \begin{scope}[shift={(0,0)}]
+    \fill[blue!70!black] (-0.9, 0) circle (0.11);
+    \node[above, font=\small, blue!70!black] at (-0.9, 0.14) {${}_1^1\mathrm{H}$};
+    \draw[->, line width=0.85pt, blue!70!black] (-0.75, 0) -- (-0.25, 0);
+
+    \fill[black!20] (0.3, 0) circle (0.28);
+    \draw[line width=1.0pt] (0.3, 0) circle (0.28);
+    \node[font=\small] at (0.3, 0) {${}_3^7\mathrm{Li}$};
+  \end{scope}
+
+  % Right: Two He-4 nuclei flying apart oppositely
+  \begin{scope}[shift={(4.0, 0)}]
+    \fill[red!75!black] (-0.45, 0) circle (0.17);
+    \draw[->, line width=1.0pt, red!75!black] (-0.65, 0) -- (-1.65, 0) node[above, font=\small] {${}_2^4\mathrm{He}\ (K_\alpha)$};
+
+    \fill[red!75!black] (0.45, 0) circle (0.17);
+    \draw[->, line width=1.0pt, red!75!black] (0.65, 0) -- (1.65, 0) node[above, font=\small] {${}_2^4\mathrm{He}\ (K_\alpha)$};
+  \end{scope}
+
+  \draw[->, line width=0.8pt] (1.05, 0) -- (1.80, 0);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Random nuclei decaying over time: t = 0 (N0) -> t = T (N0/2) -> t = 2T (N0/4)
+  \begin{scope}[shift={(0,0)}]
+    \draw[line width=0.8pt] (-0.5, -0.5) rectangle (0.5, 0.5);
+    \foreach \x/\y in {-0.25/0.25, 0.25/0.25, -0.25/-0.25, 0.25/-0.25, -0.25/0.0, 0.25/0.0, 0.0/0.25, 0.0/-0.25} {
+      \fill[blue!70!black] (\x, \y) circle (0.07);
+    }
+    \node[below, font=\small] at (0, -0.60) {$t=0\ (N_0)$};
+  \end{scope}
+
+  \draw[->, line width=0.8pt] (0.7, 0) -- (1.3, 0);
+
+  \begin{scope}[shift={(2.0, 0)}]
+    \draw[line width=0.8pt] (-0.5, -0.5) rectangle (0.5, 0.5);
+    \foreach \x/\y in {-0.25/0.25, 0.25/-0.25, -0.25/0.0, 0.0/0.25} {
+      \fill[blue!70!black] (\x, \y) circle (0.07);
+    }
+    \foreach \x/\y in {0.25/0.25, -0.25/-0.25, 0.25/0.0, 0.0/-0.25} {
+      \draw[line width=0.6pt, black!40] (\x, \y) circle (0.07);
+    }
+    \node[below, font=\small] at (0, -0.60) {$t=T\ (\frac{1}{2}N_0)$};
+  \end{scope}
+
+  \draw[->, line width=0.8pt] (2.7, 0) -- (3.3, 0);
+
+  \begin{scope}[shift={(4.0, 0)}]
+    \draw[line width=0.8pt] (-0.5, -0.5) rectangle (0.5, 0.5);
+    \foreach \x/\y in {-0.25/0.25, 0.25/-0.25} {
+      \fill[blue!70!black] (\x, \y) circle (0.07);
+    }
+    \foreach \x/\y in {0.25/0.25, -0.25/-0.25, -0.25/0.0, 0.25/0.0, 0.0/0.25, 0.0/-0.25} {
+      \draw[line width=0.6pt, black!40] (\x, \y) circle (0.07);
+    }
+    \node[below, font=\small] at (0, -0.60) {$t=2T\ (\frac{1}{4}N_0)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

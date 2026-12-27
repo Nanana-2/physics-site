@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Mass defect schematic (separated nucleons -> bound nucleus)
+  \begin{scope}[shift={(0, 0.7)}]
+    \fill[red!75!black] (-0.30, 0.35) circle (0.12);
+    \fill[red!75!black] (0.30, -0.35) circle (0.12);
+    \fill[blue!70!black] (0.30, 0.35) circle (0.12);
+    \fill[blue!70!black] (-0.30, -0.35) circle (0.12);
+    \draw[->, line width=0.85pt] (0.65, 0) -- (1.35, 0) node[midway, above, font=\scriptsize] {$\Delta m$};
+    \fill[red!75!black] (1.90, 0.10) circle (0.12);
+    \fill[blue!70!black] (2.10, 0.10) circle (0.12);
+    \fill[blue!70!black] (1.90, -0.10) circle (0.12);
+    \fill[red!75!black] (2.10, -0.10) circle (0.12);
+    \node[below, font=\scriptsize] at (2.00, -0.38) {$\Delta E = \Delta m c^2$};
+  \end{scope}
+
+  % Right: Binding energy per nucleon curve
+  \begin{scope}[shift={(3.5, -0.15)}]
+    \draw[->, line width=0.6pt] (-0.2, 0) -- (3.6, 0) node[right, font=\small] {$A$};
+    \draw[->, line width=0.6pt] (0, -0.2) -- (0, 2.0) node[above, font=\small] {$E_B/A$};
+    \draw[line width=1.1pt, blue!70!black]
+      (0.15, 0.25) .. controls (0.35, 1.55) and (0.75, 1.72) .. (1.05, 1.75)
+      .. controls (1.65, 1.75) and (2.60, 1.55) .. (3.25, 1.45);
+    \fill (1.05, 1.75) circle (0.045);
+    \node[below, font=\scriptsize] at (1.05, -0.04) {$56$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

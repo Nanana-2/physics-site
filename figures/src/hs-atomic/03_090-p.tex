@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left: Pair annihilation e- + e+ -> 2 gamma
+  \begin{scope}[shift={(0, 0)}]
+    \fill[blue!70!black] (-0.25, 0.25) circle (0.09);
+    \node[above, font=\small, blue!70!black] at (-0.25, 0.36) {$e^-$};
+    \fill[red!75!black] (0.25, -0.25) circle (0.09);
+    \node[below, font=\small, red!75!black] at (0.25, -0.36) {$e^+$};
+
+    \draw[->, decorate, decoration={snake, amplitude=1.6pt, segment length=5pt}, line width=0.9pt] (-0.35, 0) -- (-1.65, 0) node[above, font=\small] {$\gamma$};
+    \draw[->, decorate, decoration={snake, amplitude=1.6pt, segment length=5pt}, line width=0.9pt] (0.35, 0) -- (1.65, 0) node[above, font=\small] {$\gamma$};
+  \end{scope}
+
+  % Right: Pair creation gamma + e- -> e- + e+ + e-
+  \begin{scope}[shift={(4.4, 0)}]
+    \draw[->, decorate, decoration={snake, amplitude=1.6pt, segment length=5pt}, line width=0.9pt] (-1.55, 0) -- (-0.20, 0) node[midway, above, font=\small] {$h\nu$};
+    \fill[blue!70!black] (0, 0) circle (0.09);
+    \node[below, font=\small, blue!70!black] at (0, -0.14) {$e^-$};
+
+    \draw[->, line width=0.95pt, blue!70!black] (0.15, 0.12) -- (1.35, 0.45) node[right, font=\scriptsize] {$e^-$};
+    \draw[->, line width=0.95pt, red!75!black] (0.15, 0.0) -- (1.35, 0.0) node[right, font=\scriptsize] {$e^+$};
+    \draw[->, line width=0.95pt, blue!70!black] (0.15, -0.12) -- (1.35, -0.45) node[right, font=\scriptsize] {$e^-$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
