@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Right-handed axes: x right (1, 0), y back-up (0.55, 0.42), z up (0, 1)
+  \draw[->, line width=0.65pt] (-0.8, 0) -- (2.6, 0) node[right, font=\small] {$x$};
+  \draw[->, line width=0.65pt] (-0.4, -0.3) -- (1.4, 1.08) node[above right, font=\small] {$y$};
+  \draw[->, line width=0.65pt] (0, -0.4) -- (0, 3.6) node[above, font=\small] {$z$};
+  \node[below left, font=\small] at (0, 0) {$\mathrm{O}$};
+
+  % Uniform B along +z
+  \draw[->, line width=0.75pt, blue!70!black] (-1.3, 0.6) -- (-1.3, 3.0) node[left, font=\small] {$\boldsymbol{B}$};
+
+  % Helix starting at O with v0 in xz-plane at angle theta to +z:
+  % x(t) = r sin(wt), y(t) = r (cos(wt) - 1), z(t) = vz t
+  % Projected onto 2D: X = 0.72*sin(\x r) + 0.55*0.72*(cos(\x r)-1), Y = 0.25*\x + 0.42*0.72*(cos(\x r)-1)
+  \draw[line width=1.05pt] plot[domain=0:8.2, samples=160]
+    ({0.68*sin(\x r) + 0.37*(cos(\x r) - 1)}, {0.26*\x + 0.28*(cos(\x r) - 1)});
+
+  % Initial velocity v0 in xz-plane at angle theta from +z toward +x
+  \draw[->, line width=1.0pt, red!75!black] (0, 0) -- (0.72, 1.10) node[right, font=\small] {$\boldsymbol{v}_0$};
+  \draw[line width=0.6pt] (0, 0.58) arc (90:57:0.58);
+  \node[font=\small] at (0.20, 0.75) {$\theta$};
+
+  % Particle at O
+  \fill[white] (0, 0) circle (0.12);
+  \draw (0, 0) circle (0.12);
+  \node[font=\tiny] at (0, 0) {$+$};
+
+  % Pitch p between t=0 (0,0) and t=T (0, 1.63)
+  \draw[dashed, line width=0.5pt] (0, 1.63) -- (-1.85, 1.63);
+  \draw[dashed, line width=0.5pt] (0, 0) -- (-1.85, 0);
+  \draw[<->, line width=0.6pt] (-1.75, 0) -- (-1.75, 1.63) node[midway, left, font=\small] {$p$};
+
+  % Radius r illustration near top loop
+  \fill (-0.37, 1.35) circle (0.045);
+  \draw[<->, line width=0.55pt] (-0.37, 1.35) -- (0.31, 1.35) node[midway, below, font=\scriptsize] {$r$};
+\end{tikzpicture}
+\end{document}

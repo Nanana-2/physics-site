@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.85pt]
+  % Left panel: two perpendicular wires at (-d,0) and (+d,0), point P(0,d)
+  \begin{scope}[shift={(0,0)}]
+    \draw[->, line width=0.6pt] (-2.3, 0) -- (2.3, 0) node[right, font=\small] {$x$};
+    \draw[->, line width=0.6pt] (0, -1.6) -- (0, 2.2) node[above, font=\small] {$y$};
+    \node[below left, font=\small] at (0, 0) {$\mathrm{O}$};
+
+    % Wire at x = -d (into page: \otimes, I)
+    \fill[white] (-1.2, 0) circle (0.18);
+    \draw (-1.2, 0) circle (0.18);
+    \draw (-1.32, -0.12) -- (-1.08, 0.12);
+    \draw (-1.32, 0.12) -- (-1.08, -0.12);
+    \node[below, font=\small] at (-1.2, -0.22) {$-d$};
+    \node[above, font=\small] at (-1.2, 0.24) {$I$};
+
+    % Wire at x = +d (out of page: \odot, 2I)
+    \fill[white] (1.2, 0) circle (0.18);
+    \draw (1.2, 0) circle (0.18);
+    \fill (1.2, 0) circle (0.055);
+    \node[below, font=\small] at (1.2, -0.22) {$d$};
+    \node[above, font=\small] at (1.2, 0.24) {$2I$};
+
+    % Point P(0, d)
+    \fill (0, 1.2) circle (0.06);
+    \node[above right, font=\small] at (0, 1.2) {$\mathrm{P}(0,d)$};
+    \draw[dashed, line width=0.5pt] (-1.2, 0) -- (0, 1.2) -- (1.2, 0);
+  \end{scope}
+
+  % Right panel: circular loop radius a at O, straight wire at x = 2a
+  \begin{scope}[shift={(6.0, 0)}]
+    \draw[->, line width=0.6pt] (-1.6, 0) -- (3.0, 0) node[right, font=\small] {$x$};
+    \draw[->, line width=0.6pt] (0, -1.6) -- (0, 2.2) node[above, font=\small] {$y$};
+    \node[below left, font=\small] at (0, 0) {$\mathrm{O}$};
+    \fill (0, 0) circle (0.05);
+
+    % Circular loop radius a = 1.0
+    \draw[line width=1.0pt] (0, 0) circle (1.0);
+    \draw[->, line width=1.0pt] (1.0, -0.05) -- (1.0, 0.15);
+    \draw[->, line width=1.0pt] (-1.0, 0.05) -- (-1.0, -0.15);
+    \node[above left, font=\small] at (-0.7, 0.7) {$I$};
+    \draw[->, line width=0.6pt] (0, 0) -- (0.707, 0.707) node[midway, above left, font=\small] {$a$};
+
+    % Straight wire at x = 2a = 2.0, downward current I_0
+    \draw[line width=1.0pt] (2.0, -1.45) -- (2.0, 1.95);
+    \draw[->, line width=1.0pt] (2.0, 0.9) -- (2.0, 0.25) node[midway, right, font=\small] {$I_0$};
+    \node[below right, font=\small] at (2.0, 0) {$2a$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
