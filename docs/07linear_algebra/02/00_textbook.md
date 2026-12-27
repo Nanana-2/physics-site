@@ -66,7 +66,7 @@ $\det A = 0$ となる正方行列や，式の本数と未知数の個数が異�
 $m \times n$ 行列 $A$ による方程式 $A\boldsymbol{x} = \boldsymbol{b}$ の解の有無は次の条件で決まります。
 
 - $\operatorname{rank} A = \operatorname{rank} [A \mid \boldsymbol{b}]$ のときに限り解が存在します。
-- 解が存在するとき，解空間の自由度である任意定数の個数は $n - \operatorname{rank} A$ になります。
+- 解が存在するとき，解集合の自由度である任意定数の個数は $n - \operatorname{rank} A$ になります。
 </div>
 
 <aside class="rigor-note" data-summary="解の存在条件が次元定理とつながる理由" markdown>
