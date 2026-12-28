@@ -2638,23 +2638,18 @@ html { scroll-behavior: smooth; }
 /* 4つのボタンは同じ幅にし，下の節と同じ幅 44rem の列にそろえる */
 .home-entry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; max-width: 44rem; margin: 1.8rem auto 0; }
 .home-entry__link {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: block; padding: .55rem 1rem; background: #262626; color: #fff !important;
+  display: block; padding: .55rem 1rem; color: #fff !important;
   font-size: .75rem; letter-spacing: .06em; text-align: center; text-shadow: none;
-  transition: color .3s;
-}
-/* 押す・マウスを乗せると，斜めの黄色の面が左下から滑り込んで地を塗りかえる */
-.home-entry__link::before {
-  content: ""; position: absolute; top: 0; left: 0; z-index: -1;
-  width: 150%; height: 500%;
-  background: var(--site-star);
-  transform: translateX(-130%) translateY(-25%) rotate(45deg);
-  transition: transform .6s cubic-bezier(.25, .8, .25, 1);
+  /* 押す・マウスを乗せると，斜めの縁をもつ黄色の面が左から滑り込んで地を塗りかえる。
+     面は幅 250% の斜めの塗り分けで，位置をずらして動かす（ボタンの縦横の比が変わっても角が残らない） */
+  background-color: #262626;
+  background-image: linear-gradient(60deg, var(--site-star) 50%, transparent 50%);
+  background-repeat: no-repeat; background-size: 250% 100%; background-position: 100% 0;
+  transition: background-position .5s ease-in-out, color .2s;
 }
 /* 文字は，黄色が半分ほど覆ってから黒に変える（先に変えると暗い地の上で読めなくなる） */
-.home-entry__link:is(:hover, :focus-visible, :active) { color: #1f1f1f !important; transition: color .2s .12s; }
-.home-entry__link:is(:hover, :focus-visible, :active)::before { transform: translateX(-9%) translateY(-25%) rotate(45deg); }
-@media (prefers-reduced-motion: reduce) { .home-entry__link, .home-entry__link::before { transition: none; } }
+.home-entry__link:is(:hover, :focus-visible, :active) { background-position: 0 0; color: #1f1f1f !important; transition: background-position .5s ease-in-out, color .2s .2s; }
+@media (prefers-reduced-motion: reduce) { .home-entry__link, .home-entry__link:is(:hover, :focus-visible, :active) { transition: none; } }
 @media (max-width: 600px) {
   /* スマホでは，下の節の左右の端にそろえる */
   .home-entry { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 1.3rem; margin-right: 1.3rem; }
