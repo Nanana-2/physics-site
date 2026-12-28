@@ -20,7 +20,10 @@ type: textbook
 空間のある 1 点を**波源**といいます。波源が周期 $T$，振動数 $f = \dfrac{1}{T}$，振幅 $A$ で単振動をすると，その振動が速さ $v$ で周囲へ伝わっていきます。1 回の振動の時間 $T$ の間に波が進む距離を**波長** $\lambda$ といいます。時間 $T$ に距離 $\lambda$ 進むことから，波の速さ $v$ について次の基本式が成り立ちます。
 
 $$
-v = \frac{\lambda}{T} = f\lambda
+\begin{aligned}
+v &= \frac{\lambda}{T} \\
+&= f\lambda
+\end{aligned}
 $$
 
 波の姿をグラフで描くときは，**横軸が位置 $x$ のグラフ**と**横軸が時刻 $t$ のグラフ**を明確に区別します。前者はある時刻における空間の波形を表し，後者はある位置における媒質の時間変化を表します。$y\text{-}x$ 図から媒質の動く向きを読み取るには，下の図のように波全体を進行方向へわずかに進めた破線の波形を描きます。そのうえで実線から破線への変位の向きを見ます。
@@ -33,20 +36,34 @@ $$
 
 また波には**横波**と**縦波**の 2 種類があります。横波はロープの波のように媒質の振動方向が進行方向に垂直な波であり，縦波は音波のように媒質の振動方向が進行方向に平行な波です。縦波の変位も正の向きに $90^\circ$ 回転して横波のように表示することができます。この表示では $y = 0$ で傾きが負の位置が媒質の最も集まった**密**な点であり，傾きが正の位置が最も広がった**疎**な点になります。
 
-原点 $x = 0$ が $y(0, t) = A\sin\left(2\pi\dfrac{t}{T}\right)$ と振動している場合を考えます。$x$ 軸の正の向きに速さ $v$ で波が伝わるとき，位置 $x$ の時刻 $t$ における変位は原点より時間 $\dfrac{x}{v}$ だけ前の振動に等しくなります。関係式 $\dfrac{x}{vT} = \dfrac{x}{\lambda}$ を用いて整理すると，**正弦進行波の式**が得られます。
+原点 $x = 0$ が次の式で振動している場合を考えます。
+
+$$
+y(0, t) = A\sin\left(2\pi\frac{t}{T}\right)
+$$
+
+$x$ 軸の正の向きに速さ $v$ で波が伝わるとき，位置 $x$ の時刻 $t$ における変位は原点より時間 $\dfrac{x}{v}$ だけ前の振動に等しくなります。波の基本式 $vT = \lambda$ を用いて $\dfrac{x}{vT}$ を $\dfrac{x}{\lambda}$ に書き換えると，**正弦進行波の式**が得られます。
 
 $$
 y(x, t) = A\sin\left\{2\pi\left(\frac{t}{T} - \frac{x}{\lambda}\right)\right\}
 $$
 
-負の向きに進む波では $\dfrac{x}{\lambda}$ の符号が逆になり，$2\pi\left(\dfrac{t}{T} + \dfrac{x}{\lambda}\right)$ となります。
+負の向きに進む波では $\dfrac{x}{\lambda}$ の符号が逆になります。
+
+$$
+y(x, t) = A\sin\left\{2\pi\left(\frac{t}{T} + \frac{x}{\lambda}\right)\right\}
+$$
 
 <div class="tb-box" data-title="波の基本式と正弦進行波の式" markdown>
 $$
 \begin{aligned}
-v &= f\lambda = \frac{\lambda}{T} \\
-y(x, t) &= A\sin\left\{2\pi\left(\frac{t}{T} - \frac{x}{\lambda}\right)\right\}
+v &= f\lambda \\
+&= \frac{\lambda}{T}
 \end{aligned}
+$$
+
+$$
+y(x, t) = A\sin\left\{2\pi\left(\frac{t}{T} - \frac{x}{\lambda}\right)\right\}
 $$
 
 波が 1 周期 $T$ の間に進む距離が波長 $\lambda$ です。$x$ 軸正の向きに進む進行波の変位は時間遅れ $t - \dfrac{x}{v}$ を通じて表されます。
@@ -55,7 +72,13 @@ $$
 <aside class="rigor-note" data-summary="波数と角振動数による表示および1次元波動方程式" markdown>
 大学の物理学では，波長あたり $2\pi$ の空間周波数である**波数** $k = \dfrac{2\pi}{\lambda}$ と**角振動数** $\omega = \dfrac{2\pi}{T}$ を用います。このとき進行波を $y(x, t) = A\sin(kx - \omega t)$ と表し，実部をとる複素指数表示 $A e^{i(kx - \omega t)}$ も使います。波の速さは位相速度 $v = \dfrac{\omega}{k}$ となります。
 
-さらに正弦波に限らず任意の関数形 $F(x - vt)$ や $G(x + vt)$ で表される波は，すべて 1 次元の**波動方程式** $\dfrac{\partial^2 y}{\partial t^2} = v^2\dfrac{\partial^2 y}{\partial x^2}$ を満たします。ばねでつないだ多数の質点の連続極限から波動方程式が導かれる過程は [連続体への極限](../../01mechanics/06/06_050.md) で，波動方程式と一般解は [波動方程式とダランベールの解](../../08differential_equations/05/05_020.md) で扱います。
+さらに正弦波に限らず任意の関数形 $F(x - vt)$ や $G(x + vt)$ で表される波は，すべて次の 1 次元の**波動方程式**を満たします。
+
+$$
+\frac{\partial^2 y}{\partial t^2} = v^2\frac{\partial^2 y}{\partial x^2}
+$$
+
+ばねでつないだ多数の質点の連続極限から波動方程式が導かれる過程は [連続体への極限](../../01mechanics/06/06_050.md) で，波動方程式と一般解は [波動方程式とダランベールの解](../../08differential_equations/05/05_020.md) で扱います。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -70,10 +93,22 @@ $$
 
 2 つの波が同じ空間で出会うとき，ある時刻およびある位置における合成波の変位 $y$ はそれぞれの波が単独で作る変位 $y_1$ と $y_2$ の単純な和 $y = y_1 + y_2$ になります。これを**重ね合わせの原理**といいます。2 つの波は重なり合ったあとも，互いに何の影響も受けることなくもとの形と速さを保ったまま通り過ぎていきます。
 
-同じ振幅，同じ波長，同じ速さをもち，互いに逆向きに進む 2 つの正弦波 $y_1 = A\sin\left\{2\pi\left(\dfrac{t}{T} - \dfrac{x}{\lambda}\right)\right\}$ と $y_2 = A\sin\left\{2\pi\left(\dfrac{t}{T} + \dfrac{x}{\lambda}\right)\right\}$ が重なる場合を考えます。三角関数の和積の公式から波形が空間を移動しない**定常波**が生じます。
+同じ振幅，同じ波長，同じ速さをもち，互いに逆向きに進む次の 2 つの正弦波が重なる場合を考えます。
 
 $$
-y = y_1 + y_2 = 2A\cos\left(2\pi\frac{x}{\lambda}\right)\sin\left(2\pi\frac{t}{T}\right)
+\begin{aligned}
+y_1 &= A\sin\left\{2\pi\left(\frac{t}{T} - \frac{x}{\lambda}\right)\right\} \\
+y_2 &= A\sin\left\{2\pi\left(\frac{t}{T} + \frac{x}{\lambda}\right)\right\}
+\end{aligned}
+$$
+
+三角関数の和積の公式から波形が空間を移動しない**定常波**が生じます。
+
+$$
+\begin{aligned}
+y &= y_1 + y_2 \\
+&= 2A\cos\left(2\pi\frac{x}{\lambda}\right)\sin\left(2\pi\frac{t}{T}\right)
+\end{aligned}
 $$
 
 位置 $x$ に依存する係数 $2A\cos\left(2\pi\dfrac{x}{\lambda}\right)$ が $0$ になる場所は常に動かず，ここを**節**といいます。振幅が最大値 $2A$ になる場所は大きく振動し，ここを**腹**といいます。隣り合う節と節の間隔，および腹と腹の間隔はともに $\dfrac{\lambda}{2}$ です。
@@ -90,13 +125,30 @@ $$
 波がすき間の後ろへ回り込む現象を**回折**といい，波面の各点が新しい球面波の波源になるという**ホイヘンスの原理**によって説明されます。異なる速さの媒質の境界へ波が入射するときも振動数 $f$ は変わりません。速さ $v$ に比例して波長 $\lambda$ が変化するため進行方向が曲がる**屈折**が起こり，入射角 $i$ と屈折角 $r$ の間に屈折の法則が成り立ちます。
 
 $$
-\frac{\sin i}{\sin r} = \frac{v_1}{v_2} = \frac{\lambda_1}{\lambda_2} = n_{12}
+\begin{aligned}
+\frac{\sin i}{\sin r} &= \frac{v_1}{v_2} \\
+&= \frac{\lambda_1}{\lambda_2} \\
+&= n_{12}
+\end{aligned}
 $$
 
 <div class="tb-box" data-title="定常波・干渉・屈折の基本条件" markdown>
 - **定常波の節の間隔と腹の間隔**：$\dfrac{\lambda}{2}$
-- **同位相の 2 波源の干渉**：負でない整数 $m$ に対して強め合いは $|r_1 - r_2| = m\lambda$，弱め合いは $|r_1 - r_2| = \left(m + \dfrac{1}{2}\right)\lambda$
-- **屈折の法則**：振動数 $f$ は不変であり，$\dfrac{\sin i}{\sin r} = \dfrac{v_1}{v_2} = \dfrac{\lambda_1}{\lambda_2} = n_{12}$
+- **同位相の 2 波源の干渉**：負でない整数 $m$ に対して強め合いは $|r_1 - r_2| = m\lambda$，弱め合いは次式で与えられます。
+
+$$
+|r_1 - r_2| = \left(m + \frac{1}{2}\right)\lambda
+$$
+
+- **屈折の法則**：振動数 $f$ は不変であり，次の関係が成り立ちます。
+
+$$
+\begin{aligned}
+\frac{\sin i}{\sin r} &= \frac{v_1}{v_2} \\
+&= \frac{\lambda_1}{\lambda_2} \\
+&= n_{12}
+\end{aligned}
+$$
 </div>
 
 <aside class="rigor-note" data-summary="境界条件による位相変化と波動方程式の変数分離" markdown>
