@@ -258,11 +258,11 @@
     <section class="home-hero" style="background-image: url('{{ hero_small }}');">
       <div class="home-hero__inner">
         <h1 class="home-hero__title home-hero__title--wordmark"><img src="{{ 'assets/wordmark.svg' | url }}" alt="{{ config.site_name }}" width="75" height="14"></h1>
-        <p class="home-hero__lead"><span>高校物理から大学院入試まで，物理と物理数学の問題{{ page.meta.problem_total }}問を，解答・解説つきで載せています。</span><span>分野を選んで基本から順に解くことも，東大院試の過去問に挑むことも，好きな問題を選んで試験の形で印刷することもできます。</span></p>
+        <p class="home-hero__lead"><span>高校物理から大学院入試まで，物理と物理数学の問題{{ page.meta.problem_total }}問を，解答・解説つきで載せています。</span></p>
         <nav class="home-entry" aria-label="はじめる">
-          <a class="home-entry__link home-entry__link--main" href="#fields">分野から選ぶ<span aria-hidden="true">↓</span></a>
-          <a class="home-entry__link" href="{{ 'pastexam/' | url }}">院試過去問を解く<span aria-hidden="true">→</span></a>
-          <a class="home-entry__link" href="{{ 'exam/' | url }}">問題を印刷する<span aria-hidden="true">→</span></a>
+          <a class="home-entry__link home-entry__link--main" href="#fields"><span class="home-entry__name">分野から選ぶ<span aria-hidden="true">↓</span></span><span class="home-entry__sub">高校物理・大学物理・物理数学</span></a>
+          <a class="home-entry__link" href="{{ 'pastexam/' | url }}"><span class="home-entry__name">院試過去問を解く<span aria-hidden="true">→</span></span><span class="home-entry__sub">東大理物 令和8年度〜平成8年度</span></a>
+          <a class="home-entry__link" href="{{ 'exam/' | url }}"><span class="home-entry__name">問題を印刷する<span aria-hidden="true">→</span></span><span class="home-entry__sub">選んだ問題を試験の形に</span></a>
         </nav>
       </div>
     </section>
