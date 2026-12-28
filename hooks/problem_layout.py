@@ -1008,7 +1008,7 @@ def _home(html: str, page, config) -> str:
         _home_heading("分野から選ぶ", "fields")
         # 高校物理は大学の物理の上に置く。高校物理を置いたので，大学の欄の見出しは「大学物理」にする
         + (f'<h3 class="home-subhead">高校物理</h3><div class="home-tiles">{hs_tiles}</div>' if hs_tiles else "")
-        + f'<h3 class="home-subhead" id="university">{"大学物理" if hs_tiles else "物理"}</h3><div class="home-tiles">{tiles}</div>'
+        + f'<h3 class="home-subhead">{"大学物理" if hs_tiles else "物理"}</h3><div class="home-tiles">{tiles}</div>'
         + (f'<h3 class="home-subhead">物理数学</h3><div class="home-tiles home-tiles--4">{math_tiles}</div>' if math_tiles else "")
         + legend
         # 院試過去問の入口：大学ごとのタイル（略称と年度の範囲）
