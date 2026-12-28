@@ -5,28 +5,29 @@
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
   % Center of mass G at (0, 0)
   \fill (0, 0) circle (0.055);
-  \node[below left, font=\small] at (0, -0.02) {$\mathrm{G}$};
+  \node[below right, font=\small] at (0.02, -0.03) {$\mathrm{G}$};
 
-  % Nucleus orbit (small radius r_N = 0.50) and Electron orbit (large radius r_e = 1.60)
-  \draw[dashed, line width=0.6pt, red!75!black] (0, 0) circle (0.50);
-  \draw[dashed, line width=0.6pt, blue!70!black] (0, 0) circle (1.60);
+  % Nucleus orbit (r_N = 0.72) and Electron orbit (r_e = 1.80)
+  \draw[dashed, line width=0.6pt, black!60] (0, 0) circle (0.72);
+  \draw[dashed, line width=0.6pt, black!75] (0, 0) circle (1.80);
 
-  % Line joining nucleus (-r_N, 0) and electron (+r_e, 0) tilted by 25 deg
-  \coordinate (N) at ({-0.50*cos(25)}, {-0.50*sin(25)});
-  \coordinate (E) at ({1.60*cos(25)}, {1.60*sin(25)});
-  \draw[line width=0.7pt] (N) -- (E);
+  % Line joining nucleus (-r_N) and electron (+r_e) tilted by 30 deg
+  \coordinate (N) at ({-0.72*cos(30)}, {-0.72*sin(30)});
+  \coordinate (E) at ({1.80*cos(30)}, {1.80*sin(30)});
+  \draw[line width=0.75pt] (N) -- (E);
 
-  % Nucleus (+Ze, M)
-  \fill[red!75!black] (N) circle (0.12);
-  \node[below left, font=\small, red!75!black] at (N) {$+Ze,\ M$};
+  % Nucleus (+Ze, M) placed cleanly inside outer orbit
+  \fill[black!25] (N) circle (0.12);
+  \draw[line width=0.95pt] (N) circle (0.12);
+  \node[below, font=\small] at ({-0.72*cos(30) + 0.08}, {-0.72*sin(30) - 0.14}) {$+Ze,\ M$};
 
   % Electron (-e, m)
-  \fill[blue!70!black] (E) circle (0.09);
-  \node[above right, font=\small, blue!70!black] at (E) {$-e,\ m$};
+  \fill[black!85] (E) circle (0.09);
+  \node[below right, font=\small] at ({1.84*cos(30)}, {1.84*sin(30) - 0.02}) {$-e,\ m$};
 
-  % Labels r_N, r_e, and angular speed omega_n
-  \node[above left, font=\scriptsize] at (-0.22, -0.05) {$r_{\mathrm{N}}$};
-  \node[below right, font=\scriptsize] at (0.75, 0.30) {$r_{\mathrm{e}}$};
-  \draw[->, line width=0.75pt] ({1.85*cos(15)}, {1.85*sin(15)}) arc (15:48:1.85) node[above right, font=\small] {$\omega_n$};
+  % Labels r_N, r_e, and angular speed omega_n cleanly separated
+  \node[above left, font=\scriptsize] at (-0.16, -0.05) {$r_{\mathrm{N}}$};
+  \node[below right, font=\scriptsize] at (0.88, 0.44) {$r_{\mathrm{e}}$};
+  \draw[->, line width=0.75pt] ({2.02*cos(48)}, {2.02*sin(48)}) arc (48:82:2.02) node[above right, font=\small] {$\omega_n$};
 \end{tikzpicture}
 \end{document}
