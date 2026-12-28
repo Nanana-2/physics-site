@@ -85,7 +85,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="束縛力を出さずに一般化座標で運動方程式を立てる" markdown>
-糸の張力 $T$ や垂直抗力 $N$ を毎回描いて消去する代わりに，自由度が増えた複雑な系では拘束条件を満たす一般化座標 $q$ で運動エネルギー $K$ と位置エネルギー $U$ を作り，ラグランジアン $L = K - U$ にオイラー・ラグランジュ方程式 $\dfrac{d}{dt}\dfrac{\partial L}{\partial \dot{q}} - \dfrac{\partial L}{\partial q} = 0$ を立てます。内力である束縛力を登場させずに全体の運動方程式が1本で得られ，束縛力自体を知りたいときはラグランジュ未定乗数法で幾何条件から直接取り出します。
+糸の張力 $T$ や垂直抗力 $N$ を毎回描いて消去する代わりに，自由度が増えた複雑な系では拘束条件を満たす一般化座標 $q$ で運動エネルギー $K$ と位置エネルギー $U$ を作り，ラグランジアン $L = K - U$ にオイラー・ラグランジュ方程式を立てます。
+
+$$
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}} - \frac{\partial L}{\partial q} = 0
+$$
+
+内力である束縛力を登場させずに全体の運動方程式が1本で得られ，束縛力自体を知りたいときはラグランジュ未定乗数法で幾何条件から直接取り出します。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -119,7 +125,19 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="運動方程式の一般形と変数分離法による積分を見る" markdown>
-質量が変化するロケットなどの運動も統一的に扱うため，運動量 $\boldsymbol{p} = m\boldsymbol{v}$ の時間微分を用いて運動方程式を $\dfrac{d\boldsymbol{p}}{dt} = \boldsymbol{F}$ と表します。空気抵抗を受ける落下の運動方程式では，$a = \dfrac{dv}{dt}$ とおくと $m\dfrac{dv}{dt} = mg - kv$ という1階の微分方程式になり，変数分離法で両辺を積分すると曲線 $v(t) = v_\infty(1 - e^{-kt/m})$ が得られます。さらに速い落下では抵抗が $c v^2$ に比例するようになり，同じ手順で双曲線関数 $\tanh$ を含む解を求めることができます。
+質量が変化するロケットなどの運動も統一的に扱うため，運動量 $\boldsymbol{p} = m\boldsymbol{v}$ の時間微分を用いて運動方程式を表します。
+
+$$
+\frac{d\boldsymbol{p}}{dt} = \boldsymbol{F}
+$$
+
+空気抵抗を受ける落下の運動方程式では，$a = \dfrac{dv}{dt}$ とおくと1階の微分方程式になります。
+
+$$
+m\frac{dv}{dt} = mg - kv
+$$
+
+変数分離法で両辺を積分すると曲線 $v(t) = v_\infty(1 - e^{-kt/m})$ が得られます。さらに速い落下では抵抗が $c v^2$ に比例するようになり，同じ手順で双曲線関数 $\tanh$ を含む解を求めることができます。
 </aside>
 
 <section class="related" aria-label="発展・関連" markdown>

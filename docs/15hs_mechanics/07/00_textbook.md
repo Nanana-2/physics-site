@@ -21,7 +21,14 @@ type: textbook
 半径 $A$ の円周上を角速度 $\omega$ で等速円運動する点を $x$ 軸上へ垂直に射影すると，その点の位置は $x(t) = A\cos(\omega t)$，あるいは初期位相 $\phi$ を含めて $x(t) = A\cos(\omega t - \phi)$ で表されます。この $A$ を**振幅**，$\omega$ を**角振動数**といい，1往復にかかる**周期** $T$ と1秒あたりの振動回数である**振動数** $f$ は次の関係で結ばれます。
 
 $$
-T = \frac{2\pi}{\omega}, \qquad f = \frac{1}{T} = \frac{\omega}{2\pi}
+T = \frac{2\pi}{\omega}
+$$
+
+$$
+\begin{aligned}
+f &= \frac{1}{T} \\
+&= \frac{\omega}{2\pi}
+\end{aligned}
 $$
 
 等速円運動の大きさ $A\omega$ の速度と大きさ $A\omega^2$ の向心加速度をそれぞれ $x$ 軸に射影すると，単振動の速度 $v(t)$ と加速度 $a(t)$ が得られます。特に加速度は常に振動中心を向き，位置に比例する $a = -\omega^2 x$ という式を満たします。
@@ -34,22 +41,38 @@ $$
 したがって質量 $m$ の物体に，振動中心 $x_0$ に向かう向きに大きさ $K|x - x_0|$ の**復元力**が働いて運動方程式 $ma = -K(x - x_0)$ が成り立つとき，物体は $x_0$ を中心とする角振動数 $\omega = \sqrt{\dfrac{K}{m}}$ の単振動を行います。周期と振動の最大値は次の式で決まります。
 
 $$
-T = 2\pi\sqrt{\frac{m}{K}}, \qquad v_{\max} = A\omega, \qquad a_{\max} = A\omega^2
+T = 2\pi\sqrt{\frac{m}{K}}
+$$
+
+$$
+v_{\max} = A\omega
+$$
+
+$$
+a_{\max} = A\omega^2
 $$
 
 <div class="tb-box" data-title="単振動の運動方程式と周期" markdown>
 $$
-ma = -K(x - x_0), \qquad \omega = \sqrt{\frac{K}{m}}, \qquad T = 2\pi\sqrt{\frac{m}{K}}
+ma = -K(x - x_0)
+$$
+
+$$
+\omega = \sqrt{\frac{K}{m}}
+$$
+
+$$
+T = 2\pi\sqrt{\frac{m}{K}}
 $$
 
 振動中心は合力が $0$ になるつり合いの位置であり，変位 $(x - x_0)$ の比例定数 $K$ と質量 $m$ から角振動数と周期が一意に定まります。
 </div>
 
 <aside class="rigor-note" data-summary="運動方程式を2階微分方程式として解き初期条件から形を定める" markdown>
-円運動の正射影から得られた $x(t) = A\cos(\omega t - \phi)$ が復元力 $F = -Kx$ の働く運動のすべてを尽くしている理由は，運動方程式が2階線形常微分方程式になるためです。
+円運動の正射影から得られた $x(t) = A\cos(\omega t - \phi)$ が復元力 $F = -Kx$ の働く運動のすべてを尽くしている理由は，運動方程式が2階線形常微分方程式になるためです。$\omega = \sqrt{\dfrac{K}{m}}$ とおくと次のように表されます。
 
 $$
-\frac{d^2 x}{dt^2} + \omega^2 x = 0 \qquad \left(\omega = \sqrt{\frac{K}{m}}\right)
+\frac{d^2 x}{dt^2} + \omega^2 x = 0
 $$
 
 2階の微分方程式の解は独立な2つの関数 $\cos\omega t$ と $\sin\omega t$ の線形結合 $x(t) = C_1\cos\omega t + C_2\sin\omega t$ として過不足なく表されます。時刻 $t = 0$ の位置 $x_0$ と初速度 $v_0$ を代入すると $C_1 = x_0$，$C_2 = \dfrac{v_0}{\omega}$ と2つの定数が一意に決まり，三角関数の合成によって $A = \sqrt{x_0^2 + (v_0/\omega)^2}$ をもつ $x(t) = A\cos(\omega t - \phi)$ へと必ずまとめられます。
@@ -83,7 +106,15 @@ $$
 
 <div class="tb-box" data-title="代表的な単振動の周期とエネルギー保存" markdown>
 $$
-T_{\mathrm{s}} = 2\pi\sqrt{\frac{m}{k}}, \qquad T_{\mathrm{p}} = 2\pi\sqrt{\frac{l}{g}}, \qquad \frac{1}{2}mv^2 + \frac{1}{2}K(x - x_0)^2 = \frac{1}{2}KA^2
+T_{\mathrm{s}} = 2\pi\sqrt{\frac{m}{k}}
+$$
+
+$$
+T_{\mathrm{p}} = 2\pi\sqrt{\frac{l}{g}}
+$$
+
+$$
+\frac{1}{2}mv^2 + \frac{1}{2}K(x - x_0)^2 = \frac{1}{2}KA^2
 $$
 
 ここで $T_{\mathrm{s}}$ はばね振り子の周期，$T_{\mathrm{p}}$ は単振り子の周期です。一定の重力や垂直抗力が加わっても周期 $2\pi\sqrt{m/K}$ は変わらず，振動中心だけが力のつり合い点へ移動します。

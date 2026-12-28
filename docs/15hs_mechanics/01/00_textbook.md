@@ -59,18 +59,55 @@ $$
 初速度 $v_0$，一定の加速度 $a$ で時刻 $0$ に $x = 0$ を出発した物体について，時刻 $t$ の速度 $v$ と変位 $x$ は次の3式で結ばれます。
 
 $$
-\begin{aligned}
-v &= v_0 + at \\
-x &= v_0 t + \frac{1}{2}at^2 \\
-v^2 - v_0^2 &= 2ax
-\end{aligned}
+v = v_0 + at
+$$
+
+$$
+x = v_0 t + \frac{1}{2}at^2
+$$
+
+$$
+v^2 - v_0^2 = 2ax
 $$
 </div>
 
 <aside class="rigor-note" data-summary="加速度が変化する運動も微分と積分で統一的に扱う" markdown>
-ばねの運動や空気抵抗を受ける落下では加速度が時刻や速度とともに変わるため，傾きが一定の $v\text{-}t$ グラフは使えません。より一般的には，瞬間の速度を $v(t) = \dfrac{dx}{dt}$，加速度を $a(t) = \dfrac{dv}{dt} = \dfrac{d^2 x}{dt^2}$ と微分で定義しておき，逆に時間で積分して $v(t) = v(0) + \displaystyle\int_0^t a(t')\,dt'$ と $x(t) = x(0) + \displaystyle\int_0^t v(t')\,dt'$ を計算します。加速度 $a$ が一定のときはこの積分が定数の積分になり，等加速度直線運動の2つの基本式がそのまま導かれます。
+ばねの運動や空気抵抗を受ける落下では加速度が時刻や速度とともに変わるため，傾きが一定の $v\text{-}t$ グラフは使えません。より一般的には，瞬間の速度 $v(t)$ と加速度 $a(t)$ を微分で定義します。
 
-また，時間を含まない3つ目の式も，合成関数の微分 $a = \dfrac{dv}{dx}\dfrac{dx}{dt} = v\dfrac{dv}{dx} = \dfrac{d}{dx}\left(\dfrac{1}{2}v^2\right)$ を位置 $x$ で積分して一般化することができ，これが第4章の運動エネルギーと仕事の定理につながります。
+$$
+v(t) = \frac{dx}{dt}
+$$
+
+$$
+\begin{aligned}
+a(t) &= \frac{dv}{dt} \\
+&= \frac{d^2 x}{dt^2}
+\end{aligned}
+$$
+
+逆に，時間について積分すると速度と位置が得られます。
+
+$$
+v(t) = v(0) + \int_0^t a(t')\,dt'
+$$
+
+$$
+x(t) = x(0) + \int_0^t v(t')\,dt'
+$$
+
+加速度 $a$ が一定のときはこの積分が定数の積分になり，等加速度直線運動の2つの基本式がそのまま導かれます。
+
+また，時間を含まない3つ目の式も，合成関数の微分を用いると位置 $x$ による積分へ一般化することができます。
+
+$$
+\begin{aligned}
+a &= \frac{dv}{dx}\frac{dx}{dt} \\
+&= v\frac{dv}{dx} \\
+&= \frac{d}{dx}\left(\frac{1}{2}v^2\right)
+\end{aligned}
+$$
+
+この関係を位置 $x$ で積分したものが第4章の運動エネルギーと仕事の定理につながります。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -154,7 +191,14 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="座標軸の回転と平面極座標における速度・加速度を見る" markdown>
-斜面への斜方投射で座標軸を角度 $\alpha$ だけ傾けた操作は，回転行列による直交座標の回転変換にあたります。直交軸は空間に固定されているため各成分を独立に微分・積分することができますが，円運動や惑星運動のように中心からの距離 $r$ と角度 $\theta$ を使う平面極座標では，単位ベクトル $\boldsymbol{e}_r$，$\boldsymbol{e}_\theta$ 自体が時間とともに回転します。そのため極座標表示では基底ベクトルの時間微分 $\dfrac{d\boldsymbol{e}_r}{dt} = \dot{\theta}\,\boldsymbol{e}_\theta$，$\dfrac{d\boldsymbol{e}_\theta}{dt} = -\dot{\theta}\,\boldsymbol{e}_r$ を取り入れて速度と加速度を表します。
+斜面への斜方投射で座標軸を角度 $\alpha$ だけ傾けた操作は，回転行列による直交座標の回転変換にあたります。直交軸は空間に固定されているため各成分を独立に微分・積分することができますが，円運動や惑星運動のように中心からの距離 $r$ と角度 $\theta$ を使う平面極座標では，単位ベクトル $\boldsymbol{e}_r$，$\boldsymbol{e}_\theta$ 自体が時間とともに回転します。そのため極座標表示では基底ベクトルの時間微分を取り入れて速度と加速度を表します。
+
+$$
+\begin{aligned}
+\frac{d\boldsymbol{e}_r}{dt} &= \dot{\theta}\,\boldsymbol{e}_\theta \\
+\frac{d\boldsymbol{e}_\theta}{dt} &= -\dot{\theta}\,\boldsymbol{e}_r
+\end{aligned}
+$$
 </aside>
 
 <section class="related" aria-label="発展・関連" markdown>
