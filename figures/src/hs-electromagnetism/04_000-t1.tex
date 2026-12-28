@@ -8,11 +8,12 @@
     \draw[line width=1.4pt] (0, -1.4) -- (0, 1.5);
     \draw[->, line width=1.2pt] (0, 0.2) -- (0, 1.1) node[right, font=\small] {$I$};
     % Concentric field ellipse
-    \draw[line width=0.75pt, blue!70!black] (0, -0.15) ellipse (0.95 and 0.34);
-    \draw[->, line width=0.75pt, blue!70!black] (0.95, -0.18) -- (0.95, -0.05);
-    \draw[->, line width=0.75pt, blue!70!black] (-0.25, -0.49) -- (0.20, -0.49);
-    \node[right, font=\small, blue!70!black] at (1.0, -0.15) {$\boldsymbol{H}$};
-    \draw[dashed, line width=0.55pt] (0, -0.15) -- (0.95, -0.15) node[midway, above, font=\scriptsize] {$r$};
+    \draw[line width=0.75pt, black!65] (0, -0.15) ellipse (0.95 and 0.34);
+    \draw[->, line width=0.75pt, black!65] (0.95, -0.18) -- (0.95, -0.05);
+    \draw[->, line width=0.75pt, black!65] (-0.25, -0.49) -- (0.20, -0.49);
+    \node[right, font=\small, black!75] at (1.0, -0.15) {$\boldsymbol{H}$};
+    \draw[dashed, line width=0.55pt] (0, -0.15) -- (0.95, -0.15);
+    \node[above, font=\scriptsize] at (0.48, -0.13) {$r$};
   \end{scope}
 
   % Panel 2: Circular coil
@@ -20,7 +21,7 @@
     \draw[line width=1.1pt] (0, 0) ellipse (1.15 and 0.50);
     \draw[->, line width=1.0pt] (0.15, -0.50) -- (0.45, -0.49);
     \node[below right, font=\small] at (0.55, -0.42) {$I$};
-    \draw[->, line width=0.85pt, blue!70!black] (0, -1.05) -- (0, 1.25) node[above, font=\small] {$\boldsymbol{H}$};
+    \draw[->, line width=0.85pt, black!65] (0, -1.05) -- (0, 1.25) node[above, font=\small, black!75] {$\boldsymbol{H}$};
     \draw[dashed, line width=0.55pt] (0, 0) -- (-1.15, 0) node[midway, above, font=\scriptsize] {$a$};
   \end{scope}
 
@@ -28,9 +29,9 @@
   \begin{scope}[shift={(8.2, 0)}]
     % Core axis / field lines inside
     \foreach \y in {-0.32, 0.0, 0.32} {
-      \draw[->, line width=0.65pt, blue!70!black] (-1.45, \y) -- (1.45, \y);
+      \draw[->, line width=0.65pt, black!60] (-1.45, \y) -- (1.45, \y);
     }
-    \node[right, font=\small, blue!70!black] at (1.48, 0.0) {$\boldsymbol{H}$};
+    \node[right, font=\small, black!75] at (1.48, 0.0) {$\boldsymbol{H}$};
 
     % Solenoid coils (5 loops)
     \foreach \x in {-1.0, -0.5, 0.0, 0.5, 1.0} {

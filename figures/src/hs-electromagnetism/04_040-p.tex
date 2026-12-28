@@ -3,14 +3,14 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Magnetic field out of page (\odot) grid
+  % Magnetic field out of page (\odot) grid avoiding (r, 0) label at (1.6, -0.25)
   \foreach \x in {-0.8, 0.4, 1.6, 2.8, 4.0} {
-    \foreach \y in {-1.6, -0.5, 0.6, 1.7} {
-      \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
-      \fill[blue!70!black] (\x, \y) circle (0.032);
+    \foreach \y in {-1.65, -0.80, 0.80, 1.70} {
+      \draw[line width=0.5pt, black!55] (\x, \y) circle (0.10);
+      \fill[black!55] (\x, \y) circle (0.032);
     }
   }
-  \node[right, font=\small, blue!70!black] at (4.25, 1.7) {$\boldsymbol{B}$};
+  \node[right, font=\small, black!75] at (4.25, 1.70) {$\boldsymbol{B}$};
 
   % Coordinate axes
   \draw[->, line width=0.65pt] (-1.2, 0) -- (4.3, 0) node[right, font=\small] {$x$};
@@ -23,12 +23,12 @@
   \node[below, font=\small] at (1.6, -0.05) {$(r, 0)$};
   \draw[dashed, line width=0.6pt] (1.6, 0) -- (2.73, 1.13) node[midway, above left, font=\small] {$r$};
 
-  % Particle +q at (0,0) entering +y with velocity v and force F toward +x
+  % Particle +q at (0,0) entering +y with velocity v and force f toward +x
   \fill[white] (0, 0) circle (0.14);
   \draw (0, 0) circle (0.14);
   \node[font=\scriptsize] at (0, 0) {$+$};
   \draw[->, line width=1.0pt] (0, 0.16) -- (0, 1.15) node[left, font=\small] {$\boldsymbol{v}$};
-  \draw[->, line width=1.0pt, red!75!black] (0.16, 0) -- (0.95, 0) node[above, font=\small] {$\boldsymbol{f}$};
+  \draw[->, line width=1.05pt] (0.16, 0) -- (0.95, 0) node[above, font=\small] {$\boldsymbol{f}$};
 
   % Clockwise motion arrows along circle
   \draw[->, line width=1.0pt] (1.50, 1.60) -- (1.75, 1.60);

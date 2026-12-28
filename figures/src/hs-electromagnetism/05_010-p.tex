@@ -7,12 +7,12 @@
   \begin{scope}[shift={(0,0)}]
     \foreach \x in {-1.2, 0.0, 1.2} {
       \foreach \y in {-1.1, 0.0, 1.1} {
-        \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
-        \draw[line width=0.5pt, blue!70!black] (\x-0.07, \y-0.07) -- (\x+0.07, \y+0.07);
-        \draw[line width=0.5pt, blue!70!black] (\x-0.07, \y+0.07) -- (\x+0.07, \y-0.07);
+        \draw[line width=0.5pt, black!55] (\x, \y) circle (0.10);
+        \draw[line width=0.5pt, black!55] (\x-0.07, \y-0.07) -- (\x+0.07, \y+0.07);
+        \draw[line width=0.5pt, black!55] (\x-0.07, \y+0.07) -- (\x+0.07, \y-0.07);
       }
     }
-    \node[above right, font=\small, blue!70!black] at (1.25, 1.1) {$\boldsymbol{B}$};
+    \node[above right, font=\small, black!75] at (1.25, 1.1) {$\boldsymbol{B}$};
 
     \draw[line width=1.4pt] (0, 0) circle (0.95);
     \draw[->, line width=0.6pt] (0, 0) -- (0.67, 0.67) node[midway, above left, font=\small] {$a$};
@@ -25,7 +25,7 @@
     \draw[->, line width=0.65pt] (0, -0.25) -- (0, 2.3) node[above, font=\small] {$B(t)$};
     \node[below left, font=\small] at (0, 0) {$0$};
 
-    \draw[line width=1.15pt, blue!70!black] (0, 0) -- (0.9, 1.7) -- (1.8, 1.7) -- (3.6, 0);
+    \draw[line width=1.15pt] (0, 0) -- (0.9, 1.7) -- (1.8, 1.7) -- (3.6, 0);
 
     \draw[dashed, line width=0.5pt] (0.9, 0) -- (0.9, 1.7) -- (0, 1.7);
     \draw[dashed, line width=0.5pt] (1.8, 0) -- (1.8, 1.7);

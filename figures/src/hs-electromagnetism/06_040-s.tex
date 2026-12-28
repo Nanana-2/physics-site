@@ -3,16 +3,13 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Axes: omega horizontal, I_0 vertical
   \draw[->, line width=0.65pt] (-0.3, 0) -- (4.6, 0) node[right, font=\small] {$\omega$};
   \draw[->, line width=0.65pt] (0, -0.3) -- (0, 2.55) node[above, font=\small] {$I_0(\omega)$};
   \node[below left, font=\small] at (0, 0) {$0$};
 
-  % Resonance curve: I_0(w) = 2.1 / sqrt(1 + 5.0*(w/1.6 - 1.6/w)^2)
-  \draw[line width=1.15pt, blue!70!black]
+  \draw[line width=1.15pt]
     plot[domain=0.08:4.2, samples=140] (\x, {2.1 / sqrt(1 + 5.0*((\x/1.6) - (1.6/\x))^2)});
 
-  % Peak at (1.6, 2.1)
   \draw[dashed, line width=0.55pt] (1.6, 0) -- (1.6, 2.1) -- (0, 2.1);
   \fill (1.6, 2.1) circle (0.055);
   \node[below, font=\small] at (1.6, -0.05) {$\omega_0$};

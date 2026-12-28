@@ -6,20 +6,20 @@
   % Region x < 0: field B out of page (\odot)
   \foreach \x in {-2.2, -1.0} {
     \foreach \y in {-1.6, 0.0, 1.6} {
-      \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
-      \fill[blue!70!black] (\x, \y) circle (0.032);
+      \draw[line width=0.5pt, black!55] (\x, \y) circle (0.10);
+      \fill[black!55] (\x, \y) circle (0.032);
     }
   }
-  \node[above, font=\small, blue!70!black] at (-1.6, 2.2) {$B$};
+  \node[above, font=\small, black!75] at (-1.6, 2.2) {$B$};
 
   % Region x > 0: field 2B out of page (\odot, denser)
   \foreach \x in {0.6, 1.5, 2.4} {
     \foreach \y in {-1.6, -0.55, 0.55, 1.6} {
-      \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
-      \fill[blue!70!black] (\x, \y) circle (0.032);
+      \draw[line width=0.5pt, black!55] (\x, \y) circle (0.10);
+      \fill[black!55] (\x, \y) circle (0.032);
     }
   }
-  \node[above, font=\small, blue!70!black] at (1.5, 2.2) {$2B$};
+  \node[above, font=\small, black!75] at (1.5, 2.2) {$2B$};
 
   % Axes
   \draw[->, line width=0.6pt] (-2.7, 0) -- (2.9, 0) node[right, font=\small] {$x$};
@@ -27,40 +27,19 @@
   \node[below left, font=\small] at (0, 0) {$\mathrm{O}$};
 
   % Trajectory: r2 = 0.65 in x > 0, r1 = 1.30 in x < 0
-  % Start at (0,0) heading +x -> clockwise semicircle radius 0.65 centered at (0, -0.65) to (0, -1.30)
-  \draw[->, line width=1.05pt, red!75!black] (0, 0) arc (90:-20:0.65);
-  \draw[line width=1.05pt, red!75!black] (0, 0) arc (90:-90:0.65);
-  % Next in x < 0: clockwise semicircle radius 1.30 centered at (0, 0) from (0, -1.30) to (0, +1.30)
-  \draw[->, line width=1.05pt, red!75!black] (0, -1.30) arc (270:170:1.30);
-  \draw[line width=1.05pt, red!75!black] (0, -1.30) arc (270:90:1.30);
-  % Next small semicircle in x > 0 from (0, 1.30) centered at (0, 0.65) to (0, 0)
-  %Wait: (0, +1.30) is +2r2 -> next semicircle goes downward to (0,0)! No!
-  %Wait: y_end = +1.30; in x>0, center is at y = +1.30 - 0.65 = +0.65, ends at (0, 0)! Let's check!
-  % At t=0: starts (0,0), goes DOWN to (0, -2r2), then UP to (0, -2r2 + 2r1) = (0, +2r2)!
-  %Wait: let's show 1 full cycle clearly: (0,0) -> (0,-2r2) -> (0,+2r2), and then continuing clockwise into x>0 to (0, 0) -> no, (0,+2r2) going +x goes DOWN to (0,0)??
-  % WAIT A SECOND! CHECK THIS PHYSICS RIGHT NOW!
-  % At (0,0), velocity is +x, F = q(v x B) = -y -> goes DOWN to (0, -2r2).
-  % At (0, -2r2), velocity is -x, entering x < 0, F = q((-v xhat) x (+B zhat)) = +y -> goes UP to (0, -2r2 + 2r1) = (0, +2r2)!
-  % At (0, +2r2), velocity is +x, entering x > 0, it is at (0, +2r2) with velocity +x -> goes DOWN to (0, 0)!!
-  % Wait: let's re-read 04_100.md! What did 04_100.md compute for \Delta y?!
-  % In 04_100.md, did it write \Delta y = +2r2 (from (0,0) to (0, +2r2))?! Look: +2r2 IS positive, Wait: if after 1 cycle it's at (0, +2r2), the NEXT cycle goes from (0, +2r2) to (0, +4r2) only if it goes UP in x<0 and DOWN in x>0 -> wait:
-  % Let's compute y_after_half1 = -2r2. Then y_after_half2 = -2r2 + 2r1 = -2r2 + 4r2 = +2r2!
-  % Wait: why would going DOWN to -2r2 and UP by +4r2 end at +2r2, and then going DOWN by -2r2 end at 0?! NO!
-  % Check the sign of v x B again!
-  % First half: enters x > 0 with +x, B is +z -> v x B = (+x) x (+z) = -y! So it curves DOWN (clockwise) by -2r2 to (0, -2r2), exiting at (0, -2r2) heading -x!
-  % Second half: enters x < 0 at (0, -2r2) heading -x, B is +z -> v x B = (-x) x (+z) = +y! So it curves UP (clockwise) by +2r1 = +4r2 to (0, +2r2), exiting at (0, +2r2) heading +x!
-  % WAIT: at (0, +2r2) heading +x, it is now IDENTICAL in velocity (+x) to t=0, shifted by \Delta y = +2r2!
-  % So in the NEXT half-period in x > 0, it curves DOWN by -2r2 from +2r2 back to 0?! WAIT NO! If it curves down by -2r2 to 0, then in x < 0 it curves up by +4r2 to +4r2? NO, if it hits 0 heading -x, then curving UP by +4r2 goes to +4r2!
-  % Yes! y(t): 0 -> -2r2 -> +2r2 (1 full cycle!) -> then next cycle: +2r2 -> 0 -> +4r2!!
-  % Let's draw ONLY 1 full cycle from (0,0) to (0, +2r2) (plus short outgoing stub at (0,+2r2) heading +x) so it is crystal clear!
-  \draw[->, line width=1.05pt, red!75!black] (0, 1.30) -- (0.55, 1.30);
+  \draw[->, line width=1.1pt] (0, 0) arc (90:-20:0.65);
+  \draw[line width=1.1pt] (0, 0) arc (90:-90:0.65);
+  \draw[->, line width=1.1pt] (0, -1.30) arc (270:170:1.30);
+  \draw[line width=1.1pt] (0, -1.30) arc (270:90:1.30);
+  \draw[->, line width=1.1pt] (0, 1.30) -- (0.55, 1.30);
 
   \fill (0, 0) circle (0.055);
   \fill (0, -1.30) circle (0.05);
   \fill (0, 1.30) circle (0.05);
 
   \draw[->, line width=0.55pt] (0, -0.65) -- (0.65, -0.65) node[midway, below, font=\scriptsize] {$r_2$};
-  \draw[->, line width=0.55pt] (0, 0) -- (-1.30, 0) node[midway, above, font=\scriptsize] {$r_1$};
+  \draw[->, line width=0.55pt] (0, 0) -- (-1.30, 0);
+  \node[above, font=\scriptsize] at (-0.65, 0.04) {$r_1$};
   \node[above left, font=\small] at (0, 1.30) {$\Delta y$};
 \end{tikzpicture}
 \end{document}

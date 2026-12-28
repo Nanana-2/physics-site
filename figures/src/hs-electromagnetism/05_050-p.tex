@@ -5,29 +5,29 @@
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
   % Left: Rotating rectangular coil in upward uniform B
   \begin{scope}[shift={(0,0)}]
-    \foreach \x in {-1.4, -0.45, 0.45, 1.4} {
-      \draw[->, line width=0.6pt, blue!70!black] (\x, -1.25) -- (\x, 1.85);
+    \foreach \x in {-1.50, -0.68, 0.68, 1.50} {
+      \draw[->, line width=0.6pt, black!55] (\x, -1.25) -- (\x, 1.85);
     }
-    \node[above, font=\small, blue!70!black] at (1.4, 1.85) {$\boldsymbol{B}$};
+    \node[above, font=\small, black!75] at (1.50, 1.85) {$\boldsymbol{B}$};
 
     % Horizontal rotation axis
     \draw[dash dot, line width=0.7pt] (-2.1, 0) -- (2.1, 0);
     \draw[->, line width=0.75pt] (-1.85, 0.35) arc (120:240:0.25 and 0.40);
     \node[left, font=\small] at (-1.95, 0.25) {$\omega$};
 
-    % Tilted coil
+    % Tilted coil (label placed cleanly between inner B lines)
     \draw[line width=1.1pt] (-1.0, 0.65) -- (-1.60, -0.65) -- (1.0, -0.65) -- (1.60, 0.65) -- cycle;
-    \node[font=\small] at (0.15, 0.0) {$S,\ N,\ R$};
+    \node[below, font=\small] at (0.0, -0.72) {$S,\ N,\ R$};
   \end{scope}
 
-  % Right: Cross section showing normal vector n and angle theta = omega t
+  % Right: Cross section showing normal vector n and angle omega t
   \begin{scope}[shift={(4.4, 0)}]
-    \draw[->, line width=0.65pt, blue!70!black] (0, -1.1) -- (0, 1.8) node[above, font=\small] {$\boldsymbol{B}$};
+    \draw[->, line width=0.65pt, black!60] (0, -1.1) -- (0, 1.8) node[above, font=\small, black!75] {$\boldsymbol{B}$};
     \draw[line width=1.3pt] (-1.20, 0.72) -- (1.20, -0.72);
     \fill (0, 0) circle (0.055);
     \draw[->, line width=0.9pt] (0, 0) -- (0.72, 1.20) node[above right, font=\small] {$\boldsymbol{n}$};
-    \draw[line width=0.6pt] (0, 0.62) arc (90:59:0.62);
-    \node[font=\small] at (0.22, 0.78) {$\omega t$};
+    \draw[line width=0.6pt] (0, 0.72) arc (90:59:0.72);
+    \node[font=\small] at (0.28, 0.90) {$\omega t$};
   \end{scope}
 \end{tikzpicture}
 \end{document}

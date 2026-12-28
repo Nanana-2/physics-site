@@ -3,32 +3,32 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Left: Waveforms V(t) and I_L(t), I_C(t)
+  % Left: Waveforms V(t) (solid black), I_L(t) (gray), I_C(t) (dashed)
   \begin{scope}[shift={(0,0)}]
     \draw[->, line width=0.6pt] (-0.2, 0) -- (4.4, 0) node[right, font=\small] {$\omega t$};
     \draw[->, line width=0.6pt] (0, -1.35) -- (0, 1.45);
     \node[below left, font=\tiny] at (0, 0) {$0$};
     \node[below, font=\scriptsize] at (1.57, -0.05) {$\pi$};
-    \node[below, font=\scriptsize] at (3.14, -0.05) {$2\pi$};
+    \node[below right, font=\scriptsize] at (3.16, -0.05) {$2\pi$};
 
-    % V(t) = sin(omega t), scale x = 0.5*angle, y = 1.0
-    \draw[line width=1.1pt] plot[domain=0:6.2832, samples=90] ({0.5*\x}, {1.05*sin(\x r)});
+    % V(t) = sin(omega t)
+    \draw[line width=1.15pt] plot[domain=0:6.2832, samples=90] ({0.5*\x}, {1.05*sin(\x r)});
     \node[above, font=\scriptsize] at (0.78, 1.08) {$V$};
 
-    % I_L(t) = -0.7 cos(omega t) (lags pi/2)
-    \draw[line width=0.95pt, blue!70!black] plot[domain=0:6.2832, samples=90] ({0.5*\x}, {-0.72*cos(\x r)});
-    \node[right, font=\scriptsize, blue!70!black] at (1.57, 0.72) {$I_L$};
+    % I_L(t)
+    \draw[line width=0.95pt, black!55] plot[domain=0:6.2832, samples=90] ({0.5*\x}, {-0.72*cos(\x r)});
+    \node[above right, font=\scriptsize, black!70] at (1.57, 0.74) {$I_L$};
 
-    % I_C(t) = 0.7 cos(omega t) (leads pi/2)
-    \draw[line width=0.95pt, dashed, red!75!black] plot[domain=0:6.2832, samples=90] ({0.5*\x}, {0.72*cos(\x r)});
-    \node[below right, font=\scriptsize, red!75!black] at (1.57, -0.72) {$I_C$};
+    % I_C(t)
+    \draw[line width=0.95pt, dashed, black!80] plot[domain=0:6.2832, samples=90] ({0.5*\x}, {0.72*cos(\x r)});
+    \node[below right, font=\scriptsize] at (1.57, -0.72) {$I_C$};
   \end{scope}
 
   % Right: Phasor diagram for R, L, C relative to V
   \begin{scope}[shift={(6.4, 0)}]
-    \draw[->, line width=1.0pt] (0, 0) -- (1.4, 0) node[right, font=\small] {$V,\ I_R$};
-    \draw[->, line width=1.0pt, red!75!black] (0, 0) -- (0, 1.15) node[above, font=\small] {$I_C\ (+\pi/2)$};
-    \draw[->, line width=1.0pt, blue!70!black] (0, 0) -- (0, -1.15) node[below, font=\small] {$I_L\ (-\pi/2)$};
+    \draw[->, line width=1.05pt] (0, 0) -- (1.4, 0) node[right, font=\small] {$V,\ I_R$};
+    \draw[->, line width=0.95pt, dashed, black!80] (0, 0) -- (0, 1.15) node[above, font=\small] {$I_C\ (+\pi/2)$};
+    \draw[->, line width=1.0pt, black!55] (0, 0) -- (0, -1.15) node[below, font=\small, black!75] {$I_L\ (-\pi/2)$};
   \end{scope}
 \end{tikzpicture}
 \end{document}
