@@ -3,26 +3,21 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Axes: R = 0.85 -> 2R = 1.70, pi R = 2.67, 2 pi R = 5.34
   \def\R{0.85}
   \draw[->, line width=0.65pt] (-0.4, 0) -- (6.0, 0) node[right, font=\small] {$x$};
   \draw[->, line width=0.65pt] (0, -0.3) -- (0, 2.3) node[above, font=\small] {$y$};
   \node[below left, font=\small] at (0, 0) {$\mathrm{O}$};
 
-  % Cycloid curve for 0 <= omega t <= 2pi
-  \draw[line width=1.15pt, blue!70!black]
+  \draw[line width=1.15pt]
     plot[domain=0:6.2832, samples=120] ({\R*(\x - sin(\x r))}, {\R*(1 - cos(\x r))});
 
-  % Direction arrow near rising half
-  \draw[->, line width=0.95pt, blue!70!black] ({\R*(1.5708 - 1)}, {\R}) -- ({\R*(1.77 - sin(1.77 r))}, {\R*(1 - cos(1.77 r))});
+  \draw[->, line width=0.95pt] ({\R*(1.5708 - 1)}, {\R}) -- ({\R*(1.77 - sin(1.77 r))}, {\R*(1 - cos(1.77 r))});
 
-  % Peak at (pi R, 2R) = (2.670, 1.70)
   \draw[dashed, line width=0.55pt] (0, {2*\R}) -- ({\R*3.1416}, {2*\R}) -- ({\R*3.1416}, 0);
   \fill ({\R*3.1416}, {2*\R}) circle (0.055);
   \node[left, font=\small] at (0, {2*\R}) {$\dfrac{2mE}{qB^2}$};
   \node[below, font=\small] at ({\R*3.1416}, -0.06) {$\dfrac{\pi m E}{qB^2}$};
 
-  % Return cusp at (2 pi R, 0) = (5.341, 0)
   \fill ({\R*6.2832}, 0) circle (0.055);
   \node[below, font=\small] at ({\R*6.2832}, -0.06) {$\dfrac{2\pi m E}{qB^2}$};
 \end{tikzpicture}
