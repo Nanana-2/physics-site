@@ -2649,3 +2649,6 @@ html { scroll-behavior: smooth; }
   .home-entry { flex-direction: column; max-width: 20rem; margin-left: auto; margin-right: auto; }
   .home-entry__link { justify-content: space-between; }
 }
+
+/* 穴埋めの空欄「[ ア ]」は途中で改行しない（hooks/problem_layout.py が span で囲む） */
+.md-typeset .blank-label { white-space: nowrap; }
