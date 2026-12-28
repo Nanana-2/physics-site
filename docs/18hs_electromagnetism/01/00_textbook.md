@@ -13,11 +13,25 @@ type: textbook
 
 ## クーロンの法則と電場
 
-2 つの点電荷 $q_1$ と $q_2$ が距離 $r$ だけ離れて静止しているときを考えます。互いに及ぼし合う静電気力の大きさ $F$ は電荷の積に比例し，距離の 2 乗に反比例します。真空や空気中では比例定数を $k = \dfrac{1}{4\pi\varepsilon_0} \approx 9.0 \times 10^9\,\mathrm{N\cdot m^2/C^2}$ と書きます。この法則を**クーロンの法則**といいます。
+2 つの点電荷 $q_1$ と $q_2$ が距離 $r$ だけ離れて静止しているときを考えます。互いに及ぼし合う静電気力の大きさ $F$ は電荷の積に比例し，距離の 2 乗に反比例します。真空や空気中では，静電気力の大きさは次の式で表されます。
 
 $$
-F = k\frac{|q_1 q_2|}{r^2} = \frac{|q_1 q_2|}{4\pi\varepsilon_0 r^2}
+\begin{aligned}
+F &= k\frac{|q_1 q_2|}{r^2} \\
+&= \frac{|q_1 q_2|}{4\pi\varepsilon_0 r^2}
+\end{aligned}
 $$
+
+ここで比例定数 $k$ は次の値です。
+
+$$
+\begin{aligned}
+k &= \frac{1}{4\pi\varepsilon_0} \\
+&\approx 9.0 \times 10^9\,\mathrm{N\cdot m^2/C^2}
+\end{aligned}
+$$
+
+この法則を**クーロンの法則**といいます。
 
 複数の点電荷から 1 つの試験電荷 $q$ が受ける力は，各電荷が単独で及ぼす力のベクトル和になります。ここで試験電荷 $q$ の大きさに依らない空間側の性質を取り出すために，単位正電荷 $+1\,\mathrm{C}$ あたりの静電気力 $\boldsymbol{E} = \dfrac{\boldsymbol{F}}{q}$ を導入します。この量を**電場**といいます。
 
@@ -70,7 +84,12 @@ $$
 点電荷 $Q$ を中心とする半径 $r$ の球面を考えます。この球面の面積は $4\pi r^2$ であるため，球面を貫く電気力線の総本数 $N$ を計算すると半径 $r$ が打ち消し合って一定値になります。
 
 $$
-N = E \cdot 4\pi r^2 = \frac{kQ}{r^2} \cdot 4\pi r^2 = 4\pi k Q = \frac{Q}{\varepsilon_0}
+\begin{aligned}
+N &= E \cdot 4\pi r^2 \\
+&= \frac{kQ}{r^2} \cdot 4\pi r^2 \\
+&= 4\pi k Q \\
+&= \frac{Q}{\varepsilon_0}
+\end{aligned}
 $$
 
 任意の閉曲面を貫いて外へ出る正味の電気力線の本数は，その閉曲面の内部に含まれる総電気量 $Q_{\mathrm{in}}$ だけで定まります。その本数は $\dfrac{Q_{\mathrm{in}}}{\varepsilon_0}$ 本であり，この関係を**ガウスの法則**といいます。ガウスの法則を用いると，球対称や平面対称な電荷分布が作る電場を積分なしで求めることができます。
@@ -79,7 +98,10 @@ $$
 閉曲面 $S$ を垂直に貫いて外へ出る電気力線の総本数は，内部の総電気量 $Q_{\mathrm{in}}$ に比例します。
 
 $$
-N = 4\pi k Q_{\mathrm{in}} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
+\begin{aligned}
+N &= 4\pi k Q_{\mathrm{in}} \\
+&= \frac{Q_{\mathrm{in}}}{\varepsilon_0}
+\end{aligned}
 $$
 </div>
 

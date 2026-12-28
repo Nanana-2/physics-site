@@ -39,7 +39,11 @@ $$
 抵抗 $R$ に電流 $I$ を時間 $t$ だけ流すと，電位差 $V$ を下る電荷が失った静電気の位置エネルギーが衝突によって原子の熱運動へ変わります。このとき発生する熱を**ジュール熱**といい，単位時間あたりの発熱量である消費電力 $P$ は次の式で表されます。
 
 $$
-P = IV = I^2 R = \frac{V^2}{R}
+\begin{aligned}
+P &= IV \\
+&= I^2 R \\
+&= \frac{V^2}{R}
+\end{aligned}
 $$
 
 <div class="tb-box" data-title="電流・抵抗・消費電力の基本式" markdown>
@@ -47,8 +51,12 @@ $$
 
 $$
 \begin{aligned}
-I &= en\overline{v}S, & V &= RI \\
-R &= \rho\frac{l}{S}, & P &= IV = I^2 R = \frac{V^2}{R}
+I &= en\overline{v}S \\
+V &= RI \\
+R &= \rho\frac{l}{S} \\
+P &= IV \\
+&= I^2 R \\
+&= \frac{V^2}{R}
 \end{aligned}
 $$
 </div>
@@ -70,9 +78,9 @@ $$
 第1法則は分岐点で電荷がたまらないという電荷保存則を表し，第2法則は電位を一周してたどると元の電位に戻るという電位の一意性を表しています。
 
 <figure class="problem-figure" markdown>
-![キルヒホッフの第1法則（分岐点での電流保存）と第2法則（閉回路一周の電位変化）](../../assets/figures/hs-electromagnetism/03_000-t2-light.svg#only-light)
-![キルヒホッフの第1法則（分岐点での電流保存）と第2法則（閉回路一周の電位変化）](../../assets/figures/hs-electromagnetism/03_000-t2-dark.svg#only-dark)
-<figcaption markdown="span">左は分岐点での電流保存（$I_1 = I_2 + I_3$），右は閉回路を一周したときの起電力と電圧降下のつり合いを表します。</figcaption>
+![キルヒホッフの第1法則と第2法則](../../assets/figures/hs-electromagnetism/03_000-t2-light.svg#only-light)
+![キルヒホッフの第1法則と第2法則](../../assets/figures/hs-electromagnetism/03_000-t2-dark.svg#only-dark)
+<figcaption markdown="span">左は分岐点での電流保存 $I_1 = I_2 + I_3$，右は閉回路を一周したときの起電力と電圧降下のつり合いを表します。</figcaption>
 </figure>
 
 <div class="textbook-problems" markdown>

@@ -33,7 +33,11 @@ type: textbook
 真空中では $\boldsymbol{B} = \mu_0 \boldsymbol{H}$ であり，直線電流，円形電流中心，ソレノイド内部の磁束密度は次のようになります。
 
 $$
-B_{\mathrm{line}} = \frac{\mu_0 I}{2\pi r}, \qquad B_{\mathrm{loop}} = \frac{\mu_0 I}{2a}, \qquad B_{\mathrm{sol}} = \mu_0 n I
+\begin{aligned}
+B_{\mathrm{line}} &= \frac{\mu_0 I}{2\pi r} \\
+B_{\mathrm{loop}} &= \frac{\mu_0 I}{2a} \\
+B_{\mathrm{sol}} &= \mu_0 n I
+\end{aligned}
 $$
 </div>
 
@@ -78,7 +82,10 @@ $$
 一様磁場 $B$ に垂直に入射した質量 $m$，電気量 $q$ の荷電粒子が描く等速円運動の半径 $r$ と周期 $T$ は次の通りです。
 
 $$
-r = \frac{mv}{|q|B}, \qquad T = \frac{2\pi m}{|q|B}
+\begin{aligned}
+r &= \frac{mv}{|q|B} \\
+T &= \frac{2\pi m}{|q|B}
+\end{aligned}
 $$
 </div>
 
