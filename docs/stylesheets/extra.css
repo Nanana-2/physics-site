@@ -2630,8 +2630,7 @@ html { scroll-behavior: smooth; }
 
 /* ==========================================
    トップの見出しの下：何のサイトかの説明と入口のボタン（2026-12-28）。
-   ボタンは名前だけを置き，「便利な機能」の入口と同じ暗い灰色の四角にする。
-   最初のボタンだけ白地に黒い文字にする（大きさは変えない）
+   ボタンは名前だけを置き，3つとも「便利な機能」の入口と同じ暗い灰色の四角にする
    ========================================== */
 .home-hero__lead { max-width: 34rem; margin-left: auto; margin-right: auto; word-break: auto-phrase; text-wrap: balance; }
 /* 3つのボタンは同じ幅にし，下の節と同じ幅 44rem の列にそろえる */
@@ -2641,8 +2640,6 @@ html { scroll-behavior: smooth; }
   font-size: .75rem; letter-spacing: .06em; text-align: center; text-shadow: none;
 }
 .home-entry__link:is(:hover, :focus-visible) { background: #303030; }
-.home-entry__link--main { background: #fff; color: #121212 !important; }
-.home-entry__link--main:is(:hover, :focus-visible) { background: #e6e6e6; }
 @media (max-width: 600px) {
   /* スマホでは，下の節の左右の端にそろえる */
   .home-entry { grid-template-columns: minmax(0, 1fr); margin-left: 1.3rem; margin-right: 1.3rem; }
