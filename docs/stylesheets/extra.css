@@ -2628,5 +2628,43 @@ html { scroll-behavior: smooth; }
 /* 暗いトップから移るときは，後ろも暗くする（縮んだページのふちが白く光るのを防ぐ）。vt-from-home は overrides/main.html が付ける */
 .vt-from-home::view-transition { background-color: #0e0e0e; }
 
+/* ==========================================
+   トップの見出しの下：何のサイトかの説明と入口のボタン（2026-12-28）。
+   ボタンは名前だけを置き，3つとも「便利な機能」の入口と同じ暗い灰色の四角にする
+   ========================================== */
+.home-hero__lead { max-width: 34rem; margin-left: auto; margin-right: auto; word-break: auto-phrase; text-wrap: balance; }
+/* 「分野から選ぶ」の見出しは画面に出さない（読み上げ用に残す） */
+.md-typeset h2.home-head--hidden { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* 4つのボタンは同じ幅にし，下の節と同じ幅 44rem の列にそろえる */
+.home-entry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; max-width: 44rem; margin: 1.8rem auto 0; }
+.home-entry__link {
+  position: relative; isolation: isolate;
+  display: block; padding: .55rem 1rem; background: #262626; color: #fff !important;
+  font-size: .75rem; letter-spacing: .06em; text-align: center; text-shadow: none;
+  transition: color .2s;
+}
+/* 左下の角に黄色の小さな三角を置く。押す・マウスを乗せると，三角が斜めの縁のまま広がってボタン全体を塗る。
+   三角は clip-path で切り出す（ボタンの縦横の比が変わっても三角の大きさは同じ） */
+.home-entry__link::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--site-star);
+  clip-path: polygon(0 100%, 0 calc(100% - .7rem), .7rem 100%);
+  transition: clip-path .5s ease-in-out;
+}
+.home-entry__link:is(:hover, :focus-visible, :active)::before { clip-path: polygon(0 100%, 0 calc(100% - 16rem), 16rem 100%); }
+/* 文字は，黄色がある程度覆ってから黒に変える（先に変えると暗い地の上で読めなくなる） */
+.home-entry__link:is(:hover, :focus-visible, :active) { color: #1f1f1f !important; transition: color .2s .2s; }
+@media (prefers-reduced-motion: reduce) { .home-entry__link, .home-entry__link::before, .home-entry__link:is(:hover, :focus-visible, :active) { transition: none; } }
+@media (max-width: 600px) {
+  /* スマホでは，下の節の左右の端にそろえる */
+  .home-entry { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 1.3rem; margin-right: 1.3rem; }
+  .home-entry__link { padding-left: .3rem; padding-right: .3rem; letter-spacing: .02em; white-space: nowrap; }
+}
+
 /* 穴埋めの空欄「[ ア ]」は途中で改行しない（hooks/problem_layout.py が span で囲む） */
 .md-typeset .blank-label { white-space: nowrap; }
+
+/* トップの分野の欄：小見出し（高校物理・大学物理・物理数学）と，タイルの分野名・問題数は白にする（ユーザーの希望）。
+   小見出しの大きさは，タイルの分野名と同じにする */
+.home-fieldsdark .md-typeset h3.home-subhead { color: #fff; font-size: var(--fs-88); }
+.home-fieldsdark .md-typeset :is(.home-tile__name, .home-tile__count:not(.has-solved)) { color: #fff; }

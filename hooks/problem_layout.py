@@ -953,6 +953,12 @@ def _home(html: str, page, config) -> str:
     hs_subjects = [m for m in HS_SUBJECTS if (docs / m[0]).is_dir()]
     counts = {slug: _level_counts(docs, slug) for slug, *_ in (*hs_subjects, *HOME_SUBJECTS, *math_subjects)}
     page.meta["problem_total"] = sum(sum(c.values()) for c in counts.values())
+    # 検索結果の説明に出す問題数（院試過去問は大問の数）
+    exam_pages = [md for md in (docs / "pastexam").rglob("*.md") if md.stem != "index"] if (docs / "pastexam").is_dir() else []
+    page.meta["description"] = (
+        f"高校物理から大学院入試まで，物理と物理数学の演習問題{page.meta['problem_total']}問を解答・解説つきで掲載しています。"
+        f"東大院試の過去問{len(exam_pages)}問の解説も載せています。分野や難易度で探すことも，選んだ問題を試験の形で印刷することもできます。"
+    )
 
     sections = {}
     for m in re.finditer(r'<h2 id="[^"]+">(.*?)</h2>(.*?)(?=<h2 |\Z)', html, re.DOTALL):
@@ -1001,23 +1007,17 @@ def _home(html: str, page, config) -> str:
     exam_tiles = _exam_tiles(exam_root, "pastexam/") if exam_root.is_dir() else ""
     exam_single = " home-tiles--single" if exam_tiles.count('class="home-tile"') == 1 else ""
     return (
-        _home_heading("分野から選ぶ", "fields")
+        # 見出し「分野から選ぶ」は画面には出さない（下の小見出しで分野の欄とわかる）。読み上げと JS の区切り（h2#fields）のために要素は残す
+        _home_heading("分野から選ぶ", "fields").replace('class="home-head"', 'class="home-head home-head--hidden"')
         # 高校物理は大学の物理の上に置く。高校物理を置いたので，大学の欄の見出しは「大学物理」にする
         + (f'<h3 class="home-subhead">高校物理</h3><div class="home-tiles">{hs_tiles}</div>' if hs_tiles else "")
         + f'<h3 class="home-subhead">{"大学物理" if hs_tiles else "物理"}</h3><div class="home-tiles">{tiles}</div>'
         + (f'<h3 class="home-subhead">物理数学</h3><div class="home-tiles home-tiles--4">{math_tiles}</div>' if math_tiles else "")
         + legend
         # 院試過去問の入口：大学ごとのタイル（略称と年度の範囲）
-        + (_home_heading("院試に挑戦", "pastexam") + f'<div class="home-tiles{exam_single}">{exam_tiles}</div>' if exam_tiles else "")
-        # 便利な機能：問題を探す・問題を印刷する・参考文献一覧への入口。分野・院試と並べて，サイトの入口を上にまとめる
-        + _home_heading("便利な機能", "tools") + '<div class="home-tiles home-tools">'
-        '<a class="home-tile" href="tags/"><span class="home-tile__body"><span class="home-tile__name">問題を探す</span>'
-        '<span class="home-tile__desc">キーワードと難易度で，すべての分野から問題を絞り込みます。</span></span></a>'
-        '<a class="home-tile" href="exam/"><span class="home-tile__body"><span class="home-tile__name">問題を印刷する</span>'
-        '<span class="home-tile__desc">好きな問題を選んで，試験の形式で印刷します。</span></span></a>'
-        '<a class="home-tile" href="books/"><span class="home-tile__body"><span class="home-tile__name">参考書紹介</span>'
-        '<span class="home-tile__desc">このサイトを作るにあたって参照した教科書を紹介します。</span></span></a>'
-        '</div>'
+        # 院試に挑戦は，高校物理・大学物理などと同じ小見出しにする（ユーザーの希望）
+        + (f'<h3 class="home-subhead" id="pastexam">院試に挑戦</h3><div class="home-tiles{exam_single}">{exam_tiles}</div>' if exam_tiles else "")
+        # 便利な機能（問題を探す・印刷・参考書紹介）の欄は置かない。入口は見出しの下のボタンとタブにある
         # 「何のサイト？」「AIの利用について」「推奨される使い方」は「このサイトについて」1つの節にまとめ，小見出しで分ける
         + _home_heading("このサイトについて", "about")
         + '<h3 class="home-minihead" id="what">何のサイト？</h3>' + sections.get("何のサイト？", "")

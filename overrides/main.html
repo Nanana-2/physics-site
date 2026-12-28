@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 
-{#- ページの題名：トップは「Practice Physics」，問題ページは分野名を添える -#}
+{#- ページの題名：トップは「Practice Physics」に何のサイトかを添える。問題ページは分野名を添える -#}
 {% block htmltitle %}
+  {% set home_title = config.site_name ~ '｜高校物理・大学物理・院試の演習問題と解説' %}
   {% if page and page.is_homepage %}
-    <title>{{ config.site_name }}</title>
+    <title>{{ home_title }}</title>
   {% elif page and page.meta and page.meta.seo_subject %}
     <title>{{ page.title | striptags }}｜{{ page.meta.seo_subject }}の演習問題 - {{ config.site_name }}</title>
   {% elif page and page.title %}
@@ -55,13 +56,14 @@
     <meta name="twitter:image" content="{{ config.site_url }}{{ og_image }}" />
   {% endif %}
   {% if page and page.meta.description %}
+    {% set home_title = config.site_name ~ '｜高校物理・大学物理・院試の演習問題と解説' %}
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="{{ config.site_name | e }}" />
-    <meta property="og:title" content="{{ page.title | e }}" />
+    <meta property="og:title" content="{{ (home_title if page.is_homepage else page.title) | e }}" />
     <meta property="og:description" content="{{ page.meta.description | e }}" />
     <meta property="og:url" content="{{ page.canonical_url }}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{{ page.title | e }}" />
+    <meta name="twitter:title" content="{{ (home_title if page.is_homepage else page.title) | e }}" />
     <meta name="twitter:description" content="{{ page.meta.description | e }}" />
   {% endif %}
   {#- 見出しの写真と，その見た目。本文より先に読ませて，写真や余白があとから変わらないようにする -#}
@@ -256,7 +258,13 @@
     <section class="home-hero" style="background-image: url('{{ hero_small }}');">
       <div class="home-hero__inner">
         <h1 class="home-hero__title home-hero__title--wordmark"><img src="{{ 'assets/wordmark.svg' | url }}" alt="{{ config.site_name }}" width="75" height="14"></h1>
-        <p class="home-hero__lead"><span>大学物理の問題を定期試験レベルから院試レベルまで{{ page.meta.problem_total }}問でまとめてます！</span><span>下のリストから気になる分野を見てみましょう</span></p>
+        <p class="home-hero__lead"><span>{{ page.meta.problem_total }}問の問題を通して高校から大学院入試までの物理を一望します！</span><span>好きな問題を選んでオリジナルテストを作成・演習することも出来ます。</span></p>
+        <nav class="home-entry" aria-label="はじめる">
+          <a class="home-entry__link" href="{{ 'hsphys/' | url }}">高校物理を見る</a>
+          <a class="home-entry__link" href="{{ 'univphys/' | url }}">大学物理を見る</a>
+          <a class="home-entry__link" href="{{ 'tags/' | url }}">問題を探す</a>
+          <a class="home-entry__link" href="{{ 'exam/' | url }}">問題を印刷する</a>
+        </nav>
       </div>
     </section>
     <style>.md-content__inner > h1:first-child { display: none; }</style>
