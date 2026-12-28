@@ -27,7 +27,10 @@ type: textbook
 </figure>
 
 $$
-M = Fl = Fr\sin\theta
+\begin{aligned}
+M &= Fl \\
+&= Fr\sin\theta
+\end{aligned}
 $$
 
 回転には向きがあるため，反時計回りに回そうとするモーメントを正，時計回りに回そうとするモーメントを負とします。また剛体では，力を作用線に沿ってずらしても腕の長さ $l$ が変わらないため，モーメントの働きは変わりません。
@@ -43,14 +46,27 @@ $$
 
 <div class="tb-box" data-title="力のモーメントと剛体のつり合い" markdown>
 $$
-M = Fl = Fr\sin\theta
+\begin{aligned}
+M &= Fl \\
+&= Fr\sin\theta
+\end{aligned}
 $$
 
 剛体が静止し続ける条件は，座標軸ごとの力の和が $0$ であることと，任意の点まわりの力のモーメントの和が $0$ であることの2つです。
 </div>
 
 <aside class="rigor-note" data-summary="外積による力のモーメントと回転の運動方程式" markdown>
-平面内の回転は回転軸が紙面に垂直な1通りに定まるため，符号付きスカラー $M = Fr\sin\theta$ だけで扱うことができます。3次元空間へ広げると，位置ベクトル $\boldsymbol{r}$ と力 $\boldsymbol{F}$ の外積 $\boldsymbol{N} = \boldsymbol{r} \times \boldsymbol{F}$ で力のモーメントが定義され，大きさと回転軸の向きが1つにまとまります。並進の式 $\dfrac{d\boldsymbol{p}}{dt} = \boldsymbol{F}$ に対して回転では $\dfrac{d\boldsymbol{L}}{dt} = \boldsymbol{N}$ が成り立ち，剛体のつり合いは $\boldsymbol{F} = \boldsymbol{0}$ かつ $\boldsymbol{N} = \boldsymbol{0}$ の場合に他なりません。
+平面内の回転は回転軸が紙面に垂直な1通りに定まるため，符号付きスカラー $M = Fr\sin\theta$ だけで扱うことができます。3次元空間へ広げると，位置ベクトル $\boldsymbol{r}$ と力 $\boldsymbol{F}$ の外積 $\boldsymbol{N} = \boldsymbol{r} \times \boldsymbol{F}$ で力のモーメントが定義され，大きさと回転軸の向きが1つにまとまります。並進と回転では次の運動方程式が成り立ちます。
+
+$$
+\frac{d\boldsymbol{p}}{dt} = \boldsymbol{F}
+$$
+
+$$
+\frac{d\boldsymbol{L}}{dt} = \boldsymbol{N}
+$$
+
+剛体のつり合いは $\boldsymbol{F} = \boldsymbol{0}$ かつ $\boldsymbol{N} = \boldsymbol{0}$ の場合に他なりません。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -84,18 +100,32 @@ $$
 質量 $m_1, m_2, \dots$ の部分が位置 $(x_1, y_1), (x_2, y_2), \dots$ にあるとき，全体の重心 $(x_G, y_G)$ は次の式で定まります。
 
 $$
-x_G = \frac{m_1 x_1 + m_2 x_2 + \cdots}{m_1 + m_2 + \cdots}, \qquad y_G = \frac{m_1 y_1 + m_2 y_2 + \cdots}{m_1 + m_2 + \cdots}
+x_G = \frac{m_1 x_1 + m_2 x_2 + \cdots}{m_1 + m_2 + \cdots}
+$$
+
+$$
+y_G = \frac{m_1 y_1 + m_2 y_2 + \cdots}{m_1 + m_2 + \cdots}
 $$
 </div>
 
 <aside class="rigor-note" data-summary="連続体の重心積分と慣性モーメントによる回転運動を見る" markdown>
-なめらかな曲線で囲まれた板や立体の重心を求めるときは，重積分を用いて質点の和を連続な積分 $\boldsymbol{r}_G = \dfrac{1}{M}\displaystyle\int \boldsymbol{r}\,dm$ に置き換えます。くり抜きの問題で負の質量を置ける理由も，集合の差に対する積分の線形性として次のように表されるからです。
+なめらかな曲線で囲まれた板や立体の重心を求めるときは，重積分を用いて質点の和を連続な積分に置き換えます。
+
+$$
+\boldsymbol{r}_G = \frac{1}{M}\int \boldsymbol{r}\,dm
+$$
+
+くり抜きの問題で負の質量を置ける理由も，集合の差に対する積分の線形性として次のように表されるからです。
 
 $$
 \int_{D \setminus D'} \boldsymbol{r}\,dm = \int_D \boldsymbol{r}\,dm - \int_{D'} \boldsymbol{r}\,dm
 $$
 
-剛体が倒れたあとの回転では，慣性モーメント $I = \displaystyle\int \rho^2\,dm$ を導入して方程式 $I\ddot{\theta} = N$ から角加速度を求めることができます。
+剛体が倒れたあとの回転では，慣性モーメント $I$ を導入して方程式 $I\ddot{\theta} = N$ から角加速度を求めることができます。
+
+$$
+I = \int \rho^2\,dm
+$$
 </aside>
 
 <div class="textbook-problems" markdown>

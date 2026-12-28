@@ -18,7 +18,13 @@ type: textbook
 
 ## 運動量と力積・運動量保存則
 
-質量 $m$，速度 $\boldsymbol{v}$ で運動する物体の運動の勢いを表すベクトル量 $\boldsymbol{p} = m\boldsymbol{v}$ を**運動量**といいます。時刻 $t_1$ から $t_2$ までの時間 $\Delta t = t_2 - t_1$ に一定の力 $\boldsymbol{F}$ が働き続けるとき，運動方程式 $m\dfrac{\boldsymbol{v}' - \boldsymbol{v}}{\Delta t} = \boldsymbol{F}$ を変形すると次の関係が得られます。
+質量 $m$，速度 $\boldsymbol{v}$ で運動する物体の運動の勢いを表すベクトル量 $\boldsymbol{p} = m\boldsymbol{v}$ を**運動量**といいます。時刻 $t_1$ から $t_2$ までの時間 $\Delta t = t_2 - t_1$ に一定の力 $\boldsymbol{F}$ が働き続けるとき，運動方程式を立てます。
+
+$$
+m\frac{\boldsymbol{v}' - \boldsymbol{v}}{\Delta t} = \boldsymbol{F}
+$$
+
+両辺に $\Delta t$ を掛けると次の関係が得られます。
 
 $$
 m\boldsymbol{v}' - m\boldsymbol{v} = \boldsymbol{F}\Delta t
@@ -37,16 +43,34 @@ $$
 
 <div class="tb-box" data-title="力積と運動量保存則" markdown>
 $$
-m\boldsymbol{v}' - m\boldsymbol{v} = \boldsymbol{I}, \qquad m_1\boldsymbol{v}_1 + m_2\boldsymbol{v}_2 = m_1\boldsymbol{v}'_1 + m_2\boldsymbol{v}'_2
+m\boldsymbol{v}' - m\boldsymbol{v} = \boldsymbol{I}
+$$
+
+$$
+m_1\boldsymbol{v}_1 + m_2\boldsymbol{v}_2 = m_1\boldsymbol{v}'_1 + m_2\boldsymbol{v}'_2
 $$
 
 物体が受けた力積は運動量の変化に等しく，外力が働かない系では全運動量ベクトルが一定に保たれます。
 </div>
 
 <aside class="rigor-note" data-summary="時間積分による力積と質量が変化するロケットの方程式" markdown>
-時間変化する力 $\boldsymbol{F}(t)$ に対する力積は，より一般的には定積分 $\boldsymbol{I} = \displaystyle\int_{t_1}^{t_2} \boldsymbol{F}(t)\,dt$ として定義されます。各物体の運動方程式 $\dfrac{d\boldsymbol{p}_i}{dt} = \boldsymbol{F}_i$ をすべて足し合わせると，作用・反作用の法則により内力が打ち消し合い，外力の和 $\boldsymbol{F}^{\mathrm{ext}}$ に対して全運動量の方程式 $\dfrac{d\boldsymbol{P}}{dt} = \boldsymbol{F}^{\mathrm{ext}}$ が導かれます。
+時間変化する力 $\boldsymbol{F}(t)$ に対する力積は，より一般的には定積分として定義されます。
 
-また燃料を噴射しながら飛ぶロケットのように質量が時間変化する系でも，時刻 $t$ にロケットを構成していた物質全体で微小時間 $dt$ 後の運動量を比較することで微分方程式 $m\dfrac{dv}{dt} = -u\dfrac{dm}{dt}$ が得られます。
+$$
+\boldsymbol{I} = \int_{t_1}^{t_2} \boldsymbol{F}(t)\,dt
+$$
+
+各物体の運動方程式 $\dfrac{d\boldsymbol{p}_i}{dt} = \boldsymbol{F}_i$ をすべて足し合わせると，作用・反作用の法則により内力が打ち消し合い，外力の和 $\boldsymbol{F}^{\mathrm{ext}}$ に対して全運動量の方程式が導かれます。
+
+$$
+\frac{d\boldsymbol{P}}{dt} = \boldsymbol{F}^{\mathrm{ext}}
+$$
+
+また燃料を噴射しながら飛ぶロケットのように質量が時間変化する系でも，時刻 $t$ にロケットを構成していた物質全体で微小時間 $dt$ 後の運動量を比較することで微分方程式が得られます。
+
+$$
+m\frac{dv}{dt} = -u\frac{dm}{dt}
+$$
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -82,7 +106,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="重心速度と換算質量によって2体問題を分解する" markdown>
-2物体の全運動エネルギーは，重心速度 $v_G = \dfrac{m_1 v_1 + m_2 v_2}{M}$ と相対速度 $v_{\mathrm{rel}} = v_1 - v_2$ の項に正確に分解することができます。ここで $M = m_1 + m_2$ は全質量，$\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ は換算質量です。
+全質量を $M = m_1 + m_2$，換算質量を $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ とおき，重心速度 $v_G$ を次のように定めます。
+
+$$
+v_G = \frac{m_1 v_1 + m_2 v_2}{M}
+$$
+
+2物体の全運動エネルギーは，この重心速度 $v_G$ と相対速度 $v_{\mathrm{rel}} = v_1 - v_2$ の項に正確に分解することができます。
 
 $$
 \frac{1}{2}m_1 v_1^2 + \frac{1}{2}m_2 v_2^2 = \frac{1}{2}M v_G^2 + \frac{1}{2}\mu v_{\mathrm{rel}}^2

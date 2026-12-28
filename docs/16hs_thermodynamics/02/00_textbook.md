@@ -22,7 +22,10 @@ type: textbook
 $x$ 軸，$y$ 軸，$z$ 軸を容器の辺に平行にとり，速度成分が $(v_x, v_y, v_z)$ の1個の分子が $x = L$ の壁に衝突するとき，壁に垂直な速度成分だけが $-v_x$ に反転します。したがって壁が分子から受ける力積の大きさは $2m|v_x|$ です。この分子が反対側の壁で跳ね返って再び同じ壁に到達するまでの時間は $\Delta t = \dfrac{2L}{|v_x|}$ であるため，1個の分子が単位時間あたりに壁に与える平均の力 $\overline{f}$ は次のようになります。
 
 $$
-\overline{f} = \frac{2m|v_x|}{\Delta t} = \frac{mv_x^2}{L}
+\begin{aligned}
+\overline{f} &= \frac{2m|v_x|}{\Delta t} \\
+&= \frac{mv_x^2}{L}
+\end{aligned}
 $$
 
 <figure class="problem-figure" markdown>
@@ -30,7 +33,13 @@ $$
 ![1辺Lの立方体容器の壁に弾性衝突する気体分子](../../assets/figures/hs-thermodynamics/02_000-t1-dark.svg#only-dark)
 </figure>
 
-すべての $N$ 個の分子からの力を足し合わせて壁の面積 $S = L^2$ で割ると，圧力 $P = \dfrac{Nm\overline{v_x^2}}{V}$ が得られます。容器内の分子の運動に方向の偏りがない等方性から $\overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2}$ であり，$v^2 = v_x^2 + v_y^2 + v_z^2$ より $\overline{v_x^2} = \dfrac{1}{3}\overline{v^2}$ となります。これを用いると，圧力 $P$ は分子の数密度 $\dfrac{N}{V}$ と2乗平均速度 $\overline{v^2}$ で次のように表されます。
+すべての $N$ 個の分子からの力を足し合わせて壁の面積 $S = L^2$ で割ると，圧力 $P = \dfrac{Nm\overline{v_x^2}}{V}$ が得られます。容器内の分子の運動に方向の偏りがない等方性から3成分の2乗平均は等しくなります。
+
+$$
+\overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2}
+$$
+
+これと $v^2 = v_x^2 + v_y^2 + v_z^2$ より $\overline{v_x^2} = \dfrac{1}{3}\overline{v^2}$ となります。これを用いると，圧力 $P$ は分子の数密度 $\dfrac{N}{V}$ と2乗平均速度 $\overline{v^2}$ で次のように表されます。
 
 $$
 P = \frac{Nm\overline{v^2}}{3V}
@@ -39,14 +48,35 @@ $$
 この式を $n = \dfrac{N}{N_{\mathrm{A}}}$，$N_{\mathrm{A}}$ をアボガドロ定数として $PV = nRT$ と比較すると，分子1個の平均並進運動エネルギーと絶対温度 $T$ を結ぶ基本関係が得られます。
 
 $$
-\frac{1}{2}m\overline{v^2} = \frac{3}{2}\frac{R}{N_{\mathrm{A}}}T = \frac{3}{2}k_{\mathrm{B}}T
+\begin{aligned}
+\frac{1}{2}m\overline{v^2} &= \frac{3}{2}\frac{R}{N_{\mathrm{A}}}T \\
+&= \frac{3}{2}k_{\mathrm{B}}T
+\end{aligned}
 $$
 
-ここで $k_{\mathrm{B}} = \dfrac{R}{N_{\mathrm{A}}} \approx 1.38 \times 10^{-23}\,\mathrm{J/K}$ を**ボルツマン定数**といいます。この式から，**絶対温度 $T$ は分子1個あたりの平均並進運動エネルギーの尺度そのもの**であり，同じ温度なら分子の質量にかかわらず $\dfrac{1}{2}m\overline{v^2}$ が等しくなるため，軽い分子ほど2乗平均平方根速度 $v_{\mathrm{rms}} = \sqrt{\overline{v^2}} = \sqrt{\dfrac{3RT}{M}}$ が速くなることがわかります。
+ここで $k_{\mathrm{B}} = \dfrac{R}{N_{\mathrm{A}}} \approx 1.38 \times 10^{-23}\,\mathrm{J/K}$ を**ボルツマン定数**といいます。この式から，**絶対温度 $T$ は分子1個あたりの平均並進運動エネルギーの尺度そのもの**であり，同じ温度なら分子の質量にかかわらず $\dfrac{1}{2}m\overline{v^2}$ が等しくなるため，軽い分子ほど2乗平均平方根速度 $v_{\mathrm{rms}}$ が速くなることがわかります。
+
+$$
+\begin{aligned}
+v_{\mathrm{rms}} &= \sqrt{\overline{v^2}} \\
+&= \sqrt{\frac{3RT}{M}}
+\end{aligned}
+$$
 
 <div class="tb-box" data-title="気体の圧力と分子の平均運動エネルギー" markdown>
 $$
-P = \frac{Nm\overline{v^2}}{3V}, \qquad \frac{1}{2}m\overline{v^2} = \frac{3}{2}k_{\mathrm{B}}T, \qquad v_{\mathrm{rms}} = \sqrt{\frac{3k_{\mathrm{B}}T}{m}} = \sqrt{\frac{3RT}{M}}
+P = \frac{Nm\overline{v^2}}{3V}
+$$
+
+$$
+\frac{1}{2}m\overline{v^2} = \frac{3}{2}k_{\mathrm{B}}T
+$$
+
+$$
+\begin{aligned}
+v_{\mathrm{rms}} &= \sqrt{\frac{3k_{\mathrm{B}}T}{m}} \\
+&= \sqrt{\frac{3RT}{M}}
+\end{aligned}
 $$
 
 圧力は単位体積あたりの並進運動エネルギーに比例し，分子の平均並進運動エネルギーは絶対温度 $T$ のみによって定まります。
@@ -77,7 +107,10 @@ $$
 $\mathrm{He}$ や $\mathrm{Ar}$ などの単原子分子理想気体の運動エネルギーは3方向の並進運動のみであるため，$N = nN_{\mathrm{A}}$ 個の分子を足し合わせると内部エネルギーは絶対温度 $T$ だけの関数になります。
 
 $$
-U = N \cdot \frac{1}{2}m\overline{v^2} = \frac{3}{2}nRT
+\begin{aligned}
+U &= N \cdot \frac{1}{2}m\overline{v^2} \\
+&= \frac{3}{2}nRT
+\end{aligned}
 $$
 
 一方，$\mathrm{N_2}$ や $\mathrm{O_2}$ などの二原子分子理想気体は，重心の並進運動の3つの自由度に加えて分子軸に垂直な2つの軸まわりの回転運動の2つの自由度ももつため，合計5つの自由度が温度 $T$ で励起されます。運動エネルギーにおける独立な1自由度あたり $\dfrac{1}{2}k_{\mathrm{B}}T$，すなわち1モルあたり $\dfrac{1}{2}RT$ が分配されるという**エネルギー等分配則**により，二原子分子の内部エネルギーは常温付近で $U = \dfrac{5}{2}nRT$ になります。
@@ -96,7 +129,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="エネルギー等分配則の根拠と量子力学による自由度の凍結" markdown>
-古典統計力学のカノニカル分布において，ハミルトニアンが $H = \alpha q^2 + H'$ のようにある変数 $q$ または運動量 $p$ の2次形式を含んでいるとき，ガウス積分 $\displaystyle\int_{-\infty}^{\infty} \alpha q^2 e^{-\alpha q^2 / k_{\mathrm{B}}T}\,dq \Big/ \displaystyle\int_{-\infty}^{\infty} e^{-\alpha q^2 / k_{\mathrm{B}}T}\,dq = \dfrac{1}{2}k_{\mathrm{B}}T$ が成り立ちます。これがエネルギー等分配則であり，並進3自由度に加えて直線分子の回転2自由度がそれぞれ $\dfrac{1}{2}k_{\mathrm{B}}T$ を担います。
+古典統計力学のカノニカル分布において，ハミルトニアンが $H = \alpha q^2 + H'$ のようにある変数 $q$ または運動量 $p$ の2次形式を含んでいるとき，ガウス積分の比が次の値になります。
+
+$$
+\frac{\int_{-\infty}^{\infty} \alpha q^2 e^{-\alpha q^2 / k_{\mathrm{B}}T}\,dq}{\int_{-\infty}^{\infty} e^{-\alpha q^2 / k_{\mathrm{B}}T}\,dq} = \frac{1}{2}k_{\mathrm{B}}T
+$$
+
+これがエネルギー等分配則であり，並進3自由度に加えて直線分子の回転2自由度がそれぞれ $\dfrac{1}{2}k_{\mathrm{B}}T$ を担います。
 
 しかし実際の二原子分子では，数十 $\mathrm{K}$ 以下の低温になると回転のエネルギー準位間隔が $k_{\mathrm{B}}T$ より大きくなって回転自由度が凍結し，比熱は単原子分子と同じ $\dfrac{3}{2}R$ に下がります。逆に数千 $\mathrm{K}$ 以上の高温になると運動エネルギーと位置エネルギーの2自由度分にあたる分子内の振動自由度が励起され，$U = \dfrac{7}{2}nRT$ へと段階的に変化します。
 </aside>

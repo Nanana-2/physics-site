@@ -21,7 +21,11 @@ type: textbook
 断面積 $S$ のピストン付きシリンダーに閉じ込められた気体が，圧力 $P$ を保ったままピストンを微小距離 $\Delta x$ だけ外向きにゆっくり押し出したとします。このとき気体がピストンを押す力は $F = PS$ であるため，気体が外部にする微小な仕事 $\Delta W$ は力の大きさ $F$ と移動距離 $\Delta x$ の積として次のように表されます。
 
 $$
-\Delta W = F\,\Delta x = PS\,\Delta x = P\,\Delta V
+\begin{aligned}
+\Delta W &= F\,\Delta x \\
+&= PS\,\Delta x \\
+&= P\,\Delta V
+\end{aligned}
 $$
 
 ここで $\Delta V = S\,\Delta x$ は気体の体積の増加分です。膨張して $\Delta V > 0$ のときは気体が外部へ正の仕事をし，逆に外部から押し縮められて $\Delta V < 0$ になると気体が外部にする仕事は負になります。
@@ -43,16 +47,26 @@ $$
 
 <div class="tb-box" data-title="熱力学第一法則と気体がする仕事" markdown>
 $$
-\Delta U = Q - W, \qquad W = \int_{V_1}^{V_2} P\,dV
+\Delta U = Q - W
+$$
+
+$$
+W = \int_{V_1}^{V_2} P\,dV
 $$
 
 内部エネルギーの変化 $\Delta U$ は始状態と終状態だけで決まる状態量ですが，吸収熱量 $Q$ と気体がする仕事 $W$ はたどる経路によって変わる量です。
 </div>
 
 <aside class="rigor-note" data-summary="状態量と経路依存量および準静的過程の定義" markdown>
-$P\text{-}V$ 図上で同じ状態 A から状態 B へ変わるとしても，途中でどの曲線を通るかによって面積 $W = \displaystyle\int_{V_1}^{V_2} P\,dV$ が変わり，それに伴って熱量 $Q = \Delta U + W$ も変化します。微小変化で表すときも，状態量である内部エネルギーの微小変化は完全微分 $dU$ と書くのに対し，経路に依存する熱量と仕事の微小量は $d'Q$，$d'W$ のように区別されます。この違いは [状態量と経路依存量](../../03thermodynamics/01/01_010.md) および [熱力学第一法則の基本](../../03thermodynamics/02/02_010.md) で詳しく扱います。
+$P\text{-}V$ 図上で同じ状態 A から状態 B へ変わるとしても，途中でどの曲線を通るかによって面積で表される仕事 $W$ が変わり，それに伴って熱量 $Q = \Delta U + W$ も変化します。
 
-また $W = \displaystyle\int P\,dV$ の式で積分する $P$ として気体自身の状態方程式から定まる圧力を用いることができるのは，ピストンを極めてゆっくり動かして系が常に熱平衡を保ちながら進む [準静的過程と可逆過程](../../03thermodynamics/01/01_030.md) の場合です。真空中への急激な膨張や重りを急に載せる非準静的過程では，気体自身の圧力ではなく外部から押す実効的な圧力で仕事が定まります。
+$$
+W = \int_{V_1}^{V_2} P\,dV
+$$
+
+微小変化で表すときも，状態量である内部エネルギーの微小変化は完全微分 $dU$ と書くのに対し，経路に依存する熱量と仕事の微小量は $d'Q$，$d'W$ のように区別されます。この違いは [状態量と経路依存量](../../03thermodynamics/01/01_010.md) および [熱力学第一法則の基本](../../03thermodynamics/02/02_010.md) で詳しく扱います。
+
+また，この仕事 $W$ の積分で圧力 $P$ に気体自身の状態方程式から定まる値を用いることができるのは，ピストンを極めてゆっくり動かして系が常に熱平衡を保ちながら進む [準静的過程と可逆過程](../../03thermodynamics/01/01_030.md) の場合です。真空中への急激な膨張や重りを急に載せる非準静的過程では，気体自身の圧力ではなく外部から押す実効的な圧力で仕事が定まります。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -66,12 +80,23 @@ $P\text{-}V$ 図上で同じ状態 A から状態 B へ変わるとしても，�
 
 熱力学第一法則 $\Delta U = Q - W$ と理想気体の内部エネルギー $U = nC_V T$，および状態方程式 $PV = nRT$ を組み合わせると，4つの基本的な状態変化をすべて同じ見通しで計算することができます。ここで $C_V$ は体積一定で $1\,\mathrm{mol}$ の気体の温度を $1\,\mathrm{K}$ 上げるのに必要な熱量であり，**定積モル比熱**といいます。単原子分子では $C_V = \dfrac{3}{2}R$，二原子分子の常温付近では $C_V = \dfrac{5}{2}R$ です。
 
-体積を一定に保つ**定積変化**では $V$ が変わらないため $W = 0$ となり，加えた熱量 $Q$ はすべて内部エネルギーの増加に使われます。したがって $Q = \Delta U = nC_V\Delta T$ が成り立ちます。
+体積を一定に保つ**定積変化**では $V$ が変わらないため $W = 0$ となり，加えた熱量 $Q$ はすべて内部エネルギーの増加に使われます。したがって次の関係が成り立ちます。
+
+$$
+\begin{aligned}
+Q &= \Delta U \\
+&= nC_V\Delta T
+\end{aligned}
+$$
 
 圧力を一定に保つ**定圧変化**では体積が $\Delta V$ だけ膨張するときに気体が仕事 $W = P\Delta V$ をするため，第一法則より必要な熱量 $Q$ は仕事と内部エネルギー増加の和になります。状態方程式の差 $P\Delta V = nR\Delta T$ を用いると次のように整理できます。
 
 $$
-Q = \Delta U + W = nC_V\Delta T + nR\Delta T = n(C_V + R)\Delta T
+\begin{aligned}
+Q &= \Delta U + W \\
+&= nC_V\Delta T + nR\Delta T \\
+&= n(C_V + R)\Delta T
+\end{aligned}
 $$
 
 ここで定圧のもとで $1\,\mathrm{mol}$ の気体の温度を $1\,\mathrm{K}$ 上げるのに必要な熱量を**定圧モル比熱** $C_P$ とおくと，$Q = nC_P\Delta T$ との比較から**マイヤーの関係式**が得られます。
@@ -82,12 +107,19 @@ $$
 
 定圧変化では膨張仕事の分だけ余分に熱が必要になるため，$C_P$ は必ず $C_V$ より気体定数 $R$ だけ大きくなります。定圧モル比熱と定積モル比熱の比 $\gamma = \dfrac{C_P}{C_V}$ を**比熱比**といい，単原子分子理想気体では $\gamma = \dfrac{5}{3}$，二原子分子理想気体では常温付近で $\gamma = \dfrac{7}{5}$ となります。
 
-温度を一定に保つ**等温変化**では内部エネルギーが変化しないため $\Delta U = 0$ となり，第一法則から $Q = W$ が成り立ちます。すなわち吸収した熱はすべて外部への仕事に変わります。状態方程式からボイルの法則を表す双曲線 $PV = nRT = \text{const.}$ を描き，体積が $V_1$ から $V_2$ に変わるときの仕事は積分で $W = nRT\ln\dfrac{V_2}{V_1}$ と求まります。
+温度を一定に保つ**等温変化**では内部エネルギーが変化しないため $\Delta U = 0$ となり，第一法則から $Q = W$ が成り立ちます。すなわち吸収した熱はすべて外部への仕事に変わります。状態方程式 $PV = nRT$ からボイルの法則を表す双曲線 $PV = \text{const.}$ を描き，体積が $V_1$ から $V_2$ に変わるときの仕事は積分で次のように求まります。
+
+$$
+W = nRT\ln\frac{V_2}{V_1}
+$$
 
 熱の出入りを断つ**断熱変化**では $Q = 0$ であるため，第一法則は $\Delta U = -W$ となります。$W > 0$ の断熱膨張では内部エネルギーを使って仕事をするため温度が下がり，同じ体積変化でも等温曲線より圧力が急激に下がります。準静的な断熱変化では次の**ポアソンの式**が成り立ちます。
 
 $$
-PV^\gamma = \text{const.}, \qquad TV^{\gamma - 1} = \text{const.}
+\begin{aligned}
+PV^\gamma &= \text{const.} \\
+TV^{\gamma - 1} &= \text{const.}
+\end{aligned}
 $$
 
 <figure class="problem-figure" markdown>
@@ -97,10 +129,10 @@ $$
 
 <div class="tb-box" data-title="4つの状態変化とモル比熱のまとめ" markdown>
 - **マイヤーの関係と比熱比**：$C_P - C_V = R$，$\gamma = \dfrac{C_P}{C_V}$ です。単原子分子では $C_V = \dfrac{3}{2}R$，$C_P = \dfrac{5}{2}R$，$\gamma = \dfrac{5}{3}$ となります。
-- **定積変化**：$W = 0$，$Q = \Delta U = nC_V\Delta T$
-- **定圧変化**：$W = P\Delta V = nR\Delta T$，$Q = nC_P\Delta T$
-- **等温変化**：$\Delta U = 0$，$PV = \text{const.}$，$Q = W = nRT\ln\dfrac{V_2}{V_1}$
-- **断熱変化**：$Q = 0$，$W = -\Delta U = -nC_V\Delta T$，$PV^\gamma = \text{const.}$，$TV^{\gamma-1} = \text{const.}$
+- **定積変化**：$W = 0$，$Q = \Delta U$，$\Delta U = nC_V\Delta T$
+- **定圧変化**：$W = P\Delta V$，$P\Delta V = nR\Delta T$，$Q = nC_P\Delta T$
+- **等温変化**：$\Delta U = 0$，$PV = \text{const.}$，$Q = W$，$W = nRT\ln\dfrac{V_2}{V_1}$
+- **断熱変化**：$Q = 0$，$W = -\Delta U$，$W = -nC_V\Delta T$，$PV^\gamma = \text{const.}$，$TV^{\gamma-1} = \text{const.}$
 </div>
 
 <aside class="rigor-note" data-summary="エンタルピーによる定圧過程とポアソン式の微分方程式からの導出" markdown>
