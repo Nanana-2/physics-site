@@ -1007,7 +1007,8 @@ def _home(html: str, page, config) -> str:
     exam_tiles = _exam_tiles(exam_root, "pastexam/") if exam_root.is_dir() else ""
     exam_single = " home-tiles--single" if exam_tiles.count('class="home-tile"') == 1 else ""
     return (
-        _home_heading("分野から選ぶ", "fields")
+        # 見出し「分野から選ぶ」は画面には出さない（下の小見出しで分野の欄とわかる）。読み上げと JS の区切り（h2#fields）のために要素は残す
+        _home_heading("分野から選ぶ", "fields").replace('class="home-head"', 'class="home-head home-head--hidden"')
         # 高校物理は大学の物理の上に置く。高校物理を置いたので，大学の欄の見出しは「大学物理」にする
         + (f'<h3 class="home-subhead">高校物理</h3><div class="home-tiles">{hs_tiles}</div>' if hs_tiles else "")
         + f'<h3 class="home-subhead">{"大学物理" if hs_tiles else "物理"}</h3><div class="home-tiles">{tiles}</div>'
