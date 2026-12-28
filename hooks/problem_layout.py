@@ -139,6 +139,8 @@ def on_page_content(html, page, config, files):
         return _physmath(html, config)
     if page.file.src_uri == "hsphys.md":
         return _physmath(html, config, HS_SUBJECTS)
+    if page.file.src_uri == "univphys.md":
+        return _physmath(html, config, HOME_SUBJECTS)
     if page.file.src_uri == "pastexam/index.md":
         return html + _exam_top(page, config)
     if re.fullmatch(r"pastexam/[^/]+/index\.md", page.file.src_uri):

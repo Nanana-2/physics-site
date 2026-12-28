@@ -3,9 +3,9 @@
   PC の右サイドバー（toc.html）とスマホのメニュー（nav.html）で使う。
 -#}
 {% set subject = page.ancestors | last if page.ancestors else none %}
-{#- 物理数学・高校物理のタブは「物理数学 → 分野 → 章」の3段なので，分野の段を使う -#}
+{#- 物理数学・高校物理・大学物理のタブは「物理数学 → 分野 → 章」の3段なので，分野の段を使う -#}
 {#- 院試過去問のタブは「院試過去問 → 大学 → 年度」の3段なので，大学の段を使う -#}
-{% if subject and subject.title in ('物理数学', '高校物理', '院試過去問') %}
+{% if subject and subject.title in ('物理数学', '高校物理', '大学物理', '院試過去問') %}
   {% set subject = page.ancestors[-2] if page.ancestors | length > 1 else none %}
 {% endif %}
 {% if subject and subject.children %}

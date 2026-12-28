@@ -2,7 +2,7 @@
   Material for MkDocs の tabs-item.html をもとに，
   ・ホームのタブは出さない（左上のサイト名がホームへのリンク）
   ・「参考書紹介」「問題を探す」「問題を印刷する」は右端に寄せる（tools）
-  ・「物理数学」「高校物理」はページへ移らず，タブの下に分野の一覧を開くボタンにする（tabs.js がバーの下へ移す）
+  ・「物理数学」「高校物理」「大学物理」はページへ移らず，タブの下に分野の一覧を開くボタンにする（tabs.js がバーの下へ移す）
 -#}
 {% set tool_tabs = ['参考書紹介', '問題を探す', '問題を印刷する'] %}
 {% macro render_content(nav_item, ref) %}
@@ -19,8 +19,8 @@
     {% set class = class ~ " md-tabs__item--tool" %}
   {% endif %}
   {% if nav_item.is_homepage %}
-  {% elif ref.title in ('物理数学', '高校物理') and nav_item.children %}
-    {% set menu_id = 'tabs-menu-hsphys' if ref.title == '高校物理' else 'tabs-menu-physmath' %}
+  {% elif ref.title in ('物理数学', '高校物理', '大学物理') and nav_item.children %}
+    {% set menu_id = {'高校物理': 'tabs-menu-hsphys', '大学物理': 'tabs-menu-univphys'}.get(ref.title, 'tabs-menu-physmath') %}
     <li class="{{ class }} md-tabs__item--menu">
       <button type="button" class="md-tabs__link md-tabs__menu-toggle" aria-expanded="false" aria-controls="{{ menu_id }}">
         {{ render_content(nav_item, ref) }}
