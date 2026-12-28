@@ -32,7 +32,7 @@
             {% set first = child.children | first %}
             <li class="md-tabs__menu-item{% if child.active %} md-tabs__menu-item--active{% endif %}">
               <a href="{{ first.url | url }}" class="md-tabs__menu-link">
-                {{ child.title }}
+                {{ child.title[2:] if child.title.startswith('高校') else child.title }}
               </a>
             </li>
           {% endfor %}

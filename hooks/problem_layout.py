@@ -923,7 +923,7 @@ def _subject_tiles(subjects, counts, prefix: str = "", figs: bool = False) -> st
         )
         out += (
             f'<a class="home-tile{" home-tile--fig" if fig else ""}" href="{prefix}{slug}/">{thumb}'
-            f'<span class="home-tile__body"><span class="home-tile__name">{name}<span class="home-tile__count">{sum(c.values())}問</span></span>'
+            f'<span class="home-tile__body"><span class="home-tile__name">{name.removeprefix("高校")}<span class="home-tile__count">{sum(c.values())}問</span></span>'
             f'<span class="home-bar">{bar}</span><span class="home-tile__desc">{desc}</span></span></a>'
         )
     return out
