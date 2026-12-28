@@ -3,21 +3,21 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Incoming electron beam (accelerated by V)
-  \foreach \y in {-0.45, 0.0, 0.45} {
-    \draw[->, line width=0.75pt, blue!70!black] (-1.2, \y) -- (0.7, \y);
+  % Incoming electron beam (accelerated by V), avoiding y=0 where label d sits
+  \foreach \y in {-0.80, -0.45, 0.45, 0.80} {
+    \draw[->, line width=0.75pt, black!70] (-1.2, \y) -- (0.7, \y);
   }
-  \node[above, font=\small, blue!70!black] at (-0.25, 0.50) {$e^-\ (V)$};
+  \node[above, font=\small] at (-0.25, 0.86) {$e^-\ (V)$};
 
   % Double slit wall at x = 0.85, slits at y = +-0.45
   \draw[line width=1.8pt] (0.85, -1.35) -- (0.85, -0.58);
   \draw[line width=1.8pt] (0.85, -0.32) -- (0.85, 0.32);
   \draw[line width=1.8pt] (0.85, 0.58) -- (0.85, 1.35);
-  \draw[<->, line width=0.55pt] (0.50, -0.45) -- (0.50, 0.45) node[midway, left, font=\small] {$d$};
+  \draw[<->, line width=0.55pt] (0.52, -0.45) -- (0.52, 0.45) node[midway, left, font=\small] {$d$};
 
   % Rays to bright fringe on screen at x = 3.85
-  \draw[line width=0.75pt, red!75!black] (0.85, 0.45) -- (3.85, 0.75);
-  \draw[line width=0.75pt, red!75!black] (0.85, -0.45) -- (3.85, 0.75);
+  \draw[line width=0.85pt] (0.85, 0.45) -- (3.85, 0.75);
+  \draw[line width=0.85pt] (0.85, -0.45) -- (3.85, 0.75);
   \draw[dashed, line width=0.5pt] (0.85, 0) -- (3.85, 0);
 
   % Screen

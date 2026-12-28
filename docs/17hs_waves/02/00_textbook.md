@@ -25,13 +25,16 @@ $$
 
 張力 $S$ が大きいほど復元力が強くなり，線密度 $\rho$ が小さいほど弦の要素が軽いため速さ $v$ は大きくなります。
 
-長さ $L$ の弦の両端が固定されているとき，両端は常に動かない**固定端**，すなわち定常波の**節**になります。隣り合う節と節の間隔は半波長 $\dfrac{\lambda}{2}$ です。そのため弦の長さ $L$ の中に半波長の整数倍がちょうど収まるときにのみ定常波が安定に存在することができます。$m = 1, 2, 3, \dots$ に対して波長 $\lambda_m$ と固有振動数 $f_m$ は次のようになります。
+長さ $L$ の弦の両端が固定されているとき，両端は常に動かない**固定端**，すなわち定常波の**節**になります。隣り合う節と節の間隔は半波長 $\dfrac{\lambda}{2}$ です。そのため弦の長さ $L$ の中に半波長の整数倍がちょうど収まる条件 $L = m \cdot \dfrac{\lambda_m}{2}$ が成り立つときにのみ，定常波が安定に存在することができます。$m = 1, 2, 3, \dots$ に対して波長 $\lambda_m$ と固有振動数 $f_m$ は次のように表されます。
+
+$$
+\lambda_m = \frac{2L}{m}
+$$
 
 $$
 \begin{aligned}
-L &= m \cdot \frac{\lambda_m}{2} \\
-\lambda_m &= \frac{2L}{m} \\
-f_m &= \frac{v}{\lambda_m} = \frac{m}{2L}\sqrt{\frac{S}{\rho}}
+f_m &= \frac{v}{\lambda_m} \\
+&= \frac{m}{2L}\sqrt{\frac{S}{\rho}}
 \end{aligned}
 $$
 
@@ -55,7 +58,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="弦の波動方程式の変数分離と連続体の固有モード" markdown>
-大学の物理学では，弦の微小横振動は波動方程式 $\dfrac{\partial^2 y}{\partial t^2} = v^2\dfrac{\partial^2 y}{\partial x^2}$ に境界条件 $y(0, t) = y(L, t) = 0$ を課した境界値問題として解かれます。変数分離 $y(x, t) = X(x)T(t)$ を行うと $X(x) = \sin\left(\dfrac{m\pi x}{L}\right)$ という固有関数と固有振動数 $f_m = \dfrac{mv}{2L}$ が導かれます。また $v = \sqrt{\dfrac{S}{\rho}}$ 自体は多数の質点とばねの連続極限から導くことができます。外部振動数との一致による振幅増大は強制振動の共鳴現象に相当します。詳しくは [連続体への極限](../../01mechanics/06/06_050.md)，[強制振動と共鳴](../../01mechanics/05/05_060.md)，[弦の振動と変数分離](../../08differential_equations/05/05_030.md) で扱います。
+大学の物理学では，弦の微小横振動は境界条件 $y(0, t) = 0$，$y(L, t) = 0$ を課した次の波動方程式の境界値問題として解かれます。
+
+$$
+\frac{\partial^2 y}{\partial t^2} = v^2\frac{\partial^2 y}{\partial x^2}
+$$
+
+変数分離 $y(x, t) = X(x)T(t)$ を行うと，固有関数 $X(x) = \sin\left(\dfrac{m\pi x}{L}\right)$ と固有振動数 $f_m = \dfrac{mv}{2L}$ が導かれます。また $v = \sqrt{\dfrac{S}{\rho}}$ 自体は多数の質点とばねの連続極限から導くことができます。外部振動数との一致による振幅増大は強制振動の共鳴現象に相当します。詳しくは [連続体への極限](../../01mechanics/06/06_050.md)，[強制振動と共鳴](../../01mechanics/05/05_060.md)，[弦の振動と変数分離](../../08differential_equations/05/05_030.md) で扱います。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -91,13 +100,37 @@ f_{\mathrm{beat}} = |f_1 - f_2|
 $$
 
 <div class="tb-box" data-title="気柱の固有振動とうなり" markdown>
-- **開管**：$m = 1, 2, 3, \dots$ に対して $L + 2\Delta L = m\dfrac{\lambda_m}{2}$，および $f_m = \dfrac{mV}{2(L + 2\Delta L)}$
-- **閉管**：$m = 1, 3, 5, \dots$ に対して $L + \Delta L = m\dfrac{\lambda_m}{4}$，および $f_m = \dfrac{mV}{4(L + \Delta L)}$
+- **開管**，$m = 1, 2, 3, \dots$：
+
+$$
+L + 2\Delta L = m\frac{\lambda_m}{2}
+$$
+
+$$
+f_m = \frac{mV}{2(L + 2\Delta L)}
+$$
+
+- **閉管**，$m = 1, 3, 5, \dots$：
+
+$$
+L + \Delta L = m\frac{\lambda_m}{4}
+$$
+
+$$
+f_m = \frac{mV}{4(L + \Delta L)}
+$$
+
 - **うなりの振動数**：$f_{\mathrm{beat}} = |f_1 - f_2|$
 </div>
 
 <aside class="rigor-note" data-summary="音色の重ね合わせからフーリエ級数とパーセバルの等式へ" markdown>
-実際の楽器の弦や管では，基本振動に 2 倍音や 3 倍音などの倍音がさまざまな振幅の比で重なり合って固有の音色が作られます。両端固定の弦の任意の波形 $y(x)$ が無限個の固有モードの和 $y(x) = \displaystyle\sum_{n=1}^{\infty} a_n \sin\left(\dfrac{n\pi x}{L}\right)$ で表される事実は，大学の積分変換における**フーリエ級数展開**そのものです。各倍音は空間上で互いに直交するため，弦の全エネルギーは各倍音がもつエネルギーの単純な和になります。この関係は数学では**パーセバルの等式**として定式化されます。詳しくは [フーリエ級数の計算](../../10integral_transforms/01/01_010.md) と [パーセバルの等式](../../10integral_transforms/01/01_040.md) で扱います。
+実際の楽器の弦や管では，基本振動に 2 倍音や 3 倍音などの倍音がさまざまな振幅の比で重なり合って固有の音色が作られます。両端固定の弦の任意の波形 $y(x)$ が無限個の固有モードの和で表されるという事実は，大学の積分変換における**フーリエ級数展開**そのものです。
+
+$$
+y(x) = \sum_{n=1}^{\infty} a_n \sin\left(\frac{n\pi x}{L}\right)
+$$
+
+各倍音は空間上で互いに直交するため，弦の全エネルギーは各倍音がもつエネルギーの単純な和になります。この関係は数学では**パーセバルの等式**として定式化されます。詳しくは [フーリエ級数の計算](../../10integral_transforms/01/01_010.md) と [パーセバルの等式](../../10integral_transforms/01/01_040.md) で扱います。
 </aside>
 
 <div class="textbook-problems" markdown>

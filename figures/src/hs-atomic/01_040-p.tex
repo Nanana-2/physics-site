@@ -8,7 +8,7 @@
     \fill[black!15] (2.2, -1.0) rectangle (2.5, 1.0);
     \draw[line width=1.2pt] (2.2, -1.0) -- (2.2, 1.0);
     \foreach \y in {-0.55, -0.20, 0.15, 0.50} {
-      \draw[->, line width=0.75pt, blue!70!black] (0.2, \y) -- (2.1, \y);
+      \draw[->, line width=0.75pt, black!75] (0.2, \y) -- (2.1, \y);
     }
     \draw[dashed, line width=0.55pt] (0.4, 0.65) -- (0.4, -0.70);
     \node[above, font=\small] at (1.15, 0.65) {$P,\ \lambda$};
@@ -22,16 +22,16 @@
     % Normal at (1.6, -1.0)
     \draw[dashed, line width=0.6pt] (1.6, -1.0) -- (1.6, 1.1);
 
-    % Incident beam edges (theta = 38 deg from vertical -> angle -52 deg)
-    \draw[->, line width=0.9pt, blue!70!black] (0.30, 0.65) -- (1.42, -0.95);
-    \draw[->, line width=0.9pt, blue!70!black] (0.75, 0.95) -- (1.87, -0.65);
+    % Incident beam edges
+    \draw[->, line width=0.9pt, black!75] (0.30, 0.65) -- (1.42, -0.95);
+    \draw[->, line width=0.9pt, black!75] (0.75, 0.95) -- (1.87, -0.65);
     % Reflected beam
-    \draw[->, line width=0.9pt, blue!70!black] (1.60, -0.98) -- (2.85, 0.78);
+    \draw[->, line width=0.9pt, black!75] (1.60, -0.98) -- (2.85, 0.78);
 
     \draw[line width=0.6pt] (1.6, -0.35) arc (90:127:0.65);
-    \node[font=\small] at (1.35, -0.15) {$\theta$};
-    \node[above left, font=\small, blue!70!black] at (0.65, 0.50) {$S,\ P$};
-    \draw[->, line width=1.0pt, red!75!black] (1.6, -1.02) -- (1.6, -1.70) node[right, font=\small] {$F_\theta$};
+    \node[font=\small] at (1.33, -0.13) {$\theta$};
+    \node[above left, font=\small] at (0.48, 0.70) {$S,\ P$};
+    \draw[->, line width=1.05pt] (1.6, -1.02) -- (1.6, -1.70) node[right, font=\small] {$F_\theta$};
   \end{scope}
 \end{tikzpicture}
 \end{document}

@@ -5,17 +5,18 @@
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
   % Fixed target nucleus +Ze at (3.6, 0)
   \draw[dashed, line width=0.55pt] (-0.4, 0) -- (4.2, 0);
-  \fill[red!75!black] (3.6, 0) circle (0.14);
-  \node[below, font=\small, red!75!black] at (3.6, -0.18) {$+Ze$};
+  \fill[black!25] (3.6, 0) circle (0.14);
+  \draw[line width=1.0pt] (3.6, 0) circle (0.14);
+  \node[below, font=\small] at (3.6, -0.18) {$+Ze$};
 
   % Alpha particle incoming from far left with v0, stopping at r_min
-  \fill[blue!70!black] (0.2, 0) circle (0.11);
-  \node[above, font=\small, blue!70!black] at (0.2, 0.14) {$+2e,\ m$};
-  \draw[->, line width=1.0pt, blue!70!black] (0.35, 0) -- (1.25, 0) node[above, font=\small] {$\boldsymbol{v}_0$};
+  \fill[black!85] (0.2, 0) circle (0.11);
+  \node[above, font=\small] at (0.2, 0.14) {$+2e,\ m$};
+  \draw[->, line width=1.0pt] (0.35, 0) -- (1.25, 0) node[above, font=\small] {$\boldsymbol{v}_0$};
 
   % Closest approach marker at x = 2.4
-  \draw[dashed, line width=0.8pt, blue!70!black] (2.4, 0) circle (0.11);
-  \draw[->, line width=0.7pt, blue!70!black] (2.25, -0.22) -- (1.45, -0.22);
+  \draw[dashed, line width=0.8pt, black!70] (2.4, 0) circle (0.11);
+  \draw[->, line width=0.75pt, black!70] (2.25, -0.22) -- (1.45, -0.22);
   \draw[<->, line width=0.6pt] (2.4, 0.35) -- (3.6, 0.35) node[midway, above, font=\small] {$r_{\min}$};
 \end{tikzpicture}
 \end{document}

@@ -22,12 +22,32 @@ type: textbook
 
 加速する乗り物の中で物体が $\boldsymbol{a}' = \boldsymbol{0}$ で静止しているときは，重力 $m\boldsymbol{g}$ と慣性力 $-m\boldsymbol{a}_0$ を合わせた見かけの重力 $m(\boldsymbol{g} - \boldsymbol{a}_0)$ が，張力や垂直抗力と釣り合っています。
 
-次に，半径 $r$ の円周上を一定の速さ $v$ で回る**等速円運動**を考えます。単位時間あたりの回転角を**角速度** $\omega$，1周する時間を**周期** $T$ といい，$v = r\omega$ および $T = \dfrac{2\pi}{\omega} = \dfrac{2\pi r}{v}$ が成り立ちます。
-
-等速円運動では速さは一定でも速度の向きが絶えず中心向きへ変わるため，常に円の中心に向かって大きさ $a = \dfrac{v^2}{r} = r\omega^2$ の**向心加速度**が生じています。したがって中心向きの合力を**向心力** $F$ として，運動方程式は次の形になります。
+次に，半径 $r$ の円周上を一定の速さ $v$ で回る**等速円運動**を考えます。単位時間あたりの回転角を**角速度** $\omega$，1周する時間を**周期** $T$ といい，$v = r\omega$ および次の関係が成り立ちます。
 
 $$
-m\frac{v^2}{r} = F, \qquad mr\omega^2 = F
+\begin{aligned}
+T &= \frac{2\pi}{\omega} \\
+&= \frac{2\pi r}{v}
+\end{aligned}
+$$
+
+等速円運動では速さは一定でも速度の向きが絶えず中心向きへ変わるため，常に円の中心に向かって**向心加速度**が生じています。
+
+$$
+\begin{aligned}
+a &= \frac{v^2}{r} \\
+&= r\omega^2
+\end{aligned}
+$$
+
+したがって中心向きの合力を**向心力** $F$ として，運動方程式は次の形になります。
+
+$$
+m\frac{v^2}{r} = F
+$$
+
+$$
+mr\omega^2 = F
 $$
 
 物体と回る回転座標系から見ると物体は静止しています。そこで実在の向心力と釣り合うように，円の中心から外向きに大きさ $mr\omega^2 = \dfrac{mv^2}{r}$ の慣性力である**遠心力**が働いているように見えます。
@@ -39,7 +59,22 @@ $$
 
 <div class="tb-box" data-title="慣性力と等速円運動の運動方程式" markdown>
 $$
-\boldsymbol{F}_{\mathrm{in}} = -m\boldsymbol{a}_0, \qquad m\frac{v^2}{r} = mr\omega^2 = F, \qquad v = r\omega, \qquad T = \frac{2\pi}{\omega}
+\boldsymbol{F}_{\mathrm{in}} = -m\boldsymbol{a}_0
+$$
+
+$$
+\begin{aligned}
+m\frac{v^2}{r} &= mr\omega^2 \\
+&= F
+\end{aligned}
+$$
+
+$$
+v = r\omega
+$$
+
+$$
+T = \frac{2\pi}{\omega}
 $$
 
 慣性系からは中心向きに運動方程式 $mr\omega^2 = F$ を立て，物体とともに動く非慣性系からは外向きの遠心力を含めた力のつり合いを立てます。
@@ -86,7 +121,11 @@ $$
 
 <div class="tb-box" data-title="鉛直面内の円運動と離脱条件" markdown>
 $$
-\frac{1}{2}mv_1^2 + mgh_1 = \frac{1}{2}mv_2^2 + mgh_2, \qquad m\frac{v^2}{R} = F_c
+\frac{1}{2}mv_1^2 + mgh_1 = \frac{1}{2}mv_2^2 + mgh_2
+$$
+
+$$
+m\frac{v^2}{R} = F_c
 $$
 
 力学的エネルギー保存則で速さ $v$ を角度で表し，中心向きの運動方程式から張力 $T$ や垂直抗力 $N$ を求めて，束縛が保たれる条件 $T \ge 0$ および $N \ge 0$ を調べます。

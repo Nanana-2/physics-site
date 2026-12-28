@@ -5,9 +5,9 @@
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
   % Left: Free electron alone cannot absorb photon
   \begin{scope}[shift={(0,0)}]
-    \draw[->, decorate, decoration={snake, amplitude=1.8pt, segment length=5pt}, line width=0.9pt, blue!70!black] (-1.2, 0) -- (-0.15, 0);
-    \node[above, font=\small, blue!70!black] at (-0.65, 0.12) {$h\nu$};
-    \fill[black!75] (0, 0) circle (0.10);
+    \draw[->, decorate, decoration={snake, amplitude=1.8pt, segment length=5pt}, line width=0.9pt, black!75] (-1.2, 0) -- (-0.15, 0);
+    \node[above, font=\small] at (-0.65, 0.14) {$h\nu$};
+    \fill[black!80] (0, 0) circle (0.10);
     \node[below, font=\small] at (0, -0.16) {$m$};
     \draw[->, line width=0.9pt, dashed] (0.20, 0) -- (1.15, 0) node[right, font=\small] {$\times$};
   \end{scope}
@@ -18,14 +18,14 @@
     \draw[line width=1.0pt] (0, -0.65) rectangle (0.95, 0.65);
     \node[font=\small] at (0.475, 0.0) {$M$};
 
-    \draw[->, decorate, decoration={snake, amplitude=1.8pt, segment length=5pt}, line width=0.9pt, blue!70!black] (-1.15, 0.15) -- (-0.05, 0.15);
-    \node[above, font=\small, blue!70!black] at (-0.65, 0.25) {$h\nu$};
+    \draw[->, decorate, decoration={snake, amplitude=1.8pt, segment length=5pt}, line width=0.9pt, black!75] (-1.15, 0.18) -- (-0.05, 0.18);
+    \node[above, font=\small] at (-0.65, 0.28) {$h\nu$};
 
     % Recoil of metal block leftward
     \draw[->, line width=1.0pt] (-0.05, -0.35) -- (-0.85, -0.35) node[left, font=\small] {$V_M$};
 
     % Ejected electron rightward
-    \draw[->, line width=1.05pt, red!75!black] (1.00, 0.15) -- (2.15, 0.15) node[right, font=\small] {$e^-\ (K_{\mathrm{e}})$};
+    \draw[->, line width=1.05pt] (1.00, 0.15) -- (2.15, 0.15) node[right, font=\small] {$e^-\ (K_{\mathrm{e}})$};
   \end{scope}
 \end{tikzpicture}
 \end{document}

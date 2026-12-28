@@ -13,7 +13,14 @@ type: textbook
 
 ## 正弦波交流と実効値・リアクタンス
 
-電圧が $V(t) = V_0\sin(\omega t)$ のように正弦波状に時間変化する電流・電圧を**交流**といいます。ここで $V_0$ を最大値，$\omega = 2\pi f = \dfrac{2\pi}{T}$ を角振動数，$f$ を周波数，$T$ を周期と呼びます。
+電圧が $V(t) = V_0\sin(\omega t)$ のように正弦波状に時間変化する電流・電圧を**交流**といいます。ここで $V_0$ を最大値，$f$ を周波数，$T$ を周期と呼び，角振動数 $\omega$ は次のように表せます。
+
+$$
+\begin{aligned}
+\omega &= 2\pi f \\
+&= \frac{2\pi}{T}
+\end{aligned}
+$$
 
 交流を抵抗 $R$ に加えたとき，1 周期にわたる平均消費電力が同じ大きさになるような直流の電圧・電流を**実効値**といいます。正弦波交流では実効値 $V_{\mathrm{e}}$，$I_{\mathrm{e}}$ は最大値 $V_0$，$I_0$ の $\dfrac{1}{\sqrt{2}}$ 倍になります。
 
@@ -29,7 +36,12 @@ type: textbook
 正弦波交流における最大値と実効値の関係，およびコイルとコンデンサーのリアクタンスは次の通りです。
 
 $$
-V_{\mathrm{e}} = \frac{V_0}{\sqrt{2}}, \qquad I_{\mathrm{e}} = \frac{I_0}{\sqrt{2}}, \qquad X_L = \omega L, \qquad X_C = \frac{1}{\omega C}
+\begin{aligned}
+V_{\mathrm{e}} &= \frac{V_0}{\sqrt{2}} \\
+I_{\mathrm{e}} &= \frac{I_0}{\sqrt{2}} \\
+X_L &= \omega L \\
+X_C &= \frac{1}{\omega C}
+\end{aligned}
 $$
 </div>
 
@@ -55,7 +67,11 @@ $$
 RLC 直列回路のインピーダンス $Z$，共振角振動数 $\omega_0$，および共振周波数 $f_0$ は次の通りです。
 
 $$
-Z = \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}, \qquad \omega_0 = \frac{1}{\sqrt{LC}}, \qquad f_0 = \frac{1}{2\pi\sqrt{LC}}
+\begin{aligned}
+Z &= \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2} \\
+\omega_0 &= \frac{1}{\sqrt{LC}} \\
+f_0 &= \frac{1}{2\pi\sqrt{LC}}
+\end{aligned}
 $$
 </div>
 

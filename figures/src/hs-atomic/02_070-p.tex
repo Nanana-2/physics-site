@@ -3,32 +3,33 @@
 \usetikzlibrary{arrows.meta, decorations.pathmorphing}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Left: K and L shell transition with K-shell screening
-  \begin{scope}[shift={(0, 0.9)}]
-    \fill[red!75!black] (0, 0) circle (0.13);
-    \node[below, font=\scriptsize, red!75!black] at (0, -0.14) {$+Ze$};
-    \draw[line width=0.8pt] (0, 0) circle (0.65);
-    \draw[line width=0.8pt] (0, 0) circle (1.25);
+  % Left: K and L shell transition with K-shell screening (enlarged radii for clean spacing)
+  \begin{scope}[shift={(0, 1.0)}]
+    \fill[black!25] (0, 0) circle (0.14);
+    \draw[line width=0.95pt] (0, 0) circle (0.14);
+    \node[below, font=\scriptsize] at (0, -0.18) {$+Ze$};
+    \draw[line width=0.8pt] (0, 0) circle (0.75);
+    \draw[line width=0.8pt] (0, 0) circle (1.42);
 
-    % Remaining K-shell electron
-    \fill[black!85] (-0.65, 0) circle (0.075);
-    \node[left, font=\scriptsize] at (-0.68, 0) {$e^-$};
+    % Remaining K-shell electron (label placed clear of dot)
+    \fill[black!85] (-0.75, 0) circle (0.08);
+    \node[above left, font=\scriptsize] at (-0.78, 0.06) {$e^-$};
     % Empty hole on K-shell right
-    \draw[dashed, line width=0.75pt] (0.65, 0) circle (0.08);
+    \draw[fill=white, dashed, line width=0.75pt] (0.75, 0) circle (0.085);
     % L-shell electron transitioning into K-shell hole
-    \fill[blue!70!black] (1.25, 0) circle (0.075);
-    \draw[->, line width=0.95pt, blue!70!black] (1.16, 0) -- (0.75, 0);
-    \draw[->, decorate, decoration={snake, amplitude=1.4pt, segment length=4.5pt}, line width=0.85pt, red!75!black] (0.95, 0.15) -- (1.75, 0.75) node[right, font=\scriptsize] {$K_\alpha$};
+    \fill[black!85] (1.42, 0) circle (0.08);
+    \draw[->, line width=0.95pt] (1.31, 0) -- (0.87, 0);
+    \draw[->, decorate, decoration={snake, amplitude=1.4pt, segment length=4.5pt}, line width=0.85pt, black!75] (1.08, 0.22) -- (1.88, 0.88) node[right, font=\scriptsize] {$K_\alpha$};
 
-    \node[above, font=\scriptsize] at (0, 0.66) {$\mathrm{K}$};
-    \node[above, font=\scriptsize] at (0, 1.26) {$\mathrm{L}$};
+    \node[above, font=\scriptsize] at (0, 0.77) {$\mathrm{K}$};
+    \node[above, font=\scriptsize] at (0, 1.44) {$\mathrm{L}$};
   \end{scope}
 
   % Right: Moseley plot sqrt(nu_Kalpha) vs Z
-  \begin{scope}[shift={(3.2, -0.2)}]
+  \begin{scope}[shift={(3.5, -0.2)}]
     \draw[->, line width=0.65pt] (-0.2, 0) -- (3.3, 0) node[right, font=\small] {$Z$};
     \draw[->, line width=0.65pt] (0, -0.2) -- (0, 2.2) node[above, font=\small] {$\sqrt{\nu_{K\alpha}}$};
-    \draw[line width=1.15pt, blue!70!black] (0.35, 0) -- (2.9, 1.95);
+    \draw[line width=1.15pt] (0.35, 0) -- (2.9, 1.95);
     \fill (0.35, 0) circle (0.05);
     \node[below, font=\small] at (0.35, -0.05) {$1$};
   \end{scope}

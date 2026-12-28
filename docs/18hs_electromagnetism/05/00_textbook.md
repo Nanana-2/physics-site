@@ -75,7 +75,11 @@ $$
 自己インダクタンス $L$ のコイルの自己誘導起電力 $V_L$ と磁気エネルギー $U_B$，および相互インダクタンス $M$ の相互誘導起電力 $V_2$ は次の通りです。
 
 $$
-V_L = -L\frac{dI}{dt}, \qquad U_B = \frac{1}{2}L I^2, \qquad V_2 = -M\frac{dI_1}{dt}
+\begin{aligned}
+V_L &= -L\frac{dI}{dt} \\
+U_B &= \frac{1}{2}L I^2 \\
+V_2 &= -M\frac{dI_1}{dt}
+\end{aligned}
 $$
 </div>
 

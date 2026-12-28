@@ -22,9 +22,9 @@
     \draw[->, line width=0.6pt] (0, -0.2) -- (0, 1.85) node[above, font=\small] {$P(t)$};
     \node[below left, font=\tiny] at (0, 0) {$0$};
 
-    \draw[line width=1.1pt, blue!70!black] plot[domain=0:6.2832, samples=120] ({0.52*\x}, {1.4*(sin(\x r))^2});
-    \draw[dashed, line width=0.65pt, red!75!black] (0, 0.70) -- (3.4, 0.70);
-    \node[left, font=\small, red!75!black] at (0, 0.70) {$\overline{P}$};
+    \draw[line width=1.15pt] plot[domain=0:6.2832, samples=120] ({0.52*\x}, {1.4*(sin(\x r))^2});
+    \draw[dashed, line width=0.65pt, black!65] (0, 0.70) -- (3.4, 0.70);
+    \node[left, font=\small] at (0, 0.70) {$\overline{P}$};
     \node[left, font=\small] at (0, 1.40) {$\dfrac{V_0^2}{R}$};
     \node[below, font=\scriptsize] at ({0.52*3.1416}, -0.05) {$\pi$};
     \node[below, font=\scriptsize] at ({0.52*6.2832}, -0.05) {$2\pi$};

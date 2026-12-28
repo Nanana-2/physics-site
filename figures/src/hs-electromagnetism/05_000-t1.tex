@@ -6,14 +6,15 @@
   % Left: Lenz's law with downward increasing B
   \begin{scope}[shift={(0,0)}]
     \draw[line width=1.1pt] (0, 0) ellipse (1.35 and 0.50);
-    \foreach \x in {-0.55, 0.0, 0.55} {
-      \draw[->, line width=0.7pt, blue!70!black] (\x, 1.35) -- (\x, -0.95);
+    \foreach \x in {-0.80, -0.05, 0.80} {
+      \draw[->, line width=0.65pt, black!55] (\x, 1.35) -- (\x, -0.95);
     }
-    \node[above, font=\small, blue!70!black] at (0.55, 1.38) {$\boldsymbol{B}$};
+    \node[above, font=\small, black!75] at (0.80, 1.38) {$\boldsymbol{B}$};
     % Opposing induced B upward inside coil
-    \draw[->, line width=1.0pt, red!75!black] (0.25, -0.25) -- (0.25, 0.75) node[right, font=\scriptsize] {$B_{\mathrm{ind}}$};
-    % CCW current arrows seen from above
-    \draw[->, line width=1.0pt] (0.15, -0.50) -- (0.45, -0.49) node[below, font=\small] {$I$};
+    \draw[->, line width=1.05pt] (0.28, -0.25) -- (0.28, 0.78) node[right, font=\scriptsize] {$B_{\mathrm{ind}}$};
+    % CCW current arrows seen from above (label I between field lines)
+    \draw[->, line width=1.0pt] (0.15, -0.50) -- (0.45, -0.49);
+    \node[below, font=\small] at (-0.42, -0.48) {$I$};
     \draw[->, line width=1.0pt] (-0.15, 0.50) -- (-0.45, 0.49);
   \end{scope}
 
@@ -21,11 +22,11 @@
   \begin{scope}[shift={(4.2, -0.8)}]
     \foreach \x in {0.4, 1.2, 2.0, 2.8} {
       \foreach \y in {0.3, 1.3} {
-        \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
-        \fill[blue!70!black] (\x, \y) circle (0.032);
+        \draw[line width=0.5pt, black!55] (\x, \y) circle (0.10);
+        \fill[black!55] (\x, \y) circle (0.032);
       }
     }
-    \node[above right, font=\small, blue!70!black] at (2.8, 1.35) {$\boldsymbol{B}$};
+    \node[above right, font=\small, black!75] at (2.8, 1.65) {$\boldsymbol{B}$};
 
     \draw[line width=1.0pt] (2.8, 0.0) -- (0.0, 0.0) -- (0.0, 1.6) -- (2.8, 1.6);
     \draw[line width=2.2pt, black!75] (1.9, -0.15) -- (1.9, 1.75);

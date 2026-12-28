@@ -8,14 +8,14 @@
   \draw[line width=0.8pt] (0, -0.5) -- (0, 3.0);
   \draw[line width=0.8pt] (2.0, -0.5) -- (2.0, 3.0);
 
-  \foreach \x in {0.5, 1.5} {
-    \foreach \y in {-0.1, 0.8, 1.7, 2.6} {
-      \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
-      \draw[line width=0.5pt, blue!70!black] (\x-0.07, \y-0.07) -- (\x+0.07, \y+0.07);
-      \draw[line width=0.5pt, blue!70!black] (\x-0.07, \y+0.07) -- (\x+0.07, \y-0.07);
+  \foreach \x in {0.45, 1.25} {
+    \foreach \y in {-0.1, 0.9, 1.8, 2.6} {
+      \draw[line width=0.5pt, black!55] (\x, \y) circle (0.10);
+      \draw[line width=0.5pt, black!55] (\x-0.07, \y-0.07) -- (\x+0.07, \y+0.07);
+      \draw[line width=0.5pt, black!55] (\x-0.07, \y+0.07) -- (\x+0.07, \y-0.07);
     }
   }
-  \node[above, font=\small, blue!70!black] at (1.0, 3.02) {$\boldsymbol{B}$};
+  \node[above, font=\small, black!75] at (1.0, 3.02) {$\boldsymbol{B}$};
 
   % Axes
   \draw[->, line width=0.6pt] (-1.2, 0) -- (3.6, 0) node[right, font=\small] {$x$};
@@ -23,22 +23,20 @@
   \node[below left, font=\small] at (0, 0) {$\mathrm{O}$};
   \node[below right, font=\small] at (2.0, 0) {$L$};
 
-  % Case v0 > vc: circular arc centered at (0, 4.0) with radius 4.0
-  % At x = L = 2.0, sin(theta) = 2/4 = 0.5 -> theta = 30 deg, y1 = 4*(1 - cos 30) = 0.536
+  % Case v0 > vc: circular arc exiting at (L, y1)
   \draw[->, line width=1.0pt] (-0.95, 0) -- (0.0, 0);
   \node[above left, font=\small] at (-0.25, 0.04) {$+q,\ v_0$};
   \draw[line width=1.05pt] (0, 0) arc (-90:-60:4.0);
-  % Exit ray at (2.0, 0.536) with angle 30 deg
   \draw[->, line width=1.05pt] (2.0, 0.536) -- (3.35, 1.315);
   \draw[dashed, line width=0.55pt] (2.0, 0.536) -- (3.35, 0.536);
   \draw[line width=0.6pt] (2.75, 0.536) arc (0:30:0.75);
   \node[font=\small] at (2.98, 0.72) {$\theta$};
   \fill (2.0, 0.536) circle (0.045);
-  \node[above left, font=\scriptsize] at (2.0, 0.55) {$(L,y_1)$};
+  \node[below right, font=\scriptsize] at (2.02, 0.52) {$(L,y_1)$};
 
-  % Case v0 < vc: dashed semicircle centered at (0, 1.15) with radius 1.15 returning at (0, 2.30)
-  \draw[->, line width=0.9pt, dashed, red!75!black] (0, 0) arc (-90:90:1.15) -- (-0.95, 2.30);
-  \fill[red!75!black] (0, 2.30) circle (0.045);
-  \node[left, font=\scriptsize, red!75!black] at (0, 2.30) {$y_0$};
+  % Case v0 < vc: dashed semicircle returning at (0, y0)
+  \draw[->, line width=0.9pt, dashed, black!75] (0, 0) arc (-90:90:1.15) -- (-0.95, 2.30);
+  \fill (0, 2.30) circle (0.045);
+  \node[above left, font=\scriptsize] at (-0.04, 2.34) {$y_0$};
 \end{tikzpicture}
 \end{document}

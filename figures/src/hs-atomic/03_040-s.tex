@@ -3,32 +3,32 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Axes: t from 0 to 3.4 (representing T=1.0), N from 0 to N0 = 2.4
+  % Axes: t from 0 to 3.4 (T=1.0), N from 0 to N0 = 4.2
   \draw[->, line width=0.65pt] (-0.25, 0) -- (4.2, 0) node[right, font=\small] {$t$};
-  \draw[->, line width=0.65pt] (0, -0.25) -- (0, 2.8) node[above, font=\small] {$N(t)$};
+  \draw[->, line width=0.65pt] (0, -0.25) -- (0, 4.6) node[above, font=\small] {$N(t)$};
   \node[below left, font=\small] at (0, 0) {$0$};
 
-  % Exponential curve N(t) = 2.4 * 2^(-t) over [0, 3.5]
-  \draw[line width=1.15pt, blue!70!black]
-    plot[domain=0:3.5, samples=100] (\x, {2.4 * exp(-0.69315*\x)});
+  % Exponential curve N(t) = 4.2 * 2^(-t) over [0, 3.5]
+  \draw[line width=1.15pt]
+    plot[domain=0:3.5, samples=100] (\x, {4.2 * exp(-0.69315*\x)});
 
   % Marked points: (0, N0), (1, N0/2), (2, N0/4), (3, N0/8)
-  \fill (0, 2.4) circle (0.05);
-  \node[left, font=\small] at (0, 2.4) {$N_0$};
+  \fill (0, 4.2) circle (0.05);
+  \node[left, font=\small] at (-0.04, 4.2) {$N_0$};
 
-  \draw[dashed, line width=0.5pt] (1.0, 0) -- (1.0, 1.2) -- (0, 1.2);
-  \fill (1.0, 1.2) circle (0.055);
+  \draw[dashed, line width=0.5pt] (1.0, 0) -- (1.0, 2.1) -- (0, 2.1);
+  \fill (1.0, 2.1) circle (0.055);
   \node[below, font=\small] at (1.0, -0.05) {$T$};
-  \node[left, font=\small] at (0, 1.2) {$\dfrac{N_0}{2}$};
+  \node[left, font=\small] at (-0.04, 2.1) {$\frac{N_0}{2}$};
 
-  \draw[dashed, line width=0.5pt] (2.0, 0) -- (2.0, 0.6) -- (0, 0.6);
-  \fill (2.0, 0.6) circle (0.055);
+  \draw[dashed, line width=0.5pt] (2.0, 0) -- (2.0, 1.05) -- (0, 1.05);
+  \fill (2.0, 1.05) circle (0.055);
   \node[below, font=\small] at (2.0, -0.05) {$2T$};
-  \node[left, font=\small] at (0, 0.6) {$\dfrac{N_0}{4}$};
+  \node[left, font=\small] at (-0.04, 1.08) {$\frac{N_0}{4}$};
 
-  \draw[dashed, line width=0.5pt] (3.0, 0) -- (3.0, 0.3) -- (0, 0.3);
-  \fill (3.0, 0.3) circle (0.055);
+  \draw[dashed, line width=0.5pt] (3.0, 0) -- (3.0, 0.525) -- (0, 0.525);
+  \fill (3.0, 0.525) circle (0.055);
   \node[below, font=\small] at (3.0, -0.05) {$3T$};
-  \node[left, font=\small] at (0, 0.3) {$\dfrac{N_0}{8}$};
+  \node[left, font=\small] at (-0.04, 0.48) {$\frac{N_0}{8}$};
 \end{tikzpicture}
 \end{document}

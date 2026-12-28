@@ -8,20 +8,21 @@
   \draw[line width=1.4pt] (0, -0.85) -- (2.4, -0.85);
   \node[above, font=\small] at (1.2, 0.88) {$+\ (V)$};
   \node[below, font=\small] at (1.2, -0.88) {$-$};
-  \draw[<->, line width=0.55pt] (-0.25, -0.85) -- (-0.25, 0.85) node[midway, left, font=\small] {$d$};
+  \draw[<->, line width=0.55pt] (-0.25, -0.85) -- (-0.25, 0.85);
+  \node[left, font=\small] at (-0.28, -0.42) {$d$};
 
   % Magnetic field B into page (\otimes) in 0 <= x <= L
   \foreach \x in {0.45, 1.2, 1.95} {
-    \foreach \y in {-0.40, 0.40} {
-      \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.10);
-      \draw[line width=0.5pt, blue!70!black] (\x-0.07, \y-0.07) -- (\x+0.07, \y+0.07);
-      \draw[line width=0.5pt, blue!70!black] (\x-0.07, \y+0.07) -- (\x+0.07, \y-0.07);
+    \foreach \y in {-0.44, 0.52} {
+      \draw[line width=0.5pt, black!55] (\x, \y) circle (0.095);
+      \draw[line width=0.5pt, black!55] (\x-0.065, \y-0.065) -- (\x+0.065, \y+0.065);
+      \draw[line width=0.5pt, black!55] (\x-0.065, \y+0.065) -- (\x+0.065, \y-0.065);
     }
   }
-  \node[above right, font=\small, blue!70!black] at (2.05, 0.42) {$\boldsymbol{B}$};
+  \node[font=\small, black!75] at (0.825, -0.44) {$\boldsymbol{B}$};
 
   % Axes and screen at x = L + D = 4.6
-  \draw[->, line width=0.55pt] (-1.0, 0) -- (5.0, 0) node[right, font=\small] {$x$};
+  \draw[->, line width=0.55pt] (-1.35, 0) -- (5.0, 0) node[right, font=\small] {$x$};
   \draw[->, line width=0.55pt] (0, -1.1) -- (0, 1.65) node[above, font=\small] {$y$};
   \draw[line width=1.5pt] (4.6, -0.7) -- (4.6, 1.8);
   \node[below right, font=\small] at (4.6, 0) {$\mathrm{O}'$};
@@ -31,14 +32,16 @@
   \draw[<->, line width=0.55pt] (2.4, -1.35) -- (4.6, -1.35) node[midway, below, font=\small] {$D$};
 
   % Incoming electron
-  \draw[->, line width=1.0pt] (-0.9, 0) -- (-0.05, 0) node[midway, above, font=\small] {$e^-,\ v$};
+  \draw[->, line width=1.05pt] (-1.25, 0) -- (-0.05, 0);
+  \node[above, font=\small] at (-0.85, 0.06) {$e^-,\ v$};
 
   % Deflected parabolic + straight path when B = 0
-  \draw[line width=1.05pt, red!75!black] plot[domain=0:2.4, samples=40] (\x, {0.072*\x*\x});
-  \draw[->, line width=1.05pt, red!75!black] (2.4, 0.415) -- (4.6, 1.175);
+  \draw[line width=1.1pt] plot[domain=0:2.4, samples=40] (\x, {0.072*\x*\x});
+  \draw[->, line width=1.1pt] (2.4, 0.415) -- (4.6, 1.175);
 
+  \draw[dashed, line width=0.5pt] (2.4, 0) -- (2.4, 0.415);
   \fill (2.4, 0.415) circle (0.045);
-  \node[above left, font=\scriptsize] at (2.4, 0.42) {$y_1$};
+  \node[right, font=\scriptsize] at (2.43, 0.20) {$y_1$};
   \fill (4.6, 1.175) circle (0.05);
   \draw[<->, line width=0.55pt] (4.85, 0) -- (4.85, 1.175) node[midway, right, font=\small] {$Y$};
 \end{tikzpicture}

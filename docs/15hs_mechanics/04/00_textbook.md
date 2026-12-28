@@ -24,7 +24,14 @@ $$
 W = Fs\cos\theta
 $$
 
-$\theta = 0$ のように移動と同じ向きに引くときは正の仕事，$\theta = \pi$ のように逆向きに働くときは負の仕事になります。垂直抗力や円運動の向心力のように $\theta = \dfrac{\pi}{2}$ で移動と常に垂直な力は仕事をしません。単位時間あたりにする仕事を**仕事率** $P$ といい，一定の力 $F$ が速さ $v$ で動く物体に力の向きと同じ向きに働くときは $P = \dfrac{W}{t} = Fv$ と表すことができます。
+$\theta = 0$ のように移動と同じ向きに引くときは正の仕事，$\theta = \pi$ のように逆向きに働くときは負の仕事になります。垂直抗力や円運動の向心力のように $\theta = \dfrac{\pi}{2}$ で移動と常に垂直な力は仕事をしません。単位時間あたりにする仕事を**仕事率** $P$ といい，一定の力 $F$ が速さ $v$ で動く物体に力の向きと同じ向きに働くときは次の式で表すことができます。
+
+$$
+\begin{aligned}
+P &= \frac{W}{t} \\
+&= Fv
+\end{aligned}
+$$
 
 力の大きさが位置 $x$ によって変化する場合には，$F$-$x$ グラフと $x$ 軸で囲まれた部分の符号付き面積が仕事になります。自然長からばねを長さ $x_0$ だけ伸ばすのに必要な外力は $F = kx$ と比例して増えるため，$F$-$x$ グラフの三角形の面積から仕事は $W = \dfrac{1}{2}kx_0^2$ となります。
 
@@ -36,24 +43,48 @@ $\theta = 0$ のように移動と同じ向きに引くときは正の仕事，$
 質量 $m$ の物体が一定の合力 $F$ を受けて距離 $s$ だけ進み，速さが $v_0$ から $v$ へ変わったとします。等加速度運動の関係 $v^2 - v_0^2 = 2as$ と運動方程式 $ma = F$ を組み合わせると次の式が得られます。
 
 $$
-\frac{1}{2}mv^2 - \frac{1}{2}mv_0^2 = Fs = W
+\begin{aligned}
+\frac{1}{2}mv^2 - \frac{1}{2}mv_0^2 &= Fs \\
+&= W
+\end{aligned}
 $$
 
 この量 $K = \dfrac{1}{2}mv^2$ を**運動エネルギー**といいます。複数の力が働くときは，物体が受けた各力の仕事の総和である**合力の仕事**の分だけ運動エネルギーが変化します。
 
 <div class="tb-box" data-title="仕事・仕事率と運動エネルギーの変化" markdown>
 $$
-W = Fs\cos\theta, \qquad P = \frac{W}{t} = Fv, \qquad \frac{1}{2}mv^2 - \frac{1}{2}mv_0^2 = W
+W = Fs\cos\theta
+$$
+
+$$
+\begin{aligned}
+P &= \frac{W}{t} \\
+&= Fv
+\end{aligned}
+$$
+
+$$
+\frac{1}{2}mv^2 - \frac{1}{2}mv_0^2 = W
 $$
 
 力が位置で変わるときは $F$-$x$ グラフの面積が仕事となり，運動エネルギーの変化は物体にされた合力の仕事 $W$ に等しくなります。
 </div>
 
 <aside class="rigor-note" data-summary="線積分としての仕事とベクトルの内積で定理を導く" markdown>
-一直線上の一定な力による仕事 $W = Fs\cos\theta$ を，曲がった経路 $C$ に沿って向きも大きさも変化する力 $\boldsymbol{F}$ へと一般化すると，仕事は線積分 $W = \displaystyle\int_C \boldsymbol{F}\cdot d\boldsymbol{r}$ として定義されます。運動方程式 $m\dfrac{d\boldsymbol{v}}{dt} = \boldsymbol{F}$ の両辺に速度 $\boldsymbol{v} = \dfrac{d\boldsymbol{r}}{dt}$ との内積をとり，時刻 $t_1$ から $t_2$ まで積分すると次のようになります。
+一直線上の一定な力による仕事 $W = Fs\cos\theta$ を，曲がった経路 $C$ に沿って向きも大きさも変化する力 $\boldsymbol{F}$ へと一般化すると，仕事は線積分として定義されます。
 
 $$
-\int_{t_1}^{t_2} m\boldsymbol{v}\cdot\frac{d\boldsymbol{v}}{dt}\,dt = \int_{t_1}^{t_2} \frac{d}{dt}\left(\frac{1}{2}mv^2\right)dt = \frac{1}{2}mv_2^2 - \frac{1}{2}mv_1^2 = \int_C \boldsymbol{F}\cdot d\boldsymbol{r}
+W = \int_C \boldsymbol{F}\cdot d\boldsymbol{r}
+$$
+
+運動方程式 $m\dfrac{d\boldsymbol{v}}{dt} = \boldsymbol{F}$ の両辺に速度 $\boldsymbol{v} = \dfrac{d\boldsymbol{r}}{dt}$ との内積をとり，時刻 $t_1$ から $t_2$ まで積分すると次のようになります。
+
+$$
+\begin{aligned}
+\int_{t_1}^{t_2} m\boldsymbol{v}\cdot\frac{d\boldsymbol{v}}{dt}\,dt &= \int_{t_1}^{t_2} \frac{d}{dt}\left(\frac{1}{2}mv^2\right)dt \\
+&= \frac{1}{2}mv_2^2 - \frac{1}{2}mv_1^2 \\
+&= \int_C \boldsymbol{F}\cdot d\boldsymbol{r}
+\end{aligned}
 $$
 
 これにより運動エネルギーの変化が合力の仕事に等しいことが，任意の3次元曲線運動に対しても厳密に成り立つとわかります。
@@ -89,7 +120,11 @@ $$
 
 <div class="tb-box" data-title="力学的エネルギーの保存と変化" markdown>
 $$
-E = \frac{1}{2}mv^2 + mgh + \frac{1}{2}kx^2, \qquad E_2 - E_1 = W_{\mathrm{nc}}
+E = \frac{1}{2}mv^2 + mgh + \frac{1}{2}kx^2
+$$
+
+$$
+E_2 - E_1 = W_{\mathrm{nc}}
 $$
 
 非保存力が仕事をしないときは力学的エネルギー $E$ が保存し，動摩擦力などの非保存力が仕事 $W_{\mathrm{nc}}$ をするときはその値だけ $E$ が変化します。
