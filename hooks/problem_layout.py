@@ -951,12 +951,8 @@ def _home(html: str, page, config) -> str:
     hs_subjects = [m for m in HS_SUBJECTS if (docs / m[0]).is_dir()]
     counts = {slug: _level_counts(docs, slug) for slug, *_ in (*hs_subjects, *HOME_SUBJECTS, *math_subjects)}
     page.meta["problem_total"] = sum(sum(c.values()) for c in counts.values())
-    # トップの説明文と検索結果の説明に出す内訳（高校物理・大学物理・物理数学・院試過去問）
-    part = lambda group: sum(sum(counts[slug].values()) for slug, *_ in group)
+    # 検索結果の説明に出す問題数（院試過去問は大問の数）
     exam_pages = [md for md in (docs / "pastexam").rglob("*.md") if md.stem != "index"] if (docs / "pastexam").is_dir() else []
-    page.meta["home_counts"] = {
-        "hs": part(hs_subjects), "univ": part(HOME_SUBJECTS), "math": part(math_subjects), "exam": len(exam_pages),
-    }
     page.meta["description"] = (
         f"高校物理から大学院入試まで，物理と物理数学の演習問題{page.meta['problem_total']}問を解答・解説つきで掲載しています。"
         f"東大院試の過去問{len(exam_pages)}問の解説も載せています。分野や難易度で探すことも，選んだ問題を試験の形で印刷することもできます。"

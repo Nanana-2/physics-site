@@ -258,9 +258,7 @@
     <section class="home-hero" style="background-image: url('{{ hero_small }}');">
       <div class="home-hero__inner">
         <h1 class="home-hero__title home-hero__title--wordmark"><img src="{{ 'assets/wordmark.svg' | url }}" alt="{{ config.site_name }}" width="75" height="14"></h1>
-        {%- set hc = page.meta.home_counts %}
         <p class="home-hero__lead"><span>高校物理から大学院入試まで，物理と物理数学の問題{{ page.meta.problem_total }}問を，解答・解説つきで載せています。</span><span>分野を選んで基本から順に解くことも，東大院試の過去問に挑むことも，好きな問題を選んで試験の形で印刷することもできます。</span></p>
-        <p class="home-hero__counts"><span>高校物理 {{ hc.hs }}問</span><span>大学物理 {{ hc.univ }}問</span><span>物理数学 {{ hc.math }}問</span><span>東大院試 {{ hc.exam }}問</span></p>
         <nav class="home-entry" aria-label="はじめる">
           <a class="home-entry__link home-entry__link--main" href="#fields">分野から選ぶ<span aria-hidden="true">↓</span></a>
           <a class="home-entry__link" href="{{ 'pastexam/' | url }}">院試過去問を解く<span aria-hidden="true">→</span></a>

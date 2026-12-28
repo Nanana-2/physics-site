@@ -2629,13 +2629,11 @@ html { scroll-behavior: smooth; }
 .vt-from-home::view-transition { background-color: #0e0e0e; }
 
 /* ==========================================
-   トップの見出しの下：何のサイトかの説明，問題数の内訳，入口のボタン（2026-12-28）。
-   内訳は説明と同じ大きさで，色だけを薄くする。ボタンは「便利な機能」の入口と同じ暗い灰色の四角。
+   トップの見出しの下：何のサイトかの説明と入口のボタン（2026-12-28）。
+   ボタンは「便利な機能」の入口と同じ暗い灰色の四角。
    最初のボタンだけ白地に黒い文字にする（大きさは変えない）
    ========================================== */
 .home-hero__lead { max-width: 34rem; margin-left: auto; margin-right: auto; word-break: auto-phrase; text-wrap: balance; }
-.home-hero__counts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.4em; margin: .7rem 0 0; font-size: .7rem; line-height: 1.8; letter-spacing: .06em; color: rgba(255, 255, 255, .72); }
-.home-hero__counts span { white-space: nowrap; }
 .home-entry { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 1.6rem 0 0; }
 .home-entry__link {
   display: inline-flex; align-items: center; gap: .6em; padding: .75rem 1.2rem;
@@ -2645,7 +2643,6 @@ html { scroll-behavior: smooth; }
 .home-entry__link--main { background: #fff; color: #121212 !important; }
 .home-entry__link--main:is(:hover, :focus-visible) { background: #e6e6e6; }
 @media (max-width: 600px) {
-  .home-hero__counts { max-width: 16rem; margin-left: auto; margin-right: auto; }
   .home-entry { flex-direction: column; max-width: 20rem; margin-left: auto; margin-right: auto; }
   .home-entry__link { justify-content: space-between; }
 }
