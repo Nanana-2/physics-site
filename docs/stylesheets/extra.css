@@ -2633,8 +2633,8 @@ html { scroll-behavior: smooth; }
    ボタンは名前だけを置き，3つとも「便利な機能」の入口と同じ暗い灰色の四角にする
    ========================================== */
 .home-hero__lead { max-width: 34rem; margin-left: auto; margin-right: auto; word-break: auto-phrase; text-wrap: balance; }
-/* 3つのボタンは同じ幅にし，下の節と同じ幅 44rem の列にそろえる */
-.home-entry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; max-width: 44rem; margin: 1.8rem auto 0; }
+/* 4つのボタンは同じ幅にし，下の節と同じ幅 44rem の列にそろえる */
+.home-entry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; max-width: 44rem; margin: 1.8rem auto 0; }
 .home-entry__link {
   display: block; padding: .55rem 1rem; background-color: #262626; color: #fff !important;
   font-size: .75rem; letter-spacing: .06em; text-align: center; text-shadow: none;
@@ -2647,7 +2647,8 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { .home-entry__link { transition: none; } }
 @media (max-width: 600px) {
   /* スマホでは，下の節の左右の端にそろえる */
-  .home-entry { grid-template-columns: minmax(0, 1fr); margin-left: 1.3rem; margin-right: 1.3rem; }
+  .home-entry { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 1.3rem; margin-right: 1.3rem; }
+  .home-entry__link { padding-left: .3rem; padding-right: .3rem; letter-spacing: .02em; white-space: nowrap; }
 }
 
 /* 穴埋めの空欄「[ ア ]」は途中で改行しない（hooks/problem_layout.py が span で囲む） */
