@@ -455,7 +455,7 @@ def _book_html(page, config) -> str:
             f'<div class="book-pick__head"><p class="book-pick__title">{title}</p>{meta_html}</div>'
             f'<div class="book-pick__body">{body}'
             f'<div class="book-pick__actions"><a class="book-btn" href="{href}" target="_blank" rel="noopener sponsored">Amazonでみる</a>'
-            f'<a class="book-pick__more" href="{books_href}">参考文献一覧</a></div></div></div>'
+            f'<a class="book-pick__more" href="{books_href}">ほかの参考書を見る</a></div></div></div>'
         )
     return (
         '<section class="book-pick" aria-label="参考書紹介">'
@@ -673,7 +673,7 @@ def _subject_index(html, page, config):
         f'<a class="page-links__button page-links__button--print" href="../exam/?subject={slug}">'
         '<span class="page-links__label">問題を<wbr>印刷する</span><span class="page-links__arrow" aria-hidden="true">→</span></a>'
         '<a class="page-links__button page-links__button--books" href="../books/">'
-        '<span class="page-links__label">参考文献一覧</span><span class="page-links__arrow" aria-hidden="true">→</span></a></nav>'
+        '<span class="page-links__label">参考書紹介</span><span class="page-links__arrow" aria-hidden="true">→</span></a></nav>'
     )
     # 参考書紹介（物理5分野だけ）は目次の下，最初の章の上に置く
     book = _book_html(page, config)
@@ -1021,7 +1021,7 @@ def _home(html: str, page, config) -> str:
         '<span class="home-tile__desc">キーワードと難易度で，すべての分野から問題を絞り込みます。</span></span></a>'
         '<a class="home-tile" href="exam/"><span class="home-tile__body"><span class="home-tile__name">問題を印刷する</span>'
         '<span class="home-tile__desc">好きな問題を選んで，試験の形式で印刷します。</span></span></a>'
-        '<a class="home-tile" href="books/"><span class="home-tile__body"><span class="home-tile__name">参考文献一覧</span>'
+        '<a class="home-tile" href="books/"><span class="home-tile__body"><span class="home-tile__name">参考書紹介</span>'
         '<span class="home-tile__desc">このサイトを作るにあたって参照した教科書を紹介します。</span></span></a>'
         '</div>'
         # 「何のサイト？」「AIの利用について」「推奨される使い方」は「このサイトについて」1つの節にまとめ，小見出しで分ける
