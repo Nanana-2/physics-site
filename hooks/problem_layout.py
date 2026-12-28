@@ -1015,7 +1015,8 @@ def _home(html: str, page, config) -> str:
         + (f'<h3 class="home-subhead">物理数学</h3><div class="home-tiles home-tiles--4">{math_tiles}</div>' if math_tiles else "")
         + legend
         # 院試過去問の入口：大学ごとのタイル（略称と年度の範囲）
-        + (_home_heading("院試に挑戦", "pastexam") + f'<div class="home-tiles{exam_single}">{exam_tiles}</div>' if exam_tiles else "")
+        # 院試に挑戦は，高校物理・大学物理などと同じ小見出しにする（ユーザーの希望）
+        + (f'<h3 class="home-subhead" id="pastexam">院試に挑戦</h3><div class="home-tiles{exam_single}">{exam_tiles}</div>' if exam_tiles else "")
         # 便利な機能（問題を探す・印刷・参考書紹介）の欄は置かない。入口は見出しの下のボタンとタブにある
         # 「何のサイト？」「AIの利用について」「推奨される使い方」は「このサイトについて」1つの節にまとめ，小見出しで分ける
         + _home_heading("このサイトについて", "about")
