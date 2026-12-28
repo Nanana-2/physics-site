@@ -3,25 +3,25 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Left: alpha, beta, gamma separation in B out of page (\odot)
-  \begin{scope}[shift={(0, 0.85)}]
-    \foreach \x in {0.9, 1.9} {
+  % Left: Magnetic separation of beta-, gamma, alpha
+  \begin{scope}[shift={(0, 0.8)}]
+    \foreach \x in {0.8, 1.6} {
       \foreach \y in {-0.55, 0.55} {
-        \draw[line width=0.5pt, blue!70!black] (\x, \y) circle (0.09);
-        \fill[blue!70!black] (\x, \y) circle (0.03);
+        \draw[line width=0.45pt, black!55] (\x, \y) circle (0.08);
+        \fill[black!55] (\x, \y) circle (0.025);
       }
     }
     \fill[black!75] (0, 0) circle (0.10);
     \draw[->, line width=0.95pt] (0.12, 0) -- (2.3, 0) node[right, font=\small] {$\gamma$};
-    \draw[->, line width=0.95pt, blue!70!black] (0.12, 0.04) .. controls (1.1, 0.15) .. (2.1, 0.85) node[right, font=\small] {$\beta^-$};
-    \draw[->, line width=0.95pt, red!75!black] (0.12, -0.04) .. controls (1.2, -0.10) .. (2.2, -0.60) node[right, font=\small] {$\alpha$};
+    \draw[->, line width=0.95pt, dashed] (0.12, 0.04) .. controls (1.1, 0.15) .. (2.1, 0.85) node[right, font=\small] {$\beta^-$};
+    \draw[->, line width=1.1pt, black!60] (0.12, -0.04) .. controls (1.2, -0.10) .. (2.2, -0.60) node[right, font=\small] {$\alpha$};
   \end{scope}
 
   % Right: Exponential decay curve N(t)
   \begin{scope}[shift={(3.7, -0.15)}]
     \draw[->, line width=0.6pt] (-0.2, 0) -- (3.5, 0) node[right, font=\small] {$t$};
     \draw[->, line width=0.6pt] (0, -0.2) -- (0, 2.0) node[above, font=\small] {$N(t)$};
-    \draw[line width=1.1pt, blue!70!black] plot[domain=0:3.2, samples=80] (\x, {1.75*exp(-0.693*\x)});
+    \draw[line width=1.15pt] plot[domain=0:3.2, samples=80] (\x, {1.75*exp(-0.693*\x)});
     \draw[dashed, line width=0.5pt] (1.0, 0) -- (1.0, 0.875) -- (0, 0.875);
     \fill (1.0, 0.875) circle (0.045);
     \node[below, font=\scriptsize] at (1.0, -0.04) {$T$};

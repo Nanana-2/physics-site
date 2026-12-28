@@ -3,25 +3,29 @@
 \usetikzlibrary{arrows.meta}
 \begin{document}
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
-  % Separated nucleons: 2 protons (red) and 2 neutrons (blue)
-  \fill[red!75!black] (0.0, 0.45) circle (0.16);
+  % Separated nucleons: 2 protons (dark +) and 2 neutrons (light gray)
+  \fill[black!80] (0.0, 0.45) circle (0.16);
   \node[font=\tiny, white] at (0.0, 0.45) {$+$};
-  \fill[red!75!black] (0.55, 0.45) circle (0.16);
+  \fill[black!80] (0.55, 0.45) circle (0.16);
   \node[font=\tiny, white] at (0.55, 0.45) {$+$};
 
-  \fill[blue!70!black] (0.0, -0.35) circle (0.16);
-  \fill[blue!70!black] (0.55, -0.35) circle (0.16);
+  \fill[black!20] (0.0, -0.35) circle (0.16);
+  \draw[line width=0.7pt] (0.0, -0.35) circle (0.16);
+  \fill[black!20] (0.55, -0.35) circle (0.16);
+  \draw[line width=0.7pt] (0.55, -0.35) circle (0.16);
   \node[below, font=\small] at (0.275, -0.65) {$2m_{\mathrm{p}} + 2m_{\mathrm{n}}$};
 
   % Arrow showing mass defect
   \draw[->, line width=0.95pt] (1.15, 0.05) -- (2.35, 0.05) node[midway, above, font=\small] {$\Delta m$};
 
   % Bound He-4 nucleus
-  \fill[red!75!black] (3.00, 0.18) circle (0.16);
+  \fill[black!20] (3.26, 0.18) circle (0.16);
+  \draw[line width=0.7pt] (3.26, 0.18) circle (0.16);
+  \fill[black!20] (3.00, -0.08) circle (0.16);
+  \draw[line width=0.7pt] (3.00, -0.08) circle (0.16);
+  \fill[black!80] (3.00, 0.18) circle (0.16);
   \node[font=\tiny, white] at (3.00, 0.18) {$+$};
-  \fill[blue!70!black] (3.26, 0.18) circle (0.16);
-  \fill[blue!70!black] (3.00, -0.08) circle (0.16);
-  \fill[red!75!black] (3.26, -0.08) circle (0.16);
+  \fill[black!80] (3.26, -0.08) circle (0.16);
   \node[font=\tiny, white] at (3.26, -0.08) {$+$};
   \node[below, font=\small] at (3.13, -0.65) {$M\ ({}_2^4\mathrm{He})$};
 \end{tikzpicture}

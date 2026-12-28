@@ -9,9 +9,9 @@
     \draw[->, line width=0.6pt] (0, -1.35) -- (0, 1.55) node[above, font=\small] {$p$};
     \node[below left, font=\tiny] at (0, 0) {$0$};
 
-    \draw[line width=1.15pt, blue!70!black] (0, 0) ellipse (1.45 and 0.95);
-    \draw[->, line width=1.0pt, blue!70!black] (0.05, 0.95) -- (0.30, 0.95);
-    \draw[->, line width=1.0pt, blue!70!black] (-0.05, -0.95) -- (-0.30, -0.95);
+    \draw[line width=1.15pt] (0, 0) ellipse (1.45 and 0.95);
+    \draw[->, line width=1.0pt] (0.05, 0.95) -- (0.30, 0.95);
+    \draw[->, line width=1.0pt] (-0.05, -0.95) -- (-0.30, -0.95);
 
     \node[below right, font=\small] at (1.45, -0.02) {$a$};
     \node[above left, font=\small] at (0, 0.95) {$b$};
@@ -19,10 +19,11 @@
 
   % Right: Bohr hydrogen circular orbit with period T_n
   \begin{scope}[shift={(4.4, 0)}]
-    \draw[line width=1.0pt, blue!70!black] (0, 0) circle (1.05);
-    \fill[red!75!black] (0, 0) circle (0.10);
+    \draw[line width=1.0pt] (0, 0) circle (1.05);
+    \fill[black!25] (0, 0) circle (0.10);
+    \draw[line width=0.85pt] (0, 0) circle (0.10);
     \fill[black!85] (1.05, 0) circle (0.08);
-    \draw[->, line width=0.9pt, red!75!black] (1.05, 0.12) -- (1.05, 0.85) node[right, font=\small] {$v_n$};
+    \draw[->, line width=0.95pt] (1.05, 0.12) -- (1.05, 0.85) node[right, font=\small] {$v_n$};
     \draw[dashed, line width=0.55pt] (0, 0) -- (-0.74, 0.74) node[midway, below left, font=\small] {$r_n$};
     \node[below, font=\small] at (0, -1.25) {$E_n,\ T_n$};
   \end{scope}

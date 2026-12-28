@@ -5,9 +5,9 @@
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
   % Left: Standing de Broglie wave around Bohr orbit (n=4)
   \begin{scope}[shift={(0,0)}]
-    \draw[dashed, line width=0.55pt] (0, 0) circle (1.15);
-    \fill[red!75!black] (0, 0) circle (0.10);
-    \draw[line width=1.0pt, blue!70!black]
+    \draw[dashed, line width=0.55pt, black!55] (0, 0) circle (1.15);
+    \fill[black!85] (0, 0) circle (0.10);
+    \draw[line width=1.05pt]
       plot[domain=0:360, samples=160] ({(1.15 + 0.14*sin(4*\x))*cos(\x)}, {(1.15 + 0.14*sin(4*\x))*sin(\x)});
     \node[below, font=\small] at (0, -1.45) {$2\pi r_n = n\lambda$};
   \end{scope}
@@ -19,8 +19,8 @@
     \draw[line width=1.1pt] (0, 2.15) -- (2.2, 2.15) node[right, font=\small] {$n=3$};
     \draw[dashed, line width=0.6pt] (0, 2.60) -- (2.2, 2.60) node[right, font=\small] {$n=\infty$};
 
-    \draw[->, line width=1.0pt, red!75!black] (0.95, 2.15) -- (0.95, 1.50);
-    \draw[->, decorate, decoration={snake, amplitude=1.4pt, segment length=4.5pt}, line width=0.8pt, blue!70!black] (1.05, 1.82) -- (1.95, 1.82) node[right, font=\scriptsize] {$h\nu$};
+    \draw[->, line width=1.05pt] (0.95, 2.15) -- (0.95, 1.50);
+    \draw[->, decorate, decoration={snake, amplitude=1.4pt, segment length=4.5pt}, line width=0.8pt, black!75] (1.05, 1.82) -- (1.95, 1.82) node[right, font=\scriptsize] {$h\nu$};
   \end{scope}
 \end{tikzpicture}
 \end{document}

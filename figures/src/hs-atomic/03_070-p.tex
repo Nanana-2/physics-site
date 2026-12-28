@@ -5,10 +5,10 @@
 \begin{tikzpicture}[>=Stealth, line width=0.85pt]
   % Left: D + T fusion before reaction
   \begin{scope}[shift={(0,0)}]
-    \fill[blue!70!black] (-0.30, 0) circle (0.16);
-    \node[below, font=\small, blue!70!black] at (-0.30, -0.20) {${}_1^2\mathrm{H}$};
-    \fill[black!25] (0.30, 0) circle (0.19);
-    \draw (0.30, 0) circle (0.19);
+    \fill[black!75] (-0.30, 0) circle (0.16);
+    \node[below, font=\small] at (-0.30, -0.20) {${}_1^2\mathrm{H}$};
+    \fill[black!20] (0.30, 0) circle (0.19);
+    \draw[line width=0.9pt] (0.30, 0) circle (0.19);
     \node[below, font=\small] at (0.30, -0.22) {${}_1^3\mathrm{H}$};
   \end{scope}
 
@@ -16,10 +16,11 @@
 
   % Right: He-4 (left, K_He) and neutron n (right, K_n)
   \begin{scope}[shift={(3.9, 0)}]
-    \fill[red!75!black] (-0.35, 0) circle (0.20);
-    \draw[->, line width=0.95pt, red!75!black] (-0.58, 0) -- (-1.35, 0) node[above, font=\small] {${}_2^4\mathrm{He}\ (K_{\mathrm{He}})$};
+    \fill[black!45] (-0.35, 0) circle (0.20);
+    \draw[line width=0.9pt] (-0.35, 0) circle (0.20);
+    \draw[->, line width=0.95pt] (-0.58, 0) -- (-1.35, 0) node[above, font=\small] {${}_2^4\mathrm{He}\ (K_{\mathrm{He}})$};
 
-    \fill[black!80] (0.35, 0) circle (0.11);
+    \fill[black!85] (0.35, 0) circle (0.11);
     \draw[->, line width=1.05pt] (0.48, 0) -- (1.65, 0) node[above, font=\small] {${}_0^1\mathrm{n}\ (K_{\mathrm{n}})$};
   \end{scope}
 \end{tikzpicture}
