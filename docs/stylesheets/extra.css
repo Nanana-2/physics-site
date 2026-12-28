@@ -2636,15 +2636,23 @@ html { scroll-behavior: smooth; }
 /* 4つのボタンは同じ幅にし，下の節と同じ幅 44rem の列にそろえる */
 .home-entry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; max-width: 44rem; margin: 1.8rem auto 0; }
 .home-entry__link {
-  display: block; padding: .55rem 1rem; background-color: #262626; color: #fff !important;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: block; padding: .55rem 1rem; background: #262626; color: #fff !important;
   font-size: .75rem; letter-spacing: .06em; text-align: center; text-shadow: none;
-  /* 押す・マウスを乗せると，問題ページの「トップへ」のボタンと同じく黄色が左から右へ広がる */
-  background-image: linear-gradient(var(--site-star), var(--site-star));
-  background-repeat: no-repeat; background-size: 0 100%;
-  transition: background-size .45s cubic-bezier(.25, .8, .25, 1), color .3s;
+  transition: color .3s;
 }
-.home-entry__link:is(:hover, :focus-visible, :active) { background-size: 100% 100%; color: #1f1f1f !important; }
-@media (prefers-reduced-motion: reduce) { .home-entry__link { transition: none; } }
+/* 押す・マウスを乗せると，斜めの黄色の面が左下から滑り込んで地を塗りかえる */
+.home-entry__link::before {
+  content: ""; position: absolute; top: 0; left: 0; z-index: -1;
+  width: 150%; height: 500%;
+  background: var(--site-star);
+  transform: translateX(-130%) translateY(-25%) rotate(45deg);
+  transition: transform .6s cubic-bezier(.25, .8, .25, 1);
+}
+/* 文字は，黄色が半分ほど覆ってから黒に変える（先に変えると暗い地の上で読めなくなる） */
+.home-entry__link:is(:hover, :focus-visible, :active) { color: #1f1f1f !important; transition: color .2s .12s; }
+.home-entry__link:is(:hover, :focus-visible, :active)::before { transform: translateX(-9%) translateY(-25%) rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .home-entry__link, .home-entry__link::before { transition: none; } }
 @media (max-width: 600px) {
   /* スマホでは，下の節の左右の端にそろえる */
   .home-entry { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-left: 1.3rem; margin-right: 1.3rem; }
