@@ -1,9 +1,9 @@
 ---
-title: 参考文献一覧
+title: 参考書紹介
 hero_image: assets/images/tag.jpg
 ---
 
-# 参考文献一覧
+# 参考書紹介
 
 
 ## このページは何？
