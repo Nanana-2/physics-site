@@ -1016,15 +1016,7 @@ def _home(html: str, page, config) -> str:
         + legend
         # 院試過去問の入口：大学ごとのタイル（略称と年度の範囲）
         + (_home_heading("院試に挑戦", "pastexam") + f'<div class="home-tiles{exam_single}">{exam_tiles}</div>' if exam_tiles else "")
-        # 便利な機能：問題を探す・問題を印刷する・参考文献一覧への入口。分野・院試と並べて，サイトの入口を上にまとめる
-        + _home_heading("便利な機能", "tools") + '<div class="home-tiles home-tools">'
-        '<a class="home-tile" href="tags/"><span class="home-tile__body"><span class="home-tile__name">問題を探す</span>'
-        '<span class="home-tile__desc">キーワードと難易度で，すべての分野から問題を絞り込みます。</span></span></a>'
-        '<a class="home-tile" href="exam/"><span class="home-tile__body"><span class="home-tile__name">問題を印刷する</span>'
-        '<span class="home-tile__desc">好きな問題を選んで，試験の形式で印刷します。</span></span></a>'
-        '<a class="home-tile" href="books/"><span class="home-tile__body"><span class="home-tile__name">参考書紹介</span>'
-        '<span class="home-tile__desc">このサイトを作るにあたって参照した教科書を紹介します。</span></span></a>'
-        '</div>'
+        # 便利な機能（問題を探す・印刷・参考書紹介）の欄は置かない。入口は見出しの下のボタンとタブにある
         # 「何のサイト？」「AIの利用について」「推奨される使い方」は「このサイトについて」1つの節にまとめ，小見出しで分ける
         + _home_heading("このサイトについて", "about")
         + '<h3 class="home-minihead" id="what">何のサイト？</h3>' + sections.get("何のサイト？", "")
