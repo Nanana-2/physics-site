@@ -37,14 +37,29 @@ $P\text{-}V$ グラフで見ると，高い圧力で膨張する上側の過程�
 熱機関の性能は，こちらが燃料などを燃やして投入した熱量 $Q_{\mathrm{in}}$ のうち，どれだけの割合を正味の仕事 $W$ に変換できたかを表す**熱効率** $e$ あるいは $\eta$ で評価します。ここで分母にとるのは正味の熱量 $Q_{\mathrm{in}} - Q_{\mathrm{out}}$ ではなく，**気体が外部から吸収した熱量 $Q_{\mathrm{in}}$ の合計だけ**である点に注意します。
 
 $$
-e = \frac{W}{Q_{\mathrm{in}}} = \frac{Q_{\mathrm{in}} - Q_{\mathrm{out}}}{Q_{\mathrm{in}}} = 1 - \frac{Q_{\mathrm{out}}}{Q_{\mathrm{in}}}
+\begin{aligned}
+e &= \frac{W}{Q_{\mathrm{in}}} \\
+&= \frac{Q_{\mathrm{in}} - Q_{\mathrm{out}}}{Q_{\mathrm{in}}} \\
+&= 1 - \frac{Q_{\mathrm{out}}}{Q_{\mathrm{in}}}
+\end{aligned}
 $$
 
 作業物質を最初の体積へ戻すには，外部へ熱 $Q_{\mathrm{out}} > 0$ を捨てなければなりません。そのため熱効率 $e$ は必ず $1$ より小さくなります。
 
 <div class="tb-box" data-title="熱サイクルのエネルギー収支と熱効率" markdown>
 $$
-\Delta U = 0, \qquad W = Q_{\mathrm{in}} - Q_{\mathrm{out}}, \qquad e = \frac{W}{Q_{\mathrm{in}}} = 1 - \frac{Q_{\mathrm{out}}}{Q_{\mathrm{in}}}
+\Delta U = 0
+$$
+
+$$
+W = Q_{\mathrm{in}} - Q_{\mathrm{out}}
+$$
+
+$$
+\begin{aligned}
+e &= \frac{W}{Q_{\mathrm{in}}} \\
+&= 1 - \frac{Q_{\mathrm{out}}}{Q_{\mathrm{in}}}
+\end{aligned}
 $$
 
 1サイクルを通じた熱効率では，過程を吸熱区間と放熱区間に正しく切り分け，吸熱区間の熱量の和だけを分母の $Q_{\mathrm{in}}$ に入れます。
@@ -54,7 +69,11 @@ $$
 $P\text{-}V$ グラフ上で閉曲線を反時計回りに回すと，外部から仕事 $W > 0$ を投入することで低温側から熱 $Q_{\mathrm{C}}$ をくみ上げ，高温側へ熱 $Q_{\mathrm{H}} = Q_{\mathrm{C}} + W$ を送り出す**逆サイクル**になります。低温側を冷やす目的で使う装置を**冷凍機**，高温側を暖める目的で使う装置を**ヒートポンプ**と呼び，投入した仕事 $W$ に対する目的の熱量の比である成績係数 $\mathrm{COP}$ で性能を測ります。
 
 $$
-\mathrm{COP}_{\mathrm{ref}} = \frac{Q_{\mathrm{C}}}{W}, \qquad \mathrm{COP}_{\mathrm{HP}} = \frac{Q_{\mathrm{H}}}{W} = \mathrm{COP}_{\mathrm{ref}} + 1
+\begin{aligned}
+\mathrm{COP}_{\mathrm{ref}} &= \frac{Q_{\mathrm{C}}}{W} \\
+\mathrm{COP}_{\mathrm{HP}} &= \frac{Q_{\mathrm{H}}}{W} \\
+&= \mathrm{COP}_{\mathrm{ref}} + 1
+\end{aligned}
 $$
 
 熱機関と逆サイクルの詳しい解析は [熱機関の効率](../../03thermodynamics/03/03_010.md) および [冷凍機とヒートポンプ](../../03thermodynamics/03/03_060.md) で扱います。
@@ -100,7 +119,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="クラウジウスの不等式とエントロピー増大則" markdown>
-カルノー効率を上限とする不等式 $1 - \dfrac{Q_{\mathrm{C}}}{Q_{\mathrm{H}}} \le 1 - \dfrac{T_{\mathrm{C}}}{T_{\mathrm{H}}}$ を整理し，熱源から吸収する熱を正・放出する熱を負として符号付きで書き直すと，$\dfrac{Q_{\mathrm{H}}}{T_{\mathrm{H}}} + \dfrac{-Q_{\mathrm{C}}}{T_{\mathrm{C}}} \le 0$ となります。温度が連続的に変わる熱源を含む一般のサイクルへ拡張した関係式が**クラウジウスの不等式**です。
+カルノー効率を上限とする不等式 $1 - \dfrac{Q_{\mathrm{C}}}{Q_{\mathrm{H}}} \le 1 - \dfrac{T_{\mathrm{C}}}{T_{\mathrm{H}}}$ を整理し，熱源から吸収する熱を正・放出する熱を負として符号付きで書き直します。
+
+$$
+\frac{Q_{\mathrm{H}}}{T_{\mathrm{H}}} + \frac{-Q_{\mathrm{C}}}{T_{\mathrm{C}}} \le 0
+$$
+
+温度が連続的に変わる熱源を含む一般のサイクルへ拡張した関係式が**クラウジウスの不等式**です。
 
 $$
 \oint \frac{d'Q}{T} \le 0
