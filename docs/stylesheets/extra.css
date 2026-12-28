@@ -2627,3 +2627,6 @@ html { scroll-behavior: smooth; }
 @keyframes vt-front { from { transform: scale(1.06); opacity: 0; } }
 /* 暗いトップから移るときは，後ろも暗くする（縮んだページのふちが白く光るのを防ぐ）。vt-from-home は overrides/main.html が付ける */
 .vt-from-home::view-transition { background-color: #0e0e0e; }
+
+/* 穴埋めの空欄「[ ア ]」は途中で改行しない（hooks/problem_layout.py が span で囲む） */
+.md-typeset .blank-label { white-space: nowrap; }
