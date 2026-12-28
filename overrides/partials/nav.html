@@ -24,7 +24,7 @@
                   {% set subtarget = sub.children | first %}
                   <li>
                     <a class="drawer__link drawer__sublink{% if sub.active %} is-current{% endif %}" href="{{ subtarget.url | url }}">
-                      {{ sub.title }}
+                      {{ sub.title[2:] if sub.title.startswith('高校') else sub.title }}
                     </a>
                   </li>
                 {% endfor %}
