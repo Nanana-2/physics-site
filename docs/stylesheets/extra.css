@@ -2630,20 +2630,16 @@ html { scroll-behavior: smooth; }
 
 /* ==========================================
    トップの見出しの下：何のサイトかの説明と入口のボタン（2026-12-28）。
-   ボタンは「便利な機能」の入口と同じ暗い灰色の四角。
+   ボタンは名前だけを置き，「便利な機能」の入口と同じ暗い灰色の四角にする。
    最初のボタンだけ白地に黒い文字にする（大きさは変えない）
    ========================================== */
 .home-hero__lead { max-width: 34rem; margin-left: auto; margin-right: auto; word-break: auto-phrase; text-wrap: balance; }
 /* 3つのボタンは同じ幅にし，下の節と同じ幅 44rem の列にそろえる */
 .home-entry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; max-width: 44rem; margin: 1.8rem auto 0; }
 .home-entry__link {
-  display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; padding: .9rem 1.1rem;
-  background: #262626; color: #fff !important; font-size: .75rem; letter-spacing: .06em; text-align: left; text-shadow: none;
+  display: block; padding: .55rem 1rem; background: #262626; color: #fff !important;
+  font-size: .75rem; letter-spacing: .06em; text-align: center; text-shadow: none;
 }
-.home-entry__name { display: flex; justify-content: space-between; gap: .8em; width: 100%; }
-/* 行き先の中身：名前と同じ大きさで，色だけ薄くする */
-.home-entry__sub { color: rgba(255, 255, 255, .62); word-break: auto-phrase; }
-.home-entry__link--main .home-entry__sub { color: rgba(0, 0, 0, .58); }
 .home-entry__link:is(:hover, :focus-visible) { background: #303030; }
 .home-entry__link--main { background: #fff; color: #121212 !important; }
 .home-entry__link--main:is(:hover, :focus-visible) { background: #e6e6e6; }
