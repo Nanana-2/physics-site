@@ -41,6 +41,7 @@ SUBJECT_DIRS = (
     "13probability_statistics",
 )
 LEVELS = {"基本": 1, "標準": 2, "発展": 3}
+BLANK_LABEL = re.compile(r"\[ [ア-ン] \]")
 
 PROBLEM_HEADING = re.compile(r'<h2 id="([^"]+)">問題</h2>')
 SUBQUESTION = re.compile(r"<p>\((\d+)\)\s*(.*?)</p>", re.DOTALL)
@@ -144,6 +145,8 @@ def on_page_content(html, page, config, files):
         return html + _exam_years(page, config)
     if not page.file.src_uri.startswith(SUBJECT_DIRS) and not page.meta.get("exam_number"):
         return html
+    # 穴埋めの空欄「[ ア ]」は途中で改行しないよう1つにまとめる（スマホで「[ ウ」と「]」が別の行に分かれていた）
+    html = BLANK_LABEL.sub(r'<span class="blank-label">\g<0></span>', html)
     if page.file.src_uri.endswith("/index.md"):
         return _subject_index(html, page, config)
     if page.meta.get("type") == "textbook":
@@ -506,6 +509,8 @@ def _textbook(html: str, page, config) -> str:
         attrs, body = m.group(1), m.group(2).strip()
         s = re.search(r'data-summary="([^"]+)"', attrs)
         summary = s.group(1) if s else "補足"
+        # 見出しの $...$ は本文と同じく MathJax で組む
+        summary = re.sub(r'\$([^$]+)\$', r'<span class="arithmatex">\\(\1\\)</span>', summary)
         return (
             f'<details class="rigor-note"><summary>'
             f'<span class="rigor-note__icon" aria-hidden="true">{_icon("circle-info")}</span>{summary}</summary>'
