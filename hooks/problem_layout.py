@@ -673,7 +673,7 @@ def _subject_index(html, page, config):
     exam = (
         '<nav class="page-links page-links--pair" aria-label="関連ページ">'
         f'<a class="page-links__button page-links__button--print" href="../exam/?subject={slug}">'
-        '<span class="page-links__label">問題を<wbr>印刷する</span><span class="page-links__arrow" aria-hidden="true">→</span></a>'
+        '<span class="page-links__label">プリントを<wbr>作る</span><span class="page-links__arrow" aria-hidden="true">→</span></a>'
         '<a class="page-links__button page-links__button--books" href="../books/">'
         '<span class="page-links__label">参考書紹介</span><span class="page-links__arrow" aria-hidden="true">→</span></a></nav>'
     )

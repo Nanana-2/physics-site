@@ -1,14 +1,14 @@
 ---
-title: 問題を印刷する
+title: プリントを作る
 hero_image: assets/images/print.jpg
 hide:
   - navigation
   - toc
 ---
 
-# 問題を印刷する
+# プリントを作る
 
-好きな問題を選ぶと，問題用紙と解答・解説の別冊を印刷できます。院試過去問も選ぶことができます。
+好きな問題を選んで，問題用紙と解答・解説の別冊を印刷できます。院試過去問も選ぶことができます。
 
 <div class="toc exam-builder" data-exam-builder data-index-url="../problem-index.json" markdown="0">
   <section class="toc-chapter">
