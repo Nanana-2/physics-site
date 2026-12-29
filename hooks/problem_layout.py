@@ -515,7 +515,9 @@ def _textbook(html: str, page, config) -> str:
         summary = re.sub(r'\$([^$]+)\$', r'<span class="arithmatex">\\(\1\\)</span>', summary)
         return (
             f'<details class="rigor-note"><summary>'
-            f'<span class="rigor-note__icon" aria-hidden="true">{_icon("circle-info")}</span>{summary}</summary>'
+            f'<span class="rigor-note__icon" aria-hidden="true">{_icon("circle-info")}</span>'
+            # 見出しの文と数式を1つの span にまとめる。summary は横に並べる flex なので，まとめないと文と数式が別の列に分かれる
+            f'<span class="rigor-note__title">{summary}</span></summary>'
             f'<div class="rigor-note__body">{body}</div></details>'
         )
 
