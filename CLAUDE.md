@@ -44,6 +44,7 @@ PDF 原稿（`private/pdf-books/`），これまでの図の TikZ ソース（`o
 
 - 見出しの写真（`docs/assets/images/<名前>.jpg`）を足したり差し替えたりしたら，`python3 tools/make_hero_images.py` を実行する（Pillow が要る。新しい名前は `NAMES` に足す）。白黒にして暗くした軽い画像が `docs/assets/images/hero/` にできる。ページにはこの画像だけを出し，写真の上に黒い塗りや `backdrop-filter` を重ねない（写真だけが遅れて出るため）。
 - トップページの背景に流す数式は，サイトに載っている式だけにする。式を足すときは `tools/home_equations/pick.py` の一覧に足し，先頭に書いてある手順で SVG を作り直す。
+- トップ以外の見出しの帯（分野の一覧，参考書紹介，印刷など）も，写真ではなく数式を流す（`docs/javascripts/hero-equations.js`）。分野の一覧はその分野のページから選んだ式（`docs/assets/images/eq/<分野>/`），ほかのページはトップと同じ式を使う。分野の式は `tools/home_equations/pick_fields.py` の先頭に書いてある手順で作り直す。見出しの写真は，トップで JavaScript が動かないときだけ使う。
 - `hooks/page_loading.py` は，切り替えを始める前に待つ目印を本文の終わりに置き，数式のないページから MathJax を外す。JavaScript で数式を後から足すページを作るときは，この条件を見直す。
 
 ## 作業のしかた

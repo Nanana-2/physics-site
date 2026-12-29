@@ -67,9 +67,6 @@
     <meta name="twitter:description" content="{{ page.meta.description | e }}" />
   {% endif %}
   {#- 見出しの写真と，その見た目。本文より先に読ませて，写真や余白があとから変わらないようにする -#}
-  {% if hero_large and not page.is_homepage %}
-    <link rel="preload" as="image" type="image/webp" href="{{ hero_large | url }}" media="(min-width: 900px)" fetchpriority="high">
-  {% endif %}
   {% if page and not page.is_homepage and page.meta.hero_image %}
     <style>
       html {
@@ -80,26 +77,24 @@
         scroll-margin-top: 4rem;
       }
 
-      /* 写真はヘッダーとタブの下まで広げ，トップと同じように，透けるヘッダーと1つの暗い面にする（ヘッダーとタブの高さは 4.8rem） */
+      /* 帯はヘッダーとタブの下まで広げ，トップと同じように，透けるヘッダーと1つの暗い面にする（ヘッダーとタブの高さは 4.8rem）。
+         背景はトップと同じ暗い地に，数式をごく暗くして横に流す（javascripts/hero-equations.js） */
       .page-hero {
         position: relative;
         display: grid;
-        min-height: calc(4.8rem + clamp(8rem, 16vw, 10.5rem));
+        min-height: calc(4.8rem + clamp(6.5rem, 12vw, 8.5rem));
         margin-top: -4.8rem;
-        padding: calc(4.8rem + clamp(1.6rem, 3.5vw, 2.6rem)) 0 clamp(1.6rem, 3.5vw, 2.6rem);
+        padding: calc(4.8rem + clamp(1.3rem, 3vw, 2.1rem)) 0 clamp(1.3rem, 3vw, 2.1rem);
         overflow: hidden;
         isolation: isolate;
-        background-color: #141414;
-        /* 写真は白黒にして暗くしたもの（tools/make_hero_images.py）。小さい版は HTML に入っていて，最初から出る */
-        background-image: linear-gradient(transparent, rgba(11, 11, 11, .19)), var(--hero-small);
-        background-position: center;
-        background-size: cover;
+        background-color: #0c0c0c;
         border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       }
-
-      @media (min-width: 900px) {
-        .page-hero { background-image: linear-gradient(transparent, rgba(11, 11, 11, .19)), var(--hero-large), var(--hero-small); }
-      }
+      .page-hero__ring { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .8s ease; }
+      .page-hero__ring.is-ready { opacity: 1; }
+      .page-hero__row { position: absolute; left: 0; opacity: .08; animation: home-ring-slide 400s linear infinite; will-change: transform; }
+      @media (prefers-reduced-motion: reduce) { .page-hero__row { animation: none; } }
+      .page-hero__eq { position: absolute; max-width: none; }
 
       /* 見出しの左端を，上のメニューの最初のタブ（力学）の文字の左端にそろえる。
          ヘッダーとメニューと同じ幅 61rem の箱（.md-grid）を中央に置き，内側に .md-grid の .2rem とタブの .5rem の余白をとる */
@@ -269,7 +264,7 @@
     </section>
     <style>.md-content__inner > h1:first-child { display: none; }</style>
   {% elif page and page.meta.hero_image %}
-    <section class="page-hero{% if page.is_homepage %} page-hero--home{% endif %}" style="--hero-large: url('{{ hero_large | url }}'); --hero-small: url('{{ hero_small }}');" aria-labelledby="page-hero-title">
+    <section class="page-hero{% if page.is_homepage %} page-hero--home{% endif %}"{% if hero_eq_base %} data-hero-eq="{{ hero_eq_base | url }}" data-eq-sizes="{{ hero_eq_sizes | e }}"{% endif %} aria-labelledby="page-hero-title">
       <div class="page-hero__inner">
         <div class="page-hero__text">
           <h1 id="page-hero-title">{% if page.is_homepage %}物理の問題をたくさん見よう！{% else %}{{ page.meta.hero_title or page.title }}{% endif %}</h1>
