@@ -64,12 +64,17 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 /* B4（B5 を2面）：B5 のページを 2 ページずつ横に並べた 1 枚の用紙 */
 .sheet { display: flex; width: calc(2 * var(--paper-w)); height: var(--paper-h); margin: 0 auto 8mm; background: #fff; }
 .sheet > .page { margin: 0; flex: none; }
-@media screen { .pages { padding: 8mm 0; } .page, .sheet { box-shadow: 0 1px 6px rgba(0, 0, 0, .25); } .sheet > .page { box-shadow: none; } }
+@media screen {
+  .sizer { position: relative; margin: 0 auto; }
+  .pages { position: absolute; left: 0; top: 0; width: max-content; padding: 8mm 8px; transform-origin: 0 0; }
+}
+@media screen { .page, .sheet { box-shadow: 0 1px 6px rgba(0, 0, 0, .25); } .sheet > .page { box-shadow: none; } }
 @media print {
   html { background: #fff; }
   .toolbar { display: none; }
   .viewport { overflow: visible; }
-  .pages { padding: 0; zoom: 1 !important; }
+  .sizer { width: auto !important; height: auto !important; }
+  .pages { padding: 0; transform: none !important; }
   .page { margin: 0; break-after: page; }
   .sheet { margin: 0; break-after: page; }
   .sheet > .page { break-after: auto; }
