@@ -2233,6 +2233,8 @@ html { scroll-behavior: smooth; }
 /* 色は見出しと同じ白にし，見出しとの区別は文字の大きさだけでつける。PC では1文ずつ改行する */
 .home-hero__lead { margin: .8rem 0 0; font-size: .7rem; line-height: 1.9; letter-spacing: .06em; color: #fff; }
 .home-hero__lead span { display: block; }
+/* 文の中は句ごとに改行しない塊にする（Safari は word-break: auto-phrase に対応していないため，句の切れ目でだけ折り返すようにする） */
+.home-hero__lead > span > span { display: inline-block; }
 @media (max-width: 600px) { .home-hero__lead { max-width: 20rem; margin-left: auto; margin-right: auto; text-align: left; } }
 
 /* ヘッダーの題名の左端を，下のタブの文字の左端にそろえる（PC でメニューのボタンがないとき） */
