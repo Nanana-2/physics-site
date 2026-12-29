@@ -4,7 +4,7 @@
 // 設定は問題を印刷するページ（docs/exam.md と docs/javascripts/exam.js）が作る。
 (() => {
   const SITE = "https://practice-physics.com/";
-  const MAX = 6;
+  const MAX = 8;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // 用紙の大きさと余白（上下，左右，ページ番号の下端からの位置）。B5 は日本の B5（JIS）。
   // 余白は LaTeX（jsarticle）の A4 の標準に合わせ，B5 は用紙の大きさに比例させる

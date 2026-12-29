@@ -1,4 +1,4 @@
-// プリントを作る：選んだ問題（6問まで）をブラウザに保存する（登録不要・この端末だけ）。
+// プリントを作る：選んだ問題（8問まで）をブラウザに保存する（登録不要・この端末だけ）。
 // プリントを作るページ（exam.md）で，問題の選択と設定を受け持つ。
 // ページの並びは「選んだ問題 → 印刷の設定 → 印刷のボタン → 問題を選ぶ（一覧）」。一覧は長いので一番下に置く。
 // 印刷用のページ（exam/print/）には，選んだ問題と設定を URL で渡す。
@@ -6,7 +6,7 @@
 (() => {
   const KEY = "exam-problems";
   const SETTINGS = "exam-settings";
-  const MAX = 6;
+  const MAX = 8;
   const ID = /^[0-9a-z_-]+\/[0-9a-z_-]+\/[0-9A-Za-z_]+$/;
   const EXAM = "pastexam";
   // 注意書き：印を付けた定型文と，自由に書いた行（3行まで）を，題名の下（冊子は表紙）に並べる
@@ -156,29 +156,16 @@
           lastCh = p.chapterSlug;
           html += `<div class="exam-builder__ch-head">${esc(p.chapter)}</div>`;
         }
-        // 院試過去問は年度と科目ごとに見出しを置き，その年度の大問をまとめて加えるボタンを付ける
+        // 院試過去問は年度と科目ごとに，章と同じ灰色の帯の見出しを置く
         if (p.exam && groupKey(p) !== last) {
           last = groupKey(p);
-          const all = exams.filter((e) => groupKey(e) === last);
-          const rest = all.filter((e) => !list.includes(idOf(e)));
-          html += `<div class="exam-builder__group"><span>${esc(p.univName)} ${esc(p.yearName)} ${esc(p.groupName)}</span>`
-            + `<button type="button" class="exam-builder__chip" data-group="${last}"${rest.length ? "" : " disabled"}>${rest.length ? `${all.length}問をまとめて加える` : "すべて追加済み"}</button></div>`;
+          html += `<div class="exam-builder__ch-head">${esc(p.univName)} ${esc(p.yearName)} ${esc(p.groupName)}</div>`;
         }
         html += row(p, list, full);
       });
       $("[data-exam-list]").innerHTML = html || `<p class="exam-builder__empty">${isExam() ? "年度と分野" : "章と難易度"}を選ぶと，ここに問題が並びます。</p>`;
     };
     $("[data-exam-list]").addEventListener("click", (e) => {
-      const g = e.target.closest("[data-group]");
-      if (g) {
-        const list = chosen();
-        const add = exams.filter((x) => groupKey(x) === g.dataset.group).map(idOf).filter((id) => !list.includes(id));
-        if (list.length + add.length > MAX) { status(`${MAX}問を超えるので加えられません。あと${MAX - list.length}問まで選ぶことができます`); return; }
-        write(KEY, [...list, ...add]);
-        renderChosen();
-        status(`${add.length}問を加えました`);
-        return;
-      }
       if (e.target.closest("a")) return;
       const b = e.target.closest("[data-toggle]");
       if (!b || b.classList.contains("is-full")) return;
