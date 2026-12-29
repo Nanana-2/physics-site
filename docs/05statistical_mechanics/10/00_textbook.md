@@ -70,13 +70,13 @@ $$
 m = \tanh\bigl\{\beta(B + zJm)\bigr\}
 $$
 
-相関をまるごと切り捨てたこんな大胆な近似からでも，強磁性相転移の基本的な骨格が浮かび上がります。外場 $B = 0$ の場合，**キュリー温度** $T_c = \dfrac{zJ}{k_{\mathrm{B}}}$ を定義すると，方程式は次の形になります。
+相関をまるごと切り捨てたこんな大胆な近似からでも，強磁性相転移の基本的な骨格が浮かび上がります。外場 $B = 0$ の場合，**キュリー温度** $T_c = \dfrac{zJ}{k_{\mathrm{B}}}$ を定義すると，方程式は
 
 $$
 m = \tanh\left(\frac{T_c}{T}m\right)
 $$
 
-直線 $y = m$ と曲線 $y = \tanh\left(\dfrac{T_c}{T}m\right)$ の交点を見ると，原点での傾き $\dfrac{T_c}{T}$ が $1$ を境に解の数が劇的に変わります。
+となります。直線 $y = m$ と曲線 $y = \tanh\left(\dfrac{T_c}{T}m\right)$ の交点を見ると，原点での傾き $\dfrac{T_c}{T}$ が $1$ を境に解の数が劇的に変わります。
 
 <figure class="problem-figure" markdown>
 ![平均場方程式m=tanh((Tc/T)m)の図解法による高温相と低温相の交点の変化](../../assets/figures/statistical-mechanics/10_000-t3-light.svg#only-light)

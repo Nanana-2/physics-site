@@ -27,13 +27,13 @@ $$
 |n\rangle = |n^{(0)}\rangle + \lambda|n^{(1)}\rangle + \dots, \qquad E_n = E_n^{(0)} + \lambda E_n^{(1)} + \dots
 $$
 
-これを固有値方程式 $\hat{H}|n\rangle = E_n|n\rangle$ に代入し，$\lambda$ の1次の項を比較すると次の関係が得られます。
+これを固有値方程式 $\hat{H}|n\rangle = E_n|n\rangle$ に代入し，$\lambda$ の1次の項を比較すると
 
 $$
 (\hat{H}_0 - E_n^{(0)})|n^{(1)}\rangle = (E_n^{(1)} - \hat{V})|n^{(0)}\rangle
 $$
 
-左から非摂動状態 $\langle n^{(0)}|$ を掛けると左辺が消えて1次のエネルギー補正が求まり，$m \neq n$ の $\langle m^{(0)}|$ を掛けると状態の1次補正が定まります。
+が得られます。左から非摂動状態 $\langle n^{(0)}|$ を掛けると左辺が消えて1次のエネルギー補正が求まり，$m \neq n$ の $\langle m^{(0)}|$ を掛けると状態の1次補正が定まります。
 
 <div class="tb-box" data-title="非縮退の定常摂動論" markdown>
 $$
@@ -174,13 +174,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="一定の摂動からシンク関数型の遷移確率を導く" markdown>
-$V_{fi}(t') = V_{fi}$ を定数として積分すると，次のようになります。
+$V_{fi}(t') = V_{fi}$ を定数として積分すると
 
 $$
 c_f(t) = \frac{V_{fi}}{i\hbar}\frac{e^{i\omega_{fi}t} - 1}{i\omega_{fi}} = -i\frac{V_{fi}}{\hbar}e^{i\omega_{fi}t/2}\frac{\sin(\omega_{fi}t/2)}{\omega_{fi}/2}
 $$
 
-絶対値の2乗 $|c_f(t)|^2$ をとれば，$\sin^2(\omega_{fi}t/2)/(\omega_{fi}/2)^2$ の因子が現れます。
+となります。絶対値の2乗 $|c_f(t)|^2$ をとれば，$\sin^2(\omega_{fi}t/2)/(\omega_{fi}/2)^2$ の因子が現れます。
 </aside>
 
 ここで時間 $t$ が十分長くなると，$\dfrac{\sin^2(\omega_{fi}t/2)}{(\omega_{fi}/2)^2}$ のピークは高さが $t^2$ に比例して鋭くなり，幅が $1/t$ で狭まって $\omega_{fi} = 0$ すなわちエネルギー保存則 $E_f = E_i$ の周囲に集中します。

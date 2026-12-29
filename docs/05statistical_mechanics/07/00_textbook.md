@@ -26,11 +26,13 @@ type: textbook
 ![絶対零度と有限低温におけるフェルミ・ディラック分布](../../assets/figures/statistical-mechanics/07_000-t1-dark.svg#only-dark)
 </figure>
 
-電子のスピン自由度は $g = 2$ であるため，第6章の総数関数 $N(\epsilon)$ を2倍した量が全粒子数 $N$ に等しくなります。粒子密度を $\rho = \dfrac{N}{V}$ とおくと，フェルミエネルギーが次のように決まります。
+電子のスピン自由度は $g = 2$ であるため，第6章の総数関数 $N(\epsilon)$ を2倍した量が全粒子数 $N$ に等しくなります。粒子密度を $\rho = \dfrac{N}{V}$ とおくと，フェルミエネルギーが
 
 $$
 \epsilon_F = \frac{\hbar^2}{2m}\left(3\pi^2\rho\right)^{2/3}
 $$
+
+と決まります。
 
 このエネルギーを温度に換算した $T_F = \dfrac{\epsilon_F}{k_{\mathrm{B}}}$ を**フェルミ温度**といいます。一般的な金属では $T_F$ が数万ケルビンにも達するため，室温 $T \simeq 300\,\mathrm{K}$ でも $T \ll T_F$ の極限がよく成り立ちます。
 
@@ -74,11 +76,13 @@ $$
 ![フェルミ面のまわり幅kBTの層だけが熱励起される様子](../../assets/figures/statistical-mechanics/07_000-t2-dark.svg#only-dark)
 </figure>
 
-この直感を精密な計算にしたのが，低温 $T \ll T_F$ における**ゾンマーフェルト展開**です。滑らかな関数 $H(\epsilon)$ とフェルミ分布の積の積分は，次のように展開できます。
+この直感を精密な計算にしたのが，低温 $T \ll T_F$ における**ゾンマーフェルト展開**です。滑らかな関数 $H(\epsilon)$ とフェルミ分布の積の積分は
 
 $$
 \int_0^\infty H(\epsilon)f(\epsilon)\,d\epsilon \simeq \int_0^\mu H(\epsilon)\,d\epsilon + \frac{\pi^2}{6}k_{\mathrm{B}}^2 T^2 H'(\mu)
 $$
+
+のように展開できます。
 
 $H(\epsilon) = D(\epsilon)$ とおいた粒子数保存の条件から化学ポテンシャル $\mu(T) \simeq \epsilon_F\left\{1 - \dfrac{\pi^2}{12}\left(\dfrac{T}{T_F}\right)^2\right\}$ が求まります。続いて $H(\epsilon) = \epsilon D(\epsilon)$ とおいて温度 $T$ で微分すると，電子熱容量が得られます。
 
@@ -120,11 +124,13 @@ $$
 ![磁場によるスピン状態密度のずれとパウリ常磁性](../../assets/figures/statistical-mechanics/07_000-t4-dark.svg#only-dark)
 </figure>
 
-弱い磁場 $\mu_{\mathrm{B}}B \ll \epsilon_F$ では，2つのスピン状態の粒子数の差は次のように近似することができます。
+弱い磁場 $\mu_{\mathrm{B}}B \ll \epsilon_F$ では，2つのスピン状態の粒子数の差は
 
 $$
 N_+ - N_- = \int_0^{\epsilon_F} \bigl\{D_+(\epsilon) - D_-(\epsilon)\bigr\}d\epsilon \simeq \mu_{\mathrm{B}}B\,D(\epsilon_F)
 $$
+
+と近似することができます。
 
 したがって磁化は $M = \dfrac{\mu_{\mathrm{B}}(N_+ - N_-)}{V} \simeq \mu_{\mathrm{B}}^2\dfrac{D(\epsilon_F)}{V}B$ となり，磁化率 $\chi_P = \mu_0\mu_{\mathrm{B}}^2\dfrac{D(\epsilon_F)}{V}$ は温度 $T$ にほとんどよらない小さな一定値になります。これが**パウリ常磁性**です。
 

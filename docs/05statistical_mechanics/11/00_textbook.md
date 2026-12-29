@@ -54,7 +54,7 @@ $$
 
 ## ランダムウォークと拡散方程式
 
-粒子が周囲の分子に何度もぶつかりながら向きをランダムに変えて動く現象は，最も単純には**ランダムウォーク**で表されます。時間 $\Delta t$ ごとに確率 $\dfrac{1}{2}$ ずつ左右に歩幅 $a$ だけ進むと，$n$ ステップ後の位置 $X_n = \displaystyle\sum_{i=1}^n \Delta x_i$ の平均と分散は次のようになります。
+粒子が周囲の分子に何度もぶつかりながら向きをランダムに変えて動く現象は，最も単純には**ランダムウォーク**で表されます。時間 $\Delta t$ ごとに確率 $\dfrac{1}{2}$ ずつ左右に歩幅 $a$ だけ進むと，$n$ ステップ後の位置 $X_n = \displaystyle\sum_{i=1}^n \Delta x_i$ の平均と分散は
 
 $$
 \begin{aligned}
@@ -63,7 +63,7 @@ $$
 \end{aligned}
 $$
 
-各ステップが独立で平均の変位が0なため，異なるステップの積の平均 $\langle\Delta x_i \Delta x_j\rangle$ がすべて消えて，分散は時間 $t$ に比例して増えます。つまり粒子が広がる距離の目安は $t$ ではなく **$\sqrt{t}$** に比例します。
+となります。各ステップが独立で平均の変位が0なため，異なるステップの積の平均 $\langle\Delta x_i \Delta x_j\rangle$ がすべて消えて，分散は時間 $t$ に比例して増えます。つまり粒子が広がる距離の目安は $t$ ではなく **$\sqrt{t}$** に比例します。
 
 <figure class="problem-figure" markdown>
 ![1次元ランダムウォークの複数の軌跡とsqrt(t)に比例して広がる包絡線](../../assets/figures/statistical-mechanics/11_000-t2-light.svg#only-light)
@@ -126,13 +126,13 @@ $$
 
 これが第9章でも触れた**揺動散逸関係**の代表的な形です。さらに長時間 $t \gg m/\gamma$ の平均二乗変位を計算すると $\langle x^2(t)\rangle \simeq \dfrac{2k_{\mathrm{B}}T}{\gamma}t$ となり，拡散係数との比較から**アインシュタインの関係式** $D = \dfrac{k_{\mathrm{B}}T}{\gamma}$ が導かれます。摩擦と拡散がどちらも同じ水分子の衝突から生まれていることが一目でわかります。
 
-一方，気体そのものを1粒子分布関数 $f(\boldsymbol{r}, \boldsymbol{p}, t)$ の変化として扱うのが**ボルツマン方程式**です。外力がないときは次のように書かれます。
+一方，気体そのものを1粒子分布関数 $f(\boldsymbol{r}, \boldsymbol{p}, t)$ の変化として扱うのが**ボルツマン方程式**です。外力がないときは
 
 $$
 \frac{\partial f}{\partial t} + \frac{\boldsymbol{p}}{m}\cdot\nabla_{\boldsymbol{r}} f = \left(\frac{\partial f}{\partial t}\right)_{\mathrm{coll}}
 $$
 
-左辺は粒子が速度 $\boldsymbol{p}/m$ で移動することによる変化，右辺は粒子どうしの衝突による変化です。弾性衝突では粒子数・運動量・エネルギーが保存するため，この式に $1$，$\boldsymbol{p}$，$\dfrac{\boldsymbol{p}^2}{2m}$ を掛けて運動量空間で積分すると右辺がすべて $0$ になり，連続の式や運動量・エネルギーの巨視的保存則が自然に導かれます。
+と書かれます。左辺は粒子が速度 $\boldsymbol{p}/m$ で移動することによる変化，右辺は粒子どうしの衝突による変化です。弾性衝突では粒子数・運動量・エネルギーが保存するため，この式に $1$，$\boldsymbol{p}$，$\dfrac{\boldsymbol{p}^2}{2m}$ を掛けて運動量空間で積分すると右辺がすべて $0$ になり，連続の式や運動量・エネルギーの巨視的保存則が自然に導かれます。
 
 <div class="tb-box" data-title="アインシュタインの関係式" markdown>
 $$

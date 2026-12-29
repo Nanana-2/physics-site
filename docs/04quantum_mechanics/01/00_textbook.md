@@ -38,11 +38,13 @@ type: textbook
 
 そして位置を観測した瞬間には1点で見つかり，時刻 $t$ に位置 $x$ の微小な区間 $dx$ のあいだで粒子が発見される確率が $\rho(x, t)\,dx = |\Psi(x, t)|^2\,dx$ で与えられます。$\rho(x, t) = |\Psi(x, t)|^2$ を確率密度といい，この読み替えを**ボルンの確率解釈**といいます。
 
-干渉現象は波どうしの位相のずれによって強め合いや弱め合いが決まるため，$\Psi(x, t)$ は実数ではなく位相の情報を含む複素数でなければなりません。また粒子は全空間のどこかに必ず1個存在するので，定常な波動関数 $\psi(x)$ は次の**規格化条件**を満たす必要があります。
+干渉現象は波どうしの位相のずれによって強め合いや弱め合いが決まるため，$\Psi(x, t)$ は実数ではなく位相の情報を含む複素数でなければなりません。また粒子は全空間のどこかに必ず1個存在するので，定常な波動関数 $\psi(x)$ は**規格化条件**
 
 $$
 \int_{-\infty}^{\infty} |\psi(x)|^2\,dx = 1
 $$
+
+を満たす必要があります。
 
 波動関数に比例定数を掛けて全空間の積分が $1$ になるように整え，指定された領域に粒子が見つかる確率を計算する基本練習が次の問題です。
 
@@ -54,11 +56,13 @@ $$
 
 波動関数 $\Psi(x, t)$ の時間変化を支配する方程式は，どうやって見つかるでしょうか。最も単純な系から手掛かりを拾ってみます。
 
-外力の働かない自由空間を，一定の運動量 $p = \hbar k$ と一定のエネルギー $E = \dfrac{p^2}{2m} = \hbar\omega$ をもって $+x$ 向きに飛ぶ粒子を考えます。ド・ブロイの関係式 $k = p/\hbar$，$\omega = E/\hbar$ をもつ複素平面波を書くと次の形になります。
+外力の働かない自由空間を，一定の運動量 $p = \hbar k$ と一定のエネルギー $E = \dfrac{p^2}{2m} = \hbar\omega$ をもって $+x$ 向きに飛ぶ粒子を考えます。ド・ブロイの関係式 $k = p/\hbar$，$\omega = E/\hbar$ をもつ複素平面波は
 
 $$
 \Psi(x, t) = A\exp\left[\frac{i}{\hbar}(px - Et)\right]
 $$
+
+と表されます。
 
 ここで $\cos(kx - \omega t)$ のような実数の波ではなく複素指数関数を使うのには理由があります。$\cos$ だと1回微分で $\sin$ に変わるうえ，$|\cos(kx - \omega t)|^2$ は空間に濃淡を作ってしまいます。
 
@@ -73,7 +77,7 @@ $$
 \end{aligned}
 $$
 
-両辺をそれぞれ $-i\hbar$ と $i\hbar$ で整理し直すと，次の対応関係が浮かび上がります。
+両辺をそれぞれ $-i\hbar$ と $i\hbar$ で整理し直すと，対応関係
 
 $$
 \begin{aligned}
@@ -81,6 +85,8 @@ $$
 i\hbar\frac{\partial\Psi}{\partial t} &= E\Psi
 \end{aligned}
 $$
+
+が浮かび上がります。
 
 つまり平面波に対して運動量 $p$ を掛けることと，$-i\hbar\dfrac{\partial}{\partial x}$ を作用させることは同じ働きをしています。同じように，エネルギー $E$ を掛けることは $i\hbar\dfrac{\partial}{\partial t}$ の作用に対応しています。
 
@@ -157,7 +163,7 @@ $$
 
 前節で見たように，量子力学では位置 $\hat{x} = x$ や運動量 $\hat{p} = -i\hbar\dfrac{d}{dx}$ などの物理量が数値ではなく波動関数に作用する**演算子**になります。その結果，測定には古典力学にはない規則が現れます。
 
-まず同じ状態 $\psi(x)$ でも測定ごとに結果がばらつくため，多数の測定の平均である**期待値** $\langle A\rangle$ と，ばらつきの指標である**分散** $(\Delta A)^2$ を次のように定義します。
+まず同じ状態 $\psi(x)$ でも測定ごとに結果がばらつくため，多数の測定の平均である**期待値** $\langle A\rangle$ と，ばらつきの指標である**分散** $(\Delta A)^2$ を
 
 $$
 \begin{aligned}
@@ -166,11 +172,15 @@ $$
 \end{aligned}
 $$
 
-次に，実験で測られる値が必ず実数になるためには，物理量を表す演算子 $\hat{A}$ が次の**エルミート性**を満たす必要があります。
+と定義します。
+
+次に，実験で測られる値が必ず実数になるためには，物理量を表す演算子 $\hat{A}$ が**エルミート性**
 
 $$
 \int_{-\infty}^{\infty} f^*(x)\bigl[\hat{A}g(x)\bigr]\,dx = \int_{-\infty}^{\infty} \bigl[\hat{A}f(x)\bigr]^* g(x)\,dx
 $$
+
+を満たす必要があります。
 
 実際，エルミート演算子の固有値方程式 $\hat{A}\psi(x) = a\psi(x)$ を用いると，固有値 $a$ が必ず実数になることが数式からすぐに確かめられます。
 
@@ -207,19 +217,21 @@ $$
 このトレードオフを定量的に表す式が**不確定性関係** $\Delta x\,\Delta p \ge \dfrac{\hbar}{2}$ です。
 
 <aside class="rigor-note" data-summary="交換関係 [x, p] = iħ から不確定性関係を導く" markdown>
-$\Delta\hat{x} = \hat{x} - \langle x\rangle$，$\Delta\hat{p} = \hat{p} - \langle p\rangle$ とおき，任意の実数 $\alpha$ に対して次の非負の積分を作ります。
+$\Delta\hat{x} = \hat{x} - \langle x\rangle$，$\Delta\hat{p} = \hat{p} - \langle p\rangle$ とおき，任意の実数 $\alpha$ に対して非負の積分
 
 $$
 I(\alpha) = \int_{-\infty}^{\infty} \left|(\alpha\Delta\hat{x} - i\Delta\hat{p})\psi(x)\right|^2\,dx \ge 0
 $$
 
-$\Delta\hat{x}$ と $\Delta\hat{p}$ のエルミート性および $[\Delta\hat{x}, \Delta\hat{p}] = [\hat{x}, \hat{p}] = i\hbar$ を用いて展開すると，$\alpha$ についての2次式になります。
+を作ります。
+
+$\Delta\hat{x}$ と $\Delta\hat{p}$ のエルミート性および $[\Delta\hat{x}, \Delta\hat{p}] = [\hat{x}, \hat{p}] = i\hbar$ を用いて展開すると，$\alpha$ についての2
 
 $$
 I(\alpha) = (\Delta x)^2\alpha^2 + \hbar\alpha + (\Delta p)^2 \ge 0
 $$
 
-すべての実数 $\alpha$ で $I(\alpha) \ge 0$ となる判別式が $0$ 以下の条件より $\hbar^2 - 4(\Delta x)^2(\Delta p)^2 \le 0$ が成り立ち，$\Delta x\,\Delta p \ge \dfrac{\hbar}{2}$ が得られます。
+となります。すべての実数 $\alpha$ で $I(\alpha) \ge 0$ となる判別式が $0$ 以下の条件より $\hbar^2 - 4(\Delta x)^2(\Delta p)^2 \le 0$ が成り立ち，$\Delta x\,\Delta p \ge \dfrac{\hbar}{2}$ が得られます。
 </aside>
 
 <div class="tb-box" data-title="物理量の演算子と交換関係・不確定性関係" markdown>
