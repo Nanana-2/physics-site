@@ -2922,3 +2922,25 @@ body:has(.exam-builder__dock) .md-top { display: none !important; }
 @media (min-width: 1100px) {
   :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top > .toc-chapter__head { position: sticky; top: 7rem; align-self: start; margin-top: 0; padding-top: .2rem; }
 }
+/* 問題を探すページ（2026-12-29 の見直し）：絞り込みはプリントを作るページと同じ部品（区分のタブ，分野のボタン，章と難易度のチェックボックス）。
+   結果は章ごとの灰色の帯の下に並べる。部品の決まりは上の exam-builder のものをそのまま使い，ここではこのページの並びだけを決める */
+.md-typeset .finder--pick [hidden] { display: none !important; }
+@media (hover: none) {
+  .md-typeset .finder--pick .finder__subject:hover:not(.is-on)::after { transform: scaleX(0); }
+}
+/* 文字はプリントを作るページと同じく本文の大きさ（.8rem）にそろえる */
+:root .md-typeset .finder--pick :is(.finder__pick, .finder__results) :is(dl, dt, dd, button, p, a, span, div) { font-size: .8rem; }
+.md-typeset .finder--pick .finder__pick { margin-top: 1rem; }
+.md-typeset .finder--pick .exam-builder__filters { margin-top: .9rem; }
+.md-typeset .finder--pick .finder__count { margin: 1rem 0 .6rem; }
+.md-typeset .finder--pick .finder__results { margin-top: .4rem; }
+.md-typeset .finder--pick a.finder__row { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .6rem; padding: .45rem .2rem; }
+@media (min-width: 1100px) {
+  :root .md-typeset .finder.finder--pick > .finder__search { grid-row: 1; }
+  :root .md-typeset .finder.finder--pick > .finder__pick { grid-column: 2; grid-row: 1; margin-top: 0; }
+  :root .md-typeset .finder.finder--pick > .finder__results { grid-column: 2; }
+}
+/* スマホ：区分のタブは両端も含めて間隔を均等にする（両端に詰めると「すべて」「物理数学」の外側だけ余白がなくなる） */
+@media screen and (max-width: 44.9375em) {
+  :root .md-typeset .finder--pick .finder__subjects { justify-content: space-evenly; }
+}
