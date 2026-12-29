@@ -2934,3 +2934,7 @@ body:has(.exam-builder__dock) .md-top { display: none !important; }
   :root .md-typeset .finder.finder--pick > .finder__pick { grid-column: 2; grid-row: 1; margin-top: 0; }
   :root .md-typeset .finder.finder--pick > .finder__results { grid-column: 2; }
 }
+/* スマホ：区分のタブは両端も含めて間隔を均等にする（両端に詰めると「すべて」「物理数学」の外側だけ余白がなくなる） */
+@media screen and (max-width: 44.9375em) {
+  :root .md-typeset .finder--pick .finder__subjects { justify-content: space-evenly; }
+}
