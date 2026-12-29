@@ -28,11 +28,13 @@ type: textbook
 ![充電中のコンデンサーと変位電流が貫く2つの曲面](../../assets/figures/electromagnetism/07_000-t1-dark.svg#only-dark)
 </figure>
 
-しかし極板の間では電場 $\boldsymbol{E}$ が時間とともに強まっています。ガウスの法則 $\nabla\cdot\boldsymbol{E} = \dfrac{\rho}{\varepsilon_0}$ を用いて $\dfrac{\partial\rho}{\partial t} = \nabla\cdot\left(\varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}\right)$ と書き換えると，連続の式は次の形になります。
+しかし極板の間では電場 $\boldsymbol{E}$ が時間とともに強まっています。ガウスの法則 $\nabla\cdot\boldsymbol{E} = \dfrac{\rho}{\varepsilon_0}$ を用いて $\dfrac{\partial\rho}{\partial t} = \nabla\cdot\left(\varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}\right)$ と書き換えると，連続の式は
 
 $$
 \nabla\cdot\left(\boldsymbol{j} + \varepsilon_0\frac{\partial\boldsymbol{E}}{\partial t}\right) = 0
 $$
+
+となります。
 
 付加項 $\boldsymbol{j}_d \equiv \varepsilon_0\dfrac{\partial\boldsymbol{E}}{\partial t}$ を**変位電流密度**といいます。面 $S_2$ でも極板間の電束の時間変化が導線の電流 $I$ と等しい変位電流を与えるため，どちらの面でも同じ磁場が得られます。
 

@@ -18,13 +18,13 @@ type: textbook
 
 ## 単振動と微小振動
 
-ばね定数 $k > 0$ のばねにつながれた質量 $m$ の質点について，自然長からの変位を $x$ とすると運動方程式は $m\ddot{x} = -kx$ です。**固有角振動数** $\omega_0 = \sqrt{\dfrac{k}{m}}$ をおくと，次の2階微分方程式になります。
+ばね定数 $k > 0$ のばねにつながれた質量 $m$ の質点について，自然長からの変位を $x$ とすると運動方程式は $m\ddot{x} = -kx$ です。**固有角振動数** $\omega_0 = \sqrt{\dfrac{k}{m}}$ をおくと，2階微分方程式
 
 $$
 \ddot{x} + \omega_0^2 x = 0
 $$
 
-2回微分すると元の関数の $-\omega_0^2$ 倍になる関数は $\cos\omega_0 t$ と $\sin\omega_0 t$ です。一般解は振幅 $A$ と初期位相 $\phi$ を用いて $x(t) = A\cos(\omega_0 t - \phi)$ と表すことができます。
+になります。2回微分すると元の関数の $-\omega_0^2$ 倍になる関数は $\cos\omega_0 t$ と $\sin\omega_0 t$ です。一般解は振幅 $A$ と初期位相 $\phi$ を用いて $x(t) = A\cos(\omega_0 t - \phi)$ と表すことができます。
 
 単振り子のように復元力に $\sin\theta$ が入る非線形な系でも，振れ角 $\theta$ が小さければ $\sin\theta \simeq \theta$ と近似できます。このとき運動方程式は $\ddot{\theta} + \dfrac{g}{\ell}\theta = 0$ になり，角振動数 $\omega_0 = \sqrt{\dfrac{g}{\ell}}$ の単振動として扱うことができます。
 
@@ -42,13 +42,13 @@ $$
 ![ばね定数kと抵抗を受ける1次元振動子のモデル](../../assets/figures/mechanics/05_000-t1-dark.svg#only-dark)
 </figure>
 
-減衰係数 $\gamma_0 = \dfrac{\gamma}{2m}$ と固有角振動数 $\omega_0 = \sqrt{\dfrac{k}{m}}$ を導入して両辺を $m$ で割ると，次の形に整理できます。
+減衰係数 $\gamma_0 = \dfrac{\gamma}{2m}$ と固有角振動数 $\omega_0 = \sqrt{\dfrac{k}{m}}$ を導入して両辺を $m$ で割ると
 
 $$
 \ddot{x} + 2\gamma_0\dot{x} + \omega_0^2 x = 0
 $$
 
-$x(t) = e^{\lambda t}$ を代入すると，特性方程式 $\lambda^2 + 2\gamma_0\lambda + \omega_0^2 = 0$ が得られます。これを解くと $\lambda = -\gamma_0 \pm \sqrt{\gamma_0^2 - \omega_0^2}$ となり，根号の中の符号によって運動が3通りに分かれます。
+と整理できます。$x(t) = e^{\lambda t}$ を代入すると，特性方程式 $\lambda^2 + 2\gamma_0\lambda + \omega_0^2 = 0$ が得られます。これを解くと $\lambda = -\gamma_0 \pm \sqrt{\gamma_0^2 - \omega_0^2}$ となり，根号の中の符号によって運動が3通りに分かれます。
 
 下の図で減衰比 $\gamma_0 / \omega_0$ を動かすと，抵抗の強さによって揺れ方と減衰の速さがどう変わるかを確かめることができます。
 
@@ -64,13 +64,13 @@ $$
 \frac{dE}{dt} = \dot{x}(m\ddot{x} + kx) = -\gamma\dot{x}^2 \le 0
 $$
 
-減衰が非常に弱い $\gamma_0 \ll \omega_0$ の場合，1周期のあいだは振幅 $A(t) = A_0 e^{-\gamma_0 t}$ がほぼ一定とみなせます。このとき1周期平均では運動エネルギーと位置エネルギーがともに $\dfrac{1}{2}E$ になるため，$\langle\dot{x}^2\rangle \simeq \dfrac{\langle E\rangle}{m}$ となり，次の微分方程式が得られます。
+減衰が非常に弱い $\gamma_0 \ll \omega_0$ の場合，1周期のあいだは振幅 $A(t) = A_0 e^{-\gamma_0 t}$ がほぼ一定とみなせます。このとき1周期平均では運動エネルギーと位置エネルギーがともに $\dfrac{1}{2}E$ になるため，$\langle\dot{x}^2\rangle \simeq \dfrac{\langle E\rangle}{m}$ となり，微分方程式
 
 $$
 \frac{d\langle E\rangle}{dt} \simeq -\frac{\gamma}{m}\langle E\rangle = -2\gamma_0\langle E\rangle
 $$
 
-したがって1周期平均のエネルギーは $\langle E(t)\rangle \simeq E_0 e^{-2\gamma_0 t}$ と減衰します。振幅が $e^{-\gamma_0 t}$ で減るため，その2乗に比例するエネルギーは2倍の速さで減るという結果と一致します。
+が得られます。したがって1周期平均のエネルギーは $\langle E(t)\rangle \simeq E_0 e^{-2\gamma_0 t}$ と減衰します。振幅が $e^{-\gamma_0 t}$ で減るため，その2乗に比例するエネルギーは2倍の速さで減るという結果と一致します。
 
 <div class="tb-box" data-title="単振動と減衰振動" markdown>
 $$
@@ -92,25 +92,25 @@ $\gamma_0 = 0$ のとき，固有角振動数 $\omega_0 = \sqrt{\dfrac{k}{m}}$ �
 
 減衰振動子に周期的な外力 $F(t) = F_0\cos\omega t$ を加え続けます。最初は初期条件に依存する減衰振動の成分が残りますが，十分に時間がたつと消え，外力と同じ角振動数 $\omega$ の定常振動だけが残ります。
 
-$f_0 = \dfrac{F_0}{m}$ とおくと，運動方程式は次の非同次方程式になります。
+$f_0 = \dfrac{F_0}{m}$ とおくと，運動方程式は非同次方程式
 
 $$
 \ddot{x} + 2\gamma_0\dot{x} + \omega_0^2 x = f_0\cos\omega t
 $$
 
-右辺を $f_0 e^{i\omega t}$ に置き換えた方程式に複素解 $z(t) = \bar{A}e^{i\omega t}$ を代入すると，微分が $i\omega$ の掛け算に変わります。
+になります。右辺を $f_0 e^{i\omega t}$ に置き換えた方程式に複素解 $z(t) = \bar{A}e^{i\omega t}$ を代入すると，微分が $i\omega$ の掛け算に変わります。
 
 $$
 (-\omega^2 + 2i\gamma_0\omega + \omega_0^2)\bar{A} = f_0
 $$
 
-これより複素振幅 $\bar{A}$ が次のように求まります。
+これより複素振幅 $\bar{A}$ が
 
 $$
 \bar{A} = \frac{f_0}{(\omega_0^2 - \omega^2) + 2i\gamma_0\omega}
 $$
 
-$\bar{A} = A e^{-i\phi}$ と極形式で表して実部 $x(t) = A\cos(\omega t - \phi)$ をとると，振幅 $A(\omega) = |\bar{A}|$ と外力に対する位相の遅れ $\phi$ が次の形に整理されます。
+と求まります。$\bar{A} = A e^{-i\phi}$ と極形式で表して実部 $x(t) = A\cos(\omega t - \phi)$ をとると，振幅 $A(\omega) = |\bar{A}|$ と外力に対する位相の遅れ $\phi$ が
 
 $$
 \begin{aligned}
@@ -118,6 +118,8 @@ A(\omega) &= \frac{f_0}{\sqrt{(\omega_0^2 - \omega^2)^2 + (2\gamma_0\omega)^2}} 
 \tan\phi &= \frac{2\gamma_0\omega}{\omega_0^2 - \omega^2}
 \end{aligned}
 $$
+
+と整理されます。
 
 外力の角振動数 $\omega$ を変えると，振幅だけでなく位相の遅れ $\phi$ も大きく変化します。
 

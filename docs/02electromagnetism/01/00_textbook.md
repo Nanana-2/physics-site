@@ -61,13 +61,13 @@ $$
 
 クーロンの法則の積分はどんな電荷分布に対しても成り立ちますが，実際に手計算で解ける系はごく限られます。試験や問題で現実的に電場を求めることができるのは，ほとんどの場合，**ガウスの法則**が使える対称性の高い系です。
 
-閉曲面 $S$ を貫く電束と，内部に含まれる全電荷 $Q_{\mathrm{in}}$ の間には次の関係が成り立ちます。
+閉曲面 $S$ を貫く電束と，内部に含まれる全電荷 $Q_{\mathrm{in}}$ の間には
 
 $$
 \int_S \boldsymbol{E}\cdot d\boldsymbol{S} = \frac{Q_{\mathrm{in}}}{\varepsilon_0}
 $$
 
-この式自体はどんな分布でも正しい式ですが，未知の電場 $\boldsymbol{E}$ を積分の外へ出すには工夫が要ります。**$\boldsymbol{E}$ の大きさが面上で一定で面と垂直になる**か，**$\boldsymbol{E}$ と面が平行で内積が $0$ になる**ように閉曲面 $S$ を選べたときだけ，面積分が単純な掛け算に変わります。
+の関係が成り立ちます。この式自体はどんな分布でも正しい式ですが，未知の電場 $\boldsymbol{E}$ を積分の外へ出すには工夫が要ります。**$\boldsymbol{E}$ の大きさが面上で一定で面と垂直になる**か，**$\boldsymbol{E}$ と面が平行で内積が $0$ になる**ように閉曲面 $S$ を選べたときだけ，面積分が単純な掛け算に変わります。
 
 <figure class="problem-figure" markdown>
 ![点電荷を囲む球面のガウス面](../../assets/figures/electromagnetism/01_000-t1-light.svg#only-light)
@@ -126,7 +126,7 @@ $$
 <aside class="rigor-note" data-summary="面電荷をまたぐときの電場の境界条件を確認する" markdown>
 面電荷 $\sigma$ がのった面の法線ベクトルを $\boldsymbol{n}$ とし，面の両側の電場を $\boldsymbol{E}_1$，$\boldsymbol{E}_2$ とします。
 
-面積 $\Delta S$ で高さがごく薄い円柱のガウス面を考えると，側面の寄与は高さを $0$ に近づけると消えます。上面と下面だけが残るため，次の関係が得られます。
+面積 $\Delta S$ で高さがごく薄い円柱のガウス面を考えると，側面の寄与は高さを $0$ に近づけると消えます。上面と下面だけが残るため，
 
 $$
 \begin{aligned}
@@ -135,7 +135,7 @@ E_{2n} - E_{1n} &= \frac{\sigma}{\varepsilon_0}
 \end{aligned}
 $$
 
-同じように面をまたぐ薄い長方形の閉路で $\displaystyle\oint \boldsymbol{E}\cdot d\boldsymbol{r} = 0$ を計算すると，接線成分の連続性 $E_{2t} = E_{1t}$ が得られます。
+が得られます。同じように面をまたぐ薄い長方形の閉路で $\displaystyle\oint \boldsymbol{E}\cdot d\boldsymbol{r} = 0$ を計算すると，接線成分の連続性 $E_{2t} = E_{1t}$ が導かれます。
 </aside>
 
 <div class="tb-box" data-title="ポアソン方程式と境界条件" markdown>

@@ -73,7 +73,7 @@ $$
 
 運動エネルギーが保存する衝突を**弾性衝突**，音や熱などで運動エネルギーが減る衝突を**非弾性衝突**といいます。質量 $m_1, m_2$ の2質点が1次元で正面衝突し，速度が $v_1, v_2$ から $v'_1, v'_2$ へ変わったとします。
 
-弾性衝突では，運動量保存則と運動エネルギー保存則をそれぞれ移項すると，次の2式が得られます。
+弾性衝突では，運動量保存則と運動エネルギー保存則をそれぞれ移項すると
 
 $$
 \begin{aligned}
@@ -82,7 +82,7 @@ m_1(v_1^2 - {v'_1}^2) &= m_2({v'_2}^2 - v_2^2)
 \end{aligned}
 $$
 
-下の式の両辺を因数分解し，$v_1 \neq v'_1$ のもとで上の式で割ると，$v_1 + v'_1 = v'_2 + v_2$ となります。これを整理すると，衝突の前後で相対速度の大きさが変わらず向きだけが逆になる関係が現れます。
+が得られます。下の式の両辺を因数分解し，$v_1 \neq v'_1$ のもとで上の式で割ると，$v_1 + v'_1 = v'_2 + v_2$ となります。これを整理すると，衝突の前後で相対速度の大きさが変わらず向きだけが逆になる関係が現れます。
 
 $$
 v'_2 - v'_1 = -(v_2 - v_1)
@@ -122,11 +122,13 @@ $$
 
 ここで $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ を**換算質量**といいます。孤立した2体問題は，重心全体の等速直線運動と，質量 $\mu$ の1つの質点が内力 $\boldsymbol{F}_{12}$ を受ける運動の2つに完全に分かれます。
 
-$\boldsymbol{v}_1 = \boldsymbol{v}_{\mathrm{G}} + \dfrac{m_2}{M}\dot{\boldsymbol{r}}$，$\boldsymbol{v}_2 = \boldsymbol{v}_{\mathrm{G}} - \dfrac{m_1}{M}\dot{\boldsymbol{r}}$ を $\dfrac{1}{2}m_1|\boldsymbol{v}_1|^2 + \dfrac{1}{2}m_2|\boldsymbol{v}_2|^2$ へ代入すると，$\boldsymbol{v}_{\mathrm{G}}\cdot\dot{\boldsymbol{r}}$ の項が打ち消し合って次の和に分解されます。
+$\boldsymbol{v}_1 = \boldsymbol{v}_{\mathrm{G}} + \dfrac{m_2}{M}\dot{\boldsymbol{r}}$，$\boldsymbol{v}_2 = \boldsymbol{v}_{\mathrm{G}} - \dfrac{m_1}{M}\dot{\boldsymbol{r}}$ を $\dfrac{1}{2}m_1|\boldsymbol{v}_1|^2 + \dfrac{1}{2}m_2|\boldsymbol{v}_2|^2$ へ代入すると，$\boldsymbol{v}_{\mathrm{G}}\cdot\dot{\boldsymbol{r}}$ の項が打ち消し合って
 
 $$
 K = \frac{1}{2}M|\boldsymbol{v}_{\mathrm{G}}|^2 + \frac{1}{2}\mu|\dot{\boldsymbol{r}}|^2
 $$
+
+と分解されます。
 
 衝突の前後で $\boldsymbol{v}_{\mathrm{G}}$ は変わらないため，重心の運動エネルギー $\dfrac{1}{2}M|\boldsymbol{v}_{\mathrm{G}}|^2$ は決して失われません。衝突で熱や音に変わることができるのは相対運動のエネルギー $\dfrac{1}{2}\mu|\dot{\boldsymbol{r}}|^2$ だけであり，完全非弾性衝突ではその全部が失われます。
 

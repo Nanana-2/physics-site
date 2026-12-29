@@ -84,11 +84,13 @@ $$
 
 鉄心などで磁束を共有させた変圧器では，巻数比 $\dfrac{N_2}{N_1}$ に応じて交流電圧や電流の大きさを変えることができます。
 
-角振動数 $\omega$ の交流電源につないだRLC直列回路では，電圧や電流を複素数 $\tilde{V}e^{i\omega t}$，$\tilde{I}e^{i\omega t}$ の実部で表します。微分が $i\omega$ の掛け算，積分が $\dfrac{1}{i\omega}$ の掛け算に変わるため，回路方程式は次の形になります。
+角振動数 $\omega$ の交流電源につないだRLC直列回路では，電圧や電流を複素数 $\tilde{V}e^{i\omega t}$，$\tilde{I}e^{i\omega t}$ の実部で表します。微分が $i\omega$ の掛け算，積分が $\dfrac{1}{i\omega}$ の掛け算に変わるため，回路方程式は
 
 $$
 \left(R + i\omega L + \frac{1}{i\omega C}\right)\tilde{I} = \tilde{V}
 $$
+
+となります。
 
 ここで $\dfrac{1}{i\omega C} = -\dfrac{i}{\omega C}$ と整理した係数 $Z(\omega) = R + i\left(\omega L - \dfrac{1}{\omega C}\right)$ を**複素インピーダンス**といいます。直流回路のオームの法則と同じように $\tilde{I} = \dfrac{\tilde{V}}{Z(\omega)}$ で扱うことができます。
 

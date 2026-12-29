@@ -103,11 +103,13 @@ $H_{1t} = H_{2t}$ は境界面に自由面電流 $\boldsymbol{K}_f = \boldsymbol
 
 ## 磁気エネルギーとインダクタンス
 
-コイルに流す電流を増やすと，誘導起電力 $\mathcal{E} = -L\dfrac{dI}{dt}$ に逆らって電源が仕事 $dW = I L\,dI$ をします。電流を $0$ から $I$ まで立ち上げたときに蓄えられる**磁気エネルギー**は次のように求まります。
+コイルに流す電流を増やすと，誘導起電力 $\mathcal{E} = -L\dfrac{dI}{dt}$ に逆らって電源が仕事 $dW = I L\,dI$ をします。電流を $0$ から $I$ まで立ち上げたときに蓄えられる**磁気エネルギー**は
 
 $$
 U = \int_0^I LI'\,dI' = \frac{1}{2}LI^2
 $$
+
+と求まります。
 
 これを磁束密度 $\boldsymbol{B}$ と磁場 $\boldsymbol{H}$ の空間積分で書き直すと，単位体積あたりの磁気エネルギー密度が $u_m = \dfrac{1}{2}\boldsymbol{B}\cdot\boldsymbol{H}$ になります。線形磁性体では $\boldsymbol{B} = \mu\boldsymbol{H}$ なので $u_m = \dfrac{B^2}{2\mu}$ です。
 

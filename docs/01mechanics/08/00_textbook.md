@@ -56,11 +56,13 @@ $$
 ![回転座標系の基底ベクトルの時間変化](../../assets/figures/mechanics/08_000-t1-dark.svg#only-dark)
 </figure>
 
-任意のベクトル $\boldsymbol{A} = \displaystyle\sum_{i=1}^3 A'_i \boldsymbol{e}'_i$ を慣性系で時間微分すると，成分の微分に基底の変化分が加わります。回転系で基底を固定した時間微分を $\dfrac{d'\boldsymbol{A}}{dt}$ と書くと，次の変換公式が得られます。
+任意のベクトル $\boldsymbol{A} = \displaystyle\sum_{i=1}^3 A'_i \boldsymbol{e}'_i$ を慣性系で時間微分すると，成分の微分に基底の変化分が加わります。回転系で基底を固定した時間微分を $\dfrac{d'\boldsymbol{A}}{dt}$ と書くと
 
 $$
 \frac{d\boldsymbol{A}}{dt} = \frac{d'\boldsymbol{A}}{dt} + \boldsymbol{\omega} \times \boldsymbol{A}
 $$
+
+という変換公式が得られます。
 
 この変換を位置ベクトル $\boldsymbol{r}$ に使うと，回転系から見た速度 $\boldsymbol{v}' = \dfrac{d'\boldsymbol{r}}{dt}$ によって慣性系の速度は $\boldsymbol{v} = \boldsymbol{v}' + \boldsymbol{\omega} \times \boldsymbol{r}$ になります。同じ変換をもう一度 $\boldsymbol{v}$ に使うと，回転系の加速度 $\boldsymbol{a}' = \dfrac{d'\boldsymbol{v}'}{dt}$ との結びつきが求まります。
 
@@ -108,11 +110,13 @@ $$
 <aside class="rigor-note" data-summary="回転座標系でエネルギーに代わる保存量ヤコビ積分を見る" markdown>
 回転座標系の運動方程式の両辺に回転系での速度 $\boldsymbol{v}'$ との内積をとります。コリオリ力 $-2m(\boldsymbol{\omega}\times\boldsymbol{v}')$ はつねに $\boldsymbol{v}'$ に垂直なので，$\boldsymbol{v}'\cdot(\boldsymbol{\omega}\times\boldsymbol{v}') = 0$ となり仕事をしません。
 
-実在の力 $\boldsymbol{F}$ が時間によらないポテンシャル $U(\boldsymbol{r})$ から導かれ，角速度 $\boldsymbol{\omega}$ が一定であれば，遠心力も遠心力ポテンシャル $-\dfrac{1}{2}m|\boldsymbol{\omega}\times\boldsymbol{r}|^2$ で表すことができます。その結果，回転座標系では**ヤコビ積分**とよばれる次の量が保存します。
+実在の力 $\boldsymbol{F}$ が時間によらないポテンシャル $U(\boldsymbol{r})$ から導かれ，角速度 $\boldsymbol{\omega}$ が一定であれば，遠心力も遠心力ポテンシャル $-\dfrac{1}{2}m|\boldsymbol{\omega}\times\boldsymbol{r}|^2$ で表すことができます。その結果，回転座標系では**ヤコビ積分**とよばれる量
 
 $$
 J = \frac{1}{2}m|\boldsymbol{v}'|^2 + U(\boldsymbol{r}) - \frac{1}{2}m|\boldsymbol{\omega}\times\boldsymbol{r}|^2
 $$
+
+が保存します。
 </aside>
 
 <div class="textbook-problems" markdown>

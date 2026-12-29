@@ -48,11 +48,13 @@ $$
 
 ## ビオ・サバールの法則とアンペールの法則
 
-位置 $\boldsymbol{r}'$ を流れる定常電流の微小部分 $I\,d\boldsymbol{r}'$ は，位置 $\boldsymbol{r}$ に次の微小磁場 $d\boldsymbol{B}$ をつくります。これが**ビオ・サバールの法則**です。
+位置 $\boldsymbol{r}'$ を流れる定常電流の微小部分 $I\,d\boldsymbol{r}'$ が位置 $\boldsymbol{r}$ につくる微小磁場 $d\boldsymbol{B}$ は
 
 $$
 d\boldsymbol{B}(\boldsymbol{r}) = \frac{\mu_0 I}{4\pi}\frac{d\boldsymbol{r}' \times (\boldsymbol{r} - \boldsymbol{r}')}{|\boldsymbol{r} - \boldsymbol{r}'|^3}
 $$
+
+で与えられます。これを**ビオ・サバールの法則**といいます。
 
 <figure class="problem-figure" markdown>
 ![電流素片がつくる微小磁場とビオ・サバールの法則](../../assets/figures/electromagnetism/04_000-t1-light.svg#only-light)
@@ -99,11 +101,13 @@ $$
 
 一方，静磁場では $\nabla\cdot\boldsymbol{B} = 0$ が成り立つため，**ベクトルポテンシャル** $\boldsymbol{A}$ を用いて $\boldsymbol{B} = \nabla \times \boldsymbol{A}$ と書くことができます。
 
-ここで注意したいのは，磁場 $\boldsymbol{B}$ が同じでも $\boldsymbol{A}$ は1通りには決まらない点です。電位 $\phi$ に定数を足しても電場 $\boldsymbol{E} = -\nabla\phi$ が変わらないのと同じように，任意のスカラー関数 $\chi$ を使って次のように書き換えても，$\nabla \times (\nabla\chi) = \boldsymbol{0}$ のため磁場 $\boldsymbol{B}$ は変わりません。
+ここで注意したいのは，磁場 $\boldsymbol{B}$ が同じでも $\boldsymbol{A}$ は1通りには決まらない点です。電位 $\phi$ に定数を足しても電場 $\boldsymbol{E} = -\nabla\phi$ が変わらないのと同じように，任意のスカラー関数 $\chi$ を使って
 
 $$
 \boldsymbol{A}' = \boldsymbol{A} + \nabla\chi
 $$
+
+と書き換えても，$\nabla \times (\nabla\chi) = \boldsymbol{0}$ のため磁場 $\boldsymbol{B}$ は変わりません。
 
 物理的な場を変えずにポテンシャルだけを選び直すこの操作を**ゲージ変換**といいます。わざわざこの自由度を考える理由は，計算しやすい条件を $\boldsymbol{A}$ に課して方程式を簡単にできるからです。
 

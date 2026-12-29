@@ -77,7 +77,7 @@ $$
 時間を含まない公式 $v^2 - v_0^2 = 2a_0\Delta x$ も，合成関数の微分で変数 $t$ を消すだけで得られます。
 
 <aside class="rigor-note" data-summary="高校の公式 v² - v₀² = 2a₀Δx の導出を見る" markdown>
-速度を位置 $x$ の関数とみなすと，加速度 $a = \dfrac{dv}{dt}$ は合成関数の微分を使って次のように書き換えることができます。
+速度を位置 $x$ の関数とみなすと，加速度 $a = \dfrac{dv}{dt}$ は合成関数の微分を使って
 
 $$
 \begin{aligned}
@@ -87,6 +87,8 @@ a &= \frac{dv}{dt} \\
 &= \frac{d}{dx}\left(\frac{1}{2}v^2\right)
 \end{aligned}
 $$
+
+と書き換えることができます。
 
 両辺を $x_0$ から $x$ まで積分します。
 
@@ -219,7 +221,7 @@ $$
 </figure>
 
 <div class="tb-box" data-title="円筒座標・球座標と直交座標の関係" markdown>
-円筒座標 $(\rho, \varphi, z)$ は次の式で直交座標と結びつきます。
+円筒座標 $(\rho, \varphi, z)$ は
 
 $$
 \begin{aligned}
@@ -229,7 +231,9 @@ z &= z
 \end{aligned}
 $$
 
-球座標 $(r, \theta, \varphi)$ は次の式で直交座標と結びつきます。
+で直交座標と結びつきます。
+
+球座標 $(r, \theta, \varphi)$ は
 
 $$
 \begin{aligned}
@@ -238,6 +242,8 @@ y &= r\sin\theta\sin\varphi \\
 z &= r\cos\theta
 \end{aligned}
 $$
+
+で直交座標と結びつきます。
 </div>
 
 <section class="related" aria-label="発展・関連" markdown>
