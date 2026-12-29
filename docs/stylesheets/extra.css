@@ -2944,3 +2944,10 @@ body:has(.exam-builder__dock) .md-top { display: none !important; }
 @media screen and (max-width: 44.9375em) {
   :root .md-typeset .finder--pick .finder__subjects { justify-content: space-evenly; }
 }
+/* 問題を探す（PC）：検索窓も右の列（本文の列）に戻し，検索窓・絞り込み・結果を1列に積む。
+   共有・運営者情報もプリントを作るページと同じく右の列にそろえる */
+@media (min-width: 1100px) {
+  .md-content__inner:has(.finder--pick) > :not(h1, .md-path) { margin-left: 17rem; }
+  :root .md-typeset .finder.finder--pick { display: block; }
+  :root .md-typeset .finder.finder--pick > .finder__pick { margin-top: 1rem; }
+}
