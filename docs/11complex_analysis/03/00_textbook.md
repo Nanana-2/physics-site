@@ -36,11 +36,13 @@ $$
 \frac{1}{R} = \limsup_{n \to \infty} |a_n|^{1/n}
 $$
 
-係数の比の極限があるときは，次の式も使うことができます。
+係数の比の極限があるときは
 
 $$
 \frac{1}{R} = \lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|
 $$
+
+も使うことができます。
 
 <div class="textbook-problems" markdown>
 - [テイラー展開と収束半径](03_010.md)
@@ -56,11 +58,13 @@ $$
 </figure>
 
 <div class="tb-box" data-title="ローラン展開と展開係数" markdown>
-円環領域 $r_1 < |z - z_0| < r_2$ で正則な関数 $f(z)$ は，次のように展開されます。
+円環領域 $r_1 < |z - z_0| < r_2$ で正則な関数 $f(z)$ は
 
 $$
 f(z) = \sum_{n=-\infty}^{\infty} c_n (z - z_0)^n
 $$
+
+と展開されます。
 
 展開係数 $c_n$ は円環内の閉曲線 $C$ に沿う積分で与えられます。
 

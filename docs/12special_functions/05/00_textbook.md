@@ -19,11 +19,13 @@ type: textbook
 
 ## 誤差関数・母関数と球面調和関数の直交性
 
-熱拡散や正規分布の確率積分に現れる**誤差関数** $\operatorname{erf}(x)$ と**相補誤差関数** $\operatorname{erfc}(x)$ は次のように定義されます。
+熱拡散や正規分布の確率積分に現れる**誤差関数** $\operatorname{erf}(x)$ と**相補誤差関数** $\operatorname{erfc}(x)$ は
 
 $$
 \operatorname{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}\,dt,\qquad \operatorname{erfc}(x) = \frac{2}{\sqrt{\pi}}\int_x^\infty e^{-t^2}\,dt
 $$
+
+と定義されます。
 
 $x \gg 1$ での漸近展開は，被積分関数を $-(2t)^{-1}(e^{-t^2})'$ と書き換えて部分積分を繰り返すだけで系統的に求められます。
 
@@ -71,17 +73,22 @@ $$
 上の図のように右端 $x_2$ で $\eta(x_2) \neq 0$ を許すと，部分積分から残る境界項が $0$ でなければならないため，端点での偏微分が $0$ になるという**自然境界条件**が自動的に課されます。また $f(x, y, y', y'')$ のように 2 階導関数まで含むときは部分積分を 2 回繰り返すことで 4 階のオイラー・ポアソン方程式が現れ，固有値問題ではレイリー商 $R[y]$ を最小にする関数が最小固有値と固有関数を与えることが示されます。
 
 <div class="tb-box" data-title="自然境界条件と2階導関数を含む汎関数" markdown>
-右端 $x = x_2$ が自由な場合は，オイラー・ラグランジュ方程式に加えて次の自然境界条件が課されます。
+右端 $x = x_2$ が自由な場合は，オイラー・ラグランジュ方程式に加えて
 
 $$
 \left.\frac{\partial f}{\partial y'}\right|_{x=x_2} = 0
 $$
 
-被積分関数が $y''$ まで含む汎関数 $\int_{x_1}^{x_2} f(x, y, y', y'')\,dx$ では次の方程式が成り立ちます。
+という自然境界条件が課されます。
+
+被積分関数が $y''$ まで含む汎関数 $\int_{x_1}^{x_2} f(x, y, y', y'')\,dx$ では
 
 $$
 \frac{\partial f}{\partial y} - \frac{d}{dx}\left(\frac{\partial f}{\partial y'}\right) + \frac{d^2}{dx^2}\left(\frac{\partial f}{\partial y''}\right) = 0
 $$
+
+が成り立ちます。
+
 </div>
 
 <div class="textbook-problems" markdown>

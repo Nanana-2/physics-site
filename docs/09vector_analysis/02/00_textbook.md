@@ -18,11 +18,13 @@ type: textbook
 
 ## 勾配と方向微分
 
-空間内の点 $\boldsymbol{r} = (x, y, z)$ で微分可能なスカラー場 $f(\boldsymbol{r})$ が与えられたとき，微小変位 $d\boldsymbol{r} = (dx, dy, dz)$ に伴う値の全変化 $df$ は偏微分を用いて次のように表せます。
+空間内の点 $\boldsymbol{r} = (x, y, z)$ で微分可能なスカラー場 $f(\boldsymbol{r})$ が与えられたとき，微小変位 $d\boldsymbol{r} = (dx, dy, dz)$ に伴う値の全変化 $df$ は偏微分を用いて
 
 $$
 df = \frac{\partial f}{\partial x}dx + \frac{\partial f}{\partial y}dy + \frac{\partial f}{\partial z}dz
 $$
+
+と表されます。
 
 右辺は2つのベクトルの内積の形をしており，微分演算子ベクトル $\nabla$ を導入すると $df = \nabla f \cdot d\boldsymbol{r}$ と表せます。このベクトル場 $\nabla f$ を $f$ の**勾配**といいます。
 
@@ -87,7 +89,7 @@ $$
 
 ## ナブラを含む恒等式と添字記法
 
-積の微分と2階微分を組み合わせると，ナブラを含む多くの公式が現れます。すべてを暗記するよりも，微分演算子が後ろにあるどの関数に作用しているかを積の微分法で追いかけられるようにしておくことが重要です。特に2階微分に関しては，偏微分の順序交換により次の2つが常に成り立ちます。
+積の微分と2階微分を組み合わせると，ナブラを含む多くの公式が現れます。すべてを暗記するよりも，微分演算子が後ろにあるどの関数に作用しているかを積の微分法で追いかけられるようにしておくことが重要です。特に2階微分に関しては，偏微分の順序交換により
 
 $$
 \begin{aligned}
@@ -96,10 +98,12 @@ $$
 \end{aligned}
 $$
 
+の2つが常に成り立ちます。
+
 また，勾配の発散は**ラプラシアン** $\nabla^2 = \nabla\cdot\nabla$ であり，回転を2回とる操作にはベクトル三重積に似た展開公式が成り立ちます。
 
 <div class="tb-box" data-title="代表的な2階微分恒等式" markdown>
-2回連続微分可能な場 $f, \boldsymbol{A}$ に対し，次が成り立ちます。
+2回連続微分可能な場 $f, \boldsymbol{A}$ に対し
 
 $$
 \begin{aligned}
@@ -107,9 +111,12 @@ $$
 \nabla \times (\nabla \times \boldsymbol{A}) &= \nabla(\nabla \cdot \boldsymbol{A}) - \nabla^2 \boldsymbol{A}
 \end{aligned}
 $$
+
+が成り立ちます。
+
 </div>
 
-こうした成分の多い恒等式を迷わず証明する強力な道具が，アインシュタインの縮約規約と**クロネッカーのデルタ** $\delta_{ij}$，**レヴィ・チビタ記号** $\varepsilon_{ijk}$ です。同じ添字が1つの項に2回現れたときは $1$ から $3$ までの和をとると約束し，$\partial_i = \partial/\partial x_i$ とおくと，内積・外積・回転は次のように短く表せます。
+こうした成分の多い恒等式を迷わず証明する強力な道具が，アインシュタインの縮約規約と**クロネッカーのデルタ** $\delta_{ij}$，**レヴィ・チビタ記号** $\varepsilon_{ijk}$ です。同じ添字が1つの項に2回現れたときは $1$ から $3$ までの和をとると約束し，$\partial_i = \partial/\partial x_i$ とおくと，内積・外積・回転は
 
 $$
 \begin{aligned}
@@ -118,6 +125,8 @@ $$
 (\nabla \times \boldsymbol{A})_i &= \varepsilon_{ijk}\partial_j A_k
 \end{aligned}
 $$
+
+と短く表されます。
 
 <aside class="rigor-note" data-summary="レヴィ・チビタ記号の縮約公式の役割" markdown>
 完全反対称記号 $\varepsilon_{ijk}$ は $(1,2,3)$ の偶置換で $+1$，奇置換で $-1$，添字が重複すると $0$ をとります。共通の添字 $i$ について和をとる次の縮約公式を使えば，2重の外積や $\nabla\times(\nabla\times\boldsymbol{A})$ の計算を単なる添字の代入へと機械的に還元できます。

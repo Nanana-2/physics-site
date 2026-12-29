@@ -24,11 +24,13 @@ $$
 d\boldsymbol{r} = \frac{\partial \boldsymbol{r}}{\partial u_1}du_1 + \frac{\partial \boldsymbol{r}}{\partial u_2}du_2 + \frac{\partial \boldsymbol{r}}{\partial u_3}du_3
 $$
 
-座標軸どうしが至るところで直交するとき，各座標の増加方向を向く単位ベクトル $\boldsymbol{e}_i$ と，正の比例係数である**スケール因子** $h_i$ を用いて次のように表せます。
+座標軸どうしが至るところで直交するとき，各座標の増加方向を向く単位ベクトル $\boldsymbol{e}_i$ と，正の比例係数である**スケール因子** $h_i$ を用いて
 
 $$
 h_i = \left|\frac{\partial \boldsymbol{r}}{\partial u_i}\right|
 $$
+
+と表されます。
 
 $$
 d\boldsymbol{r} = h_1 du_1\,\boldsymbol{e}_1 + h_2 du_2\,\boldsymbol{e}_2 + h_3 du_3\,\boldsymbol{e}_3
@@ -44,7 +46,7 @@ $$
 上の図に示した微小な直方体の各辺の長さが $h_1 du_1$，$h_2 du_2$，$h_3 du_3$ となるため，体積要素 $dV$ と $u_3 = \text{const.}$ 面上の面積要素 $dS_3$ などは即座に読み取れます。
 
 <div class="tb-box" data-title="直交曲線座標の線要素と体積要素" markdown>
-スケール因子 $h_1, h_2, h_3$ を用いると，線素の2乗と体積要素は次の形になります。
+スケール因子 $h_1, h_2, h_3$ を用いると，線素の2乗と体積要素は
 
 $$
 \begin{aligned}
@@ -52,6 +54,9 @@ ds^2 &= |d\boldsymbol{r}|^2 = h_1^2 du_1^2 + h_2^2 du_2^2 + h_3^2 du_3^2 \\
 dV &= h_1 h_2 h_3\,du_1 du_2 du_3
 \end{aligned}
 $$
+
+の形になります。
+
 </div>
 
 直交座標からの変数変換で現れるヤコビアン $\partial(x,y,z)/\partial(u_1,u_2,u_3)$ の絶対値は，この $h_1 h_2 h_3$ にほかなりません。また曲面の面積要素は，曲面を張る2つの接ベクトルの外積の大きさからも求められます。
@@ -73,11 +78,13 @@ $$
 発散や回転は，各座標面に垂直な基底ベクトルが勾配を使って表せることとナブラの恒等式を組み合わせる方法，あるいは後で学ぶ発散定理・ストークスの定理を微小領域にあてはめる方法によって一般的な形で導けます。
 
 <div class="tb-box" data-title="一般の直交曲線座標における発散・回転・ラプラシアン" markdown>
-$\boldsymbol{A} = A_1\boldsymbol{e}_1 + A_2\boldsymbol{e}_2 + A_3\boldsymbol{e}_3$ に対して，次が成り立ちます。
+$\boldsymbol{A} = A_1\boldsymbol{e}_1 + A_2\boldsymbol{e}_2 + A_3\boldsymbol{e}_3$ に対して
 
 $$
 \nabla \cdot \boldsymbol{A} = \frac{1}{h_1 h_2 h_3}\left[\frac{\partial}{\partial u_1}(h_2 h_3 A_1) + \frac{\partial}{\partial u_2}(h_3 h_1 A_2) + \frac{\partial}{\partial u_3}(h_1 h_2 A_3)\right]
 $$
+
+が成り立ちます。
 
 $$
 \begin{aligned}
@@ -103,7 +110,7 @@ $$
 x = \rho\cos\varphi,\quad y = \rho\sin\varphi,\quad z = z
 $$
 
-このときスケール因子は $(h_\rho, h_\varphi, h_z) = (1, \rho, 1)$ であり，体積要素は $dV = \rho\,d\rho d\varphi dz$ です。勾配と発散は次の形をとります。
+このときスケール因子は $(h_\rho, h_\varphi, h_z) = (1, \rho, 1)$ であり，体積要素は $dV = \rho\,d\rho d\varphi dz$ です。勾配と発散は
 
 $$
 \begin{aligned}
@@ -111,6 +118,8 @@ $$
 \nabla \cdot \boldsymbol{A} &= \frac{1}{\rho}\frac{\partial}{\partial \rho}(\rho A_\rho) + \frac{1}{\rho}\frac{\partial A_\varphi}{\partial \varphi} + \frac{\partial A_z}{\partial z}
 \end{aligned}
 $$
+
+の形をとります。
 
 一方，球座標では原点からの距離 $r \ge 0$，$z$ 軸正方向からの天頂角 $0 \le \theta \le \pi$，$xy$ 平面内の方位角 $0 \le \varphi < 2\pi$ を用います。
 
@@ -123,11 +132,13 @@ $$
 x = r\sin\theta\cos\varphi,\quad y = r\sin\theta\sin\varphi,\quad z = r\cos\theta
 $$
 
-図の幾何関係から円弧の微小長さを読むと，スケール因子は $(h_r, h_\theta, h_\varphi) = (1, r, r\sin\theta)$ となり，体積要素は $dV = r^2 \sin\theta\,dr d\theta d\varphi$ が得られます。一般公式から球座標のラプラシアンを書き下すと次の通りです。
+図の幾何関係から円弧の微小長さを読むと，スケール因子は $(h_r, h_\theta, h_\varphi) = (1, r, r\sin\theta)$ となり，体積要素は $dV = r^2 \sin\theta\,dr d\theta d\varphi$ が得られます。一般公式から球座標のラプラシアンを書き下すと
 
 $$
 \nabla^2 f = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial f}{\partial r}\right) + \frac{1}{r^2\sin\theta}\frac{\partial}{\partial \theta}\left(\sin\theta\frac{\partial f}{\partial \theta}\right) + \frac{1}{r^2\sin^2\theta}\frac{\partial^2 f}{\partial \varphi^2}
 $$
+
+となります。
 
 特に $r$ だけに依存する球対称な関数 $f(r)$ に対しては，角度微分の項がすべて落ちて常微分方程式へまとまり，クーロンポテンシャルなどの解を容易に見つけられます。
 

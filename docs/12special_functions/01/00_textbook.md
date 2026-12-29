@@ -18,16 +18,18 @@ type: textbook
 
 ## ガンマ関数の定義と基本性質
 
-正の実数部 $\operatorname{Re} z > 0$ をもつ複素数または正の実数 $x > 0$ に対し，**ガンマ関数** $\Gamma(z)$ を次の広義積分で定義します。
+正の実数部 $\operatorname{Re} z > 0$ をもつ複素数または正の実数 $x > 0$ に対し，**ガンマ関数** $\Gamma(z)$ を
 
 $$
 \Gamma(z) = \int_0^\infty t^{z-1} e^{-t}\,dt
 $$
 
+の広義積分で定義します。
+
 $z + 1$ に対して部分積分を1回行うと，境界項 $\bigl[-t^z e^{-t}\bigr]_0^\infty = 0$ より基本漸化式が導かれます。とくに正の整数 $n$ に対して $\Gamma(1) = 1$ から順次たどると，階乗を1つずらした $\Gamma(n + 1) = n!$ に一致します。
 
 <div class="tb-box" data-title="ガンマ関数の基本関係と半整数の値" markdown>
-$\operatorname{Re} z > 0$ に対して次が成り立ちます。
+$\operatorname{Re} z > 0$ に対して
 
 $$
 \begin{aligned}
@@ -36,11 +38,16 @@ $$
 \end{aligned}
 $$
 
-また $z = 1/2$ の値は変数変換 $t = u^2$ によってガウス積分に帰し，次の値をとります。
+が成り立ちます。
+
+また $z = 1/2$ の値は変数変換 $t = u^2$ によってガウス積分に帰し
 
 $$
 \Gamma\!\left(\frac{1}{2}\right) = \int_0^\infty t^{-1/2}e^{-t}\,dt = 2\int_0^\infty e^{-u^2}\,du = \sqrt{\pi}
 $$
+
+の値をとります。
+
 </div>
 
 <figure class="problem-figure" markdown>

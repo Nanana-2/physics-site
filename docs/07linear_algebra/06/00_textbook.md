@@ -18,11 +18,13 @@ type: textbook
 
 ## 基準モード・主軸・二準位系
 
-ばねでつながれた複数の質点の運動方程式は，行列を使って次のように連立の形に書くことができます。
+ばねでつながれた複数の質点の運動方程式は，行列を使って
 
 $$
 M\frac{d^2\boldsymbol{x}}{dt^2} = -K\boldsymbol{x}
 $$
+
+のように連立の形に書くことができます。
 
 各質点の変位が互いに影響し合うためそのままでは解きにくいですが，固有値問題を解いて直交基底を取り直すと，すべての自由度が独立した単振動の組に分かれます。この独立な振動パターンを**基準モード**といいます。
 
@@ -48,11 +50,13 @@ $$
 行列のサイズが大きくなったり，微分演算子の固有値問題を扱ったりすると，固有方程式を厳密に解くことが難しくなります。そのときに基底状態の固有値を見積もる強力な手段が**レイリー商**です。
 
 <div class="tb-box" data-title="レイリー商と変分原理" markdown>
-実対称行列 $A$ の最小固有値を $\lambda_1$，最大固有値を $\lambda_n$ とするとき，任意の $\boldsymbol{x} \neq \boldsymbol{0}$ に対して定義されるレイリー商 $R(\boldsymbol{x})$ は次の範囲に収まります。
+実対称行列 $A$ の最小固有値を $\lambda_1$，最大固有値を $\lambda_n$ とするとき，任意の $\boldsymbol{x} \neq \boldsymbol{0}$ に対して定義されるレイリー商 $R(\boldsymbol{x})$ は
 
 $$
 R(\boldsymbol{x}) = \frac{\boldsymbol{x}^{\mathsf{T}} A \boldsymbol{x}}{\boldsymbol{x}^{\mathsf{T}} \boldsymbol{x}}
 $$
+
+の範囲に収まります。
 
 $$
 \lambda_1 \le R(\boldsymbol{x}) \le \lambda_n

@@ -52,11 +52,14 @@ $$
 上の図のように，写像によって潰れてしまう方向の次元と，像として残る方向の次元を合わせると，もとの空間 $V$ の次元に一致します。これを**次元定理**といいます。
 
 <div class="tb-box" data-title="次元定理" markdown>
-有限次元ベクトル空間 $V$ 上の線形写像 $f: V \to W$ に対して，次が成り立ちます。
+有限次元ベクトル空間 $V$ 上の線形写像 $f: V \to W$ に対して
 
 $$
 \dim \operatorname{Ker} f + \dim \operatorname{Im} f = \dim V
 $$
+
+が成り立ちます。
+
 </div>
 
 <div class="textbook-problems" markdown>

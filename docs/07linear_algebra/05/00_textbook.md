@@ -37,11 +37,14 @@ $$
 さらに $A^\dagger A = A A^\dagger$ を満たす行列を**正規行列**といいます。エルミート行列もユニタリー行列も正規行列に含まれ，一般に正規行列はユニタリー対角化できます。正規行列 $A$ の正規直交固有ベクトル $\boldsymbol{u}_i$ を用いると，行列そのものを各固有空間への射影の和として表すことができます。これを**スペクトル分解**といいます。
 
 <div class="tb-box" data-title="ユニタリー対角化とスペクトル分解" markdown>
-正規行列 $A$ の固有値 $\lambda_i$ と正規直交固有ベクトル $\boldsymbol{u}_i$ を用いると，次のように分解できます。
+正規行列 $A$ の固有値 $\lambda_i$ と正規直交固有ベクトル $\boldsymbol{u}_i$ を用いると
 
 $$
 A = \sum_{i=1}^n \lambda_i \boldsymbol{u}_i \boldsymbol{u}_i^\dagger
 $$
+
+と分解できます。
+
 </div>
 
 <div class="textbook-problems" markdown>

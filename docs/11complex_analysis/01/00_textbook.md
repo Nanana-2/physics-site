@@ -52,18 +52,22 @@ $$
 f'(z) = \lim_{\Delta z \to 0} \frac{f(z + \Delta z) - f(z)}{\Delta z}
 $$
 
-が，$\Delta z \to 0$ の近づけ方に依らずただ1つの複素数に定まることをいいます。実数軸に沿う近づき方 $\Delta z = \Delta x$ と虚数軸に沿う近づき方 $\Delta z = i\,\Delta y$ を比べると，両者が一致する条件として次の連立偏微分方程式が導かれます。
+が，$\Delta z \to 0$ の近づけ方に依らずただ1つの複素数に定まることをいいます。実数軸に沿う近づき方 $\Delta z = \Delta x$ と虚数軸に沿う近づき方 $\Delta z = i\,\Delta y$ を比べると，両者が一致する条件として
 
 $$
 \frac{\partial u}{\partial x} + i\frac{\partial v}{\partial x} = \frac{1}{i}\left(\frac{\partial u}{\partial y} + i\frac{\partial v}{\partial y}\right) = \frac{\partial v}{\partial y} - i\frac{\partial u}{\partial y}
 $$
 
+が導かれます。
+
 <div class="tb-box" data-title="コーシー・リーマンの関係式" markdown>
-複素関数 $f(z) = u(x, y) + i v(x, y)$ が領域内で複素微分可能，すなわち**正則**であるとき，実部と虚部は次の関係式を満たします。
+複素関数 $f(z) = u(x, y) + i v(x, y)$ が領域内で複素微分可能，すなわち**正則**であるとき，実部と虚部は
 
 $$
 \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}
 $$
+
+を満たします。
 
 このとき導関数は $f'(z) = u_x + i v_x$ で与えられます。
 </div>

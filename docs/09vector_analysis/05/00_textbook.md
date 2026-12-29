@@ -28,11 +28,14 @@ type: textbook
 結局，最外周の表面 $S$ を通って外へ出ていく正味の流束だけが残り，それが各微小体積での湧き出し $\nabla\cdot\boldsymbol{A}$ の総和と一致します。これが**ガウスの発散定理**です。
 
 <div class="tb-box" data-title="ガウスの発散定理" markdown>
-閉曲面 $S$ が囲む体積領域 $V$ と外向き単位法線ベクトル $\boldsymbol{n}$ に対し，次が成り立ちます。
+閉曲面 $S$ が囲む体積領域 $V$ と外向き単位法線ベクトル $\boldsymbol{n}$ に対し
 
 $$
 \int_V \nabla \cdot \boldsymbol{A}\,dV = \int_S \boldsymbol{A} \cdot \boldsymbol{n}\,dS
 $$
+
+が成り立ちます。
+
 </div>
 
 発散定理を使うと，物理における保存則を大域的な形から局所的な微分方程式へ書き換えられます。体積密度 $\rho(\boldsymbol{r}, t)$ と流束密度 $\boldsymbol{j}(\boldsymbol{r}, t)$ をもつ保存量について，領域 $V$ 内の総量の減少率が境界 $S$ からの流出量に等しいという積分形の保存則に発散定理を当てはめ，領域 $V$ の任意性を用いると次の**連続の式**が得られます。
