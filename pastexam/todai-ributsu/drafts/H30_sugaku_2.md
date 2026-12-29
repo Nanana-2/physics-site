@@ -128,17 +128,21 @@ $$
 $$
 
 ### (2)
-(i) $u\dfrac{du}{dx} = \dfrac{d}{dx}\left(\dfrac{1}{2}u^2\right)$ に注意すると，式 (1) は次のように変形されます。
+(i) $u\dfrac{du}{dx} = \dfrac{d}{dx}\left(\dfrac{1}{2}u^2\right)$ に注意すると，式 (1) は
 
 $$
 \frac{d}{dx}\left(\frac{1}{2}u^2 - \frac{du}{dx}\right) = 0
 $$
 
-したがって，$F$ は定数倍および定数項の任意性を除いて次のように与えられます。
+と変形されます。
+
+したがって，$F$ は定数倍および定数項の任意性を除いて
 
 $$
 \finalanswer{F = \frac{1}{2}u^2 - \frac{du}{dx}}
 $$
+
+と与えられます。
 
 (ii) (i) の積分定数を $C$ とすると，$u'=u^2/2-C$ です。$u$ が境界値 $\pm W$ に近づくと，右辺は $W^2/2-C$ に近づきます。この値が0でなければ $u$ は有限値に収束できないので，$C=W^2/2$ です。
 
@@ -215,11 +219,13 @@ $$
 \left[D S''(\phi) + \frac{1}{2}\bigl(S'(\phi)\bigr)^2\right]\left(\frac{\partial\phi}{\partial x}\right)^2 = 0
 $$
 
-任意の解 $\phi(t, x)$ に対して成り立つためには，$S(\phi)$ が次の常微分方程式を満たす必要があります。
+任意の解 $\phi(t, x)$ に対して成り立つためには，$S(\phi)$ が
 
 $$
 D S''(\phi) + \frac{1}{2}\bigl(S'(\phi)\bigr)^2 = 0
 $$
+
+を満たす必要があります。
 
 $S'(\phi) \neq 0$ として $p(\phi) = S'(\phi)$ とおくと，$\dfrac{p'}{p^2} = -\dfrac{1}{2D}$ となります。両辺を $\phi$ で積分します。
 
@@ -256,11 +262,13 @@ $$
 \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\left(\frac{\partial\tilde{\phi}(t, k)}{\partial t} + Dk^2\tilde{\phi}(t, k)\right)e^{ikx}\,dk = 0
 $$
 
-フーリエ変換の一意性より，$\tilde{\phi}(t, k)$ が満たす微分方程式は次のとおりです。
+フーリエ変換の一意性より，$\tilde{\phi}(t, k)$ が満たす微分方程式は
 
 $$
 \frac{\partial\tilde{\phi}(t, k)}{\partial t} = -Dk^2\tilde{\phi}(t, k)
 $$
+
+となります。
 
 初期条件 $\tilde{\phi}(0, k) = g(k)$ のもとで $t$ について解くと，$\tilde{\phi}(t, k) = g(k) e^{-Dk^2 t}$ となります。したがって，
 

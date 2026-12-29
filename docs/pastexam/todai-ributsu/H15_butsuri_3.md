@@ -83,7 +83,7 @@ $$
 B_r = 0, \qquad B_\phi = 0
 $$
 
-したがって，各領域での磁束密度は次式となります。
+したがって，各領域での磁束密度は
 
 $$
 \finalanswer{
@@ -93,6 +93,8 @@ r > R &: \quad B_r = 0, \qquad B_\phi = 0
 \end{aligned}
 }
 $$
+
+となります。
 
 ### (2)
 
@@ -154,11 +156,13 @@ $$
 
 円筒外 $r > R$ における磁束密度は，位置 $(x_0, 0)$ の導線電流 $+I$ がつくる磁束密度 $\boldsymbol{B}^{(1)}$ と，円筒導体に一様に流れる電流 $-I$ がつくる磁束密度 $\boldsymbol{B}^{(2)}$ の重ね合わせです。
 
-まず円筒導体の電流 $-I$ は軸対称なので，$r > R$ において次式をつくります。
+まず円筒導体の電流 $-I$ は軸対称なので，$r > R$ において
 
 $$
 B_r^{(2)} = 0, \qquad B_\phi^{(2)} = -\frac{\mu_0 I}{2\pi r}
 $$
+
+をつくります。
 
 次に位置 $(x_0, 0)$ の導線から点 $\mathrm{A}(r\cos\phi, r\sin\phi)$ への相対位置ベクトルは $\Delta\boldsymbol{r} = (r\cos\phi - x_0,\ r\sin\phi)$ であり，その距離の2乗は $d^2 = r^2 + x_0^2 - 2rx_0\cos\phi$ です。紙面下から上へ向かう単位ベクトルを $\hat{\boldsymbol{z}}$ とすると，$\boldsymbol{B}^{(1)} = \dfrac{\mu_0 I}{2\pi d^2}(\hat{\boldsymbol{z}}\times\Delta\boldsymbol{r})$ です。
 
@@ -192,11 +196,13 @@ B_\phi &= \frac{\mu_0 I}{2\pi}\left(\frac{r - x_0\cos\phi}{r^2 + x_0^2 - 2rx_0\c
 \end{aligned}
 $$
 
-以上より，$r > R$ での磁束密度は次式となります。
+以上より，$r > R$ での磁束密度は
 
 $$
 \finalanswer{B_r = -\frac{\mu_0 I x_0\sin\phi}{2\pi(r^2 + x_0^2 - 2rx_0\cos\phi)}, \qquad B_\phi = \frac{\mu_0 I x_0(r\cos\phi - x_0)}{2\pi r(r^2 + x_0^2 - 2rx_0\cos\phi)}}
 $$
+
+となります。
 
 ### (4)
 
@@ -208,11 +214,13 @@ $$
 d_0^2 = r^2 + x_0^2 - 2rx_0\cos\phi, \qquad d_1^2 = r^2 + x_1^2 - 2rx_1\cos\phi
 $$
 
-定数 $C$ を含めたポテンシャルは次式です。
+定数 $C$ を含めたポテンシャルは
 
 $$
 V(r, \phi) = \frac{\lambda}{4\pi\epsilon_0}\log\frac{d_1^2}{d_0^2} + C
 $$
+
+です。
 
 円筒面 $r = R$ 上で $d_1^2$ を計算し，$x_1 = \dfrac{R^2}{x_0}$ を代入します。
 
@@ -242,7 +250,7 @@ E_\phi &= -\frac{\lambda}{4\pi\epsilon_0 r}\left(\frac{1}{d_1^2}\frac{\partial d
 \end{aligned}
 $$
 
-$x_1 = \dfrac{R^2}{x_0}$ を用いると，円筒内の電場は次式となります。
+$x_1 = \dfrac{R^2}{x_0}$ を用いると，円筒内の電場は
 
 $$
 \finalanswer{
@@ -252,6 +260,8 @@ E_\phi &= \frac{\lambda}{2\pi\epsilon_0}\left(\frac{x_0\sin\phi}{r^2 + x_0^2 - 2
 \end{aligned}
 }
 $$
+
+となります。
 
 #### (b)
 
@@ -265,11 +275,13 @@ E_r(R^-, \phi) &= \frac{\lambda}{2\pi\epsilon_0 d_0^2}\left\{R - x_0\cos\phi - \
 \end{aligned}
 $$
 
-面電荷密度 $\sigma = -\epsilon_0 E_r(R^-, \phi)$ は次式となります。
+面電荷密度 $\sigma = -\epsilon_0 E_r(R^-, \phi)$ は
 
 $$
 \finalanswer{\sigma = -\frac{\lambda(R^2 - x_0^2)}{2\pi R(R^2 + x_0^2 - 2Rx_0\cos\phi)}}
 $$
+
+となります。
 
 #### (c)
 
@@ -312,8 +324,10 @@ $$
 \end{aligned}
 $$
 
-したがって，$\lambda_+, \lambda_-$ および $S$ は次式となります。
+したがって，$\lambda_+, \lambda_-$ および $S$ は
 
 $$
 \finalanswer{\lambda_+ = -\frac{\lambda}{2}\left(1 + \frac{4x_0}{\pi R}\right), \qquad \lambda_- = -\frac{\lambda}{2}\left(1 - \frac{4x_0}{\pi R}\right), \qquad S = \frac{4}{\pi R}}
 $$
+
+となります。

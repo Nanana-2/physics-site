@@ -127,11 +127,13 @@ c_l e^{ikz} + (R c_l + T c_r) e^{-ikz} & (z < -b/2) \\
 \end{cases}
 $$
 
-これを式 (4) と比較すると，各振幅は次の関係を満たします。
+これを式 (4) と比較すると，各振幅は
 
 $$
 A_{-1} = c_l, \qquad B_{-1} = R c_l + T c_r, \qquad A_0 = T c_l + R c_r, \qquad B_0 = c_r
 $$
+
+を満たします。
 
 $c_l = A_{-1}$ と $c_r = B_0$ を $B_{-1} = R c_l + T c_r$ に代入して $B_0$ について解きます。
 
@@ -148,11 +150,13 @@ A_0 &= T A_{-1} + R\left(-\frac{R}{T}A_{-1} + \frac{1}{T}B_{-1}\right) \\
 \end{aligned}
 $$
 
-したがって，転送行列 $M$ は $T, R$ を用いて次式となります。
+したがって，転送行列 $M$ は $T, R$ を用いて
 
 $$
 M = \begin{pmatrix} \dfrac{T^2 - R^2}{T} & \dfrac{R}{T} \\[8pt] -\dfrac{R}{T} & \dfrac{1}{T} \end{pmatrix}
 $$
+
+となります。
 
 ここに $T = e^{i\alpha}\sin\gamma$，$R = i e^{i\alpha}\cos\gamma$ を代入します。まず $T^2 - R^2$ を計算します。
 
@@ -182,7 +186,7 @@ $$
 
 同様に $M_{21} = -i\dfrac{\cos\gamma}{\sin\gamma}$，$M_{22} = \dfrac{e^{-i\alpha}}{\sin\gamma}$ となります。
 
-以上より，関係式および転送行列 $M$ は次式となります。
+以上より，関係式および転送行列 $M$ は
 
 $$
 \finalanswer{
@@ -191,9 +195,11 @@ M = \frac{1}{\sin\gamma}\begin{pmatrix} e^{i\alpha} & i\cos\gamma \\ -i\cos\gamm
 }
 $$
 
+となります。
+
 ### (2)
 
-$(n - 1)a + b/2 < z < na - b/2$ の自由領域にある点 $z$ をとると，$z + a$ は $na + b/2 < z + a < (n + 1)a - b/2$ の自由領域に属します。したがって，ブロッホ条件 $\Psi(z + a) = e^{iqa}\Psi(z)$ の両辺は次のように書くことができます。
+$(n - 1)a + b/2 < z < na - b/2$ の自由領域にある点 $z$ をとると，$z + a$ は $na + b/2 < z + a < (n + 1)a - b/2$ の自由領域に属します。したがって，ブロッホ条件 $\Psi(z + a) = e^{iqa}\Psi(z)$ の両辺は
 
 $$
 \begin{aligned}
@@ -201,6 +207,8 @@ $$
 &= \bigl(A_n e^{ika}\bigr) e^{ikz} + \bigl(B_n e^{-ika}\bigr) e^{-ikz}
 \end{aligned}
 $$
+
+と書くことができます。
 
 $$
 \begin{aligned}
@@ -223,17 +231,21 @@ $$
 
 ### (3)
 
-設問 (2) で得たブロッホ条件を行列で書くと，次式になります。
+設問 (2) で得たブロッホ条件を行列で書くと
 
 $$
 \begin{pmatrix} A_n \\ B_n \end{pmatrix} = \begin{pmatrix} e^{i(q - k)a} & 0 \\ 0 & e^{i(q + k)a} \end{pmatrix} \begin{pmatrix} A_{n-1} \\ B_{n-1} \end{pmatrix}
 $$
 
-これと式 (6) が同時に成り立つため，次の方程式が得られます。
+となります。
+
+これと式 (6) が同時に成り立つため
 
 $$
 \left\{M - \begin{pmatrix} e^{i(q - k)a} & 0 \\ 0 & e^{i(q + k)a} \end{pmatrix}\right\} \begin{pmatrix} A_{n-1} \\ B_{n-1} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
 $$
+
+が得られます。
 
 $(A_{n-1}, B_{n-1}) \neq (0, 0)$ なる解が存在するためには，左辺の係数行列の行列式 $D$ が $0$ である必要があります。設問 (1) の $M$ を代入して行列式 $D$ を計算します。
 
@@ -291,11 +303,13 @@ $$
 
 ### (5)
 
-$ka + \alpha = n\pi$（$n$ は整数）のとき，$\cos(n\pi) = \pm 1$ なので $|\cos(ka + \alpha)| = 1$ です。一方，$0 < k < k_c$ より $0 < \gamma < \dfrac{\pi}{2}$ なので，$0 < \sin(\gamma) < 1$ が成り立ちます。したがって，式 (7) の右辺の大きさは次式を満たします。
+$ka + \alpha = n\pi$（$n$ は整数）のとき，$\cos(n\pi) = \pm 1$ なので $|\cos(ka + \alpha)| = 1$ です。一方，$0 < k < k_c$ より $0 < \gamma < \dfrac{\pi}{2}$ なので，$0 < \sin(\gamma) < 1$ が成り立ちます。したがって，式 (7) の右辺の大きさは
 
 $$
 \left|\frac{\cos(ka + \alpha)}{\sin(\gamma)}\right| = \frac{1}{\sin(\gamma)} > 1
 $$
+
+を満たします。
 
 任意の実数 $q$ に対して $|\cos(qa)| \le 1$ であるため，式 (7) を満たす実数のブロッホ波数 $q$ は存在しません。
 
@@ -303,11 +317,13 @@ $$
 
 ### (6)
 
-式 (7) を満たす実数 $q$ が存在するための必要十分条件は $|\cos(qa)| \le 1$，すなわち次式です。
+式 (7) を満たす実数 $q$ が存在するための必要十分条件は $|\cos(qa)| \le 1$，すなわち
 
 $$
 \left|\frac{\cos(ka + \alpha)}{\sin(\gamma)}\right| \le 1
 $$
+
+です。
 
 $0 < k < k_c$ では $\sin(\gamma) > 0$ なので，両辺に $\sin(\gamma)$ を掛けます。
 
@@ -324,11 +340,13 @@ $$
 \end{aligned}
 $$
 
-したがって不等式は次の形になります。
+したがって不等式は
 
 $$
 |\cos(\beta u)| \le \cos\!\left(\frac{\pi}{2}(1 - u)\right)
 $$
+
+の形になります。
 
 $\theta_0 = \dfrac{\pi}{2}(1 - u)$ は $0 < \theta_0 < \dfrac{\pi}{2}$ を満たすため，不等式 $|\cos(\beta u)| \le \cos\theta_0$ が成り立つための条件は，ある自然数 $n = 1, 2, \dots$ に対して次式が成り立つことです。
 

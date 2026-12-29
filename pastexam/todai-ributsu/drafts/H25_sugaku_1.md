@@ -82,11 +82,13 @@ $$
 </div>
 
 ### (1)(i)
-式 (1) の左辺 $\Delta(\vec{z})$ を行列式の定義に従って展開します。$4$ 次の置換全体の集合を $S_4$ とすると，次式になります。
+式 (1) の左辺 $\Delta(\vec{z})$ を行列式の定義に従って展開します。$4$ 次の置換全体の集合を $S_4$ とすると
 
 $$
 \Delta(\vec{z}) = \sum_{\sigma \in S_4} \operatorname{sgn}(\sigma)\, 1 \cdot z_{\sigma(2)} \cdot z_{\sigma(3)}^2 \cdot z_{\sigma(4)}^3
 $$
+
+となります。
 
 各置換 $\sigma$ に対応する項 $z_{\sigma(2)}^1 z_{\sigma(3)}^2 z_{\sigma(4)}^3$ の次数は，すべて
 
@@ -139,14 +141,16 @@ $$
 \end{aligned}
 $$
 
-これを $\dfrac{1}{g(z)}\dfrac{d^2 g(z)}{dz^2}$ について整理すると，次式が得られます。
+これを $\dfrac{1}{g(z)}\dfrac{d^2 g(z)}{dz^2}$ について整理すると
 
 $$
 \finalanswer{\frac{1}{g(z)}\frac{dg(z)}{dz} = \frac{d\lambda}{dz}, \qquad \frac{1}{g(z)}\frac{d^2 g(z)}{dz^2} = \frac{d^2\lambda}{dz^2} + \left(\frac{d\lambda}{dz}\right)^2}
 $$
 
+が得られます。
+
 ### (2)(ii)
-式 (1) の対数をとり，$\lambda(\vec{z}) = \log(\Delta(\vec{z}))$ を $z_1$ で1回および2回偏微分します。$z_1$ を含む因子は $(z_1 - z_2)(z_1 - z_3)(z_1 - z_4)$ だけなので，次のようになります。
+式 (1) の対数をとり，$\lambda(\vec{z}) = \log(\Delta(\vec{z}))$ を $z_1$ で1回および2回偏微分します。$z_1$ を含む因子は $(z_1 - z_2)(z_1 - z_3)(z_1 - z_4)$ だけなので
 
 $$
 \begin{aligned}
@@ -154,6 +158,8 @@ $$
 \frac{\partial^2\lambda}{\partial z_1^2} &= -\sum_{j=2}^4 \frac{1}{(z_1 - z_j)^2}
 \end{aligned}
 $$
+
+となります。
 
 設問 (2)(i) の結果にこれらを代入して $f(\vec{z})$ を計算します。
 

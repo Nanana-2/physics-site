@@ -75,11 +75,13 @@ $$
 
 ### (1)
 
-問題文の表記に従い $\hbar = 1$ の無次元スピン演算子を用いて，合成スピン $\vec{S} = \vec{S}_1 + \vec{S}_2$ を導入します。$\vec{S}^2 = \vec{S}_1^2 + \vec{S}_2^2 + 2\vec{S}_1\cdot\vec{S}_2$ より，ハミルトニアンは次のように書き換えられます。
+問題文の表記に従い $\hbar = 1$ の無次元スピン演算子を用いて，合成スピン $\vec{S} = \vec{S}_1 + \vec{S}_2$ を導入します。$\vec{S}^2 = \vec{S}_1^2 + \vec{S}_2^2 + 2\vec{S}_1\cdot\vec{S}_2$ より，ハミルトニアンは
 
 $$
 \mathcal{H} = \frac{J}{2}\left(\vec{S}^2 - \vec{S}_1^2 - \vec{S}_2^2\right)
 $$
+
+と書き換えられます。
 
 各スピンの大きさは $S_1 = \dfrac{1}{2}$，$S_2 = \dfrac{1}{2}$ なので，$\vec{S}_1^2$ と $\vec{S}_2^2$ の固有値はともに $\dfrac{3}{4}$ です。合成スピン量子数 $S$ は $S = 0$ の1重項と $S = 1$ の3重項の2通りをとり，$\vec{S}^2$ の固有値は $S(S + 1)$ です。
 
@@ -109,7 +111,7 @@ E_1 &= \frac{J}{2}\left(2 - \frac{3}{4} - \frac{3}{4}\right) \\
 \end{aligned}
 $$
 
-であり，3重に縮退した固有状態は次の3通りです。
+であり，3重に縮退した固有状態は
 
 $$
 \begin{aligned}
@@ -118,6 +120,8 @@ $$
 |1, -1\rangle &= |\downarrow\downarrow\rangle
 \end{aligned}
 $$
+
+の3通りです。
 
 $$
 \finalanswer{\begin{aligned}
@@ -160,7 +164,7 @@ M &= \frac{1}{\beta Z}\frac{\partial Z}{\partial H} \\
 \end{aligned}
 $$
 
-次に磁化率 $\chi = \lim_{H \to 0}\dfrac{M}{H}$ を求めます。$H \to 0$ で $\sinh(2\beta\mu_{\mathrm{B}}H) \approx 2\beta\mu_{\mathrm{B}}H$，$\cosh(2\beta\mu_{\mathrm{B}}H) \to 1$ となるため，次式が得られます。
+次に磁化率 $\chi = \lim_{H \to 0}\dfrac{M}{H}$ を求めます。$H \to 0$ で $\sinh(2\beta\mu_{\mathrm{B}}H) \approx 2\beta\mu_{\mathrm{B}}H$，$\cosh(2\beta\mu_{\mathrm{B}}H) \to 1$ となるため
 
 $$
 \begin{aligned}
@@ -168,6 +172,8 @@ $$
 &= \frac{8\mu_{\mathrm{B}}^2}{k_{\mathrm{B}}T\left(e^{J/(k_{\mathrm{B}}T)} + 3\right)}
 \end{aligned}
 $$
+
+が得られます。
 
 高温極限と低温極限での漸近形を評価します。
 
@@ -194,7 +200,7 @@ $$
 
 ### (4)
 
-対角に位置するスピンの和 $\vec{S}_A = \vec{S}_1 + \vec{S}_3$，$\vec{S}_B = \vec{S}_2 + \vec{S}_4$，および系全体の合成スピン $\vec{S} = \vec{S}_A + \vec{S}_B$ を導入します。ハミルトニアンは次のように表されます。
+対角に位置するスピンの和 $\vec{S}_A = \vec{S}_1 + \vec{S}_3$，$\vec{S}_B = \vec{S}_2 + \vec{S}_4$，および系全体の合成スピン $\vec{S} = \vec{S}_A + \vec{S}_B$ を導入します。ハミルトニアンは
 
 $$
 \begin{aligned}
@@ -202,6 +208,8 @@ $$
 &= \frac{J}{2}\left(\vec{S}^2 - \vec{S}_A^2 - \vec{S}_B^2\right)
 \end{aligned}
 $$
+
+と表されます。
 
 $\vec{S}^2$，$\vec{S}_A^2$，$\vec{S}_B^2$，$S^z$ は互いに可換であるため，固有状態は量子数 $(S_A, S_B, S, S^z)$ で完全に指定されます。$S_A$ と $S_B$ はそれぞれ大きさ $\dfrac{1}{2}$ のスピン2個の合成なので $0$ または $1$ をとり，合成スピン $S$ は $|S_A - S_B| \le S \le S_A + S_B$ を満たします。エネルギー固有値は
 
@@ -245,11 +253,13 @@ $$
 \chi_4 = \frac{(2\mu_{\mathrm{B}})^2}{k_{\mathrm{B}}T}\langle (S^z)^2 \rangle_0
 $$
 
-と表されます。各全スピン多重項 $S$ の $(S^z)^2$ の和は $\sum_{m=-S}^{S} m^2 = \dfrac{1}{3}S(S + 1)(2S + 1)$ なので，$S = 0$ で $0$，$S = 1$ で $2$，$S = 2$ で $10$ となります。したがって $\chi_4$ の厳密表式は次の通りです。
+と表されます。各全スピン多重項 $S$ の $(S^z)^2$ の和は $\sum_{m=-S}^{S} m^2 = \dfrac{1}{3}S(S + 1)(2S + 1)$ なので，$S = 0$ で $0$，$S = 1$ で $2$，$S = 2$ で $10$ となります。したがって $\chi_4$ の厳密表式は
 
 $$
 \chi_4 = \frac{4\mu_{\mathrm{B}}^2}{k_{\mathrm{B}}T}\cdot\frac{2e^{\beta J} + 4 + 10e^{-\beta J}}{e^{2\beta J} + 3e^{\beta J} + 7 + 5e^{-\beta J}}
 $$
+
+となります。
 
 これより低温極限および高温極限の漸近形を求めます。
 

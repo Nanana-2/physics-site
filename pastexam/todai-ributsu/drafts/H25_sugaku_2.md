@@ -114,7 +114,7 @@ $$
 \end{aligned}
 $$
 
-です。合成関数の微分の公式より，$\dfrac{\partial}{\partial x_1}$ と $\dfrac{\partial}{\partial x_2}$ は次のように表されます。
+です。合成関数の微分の公式より，$\dfrac{\partial}{\partial x_1}$ と $\dfrac{\partial}{\partial x_2}$ は
 
 $$
 \begin{aligned}
@@ -122,6 +122,8 @@ $$
 &= c_{1,1}\frac{\partial}{\partial \xi_1} + c_{2,1}\frac{\partial}{\partial \xi_2}
 \end{aligned}
 $$
+
+と表されます。
 
 $$
 \begin{aligned}

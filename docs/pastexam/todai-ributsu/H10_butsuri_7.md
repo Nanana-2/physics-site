@@ -77,7 +77,7 @@ $$
 
 ### (1)(a)
 
-関数 $\phi(x)$ のフーリエ変換 $\hat{\phi}(k)$ および逆変換を次のように定義します。
+関数 $\phi(x)$ のフーリエ変換 $\hat{\phi}(k)$ および逆変換を
 
 $$
 \begin{aligned}
@@ -86,13 +86,17 @@ $$
 \end{aligned}
 $$
 
+と定義します。
+
 方程式 (1) の両辺に $e^{-ikx}$ を掛けて全実軸で積分します。有界なグリーン関数は $|x| \to \infty$ で $\phi(x), \phi'(x) \to 0$ を満たすため，部分積分を2回行うことで $-\dfrac{d^2\phi}{dx^2}$ のフーリエ変換は $k^2\hat{\phi}(k)$ となります。またデルタ関数のフーリエ変換は $\int_{-\infty}^{\infty}\delta(x - a)e^{-ikx}\,dx = e^{-ika}$ です。
 
-したがって $\hat{\phi}(k)$ の満たす方程式は次の通りです。
+したがって $\hat{\phi}(k)$ の満たす方程式は
 
 $$
 (k^2 + \lambda^2)\hat{\phi}(k) = e^{-ika}
 $$
+
+となります。
 
 $\lambda > 0$ よりすべての実数 $k$ に対して $k^2 + \lambda^2 > 0$ なので，両辺を $k^2 + \lambda^2$ で割って $\hat{\phi}(k)$ が決定されます。
 
@@ -114,7 +118,7 @@ $$
 
 複素 $k$ 平面において被積分関数 $g(k) = \dfrac{e^{ik(x - a)}}{(k - i\lambda)(k + i\lambda)}$ は上半面の $k = +i\lambda$ と下半面の $k = -i\lambda$ に1位の極をもちます。$x - a$ の符号で積分経路を閉じ分けます。
 
-まず $x - a \ge 0$ のとき，上半面の半径 $R$ の半円弧 $C_+$ で閉経路をつくると，ジョルダンの補題により $R \to \infty$ で半円弧上の積分は $0$ に収束します。閉経路内の極は $k = i\lambda$ のみなので，留数定理より次式が得られます。
+まず $x - a \ge 0$ のとき，上半面の半径 $R$ の半円弧 $C_+$ で閉経路をつくると，ジョルダンの補題により $R \to \infty$ で半円弧上の積分は $0$ に収束します。閉経路内の極は $k = i\lambda$ のみなので，留数定理より
 
 $$
 \begin{aligned}
@@ -124,7 +128,9 @@ $$
 \end{aligned}
 $$
 
-次に $x - a < 0$ のとき，下半面の半円弧 $C_-$ を時計回りに閉じて経路をつくると，極 $k = -i\lambda$ の留数に負号をつけて次式が得られます。
+が得られます。
+
+次に $x - a < 0$ のとき，下半面の半円弧 $C_-$ を時計回りに閉じて経路をつくると，極 $k = -i\lambda$ の留数に負号をつけて
 
 $$
 \begin{aligned}
@@ -134,11 +140,15 @@ $$
 \end{aligned}
 $$
 
-両者をまとめると，有界な解 $\phi(x)$ は次のようになります。
+が得られます。
+
+両者をまとめると，有界な解 $\phi(x)$ は
 
 $$
 \finalanswer{\phi(x) = \frac{1}{2\lambda}e^{-\lambda|x - a|}}
 $$
+
+となります。
 
 ### (2)
 
@@ -156,15 +166,17 @@ $$
 f(x) = -\frac{4}{\pi}\sum_{k=0}^{\infty}\frac{\cos\bigl((2k + 1)x\bigr)}{(2k + 1)^2}
 $$
 
-これをダランベールの解に代入し，和積公式 $\dfrac{1}{2}\bigl(\cos(m(x - vt)) + \cos(m(x + vt))\bigr) = \cos(mx)\cos(mvt)$ を用いると，フーリエ級数表示は次の通りです。
+これをダランベールの解に代入し，和積公式 $\dfrac{1}{2}\bigl(\cos(m(x - vt)) + \cos(m(x + vt))\bigr) = \cos(mx)\cos(mvt)$ を用いると，フーリエ級数表示は
 
 $$
 \psi(x, t) = -\frac{4}{\pi}\sum_{k=0}^{\infty}\frac{\cos\bigl((2k + 1)x\bigr)\cos\bigl((2k + 1)vt\bigr)}{(2k + 1)^2}
 $$
 
+となります。
+
 次に $0 \le t \le \dfrac{\pi}{2v}$ の範囲での波形の時間変化を調べます。周期性と偶対称性より，半周期区間 $0 \le x \le \pi$ で考えれば十分です。$s = vt$（$0 \le s \le \dfrac{\pi}{2}$）とおき，$x - s$ と $x + s$ がどの区間に属するかで場合分けします。
 
-まず $0 \le x \le s$ のとき，$x - s \in [-\pi, 0]$ かつ $x + s \in [0, \pi]$ なので，$f(x - s) = (s - x) - \dfrac{\pi}{2}$，$f(x + s) = (x + s) - \dfrac{\pi}{2}$ となり，次式が得られます。
+まず $0 \le x \le s$ のとき，$x - s \in [-\pi, 0]$ かつ $x + s \in [0, \pi]$ なので，$f(x - s) = (s - x) - \dfrac{\pi}{2}$，$f(x + s) = (x + s) - \dfrac{\pi}{2}$ となり
 
 $$
 \begin{aligned}
@@ -173,13 +185,17 @@ $$
 \end{aligned}
 $$
 
-次に $s \le x \le \pi - s$ のとき，$x - s, x + s \in [0, \pi]$ なので，$f(x - s) = (x - s) - \dfrac{\pi}{2}$，$f(x + s) = (x + s) - \dfrac{\pi}{2}$ となり，次式が得られます。
+が得られます。
+
+次に $s \le x \le \pi - s$ のとき，$x - s, x + s \in [0, \pi]$ なので，$f(x - s) = (x - s) - \dfrac{\pi}{2}$，$f(x + s) = (x + s) - \dfrac{\pi}{2}$ となり
 
 $$
 \psi(x, t) = x - \frac{\pi}{2}
 $$
 
-最後に $\pi - s \le x \le \pi$ のとき，$x - s \in [0, \pi]$ かつ $x + s \in [\pi, 2\pi]$ なので，$f(x - s) = (x - s) - \dfrac{\pi}{2}$，$f(x + s) = (2\pi - x - s) - \dfrac{\pi}{2}$ となり，次式が得られます。
+が得られます。
+
+最後に $\pi - s \le x \le \pi$ のとき，$x - s \in [0, \pi]$ かつ $x + s \in [\pi, 2\pi]$ なので，$f(x - s) = (x - s) - \dfrac{\pi}{2}$，$f(x + s) = (2\pi - x - s) - \dfrac{\pi}{2}$ となり
 
 $$
 \begin{aligned}
@@ -188,25 +204,31 @@ $$
 \end{aligned}
 $$
 
+が得られます。
+
 したがって $0 \le t \le \dfrac{\pi}{2v}$ の間，波形は次のように変化します。
 
 - $t = 0$ では，各 $x = 2n\pi$ に変位 $-\dfrac{\pi}{2}$ の尖った谷，各 $x = (2n + 1)\pi$ に変位 $+\dfrac{\pi}{2}$ の尖った山をもつ三角波です。
 - $0 < t < \dfrac{\pi}{2v}$ では，すべての山と谷の先端が水平に削り取られた対称な台形波となります。$x = 2n\pi$ 付近の谷は幅 $2vt$，高さ $-\left(\dfrac{\pi}{2} - vt\right)$ の水平な底になって上昇し，$x = (2n + 1)\pi$ 付近の山は幅 $2vt$，高さ $\dfrac{\pi}{2} - vt$ の水平な頂になって下降します。一方，その間の斜面部分の傾きは $\pm 1$ のまま変化しません。
 - $t = \dfrac{\pi}{2v}$ に達すると，水平部分の幅が $\pi$ となって斜面部分が完全に消滅し，弦全体がすべての $x$ で $\psi\left(x, \dfrac{\pi}{2v}\right) \equiv 0$ の一直線になります。この瞬間は変位が $0$ である代わりに，各点の速度が最大となっています。
 
-以上をまとめると，求める解は次の通りです。
+以上をまとめると，求める解は
 
 $$
 \finalanswer{\psi(x, t) = \frac{1}{2}\bigl(f(x - vt) + f(x + vt)\bigr) = -\frac{4}{\pi}\sum_{k=0}^{\infty}\frac{\cos\bigl((2k + 1)x\bigr)\cos\bigl((2k + 1)vt\bigr)}{(2k + 1)^2}}
 $$
 
+となります。
+
 ### (3)
 
-2次元極座標 $(r, \theta)$ を用いると，2次元ラプラス方程式は次の形になります。
+2次元極座標 $(r, \theta)$ を用いると，2次元ラプラス方程式は
 
 $$
 \frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial\psi}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2\psi}{\partial\theta^2} = 0
 $$
+
+の形になります。
 
 変数分離 $\psi(r, \theta) = R(r)\Theta(\theta)$ を行い，角度方向の一価性 $\Theta(\theta + 2\pi) = \Theta(\theta)$ を課すと，分離定数は $m^2$（$m = 0, 1, 2, \dots$）となります。それぞれの $m$ に対する動径方程式 $r^2 R'' + r R' - m^2 R = 0$ の一般解は次の通りです。
 
@@ -215,11 +237,13 @@ $$
 
 関数 $\psi(r, \theta)$ は円の外部 $r \ge a$ で有界であるため，$r \to \infty$ で発散する項 $\ln r$ および $r^m$（$m \ge 1$）の係数はすべて $0$ である必要があります。すなわち $B_0 = 0$ かつすべての $m \ge 1$ で $A_m = 0$ です。
 
-したがって外部領域 $r \ge a$ における有界な調和関数の一般形は次のようになります。
+したがって外部領域 $r \ge a$ における有界な調和関数の一般形は
 
 $$
 \psi(r, \theta) = A_0 + \sum_{m=1}^{\infty} r^{-m}\bigl(C_m\cos m\theta + D_m\sin m\theta\bigr)
 $$
+
+となります。
 
 ここで $r = a$ の円周上の境界条件を半角公式でフーリエ級数の形に書き換えます。
 
@@ -232,8 +256,10 @@ $$
 
 三角関数の直交性により両式の係数を比較すると，$A_0 = \dfrac{1}{2}$，$C_2 a^{-2} = \dfrac{1}{2}$ より $C_2 = \dfrac{a^2}{2}$ となり，それ以外のすべての係数は $0$ と一意に定まります。
 
-よって求める関数 $\psi(r, \theta)$（$r \ge a$）は次の通りです。
+よって求める関数 $\psi(r, \theta)$（$r \ge a$）は
 
 $$
 \finalanswer{\psi(r, \theta) = \frac{1}{2} + \frac{a^2}{2r^2}\cos 2\theta \qquad (r \ge a)}
 $$
+
+となります。

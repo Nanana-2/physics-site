@@ -63,7 +63,7 @@ $$
 </div>
 
 ### (1)
-誘電体中では $\epsilon = \epsilon_{\mathrm{d}}$，$\sigma = 0$，$\mu = \mu_0$ で，真電荷は $\rho = 0$ です。そのため，(1) 式より $\nabla \cdot \boldsymbol{E} = 0$ です。(3) 式の回転をとり，(4) 式 $\nabla \times \boldsymbol{B} = \mu_0 \epsilon_{\mathrm{d}}\dfrac{\partial \boldsymbol{E}}{\partial t}$ を代入すると，次式が得られます。
+誘電体中では $\epsilon = \epsilon_{\mathrm{d}}$，$\sigma = 0$，$\mu = \mu_0$ で，真電荷は $\rho = 0$ です。そのため，(1) 式より $\nabla \cdot \boldsymbol{E} = 0$ です。(3) 式の回転をとり，(4) 式 $\nabla \times \boldsymbol{B} = \mu_0 \epsilon_{\mathrm{d}}\dfrac{\partial \boldsymbol{E}}{\partial t}$ を代入すると
 
 $$
 \begin{aligned}
@@ -73,6 +73,8 @@ $$
 \nabla^2 \boldsymbol{E} &= \mu_0 \epsilon_{\mathrm{d}}\frac{\partial^2 \boldsymbol{E}}{\partial t^2}
 \end{aligned}
 $$
+
+が得られます。
 
 ここに $\boldsymbol{E} = \boldsymbol{E}_0 \exp(ikz - i\omega t)$ を代入すると，
 
@@ -86,7 +88,7 @@ $$
 k^2 = \mu_0 \epsilon_{\mathrm{d}} \omega^2
 $$
 
-であり，$+z$ 方向に伝搬する波（$\omega > 0$，$k > 0$）については $\omega = \dfrac{k}{\sqrt{\mu_0 \epsilon_{\mathrm{d}}}}$ です。したがって，この波の位相速度 $v_{\mathrm{p}}$ は次のようになります。
+であり，$+z$ 方向に伝搬する波（$\omega > 0$，$k > 0$）については $\omega = \dfrac{k}{\sqrt{\mu_0 \epsilon_{\mathrm{d}}}}$ です。したがって，この波の位相速度 $v_{\mathrm{p}}$ は
 
 $$
 \begin{aligned}
@@ -95,12 +97,14 @@ v_{\mathrm{p}} &= \frac{\omega}{k} \\
 \end{aligned}
 $$
 
+となります。
+
 $$
 \finalanswer{\omega^2 = \frac{k^2}{\mu_0 \epsilon_{\mathrm{d}}}\quad \left(\omega = \frac{k}{\sqrt{\mu_0 \epsilon_{\mathrm{d}}}}\right), \qquad v_{\mathrm{p}} = \frac{1}{\sqrt{\mu_0 \epsilon_{\mathrm{d}}}}}
 $$
 
 ### (2)
-導体中（$\epsilon = \epsilon_{\mathrm{m}}$，$\sigma = \sigma_{\mathrm{m}}$，$\mu = \mu_0$）では，(4) 式は $\nabla \times \boldsymbol{B} = \mu_0 \sigma_{\mathrm{m}}\boldsymbol{E} + \mu_0 \epsilon_{\mathrm{m}}\dfrac{\partial \boldsymbol{E}}{\partial t}$ となります。(3) 式の回転をとってこれを代入すると，次式が得られます。
+導体中（$\epsilon = \epsilon_{\mathrm{m}}$，$\sigma = \sigma_{\mathrm{m}}$，$\mu = \mu_0$）では，(4) 式は $\nabla \times \boldsymbol{B} = \mu_0 \sigma_{\mathrm{m}}\boldsymbol{E} + \mu_0 \epsilon_{\mathrm{m}}\dfrac{\partial \boldsymbol{E}}{\partial t}$ となります。(3) 式の回転をとってこれを代入すると
 
 $$
 \begin{aligned}
@@ -109,32 +113,40 @@ $$
 \end{aligned}
 $$
 
+が得られます。
+
 さらに，(4) 式の発散と (1) 式から得られる電荷保存則 $\dfrac{\partial \rho}{\partial t} + \nabla \cdot \boldsymbol{j} = 0$ に $\boldsymbol{j} = \sigma_{\mathrm{m}}\boldsymbol{E} = \dfrac{\sigma_{\mathrm{m}}}{\epsilon_{\mathrm{m}}}\boldsymbol{D}$ を用いると，
 
 $$
 \frac{\partial \rho}{\partial t} + \frac{\sigma_{\mathrm{m}}}{\epsilon_{\mathrm{m}}}\rho = 0 \implies \rho(\boldsymbol{r}, t) = \rho(\boldsymbol{r}, 0) e^{-(\sigma_{\mathrm{m}} / \epsilon_{\mathrm{m}}) t}
 $$
 
-となります。一様な導体内の真電荷密度は緩和時間 $\epsilon_{\mathrm{m}} / \sigma_{\mathrm{m}}$ で速やかに減衰するため，定常的な波動場では $\rho = 0$ すなわち $\nabla \cdot \boldsymbol{E} = 0$ です。以上より，$\boldsymbol{E}$ に関する方程式は次のとおりです。
+となります。一様な導体内の真電荷密度は緩和時間 $\epsilon_{\mathrm{m}} / \sigma_{\mathrm{m}}$ で速やかに減衰するため，定常的な波動場では $\rho = 0$ すなわち $\nabla \cdot \boldsymbol{E} = 0$ です。以上より，$\boldsymbol{E}$ に関する方程式は
 
 $$
 \finalanswer{\nabla^2 \boldsymbol{E} - \mu_0 \epsilon_{\mathrm{m}}\frac{\partial^2 \boldsymbol{E}}{\partial t^2} - \mu_0 \sigma_{\mathrm{m}}\frac{\partial \boldsymbol{E}}{\partial t} = \boldsymbol{0}}
 $$
 
+となります。
+
 ### (3)
-境界面 $z = 0$ をまたぎ，境界面に平行な辺の長さ $\ell$，垂直な辺の長さ $h$ を持つ微小な長方形閉路 $C$ を考えます。閉路が囲む面を $S$ とします。(3) 式および (4) 式の両辺を面 $S$ 上で面積分し，ストークスの定理を用いると次式が得られます。
+境界面 $z = 0$ をまたぎ，境界面に平行な辺の長さ $\ell$，垂直な辺の長さ $h$ を持つ微小な長方形閉路 $C$ を考えます。閉路が囲む面を $S$ とします。(3) 式および (4) 式の両辺を面 $S$ 上で面積分し，ストークスの定理を用いると
 
 $$
 \oint_C \boldsymbol{E} \cdot d\boldsymbol{l} = -\int_S \frac{\partial \boldsymbol{B}}{\partial t}\cdot d\boldsymbol{S}, \qquad \oint_C \boldsymbol{H} \cdot d\boldsymbol{l} = \int_S \left(\boldsymbol{j} + \frac{\partial \boldsymbol{D}}{\partial t}\right)\cdot d\boldsymbol{S}
 $$
 
+が得られます。
+
 ここで $\ell$ を固定して $h \to 0$ の極限をとります。導体は有限の電気伝導度 $\sigma_{\mathrm{m}}$ を持つため $\boldsymbol{j} = \sigma_{\mathrm{m}}\boldsymbol{E}$ は有限であり，境界面に面電流は流れません。また $\dfrac{\partial \boldsymbol{B}}{\partial t}$ および $\dfrac{\partial \boldsymbol{D}}{\partial t}$ も有限なので，いずれの右辺の面積分も $h \to 0$ で $0$ に収束します。したがって，境界面に平行な電場・磁場の成分を，接線成分 $\boldsymbol{E}_{\parallel}$，$\boldsymbol{H}_{\parallel}$ と書きます。両成分は $z=0$ で連続です。透磁率は両媒質とも $\mu_0$ なので，$\boldsymbol{B}_{\parallel}$ も連続です。
 
-今，電場は $x$ 方向を向いており，各波の磁場は (3) 式 $\nabla \times \boldsymbol{E} = i\omega \boldsymbol{B}$ より $y$ 方向を向きます。具体的には $E_x$ 成分に対して $B_y = \dfrac{1}{i\omega}\dfrac{\partial E_x}{\partial z}$ なので，入射波・反射波・透過波の磁場振幅はそれぞれ $\dfrac{k}{\omega}E_{\mathrm{i}0}$，$-\dfrac{k}{\omega}E_{\mathrm{r}0}$，$\dfrac{k_{\mathrm{m}}}{\omega}E_{\mathrm{m}0}$ となります。よって $z = 0$ での接続条件は次のとおりです。
+今，電場は $x$ 方向を向いており，各波の磁場は (3) 式 $\nabla \times \boldsymbol{E} = i\omega \boldsymbol{B}$ より $y$ 方向を向きます。具体的には $E_x$ 成分に対して $B_y = \dfrac{1}{i\omega}\dfrac{\partial E_x}{\partial z}$ なので，入射波・反射波・透過波の磁場振幅はそれぞれ $\dfrac{k}{\omega}E_{\mathrm{i}0}$，$-\dfrac{k}{\omega}E_{\mathrm{r}0}$，$\dfrac{k_{\mathrm{m}}}{\omega}E_{\mathrm{m}0}$ となります。よって $z = 0$ での接続条件は
 
 $$
 \finalanswer{E_{\mathrm{i}0} + E_{\mathrm{r}0} = E_{\mathrm{m}0}, \qquad k(E_{\mathrm{i}0} - E_{\mathrm{r}0}) = k_{\mathrm{m}} E_{\mathrm{m}0}}
 $$
+
+となります。
 
 ### (4)
 導体内で変位電流を無視すると，(2) で求めた方程式は
@@ -172,7 +184,7 @@ $$
 $$
 
 ### (5)
-(3) の接続条件より，振幅反射率 $r = \dfrac{E_{\mathrm{r}0}}{E_{\mathrm{i}0}}$ は次のようになります。
+(3) の接続条件より，振幅反射率 $r = \dfrac{E_{\mathrm{r}0}}{E_{\mathrm{i}0}}$ は
 
 $$
 \begin{aligned}
@@ -180,6 +192,8 @@ r &= \frac{k - k_{\mathrm{m}}}{k + k_{\mathrm{m}}} \\
 &= -\frac{1 - k/k_{\mathrm{m}}}{1 + k/k_{\mathrm{m}}}
 \end{aligned}
 $$
+
+となります。
 
 微小量 $\eta \equiv \sqrt{\dfrac{\omega \epsilon_{\mathrm{d}}}{\sigma_{\mathrm{m}}}} \ll 1$ を用いて比 $\dfrac{k}{k_{\mathrm{m}}}$ を計算すると，$k = \omega\sqrt{\mu_0 \epsilon_{\mathrm{d}}}$ より，
 
@@ -210,7 +224,7 @@ $$
 $$
 
 ### (6)
-複素表示で表された単色場 $\boldsymbol{j} = \sigma_{\mathrm{m}}\boldsymbol{E}$ に対して，時間平均は $\langle \boldsymbol{j} \cdot \boldsymbol{E} \rangle = \dfrac{1}{2}\operatorname{Re}(\boldsymbol{j}^* \cdot \boldsymbol{E}) = \dfrac{1}{2}\sigma_{\mathrm{m}}|\boldsymbol{E}|^2$ で与えられます。よって導体内の $xy$ 面上単位面積当たりの抵抗損失電力 $P_{\mathrm{loss}}$ は，(4) の電場解（$\delta = \sqrt{\dfrac{2}{\omega \mu_0 \sigma_{\mathrm{m}}}}$）を用いて次のように計算されます。
+複素表示で表された単色場 $\boldsymbol{j} = \sigma_{\mathrm{m}}\boldsymbol{E}$ に対して，時間平均は $\langle \boldsymbol{j} \cdot \boldsymbol{E} \rangle = \dfrac{1}{2}\operatorname{Re}(\boldsymbol{j}^* \cdot \boldsymbol{E}) = \dfrac{1}{2}\sigma_{\mathrm{m}}|\boldsymbol{E}|^2$ で与えられます。よって導体内の $xy$ 面上単位面積当たりの抵抗損失電力 $P_{\mathrm{loss}}$ は，(4) の電場解（$\delta = \sqrt{\dfrac{2}{\omega \mu_0 \sigma_{\mathrm{m}}}}$）を用いて
 
 $$
 \begin{aligned}
@@ -219,6 +233,8 @@ P_{\mathrm{loss}} &= \left\langle \int_0^\infty \boldsymbol{j} \cdot \boldsymbol
 &= \frac{1}{4}\sigma_{\mathrm{m}} \delta |E_{\mathrm{m}0}|^2
 \end{aligned}
 $$
+
+と計算されます。
 
 ここで $E_{\mathrm{m}0} = \dfrac{2k}{k + k_{\mathrm{m}}}E_{\mathrm{i}0} = \dfrac{2(k/k_{\mathrm{m}})}{1 + k/k_{\mathrm{m}}}E_{\mathrm{i}0}$ と $\left|\dfrac{k}{k_{\mathrm{m}}}\right|^2 = \eta^2 = \dfrac{\omega \epsilon_{\mathrm{d}}}{\sigma_{\mathrm{m}}}$ を用いると，
 
@@ -239,7 +255,7 @@ P_{\mathrm{loss}}
 \end{aligned}
 $$
 
-一方，$xy$ 面上単位面積当たりの入射電力 $P_{\mathrm{i}}$ は入射波のポインティングベクトルの $z$ 成分の時間平均であり，次のように与えられます。
+一方，$xy$ 面上単位面積当たりの入射電力 $P_{\mathrm{i}}$ は入射波のポインティングベクトルの $z$ 成分の時間平均であり
 
 $$
 \begin{aligned}
@@ -249,13 +265,17 @@ P_{\mathrm{i}} &= \frac{1}{2}\operatorname{Re}\!\left(\boldsymbol{E}_{\mathrm{i}
 \end{aligned}
 $$
 
-したがって，抵抗損失電力の入射電力に対する割合は次のとおりです。
+と与えられます。
+
+したがって，抵抗損失電力の入射電力に対する割合は
 
 $$
 \frac{P_{\mathrm{loss}}}{P_{\mathrm{i}}}
 \simeq \frac{\sqrt{\epsilon_{\mathrm{d}} / \mu_0}\sqrt{2\omega \epsilon_{\mathrm{d}} / \sigma_{\mathrm{m}}}\,|E_{\mathrm{i}0}|^2}{\dfrac{1}{2}\sqrt{\epsilon_{\mathrm{d}} / \mu_0}\,|E_{\mathrm{i}0}|^2}
 = 2\sqrt{\frac{2\omega \epsilon_{\mathrm{d}}}{\sigma_{\mathrm{m}}}}
 $$
+
+となります。
 
 $$
 \finalanswer{P_{\mathrm{loss}} \simeq \sqrt{\frac{\epsilon_{\mathrm{d}}}{\mu_0}}\sqrt{\frac{2\omega \epsilon_{\mathrm{d}}}{\sigma_{\mathrm{m}}}}\,|E_{\mathrm{i}0}|^2, \qquad \frac{P_{\mathrm{loss}}}{P_{\mathrm{i}}} \simeq 2\sqrt{\frac{2\omega \epsilon_{\mathrm{d}}}{\sigma_{\mathrm{m}}}}}

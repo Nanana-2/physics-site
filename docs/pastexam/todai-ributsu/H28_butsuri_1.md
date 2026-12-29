@@ -266,11 +266,13 @@ D &= p_x\sigma_x + p_y\sigma_y \\
 \end{aligned}
 $$
 
-より，$D|\Psi\rangle = 0$ は次の2つの1階偏微分方程式に分離されます。
+より，$D|\Psi\rangle = 0$ は
 
 $$
 (p_x + ip_y)\psi_\uparrow = 0,\qquad (p_x - ip_y)\psi_\downarrow = 0
 $$
+
+の2つの1階偏微分方程式に分離されます。
 
 式 (11) の $A_x = -\dfrac{\partial\rho}{\partial y},\ A_y = +\dfrac{\partial\rho}{\partial x}$ を代入すると，
 
@@ -281,7 +283,7 @@ A_x - i A_y &= -i\left(\frac{\partial\rho}{\partial x} - i\frac{\partial\rho}{\p
 \end{aligned}
 $$
 
-なので，$p_x \pm ip_y$ は次のように整理されます。
+なので，$p_x \pm ip_y$ は
 
 $$
 \begin{aligned}
@@ -291,6 +293,8 @@ $$
 \end{aligned}
 $$
 
+と整理されます。
+
 $$
 \begin{aligned}
 (p_x - ip_y)\psi_\downarrow &= -i\hbar\left[\left(\frac{\partial}{\partial x} - i\frac{\partial}{\partial y}\right) + \frac{e}{\hbar}\left(\frac{\partial\rho}{\partial x} - i\frac{\partial\rho}{\partial y}\right)\right]\left(f_\downarrow e^{-\frac{e}{\hbar}\rho}\right) \\
@@ -299,11 +303,13 @@ $$
 \end{aligned}
 $$
 
-よって $f_\uparrow,\ f_\downarrow$ に対する方程式は次のとおりです。したがって，
+よって $f_\uparrow,\ f_\downarrow$ に対する方程式は
 
 $$
 \finalanswer{\left(\frac{\partial}{\partial x} + i\frac{\partial}{\partial y}\right)f_\uparrow(x, y) = 0,\qquad \left(\frac{\partial}{\partial x} - i\frac{\partial}{\partial y}\right)f_\downarrow(x, y) = 0}
 $$
+
+となります。
 
 最後に，正則性を確かめます。$w = x + iy,\ \bar{w} = x - iy$ に対するウィルティンガー微分は $\dfrac{\partial}{\partial\bar{w}} = \dfrac{1}{2}\left(\dfrac{\partial}{\partial x} + i\dfrac{\partial}{\partial y}\right)$，$\dfrac{\partial}{\partial w} = \dfrac{1}{2}\left(\dfrac{\partial}{\partial x} - i\dfrac{\partial}{\partial y}\right)$ です。上の方程式はそれぞれ $\dfrac{\partial f_\uparrow}{\partial\bar{w}} = 0$ および $\dfrac{\partial f_\downarrow}{\partial w} = 0$ であるため，$f_\uparrow(x, y)$ は $w$ の正則関数，$f_\downarrow(x, y)$ は $\bar{w}$ の正則関数です。 これらは実部と虚部に対するコーシー・リーマン関係式です。
 

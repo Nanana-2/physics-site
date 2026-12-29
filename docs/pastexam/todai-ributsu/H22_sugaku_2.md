@@ -76,11 +76,13 @@ $$
 \end{aligned}
 $$
 
-したがって次式が得られます。
+したがって
 
 $$
 \finalanswer{\frac{\partial^2 u}{\partial\xi\partial\eta} = 0}
 $$
+
+が得られます。
 
 ### (2)
 設問 (1) の方程式 $\dfrac{\partial}{\partial\eta}\left(\dfrac{\partial u}{\partial\xi}\right) = 0$ を $\eta$ について積分すると，$\dfrac{\partial u}{\partial\xi}$ は $\eta$ に依存しない関数 $F(\xi)$ になります。
@@ -101,7 +103,7 @@ $$
 
 
 ### (3)
-設問(2)の一般解を用い，$F=f'$，$G=g'$ とおきます。時間微分と空間微分は次のとおりです。
+設問(2)の一般解を用い，$F=f'$，$G=g'$ とおきます。時間微分と空間微分は
 
 $$
 \begin{aligned}
@@ -109,6 +111,8 @@ $$
 \frac{\partial u}{\partial x}&=F(x+vt)+G(x-vt)
 \end{aligned}
 $$
+
+となります。
 
 2乗して加えると交差項が消えます。
 
@@ -118,7 +122,7 @@ $$
 =F(x+vt)^2+G(x-vt)^2
 $$
 
-したがって，それぞれの積分で変数を平行移動すると，次のようになります。
+したがって，それぞれの積分で変数を平行移動すると
 
 $$
 \begin{aligned}
@@ -129,6 +133,8 @@ I(t)&=\int_{-\infty}^{\infty}F(x+vt)^2\,dx
 &=I(0)
 \end{aligned}
 $$
+
+となります。
 
 仮定より積分は有限であり，右辺は $t$ に依存しません。
 
@@ -157,7 +163,7 @@ g(x) &= \frac{1}{2}u_0(x) - \frac{1}{2v}\int_0^x u_1(s)\,ds - \frac{C}{2}
 \end{aligned}
 $$
 
-これらを $u(x, t) = f(x + vt) + g(x - vt)$ に代入すると，定数 $C/2$ が打ち消し合って次式が得られます。
+これらを $u(x, t) = f(x + vt) + g(x - vt)$ に代入すると，定数 $C/2$ が打ち消し合って
 
 $$
 \begin{aligned}
@@ -165,6 +171,8 @@ u(x, t) &= \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\left(
 &= \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\int_{x - vt}^{x + vt} u_1(s)\,ds
 \end{aligned}
 $$
+
+が得られます。
 
 $$
 \finalanswer{u(x, t) = \frac{1}{2}\bigl(u_0(x + vt) + u_0(x - vt)\bigr) + \frac{1}{2v}\int_{x - vt}^{x + vt} u_1(s)\,ds}
@@ -188,7 +196,7 @@ $$
 ### (6)
 $t > 0$ を固定して $b \to 0+$ の極限をとります。実数 $X \neq 0$ に対して $X > 0$ なら $\displaystyle \lim_{b \to 0+}\arctan(X / b) = \dfrac{\pi}{2}$，$X < 0$ なら $\displaystyle \lim_{b \to 0+}\arctan(X / b) = -\dfrac{\pi}{2}$ なので，$x$ の範囲によって次のように場合分けされます。
 
-$x<a-vt$ では，2つの逆正接はいずれも $-\pi/2$ に近づきます。$a-vt<x<a+vt$ ではそれぞれ $\pi/2$，$-\pi/2$ に近づき，$x>a+vt$ ではいずれも $\pi/2$ に近づきます。波面 $x=a\pm vt$ では一方の逆正接の引数が $0$ です。したがって，点ごとの極限は次のとおりです。
+$x<a-vt$ では，2つの逆正接はいずれも $-\pi/2$ に近づきます。$a-vt<x<a+vt$ ではそれぞれ $\pi/2$，$-\pi/2$ に近づき，$x>a+vt$ ではいずれも $\pi/2$ に近づきます。波面 $x=a\pm vt$ では一方の逆正接の引数が $0$ です。したがって，点ごとの極限は
 
 $$
 \lim_{b\to0+}u(x,t)=\begin{cases}
@@ -197,6 +205,8 @@ $$
 \dfrac v2 &(a-vt<x<a+vt)
 \end{cases}
 $$
+
+となります。
 
 したがって $b \to 0$ の極限では，$x = a$ を中心として区間 $a - vt < x < a + vt$ に高さ $v/2$ をもつ矩形波になります。図示すると次のとおりです。
 

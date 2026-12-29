@@ -89,7 +89,7 @@ $$
 \end{aligned}
 $$
 
-したがって，$A$ の固有方程式は次式になります。
+したがって，$A$ の固有方程式は
 
 $$
 \begin{aligned}
@@ -99,11 +99,15 @@ $$
 \end{aligned}
 $$
 
-よって，$A$ の2つの固有値は次式となります。
+となります。
+
+よって，$A$ の2つの固有値は
 
 $$
 \finalanswer{\cos\theta, \quad \sin\theta}
 $$
+
+となります。
 
 (ii) $A$ は実対称行列なので対角化することができ，$A$ の固有値を $\lambda_1 = \cos\theta$，$\lambda_2 = \sin\theta$ とすると，$\mathrm{Tr}\,A = \lambda_1 + \lambda_2$，$\mathrm{Tr}\,(A^3) = \lambda_1^3 + \lambda_2^3$ です。これを用いて $f(\theta)$ を変形します。
 
@@ -115,7 +119,7 @@ f(\theta) &= (\lambda_1 + \lambda_2)^3 - (\lambda_1^3 + \lambda_2^3) \\
 \end{aligned}
 $$
 
-$t = \cos\theta + \sin\theta$ とおきます。合成公式より $t = \sqrt{2}\sin\!\left(\theta + \dfrac{\pi}{4}\right)$ であり，$0 \le \theta \le \dfrac{\pi}{2}$ より $\dfrac{\pi}{4} \le \theta + \dfrac{\pi}{4} \le \dfrac{3\pi}{4}$ なので，$t$ の値域は $1 \le t \le \sqrt{2}$ です。また $t^2 = 1 + 2\sin\theta\cos\theta$ より $\sin\theta\cos\theta = \dfrac{t^2 - 1}{2}$ なので，$f(\theta)$ は $t$ の関数 $g(t)$ として次のように書くことができます。
+$t = \cos\theta + \sin\theta$ とおきます。合成公式より $t = \sqrt{2}\sin\!\left(\theta + \dfrac{\pi}{4}\right)$ であり，$0 \le \theta \le \dfrac{\pi}{2}$ より $\dfrac{\pi}{4} \le \theta + \dfrac{\pi}{4} \le \dfrac{3\pi}{4}$ なので，$t$ の値域は $1 \le t \le \sqrt{2}$ です。また $t^2 = 1 + 2\sin\theta\cos\theta$ より $\sin\theta\cos\theta = \dfrac{t^2 - 1}{2}$ なので，$f(\theta)$ は $t$ の関数 $g(t)$ として
 
 $$
 \begin{aligned}
@@ -124,7 +128,9 @@ g(t) &= 3\cdot\frac{t^2 - 1}{2}\cdot t \\
 \end{aligned}
 $$
 
-微分すると $g'(t) = \dfrac{3}{2}(3t^2 - 1)$ であり，$1 \le t \le \sqrt{2}$ の範囲では $g'(t) > 0$ です。よって $g(t)$ は単調増加します。最小値は $t = 1$，すなわち $\theta = 0, \dfrac{\pi}{2}$ のときの $g(1) = 0$ です。最大値は $t = \sqrt{2}$，すなわち $\theta = \dfrac{\pi}{4}$ のときの次式になります。
+と書くことができます。
+
+微分すると $g'(t) = \dfrac{3}{2}(3t^2 - 1)$ であり，$1 \le t \le \sqrt{2}$ の範囲では $g'(t) > 0$ です。よって $g(t)$ は単調増加します。最小値は $t = 1$，すなわち $\theta = 0, \dfrac{\pi}{2}$ のときの $g(1) = 0$ です。最大値は $t = \sqrt{2}$，すなわち $\theta = \dfrac{\pi}{4}$ のときの
 
 $$
 \begin{aligned}
@@ -133,13 +139,15 @@ g(\sqrt{2}) &= \frac{3}{2}\bigl(2\sqrt{2} - \sqrt{2}\bigr) \\
 \end{aligned}
 $$
 
+となります。
+
 したがって，$f(\theta)$ の最大値は $\dfrac{3\sqrt{2}}{2}$，最小値は $0$ です。
 
 $$
 \finalanswer{f_{\max} = \frac{3\sqrt{2}}{2}, \qquad f_{\min} = 0}
 $$
 
-(iii) $A$ は直交行列 $U$ により $U^{-1}AU = \operatorname{diag}(\cos\theta, \sin\theta)$ と対角化されます。このとき $A^2$ は $U^{-1}A^2 U = \operatorname{diag}(\cos^2\theta, \sin^2\theta)$ となります。$\cos^2\theta + \sin^2\theta = 1$ を用いると，$A^2$ の固有値 $\mu = \cos^2\theta, \sin^2\theta$ はいずれも次の2次方程式を満たします。
+(iii) $A$ は直交行列 $U$ により $U^{-1}AU = \operatorname{diag}(\cos\theta, \sin\theta)$ と対角化されます。このとき $A^2$ は $U^{-1}A^2 U = \operatorname{diag}(\cos^2\theta, \sin^2\theta)$ となります。$\cos^2\theta + \sin^2\theta = 1$ を用いると，$A^2$ の固有値 $\mu = \cos^2\theta, \sin^2\theta$ はいずれも
 
 $$
 \begin{aligned}
@@ -149,11 +157,15 @@ $$
 \end{aligned}
 $$
 
-よって対角成分がすべて $0$ となるため，行列として次式が成り立ちます。
+を満たします。
+
+よって対角成分がすべて $0$ となるため，行列として
 
 $$
 A^4 - A^2 + \cos^2\theta\sin^2\theta\,I = O
 $$
+
+が成り立ちます。
 
 これを $B$ の定義式に代入します。
 
@@ -170,11 +182,13 @@ $$
 \finalanswer{\theta = 0, \ \frac{\pi}{2}}
 $$
 
-(iv) (i) より，ケーリー・ハミルトンの定理から次式が成り立ちます。
+(iv) (i) より，ケーリー・ハミルトンの定理から
 
 $$
 A^2 - (\cos\theta + \sin\theta)A + \sin\theta\cos\theta\,I = O
 $$
+
+が成り立ちます。
 
 (iii) で得た $B = A - I$ をくくり出すために，左辺を $A - I$ で割ります。
 
@@ -195,11 +209,13 @@ B^{-1} &= -\frac{1}{(1 - \cos\theta)(1 - \sin\theta)}\bigl(A + (1 - \cos\theta -
 \end{aligned}
 $$
 
-したがって，$B^{-1}$ は次式となります。
+したがって，$B^{-1}$ は
 
 $$
 \finalanswer{B^{-1} = -\frac{1}{(1 - \cos\theta)(1 - \sin\theta)}A + \frac{\cos\theta + \sin\theta - 1}{(1 - \cos\theta)(1 - \sin\theta)}I}
 $$
+
+となります。
 
 ### (2)
 
@@ -209,11 +225,13 @@ $$
 P^{-1}XP = \operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_N)
 $$
 
-両辺を $n$ 乗すると $P^{-1}X^n P = \operatorname{diag}(\lambda_1^n, \lambda_2^n, \dots, \lambda_N^n)$ です。トレースの相似不変性より，次式が成り立ちます。
+両辺を $n$ 乗すると $P^{-1}X^n P = \operatorname{diag}(\lambda_1^n, \lambda_2^n, \dots, \lambda_N^n)$ です。トレースの相似不変性より
 
 $$
 \mathrm{Tr}\,X = \sum_{i=1}^{N} \lambda_i, \qquad \mathrm{Tr}\,(X^n) = \sum_{i=1}^{N} \lambda_i^n
 $$
+
+が成り立ちます。
 
 したがって，示すべき不等式は非負実数 $\lambda_1, \dots, \lambda_N \ge 0$ に対する
 
@@ -232,11 +250,13 @@ $$
 \end{aligned}
 $$
 
-すべての $i, j$ で $\lambda_i \ge 0$ なので，$\displaystyle \sum_{i \neq j} \lambda_i^k \lambda_j \ge 0$ です。よって次式が成り立ちます。
+すべての $i, j$ で $\lambda_i \ge 0$ なので，$\displaystyle \sum_{i \neq j} \lambda_i^k \lambda_j \ge 0$ です。よって
 
 $$
 \left(\sum_{i=1}^{N} \lambda_i\right)^{k+1} \ge \sum_{i=1}^{N} \lambda_i^{k+1}
 $$
+
+が成り立ちます。
 
 以上より，すべての自然数 $n$ に対して $(\mathrm{Tr}\,X)^n \ge \mathrm{Tr}\,(X^n)$ が成り立ちます。
 

@@ -56,7 +56,7 @@ $$
 
 ### (1)
 
-$y_j(x) = J_n(\xi_{nj} x)$ および $y_\ell(x) = J_n(\xi_{n\ell} x)$ とおきます。ベッセルの微分方程式の変数を $z = \xi_{nj} x$ に変換すると，$\dfrac{d}{dz} = \dfrac{1}{\xi_{nj}}\dfrac{d}{dx}$ より次が成り立ちます。
+$y_j(x) = J_n(\xi_{nj} x)$ および $y_\ell(x) = J_n(\xi_{n\ell} x)$ とおきます。ベッセルの微分方程式の変数を $z = \xi_{nj} x$ に変換すると，$\dfrac{d}{dz} = \dfrac{1}{\xi_{nj}}\dfrac{d}{dx}$ より
 
 $$
 \begin{aligned}
@@ -64,6 +64,8 @@ $$
 \frac{d^2 y_j}{dx^2} + \frac{1}{x}\frac{dy_j}{dx} + \left(\xi_{nj}^2 - \frac{n^2}{x^2}\right)y_j &= 0
 \end{aligned}
 $$
+
+が成り立ちます。
 
 両辺に $x$ を掛けて，最初の2項を1つの微分にまとめます。
 
@@ -135,11 +137,13 @@ $$
 
 $\tilde{r} = \omega r$ と置換すると $n$ 次のベッセルの微分方程式になります。$r = 0$ で有限となる解は第1種ベッセル関数 $J_n(\omega r)$ だけです。境界条件 $u(a, \theta, t) = 0$ より $J_n(\omega a) = 0$ となるため，$\omega a$ は $J_n$ の正の零点 $\xi_{nj}$（$j = 1, 2, \dots$）に一致します。したがって，角振動数は $\omega_{nj} = \dfrac{\xi_{nj}}{a}$ です。
 
-以上を重ね合わせた一般解は次の形になります。
+以上を重ね合わせた一般解は
 
 $$
 u(r, \theta, t) = \sum_{j=1}^{\infty} A_{0j} J_0\left(\frac{\xi_{0j} r}{a}\right)\cos\left(\frac{\xi_{0j} t}{a}\right) + \sum_{n=1}^{\infty}\sum_{j=1}^{\infty} \bigl[A_{nj}\cos(n\theta) + B_{nj}\sin(n\theta)\bigr] J_n\left(\frac{\xi_{nj} r}{a}\right)\cos\left(\frac{\xi_{nj} t}{a}\right)
 $$
+
+の形になります。
 
 次に，展開係数 $A_{0j}, A_{nj}, B_{nj}$ を決めるため，規格化積分 $I_{nj} = \int_0^1 x \bigl[J_n(\xi_{nj} x)\bigr]^2\,dx$ を求めます。(1) の自己随伴方程式の両辺に $2x y_j'(x)$ を掛けます。
 
@@ -156,7 +160,7 @@ $$
 2\xi_{nj}^2 \int_0^1 x \bigl[y_j(x)\bigr]^2\,dx = \left[\bigl(x y_j'(x)\bigr)^2 + \left(\xi_{nj}^2 x^2 - n^2\right)\bigl(y_j(x)\bigr)^2\right]_0^1
 $$
 
-$x = 1$ では $J_n(\xi_{nj}) = 0$ より $y_j(1) = 0$ であり，$y_j'(1) = \xi_{nj} J_n'(\xi_{nj})$ です。また $x = 0$ では $x y_j'(x) \to 0$ であり，$n = 0$ のとき $n^2 = 0$，$n \ge 1$ のとき $J_n(0) = 0$ なので下端の寄与は $0$ です。したがって次が得られます。
+$x = 1$ では $J_n(\xi_{nj}) = 0$ より $y_j(1) = 0$ であり，$y_j'(1) = \xi_{nj} J_n'(\xi_{nj})$ です。また $x = 0$ では $x y_j'(x) \to 0$ であり，$n = 0$ のとき $n^2 = 0$，$n \ge 1$ のとき $J_n(0) = 0$ なので下端の寄与は $0$ です。したがって
 
 $$
 \begin{aligned}
@@ -165,11 +169,15 @@ $$
 \end{aligned}
 $$
 
-$r = ax$ と置換すると，(1) の直交関係と合わせて次が成り立ちます。
+が得られます。
+
+$r = ax$ と置換すると，(1) の直交関係と合わせて
 
 $$
 \int_0^a r J_n\left(\frac{\xi_{nj} r}{a}\right) J_n\left(\frac{\xi_{n\ell} r}{a}\right)dr = \frac{a^2}{2}\bigl[J_n'(\xi_{nj})\bigr]^2 \delta_{j\ell}
 $$
+
+が成り立ちます。
 
 初期条件 $u(r, \theta, 0) = F(r, \theta)$ に上式を当てはめます。
 
@@ -192,11 +200,13 @@ $$
 \end{aligned}
 $$
 
-以上より，求める解は次の通りです。
+以上より，求める解は
 
 $$
 \finalanswer{u(r, \theta, t) = \sum_{j=1}^{\infty} A_{0j} J_0\left(\frac{\xi_{0j} r}{a}\right)\cos\left(\frac{\xi_{0j} t}{a}\right) + \sum_{n=1}^{\infty}\sum_{j=1}^{\infty} \bigl[A_{nj}\cos(n\theta) + B_{nj}\sin(n\theta)\bigr] J_n\left(\frac{\xi_{nj} r}{a}\right)\cos\left(\frac{\xi_{nj} t}{a}\right)}
 $$
+
+となります。
 
 ただし各展開係数は次で与えられます。
 

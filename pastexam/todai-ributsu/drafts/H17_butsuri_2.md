@@ -60,11 +60,13 @@ $$
 
 ### (1)
 
-箱の内部ではポテンシャルが $0$ なので，1電子のシュレーディンガー方程式は次式になります。
+箱の内部ではポテンシャルが $0$ なので，1電子のシュレーディンガー方程式は
 
 $$
 -\frac{\hbar^2}{2m}\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}\right)\psi(x, y, z) = \varepsilon\psi(x, y, z)
 $$
+
+となります。
 
 平面波解 $\psi_{\boldsymbol{k}}(\boldsymbol{r}) = C e^{i(k_x x + k_y y + k_z z)}$ を代入し，周期的境界条件を課します。
 
@@ -72,17 +74,21 @@ $$
 e^{ik_x L} = e^{ik_y L} = e^{ik_z L} = 1
 $$
 
-したがって，波数ベクトル $\boldsymbol{k} = (k_x, k_y, k_z)$ は整数 $n_x, n_y, n_z$ を用いて次のように離散化されます。
+したがって，波数ベクトル $\boldsymbol{k} = (k_x, k_y, k_z)$ は整数 $n_x, n_y, n_z$ を用いて
 
 $$
 k_x = \frac{2\pi}{L}n_x, \qquad k_y = \frac{2\pi}{L}n_y, \qquad k_z = \frac{2\pi}{L}n_z \qquad (n_x, n_y, n_z = 0, \pm 1, \pm 2, \dots)
 $$
 
-箱の体積 $L^3$ にわたる規格化条件 $\int_0^L\int_0^L\int_0^L |\psi_{\boldsymbol{k}}|^2\,dx\,dy\,dz = 1$ より $|C|^2 L^3 = 1$ なので，$C = \dfrac{1}{L^{3/2}}$ です。また各波数 $\boldsymbol{k}$ には上向きと下向きの2つのスピン状態があります。以上より，固有関数と固有エネルギーは次式となります。
+と離散化されます。
+
+箱の体積 $L^3$ にわたる規格化条件 $\int_0^L\int_0^L\int_0^L |\psi_{\boldsymbol{k}}|^2\,dx\,dy\,dz = 1$ より $|C|^2 L^3 = 1$ なので，$C = \dfrac{1}{L^{3/2}}$ です。また各波数 $\boldsymbol{k}$ には上向きと下向きの2つのスピン状態があります。以上より，固有関数と固有エネルギーは
 
 $$
 \finalanswer{\psi_{\boldsymbol{k}}(\boldsymbol{r}) = \frac{1}{L^{3/2}}e^{i\boldsymbol{k}\cdot\boldsymbol{r}}, \qquad \varepsilon_{\boldsymbol{k}} = \frac{\hbar^2 \boldsymbol{k}^2}{2m} = \frac{2\pi^2\hbar^2}{mL^2}(n_x^2 + n_y^2 + n_z^2) \quad (n_x, n_y, n_z \in \mathbb{Z})}
 $$
+
+となります。
 
 ### (2)
 
@@ -107,11 +113,13 @@ g(\varepsilon) &= \frac{dG(\varepsilon)}{d\varepsilon} \\
 \end{aligned}
 $$
 
-したがって，状態密度 $g(\varepsilon)$ は次式となります。
+したがって，状態密度 $g(\varepsilon)$ は
 
 $$
 \finalanswer{g(\varepsilon) = \frac{1}{2\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{\varepsilon} = \frac{m\sqrt{2m\varepsilon}}{\pi^2\hbar^3}}
 $$
+
+となります。
 
 ### (3)
 
@@ -137,11 +145,13 @@ $$
 \frac{2m\mu_0}{\hbar^2} = (3\pi^2 n)^{2/3}
 $$
 
-したがって，$\mu_0$ と $n$ の関係は次式となります。
+したがって，$\mu_0$ と $n$ の関係は
 
 $$
 \finalanswer{\mu_0 = \frac{\hbar^2}{2m}(3\pi^2 n)^{2/3}}
 $$
+
+となります。
 
 ### (4)
 
@@ -155,15 +165,17 @@ $$
 
 すなわち $k_z > \sqrt{\dfrac{2mV}{\hbar^2}}$ となります。一方，$x$ 方向と $y$ 方向の波数 $k_x, k_y$ は表面に平行な運動に対応するため，$-\infty < k_x < \infty$，$-\infty < k_y < \infty$ のすべての値をとることができます。
 
-この領域の電子は単位時間・単位面積あたり $v_z = \dfrac{\hbar k_z}{m}$ の流束で表面を通過するため，外部へ流れ出す電子の数 $J_n$ は次の3次元波数積分で表されます。
+この領域の電子は単位時間・単位面積あたり $v_z = \dfrac{\hbar k_z}{m}$ の流束で表面を通過するため，外部へ流れ出す電子の数 $J_n$ は
 
 $$
 \finalanswer{J_n = \frac{2}{(2\pi)^3}\int_{-\infty}^{\infty}dk_x\int_{-\infty}^{\infty}dk_y\int_{\sqrt{2mV}/\hbar}^{\infty}dk_z\, v_z f(\varepsilon)}
 $$
 
+の3次元波数積分で表されます。
+
 ### (5)
 
-設問4の積分領域では $k_z > \sqrt{\dfrac{2mV}{\hbar^2}}$ なので，すべての電子のエネルギーは $\varepsilon = \dfrac{\hbar^2(k_x^2 + k_y^2 + k_z^2)}{2m} > V$ を満たします。仮定 $k_{\mathrm{B}}T \ll V - \mu$ より $\dfrac{\varepsilon - \mu}{k_{\mathrm{B}}T} > \dfrac{V - \mu}{k_{\mathrm{B}}T} \gg 1$ なので，フェルミ分布関数 $f(\varepsilon)$ の分母の $1$ を無視して次のように近似することができます。
+設問4の積分領域では $k_z > \sqrt{\dfrac{2mV}{\hbar^2}}$ なので，すべての電子のエネルギーは $\varepsilon = \dfrac{\hbar^2(k_x^2 + k_y^2 + k_z^2)}{2m} > V$ を満たします。仮定 $k_{\mathrm{B}}T \ll V - \mu$ より $\dfrac{\varepsilon - \mu}{k_{\mathrm{B}}T} > \dfrac{V - \mu}{k_{\mathrm{B}}T} \gg 1$ なので，フェルミ分布関数 $f(\varepsilon)$ の分母の $1$ を無視して
 
 $$
 \begin{aligned}
@@ -172,6 +184,8 @@ f(\varepsilon) &= \frac{1}{\exp\!\left(\dfrac{\varepsilon - \mu}{k_{\mathrm{B}}T
 &= \exp\!\left(\frac{\mu}{k_{\mathrm{B}}T}\right)\exp\!\left(-\frac{\hbar^2 k_x^2}{2mk_{\mathrm{B}}T}\right)\exp\!\left(-\frac{\hbar^2 k_y^2}{2mk_{\mathrm{B}}T}\right)\exp\!\left(-\frac{\hbar^2 k_z^2}{2mk_{\mathrm{B}}T}\right)
 \end{aligned}
 $$
+
+と近似することができます。
 
 これを設問4の積分に代入すると，$k_x, k_y, k_z$ の3つの積分の積に分離されます。
 

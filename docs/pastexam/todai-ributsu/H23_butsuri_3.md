@@ -65,7 +65,7 @@ $xy$ 面内の速度を複素数 $u=v_x+iv_y$ にまとめると，$\boldsymbol{
 電場が存在しないとき，粒子が受けるローレンツ力 $\boldsymbol{F} = q\boldsymbol{v} \times \boldsymbol{B}$ は常に速度ベクトル $\boldsymbol{v}$ に直交しています。したがって力が粒子にする単位時間あたりの仕事 $\boldsymbol{F} \cdot \boldsymbol{v} = q(\boldsymbol{v} \times \boldsymbol{B}) \cdot \boldsymbol{v}$ は常に $0$ であり，運動エネルギー $\dfrac{1}{2}m\boldsymbol{v}^2$ は変化しません。
 
 ### (2)
-$\omega \equiv \dfrac{qB}{m} > 0$ とおきます。$\boldsymbol{E} = \boldsymbol{0}$，$\boldsymbol{B} = (0, 0, B)$ のときの運動方程式は各成分で次のようになります。
+$\omega \equiv \dfrac{qB}{m} > 0$ とおきます。$\boldsymbol{E} = \boldsymbol{0}$，$\boldsymbol{B} = (0, 0, B)$ のときの運動方程式は各成分で
 
 $$
 \begin{aligned}
@@ -74,6 +74,8 @@ $$
 \frac{dv_z}{dt} &= 0
 \end{aligned}
 $$
+
+となります。
 
 $z$ 成分は初期条件 $z(0) = 0, v_z(0) = 0$ より $v_z(t) = 0$，$z(t) = 0$ です。$x, y$ 成分について $u = v_x + i v_y$ を導入すると $\dfrac{du}{dt} = -i\omega u$ となり，初期条件 $u(0) = i v_0$ より $u(t) = i v_0 e^{-i\omega t}$ です。実部と虚部をとって速度と位置を求めます。
 
@@ -102,7 +104,7 @@ v_0 &= -\omega a \\
 \end{aligned}
 $$
 
-が得られます。これを代入すると，位置と速度は次のようになります。
+が得られます。これを代入すると，位置と速度は
 
 $$
 \begin{aligned}
@@ -110,6 +112,8 @@ $$
 \boldsymbol{v}(t) &= \bigl(-a\omega\sin(\omega t),\; -a\omega\cos(\omega t),\; 0\bigr)
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{\boldsymbol{x}(t) = \bigl(a\cos(\omega t),\; -a\sin(\omega t),\; 0\bigr), \qquad \boldsymbol{v}(t) = \bigl(-a\omega\sin(\omega t),\; -a\omega\cos(\omega t),\; 0\bigr), \qquad v_0 = -\frac{qB}{m}a \quad \left(\omega = \frac{qB}{m}\right)}
@@ -125,11 +129,13 @@ $$
 \end{aligned}
 $$
 
-となり，$z$ 成分は $v_z(t) = 0$，$z(t) = 0$ のままです。$u = v_x + i v_y$ についてまとめると次式になります。
+となり，$z$ 成分は $v_z(t) = 0$，$z(t) = 0$ のままです。$u = v_x + i v_y$ についてまとめると
 
 $$
 \frac{du}{dt}=\frac{qE}{m}-i\omega u
 $$
+
+となります。
 
 $\omega=qB/m$ を使って定数項を吸収します。
 
@@ -204,7 +210,7 @@ f_z(t) &= 0
 \end{aligned}
 $$
 
-1周期 $T = \dfrac{2\pi}{\omega_0}$ にわたる時間平均を計算します。$\dfrac{1}{T}\displaystyle\int_0^T \cos^2(\omega_0 t)\,dt = \dfrac{1}{2}$，$\dfrac{1}{T}\displaystyle\int_0^T \cos(\omega_0 t)\sin(\omega_0 t)\,dt = 0$ より，次式が得られます。
+1周期 $T = \dfrac{2\pi}{\omega_0}$ にわたる時間平均を計算します。$\dfrac{1}{T}\displaystyle\int_0^T \cos^2(\omega_0 t)\,dt = \dfrac{1}{2}$，$\dfrac{1}{T}\displaystyle\int_0^T \cos(\omega_0 t)\sin(\omega_0 t)\,dt = 0$ より
 
 $$
 \begin{aligned}
@@ -214,6 +220,8 @@ $$
 \langle f_z \rangle &= 0
 \end{aligned}
 $$
+
+が得られます。
 
 $$
 \finalanswer{\begin{aligned}

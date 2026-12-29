@@ -59,11 +59,13 @@ $$
 
 最近接格子点の組 $\langle i, j \rangle$ において，積 $\sigma_i\sigma_j$ は A-A または B-B の同種原子対のとき $+1$，A-B の異種原子対のとき $-1$ となります。したがって，1つの最近接対の相互作用エネルギー $E_{ij}$ は $\sigma_i\sigma_j$ の1次式 $P\sigma_i\sigma_j + Q$ で表すことができます。
 
-同種対のエネルギーが $a$，異種対のエネルギーが $b$ なので，$P, Q$ は次の連立方程式を満たします。
+同種対のエネルギーが $a$，異種対のエネルギーが $b$ なので，$P, Q$ は
 
 $$
 P + Q = a, \qquad -P + Q = b
 $$
+
+を満たします。
 
 2式の差と和をとって $P, Q$ を求めます。
 
@@ -75,7 +77,7 @@ $$
 
 ### (2)
 
-合金中の A 原子と B 原子の個数は等しく，それぞれ $\dfrac{N}{2}$ 個です。したがって，$\sigma_i$ の平均値 $p$ は次式となります。
+合金中の A 原子と B 原子の個数は等しく，それぞれ $\dfrac{N}{2}$ 個です。したがって，$\sigma_i$ の平均値 $p$ は
 
 $$
 \begin{aligned}
@@ -84,6 +86,8 @@ p &= \frac{1}{N}\sum_{i=1}^{N} \sigma_i \\
 &= 0
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{p = 0}
@@ -125,7 +129,7 @@ F &= -k_{\mathrm{B}}T\log Z \\
 \end{aligned}
 $$
 
-したがって，$Z$ と $F$ は次式となります。
+したがって，$Z$ と $F$ は
 
 $$
 \finalanswer{
@@ -135,6 +139,8 @@ F &= \frac{3}{2}N(a + b) + \frac{3}{2}N(b - a)m^2 - N k_{\mathrm{B}}T\log\!\left
 \end{aligned}
 }
 $$
+
+となります。
 
 ### (4)
 
@@ -156,11 +162,13 @@ F &= \frac{3}{2}N(a + b) + \frac{3}{2}N(b - a)m^2 - N k_{\mathrm{B}}T\left\{\log
 \end{aligned}
 $$
 
-したがって，係数 $u, v, w$ は次式となります。
+したがって，係数 $u, v, w$ は
 
 $$
 \finalanswer{u = \frac{3}{2}N(a + b) - N k_{\mathrm{B}}T\log 2, \quad v = \frac{3}{2}N(b - a)\left(1 - \frac{3(b - a)}{k_{\mathrm{B}}T}\right), \quad w = \frac{27N(b - a)^4}{4(k_{\mathrm{B}}T)^3}}
 $$
+
+となります。
 
 ### (5)
 
@@ -192,11 +200,13 @@ m^2 &= -\frac{v}{2w} \\
 \end{aligned}
 $$
 
-したがって，最小値を与える $m$ は次式となります。
+したがって，最小値を与える $m$ は
 
 $$
 \finalanswer{m = \begin{cases} 0 & \bigl(k_{\mathrm{B}}T \ge 3(b - a)\bigr) \\[6pt] \pm\dfrac{k_{\mathrm{B}}T}{3(b - a)}\sqrt{3 - \dfrac{k_{\mathrm{B}}T}{b - a}} & \bigl(k_{\mathrm{B}}T < 3(b - a)\bigr) \end{cases}}
 $$
+
+となります。
 
 $k_{\mathrm{B}}T > 2(b - a)$ の範囲では，$T$ が $T_c$ より下がると $m$ は $0$ から $\pm\sqrt{3(1 - T/T_c)}$ のように連続的に立ち上がって2つの枝に分岐し，$k_{\mathrm{B}}T = 2(b - a)$ で $|m| = \dfrac{2}{3}$ に達します。$m$ と $k_{\mathrm{B}}T$ の関係のグラフは次のようになります。
 

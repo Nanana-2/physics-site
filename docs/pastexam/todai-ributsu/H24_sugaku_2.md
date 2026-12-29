@@ -146,11 +146,13 @@ P^{-1}\frac{\partial\boldsymbol{u}}{\partial t} + P^{-1} A P \frac{\partial\bold
 \end{aligned}
 $$
 
-成分ごとに書くと次の2式になります。
+成分ごとに書くと
 
 $$
 \finalanswer{\frac{\partial s_1}{\partial t} + 2\frac{\partial s_1}{\partial x} = 0, \qquad \frac{\partial s_2}{\partial t} - 2\frac{\partial s_2}{\partial x} = 0}
 $$
+
+の2式になります。
 
 ### (1)(iii)
 
@@ -307,11 +309,13 @@ h(x, t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} \sqrt{\pi}\,e^{-\left(\frac{1}{
 \end{aligned}
 $$
 
-$D = 1$ と $D = 2$ を代入すると，$g_1, g_2$ は次のようになります。
+$D = 1$ と $D = 2$ を代入すると，$g_1, g_2$ は
 
 $$
 g_1(x, t) = \frac{1}{\sqrt{1 + 4t}}\exp\!\left(-\frac{x^2}{1 + 4t}\right), \qquad g_2(x, t) = -\frac{1}{\sqrt{1 + 8t}}\exp\!\left(-\frac{x^2}{1 + 8t}\right)
 $$
+
+となります。
 
 最後に $\boldsymbol{f} = Q\boldsymbol{g}$ を計算して $f_1(x, t), f_2(x, t)$ を求めます。
 

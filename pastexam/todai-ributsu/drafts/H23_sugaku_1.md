@@ -62,11 +62,13 @@ A^2\boldsymbol{v}&=\lambda A\boldsymbol{v}\\
 \end{aligned}
 $$
 
-$A^2=E$ より，次の関係が得られます。
+$A^2=E$ より
 
 $$
 \boldsymbol{v}=\lambda^2\boldsymbol{v}
 $$
+
+という関係が得られます。
 
 左辺へ移すと $(\lambda^2-1)\boldsymbol{v}=\boldsymbol{0}$ です。
 
@@ -136,7 +138,7 @@ D^2 &= (A + iB)(A + iB) \\
 \end{aligned}
 $$
 
-次に $D \neq O$ であることを背理法で示します。仮に $D = O$ であるとすると，$A = -iB$ が成り立ちます。両辺を2乗すると次式になります。
+次に $D \neq O$ であることを背理法で示します。仮に $D = O$ であるとすると，$A = -iB$ が成り立ちます。両辺を2乗すると
 
 $$
 \begin{aligned}
@@ -146,14 +148,18 @@ E &= -E
 \end{aligned}
 $$
 
+となります。
+
 これは矛盾するので，$D \neq O$ です。
 
 ### (4)(i)
-$D\boldsymbol{p}=\boldsymbol{0}$ と $D=A+iB$ より，次の関係が得られます。
+$D\boldsymbol{p}=\boldsymbol{0}$ と $D=A+iB$ より
 
 $$
 (A+iB)\boldsymbol{p}=\boldsymbol{0}
 $$
+
+という関係が得られます。
 
 したがって $A\boldsymbol{p}=-iB\boldsymbol{p}$ です。この関係を使って $C\boldsymbol{p}$ を計算します。
 
@@ -212,7 +218,7 @@ $$
 $n = 2$ のとき，$\boldsymbol{p}, \boldsymbol{q}$ は設問 (4)(ii) より互いに線型独立な2次元縦ベクトルです。2次元正方行列 $P = (\boldsymbol{p}\ \boldsymbol{q})$ の列ベクトルが線型独立なので，$\operatorname{rank} P = 2$ であり $P$ は正則です。
 
 ### (5)(ii)
-設問 (4)(i) より $CP$ は次のように計算されます。
+設問 (4)(i) より $CP$ は
 
 $$
 \begin{aligned}
@@ -223,11 +229,15 @@ CP &= (C\boldsymbol{p}\quad C\boldsymbol{q}) \\
 \end{aligned}
 $$
 
-両辺に左から $P^{-1}$ を掛けると次式が得られます。
+と計算されます。
+
+両辺に左から $P^{-1}$ を掛けると
 
 $$
 \finalanswer{P^{-1} C P = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}}
 $$
+
+が得られます。
 
 ### (5)(iii)
 まず $(A + iB)$ を $\boldsymbol{p}$ と $\boldsymbol{q}$ に作用させます。
@@ -239,7 +249,7 @@ $$
 \end{aligned}
 $$
 
- です。$\boldsymbol{q}$ への作用は次のように計算します。
+ です。$\boldsymbol{q}$ への作用は
 
 $$
 \begin{aligned}
@@ -251,7 +261,9 @@ $$
 \end{aligned}
 $$
 
-よって，列ベクトルを並べると次の式になります。
+ のように計算します。
+
+よって，列ベクトルを並べると
 
 $$
 \begin{aligned}
@@ -260,11 +272,15 @@ $$
 \end{aligned}
 $$
 
-左から $P^{-1}$ を掛けると，次式が得られます。
+となります。
+
+左から $P^{-1}$ を掛けると
 
 $$
 P^{-1}(A + iB)P = \begin{pmatrix} 0 & 2 \\ 0 & 0 \end{pmatrix}
 $$
+
+が得られます。
 
 次に $(A - iB)$ を $\boldsymbol{p}$ と $\boldsymbol{q}$ に作用させます。定義より $(A - iB)\boldsymbol{p} = 2\boldsymbol{q}$ です。また 
 
@@ -284,7 +300,7 @@ $$
 \end{aligned}
 $$
 
-です。よって，列ベクトルを並べると次の式になります。
+です。よって，列ベクトルを並べると
 
 $$
 \begin{aligned}
@@ -293,11 +309,15 @@ $$
 \end{aligned}
 $$
 
-左から $P^{-1}$ を掛けると，次式が得られます。
+となります。
+
+左から $P^{-1}$ を掛けると
 
 $$
 P^{-1}(A - iB)P = \begin{pmatrix} 0 & 0 \\ 2 & 0 \end{pmatrix}
 $$
+
+が得られます。
 
 これら2式の和と差から $P^{-1} A P$ と $P^{-1} B P$ を求めます。
 

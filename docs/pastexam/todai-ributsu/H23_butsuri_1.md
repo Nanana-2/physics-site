@@ -95,11 +95,13 @@ $\boldsymbol{p}$ によらない積分は定数 $C$ を含みます。求めた�
 </div>
 
 ### (1)
-座標固有状態の完全性関係は次のとおりです。
+座標固有状態の完全性関係は
 
 $$
 \int d^3x\,|\boldsymbol{x}\rangle\langle\boldsymbol{x}|=1
 $$
+
+となります。
 
 座標状態と運動量状態の内積は，問題文の関係の複素共役をとります。
 
@@ -147,11 +149,13 @@ $$
 h(\boldsymbol{p}) \equiv \int d^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}} g(\boldsymbol{x})
 $$
 
- と定義すれば，次式が得られます。
+ と定義すれば
 
 $$
 \langle\boldsymbol{p}|\hat{V}|\boldsymbol{p}'\rangle = -\frac{1}{(2\pi)^3}\frac{\lambda}{2m} h(\boldsymbol{p}) h(-\boldsymbol{p}')
 $$
+
+ が得られます。
 
 ### (3)
 運動量表示のシュレーディンガー方程式に $E = -\dfrac{\nu^2}{2m}$ と設問2の結果を代入します。
@@ -172,11 +176,13 @@ $$
 C \equiv \frac{\lambda}{(2\pi)^3}\int d^3 p'\, h(-\boldsymbol{p}')\langle\boldsymbol{p}'|\psi\rangle
 $$
 
- とおきます。両辺に $2m$ を掛けて $\boldsymbol{p}^2 + \nu^2 > 0$ で割ると，次式が得られます。
+ とおきます。両辺に $2m$ を掛けて $\boldsymbol{p}^2 + \nu^2 > 0$ で割ると
 
 $$
 \langle\boldsymbol{p}|\psi\rangle = C\frac{h(\boldsymbol{p})}{\boldsymbol{p}^2 + \nu^2}
 $$
+
+ が得られます。
 
 ### (4)
 $p = |\boldsymbol{p}|$，$r = |\boldsymbol{x}|$ とおき，$\boldsymbol{p}$ の向きを極軸とする球座標 $(r, \theta, \phi)$ を用いて $h(\boldsymbol{p})$ を計算します。
@@ -194,7 +200,7 @@ h(\boldsymbol{p}) &= \int d^3 x\, e^{-i\boldsymbol{p}\cdot\boldsymbol{x}}\frac{e
 \end{aligned}
 $$
 
-ここで $t=\cos\theta$ と置換しました。$p=0$ では角度積分を先に行うと，次の式になります。
+ここで $t=\cos\theta$ と置換しました。$p=0$ では角度積分を先に行うと
 
 $$
 \begin{aligned}
@@ -202,6 +208,8 @@ h(\boldsymbol{0})&=\int_0^\infty re^{-\mu r}\,dr\\
 &=\frac1{\mu^2}
 \end{aligned}
 $$
+
+となります。
 
 したがって $p=0$ でも同じ式に一致します。
 
@@ -240,11 +248,13 @@ $$
 \mu+|\nu|=\sqrt{\frac{\lambda}{8\pi\mu}}
 $$
 
-$|\nu|$ について解くと，次の式になります。
+$|\nu|$ について解くと
 
 $$
 |\nu|=\sqrt{\frac{\lambda}{8\pi\mu}}-\mu
 $$
+
+となります。
 
 束縛状態が存在するためには $E = -\dfrac{\nu^2}{2m} < 0$ すなわち $|\nu| > 0$ が必要です。
 
@@ -252,11 +262,13 @@ $$
 \sqrt{\frac{\lambda}{8\pi\mu}}>\mu
 $$
 
-$\lambda$ に対する条件は次のとおりです。
+$\lambda$ に対する条件は
 
 $$
 \lambda>8\pi\mu^3
 $$
+
+となります。
 
 $$
 \finalanswer{|\nu| = \sqrt{\frac{\lambda}{8\pi\mu}} - \mu, \qquad \lambda > 8\pi\mu^3}
@@ -289,7 +301,7 @@ $$
 
 $|\nu| = \mu$ のときは $|\nu| \to \mu$ の極限をとることで $\langle\boldsymbol{x}|\psi\rangle = \dfrac{(2\pi)^{3/2} C}{8\pi\mu} e^{-\mu r}$ となります。
 
-波動関数の全体の定数を選び，$a=|\nu|$ とおいて，形を表す関数を次のように定めます。
+波動関数の全体の定数を選び，$a=|\nu|$ とおいて，形を表す関数を
 
 $$
 f(r)=\begin{cases}
@@ -297,6 +309,8 @@ f(r)=\begin{cases}
 e^{-\mu r} & (a=\mu)
 \end{cases}
 $$
+
+と定めます。
 
 どちらの場合も $f(0)=1$ です。次の積分表示から，$r>0$ で正の値をとり，単調に減少して $0$ に近づくことが分かります。
 

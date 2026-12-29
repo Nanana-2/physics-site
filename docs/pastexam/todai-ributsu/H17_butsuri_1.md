@@ -54,11 +54,13 @@ $$
 
 ### (1)
 
-1次元の確率密度の流れ $j(x)$ は次式で定義されます。
+1次元の確率密度の流れ $j(x)$ は
 
 $$
 j(x) = \frac{\hbar}{2mi}\left(\psi^*\frac{d\psi}{dx} - \psi\frac{d\psi^*}{dx}\right)
 $$
+
+と定義されます。
 
 入射波 $\psi_{\mathrm{in}} = e^{ikx}$，反射波 $\psi_{\mathrm{ref}} = R e^{-ikx}$，透過波 $\psi_{\mathrm{tr}} = T e^{ikx}$ のそれぞれについて計算します。
 
@@ -114,11 +116,13 @@ $$
 
 ### (3)
 
-エネルギー固有値を $E$ とします。井戸の外側 $|x| > a/2$ では $V(x) = 0$ なので $E = \dfrac{\hbar^2 k^2}{2m}$ です。井戸の内側 $-a/2 \le x \le a/2$ では $V(x) = -V_0$ なので，シュレーディンガー方程式 $-\dfrac{\hbar^2}{2m}\dfrac{d^2\psi}{dx^2} - V_0\psi = E\psi$ に $\psi = \alpha e^{ipx} + \beta e^{-ipx}$ を代入すると次式が成り立ちます。
+エネルギー固有値を $E$ とします。井戸の外側 $|x| > a/2$ では $V(x) = 0$ なので $E = \dfrac{\hbar^2 k^2}{2m}$ です。井戸の内側 $-a/2 \le x \le a/2$ では $V(x) = -V_0$ なので，シュレーディンガー方程式 $-\dfrac{\hbar^2}{2m}\dfrac{d^2\psi}{dx^2} - V_0\psi = E\psi$ に $\psi = \alpha e^{ipx} + \beta e^{-ipx}$ を代入すると
 
 $$
 \frac{\hbar^2 p^2}{2m} - V_0 = \frac{\hbar^2 k^2}{2m}
 $$
+
+が成り立ちます。
 
 これを $p^2$ について解きます。
 
@@ -126,11 +130,13 @@ $$
 p^2 = k^2 + \frac{2mV_0}{\hbar^2}
 $$
 
-$p > 0$ をとると，$p$ は次式となります。
+$p > 0$ をとると，$p$ は
 
 $$
 \finalanswer{p = \sqrt{k^2 + \frac{2mV_0}{\hbar^2}}}
 $$
+
+となります。
 
 ### (4)
 
@@ -184,11 +190,13 @@ $$
 T = \frac{e^{-ika}}{\cos(pa) - \dfrac{i}{2}\left(\dfrac{k}{p} + \dfrac{p}{k}\right)\sin(pa)}
 $$
 
-与えられた表式と比べると，$A$ と $B$ は次式となります。
+与えられた表式と比べると，$A$ と $B$ は
 
 $$
 \finalanswer{A = 1, \qquad B = \frac{1}{2}\left(\frac{k}{p} + \frac{p}{k}\right) = \frac{k^2 + p^2}{2kp}}
 $$
+
+となります。
 
 ### (5)
 
@@ -222,21 +230,25 @@ $$
 k^2 = \left(\frac{n\pi}{a}\right)^2 - \frac{2mV_0}{\hbar^2}
 $$
 
-$k > 0$ となるためには $\dfrac{n\pi}{a} > \sqrt{\dfrac{2mV_0}{\hbar^2}}$，すなわち自然数 $n$ が $n > \dfrac{a}{\pi}\sqrt{\dfrac{2mV_0}{\hbar^2}}$ を満たす必要があります。よって求める条件は，この範囲の自然数 $n$ を用いて次式となります。
+$k > 0$ となるためには $\dfrac{n\pi}{a} > \sqrt{\dfrac{2mV_0}{\hbar^2}}$，すなわち自然数 $n$ が $n > \dfrac{a}{\pi}\sqrt{\dfrac{2mV_0}{\hbar^2}}$ を満たす必要があります。よって求める条件は，この範囲の自然数 $n$ を用いて
 
 $$
 \finalanswer{k = \sqrt{\left(\frac{n\pi}{a}\right)^2 - \frac{2mV_0}{\hbar^2}}}
 $$
 
+となります。
+
 完全透過が起こる物理的理由は次の通りです。井戸内の波長を $\lambda_{\mathrm{in}} = \dfrac{2\pi}{p}$ とすると，条件 $pa = n\pi$ は $a = n\dfrac{\lambda_{\mathrm{in}}}{2}$ すなわち井戸の幅 $a$ が井戸内の半波長の整数倍になるときに対応します。このとき，井戸の左端 $x = -a/2$ で反射される波と，井戸内を往復して右端 $x = a/2$ で反射されて戻ってくる波との位相差が $\pi$ の奇数倍となり，反射波同士が互いに打ち消し合うため，反射が消えて完全透過が起こります。
 
 ### (6)
 
-設問5で得た透過率は，次式で表されます。
+設問5で得た透過率は
 
 $$
 |T|^2 = \frac{1}{1 + \dfrac{(p^2 - k^2)^2}{4k^2 p^2}\sin^2(pa)}
 $$
+
+と表されます。
 
 $p^2 - k^2 = \dfrac{2mV_0}{\hbar^2}$ は一定なので，$k \to 0$ では一般に $\sin(a\sqrt{2mV_0}/\hbar) \neq 0$ のとき分母が発散して $|T|^2 \to 0$ となります。$k$ が増加すると，設問5の共鳴波数 $k_1, k_2, k_3, \dots$ で $|T|^2 = 1$ に達しながら振動します。また $k \to \infty$ では $\dfrac{(p^2 - k^2)^2}{4k^2 p^2} \propto \dfrac{1}{k^4} \to 0$ となるため，谷の深さは次第に浅くなり $|T|^2$ は $1$ に漸近します。概形は次の図のようになります。
 

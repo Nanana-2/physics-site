@@ -75,7 +75,7 @@ s(T \to 0) &= \lim_{N \to \infty} \frac{k_{\mathrm{B}}\ln W}{N} \\
 \end{aligned}
 $$
 
-一方，$T \to \infty$ の極限では各格子点が独立に $+1, -1$ の2通りの値を等確率でとるため，全微視的状態数は $W = 2^N$ となります。したがって1格子点当たりのエントロピーは次の通りです。
+一方，$T \to \infty$ の極限では各格子点が独立に $+1, -1$ の2通りの値を等確率でとるため，全微視的状態数は $W = 2^N$ となります。したがって1格子点当たりのエントロピーは
 
 $$
 \begin{aligned}
@@ -83,6 +83,8 @@ s(T \to \infty) &= \frac{k_{\mathrm{B}}\ln(2^N)}{N} \\
 &= k_{\mathrm{B}}\ln 2
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{T \to 0:\ s = 0,\qquad T \to \infty:\ s = k_{\mathrm{B}}\ln 2}
@@ -104,19 +106,23 @@ $T \to 0$ の極限では $-TS$ の寄与が小さくなって $0$ に近づき�
 
 ### (2)(a)
 
-3次元単純立方格子では，原点の格子点 $\sigma_0$ に最近接する格子点は上下・左右・前後の合計 $z = 6$ 個です。原点と最近接格子点の間の相互作用および原点に働く磁場を取り出すと，部分系のハミルトニアン $H(\sigma_0)$ は次のように表されます。
+3次元単純立方格子では，原点の格子点 $\sigma_0$ に最近接する格子点は上下・左右・前後の合計 $z = 6$ 個です。原点と最近接格子点の間の相互作用および原点に働く磁場を取り出すと，部分系のハミルトニアン $H(\sigma_0)$ は
 
 $$
 H(\sigma_0) = -J\sigma_0 \sum_{\delta = 1}^{6} \sigma_\delta - h\sigma_0
 $$
 
-ここで $\delta$ は原点の6個の最近接格子点にわたる和を表します。原点以外の磁気モーメント $\sigma_\delta$ を平均値 $m$ で置き換えると，有効ハミルトニアンは次の形になります。
+と表されます。
+
+ここで $\delta$ は原点の6個の最近接格子点にわたる和を表します。原点以外の磁気モーメント $\sigma_\delta$ を平均値 $m$ で置き換えると，有効ハミルトニアンは
 
 $$
 H(\sigma_0) = -(6Jm + h)\sigma_0
 $$
 
-これは原点に有効磁場 $h_{\mathrm{eff}} = 6Jm + h$ が働いている1スピン系に相当します。逆温度 $\beta = \dfrac{1}{k_{\mathrm{B}}T}$ を用いると，この部分系の分配関数 $Z_0$ は次の通りです。
+の形になります。
+
+これは原点に有効磁場 $h_{\mathrm{eff}} = 6Jm + h$ が働いている1スピン系に相当します。逆温度 $\beta = \dfrac{1}{k_{\mathrm{B}}T}$ を用いると，この部分系の分配関数 $Z_0$ は
 
 $$
 \begin{aligned}
@@ -126,7 +132,9 @@ Z_0 &= \sum_{\sigma_0 = \pm 1} e^{-\beta H(\sigma_0)} \\
 \end{aligned}
 $$
 
-したがって，$\sigma_0$ の熱力学的平均 $\langle \sigma_0 \rangle$ は次のように計算されます。
+となります。
+
+したがって，$\sigma_0$ の熱力学的平均 $\langle \sigma_0 \rangle$ は
 
 $$
 \begin{aligned}
@@ -135,6 +143,8 @@ $$
 &= \tanh\left(\frac{6Jm + h}{k_{\mathrm{B}}T}\right)
 \end{aligned}
 $$
+
+と計算されます。
 
 $$
 \finalanswer{\langle \sigma_0 \rangle = \tanh\left(\frac{6Jm + h}{k_{\mathrm{B}}T}\right)}
@@ -150,11 +160,13 @@ $$
 
 ### (2)(c)
 
-$h = 0$ のとき，(2)(b) の方程式は次のようになります。
+$h = 0$ のとき，(2)(b) の方程式は
 
 $$
 m = \tanh\left(\frac{6J}{k_{\mathrm{B}}T}m\right)
 $$
+
+となります。
 
 両辺のグラフ $y = m$ と $y = \tanh\left(\dfrac{6J}{k_{\mathrm{B}}T}m\right)$ の交点を調べます。原点 $m = 0$ における右辺の傾きは $\dfrac{6J}{k_{\mathrm{B}}T}$ です。
 

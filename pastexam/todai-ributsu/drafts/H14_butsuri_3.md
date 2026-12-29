@@ -125,11 +125,13 @@ $$
 \oint_{C} \boldsymbol{E}\cdot d\boldsymbol{\ell} = -\iint_{S} \frac{\partial\boldsymbol{B}}{\partial t}\cdot\hat{\boldsymbol{n}}_S\,dS
 $$
 
-幅 $\delta \to 0$ の極限をとります。$x < 0$ の全電場は $\boldsymbol{E}_0 + \boldsymbol{E}_2$，$x > 0$ の全電場は $\boldsymbol{E}_1$ であり，境界に垂直な辺の寄与は $\delta \to 0$ で $0$ になります。また，$\dfrac{\partial\boldsymbol{B}}{\partial t}$ は有限なので右辺の面積分は面積 $\delta\Delta\ell \to 0$ とともに $0$ になります。したがって左辺は次式になります。
+幅 $\delta \to 0$ の極限をとります。$x < 0$ の全電場は $\boldsymbol{E}_0 + \boldsymbol{E}_2$，$x > 0$ の全電場は $\boldsymbol{E}_1$ であり，境界に垂直な辺の寄与は $\delta \to 0$ で $0$ になります。また，$\dfrac{\partial\boldsymbol{B}}{\partial t}$ は有限なので右辺の面積分は面積 $\delta\Delta\ell \to 0$ とともに $0$ になります。したがって左辺は
 
 $$
 \bigl\{\boldsymbol{E}_1(0, y, z, t) - \boldsymbol{E}_0(0, y, z, t) - \boldsymbol{E}_2(0, y, z, t)\bigr\}\cdot\hat{\boldsymbol{t}}\,\Delta\ell = 0
 $$
+
+となります。
 
 境界に平行な任意の方向 $\hat{\boldsymbol{t}}$ に対してこれが成り立つため，式 (1) が成立します。
 
@@ -145,11 +147,13 @@ $$
 \epsilon_0\iint_{\partial V} \boldsymbol{E}\cdot d\boldsymbol{S} = \iiint_{V} \rho\,dV
 $$
 
-厚さ $\delta \to 0$ の極限では側面の寄与は $0$ になり，右辺は表面の誘導電荷 $\sigma(y, z, t)\Delta S$ に等しくなります。$x = +0$ 側の外向き法線は $+\hat{\boldsymbol{x}}$，$x = -0$ 側の外向き法線は $-\hat{\boldsymbol{x}}$ なので，次式が得られます。
+厚さ $\delta \to 0$ の極限では側面の寄与は $0$ になり，右辺は表面の誘導電荷 $\sigma(y, z, t)\Delta S$ に等しくなります。$x = +0$ 側の外向き法線は $+\hat{\boldsymbol{x}}$，$x = -0$ 側の外向き法線は $-\hat{\boldsymbol{x}}$ なので
 
 $$
 \epsilon_0\Bigl\{E_{1,x}(0, y, z, t) - \bigl[E_{0,x}(0, y, z, t) + E_{2,x}(0, y, z, t)\bigr]\Bigr\}\Delta S = \sigma(y, z, t)\Delta S
 $$
+
+が得られます。
 
 式 (2) より $E_{0,x}(0, y, z, t) + E_{2,x}(0, y, z, t) = \dfrac{\epsilon_1}{\epsilon_0}E_{1,x}(0, y, z, t)$ を代入して整理します。
 
@@ -184,11 +188,13 @@ i\omega\hat{\boldsymbol{z}}B_0 &= -\frac{i k_0^2}{\omega\epsilon_0\mu_0}\bigl[\b
 \end{aligned}
 $$
 
-ここで $\boldsymbol{n}_0\cdot\hat{\boldsymbol{z}} = 0$ および $|\boldsymbol{n}_0| = 1$ を用いました。両辺を比較すると $k_0^2 = \omega^2\epsilon_0\mu_0$ であり，$k_0 > 0$ より次式となります。
+ここで $\boldsymbol{n}_0\cdot\hat{\boldsymbol{z}} = 0$ および $|\boldsymbol{n}_0| = 1$ を用いました。両辺を比較すると $k_0^2 = \omega^2\epsilon_0\mu_0$ であり，$k_0 > 0$ より
 
 $$
 \finalanswer{k_0 = \omega\sqrt{\epsilon_0\mu_0}}
 $$
+
+となります。
 
 #### (b)
 
@@ -285,11 +291,13 @@ B_2 &= \frac{2k_1\cos\theta_0 - (k_1\cos\theta_0 + k_0\cos\theta_1)}{k_1\cos\the
 \end{aligned}
 $$
 
-したがって，$B_1, B_2$ は次式となります。
+したがって，$B_1, B_2$ は
 
 $$
 \finalanswer{B_1 = \frac{2k_1\cos\theta_0}{k_1\cos\theta_0 + k_0\cos\theta_1}B_0, \qquad B_2 = \frac{k_1\cos\theta_0 - k_0\cos\theta_1}{k_1\cos\theta_0 + k_0\cos\theta_1}B_0}
 $$
+
+となります。
 
 #### (c)
 

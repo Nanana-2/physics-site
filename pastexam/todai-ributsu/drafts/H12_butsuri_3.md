@@ -91,11 +91,13 @@ S(T, H) &= -\frac{\partial}{\partial T}\left\{-kT\ln\left[2\cosh\left(\frac{\mu 
 \end{aligned}
 $$
 
-したがって，1格子点当たりの自由エネルギーとエントロピーは次の通りです。
+したがって，1格子点当たりの自由エネルギーとエントロピーは
 
 $$
 \finalanswer{F(T, H) = -kT\ln\left[2\cosh\left(\frac{\mu H}{kT}\right)\right], \qquad S(T, H) = k\ln\left[2\cosh\left(\frac{\mu H}{kT}\right)\right] - \frac{\mu H}{T}\tanh\left(\frac{\mu H}{kT}\right)}
 $$
+
+となります。
 
 ### (2)
 
@@ -136,11 +138,13 @@ $$
 \frac{\mu H_f}{kT_f} = \frac{\mu H_i}{kT_i}
 $$
 
-これを $T_f$ について解くと，最終温度 $T_f$ は次の通りです。
+これを $T_f$ について解くと，最終温度 $T_f$ は
 
 $$
 \finalanswer{T_f = T_i\frac{H_f}{H_i}}
 $$
+
+となります。
 
 ### (4)
 
@@ -187,11 +191,13 @@ T_f &= T_i\sqrt{\frac{(\mu H_f)^2 + J^2 z/2}{(\mu H_i)^2 + J^2 z/2}}
 \end{aligned}
 $$
 
-したがって，最終温度 $T_f$ は次の通りです。
+したがって，最終温度 $T_f$ は
 
 $$
 \finalanswer{T_f = T_i\sqrt{\frac{(\mu H_f)^2 + J^2 z/2}{(\mu H_i)^2 + J^2 z/2}}}
 $$
+
+となります。
 
 このグラフの特徴を確認します。$H_f = H_i$ では $T_f = T_i$ です。$\mu H_f \gg |J|\sqrt{z}$ の領域では無相互作用の直線 $T_f = T_i \dfrac{H_f}{H_i}$ にほぼ沿って減少しますが，$H_f$ が小さくなると直線の上側へ離れ，$H_f = 0$ では水平な接線 $\left.\dfrac{dT_f}{dH_f}\right|_{H_f=0} = 0$ をもって有限の正の温度 $T_f(0)$ に到達します。
 

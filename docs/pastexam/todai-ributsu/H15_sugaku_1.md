@@ -82,19 +82,23 @@ $$
 \end{aligned}
 $$
 
-したがって，行列 $A$ は次式となります。
+したがって，行列 $A$ は
 
 $$
 \finalanswer{A = \begin{pmatrix} 0 & 1 & 1 \\ -1 & 0 & -2 \\ -1 & 2 & 0 \end{pmatrix}}
 $$
 
+となります。
+
 ### (2)
 
-まず $\vec{v}\times\vec{e}_3 = \vec{0}$ より，$\vec{e}_3$ は $\vec{v}$ に平行な単位ベクトルです。$|\vec{v}| = \sqrt{6}$ なので，$\vec{e}_3$ は次式になります。
+まず $\vec{v}\times\vec{e}_3 = \vec{0}$ より，$\vec{e}_3$ は $\vec{v}$ に平行な単位ベクトルです。$|\vec{v}| = \sqrt{6}$ なので，$\vec{e}_3$ は
 
 $$
 \vec{e}_3 = \pm\frac{1}{\sqrt{6}}\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}
 $$
+
+となります。
 
 次に $\vec{e}_1$ は $\vec{e}_3$ すなわち $\vec{v}$ に直交し，第1成分が $0$ です。$\vec{e}_1 = \begin{pmatrix} 0 \\ a \\ b \end{pmatrix}$ とおいて $\vec{v}\cdot\vec{e}_1 = 0$ を立てます。
 
@@ -118,11 +122,13 @@ $$
 \end{aligned}
 $$
 
-$\lambda > 0$ と $|\vec{e}_2| = 1$ より，$\lambda = |\vec{v}\times\vec{e}_1|$ は $\sqrt{2}\cdot\sqrt{3} = \sqrt{6}$ であり，$\vec{e}_2 = \dfrac{1}{\lambda}(\vec{v}\times\vec{e}_1)$ は次式になります。
+$\lambda > 0$ と $|\vec{e}_2| = 1$ より，$\lambda = |\vec{v}\times\vec{e}_1|$ は $\sqrt{2}\cdot\sqrt{3} = \sqrt{6}$ であり，$\vec{e}_2 = \dfrac{1}{\lambda}(\vec{v}\times\vec{e}_1)$ は
 
 $$
 \vec{e}_2 = \frac{1}{\sqrt{3}}\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}
 $$
+
+となります。
 
 念のため $\vec{v}\times\vec{e}_2$ を計算して $-\lambda\vec{e}_1$ になることを確かめます。
 
@@ -135,11 +141,13 @@ $$
 \end{aligned}
 $$
 
-また3つのベクトルは互いに内積が $0$ であり正規直交基底をなします。なお，$\vec{e}_1$ と $\vec{e}_2$ の組の符号を同時に反転したもの，および $\vec{e}_3$ の符号を反転したものも条件を満たします。右手系となる選び方を代表として書くと次式となります。
+また3つのベクトルは互いに内積が $0$ であり正規直交基底をなします。なお，$\vec{e}_1$ と $\vec{e}_2$ の組の符号を同時に反転したもの，および $\vec{e}_3$ の符号を反転したものも条件を満たします。右手系となる選び方を代表として書くと
 
 $$
 \finalanswer{\lambda = \sqrt{6}, \quad \vec{e}_1 = \frac{1}{\sqrt{2}}\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}, \quad \vec{e}_2 = \frac{1}{\sqrt{3}}\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}, \quad \vec{e}_3 = \frac{1}{\sqrt{6}}\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}}
 $$
+
+となります。
 
 ### (3)
 
@@ -162,11 +170,13 @@ $$
 A = U\begin{pmatrix} 0 & -\lambda & 0 \\ \lambda & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix} U^t
 $$
 
-したがって，実直交行列 $U$ は次式となります。
+したがって，実直交行列 $U$ は
 
 $$
 \finalanswer{U = \begin{pmatrix} 0 & \dfrac{1}{\sqrt{3}} & \dfrac{2}{\sqrt{6}} \\[8pt] \dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{3}} & \dfrac{1}{\sqrt{6}} \\[8pt] \dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{3}} & -\dfrac{1}{\sqrt{6}} \end{pmatrix}}
 $$
+
+となります。
 
 ### (4)
 
@@ -203,11 +213,13 @@ q_2(t) &= -\frac{1}{\lambda}\bigl(-\lambda C_1\sin(\lambda t) - \lambda C_2\cos(
 \end{aligned}
 $$
 
-$\lambda = \sqrt{6}$ を代入すると，微分方程式と一般解はそれぞれ次式となります。
+$\lambda = \sqrt{6}$ を代入すると，微分方程式と一般解はそれぞれ
 
 $$
 \finalanswer{\frac{dq_1}{dt} = -\sqrt{6}\,q_2, \qquad \frac{dq_2}{dt} = \sqrt{6}\,q_1, \qquad \frac{dq_3}{dt} = 0}
 $$
+
+となります。
 
 $$
 \finalanswer{q_1(t) = C_1\cos(\sqrt{6}\,t) - C_2\sin(\sqrt{6}\,t), \qquad q_2(t) = C_1\sin(\sqrt{6}\,t) + C_2\cos(\sqrt{6}\,t), \qquad q_3(t) = C_3}

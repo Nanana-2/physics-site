@@ -75,7 +75,7 @@ $$
 \end{aligned}
 $$
 
-$\boldsymbol{x} = \boldsymbol{x}^{(m)}$ として $\boldsymbol{b} = A\bar{\boldsymbol{x}}$ を代入すると，次式が成り立ちます。
+$\boldsymbol{x} = \boldsymbol{x}^{(m)}$ として $\boldsymbol{b} = A\bar{\boldsymbol{x}}$ を代入すると
 
 $$
 \begin{aligned}
@@ -84,6 +84,8 @@ $$
 &= -A(\boldsymbol{x}^{(m)} - \bar{\boldsymbol{x}})
 \end{aligned}
 $$
+
+が成り立ちます。
 
 ### (3)
 $f(\boldsymbol{x}^{(m)} + \alpha\boldsymbol{r})$ を $\alpha$ について展開します。対称性 $A^{\mathrm{t}} = A$ と $A\boldsymbol{x}^{(m)} - \boldsymbol{b} = -\boldsymbol{r}$ を用います。
@@ -114,7 +116,7 @@ $$
 $$
 
 ### (4)
-更新後のずれは次のようになります。
+更新後のずれは
 
 $$
 \begin{aligned}
@@ -122,6 +124,8 @@ $$
 &=\delta\boldsymbol{x}^{(m)}+\alpha\boldsymbol{r}
 \end{aligned}
 $$
+
+となります。
 
 右辺の $A$ ノルムの2乗を展開します。$A\delta\boldsymbol{x}^{(m)}=-\boldsymbol{r}$ と最適な $\alpha$ の式を用います。
 
@@ -135,11 +139,13 @@ $$
 \end{aligned}
 $$
 
-平方根をとると次式が得られます。
+平方根をとると
 
 $$
 \finalanswer{\|\delta\boldsymbol{x}^{(m+1)}\|_A = \sqrt{\|\delta\boldsymbol{x}^{(m)}\|_A^2 - \frac{\|\boldsymbol{r}\|^4}{\|\boldsymbol{r}\|_A^2}}}
 $$
+
+が得られます。
 
 ### (5)
 以下の比 $R$ は，まだ解に達していない $\delta\boldsymbol{x}^{(m)}\ne\boldsymbol{0}$ の段階で定義します。$\displaystyle \delta\boldsymbol{x}^{(m)} = \sum_{i=1}^n \rho_i \boldsymbol{a}_i$ と $A\boldsymbol{a}_i = \lambda_i \boldsymbol{a}_i$，および正規直交性 $\boldsymbol{a}_i^{\mathrm{t}}\boldsymbol{a}_j = \delta_{ij}$ を用いて各ノルムの2乗を計算します。まず 
@@ -157,7 +163,7 @@ $$
 \|\delta\boldsymbol{x}^{(m)}\|_A^2=\sum_{i=1}^n\lambda_i\rho_i^2
 $$
 
-残差の通常のノルムと $A$ ノルムは，それぞれ次のようになります。
+残差の通常のノルムと $A$ ノルムは，それぞれ
 
 $$
 \begin{aligned}
@@ -165,6 +171,8 @@ $$
 \|\boldsymbol{r}\|_A^2&=\sum_{i=1}^n\lambda_i^3\rho_i^2
 \end{aligned}
 $$
+
+となります。
 
 となります。これらを設問 (4) の結果に代入して $R = \dfrac{\|\delta\boldsymbol{x}^{(m+1)}\|_A}{\|\delta\boldsymbol{x}^{(m)}\|_A}$ を求めます。
 
@@ -199,7 +207,7 @@ $$
 \end{aligned}
 $$
 
-したがって $R^2$ は次のように上から抑えられます。
+したがって $R^2$ は
 
 $$
 \begin{aligned}
@@ -208,6 +216,8 @@ R^2 &\le \frac{\lambda_1\lambda_2(\lambda_2 - \lambda_1)^2 \rho_1^2 \rho_2^2}{\l
 &= \left(\frac{1 - p}{1 + p}\right)^2
 \end{aligned}
 $$
+
+のように上から抑えられます。
 
 $0 < p \le 1$ より $R_0 \equiv \dfrac{1 - p}{1 + p}$ は $0 \le R_0 < 1$ を満たし，すべてのステップで $R \le R_0 < 1$ が成り立ちます。よって任意の初期ベクトル $\boldsymbol{x}^{(0)}$ に対して
 

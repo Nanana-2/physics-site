@@ -52,7 +52,7 @@ $$
 
 ### (1)
 
-円板の中心を原点とし，円板を含む面を $xy$ 平面，面に垂直な軸を $z$ 軸とします。半径 $r$ から $r + dr$ の薄い円環の質量は $dm = 2\pi r d\rho\,dr$ なので，$z$ 軸まわりの慣性モーメント $I_z$ は次式になります。
+円板の中心を原点とし，円板を含む面を $xy$ 平面，面に垂直な軸を $z$ 軸とします。半径 $r$ から $r + dr$ の薄い円環の質量は $dm = 2\pi r d\rho\,dr$ なので，$z$ 軸まわりの慣性モーメント $I_z$ は
 
 $$
 \begin{aligned}
@@ -61,6 +61,8 @@ I_z &= \int_{0}^{a} r^2\,(2\pi r d\rho)\,dr \\
 &= \frac{1}{2}\pi\rho d a^4
 \end{aligned}
 $$
+
+となります。
 
 円板の厚さは $d \ll a$ なので平面物体とみなすことができ，直交軸の定理 $I_z = I_x + I_y$ が成り立ちます。対称性より $I_x = I_y$ なので，$I_x = \dfrac{1}{2}I_z$ です。
 
@@ -159,19 +161,23 @@ $$
 \end{aligned}
 $$
 
-以上をまとめると，求める各量は次式となります。
+以上をまとめると，求める各量は
 
 $$
 \finalanswer{t_1 = \frac{2v_0}{7\mu' g}, \qquad x_1 = \frac{12 v_0^2}{49\mu' g}, \qquad v = \frac{5}{7}v_0, \qquad \omega = \frac{5v_0}{7a}}
 $$
 
+となります。
+
 ### (4)
 
-斜面に沿って上向きに座標 $s$ をとり，斜面を上る向きの回転角速度を $\omega$ とします。斜面から球にはたらく静止摩擦力を斜面上向きを正として $f$ とおきます。並進と回転の運動方程式は次式です。
+斜面に沿って上向きに座標 $s$ をとり，斜面を上る向きの回転角速度を $\omega$ とします。斜面から球にはたらく静止摩擦力を斜面上向きを正として $f$ とおきます。並進と回転の運動方程式は
 
 $$
 M\frac{d^2 s}{dt^2} = -Mg\sin\theta + f, \qquad I\frac{d\omega}{dt} = -af
 $$
+
+です。
 
 滑らずに転がる条件 $\dfrac{d^2 s}{dt^2} = a\dfrac{d\omega}{dt}$ と $I = \dfrac{2}{5}Ma^2$ を第2式に代入して $f$ を表します。
 
@@ -191,7 +197,7 @@ $$
 \frac{7}{5}M\frac{d^2 s}{dt^2} = -Mg\sin\theta
 $$
 
-よって $\dfrac{d^2 s}{dt^2} = -\dfrac{5}{7}g\sin\theta$ であり，必要な静止摩擦力 $f$ は次式になります。
+よって $\dfrac{d^2 s}{dt^2} = -\dfrac{5}{7}g\sin\theta$ であり，必要な静止摩擦力 $f$ は
 
 $$
 \begin{aligned}
@@ -199,6 +205,8 @@ f &= -\frac{2}{5}M\left(-\frac{5}{7}g\sin\theta\right) \\
 &= \frac{2}{7}Mg\sin\theta
 \end{aligned}
 $$
+
+となります。
 
 垂直抗力は $N = Mg\cos\theta$ なので，最大静止摩擦力は $\mu N = \mu Mg\cos\theta$ です。滑らずに転がり続けるための条件は $f \le \mu N$ です。
 
@@ -212,11 +220,13 @@ $$
 \tan\theta \le \frac{7}{2}\mu
 $$
 
-したがって，これより大きいと滑り始める臨界の傾斜角 $\theta$ は次式となります。
+したがって，これより大きいと滑り始める臨界の傾斜角 $\theta$ は
 
 $$
 \finalanswer{\theta = \arctan\!\left(\frac{7}{2}\mu\right)}
 $$
+
+となります。
 
 ### (5)
 

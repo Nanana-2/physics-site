@@ -79,11 +79,13 @@ v_{\mathrm{esc}} &= \sqrt{2 \times 9.8 \times 6.37 \times 10^6} \\
 \end{aligned}
 $$
 
-有効数字2〜3桁で表すと次の通りです。
+有効数字2〜3桁で表すと
 
 $$
 \finalanswer{v_{\mathrm{esc}} = \sqrt{2gR} \approx 1.12 \times 10^4\,\mathrm{m/s} = 11.2\,\mathrm{km/s}}
 $$
+
+となります。
 
 ### (2)
 
@@ -129,11 +131,13 @@ v(t_0 + \Delta t) - v(t_0) &= -u\ln\frac{M_f}{M_i} - g\Delta t \\
 \end{aligned}
 $$
 
-したがって，速度変化 $\Delta v$ は次の通りです。
+したがって，速度変化 $\Delta v$ は
 
 $$
 \finalanswer{\Delta v = u\ln\frac{M_i}{M_f} - g\Delta t}
 $$
+
+となります。
 
 この式から，$\Delta v$ を増やすには次の3点が有効です。第1に，ガスの相対噴射速度 $u$ を大きくすることです。第2に，初期質量と最終質量の比 $\dfrac{M_i}{M_f}$ を大きくすること，すなわちロケット全体の質量に占める燃料の割合を高め，構造体の質量を軽くすることです。第3に，噴射時間 $\Delta t$ を短くして，重力による速度損失 $g\Delta t$ を小さくすることです。
 
@@ -172,11 +176,13 @@ $$
 \end{aligned}
 $$
 
-なお，噴射開始時の初速度 $v_0 = v(t_0)$ が $0$ でない場合は，これに $v_0\Delta t = \dfrac{v_0 u}{(n + 1)g}\ln\dfrac{M_i}{M_f}$ が加わります。静止からの打ち上げに対する答えは次の通りです。
+なお，噴射開始時の初速度 $v_0 = v(t_0)$ が $0$ でない場合は，これに $v_0\Delta t = \dfrac{v_0 u}{(n + 1)g}\ln\dfrac{M_i}{M_f}$ が加わります。静止からの打ち上げに対する答えは
 
 $$
 \finalanswer{\Delta t = \frac{u}{(n + 1)g}\ln\frac{M_i}{M_f}, \qquad \Delta v = \frac{n}{n + 1}u\ln\frac{M_i}{M_f}, \qquad \Delta h = \frac{n u^2}{2(n + 1)^2 g}\left(\ln\frac{M_i}{M_f}\right)^2}
 $$
+
+となります。
 
 ### (5)
 
@@ -207,15 +213,17 @@ u_0 &= \sqrt{\frac{3 \times 1.4 \times 10^{-23} \times 2000}{2 \times 1.7 \times
 \end{aligned}
 $$
 
-有効数字2桁で表すと次の通りです。
+有効数字2桁で表すと
 
 $$
 \finalanswer{u_0 \approx 5.0 \times 10^3\,\mathrm{m/s} = 5.0\,\mathrm{km/s}}
 $$
 
+となります。
+
 ### (7)
 
-$\dfrac{M_i}{M_f} = 4$ なので，対数は次の値になります。
+$\dfrac{M_i}{M_f} = 4$ なので，対数は
 
 $$
 \begin{aligned}
@@ -225,6 +233,8 @@ $$
 &= 1.4
 \end{aligned}
 $$
+
+となります。
 
 静止から打ち上げるとして，(4) の式に $u = 3\,\mathrm{km/s}$，$n = 4$ を代入します。
 

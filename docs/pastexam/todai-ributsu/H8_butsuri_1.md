@@ -94,11 +94,13 @@ $$
 
 ### (2)(a)
 
-s 状態すなわち $\ell = 0$ について $u(r) = r R_0(r)$ とおきます。$\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\dfrac{dR_0}{dr}\right) = \dfrac{1}{r}\dfrac{d^2 u}{dr^2}$ なので，動径方程式は次の1次元型の方程式になります。
+s 状態すなわち $\ell = 0$ について $u(r) = r R_0(r)$ とおきます。$\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\dfrac{dR_0}{dr}\right) = \dfrac{1}{r}\dfrac{d^2 u}{dr^2}$ なので，動径方程式は
 
 $$
 -\frac{\hbar^2}{2m}\frac{d^2 u}{dr^2} + V(r) u(r) = E u(r)
 $$
+
+という1次元型の方程式になります。
 
 原点 $r = 0$ で $R_0(r) = u(r)/r$ が発散しないためには境界条件 $u(0) = 0$ が必要です。束縛エネルギーを $\varepsilon > 0$ として $E = -\varepsilon$ とおき，波数パラメータ
 
@@ -106,11 +108,13 @@ $$
 K = \frac{\sqrt{2m(V_0 - \varepsilon)}}{\hbar}, \qquad \kappa = \frac{\sqrt{2m\varepsilon}}{\hbar}
 $$
 
-を定義します。井戸の内側 $r \le a$ と外側 $r > a$ の解は，$u(0) = 0$ および無限遠で減衰する条件 $u(\infty) = 0$ を課すことで定数 $A, B$ を用いて次のように表されます。
+を定義します。井戸の内側 $r \le a$ と外側 $r > a$ の解は，$u(0) = 0$ および無限遠で減衰する条件 $u(\infty) = 0$ を課すことで定数 $A, B$ を用いて
 
 $$
 u(r) = \begin{cases} A \sin(K r) & (0 \le r \le a) \\ B e^{-\kappa r} & (r > a) \end{cases}
 $$
+
+と表されます。
 
 $r = a$ における $u(r)$ と $u'(r)$ の連続条件をそれぞれ書きます。
 
@@ -135,11 +139,13 @@ $$
 K a \approx \frac{\pi}{2}
 $$
 
-であり，$\varepsilon \ll V_0$ より $K \approx \dfrac{\sqrt{2m V_0}}{\hbar}$ を代入すると次式が得られます。
+であり，$\varepsilon \ll V_0$ より $K \approx \dfrac{\sqrt{2m V_0}}{\hbar}$ を代入すると
 
 $$
 \frac{\sqrt{2m V_0}}{\hbar} a = \frac{\pi}{2}
 $$
+
+が得られます。
 
 これを $V_0$ について解くとポテンシャルの深さが求まります。
 
@@ -149,11 +155,13 @@ $$
 
 ### (2)(b)
 
-球面調和関数 $Y_{00}(\theta, \phi) = \dfrac{1}{\sqrt{4\pi}}$ は立体角について規格化されているため，半径 $r$ から $r + dr$ の球殻内に粒子を見いだす確率は $|R_0(r)|^2 r^2\,dr = |u(r)|^2\,dr$ に比例します。したがって井戸の外 $r > a$ に粒子が存在する確率 $P(r > a)$ は次式で与えられます。
+球面調和関数 $Y_{00}(\theta, \phi) = \dfrac{1}{\sqrt{4\pi}}$ は立体角について規格化されているため，半径 $r$ から $r + dr$ の球殻内に粒子を見いだす確率は $|R_0(r)|^2 r^2\,dr = |u(r)|^2\,dr$ に比例します。したがって井戸の外 $r > a$ に粒子が存在する確率 $P(r > a)$ は
 
 $$
 P(r > a) = \frac{\displaystyle\int_a^\infty |u(r)|^2\,dr}{\displaystyle\int_0^a |u(r)|^2\,dr + \int_a^\infty |u(r)|^2\,dr}
 $$
+
+で与えられます。
 
 境界での値 $u_a = u(a)$ を用いて，$A\sin(Ka) = u_a$ および $B e^{-\kappa a} = u_a$ より各領域の積分を厳密に計算します。まず井戸の外側 $r > a$ の積分です。
 
@@ -177,7 +185,7 @@ $$
 \end{aligned}
 $$
 
-したがって全領域の積分は次のように因数分解できます。
+したがって全領域の積分は
 
 $$
 \begin{aligned}
@@ -186,11 +194,15 @@ $$
 \end{aligned}
 $$
 
-ここで $1 + \dfrac{\kappa^2}{K^2} = \dfrac{V_0}{V_0 - \varepsilon}$ です。よって $P(r > a)$ の厳密な表式は次式となります。
+と因数分解できます。
+
+ここで $1 + \dfrac{\kappa^2}{K^2} = \dfrac{V_0}{V_0 - \varepsilon}$ です。よって $P(r > a)$ の厳密な表式は
 
 $$
 P(r > a) = \frac{1 - \dfrac{\varepsilon}{V_0}}{1 + \kappa a}
 $$
+
+となります。
 
 いま条件 $0 < \varepsilon \ll V_0$ のもとでは，$\kappa a = \dfrac{\sqrt{2m\varepsilon}}{\hbar} a \approx \dfrac{\pi}{2}\sqrt{\dfrac{\varepsilon}{V_0}} \ll 1$ であり，$\dfrac{\varepsilon}{V_0}$ は $(\kappa a)^2$ の高次微小量です。したがって $\sqrt{\varepsilon / V_0}$ の1次まで残せば
 
@@ -251,7 +263,7 @@ $$
 \tan(k a + \delta_0) = \frac{k}{K'} \tan(K' a)
 $$
 
-ここで $\dfrac{k}{K'} = \dfrac{3}{5}$ です。半角の公式より $\tan\dfrac{\pi}{8} = \sqrt{2} - 1$ なので，$\tan\dfrac{3\pi}{8}$ と $\tan\dfrac{5\pi}{8}$ の値は次のようになります。
+ここで $\dfrac{k}{K'} = \dfrac{3}{5}$ です。半角の公式より $\tan\dfrac{\pi}{8} = \sqrt{2} - 1$ なので，$\tan\dfrac{3\pi}{8}$ と $\tan\dfrac{5\pi}{8}$ の値は
 
 $$
 \begin{aligned}
@@ -259,6 +271,8 @@ $$
 &= \sqrt{2} + 1
 \end{aligned}
 $$
+
+となります。
 
 $$
 \begin{aligned}

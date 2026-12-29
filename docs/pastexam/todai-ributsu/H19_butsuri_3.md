@@ -98,7 +98,7 @@ $$
 
 ### (1)
 
-回転系 $S'$ は慣性系 $S$ に対して反時計回りに角度 $\omega t$ だけ回転しています。図1より，回転変換の式から $(\xi, \eta)$ は $(x, y)$ を用いて次式で表されます。
+回転系 $S'$ は慣性系 $S$ に対して反時計回りに角度 $\omega t$ だけ回転しています。図1より，回転変換の式から $(\xi, \eta)$ は $(x, y)$ を用いて
 
 $$
 \begin{aligned}
@@ -107,11 +107,15 @@ $$
 \end{aligned}
 $$
 
-したがって，$(\xi, \eta)$ は次式となります。
+と表されます。
+
+したがって，$(\xi, \eta)$ は
 
 $$
 \finalanswer{\xi = x\cos\omega t - y\sin\omega t, \qquad \eta = x\sin\omega t + y\cos\omega t}
 $$
+
+となります。
 
 ### (2)
 
@@ -134,11 +138,13 @@ $$
 \end{aligned}
 $$
 
-質量 $m$ の質点の運動エネルギーは $T = \dfrac{m}{2}(\dot{\xi}^2 + \dot{\eta}^2)$ です。また，$P_1(-\mu_2 a, 0)$ と $P_2(\mu_1 a, 0)$ からの距離は式 (4) の $r_1, r_2$ なので，太陽と地球による万有引力のポテンシャルエネルギーは次式です。
+質量 $m$ の質点の運動エネルギーは $T = \dfrac{m}{2}(\dot{\xi}^2 + \dot{\eta}^2)$ です。また，$P_1(-\mu_2 a, 0)$ と $P_2(\mu_1 a, 0)$ からの距離は式 (4) の $r_1, r_2$ なので，太陽と地球による万有引力のポテンシャルエネルギーは
 
 $$
 U = -Gm\left(\frac{m_1}{r_1} + \frac{m_2}{r_2}\right)
 $$
+
+です。
 
 これらをラグランジアン $\mathcal{L} = T - U$ に代入します。
 
@@ -150,11 +156,13 @@ $$
 
 ### (3)
 
-式 (4) より，$r_1, r_2$ の偏微分は次式になります。
+式 (4) より，$r_1, r_2$ の偏微分は
 
 $$
 \frac{\partial}{\partial x}\left(\frac{1}{r_1}\right) = -\frac{x + \mu_2 a}{r_1^3}, \qquad \frac{\partial}{\partial x}\left(\frac{1}{r_2}\right) = -\frac{x - \mu_1 a}{r_2^3}
 $$
+
+となります。
 
 $$
 \frac{\partial}{\partial y}\left(\frac{1}{r_1}\right) = -\frac{y}{r_1^3}, \qquad \frac{\partial}{\partial y}\left(\frac{1}{r_2}\right) = -\frac{y}{r_2^3}
@@ -208,7 +216,7 @@ $$
 \ddot{y} + 2\omega\dot{x} - \omega^2 y + G\left(\frac{m_1}{r_1^3} + \frac{m_2}{r_2^3}\right)y = 0
 $$
 
-したがって，運動方程式の $x$ 成分および $y$ 成分は次式となります。
+したがって，運動方程式の $x$ 成分および $y$ 成分は
 
 $$
 \finalanswer{
@@ -218,6 +226,8 @@ m\ddot{y} &= -2m\omega\dot{x} + m\omega^2 y - Gm\left(\frac{m_1}{r_1^3} + \frac{
 \end{aligned}
 }
 $$
+
+となります。
 
 ### (4)
 
@@ -253,7 +263,7 @@ $$
 
 ### (5)
 
-$L_2$ 点は $y = 0$ かつ $P_2(\mu_1 a, 0)$ より外側，すなわち $x > \mu_1 a$ に位置します。$P_2$ と $L_2$ の距離が $r_2 = u a$ なので，$L_2$ 点の座標 $x$ および $P_1$ からの距離 $r_1$ は $\mu_1 + \mu_2 = 1$ を用いて次のように表されます。
+$L_2$ 点は $y = 0$ かつ $P_2(\mu_1 a, 0)$ より外側，すなわち $x > \mu_1 a$ に位置します。$P_2$ と $L_2$ の距離が $r_2 = u a$ なので，$L_2$ 点の座標 $x$ および $P_1$ からの距離 $r_1$ は $\mu_1 + \mu_2 = 1$ を用いて
 
 $$
 \begin{aligned}
@@ -261,6 +271,8 @@ x &= \mu_1 a + r_2 \\
 &= (\mu_1 + u)a
 \end{aligned}
 $$
+
+と表されます。
 
 $P_1$，$P_2$ からの座標の差を表します。
 
@@ -331,11 +343,13 @@ $$
 
 ### (6)
 
-$u \ll 1$ のとき，式 (7) の右辺で $u$ の高次の項を無視すると $(1 + u)^2 \simeq 1$，$1 + u + u^2/3 \simeq 1$，$1 - u^3 \simeq 1$ となります。したがって最低次では次式が成り立ちます。
+$u \ll 1$ のとき，式 (7) の右辺で $u$ の高次の項を無視すると $(1 + u)^2 \simeq 1$，$1 + u + u^2/3 \simeq 1$，$1 - u^3 \simeq 1$ となります。したがって最低次では
 
 $$
 \frac{\mu_2}{\mu_1} \simeq 3u^3
 $$
+
+が成り立ちます。
 
 正の立方根をとり，$u$ について解きます。
 
@@ -343,7 +357,7 @@ $$
 u \simeq \left(\frac{\mu_2}{3\mu_1}\right)^{1/3}
 $$
 
-太陽と地球の系では $\dfrac{\mu_2}{\mu_1} \approx 3\times 10^{-6}$，$a = 1.5\times 10^{11}\,\mathrm{m}$ なので，$u$ と地球から $L_2$ 点までの距離 $r_2 = u a$ は次のように求めることができます。
+太陽と地球の系では $\dfrac{\mu_2}{\mu_1} \approx 3\times 10^{-6}$，$a = 1.5\times 10^{11}\,\mathrm{m}$ なので，$u$ と地球から $L_2$ 点までの距離 $r_2 = u a$ は
 
 $$
 \begin{aligned}
@@ -353,6 +367,8 @@ u &\approx \left(\frac{3\times 10^{-6}}{3}\right)^{1/3} \\
 \end{aligned}
 $$
 
+と求めることができます。
+
 $$
 \begin{aligned}
 r_2 &= u a \\
@@ -361,8 +377,10 @@ r_2 &= u a \\
 \end{aligned}
 $$
 
-したがって，$u$ の最低次の表式と地球から $L_2$ 点までの近似距離は次式となります。
+したがって，$u$ の最低次の表式と地球から $L_2$ 点までの近似距離は
 
 $$
 \finalanswer{u \simeq \left(\frac{\mu_2}{3\mu_1}\right)^{1/3}, \qquad r_2 \approx 1.5\times 10^{9}\,\mathrm{m}}
 $$
+
+となります。

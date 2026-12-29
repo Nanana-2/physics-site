@@ -139,11 +139,13 @@ $\lambda \ll a$ の強束縛極限では隣り合うイオン間の波動関数�
 
 ### (1)(i)
 
-質量 $m$ の1次元電子がポテンシャル $\Delta V(x) = -\dfrac{\hbar^2}{m\lambda_0}\delta(x)$ の中にあるときの時間に依存しないシュレーディンガー方程式は次の通りです。
+質量 $m$ の1次元電子がポテンシャル $\Delta V(x) = -\dfrac{\hbar^2}{m\lambda_0}\delta(x)$ の中にあるときの時間に依存しないシュレーディンガー方程式は
 
 $$
 \finalanswer{-\frac{\hbar^2}{2m}\frac{d^2\phi_0(x)}{dx^2} - \frac{\hbar^2}{m\lambda_0}\delta(x)\phi_0(x) = E_0\phi_0(x)}
 $$
+
+となります。
 
 ### (1)(ii)
 
@@ -220,11 +222,13 @@ $$
 \end{aligned}
 $$
 
-$x < 0$ のときは上半面の半円弧で閉じ，$k = +i\kappa$ の留数に $+2\pi i$ を掛けて同様に $\dfrac{C_0}{2\kappa}e^{\kappa x}$ を得ます。$\kappa = \dfrac{1}{\lambda_0}$ を代入してまとめると次の通りです。
+$x < 0$ のときは上半面の半円弧で閉じ，$k = +i\kappa$ の留数に $+2\pi i$ を掛けて同様に $\dfrac{C_0}{2\kappa}e^{\kappa x}$ を得ます。$\kappa = \dfrac{1}{\lambda_0}$ を代入してまとめると
 
 $$
 \phi_0(x) = \frac{C_0\lambda_0}{2}\exp\left(-\frac{|x|}{\lambda_0}\right)
 $$
+
+となります。
 
 $\phi_0(x)$ の概略は次の図のようになります。$x = 0$ で最大値 $\dfrac{C_0\lambda_0}{2}$ と尖った極大をもち，$|x|$ の増加とともに指数関数的に減衰します。
 
@@ -248,7 +252,7 @@ $$
 \end{aligned}
 $$
 
-ここで式 (7) のポアソンの和公式を $x = (k - k')a$ に用います。$\delta(\alpha u) = \dfrac{1}{|\alpha|}\delta(u)$ を使うと次のようになります。
+ここで式 (7) のポアソンの和公式を $x = (k - k')a$ に用います。$\delta(\alpha u) = \dfrac{1}{|\alpha|}\delta(u)$ を使うと
 
 $$
 \begin{aligned}
@@ -256,6 +260,8 @@ $$
 &= \frac{2\pi}{a}\sum_{n=-\infty}^{\infty}\delta\left(k' - \left(k - \frac{2\pi}{a}n\right)\right)
 \end{aligned}
 $$
+
+となります。
 
 これを $k'$ 積分に代入すると，$k' = k - \dfrac{2\pi}{a}n$ の値が取り出されます。
 
@@ -356,7 +362,7 @@ $$
 \end{aligned}
 $$
 
-式 (13) の $\varepsilon_k = \varepsilon_0 + \dfrac{\hbar^2 k^2}{2m^*}$ と比較すると，$\varepsilon_0$ と有効質量 $m^*$ が次のように定まります。
+式 (13) の $\varepsilon_k = \varepsilon_0 + \dfrac{\hbar^2 k^2}{2m^*}$ と比較すると，$\varepsilon_0$ と有効質量 $m^*$ が
 
 $$
 \begin{aligned}
@@ -364,6 +370,8 @@ $$
 \frac{1}{2m^*} &= \frac{a^2 e^{-a/\lambda}}{m\lambda^2}
 \end{aligned}
 $$
+
+と定まります。
 
 第2式を $m^*$ について解きます。
 
@@ -404,7 +412,7 @@ $$
 -\frac{\hbar^2}{2m^*}\frac{d^2 F(x)}{dx^2} - \frac{\hbar^2}{m\lambda_0}\delta(x) F(x) = (\bar{E}_0 - \varepsilon_0)F(x)
 $$
 
-ここで $-\dfrac{\hbar^2}{m\lambda_0} = -\dfrac{\hbar^2}{m^*\lambda_0^*}$ と書き直すと，有効な長さパラメータは $\lambda_0^* = \dfrac{m}{m^*}\lambda_0$ となります。(1)(iii) の結果を用いると，バンド底 $\varepsilon_0$ からの束縛エネルギーは $-\dfrac{\hbar^2}{2m^*(\lambda_0^*)^2}$ となるため，エネルギー固有値 $\bar{E}_0$ は次のように予測されます。
+ここで $-\dfrac{\hbar^2}{m\lambda_0} = -\dfrac{\hbar^2}{m^*\lambda_0^*}$ と書き直すと，有効な長さパラメータは $\lambda_0^* = \dfrac{m}{m^*}\lambda_0$ となります。(1)(iii) の結果を用いると，バンド底 $\varepsilon_0$ からの束縛エネルギーは $-\dfrac{\hbar^2}{2m^*(\lambda_0^*)^2}$ となるため，エネルギー固有値 $\bar{E}_0$ は
 
 $$
 \begin{aligned}
@@ -413,6 +421,8 @@ $$
 &= -\frac{\hbar^2}{2m\lambda^2}\left(1 + 4e^{-a/\lambda}\right) - \frac{\hbar^2\lambda^2 e^{a/\lambda}}{4m a^2 \lambda_0^2}
 \end{aligned}
 $$
+
+と予測されます。
 
 $$
 \finalanswer{\bar{E}_0 = \varepsilon_0 - \frac{m^*}{m}\cdot\frac{\hbar^2}{2m\lambda_0^2} = -\frac{\hbar^2}{2m\lambda^2}\left(1 + 4e^{-a/\lambda}\right) - \frac{\hbar^2\lambda^2 e^{a/\lambda}}{4m a^2 \lambda_0^2}}

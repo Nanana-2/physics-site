@@ -78,11 +78,13 @@ $$
 \frac{1}{2\pi}\int_{-\infty}^{\infty} \bigl(-\omega^2 - 2i\alpha\omega + \beta^2\bigr) x(\omega) e^{-i\omega t}\,d\omega = \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\omega) e^{-i\omega t}\,d\omega
 $$
 
-フーリエ変換の一意性から，各 $\omega$ について次が成り立ちます。
+フーリエ変換の一意性から，各 $\omega$ について
 
 $$
 \bigl(-\omega^2 - 2i\alpha\omega + \beta^2\bigr) x(\omega) = f(\omega)
 $$
+
+が成り立ちます。
 
 両辺を $-\omega^2 - 2i\alpha\omega + \beta^2$ で割ります。
 
@@ -90,11 +92,13 @@ $$
 x(\omega) = \frac{1}{-\omega^2 - 2i\alpha\omega + \beta^2}f(\omega)
 $$
 
-したがって，$x(\omega) = C(\omega)f(\omega)$ の形における $C(\omega)$ は次の通りです。
+したがって，$x(\omega) = C(\omega)f(\omega)$ の形における $C(\omega)$ は
 
 $$
 \finalanswer{x(\omega) = C(\omega)f(\omega), \qquad C(\omega) = \frac{1}{-\omega^2 - 2i\alpha\omega + \beta^2} = -\frac{1}{\omega^2 + 2i\alpha\omega - \beta^2}}
 $$
+
+となります。
 
 ### (2)
 
@@ -107,11 +111,13 @@ f(\omega) &= \int_{-\infty}^{\infty} \delta(t) e^{i\omega t}\,dt \\
 \end{aligned}
 $$
 
-よって (1) の結果から $x(\omega) = C(\omega)$ となり，フーリエ逆変換は次の形になります。
+よって (1) の結果から $x(\omega) = C(\omega)$ となり，フーリエ逆変換は
 
 $$
 x(t) = -\frac{1}{2\pi}\int_{-\infty}^{\infty} \frac{e^{-i\omega t}}{\omega^2 + 2i\alpha\omega - \beta^2}\,d\omega
 $$
+
+の形になります。
 
 分母の2次方程式 $\omega^2 + 2i\alpha\omega - \beta^2 = 0$ の根を解の公式で求めます。
 
@@ -168,11 +174,13 @@ x(t) &= i\left(\frac{e^{-\alpha t} e^{-i\omega_1 t}}{2\omega_1} - \frac{e^{-\alp
 \end{aligned}
 $$
 
-したがって，$\alpha < \beta$ の解は次の通りです。
+したがって，$\alpha < \beta$ の解は
 
 $$
 \finalanswer{x(t) = \begin{cases} 0 & (t < 0) \\ \dfrac{e^{-\alpha t}}{\sqrt{\beta^2 - \alpha^2}}\sin\left(\sqrt{\beta^2 - \alpha^2}\,t\right) & (t > 0) \end{cases}}
 $$
+
+となります。
 
 #### (ii) $\alpha = \beta$
 
@@ -195,11 +203,13 @@ x(t) &= i\left(-i t e^{-\alpha t}\right) \\
 \end{aligned}
 $$
 
-したがって，$\alpha = \beta$ の解は次の通りです。
+したがって，$\alpha = \beta$ の解は
 
 $$
 \finalanswer{x(t) = \begin{cases} 0 & (t < 0) \\ t e^{-\alpha t} & (t > 0) \end{cases}}
 $$
+
+となります。
 
 #### (iii) $\alpha > \beta$
 
@@ -222,11 +232,13 @@ x(t) &= i\cdot\frac{e^{-(\alpha - \gamma)t} - e^{-(\alpha + \gamma)t}}{2i\gamma}
 \end{aligned}
 $$
 
-したがって，$\alpha > \beta$ の解は次の通りです。
+したがって，$\alpha > \beta$ の解は
 
 $$
 \finalanswer{x(t) = \begin{cases} 0 & (t < 0) \\ \dfrac{e^{-\alpha t}}{\sqrt{\alpha^2 - \beta^2}}\sinh\left(\sqrt{\alpha^2 - \beta^2}\,t\right) & (t > 0) \end{cases}}
 $$
+
+となります。
 
 <aside class="rigor-note" markdown>
 (1) でフーリエ変換の符号規約を $g(\omega) = \int_{-\infty}^{\infty} g(t)e^{-i\omega t}\,dt$ と選んだ場合は，$C(\omega) = \dfrac{1}{-\omega^2 + 2i\alpha\omega + \beta^2}$ となります。このとき極はすべて上半平面に現れ，$t > 0$ で上半平面，$t < 0$ で下半平面の閉経路をとることで，(2) の実空間の解 $x(t)$ はまったく同じ式になります。また，得られた3つの解はいずれも $x(0^+) = 0$，$\dot{x}(0^+) = 1$ を満たしており，(i) と (iii) で $\alpha \to \beta$ の極限をとると (ii) の $t e^{-\alpha t}$ に一致します。

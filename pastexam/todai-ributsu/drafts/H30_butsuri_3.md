@@ -88,7 +88,7 @@ $$
 </div>
 
 ### (1)
-正電荷 $+q$ が $\boldsymbol{r}_+ = (d/2)\boldsymbol{e}_z$，負電荷 $-q$ が $\boldsymbol{r}_- = -(d/2)\boldsymbol{e}_z$ にあるときの静電ポテンシャルは，$d \ll r$ で1次まで展開すると次のように求まります。
+正電荷 $+q$ が $\boldsymbol{r}_+ = (d/2)\boldsymbol{e}_z$，負電荷 $-q$ が $\boldsymbol{r}_- = -(d/2)\boldsymbol{e}_z$ にあるときの静電ポテンシャルは，$d \ll r$ で1次まで展開すると
 
 $$
 \begin{aligned}
@@ -98,6 +98,8 @@ $$
 &= \frac{\boldsymbol{p}\cdot\boldsymbol{r}}{4\pi\varepsilon_0 r^3}
 \end{aligned}
 $$
+
+と求まります。
 
 極座標における勾配公式を用いて電場 $\boldsymbol{E}(\boldsymbol{r}) = -\nabla\phi_0(\boldsymbol{r})$ を計算します。
 
@@ -145,11 +147,13 @@ $$
 -\nabla^2\boldsymbol{A} + \frac{1}{c^2}\frac{\partial^2\boldsymbol{A}}{\partial t^2} + \nabla\left(\nabla\cdot\boldsymbol{A} + \frac{1}{c^2}\frac{\partial\phi}{\partial t}\right) = \mu_0\boldsymbol{j}
 $$
 
-ローレンツ条件から，左辺の第3項は $0$ です。両辺に $-1$ を掛けると，次の式になります。
+ローレンツ条件から，左辺の第3項は $0$ です。両辺に $-1$ を掛けると
 
 $$
 \nabla^2\boldsymbol{A} - \frac{1}{c^2}\frac{\partial^2\boldsymbol{A}}{\partial t^2} = -\mu_0\boldsymbol{j}
 $$
+
+となります。
 
 よって式 (5) および式 (6) が導かれます。
 
@@ -219,12 +223,14 @@ $$
 \end{aligned}
 $$
 
-$\boldsymbol{e}_\theta\times\boldsymbol{e}_\varphi = \boldsymbol{e}_r$ および $\omega = ck$ より，ポインティングベクトル $\boldsymbol{S} = \dfrac{1}{\mu_0}\boldsymbol{E}\times\boldsymbol{B}$ は次のようになります。
+$\boldsymbol{e}_\theta\times\boldsymbol{e}_\varphi = \boldsymbol{e}_r$ および $\omega = ck$ より，ポインティングベクトル $\boldsymbol{S} = \dfrac{1}{\mu_0}\boldsymbol{E}\times\boldsymbol{B}$ は
 
 $$
 \boldsymbol{S} = \frac{\mu_0\omega k I_0^2 d^2}{16\pi^2 r^2}\sin^2\theta\sin^2(\omega t - kr)\,\boldsymbol{e}_r
 = \frac{\mu_0 c k^2 I_0^2 d^2}{16\pi^2 r^2}\sin^2\theta\sin^2(\omega t - kr)\,\boldsymbol{e}_r
 $$
+
+となります。
 
 1周期にわたる時間平均は $\overline{\sin^2(\omega t - kr)} = \dfrac{1}{2}$ なので，
 
@@ -265,16 +271,16 @@ $$
 \end{aligned}
 $$
 
-よって瞬時の電界強度 $|\boldsymbol{E}|^2$ および時間平均 $\overline{|\boldsymbol{E}|^2}$ は次のとおりです。
+よって瞬時の電界強度 $|\boldsymbol{E}|^2$ および時間平均 $\overline{|\boldsymbol{E}|^2}$ は
 
 $$
 |\boldsymbol{E}|^2 = 4E_0^2\cos^2\left(\frac{kD\sin\varphi - (\delta_2 - \delta_1)}{2}\right)\cos^2\left(\omega t - kr - \frac{\delta_1 + \delta_2}{2}\right),\qquad
 \overline{|\boldsymbol{E}|^2} = 2E_0^2\cos^2\left(\frac{kD\sin\varphi - (\delta_2 - \delta_1)}{2}\right)
 $$
 
+となります。
 
-
-$\delta_1 = \delta_2 = 0$ のとき，角度依存性は $\cos^2\left(\dfrac{kD}{2}\sin\varphi\right)$ となり，$\varphi = 0$ で最大値をとります。最大値の $1/2$ となる角度 $\pm\varphi_{1/2}$ は次式で決まります。
+$\delta_1 = \delta_2 = 0$ のとき，角度依存性は $\cos^2\left(\dfrac{kD}{2}\sin\varphi\right)$ となり，$\varphi = 0$ で最大値をとります。最大値の $1/2$ となる角度 $\pm\varphi_{1/2}$ は
 
 $$
 \begin{aligned}
@@ -283,6 +289,8 @@ $$
 &=\frac{\lambda}{4D}
 \end{aligned}
 $$
+
+で決まります。
 
 半値点が存在するには $\pi/(2kD)\le1$，すなわち $kD\ge\pi/2$ が必要です。この範囲では，半値全幅は
 

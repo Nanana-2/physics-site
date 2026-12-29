@@ -183,11 +183,13 @@ k^2 &= \mu\epsilon\omega^2
 \end{aligned}
 $$
 
-$\omega > 0,\ k > 0$ とすると，位相速度 $v_{\mathrm{p}} = \dfrac{\omega}{k}$ は次のようになります。したがって，
+$\omega > 0,\ k > 0$ とすると，位相速度 $v_{\mathrm{p}} = \dfrac{\omega}{k}$ は
 
 $$
 \finalanswer{v_{\mathrm{p}} = \frac{1}{\sqrt{\mu\epsilon}}}
 $$
+
+となります。
 
 ### (5)
 問2の第1式 $\dfrac{\partial E_r}{\partial z} = -\dfrac{\partial B_\theta}{\partial t}$ に複素表示を代入します。
@@ -296,16 +298,18 @@ V(z, t)
 \end{aligned}
 $$
 
-ここで $\left|e^{-i(\omega(k_0) - A k_0)t}\right| = 1$ なので，両辺の絶対値をとると次式が得られます。
+ここで $\left|e^{-i(\omega(k_0) - A k_0)t}\right| = 1$ なので，両辺の絶対値をとると
 
 $$
 |V(z, t)| = |V(z - At, 0)|
 $$
 
+が得られます。
+
 これは，時刻 $t = 0$ の振幅の波形 $|V(z, 0)|$ を，$z$ 方向に $At$ だけずらしたものです。したがって，電圧パルスの振幅 $|V(z, t)|$ は，波形を変えずに一定の速さ $A$ で進みます。
 
 <aside class="rigor-note" markdown>
-問5〜7の結果には，次の関係が成り立ちます。
+問5〜7の結果には
 
 $$
 \begin{aligned}
@@ -314,6 +318,8 @@ $$
 &=\overline P
 \end{aligned}
 $$
+
+という関係が成り立ちます。
 
 問8の定数 $A$ は $\omega'(k_0)$ です。波形が保たれるのは，重ね合わせに含まれる波数と伝搬時間の範囲で，無視した2次以上の位相の変化が十分小さい場合です。
 </aside>

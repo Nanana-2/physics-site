@@ -171,11 +171,13 @@ $$
 \lambda_1 = \sqrt{18} = 3\sqrt{2}, \qquad \lambda_2 = \sqrt{2}
 $$
 
-したがって対角行列 $\Lambda$ は次の通りです。
+したがって対角行列 $\Lambda$ は
 
 $$
 \Lambda = \begin{pmatrix} 3\sqrt{2} & 0 \\ 0 & \sqrt{2} \end{pmatrix}
 $$
+
+となります。
 
 行列 $V$ の第1列と第2列はそれぞれ $V\vec{e}_1$，$V\vec{e}_2$ であり，$A^T A$ の固有値 $\lambda_1^2 = 18$，$\lambda_2^2 = 2$ に対応する長さ $1$ の固有ベクトルです。$V$ の第1行の各要素が非負であるという条件より，(b) で求めた $\vec{v}_1, \vec{v}_2$ をそのまま並べた行列が $V$ になります。
 

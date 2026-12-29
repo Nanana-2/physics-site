@@ -105,11 +105,13 @@ P(l) &= 1 - \frac{2}{\pi a}\left[a\arcsin\left(\frac{a}{l}\right) + \sqrt{l^2 - 
 \end{aligned}
 $$
 
-さらに恒等式 $\dfrac{\pi}{2} - \arcsin\left(\dfrac{a}{l}\right) = \arccos\left(\dfrac{a}{l}\right)$ を用いると，次の簡潔な形にも表されます。
+さらに恒等式 $\dfrac{\pi}{2} - \arcsin\left(\dfrac{a}{l}\right) = \arccos\left(\dfrac{a}{l}\right)$ を用いると
 
 $$
 P(l) = \frac{2}{\pi}\left[\frac{l}{a} - \sqrt{\left(\frac{l}{a}\right)^2 - 1} + \arccos\left(\frac{a}{l}\right)\right]
 $$
+
+という簡潔な形にも表されます。
 
 極限を確認すると，$l = a$ のとき $P(a) = \dfrac{2}{\pi}$ となり短い針の公式 $P(l) = \dfrac{2l}{\pi a}$ と連続に接続します。また $l/a \to \infty$ のとき $\dfrac{l}{a} - \sqrt{\left(\dfrac{l}{a}\right)^2 - 1} \to 0$ かつ $\arccos\left(\dfrac{a}{l}\right) \to \dfrac{\pi}{2}$ より $P(l) \to 1$ となり，物理的・幾何学的に整合しています。
 

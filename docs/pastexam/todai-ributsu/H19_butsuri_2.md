@@ -52,7 +52,7 @@ $$
 
 ### (1)
 
-1粒子のエネルギー準位は $-\mu H$ と $+\mu H$ の2つなので，1粒子の分配関数 $Z_1$ は次式になります。
+1粒子のエネルギー準位は $-\mu H$ と $+\mu H$ の2つなので，1粒子の分配関数 $Z_1$ は
 
 $$
 \begin{aligned}
@@ -60,6 +60,8 @@ Z_1 &= e^{\beta\mu H} + e^{-\beta\mu H} \\
 &= 2\cosh(\beta\mu H)
 \end{aligned}
 $$
+
+となります。
 
 $N$ 個の粒子は互いに独立なので，系全体の分配関数 $Z$ は $Z = Z_1^N$ です。これよりヘルムホルツの自由エネルギー $F = -\dfrac{1}{\beta}\ln Z$ を計算します。
 
@@ -70,11 +72,13 @@ F &= -\frac{1}{\beta}\ln\bigl(Z_1^N\bigr) \\
 \end{aligned}
 $$
 
-したがって，この系の自由エネルギーは次式となります。
+したがって，この系の自由エネルギーは
 
 $$
 \finalanswer{F = -\frac{N}{\beta}\ln\bigl(2\cosh(\beta\mu H)\bigr)}
 $$
+
+となります。
 
 ### (2)
 
@@ -104,7 +108,7 @@ $$
 \end{aligned}
 $$
 
-したがって，磁化 $M$ と $H \to 0$ での磁化率 $\chi$ は次式となります。
+したがって，磁化 $M$ と $H \to 0$ での磁化率 $\chi$ は
 
 $$
 \finalanswer{\begin{aligned}
@@ -113,6 +117,8 @@ M&=N\mu\tanh(\beta\mu H),\\
 &=\frac{N\mu^2}{k_{\mathrm B}T}
 \end{aligned}}
 $$
+
+となります。
 
 ### (3)
 
@@ -163,11 +169,13 @@ E_{1, S_z} &= \frac{V}{2}\left(2 - \frac{3}{2}\right) - 2\mu S_z H \\
 \end{aligned}
 $$
 
-したがって，ハミルトニアン $\mathcal{H}$ の4つのエネルギー固有値は次式となります。
+したがって，ハミルトニアン $\mathcal{H}$ の4つのエネルギー固有値は
 
 $$
 \finalanswer{-\frac{3}{4}V, \qquad \frac{1}{4}V - 2\mu H, \qquad \frac{1}{4}V, \qquad \frac{1}{4}V + 2\mu H}
 $$
+
+となります。
 
 ### (4)
 
@@ -181,7 +189,7 @@ Z_{\mathrm{pair}} &= e^{\frac{3}{4}\beta V} + e^{-\frac{1}{4}\beta V + 2\beta\mu
 \end{aligned}
 $$
 
-異なる対の間には相互作用がないため，$N/2$ 組の対からなる系全体の分配関数は $Z = Z_{\mathrm{pair}}^{N/2}$ です。よって自由エネルギー $F = -\dfrac{1}{\beta}\ln Z$ は次式になります。
+異なる対の間には相互作用がないため，$N/2$ 組の対からなる系全体の分配関数は $Z = Z_{\mathrm{pair}}^{N/2}$ です。よって自由エネルギー $F = -\dfrac{1}{\beta}\ln Z$ は
 
 $$
 \begin{aligned}
@@ -191,11 +199,15 @@ F &= -\frac{N}{2\beta}\ln Z_{\mathrm{pair}} \\
 \end{aligned}
 $$
 
-したがって，系全体の自由エネルギーは次式となります。
+となります。
+
+したがって，系全体の自由エネルギーは
 
 $$
 \finalanswer{F = \frac{NV}{8} - \frac{N}{2\beta}\ln\bigl(e^{\beta V} + 1 + 2\cosh(2\beta\mu H)\bigr)}
 $$
+
+となります。
 
 ### (5)
 
@@ -208,7 +220,7 @@ M &= \frac{N}{2\beta}\cdot\frac{4\beta\mu\sinh(2\beta\mu H)}{e^{\beta V} + 1 + 2
 \end{aligned}
 $$
 
-次に $H \to 0$ での磁化率 $\chi = \left.\dfrac{\partial M}{\partial H}\right|_{H \to 0}$ を計算します。$H \to 0$ のとき $\sinh(2\beta\mu H) \simeq 2\beta\mu H$，$\cosh(2\beta\mu H) \to 1$ なので，次のように求めることができます。
+次に $H \to 0$ での磁化率 $\chi = \left.\dfrac{\partial M}{\partial H}\right|_{H \to 0}$ を計算します。$H \to 0$ のとき $\sinh(2\beta\mu H) \simeq 2\beta\mu H$，$\cosh(2\beta\mu H) \to 1$ なので
 
 $$
 \begin{aligned}
@@ -218,7 +230,9 @@ $$
 \end{aligned}
 $$
 
-したがって，磁化 $M$ と $H \to 0$ での磁化率 $\chi$ は次式となります。
+と求めることができます。
+
+したがって，磁化 $M$ と $H \to 0$ での磁化率 $\chi$ は
 
 $$
 \finalanswer{\begin{aligned}
@@ -227,6 +241,8 @@ M&=\frac{2N\mu\sinh(2\beta\mu H)}{e^{\beta V}+1+2\cosh(2\beta\mu H)},\\
 &=\frac{4N\mu^2}{k_{\mathrm B}T\bigl(e^{V/(k_{\mathrm B}T)}+3\bigr)}
 \end{aligned}}
 $$
+
+となります。
 
 ### (6)
 
@@ -250,7 +266,7 @@ $$
 \end{aligned}
 $$
 
-低温の磁化率をまとめると，次のようになります。
+低温の磁化率をまとめると
 
 $$
 \finalanswer{\chi\simeq\begin{cases}
@@ -258,6 +274,8 @@ $$
 \frac{4N\mu^2}{3k_{\mathrm B}T} &(V<0)
 \end{cases}}
 $$
+
+となります。
 
 $V>0$ では基底状態は全スピン $S=0$ の非磁性な一重項です。磁場に応答する三重項とのエネルギー差は $V$ なので，熱励起が $e^{-V/(k_{\mathrm B}T)}$ で抑えられ，磁化率は $0$ に近づきます。
 

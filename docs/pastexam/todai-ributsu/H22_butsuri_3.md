@@ -78,7 +78,7 @@ $$
 </div>
 
 ### (1)
-すべての場に $e^{-i\omega t}$ の時間依存性を代入すると，$\dfrac{\partial}{\partial t}$ が $-i\omega$ に置き換わります。共通の因子 $e^{-i\omega t} \neq 0$ を除くと，複素振幅のマクスウェル方程式は次の4式になります。
+すべての場に $e^{-i\omega t}$ の時間依存性を代入すると，$\dfrac{\partial}{\partial t}$ が $-i\omega$ に置き換わります。共通の因子 $e^{-i\omega t} \neq 0$ を除くと，複素振幅のマクスウェル方程式は
 
 $$
 \finalanswer{\begin{aligned}
@@ -87,8 +87,10 @@ $$
 \end{aligned}}
 $$
 
+の4式になります。
+
 ### (2)
-$\boldsymbol{D} = \varepsilon\boldsymbol{E}$，$\boldsymbol{B} = \mu\boldsymbol{H}$ を設問1の方程式に代入すると，次のようになります。
+$\boldsymbol{D} = \varepsilon\boldsymbol{E}$，$\boldsymbol{B} = \mu\boldsymbol{H}$ を設問1の方程式に代入すると
 
 $$
 \begin{aligned}
@@ -96,6 +98,8 @@ $$
 \nabla \cdot \boldsymbol{E} &= \frac{\rho}{\varepsilon}, & \nabla \times \boldsymbol{H} &= \boldsymbol{J} - i\omega\varepsilon\boldsymbol{E}
 \end{aligned}
 $$
+
+となります。
 
 まず $\boldsymbol{E}$ についての方程式を導きます。$\nabla \times \boldsymbol{E} = i\omega\mu\boldsymbol{H}$ の両辺の回転をとり，$\nabla \times \boldsymbol{H} = \boldsymbol{J} - i\omega\varepsilon\boldsymbol{E}$ とベクトル公式を用います。
 
@@ -155,7 +159,7 @@ $$
 \boldsymbol{H}_0=\frac{k}{\omega\mu}(\boldsymbol{s}\times\boldsymbol{E}_0)
 $$
 
-となります。ここで点積を，複素共役を取らない成分の積の和とします。外積の反対称性により，次式が成り立ちます。
+となります。ここで点積を，複素共役を取らない成分の積の和とします。外積の反対称性により
 
 $$
 \begin{aligned}
@@ -164,6 +168,8 @@ $$
 &=0
 \end{aligned}
 $$
+
+が成り立ちます。
 
 設問の $\boldsymbol{E}_0\perp\boldsymbol{H}_0$ はこの点積の意味で成り立ちます。一般の複素偏光では，複素共役を含む内積が $0$ になるとは限りません。
 
@@ -174,13 +180,15 @@ $$
 \left(-k^2+\varepsilon\mu\omega^2+i\omega\mu\sigma\right)\boldsymbol{E}_0=\boldsymbol{0}
 $$
 
-$\boldsymbol{E}_0\ne\boldsymbol{0}$ の波では，次の分散関係が成り立ちます。
+$\boldsymbol{E}_0\ne\boldsymbol{0}$ の波では
 
 $$
 k^2=\varepsilon\mu\omega^2+i\omega\mu\sigma
 $$
 
-$\sigma = 0$ のとき，$+z$ 方向へ伝搬する波の波数は $k = \omega\sqrt{\varepsilon\mu}$ であり，位相速度 $v_{\mathrm{p}}$ は次式になります。
+という分散関係が成り立ちます。
+
+$\sigma = 0$ のとき，$+z$ 方向へ伝搬する波の波数は $k = \omega\sqrt{\varepsilon\mu}$ であり，位相速度 $v_{\mathrm{p}}$ は
 
 $$
 \begin{aligned}
@@ -189,7 +197,9 @@ v_{\mathrm{p}} &= \frac{\omega}{k} \\
 \end{aligned}
 $$
 
-また設問3の $\boldsymbol{H}_0 = \dfrac{k}{\omega\mu}(\boldsymbol{s} \times \boldsymbol{E}_0)$ と $\boldsymbol{E}_0 \perp \boldsymbol{s}$ より，$|\boldsymbol{H}_0| = \dfrac{k}{\omega\mu}|\boldsymbol{E}_0|$ です。よって振幅の比 $|\boldsymbol{E}| / |\boldsymbol{H}|$ は次のとおりです。
+となります。
+
+また設問3の $\boldsymbol{H}_0 = \dfrac{k}{\omega\mu}(\boldsymbol{s} \times \boldsymbol{E}_0)$ と $\boldsymbol{E}_0 \perp \boldsymbol{s}$ より，$|\boldsymbol{H}_0| = \dfrac{k}{\omega\mu}|\boldsymbol{E}_0|$ です。よって振幅の比 $|\boldsymbol{E}| / |\boldsymbol{H}|$ は
 
 $$
 \begin{aligned}
@@ -198,6 +208,8 @@ $$
 &= \sqrt{\frac{\mu}{\varepsilon}}
 \end{aligned}
 $$
+
+となります。
 
 $\sigma \neq 0$ のとき，$k^2 = \varepsilon\mu\omega^2 + i\omega\mu\sigma$ は虚部をもつため波数 $k = k_{\mathrm{r}} + i k_{\mathrm{i}}$（$k_{\mathrm{r}} > 0, k_{\mathrm{i}} > 0$）が複素数になります。
 
@@ -212,12 +224,14 @@ $$
 ### (5)
 完全導体の内部および導体外では電場・磁場が $0$ です。導体板の表面 $y = 0$ および $y = b$ における境界条件より，導体表面に平行な電場成分と垂直な磁束密度成分は連続なので，$E_x = E_z = 0$ かつ $H_y = 0$ です。
 
-設問3の横波の条件 $\boldsymbol{E}_0 \perp \boldsymbol{s}$ と $E_x = 0$ より，導体間の電場は $y$ 方向を向きます。また $\boldsymbol{H}_0 = \dfrac{k}{\omega\mu_0}(\boldsymbol{s} \times \boldsymbol{E}_0)$ より，$\boldsymbol{E}$ が $+y$ 方向を向くとき $\boldsymbol{H}$ は $-x$ 方向を向きます。したがって，電場は $y$ 軸に平行，磁場は $x$ 軸に平行です。$+z$ 向きに進む波について，$E_y$ を複素振幅の $y$ 成分とすると，次のように表されます。
+設問3の横波の条件 $\boldsymbol{E}_0 \perp \boldsymbol{s}$ と $E_x = 0$ より，導体間の電場は $y$ 方向を向きます。また $\boldsymbol{H}_0 = \dfrac{k}{\omega\mu_0}(\boldsymbol{s} \times \boldsymbol{E}_0)$ より，$\boldsymbol{E}$ が $+y$ 方向を向くとき $\boldsymbol{H}$ は $-x$ 方向を向きます。したがって，電場は $y$ 軸に平行，磁場は $x$ 軸に平行です。$+z$ 向きに進む波について，$E_y$ を複素振幅の $y$ 成分とすると
 
 $$
 \finalanswer{\boldsymbol{E}=E_y\hat{\boldsymbol{y}},\qquad
 \boldsymbol{H}=-\sqrt{\frac{\varepsilon_0}{\mu_0}}E_y\hat{\boldsymbol{x}}}
 $$
+
+と表されます。
 
 ### (6)
 導体板の内部では磁場が $0$，導体間では $\boldsymbol{H}(z, t) = H_x(z, t)\hat{\boldsymbol{x}}$ が存在するため，アンペールの法則の境界条件より導体表面には表面電流密度 $\boldsymbol{K} = \boldsymbol{n} \times \boldsymbol{H}$ が流れます。ここで $\boldsymbol{n}$ は導体から真空側へ向く単位法線ベクトルです。

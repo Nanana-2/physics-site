@@ -70,11 +70,13 @@ a\,\Delta p &\ge \frac{\hbar}{2} \\
 \end{aligned}
 $$
 
-したがって，運動量の不確定性は $\Delta p$ の下限として次の値になります。
+したがって，運動量の不確定性は $\Delta p$ の下限として
 
 $$
 \finalanswer{\Delta p \ge \frac{\hbar}{2a}}
 $$
+
+となります。
 
 なお，オーダー評価として $\Delta x\,\Delta p \sim \hbar$ を用いると $\Delta p \sim \dfrac{\hbar}{a}$ となります。
 
@@ -90,11 +92,13 @@ K &= \frac{p^2}{2m} \\
 \end{aligned}
 $$
 
-井戸内部でのポテンシャルエネルギーは $-U_0$ なので，束縛状態が $E = K - U_0 < 0$ を満たすためには $U_0 > K$ が必要です。したがって，不確定性関係の素朴な見積もりからは次の条件が必要と考えられます。
+井戸内部でのポテンシャルエネルギーは $-U_0$ なので，束縛状態が $E = K - U_0 < 0$ を満たすためには $U_0 > K$ が必要です。したがって，不確定性関係の素朴な見積もりからは
 
 $$
 \finalanswer{U_0 > \frac{\hbar^2}{8ma^2}}
 $$
+
+という条件が必要と考えられます。
 
 なお，$\Delta p \sim \dfrac{\hbar}{a}$ を用いた場合は $U_0 > \dfrac{\hbar^2}{2ma^2}$ となります。いずれの見積もりでも，$U_0$ に $\dfrac{\hbar^2}{ma^2}$ 程度の下限があるという結論になります。
 
@@ -102,11 +106,13 @@ $$
 
 #### (a)
 
-時間によらない1次元シュレディンガー方程式は次の通りです。
+時間によらない1次元シュレディンガー方程式は
 
 $$
 -\frac{\hbar^2}{2m}\frac{d^2\psi(x)}{dx^2} + U(x)\psi(x) = E\psi(x)
 $$
+
+となります。
 
 束縛状態では $-U_0 < E < 0$ です。正の定数 $k$ と $\kappa$ を次で定めます。
 
@@ -114,7 +120,7 @@ $$
 k = \frac{\sqrt{2m(U_0 + E)}}{\hbar}, \qquad \kappa = \frac{\sqrt{-2mE}}{\hbar}
 $$
 
-これらを使うと，各領域の方程式は次の形になります。
+これらを使うと，各領域の方程式は
 
 $$
 \begin{aligned}
@@ -123,13 +129,17 @@ $$
 \end{aligned}
 $$
 
+の形になります。
+
 ポテンシャルは $U(-x) = U(x)$ を満たすため，固有関数は偶関数 $\psi(-x) = \psi(x)$ と奇関数 $\psi(-x) = -\psi(x)$ に分けることができます。また $|x| \to \infty$ で波動関数が発散しない条件から，$|x| > a$ では $e^{-\kappa|x|}$ の項だけが残ります。
 
-偶関数の場合，任意定数 $A, B$ を用いて波動関数は次の形になります。
+偶関数の場合，任意定数 $A, B$ を用いて波動関数は
 
 $$
 \psi(x) = \begin{cases} A\cos(kx) & (|x| \le a) \\ B e^{-\kappa|x|} & (|x| > a) \end{cases}
 $$
+
+の形になります。
 
 境界 $x = a$ で $\psi(x)$ と $\dfrac{d\psi}{dx}$ が連続になる条件を書きます。
 
@@ -140,19 +150,23 @@ A\cos(ka) &= B e^{-\kappa a} \\
 \end{aligned}
 $$
 
-1つめの式から $B = A\cos(ka)e^{\kappa a}$ です。また2つめの式を1つめの式で割ると，$k\tan(ka) = \kappa$ が得られます。$k$ と $\kappa$ の定義を代入すると，エネルギー $E$ を定める関係式は次の形になります。
+1つめの式から $B = A\cos(ka)e^{\kappa a}$ です。また2つめの式を1つめの式で割ると，$k\tan(ka) = \kappa$ が得られます。$k$ と $\kappa$ の定義を代入すると，エネルギー $E$ を定める関係式は
 
 $$
 \sqrt{U_0 + E}\,\tan\left(\frac{a\sqrt{2m(U_0 + E)}}{\hbar}\right) = \sqrt{-E}
 $$
 
-奇関数の場合，任意定数 $C, D$ を用いて波動関数は次の形になります。
+の形になります。
+
+奇関数の場合，任意定数 $C, D$ を用いて波動関数は
 
 $$
 \psi(x) = \begin{cases} C\sin(kx) & (|x| \le a) \\ D e^{-\kappa x} & (x > a) \\ -D e^{\kappa x} & (x < -a) \end{cases}
 $$
 
-境界 $x = a$ での連続条件は次の通りです。
+の形になります。
+
+境界 $x = a$ での連続条件は
 
 $$
 \begin{aligned}
@@ -161,23 +175,31 @@ kC\cos(ka) &= -\kappa D e^{-\kappa a}
 \end{aligned}
 $$
 
-1つめの式から $D = C\sin(ka)e^{\kappa a}$ となり，2つめの式を1つめの式で割ると $-k\cot(ka) = \kappa$ が得られます。$k$ と $\kappa$ の定義を代入すると次の関係式になります。
+となります。
+
+1つめの式から $D = C\sin(ka)e^{\kappa a}$ となり，2つめの式を1つめの式で割ると $-k\cot(ka) = \kappa$ が得られます。$k$ と $\kappa$ の定義を代入すると
 
 $$
 -\sqrt{U_0 + E}\,\cot\left(\frac{a\sqrt{2m(U_0 + E)}}{\hbar}\right) = \sqrt{-E}
 $$
 
-まとめると，規格化定数を除いた偶状態の波動関数とエネルギーの関係式は次の通りです。
+という関係式になります。
+
+まとめると，規格化定数を除いた偶状態の波動関数とエネルギーの関係式は
 
 $$
 \finalanswer{\psi(x) = \begin{cases} \cos(kx) & (|x| \le a) \\ \cos(ka)e^{-\kappa(|x|-a)} & (|x| > a) \end{cases}, \qquad k\tan(ka) = \kappa}
 $$
 
-同様に，奇状態の波動関数とエネルギーの関係式は次の通りです。
+となります。
+
+同様に，奇状態の波動関数とエネルギーの関係式は
 
 $$
 \finalanswer{\psi(x) = \begin{cases} \sin(kx) & (|x| \le a) \\ \mathrm{sgn}(x)\sin(ka)e^{-\kappa(|x|-a)} & (|x| > a) \end{cases}, \qquad -k\cot(ka) = \kappa}
 $$
+
+となります。
 
 ここで $k = \dfrac{\sqrt{2m(U_0 + E)}}{\hbar}$，$\kappa = \dfrac{\sqrt{-2mE}}{\hbar}$，また $\mathrm{sgn}(x)$ は $x > 0$ で $+1$，$x < 0$ で $-1$ をとる符号関数です。
 
@@ -235,11 +257,13 @@ E &= -\frac{\hbar^2}{2m}\left(\frac{\eta}{a}\right)^2 \\
 \end{aligned}
 $$
 
-したがって，浅い井戸における束縛状態のエネルギーは次の通りです。
+したがって，浅い井戸における束縛状態のエネルギーは
 
 $$
 \finalanswer{E \approx -\frac{2mU_0^2 a^2}{\hbar^2}}
 $$
+
+となります。
 
 #### (d)
 
@@ -265,7 +289,7 @@ $$
 \end{aligned}
 $$
 
-$ka = \xi \ll 1$ なので，$\cos(ka) \approx 1$ および $\dfrac{\sin(2ka)}{2k} \approx a$ と近似します。よって内側の積分は $2a$，外側の積分は $\dfrac{1}{\kappa}$ となります。したがって，存在確率の比 $R$ は次の通りです。
+$ka = \xi \ll 1$ なので，$\cos(ka) \approx 1$ および $\dfrac{\sin(2ka)}{2k} \approx a$ と近似します。よって内側の積分は $2a$，外側の積分は $\dfrac{1}{\kappa}$ となります。したがって，存在確率の比 $R$ は
 
 $$
 \begin{aligned}
@@ -275,6 +299,8 @@ R &= \frac{P(|x| > a)}{P(|x| < a)} \\
 &\approx \frac{\hbar^2}{4mU_0 a^2}
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{R \approx \frac{\hbar^2}{4mU_0 a^2}}

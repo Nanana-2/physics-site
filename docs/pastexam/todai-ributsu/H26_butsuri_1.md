@@ -71,7 +71,7 @@ $$
 </div>
 
 ### (1)
-球対称な波動関数 $\psi(r)$ に対するシュレーディンガー方程式 $H\psi = E\psi$ に $r = r_0 \rho$，$E = -E_0 \varepsilon$ を代入します。$\dfrac{d}{dr} = \dfrac{1}{r_0}\dfrac{d}{d\rho}$ より，次式が得られます。
+球対称な波動関数 $\psi(r)$ に対するシュレーディンガー方程式 $H\psi = E\psi$ に $r = r_0 \rho$，$E = -E_0 \varepsilon$ を代入します。$\dfrac{d}{dr} = \dfrac{1}{r_0}\dfrac{d}{d\rho}$ より
 
 $$
 \begin{aligned}
@@ -80,11 +80,15 @@ $$
 \end{aligned}
 $$
 
-これを (1) 式と比較すると，次の条件が成り立てばよいことがわかります。
+が得られます。
+
+これを (1) 式と比較すると
 
 $$
 \frac{\hbar^2}{2m r_0^2 E_0} = 1, \qquad \frac{q^2}{4\pi\epsilon_0 r_0 E_0} = 2
 $$
+
+が成り立てばよいことがわかります。
 
 第 1 式より $E_0 = \dfrac{\hbar^2}{2m r_0^2}$ であり，これを第 2 式に代入して $r_0$ と $E_0$ を求めます。
 
@@ -131,7 +135,7 @@ $$
 $$
 
 ### (3)
-正準交換関係 $[x, p_x] = [y, p_y] = [z, p_z] = i\hbar$ および異なる方向成分の可換性を用いて計算します。まず $[p_1, p_2]$ は次のようになります。
+正準交換関係 $[x, p_x] = [y, p_y] = [z, p_z] = i\hbar$ および異なる方向成分の可換性を用いて計算します。まず $[p_1, p_2]$ は
 
 $$
 \begin{aligned}
@@ -141,6 +145,8 @@ $$
 &= -i\hbar qB
 \end{aligned}
 $$
+
+となります。
 
 また，$p_z$ は $x, y, p_x, p_y$ のいずれとも可換であるため，$[p_1, p_z] = 0$，$[p_2, p_z] = 0$ です。
 
@@ -163,7 +169,7 @@ k&=\frac{1}{qB}
 \end{aligned}
 $$
 
-が得られます。ここで $qB\neq0$ とします。このとき $p_1 = P$，$p_2 = qB X$ であり，ハミルトニアン (2) の $(x, y)$ 方向に関する部分 $H_{xy}$ は次のように書き換えられます。
+が得られます。ここで $qB\neq0$ とします。このとき $p_1 = P$，$p_2 = qB X$ であり，ハミルトニアン (2) の $(x, y)$ 方向に関する部分 $H_{xy}$ は
 
 $$
 \begin{aligned}
@@ -172,6 +178,8 @@ H_{xy} &= \frac{1}{2m}\left(p_1^2 + p_2^2\right) \\
 &= \frac{P^2}{2m} + \frac{1}{2}m\omega^2 X^2
 \end{aligned}
 $$
+
+と書き換えられます。
 
 ここで $\omega = \dfrac{|qB|}{m}$ とおきました。$(X, P)$ は正準交換関係 $[X, P] = i\hbar$ を満たすエルミート演算子なので，$(x, y)$ 方向の運動は質量 $m$，固有振動数 $\omega = \dfrac{|qB|}{m}$ の 1 次元調和振動子と等価です。
 
@@ -195,7 +203,7 @@ $$
 
 以上より，$P'$ は $X$ および $P$ のそれぞれと可換です。
 
-次に，$x$ と $p_y$ の実係数線形結合 $X' = \alpha x + \beta p_y$（$\alpha, \beta \in \mathbb{R}$）をおきます。$x, p_y$ がエルミート演算子なので $X'$ もエルミート演算子です。$X'$ と $X, P, P'$ との交換関係はそれぞれ次のようになります。
+次に，$x$ と $p_y$ の実係数線形結合 $X' = \alpha x + \beta p_y$（$\alpha, \beta \in \mathbb{R}$）をおきます。$x, p_y$ がエルミート演算子なので $X'$ もエルミート演算子です。$X'$ と $X, P, P'$ との交換関係はそれぞれ
 
 $$
 \begin{aligned}
@@ -204,6 +212,8 @@ $$
 [X', P'] &= \left[\alpha x + \beta p_y,\; p_x + \frac{qBy}{2}\right] = \alpha(i\hbar) + \beta\frac{qB}{2}(-i\hbar) = i\hbar\left(\alpha - \frac{qB}{2}\beta\right)
 \end{aligned}
 $$
+
+となります。
 
 条件 $[X', P] = 0$ および $[X', P'] = i\hbar$ より，
 
@@ -218,7 +228,7 @@ $$
 $$
 
 ### (6)
-(4) より，$H_{xy}$ は固有振動数 $\omega=\dfrac{|qB|}{m}$ の1次元調和振動子のハミルトニアンです。$X$ を対角化する表示で，規格化した基底状態の波動関数は次のとおりです。
+(4) より，$H_{xy}$ は固有振動数 $\omega=\dfrac{|qB|}{m}$ の1次元調和振動子のハミルトニアンです。$X$ を対角化する表示で，規格化した基底状態の波動関数は
 
 $$
 \begin{aligned}
@@ -226,6 +236,8 @@ $$
 &= \left(\frac{|qB|}{\pi\hbar}\right)^{1/4}\exp\!\left(-\frac{|qB|}{2\hbar}X^2\right)
 \end{aligned}
 $$
+
+となります。
 
 さらに，(4) と (5) の定義より $X = \dfrac{1}{qB}p_y + \dfrac{1}{2}x$，$X' = \dfrac{1}{2}x - \dfrac{1}{qB}p_y$ なので，両者の和は
 

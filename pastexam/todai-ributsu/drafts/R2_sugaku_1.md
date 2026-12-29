@@ -100,11 +100,13 @@ $$
 \finalanswer{\operatorname{erf}(x) = \frac{2}{\sqrt{\pi}} \sum_{n=0}^{\infty} \frac{(-1)^n}{n!\,(2n + 1)} x^{2n + 1}}
 $$
 
-(ii) $\displaystyle\int_0^{\infty} e^{-\xi^2}\,d\xi = \dfrac{\sqrt{\pi}}{2}$ を用いて，誤差関数を $x > 0$ で次のように書き換えます。
+(ii) $\displaystyle\int_0^{\infty} e^{-\xi^2}\,d\xi = \dfrac{\sqrt{\pi}}{2}$ を用いて，誤差関数を $x > 0$ で
 
 $$
 \operatorname{erf}(x) = 1 - \frac{2}{\sqrt{\pi}} \int_x^{\infty} e^{-\xi^2}\,d\xi
 $$
+
+と書き換えます。
 
 ヒントに従い $\xi^2=\eta$ と変数変換します。$\xi=\sqrt\eta$，$d\xi=\dfrac12\eta^{-1/2}d\eta$ を使い，部分積分します。
 
@@ -142,13 +144,15 @@ $$
 
 (ii) 偏微分方程式の両辺に $\dfrac{1}{\sqrt{2\pi}}e^{-ikx}$ を掛けて $x$ について $-\infty$ から $\infty$ まで積分します。$|x| \to \infty$ で $u(x, t)$ と $\dfrac{\partial u}{\partial x}$ が十分速く $0$ に収束するとすると，部分積分によって $\dfrac{\partial u}{\partial x}$ のフーリエ変換は $ik\tilde{u}(k, t)$，$\dfrac{\partial^2 u}{\partial x^2}$ のフーリエ変換は $(ik)^2\tilde{u}(k, t) = -k^2\tilde{u}(k, t)$ となります。
 
-よって $\tilde{u}(k, t)$ が満たす微分方程式と初期条件は次のとおりです。したがって，
+よって $\tilde{u}(k, t)$ が満たす微分方程式と初期条件は
 
 $$
 \finalanswer{\frac{\partial\tilde{u}(k, t)}{\partial t} = \left(-ick - \frac{\lambda}{2}k^2\right)\tilde{u}(k, t),\qquad \tilde{u}(k, 0) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} e^{-ikx} U(x)\,dx}
 $$
 
-(iii) 初期条件 $U(x) = \delta(x)$ に対する $\tilde{G}(k, 0)$ は次のようになります。
+となります。
+
+(iii) 初期条件 $U(x) = \delta(x)$ に対する $\tilde{G}(k, 0)$ は
 
 $$
 \begin{aligned}
@@ -156,6 +160,8 @@ $$
 &= \frac{1}{\sqrt{2\pi}}
 \end{aligned}
 $$
+
+となります。
 
 (ii) の微分方程式を $t$ について解くと，
 

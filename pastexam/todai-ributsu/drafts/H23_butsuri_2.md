@@ -174,7 +174,7 @@ $$
 
 となります。合成スピンの大きさは $S_{12} = 1$ と $S_{12} = 0$ の2通りであり，スピン3は相互作用しないため縮重度 $2$ をもちます。したがって $H = 0$ のエネルギー固有値と縮重度は次の2つです。
 
-縮重度を $g$ とおくと，エネルギー固有値と縮重度は次のとおりです。
+縮重度を $g$ とおくと，エネルギー固有値と縮重度は
 
 $$
 \finalanswer{\begin{aligned}
@@ -182,6 +182,8 @@ $$
 (E,g)&=\left(\frac{3J}{4},2\right)\quad(S_{12}=0)
 \end{aligned}}
 $$
+
+となります。
 
 $H \neq 0$ のとき，ハミルトニアンは $\mathcal{H} = -J\boldsymbol{S}_1\cdot\boldsymbol{S}_2 - \mu H S_{12z} - \mu H S_{3z}$ と2つの独立な部分に分かれます。$S_{12} = 1$ では $S_{12z} = -1, 0, 1$，$S_{12} = 0$ では $S_{12z} = 0$ なので，対 $(1, 2)$ とスピン3の分配関数の積として全系の分配関数 $Z$ が求まります。
 
@@ -204,7 +206,7 @@ Z=2\cosh\!\left(\frac{x}{2}\right)
 \left[e^{\beta J/4}z_1(x)+e^{-3\beta J/4}\right]
 $$
 
-対が三重項にいる確率を $w_{\mathrm{t}}$ とおくと，次の式になります。
+対が三重項にいる確率を $w_{\mathrm{t}}$ とおくと
 
 $$
 \begin{aligned}
@@ -214,6 +216,8 @@ w_{\mathrm{t}}
 \end{aligned}
 $$
 
+となります。
+
 磁化は $M=\beta^{-1}\partial_H\ln Z$ です。スピン3の寄与に，三重項の磁化をその確率で重み付けして足します。一重項の磁化は $0$ です。
 
 $$
@@ -222,11 +226,13 @@ $$
 w_{\mathrm{t}}=\frac{1+2\cosh x}{1+2\cosh x+e^{-\beta J}}}
 $$
 
-$J>0$ では $\beta J\gg1$ のもとで $w_{\mathrm{t}}\simeq1$ なので，低温磁化は次のようになります。
+$J>0$ では $\beta J\gg1$ のもとで $w_{\mathrm{t}}\simeq1$ なので，低温磁化は
 
 $$
 \finalanswer{M\simeq\mu B_1(x)+\frac{\mu}{2}B_{1/2}\!\left(\frac{x}{2}\right)\quad(J>0)}
 $$
+
+となります。
 
 $J<0$ では $K=|J|$ とおきます。一重項と三重項の最低エネルギー差は $K-|\mu H|$ です。したがって，次の条件を満たす磁場では一重項だけを残すことができます。
 
@@ -244,7 +250,7 @@ $$
 一方，$|\mu H|-K\gg k_{\mathrm{B}}T$ では三重項が残り，$w_{\mathrm{t}}\simeq1$ です。正の強磁場では $M\to3\mu/2$ となります。$|\mu H|=K$ 付近では，最初の重み付きの式を用います。
 
 ### (6)
-$J = J' \neq 0$ のとき，全スピン $\boldsymbol{S}_{\mathrm{tot}} = \boldsymbol{S}_1 + \boldsymbol{S}_2 + \boldsymbol{S}_3$ を導入します。$\boldsymbol{S}_1^2 = \boldsymbol{S}_2^2 = \boldsymbol{S}_3^2 = \dfrac{3}{4}$ より，交換相互作用の和は次のように書かれます。
+$J = J' \neq 0$ のとき，全スピン $\boldsymbol{S}_{\mathrm{tot}} = \boldsymbol{S}_1 + \boldsymbol{S}_2 + \boldsymbol{S}_3$ を導入します。$\boldsymbol{S}_1^2 = \boldsymbol{S}_2^2 = \boldsymbol{S}_3^2 = \dfrac{3}{4}$ より，交換相互作用の和は
 
 $$
 \begin{aligned}
@@ -253,7 +259,9 @@ $$
 \end{aligned}
 $$
 
-3個の $S = 1/2$ スピンを合成すると，全状態数 $2^3 = 8$ は $S_{\mathrm{tot}} = 3/2$ が1組と $S_{\mathrm{tot}} = 1/2$ が2組に分かれます。$H = 0$ のエネルギーは，それぞれ次のようになります。
+と書かれます。
+
+3個の $S = 1/2$ スピンを合成すると，全状態数 $2^3 = 8$ は $S_{\mathrm{tot}} = 3/2$ が1組と $S_{\mathrm{tot}} = 1/2$ が2組に分かれます。$H = 0$ のエネルギーは，それぞれ
 
 $$
 \begin{aligned}
@@ -261,6 +269,8 @@ E_{3/2} &= -\frac{J}{2}\left(\frac{15}{4} - \frac{9}{4}\right) = -\frac{3J}{4} \
 E_{1/2} &= -\frac{J}{2}\left(\frac{3}{4} - \frac{9}{4}\right) = \frac{3J}{4}
 \end{aligned}
 $$
+
+となります。
 
 縮重度を $g$ とします。$S_{\mathrm{tot}} = 3/2$ は $2S_{\mathrm{tot}}+1 = 4$ 重です。$S_{\mathrm{tot}} = 1/2$ は2重の組が2つあるので，$2\times2 = 4$ 重です。
 
@@ -305,18 +315,22 @@ $$
 \finalanswer{M\simeq\frac{3\mu}{2}B_{3/2}\!\left(\frac{3x}{2}\right)\quad(J>0)}
 $$
 
-$J<0$ では四重項と二重項の最低エネルギー差は $3|J|/2-|\mu H|$ です。二重項だけを残すには，磁場についても次の条件が必要です。
+$J<0$ では四重項と二重項の最低エネルギー差は $3|J|/2-|\mu H|$ です。二重項だけを残すには，磁場についても
 
 $$
 |\mu H|<\frac{3|J|}{2},\qquad
 k_{\mathrm{B}}T\ll\frac{3|J|}{2}-|\mu H|
 $$
 
-この範囲での答えは次のとおりです。
+が必要です。
+
+この範囲での答えは
 
 $$
 \finalanswer{M\simeq\frac{\mu}{2}B_{1/2}\!\left(\frac{x}{2}\right)
 \quad\left(J<0,\ k_{\mathrm{B}}T\ll\frac{3|J|}{2}-|\mu H|\right)}
 $$
+
+となります。
 
 $|\mu H|-3|J|/2\gg k_{\mathrm{B}}T$ では四重項が残り，正の強磁場で $M\to3\mu/2$ となります。交差付近では両多重項の重みを保った式を使います。二重項が2組あるため，$w_{\mathrm{q}}$ の分母の係数 $2$ は交差付近でも残す必要があります。

@@ -86,18 +86,22 @@ $$
 
 ### (1)
 
-重心系では系の全運動量が常に $\boldsymbol{0}$ です。よって散乱前の速度ベクトル $\boldsymbol{v}_1, \boldsymbol{v}_2$ の間には次の関係が成り立ちます。
+重心系では系の全運動量が常に $\boldsymbol{0}$ です。よって散乱前の速度ベクトル $\boldsymbol{v}_1, \boldsymbol{v}_2$ の間には
 
 $$
 m_1\boldsymbol{v}_1 + m_2\boldsymbol{v}_2 = \boldsymbol{0}
 $$
 
-同様に散乱後についても $m_1\boldsymbol{v}'_1 + m_2\boldsymbol{v}'_2 = \boldsymbol{0}$ が成り立つため，$v_1 = \dfrac{m_2}{m_1}v_2$，$v'_1 = \dfrac{m_2}{m_1}v'_2$ です。弾性散乱では散乱前後で運動エネルギーの和が保存されるので，次式が成り立ちます。
+という関係が成り立ちます。
+
+同様に散乱後についても $m_1\boldsymbol{v}'_1 + m_2\boldsymbol{v}'_2 = \boldsymbol{0}$ が成り立つため，$v_1 = \dfrac{m_2}{m_1}v_2$，$v'_1 = \dfrac{m_2}{m_1}v'_2$ です。弾性散乱では散乱前後で運動エネルギーの和が保存されるので
 
 $$
 \frac12m_1v_1^2+\frac12m_2v_2^2
 =\frac12m_1{v'_1}^2+\frac12m_2{v'_2}^2
 $$
+
+が成り立ちます。
 
 運動量から得た速さの比を代入します。
 
@@ -116,7 +120,7 @@ $$
 
 ### (2)
 
-実験室系における散乱前の粒子1の速度ベクトルを $\boldsymbol{V}_1$ とします。粒子2は散乱前に静止しているので，重心の速度ベクトル $\boldsymbol{V}_{\mathrm{G}}$ は次式になります。
+実験室系における散乱前の粒子1の速度ベクトルを $\boldsymbol{V}_1$ とします。粒子2は散乱前に静止しているので，重心の速度ベクトル $\boldsymbol{V}_{\mathrm{G}}$ は
 
 $$
 \begin{aligned}
@@ -124,6 +128,8 @@ $$
 &= \frac{m_1}{m_1 + m_2}\boldsymbol{V}_1
 \end{aligned}
 $$
+
+となります。
 
 重心系における散乱前の粒子2の速度ベクトルを求めます。
 
@@ -157,11 +163,13 @@ $$
 \end{aligned}
 $$
 
-したがって，求める運動エネルギーは次式となります。
+したがって，求める運動エネルギーは
 
 $$
 \finalanswer{\varepsilon = \frac{2m_1^2 m_2}{(m_1 + m_2)^2}V_1^2\sin^2\frac{\psi}{2}}
 $$
+
+となります。
 
 ### (3)
 
@@ -192,7 +200,7 @@ m &= \dfrac{1}{1/m_1 + 1/m_2} \\
 \end{aligned}
 $$
 
- です。平面極座標 $(r, \phi)$ では $x = r\cos\phi$，$y = r\sin\phi$ より $\dot{x} = \dot{r}\cos\phi - r\dot{\phi}\sin\phi$，$\dot{y} = \dot{r}\sin\phi + r\dot{\phi}\cos\phi$ なので，$\dot{\boldsymbol{r}}^2$ は次式になります。
+ です。平面極座標 $(r, \phi)$ では $x = r\cos\phi$，$y = r\sin\phi$ より $\dot{x} = \dot{r}\cos\phi - r\dot{\phi}\sin\phi$，$\dot{y} = \dot{r}\sin\phi + r\dot{\phi}\cos\phi$ なので，$\dot{\boldsymbol{r}}^2$ は
 
 $$
 \begin{aligned}
@@ -202,11 +210,15 @@ $$
 \end{aligned}
 $$
 
-したがって，重心系におけるラグランジアン $L = T - U(r)$ は次式となります。
+ となります。
+
+したがって，重心系におけるラグランジアン $L = T - U(r)$ は
 
 $$
 \finalanswer{L = \frac{1}{2}m\bigl(\dot{r}^2 + r^2\dot{\phi}^2\bigr) - U(r)}
 $$
+
+となります。
 
 ### (4)
 
@@ -241,11 +253,13 @@ $$
 
 境界 $r = r_0$ での運動を調べます。半径 $r_0$ の球面ではポテンシャルが半径方向にのみ変化するので，接線方向の速度成分は連続であり，角運動量 $L_z = mr^2\dot{\phi}$ が保存されます。入射時の角運動量の大きさは $mV_1 b = mV_1 r_0\sin\theta$ です。
 
-まず粒子が領域 $r < r_0$ に入る場合を考えます。領域 $r < r_0$ での速さを $v_{\mathrm{in}}$ とすると，エネルギー保存則から次式が得られます。
+まず粒子が領域 $r < r_0$ に入る場合を考えます。領域 $r < r_0$ での速さを $v_{\mathrm{in}}$ とすると，エネルギー保存則から
 
 $$
 \frac12mv_{\mathrm{in}}^2+U_0=\frac12mV_1^2
 $$
+
+が得られます。
 
 速さの2乗について解きます。
 
@@ -258,11 +272,13 @@ $$
 
 速さは正なので，$v_{\mathrm{in}}=nV_1$ です。
 
-ここで $0 < U_0 < \dfrac{m}{2}V_1^2$ より $0 < n < 1$ です。境界 $r = r_0$ での法線と内部の軌跡がなす屈折角を $\theta'$（$0 \le \theta' < \pi/2$）とすると，角運動量保存則から次式が成り立ちます。
+ここで $0 < U_0 < \dfrac{m}{2}V_1^2$ より $0 < n < 1$ です。境界 $r = r_0$ での法線と内部の軌跡がなす屈折角を $\theta'$（$0 \le \theta' < \pi/2$）とすると，角運動量保存則から
 
 $$
 mV_1r_0\sin\theta=mv_{\mathrm{in}}r_0\sin\theta'
 $$
+
+が成り立ちます。
 
 $v_{\mathrm{in}}=nV_1$ を代入し，共通因子を除きます。
 
@@ -272,19 +288,23 @@ $$
 
 したがって，$\sin\theta < n$ のときと $\sin\theta \ge n$ のときで散乱の様子が質的に異なります。
 
-まず $\sin\theta < n$ の場合を考えます。このとき $\sin\theta' = \dfrac{\sin\theta}{n} < 1$ となる実角 $\theta'$ が存在し，粒子は領域 $r < r_0$ に入って屈折角 $\theta'$ で直進します。次に境界 $r = r_0$ に再び到達すると，対称性から入射角 $\theta'$ で外へ出て出射角が $\theta$ になります。$0<n<1$ より，$\theta>0$ では $\theta'>\theta$ なので，入口と出口で進行方向はそれぞれ同じ向きに $\theta'-\theta$ ずつ曲がります。$\theta=0$ では $\theta'=0$ となり，直進します。よって重心系での散乱角 $\psi$ は次式になります。
+まず $\sin\theta < n$ の場合を考えます。このとき $\sin\theta' = \dfrac{\sin\theta}{n} < 1$ となる実角 $\theta'$ が存在し，粒子は領域 $r < r_0$ に入って屈折角 $\theta'$ で直進します。次に境界 $r = r_0$ に再び到達すると，対称性から入射角 $\theta'$ で外へ出て出射角が $\theta$ になります。$0<n<1$ より，$\theta>0$ では $\theta'>\theta$ なので，入口と出口で進行方向はそれぞれ同じ向きに $\theta'-\theta$ ずつ曲がります。$\theta=0$ では $\theta'=0$ となり，直進します。よって重心系での散乱角 $\psi$ は
 
 $$
 \psi = 2(\theta' - \theta)
 $$
 
-これより $\theta' = \theta + \dfrac{\psi}{2}$ を $\sin\theta = n\sin\theta'$ に代入すると，次の関係式が得られます。
+となります。
+
+これより $\theta' = \theta + \dfrac{\psi}{2}$ を $\sin\theta = n\sin\theta'$ に代入すると
 
 $$
 \sin\theta = n\sin\!\left(\theta + \frac{\psi}{2}\right)
 $$
 
-次に $\sin\theta \ge n$ の場合を考えます。入射時の半径方向速度の大きさは $V_1\cos\theta$ なので，半径方向の運動エネルギーは次のように計算することができます。
+という関係式が得られます。
+
+次に $\sin\theta \ge n$ の場合を考えます。入射時の半径方向速度の大きさは $V_1\cos\theta$ なので，半径方向の運動エネルギーは
 
 $$
 \begin{aligned}
@@ -294,11 +314,15 @@ $$
 \end{aligned}
 $$
 
-半径方向の運動エネルギーが障壁の高さ $U_0$ を超えないため，粒子は領域 $r < r_0$ に入ることができず，境界 $r = r_0$ で入射角と反射角がともに $\theta$ となる弾性反射をします。このとき進行方向は $\pi - 2\theta$ だけ変化するので，散乱角 $\psi$ は次式になります。
+と計算することができます。
+
+半径方向の運動エネルギーが障壁の高さ $U_0$ を超えないため，粒子は領域 $r < r_0$ に入ることができず，境界 $r = r_0$ で入射角と反射角がともに $\theta$ となる弾性反射をします。このとき進行方向は $\pi - 2\theta$ だけ変化するので，散乱角 $\psi$ は
 
 $$
 \psi = \pi - 2\theta
 $$
+
+となります。
 
 2つの場合の軌跡の略図は次の図のようになります。
 
@@ -308,7 +332,7 @@ $$
 <figcaption markdown="span">相対位置ベクトル $\boldsymbol{r}$ の軌跡の略図（左：$\sin\theta < n$ での屈折透過，右：$\sin\theta \ge n$ での全反射）。</figcaption>
 </figure>
 
-以上より，$\theta$ と $\psi$ の関係は次のようになります。
+以上より，$\theta$ と $\psi$ の関係は
 
 $$
 \finalanswer{
@@ -318,6 +342,8 @@ $$
 \end{cases}
 }
 $$
+
+となります。
 
 ### (6)
 
@@ -358,8 +384,10 @@ $$
 \end{aligned}
 $$
 
-したがって，実験室系における粒子2の散乱後の運動エネルギーの最大値は次式となります。
+したがって，実験室系における粒子2の散乱後の運動エネルギーの最大値は
 
 $$
 \finalanswer{\varepsilon_{\max} = \frac{4m_1}{m_1 + m_2}U_0}
 $$
+
+となります。

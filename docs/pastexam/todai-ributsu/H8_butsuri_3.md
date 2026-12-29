@@ -59,7 +59,7 @@ $$
 
 ### (1)(a)
 
-ボルツマン統計に従う $N$ 個の同種粒子系について，$\beta = \dfrac{1}{k_{\mathrm{B}} T}$ とおきます。$H = 0$ のとき各粒子は1次元の並進自由度に加えてスピン自由度 $\mu_i = \pm\mu_{\mathrm{B}}$ の2状態をもつため，1粒子あたりの分配関数 $z_1(0)$ は位相空間積分とスピン和から次のように計算されます。
+ボルツマン統計に従う $N$ 個の同種粒子系について，$\beta = \dfrac{1}{k_{\mathrm{B}} T}$ とおきます。$H = 0$ のとき各粒子は1次元の並進自由度に加えてスピン自由度 $\mu_i = \pm\mu_{\mathrm{B}}$ の2状態をもつため，1粒子あたりの分配関数 $z_1(0)$ は位相空間積分とスピン和から
 
 $$
 \begin{aligned}
@@ -68,6 +68,8 @@ z_1(0) &= \sum_{\mu = \pm\mu_{\mathrm{B}}} \int_0^L dx \int_{-\infty}^{\infty} \
 &= 2 L \sqrt{\frac{2\pi m k_{\mathrm{B}} T}{h^2}}
 \end{aligned}
 $$
+
+と計算されます。
 
 電子は互いに区別できない同種粒子なので，ギブスの因子 $\dfrac{1}{N!}$ を付けて $N$ 粒子系の分配関数 $Z(0)$ が得られます。
 
@@ -83,7 +85,7 @@ $$
 \ln Z(0) = -\frac{N}{2}\ln\beta + \text{const.}
 $$
 
-したがって系の内部エネルギー $U$ は次式で与えられます。
+したがって系の内部エネルギー $U$ は
 
 $$
 \begin{aligned}
@@ -92,6 +94,8 @@ U &= -\frac{\partial}{\partial\beta}\ln Z(0) \\
 &= \frac{1}{2} N k_{\mathrm{B}} T
 \end{aligned}
 $$
+
+で与えられます。
 
 これは1次元自由粒子のエネルギー等分配則と一致します。
 
@@ -110,11 +114,13 @@ $$
 \end{aligned}
 $$
 
-並進部分の積分は (1)(a) と同じなので，$N$ 粒子系の分配関数 $Z(H)$ は次のようになります。
+並進部分の積分は (1)(a) と同じなので，$N$ 粒子系の分配関数 $Z(H)$ は
 
 $$
 \finalanswer{Z(H) = \frac{1}{N!}\left[2 L \sqrt{\frac{2\pi m k_{\mathrm{B}} T}{h^2}}\cosh\left(\frac{\mu_{\mathrm{B}} H}{k_{\mathrm{B}} T}\right)\right]^N}
 $$
+
+となります。
 
 ### (1)(d)
 
@@ -184,7 +190,7 @@ $$
 
 長さ $L$ の1次元系に周期的境界条件を課すと，整数 $n \in \mathbb{Z}$ に対して波数 $k = \dfrac{2\pi n}{L}$ が間隔 $\dfrac{2\pi}{L}$ で分布します。$L$ が十分大きいので和を積分に置き換えることができます。1粒子エネルギーは $\varepsilon(k) = \dfrac{\hbar^2 k^2}{2m}$ です。
 
-$T = 0$，$H = 0$ では各スピン状態につき $|k| \le k_{\mathrm{F}}$ の状態がすべて占有されます。ここでフェルミ波数 $k_{\mathrm{F}}$ は $\varepsilon_{\mathrm{F}} = \dfrac{\hbar^2 k_{\mathrm{F}}^2}{2m}$ で定義されます。全電子数 $N$ はスピン縮退度 $2$ を掛けて次のように表されます。
+$T = 0$，$H = 0$ では各スピン状態につき $|k| \le k_{\mathrm{F}}$ の状態がすべて占有されます。ここでフェルミ波数 $k_{\mathrm{F}}$ は $\varepsilon_{\mathrm{F}} = \dfrac{\hbar^2 k_{\mathrm{F}}^2}{2m}$ で定義されます。全電子数 $N$ はスピン縮退度 $2$ を掛けて
 
 $$
 \begin{aligned}
@@ -192,6 +198,8 @@ N &= 2 \cdot \frac{L}{2\pi}\int_{-k_{\mathrm{F}}}^{k_{\mathrm{F}}} dk \\
 &= \frac{2 L k_{\mathrm{F}}}{\pi}
 \end{aligned}
 $$
+
+と表されます。
 
 同様に，系の全内部エネルギー $U$ を計算します。
 
@@ -218,13 +226,15 @@ $$
 \frac{\hbar^2 k_+^2}{2m} = \mu + \mu_{\mathrm{B}} H, \qquad \frac{\hbar^2 k_-^2}{2m} = \mu - \mu_{\mathrm{B}} H
 $$
 
-を満たします。上向き・下向きスピンの電子数 $N_+, N_-$ は1スピンあたりの関係 $N_\pm = \dfrac{L k_\pm}{\pi}$ と (2)(a) の $N = \dfrac{2L k_{\mathrm{F}}}{\pi}$ を用いると次のように表されます。
+を満たします。上向き・下向きスピンの電子数 $N_+, N_-$ は1スピンあたりの関係 $N_\pm = \dfrac{L k_\pm}{\pi}$ と (2)(a) の $N = \dfrac{2L k_{\mathrm{F}}}{\pi}$ を用いると
 
 $$
 N_+ = \frac{N}{2}\sqrt{\frac{\mu + \mu_{\mathrm{B}} H}{\varepsilon_{\mathrm{F}}}}, \qquad N_- = \frac{N}{2}\sqrt{\frac{\mu - \mu_{\mathrm{B}} H}{\varepsilon_{\mathrm{F}}}}
 $$
 
-無次元量 $x_+ = \sqrt{\dfrac{\mu + \mu_{\mathrm{B}} H}{\varepsilon_{\mathrm{F}}}}$ と $x_- = \sqrt{\dfrac{\mu - \mu_{\mathrm{B}} H}{\varepsilon_{\mathrm{F}}}}$ を導入すると，全電子数の保存 $N_+ + N_- = N$ とエネルギー差の条件は次の2式になります。
+と表されます。
+
+無次元量 $x_+ = \sqrt{\dfrac{\mu + \mu_{\mathrm{B}} H}{\varepsilon_{\mathrm{F}}}}$ と $x_- = \sqrt{\dfrac{\mu - \mu_{\mathrm{B}} H}{\varepsilon_{\mathrm{F}}}}$ を導入すると，全電子数の保存 $N_+ + N_- = N$ とエネルギー差の条件は
 
 $$
 \begin{aligned}
@@ -232,6 +242,8 @@ x_+ + x_- &= 2 \\
 x_+^2 - x_-^2 &= \frac{2\mu_{\mathrm{B}} H}{\varepsilon_{\mathrm{F}}}
 \end{aligned}
 $$
+
+の2式になります。
 
 第2式を因数分解して第1式を代入すると，
 
@@ -245,7 +257,7 @@ $$
 x_+ = 1 + \frac{\mu_{\mathrm{B}} H}{2\varepsilon_{\mathrm{F}}}, \qquad x_- = 1 - \frac{\mu_{\mathrm{B}} H}{2\varepsilon_{\mathrm{F}}}
 $$
 
-$x_- \ge 0$ の条件は $\mu_{\mathrm{B}} H \le 2\varepsilon_{\mathrm{F}}$ です。この範囲では磁化 $M = \dfrac{\mu_{\mathrm{B}}(N_+ - N_-)}{L}$ は次の通り $H$ に厳密に比例します。
+$x_- \ge 0$ の条件は $\mu_{\mathrm{B}} H \le 2\varepsilon_{\mathrm{F}}$ です。この範囲では磁化 $M = \dfrac{\mu_{\mathrm{B}}(N_+ - N_-)}{L}$ は
 
 $$
 \begin{aligned}
@@ -254,21 +266,25 @@ M &= \frac{N\mu_{\mathrm{B}}}{2L}(x_+ - x_-) \\
 \end{aligned}
 $$
 
+と表され，$H$ に厳密に比例します。
+
 一方，$\mu_{\mathrm{B}} H > 2\varepsilon_{\mathrm{F}}$ となると $N_- = 0$，$N_+ = N$ となりすべての電子のスピンが磁場方向に揃う完全分極状態に達します。このとき磁化は飽和値
 
 $$
 M = \frac{N\mu_{\mathrm{B}}}{L}
 $$
 
-をとります。$H < 0$ の場合は対称性 $M(-H) = -M(H)$ により符号が反転します。以上をまとめると次のようになります。
+をとります。$H < 0$ の場合は対称性 $M(-H) = -M(H)$ により符号が反転します。以上をまとめると
 
 $$
 \finalanswer{M = \begin{cases} \dfrac{N\mu_{\mathrm{B}}^2 H}{2 L \varepsilon_{\mathrm{F}}} & (|\mu_{\mathrm{B}} H| \le 2\varepsilon_{\mathrm{F}}) \\[10pt] \operatorname{sgn}(H)\dfrac{N\mu_{\mathrm{B}}}{L} & (|\mu_{\mathrm{B}} H| > 2\varepsilon_{\mathrm{F}}) \end{cases}}
 $$
 
+となります。
+
 ### (2)(c)
 
-(2)(b) で得た結果より，$T = 0$ におけるフェルミ電子系のパウリ常磁性帯磁率 $\chi$ は次式となります。
+(2)(b) で得た結果より，$T = 0$ におけるフェルミ電子系のパウリ常磁性帯磁率 $\chi$ は
 
 $$
 \begin{aligned}
@@ -276,6 +292,8 @@ $$
 &= \frac{N\mu_{\mathrm{B}}^2}{2 L \varepsilon_{\mathrm{F}}}
 \end{aligned}
 $$
+
+となります。
 
 (1)(f) で得たボルツマン統計の帯磁率 $\chi_{\mathrm{cl}} = \dfrac{N\mu_{\mathrm{B}}^2}{L k_{\mathrm{B}} T}$ は $T \to 0$ で無限大に発散するのに対し，フェルミ統計の帯磁率 $\chi = \dfrac{N\mu_{\mathrm{B}}^2}{2 L \varepsilon_{\mathrm{F}}}$ は $T = 0$ でも温度によらない有限の定数にとどまります。
 

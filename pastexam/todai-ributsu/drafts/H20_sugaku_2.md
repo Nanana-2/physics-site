@@ -120,11 +120,13 @@ $$
 
 なので $0$ 次多項式です。$f_n(x)$ が最高次項 $(-2)^n x^n$ をもつ $n$ 次多項式であると仮定すると，$f_n'(x)$ は高々 $n - 1$ 次であり，$-2x f_n(x)$ は最高次項 $(-2)^{n+1}x^{n+1}$ をもつ $n + 1$ 次多項式となります。よって $f_{n+1}(x) = f_n'(x) - 2x f_n(x)$ も最高次項 $(-2)^{n+1}x^{n+1}$ をもつ $n + 1$ 次多項式です。
 
-したがって，$f_n(x)$ の次数は次のとおりです。
+したがって，$f_n(x)$ の次数は
 
 $$
 \finalanswer{\deg f_n=n}
 $$
+
+となります。
 
 ### (ii)
 
@@ -141,11 +143,13 @@ $$
 \end{aligned}
 $$
 
-ここで $n \ge 2$ より $n - 2 \ge 0$ なので，最後の境界項も $0$ になります。したがって，求める積分の値は次式となります。
+ここで $n \ge 2$ より $n - 2 \ge 0$ なので，最後の境界項も $0$ になります。したがって，求める積分の値は
 
 $$
 \finalanswer{\int_{-\infty}^{\infty} x f_n(x)e^{-x^2}\,dx = 0}
 $$
+
+となります。
 
 ### (iii)
 
@@ -165,11 +169,13 @@ $$
 \end{aligned}
 $$
 
-この結果は $n = 0$ のときも $(-1)^0 0!\sqrt{\pi} = \sqrt{\pi}$ として成り立ちます。したがって，一般の $n$ に対する積分の値は次式となります。
+この結果は $n = 0$ のときも $(-1)^0 0!\sqrt{\pi} = \sqrt{\pi}$ として成り立ちます。したがって，一般の $n$ に対する積分の値は
 
 $$
 \finalanswer{\int_{-\infty}^{\infty} x^n f_n(x)e^{-x^2}\,dx = (-1)^n n!\sqrt{\pi}}
 $$
+
+となります。
 
 ### (iv)
 
@@ -179,17 +185,21 @@ $$
 e^{-z^2} = \frac{1}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\,d\omega
 $$
 
-微分する点の近傍でも，同じ固定した円周を用いてコーシーの積分公式が成り立ちます。その円周を固定して，両辺を $z$ で $n$ 回微分します。$\dfrac{d^n}{dz^n}(\omega - z)^{-1} = \dfrac{n!}{(\omega - z)^{n+1}}$ より，次式が得られます。
+微分する点の近傍でも，同じ固定した円周を用いてコーシーの積分公式が成り立ちます。その円周を固定して，両辺を $z$ で $n$ 回微分します。$\dfrac{d^n}{dz^n}(\omega - z)^{-1} = \dfrac{n!}{(\omega - z)^{n+1}}$ より
 
 $$
 \frac{d^n}{dz^n}\left(e^{-z^2}\right) = \frac{n!}{2\pi i}\oint_C \frac{e^{-\omega^2}}{(\omega - z)^{n+1}}\,d\omega
 $$
 
-両辺に $e^{z^2}\dfrac{t^n}{n!}$ を掛けると，次式になります。
+が得られます。
+
+両辺に $e^{z^2}\dfrac{t^n}{n!}$ を掛けると
 
 $$
 \frac{t^n}{n!}f_n(z) = \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\left(\frac{t}{\omega - z}\right)^n\,d\omega
 $$
+
+となります。
 
 $n = 0$ から $\infty$ まで和をとり，和と積分の順序を入れ替えます。
 
@@ -197,7 +207,7 @@ $$
 \sum_{n=0}^{\infty} \frac{t^n}{n!}f_n(z) = \frac{e^{z^2}}{2\pi i}\oint_C \frac{e^{-\omega^2}}{\omega - z}\left(\sum_{n=0}^{\infty}\left(\frac{t}{\omega - z}\right)^n\right)d\omega
 $$
 
-経路 $C$ は $z$ を中心とする半径 $1$ の円周なので，$C$ 上の任意の点 $\omega$ で $|\omega - z| = 1$ です。したがって $|t| < 1$ のとき $\left|\dfrac{t}{\omega - z}\right| = |t| < 1$ となり，括弧内の無限等比級数は次のように収束します。
+経路 $C$ は $z$ を中心とする半径 $1$ の円周なので，$C$ 上の任意の点 $\omega$ で $|\omega - z| = 1$ です。したがって $|t| < 1$ のとき $\left|\dfrac{t}{\omega - z}\right| = |t| < 1$ となり，括弧内の無限等比級数は
 
 $$
 \begin{aligned}
@@ -205,6 +215,8 @@ $$
 &= \frac{\omega - z}{\omega - z - t}
 \end{aligned}
 $$
+
+に収束します。
 
 これを積分に代入します。
 
@@ -258,8 +270,10 @@ $$
 \frac{d^2}{dz^2}f_n(z) - 2z\frac{d}{dz}f_n(z) + 2n f_n(z) = 0
 $$
 
-したがって，$f_n(z)$ は与えられた微分方程式を満たし，そのときの $\lambda$ は次式となります。
+したがって，$f_n(z)$ は与えられた微分方程式を満たし，そのときの $\lambda$ は
 
 $$
 \finalanswer{\lambda = 2n}
 $$
+
+となります。

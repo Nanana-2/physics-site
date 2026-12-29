@@ -83,7 +83,7 @@ $$
 
 となるため，トレースレスでもあります。
 
-(ii) $A^\dagger = A$ より，$U = e^{iA}$ のエルミート共役は次のようになります。
+(ii) $A^\dagger = A$ より，$U = e^{iA}$ のエルミート共役は
 
 $$
 \begin{aligned}
@@ -93,6 +93,8 @@ U^\dagger &= \left(\sum_{k=0}^{\infty} \frac{(iA)^k}{k!}\right)^\dagger \\
 &= e^{-iA}
 \end{aligned}
 $$
+
+となります。
 
 $iA$ と $-iA$ は可換なので指数法則 $e^{X}e^{Y} = e^{X+Y}$ が成り立ち，
 

@@ -105,11 +105,13 @@ $$
 \frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR_0}{dr}\right) = \frac{1}{r}\frac{d^2 u}{dr^2}
 $$
 
-したがって $u(r)$ の満たす方程式は次の通りです。
+したがって $u(r)$ の満たす方程式は
 
 $$
 \frac{d^2 u}{dr^2} + \frac{2m}{\hbar^2}[E - U(r)]u = 0
 $$
+
+となります。
 
 $r \le r_0$ では $U(r) = -U_0$ であり，$-U_0 < E \le 0$ に対して正の波数
 
@@ -121,11 +123,13 @@ $$
 
 原点 $r = 0$ で動径関数 $R_0(r) = \dfrac{u(r)}{r}$ が有限であるためには $u(0) = 0$，すなわち $A' = 0$ である必要があります。なお $E = -U_0$ のときは $k = 0$ となり $u(r) = Cr$ ですが，これは $r > r_0$ の減衰解となめらかに接続できないため束縛状態を与えません。
 
-したがって任意定数 $A$ を用いて，$r \le r_0$ での $R_0(r)$ は次のように表されます。
+したがって任意定数 $A$ を用いて，$r \le r_0$ での $R_0(r)$ は
 
 $$
 \finalanswer{R_0(r) = \frac{A}{r}\sin(kr), \qquad k = \frac{\sqrt{2m(E + U_0)}}{\hbar}}
 $$
+
+と表されます。
 
 ### (1)(b)
 
@@ -137,11 +141,13 @@ $$
 
 を定義すると，$u''(r) - \kappa^2 u(r) = 0$ となります。一般解は定数 $B, B'$ を用いて $u(r) = B e^{-\kappa r} + B' e^{\kappa r}$ です。
 
-波動関数が無限遠で発散せず2乗可積分であるためには $r \to \infty$ で $u(r) \to 0$ となる必要があり，$B' = 0$ です。よって任意定数 $B$ を用いて，$r > r_0$ での $R_0(r)$ は次のように表されます。
+波動関数が無限遠で発散せず2乗可積分であるためには $r \to \infty$ で $u(r) \to 0$ となる必要があり，$B' = 0$ です。よって任意定数 $B$ を用いて，$r > r_0$ での $R_0(r)$ は
 
 $$
 \finalanswer{R_0(r) = \frac{B}{r}e^{-\kappa r}, \qquad \kappa = \frac{\sqrt{-2mE}}{\hbar}}
 $$
+
+と表されます。
 
 ### (1)(c)
 
@@ -160,15 +166,17 @@ $$
 k\cot(kr_0) = -\kappa
 $$
 
-$k = \dfrac{\sqrt{2m(E + U_0)}}{\hbar}$ および $\kappa = \dfrac{\sqrt{-2mE}}{\hbar}$ を代入すると，$E$ と $r_0$ の関係式は次のようになります。
+$k = \dfrac{\sqrt{2m(E + U_0)}}{\hbar}$ および $\kappa = \dfrac{\sqrt{-2mE}}{\hbar}$ を代入すると，$E$ と $r_0$ の関係式は
 
 $$
 \finalanswer{\sqrt{E + U_0}\cot\left(\frac{\sqrt{2m(E + U_0)}}{\hbar}r_0\right) = -\sqrt{-E}}
 $$
 
+となります。
+
 ### (1)(d)
 
-無次元変数 $\xi = kr_0 > 0$，$\eta = \kappa r_0 > 0$ を導入すると，(1)(c) の条件式と $k^2 + \kappa^2 = \dfrac{2mU_0}{\hbar^2}$ の関係は次の連立方程式になります。
+無次元変数 $\xi = kr_0 > 0$，$\eta = \kappa r_0 > 0$ を導入すると，(1)(c) の条件式と $k^2 + \kappa^2 = \dfrac{2mU_0}{\hbar^2}$ の関係は
 
 $$
 \begin{aligned}
@@ -176,6 +184,8 @@ $$
 \xi^2 + \eta^2 &= \frac{2mU_0 r_0^2}{\hbar^2} \equiv R^2
 \end{aligned}
 $$
+
+という連立方程式になります。
 
 第1象限（$\xi > 0, \eta > 0$）において，$\eta = -\xi\cot\xi$ の曲線は
 
@@ -196,17 +206,21 @@ $$
 
 ### (2)(a)
 
-$r \le r_0$ では $U(r) = -\dfrac{\alpha}{r_0^2}$ です。条件より $E$ を $U(r) = -\dfrac{\alpha}{r_0^2}$ に比べて無視すると，$u(r) = r R_0(r)$ の方程式は次のようになります。
+$r \le r_0$ では $U(r) = -\dfrac{\alpha}{r_0^2}$ です。条件より $E$ を $U(r) = -\dfrac{\alpha}{r_0^2}$ に比べて無視すると，$u(r) = r R_0(r)$ の方程式は
 
 $$
 \frac{d^2 u}{dr^2} + \frac{2m\alpha}{\hbar^2 r_0^2}u = 0
 $$
 
-ここで $\beta = \dfrac{2m\alpha}{\hbar^2} > 0$ を用いると，波数は $k_0 = \dfrac{\sqrt{\beta}}{r_0}$ です。(1)(a) と同様に原点 $r = 0$ での有限性から $u(0) = 0$ となるため，$r \le r_0$ での動径関数 $R_0(r)$ は定数 $A$ を用いて次のように表されます。
+となります。
+
+ここで $\beta = \dfrac{2m\alpha}{\hbar^2} > 0$ を用いると，波数は $k_0 = \dfrac{\sqrt{\beta}}{r_0}$ です。(1)(a) と同様に原点 $r = 0$ での有限性から $u(0) = 0$ となるため，$r \le r_0$ での動径関数 $R_0(r)$ は定数 $A$ を用いて
 
 $$
 \finalanswer{R_0(r) = \frac{A}{r}\sin\left(\frac{\sqrt{\beta}}{r_0}r\right)}
 $$
+
+と表されます。
 
 ### (2)(b)
 
@@ -222,31 +236,39 @@ $$
 a^2 + a + \beta = 0
 $$
 
-となり，その2解 $a_\pm$ は次の通りです。
+となり，その2解 $a_\pm$ は
 
 $$
 a_\pm = \frac{-1 \pm \sqrt{1 - 4\beta}}{2}
 $$
 
+となります。
+
 任意定数 $C_1, C_2$ を用いて，$\beta$ と $\dfrac{1}{4}$ の大小によって一般解の形を3通りに分けて表します。
 
-まず $\beta < \dfrac{1}{4}$ のとき，$a_\pm$ は相異なる2実数となり，一般解は次の通りです。
+まず $\beta < \dfrac{1}{4}$ のとき，$a_\pm$ は相異なる2実数となり，一般解は
 
 $$
 R_0(r) = C_1 r^{(-1 + \sqrt{1 - 4\beta})/2} + C_2 r^{(-1 - \sqrt{1 - 4\beta})/2}
 $$
 
-次に $\beta = \dfrac{1}{4}$ のとき，重解 $a_+ = -\dfrac{1}{2}$，$a_- = -\dfrac{1}{2}$ をもち，一般解は次の通りです。
+となります。
+
+次に $\beta = \dfrac{1}{4}$ のとき，重解 $a_+ = -\dfrac{1}{2}$，$a_- = -\dfrac{1}{2}$ をもち，一般解は
 
 $$
 R_0(r) = r^{-1/2}\bigl(C_1 + C_2\ln r\bigr)
 $$
 
-最後に $\beta > \dfrac{1}{4}$ のとき，$\mu = \dfrac{\sqrt{4\beta - 1}}{2} > 0$ とおくと $a_\pm = -\dfrac{1}{2} \pm i\mu$ となり，実関数形の一般解は次の通りです。
+となります。
+
+最後に $\beta > \dfrac{1}{4}$ のとき，$\mu = \dfrac{\sqrt{4\beta - 1}}{2} > 0$ とおくと $a_\pm = -\dfrac{1}{2} \pm i\mu$ となり，実関数形の一般解は
 
 $$
 R_0(r) = r^{-1/2}\bigl(C_1\cos(\mu\ln r) + C_2\sin(\mu\ln r)\bigr)
 $$
+
+となります。
 
 $$
 \finalanswer{R_0(r) =
@@ -259,7 +281,7 @@ $$
 
 ### (2)(c)
 
-無次元変数 $x = \dfrac{r}{r_0} \ge 1$ を用い，$u(r) = r R_0(r)$ と $u'(r)$ の $r = r_0$（$x = 1$）における連続条件を課します。(2)(a) の解 $u(r) = A\sin(\sqrt{\beta}x)$ より，$x = 1$ での値と導関数は次の通りです。
+無次元変数 $x = \dfrac{r}{r_0} \ge 1$ を用い，$u(r) = r R_0(r)$ と $u'(r)$ の $r = r_0$（$x = 1$）における連続条件を課します。(2)(a) の解 $u(r) = A\sin(\sqrt{\beta}x)$ より，$x = 1$ での値と導関数は
 
 $$
 \begin{aligned}
@@ -267,6 +289,8 @@ u(r_0) &= A\sin\sqrt{\beta} \\
 r_0 u'(r_0) &= A\sqrt{\beta}\cos\sqrt{\beta}
 \end{aligned}
 $$
+
+となります。
 
 各場合について接続定数を決定します。
 
@@ -287,11 +311,13 @@ $$
 c_\pm = \frac{A}{2\sqrt{1 - 4\beta}}\left[\left(\sqrt{1 - 4\beta} \mp 1\right)\sin\sqrt{\beta} \pm 2\sqrt{\beta}\cos\sqrt{\beta}\right]
 $$
 
-したがって $R_0(r) = \dfrac{u(r)}{r}$ は次の通りです。
+したがって $R_0(r) = \dfrac{u(r)}{r}$ は
 
 $$
 R_0(r) = \frac{c_+}{r_0}\left(\frac{r}{r_0}\right)^{(-1 + \sqrt{1 - 4\beta})/2} + \frac{c_-}{r_0}\left(\frac{r}{r_0}\right)^{(-1 - \sqrt{1 - 4\beta})/2}
 $$
+
+となります。
 
 #### $\beta = 1/4$ の場合
 
@@ -340,11 +366,13 @@ $$
 
 ### (2)(d)
 
-$\beta > \dfrac{1}{4}$ の場合，(2)(c) で求めた $r \ge r_0$ における解は，振幅定数 $D$ と位相定数 $\delta$ を用いて次のようにまとめることができます。
+$\beta > \dfrac{1}{4}$ の場合，(2)(c) で求めた $r \ge r_0$ における解は，振幅定数 $D$ と位相定数 $\delta$ を用いて
 
 $$
 R_0(r) = D\left(\frac{r}{r_0}\right)^{-1/2}\cos\left(\mu\ln\frac{r}{r_0} + \delta\right), \qquad \mu = \frac{\sqrt{4\beta - 1}}{2} > 0
 $$
+
+とまとめることができます。
 
 この近似式は $|E| \ll \dfrac{\alpha}{r^2}$ を満たす範囲，すなわち $r_0 \le r \ll r_{\max} = \sqrt{\dfrac{\alpha}{|E|}}$ で成り立ちます。特に $E = 0$ の極限では $r_{\max} \to \infty$ となり，任意の有限の $r$ に対して上の振動解がそのまま成り立ちます。
 

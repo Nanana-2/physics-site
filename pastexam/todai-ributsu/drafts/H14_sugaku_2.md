@@ -84,11 +84,13 @@ $$
 \left\{\frac{1}{r}\frac{d^2}{dr^2}\bigl(r R_\ell(r)\bigr) - \frac{\ell(\ell + 1)}{r^2}R_\ell(r)\right\}Y_{\ell m}(\theta, \varphi) = 0
 $$
 
-これがすべての $(\theta, \varphi)$ で成り立つため，波括弧の中が $0$ になります。さらに $\dfrac{1}{r}\dfrac{d^2}{dr^2}(r R_\ell) = \dfrac{d^2 R_\ell}{dr^2} + \dfrac{2}{r}\dfrac{dR_\ell}{dr}$ と展開すると，求める微分方程式は次式となります。
+これがすべての $(\theta, \varphi)$ で成り立つため，波括弧の中が $0$ になります。さらに $\dfrac{1}{r}\dfrac{d^2}{dr^2}(r R_\ell) = \dfrac{d^2 R_\ell}{dr^2} + \dfrac{2}{r}\dfrac{dR_\ell}{dr}$ と展開すると，求める微分方程式は
 
 $$
 \finalanswer{\frac{d^2 R_\ell}{dr^2} + \frac{2}{r}\frac{dR_\ell}{dr} - \frac{\ell(\ell + 1)}{r^2}R_\ell = 0}
 $$
+
+となります。
 
 ### (2)
 
@@ -104,17 +106,21 @@ $$
 \bigl\{s(s + 1) - \ell(\ell + 1)\bigr\}r^{s-2} = 0
 $$
 
-$r > 0$ より括弧内が $0$ となり，次のように因数分解することができます。
+$r > 0$ より括弧内が $0$ となり
 
 $$
 (s - \ell)(s + \ell + 1) = 0
 $$
 
-よって $s = \ell$ または $s = -(\ell + 1)$ です。$\ell \ge 0$ の整数に対して $\ell \neq -(\ell + 1)$ なので，独立な2つの基本解 $A_\ell(r), B_\ell(r)$ は次式となります。
+と因数分解することができます。
+
+よって $s = \ell$ または $s = -(\ell + 1)$ です。$\ell \ge 0$ の整数に対して $\ell \neq -(\ell + 1)$ なので，独立な2つの基本解 $A_\ell(r), B_\ell(r)$ は
 
 $$
 \finalanswer{A_\ell(r) = r^\ell, \qquad B_\ell(r) = r^{-\ell - 1}}
 $$
+
+となります。
 
 ### (3)
 
@@ -128,21 +134,25 @@ Y_{1,-1}(\theta, \varphi) - Y_{11}(\theta, \varphi) &= \sqrt{\frac{3}{8\pi}}\sin
 \end{aligned}
 $$
 
-両辺に $\sqrt{\dfrac{2\pi}{3}}$ を掛けると，$\sin\theta\cos\varphi$ は次式となります。
+両辺に $\sqrt{\dfrac{2\pi}{3}}$ を掛けると，$\sin\theta\cos\varphi$ は
 
 $$
 \finalanswer{\sin\theta\cos\varphi = \sqrt{\frac{2\pi}{3}}\bigl(Y_{1,-1}(\theta, \varphi) - Y_{11}(\theta, \varphi)\bigr)}
 $$
 
+となります。
+
 ### (4)
 
 式 (4) に $r = a$ および $r = b$ を代入し，両辺に $Y_{\ell' m'}^*(\theta, \varphi)$ を掛けて全立体角で積分します。直交条件 (6) と境界条件 (5) および設問 (3) の結果を用いると，すべての $(\ell, m)$ に対して次の連立方程式が得られます。
 
-まず $(\ell, m) \neq (1, 1), (1, -1)$ のとき，境界 $r = a, b$ での条件は次式になります。
+まず $(\ell, m) \neq (1, 1), (1, -1)$ のとき，境界 $r = a, b$ での条件は
 
 $$
 \alpha_{\ell m} a^\ell + \beta_{\ell m} a^{-\ell - 1} = 0, \qquad \alpha_{\ell m} b^\ell + \beta_{\ell m} b^{-\ell - 1} = 0
 $$
+
+となります。
 
 係数行列の行列式を計算します。
 
@@ -176,7 +186,7 @@ $$
 \alpha_{1,\pm 1} = \mp\sqrt{\frac{2\pi}{3}}\frac{b^2}{b^3 - a^3}, \qquad \beta_{1,\pm 1} = \pm\sqrt{\frac{2\pi}{3}}\frac{a^3 b^2}{b^3 - a^3}
 $$
 
-以上より，複号同順で $(\ell, m) = (1, \pm 1)$ 以外のすべての係数は $0$ であり，求める係数は次式となります。
+以上より，複号同順で $(\ell, m) = (1, \pm 1)$ 以外のすべての係数は $0$ であり，求める係数は
 
 $$
 \finalanswer{
@@ -186,3 +196,5 @@ $$
 \end{aligned}
 }
 $$
+
+となります。

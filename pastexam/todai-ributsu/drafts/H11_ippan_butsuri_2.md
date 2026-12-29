@@ -51,7 +51,7 @@ $$
 
 ここで $Q_{\mathrm{in}}(r)$ は半径 $r$ の球の内部に含まれる総電荷です。球の内部と外部に分けて計算します。
 
-まず球内（$0 \le r \le a$）では $Q_{\mathrm{in}}(r) = \dfrac{4}{3}\pi r^3 \rho$ なので，次式が成り立ちます。
+まず球内（$0 \le r \le a$）では $Q_{\mathrm{in}}(r) = \dfrac{4}{3}\pi r^3 \rho$ なので
 
 $$
 \begin{aligned}
@@ -60,7 +60,9 @@ E(r) &= \frac{\rho}{3\varepsilon_0}r
 \end{aligned}
 $$
 
-次に球外（$r > a$）では球全体の総電荷 $Q = \dfrac{4}{3}\pi a^3 \rho$ が含まれるため，次式が成り立ちます。
+が成り立ちます。
+
+次に球外（$r > a$）では球全体の総電荷 $Q = \dfrac{4}{3}\pi a^3 \rho$ が含まれるため
 
 $$
 \begin{aligned}
@@ -68,6 +70,8 @@ $$
 E(r) &= \frac{\rho a^3}{3\varepsilon_0 r^2}
 \end{aligned}
 $$
+
+が成り立ちます。
 
 境界 $r = a$ において電場は連続であり，最大値 $E(a) = \dfrac{\rho a}{3\varepsilon_0}$ をとります。$E(r)$ のグラフは (2) の $\phi(r)$ と並べて下に示します。
 
@@ -81,11 +85,13 @@ $$
 
 ### (2)
 
-無限遠を基準 $\phi(\infty) = 0$ とすると，距離 $r$ での静電ポテンシャル $\phi(r)$ は次式で与えられます。
+無限遠を基準 $\phi(\infty) = 0$ とすると，距離 $r$ での静電ポテンシャル $\phi(r)$ は
 
 $$
 \phi(r) = \int_r^\infty E(r')\,dr'
 $$
+
+で与えられます。
 
 まず球外（$r \ge a$）で積分を計算します。
 
@@ -124,7 +130,7 @@ $$
 
 ### (3)
 
-すでに半径 $r$ まで電荷密度 $\rho$ の一様帯電球が形成されている状態を考えます。この球に含まれる電荷は $q(r) = \dfrac{4}{3}\pi r^3 \rho$ であり，その表面（距離 $r$）における静電ポテンシャルは次の通りです。
+すでに半径 $r$ まで電荷密度 $\rho$ の一様帯電球が形成されている状態を考えます。この球に含まれる電荷は $q(r) = \dfrac{4}{3}\pi r^3 \rho$ であり，その表面（距離 $r$）における静電ポテンシャルは
 
 $$
 \begin{aligned}
@@ -132,6 +138,8 @@ $$
 &= \frac{\rho r^2}{3\varepsilon_0}
 \end{aligned}
 $$
+
+となります。
 
 ここに無限遠から電荷 $dq = 4\pi r^2 \rho\,dr$ を運んで厚さ $dr$ の薄い球殻を貼り付けるのに要する仕事 $dW_1$ を計算します。
 
@@ -182,7 +190,7 @@ W_{\mathrm{out}} &= \int_a^\infty \frac{1}{2}\varepsilon_0 \left(\frac{\rho a^3}
 \end{aligned}
 $$
 
-したがって，全空間の静電場のエネルギー $W_2 = W_{\mathrm{in}} + W_{\mathrm{out}}$ は次の通りです。
+したがって，全空間の静電場のエネルギー $W_2 = W_{\mathrm{in}} + W_{\mathrm{out}}$ は
 
 $$
 \begin{aligned}
@@ -191,6 +199,8 @@ W_2 &= \frac{2\pi\rho^2 a^5}{45\varepsilon_0} + \frac{10\pi\rho^2 a^5}{45\vareps
 &= \frac{4\pi\rho^2 a^5}{15\varepsilon_0}
 \end{aligned}
 $$
+
+となります。
 
 全空間の静電場のエネルギー $W_2$ は (3) で求めた電荷分布をつくる仕事 $W_1$ に一致します。
 

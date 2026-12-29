@@ -68,11 +68,13 @@ $$
 \end{aligned}
 $$
 
-一方，ディラックのデルタ関数のフーリエ積分表示は次の通りです。
+一方，ディラックのデルタ関数のフーリエ積分表示は
 
 $$
 \delta(x)\delta(t) = \frac{1}{(2\pi)^2}\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{i(kx - \omega t)}\,dk\,d\omega
 $$
+
+となります。
 
 これらを式 (1) に代入します。
 
@@ -95,11 +97,13 @@ g(k, \omega) &= \frac{1}{\kappa^2 k^2 - i\omega} \\
 \end{aligned}
 $$
 
-したがって，$g(k, \omega)$ の満たすべき方程式とその解は次の通りです。
+したがって，$g(k, \omega)$ の満たすべき方程式とその解は
 
 $$
 \finalanswer{\bigl(-\kappa^2 k^2 + i\omega\bigr)g(k, \omega) = -1, \qquad g(k, \omega) = \frac{1}{\kappa^2 k^2 - i\omega} = \frac{i}{\omega + i\kappa^2 k^2}}
 $$
+
+となります。
 
 ### (2)
 
@@ -119,7 +123,7 @@ $\omega = \omega_{\mathrm{r}} + i\omega_{\mathrm{i}}$ に対して $\bigl|e^{-i\
 
 $t < 0$ のときは上半平面（$\omega_{\mathrm{i}} \ge 0$）に半径 $R$ の半円弧 $C_R^+$ を閉じて $R \to \infty$ とします。ジョルダンの補題により半円弧上の積分は $0$ に収束し，上半平面内に極は存在しないため，コーシーの積分定理から $I_\omega(k, t) = 0$ となります。これにより境界条件 $G(x, -\infty) = 0$ が満たされます。
 
-$t > 0$ のときは下半平面（$\omega_{\mathrm{i}} \le 0$）に半径 $R$ の半円弧 $C_R^-$ を時計回りに閉じて $R \to \infty$ とします。ジョルダンの補題により半円弧上の積分は $0$ に収束し，時計回りの留数定理を用いて次が得られます。
+$t > 0$ のときは下半平面（$\omega_{\mathrm{i}} \le 0$）に半径 $R$ の半円弧 $C_R^-$ を時計回りに閉じて $R \to \infty$ とします。ジョルダンの補題により半円弧上の積分は $0$ に収束し，時計回りの留数定理を用いて
 
 $$
 \begin{aligned}
@@ -129,11 +133,15 @@ I_\omega(k, t) &= \frac{1}{2\pi} \cdot (-2\pi i)\operatorname{Res}_{\omega = -i\
 \end{aligned}
 $$
 
-したがって，$\omega$ 積分を行った結果は次の通りです。
+が得られます。
+
+したがって，$\omega$ 積分を行った結果は
 
 $$
 \finalanswer{G(x, t) = \begin{cases} \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{\infty} e^{-\kappa^2 k^2 t + ikx}\,dk & (t > 0) \\[2ex] 0 & (t < 0) \end{cases}}
 $$
+
+となります。
 
 ### (3)
 
@@ -163,11 +171,13 @@ G(x, t) &= \frac{1}{2\pi}\exp\left(-\frac{x^2}{4\kappa^2 t}\right)\cdot\frac{1}{
 \end{aligned}
 $$
 
-以上より，1次元熱伝導方程式のグリーン関数 $G(x, t)$ は次の通りです。
+以上より，1次元熱伝導方程式のグリーン関数 $G(x, t)$ は
 
 $$
 \finalanswer{G(x, t) = \begin{cases} \dfrac{1}{2\kappa\sqrt{\pi t}}\exp\left(-\dfrac{x^2}{4\kappa^2 t}\right) & (t > 0) \\[2ex] 0 & (t < 0) \end{cases}}
 $$
+
+となります。
 
 <aside class="rigor-note" markdown>
 得られた $G(x, t)$ を $t > 0$ で全空間について積分すると，$\int_{-\infty}^{\infty} G(x, t)\,dx = 1$ となり，$t = 0$ に加えた強さ $1$ の熱量が時刻によらず保存されることが確かめられます。また $t \to 0^+$ の極限では分布の幅 $\sqrt{2}\kappa\sqrt{t}$ が $0$ に縮みながら全面積 $1$ を保つため，$G(x, t) \to \delta(x)$ となります。

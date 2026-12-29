@@ -59,7 +59,7 @@ $N$ 個の分子が互いに独立なため，系全体の分配関数は1分子
 
 ### (1)
 
-ボルツマン定数を $k_{\mathrm{B}}$ とし，$\beta = \dfrac{1}{k_{\mathrm{B}}T}$ とおきます。1個の分子はエネルギー $0$ の状態を2つ，エネルギー $\varepsilon$ の状態を1つとるので，1分子の分配関数 $Z_1$ は次式になります。
+ボルツマン定数を $k_{\mathrm{B}}$ とし，$\beta = \dfrac{1}{k_{\mathrm{B}}T}$ とおきます。1個の分子はエネルギー $0$ の状態を2つ，エネルギー $\varepsilon$ の状態を1つとるので，1分子の分配関数 $Z_1$ は
 
 $$
 \begin{aligned}
@@ -67,6 +67,8 @@ Z_1 &= 2e^{-\beta\cdot 0} + e^{-\beta\varepsilon} \\
 &= 2 + e^{-\beta\varepsilon}
 \end{aligned}
 $$
+
+となります。
 
 $N$ 個の分子は互いに独立なので，系全体の分配関数 $Z$ は $Z_1$ の $N$ 乗です。
 
@@ -88,11 +90,13 @@ U &= -\frac{\partial}{\partial\beta}\Bigl(N\ln\bigl(2 + e^{-\beta\varepsilon}\bi
 \end{aligned}
 $$
 
-したがって，内部エネルギーは次式となります。
+したがって，内部エネルギーは
 
 $$
 \finalanswer{U = \frac{N\varepsilon}{2e^{\varepsilon/(k_{\mathrm{B}}T)} + 1}}
 $$
+
+となります。
 
 ### (2)
 
@@ -114,15 +118,17 @@ S &= \frac{U}{T} - \frac{F}{T} \\
 \end{aligned}
 $$
 
-したがって，この系のエントロピーは次式となります。
+したがって，この系のエントロピーは
 
 $$
 \finalanswer{S = Nk_{\mathrm{B}}\ln\!\left(2 + e^{-\varepsilon/(k_{\mathrm{B}}T)}\right) + \frac{N\varepsilon}{T\bigl(2e^{\varepsilon/(k_{\mathrm{B}}T)} + 1\bigr)}}
 $$
 
+となります。
+
 次に $\varepsilon$ の符号ごとに $T \to 0$，すなわち $\beta \to \infty$ の極限を求めます。
 
-まず $\varepsilon > 0$ のとき，$\beta\varepsilon \to +\infty$ なので $e^{-\beta\varepsilon} \to 0$，かつ $\beta\varepsilon e^{-\beta\varepsilon} \to 0$ です。よって次式が得られます。
+まず $\varepsilon > 0$ のとき，$\beta\varepsilon \to +\infty$ なので $e^{-\beta\varepsilon} \to 0$，かつ $\beta\varepsilon e^{-\beta\varepsilon} \to 0$ です。よって
 
 $$
 \begin{aligned}
@@ -130,6 +136,8 @@ $$
 &= Nk_{\mathrm{B}}\ln 2
 \end{aligned}
 $$
+
+が得られます。
 
 次に $\varepsilon = 0$ のとき，温度によらず $e^{-\beta\varepsilon} = 1$ です。
 
@@ -170,11 +178,13 @@ P(N_\varepsilon) &= \frac{{}_N C_{N_\varepsilon}\, 2^{N - N_\varepsilon} e^{-\be
 \end{aligned}
 $$
 
-したがって，分布関数 $P(N_\varepsilon)$ は次式となります。
+したがって，分布関数 $P(N_\varepsilon)$ は
 
 $$
 \finalanswer{P(N_\varepsilon) = {}_N C_{N_\varepsilon}\,\frac{2^{N - N_\varepsilon} e^{-\varepsilon N_\varepsilon / (k_{\mathrm{B}}T)}}{\bigl(2 + e^{-\varepsilon / (k_{\mathrm{B}}T)}\bigr)^N}}
 $$
+
+となります。
 
 ### (4)
 
@@ -198,11 +208,13 @@ $$
 \end{aligned}
 $$
 
-したがって，平均値 $\langle N_\varepsilon \rangle$ は次式となります。
+したがって，平均値 $\langle N_\varepsilon \rangle$ は
 
 $$
 \finalanswer{\langle N_\varepsilon \rangle = \frac{N}{2e^{\varepsilon/(k_{\mathrm{B}}T)} + 1}}
 $$
+
+となります。
 
 $\langle N_\varepsilon \rangle$ の $\varepsilon$ に対する振る舞いを調べます。
 
@@ -240,7 +252,7 @@ $$
 \end{aligned}
 $$
 
-第2項は $\langle N_\varepsilon \rangle^2$ に等しいので，分散 $\langle N_\varepsilon^2 \rangle - \langle N_\varepsilon \rangle^2$ は次式になります。
+第2項は $\langle N_\varepsilon \rangle^2$ に等しいので，分散 $\langle N_\varepsilon^2 \rangle - \langle N_\varepsilon \rangle^2$ は
 
 $$
 \begin{aligned}
@@ -250,11 +262,15 @@ $$
 \end{aligned}
 $$
 
-したがって，分散は次式となります。
+となります。
+
+したがって，分散は
 
 $$
 \finalanswer{\langle N_\varepsilon^2 \rangle - \langle N_\varepsilon \rangle^2 = \frac{2N e^{\varepsilon/(k_{\mathrm{B}}T)}}{\bigl(2e^{\varepsilon/(k_{\mathrm{B}}T)} + 1\bigr)^2}}
 $$
+
+となります。
 
 ### (6)
 
@@ -268,13 +284,15 @@ $$
 \end{aligned}
 $$
 
-これを設問5の分散 $\langle N_\varepsilon^2 \rangle - \langle N_\varepsilon \rangle^2 = \dfrac{2N e^{\beta\varepsilon}}{(2e^{\beta\varepsilon} + 1)^2}$ と比較すると，次の関係が得られます。
+これを設問5の分散 $\langle N_\varepsilon^2 \rangle - \langle N_\varepsilon \rangle^2 = \dfrac{2N e^{\beta\varepsilon}}{(2e^{\beta\varepsilon} + 1)^2}$ と比較すると
 
 $$
 \chi = -\frac{1}{k_{\mathrm{B}}T}\bigl(\langle N_\varepsilon^2 \rangle - \langle N_\varepsilon \rangle^2\bigr)
 $$
 
-したがって，応答関数 $\chi$ と分散を用いた表式は次式となります。
+という関係が得られます。
+
+したがって，応答関数 $\chi$ と分散を用いた表式は
 
 $$
 \finalanswer{\begin{aligned}
@@ -282,3 +300,5 @@ $$
 &=-\frac{1}{k_{\mathrm B}T}\bigl(\langle N_\varepsilon^2\rangle-\langle N_\varepsilon\rangle^2\bigr)
 \end{aligned}}
 $$
+
+となります。

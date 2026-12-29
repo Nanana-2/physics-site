@@ -241,7 +241,7 @@ P_{\mathrm{c}} &\approx \left(6\times 10^{-2}\ \mathrm{sec}\right)\left(6\times 
 \end{aligned}
 $$
 
-一方，等質量 $m_1 = m_2 = m$ のとき $M = 2m,\ \mu = \dfrac{m}{2}$ なので，問6の $P_{\mathrm{c}}$ は次のようになります。
+一方，等質量 $m_1 = m_2 = m$ のとき $M = 2m,\ \mu = \dfrac{m}{2}$ なので，問6の $P_{\mathrm{c}}$ は
 
 $$
 \begin{aligned}
@@ -250,6 +250,8 @@ P_{\mathrm{c}} &= \frac{G}{c^3}\left(\frac{m}{2}\right)^{3/5}(2m)^{2/5} \\
 &= \frac{1}{2\cdot 2^{1/5}}\left(\frac{2GM_\odot}{c^3}\right)\frac{m}{M_\odot}
 \end{aligned}
 $$
+
+となります。
 
 これに $\dfrac{2GM_\odot}{c^3} \approx 10^{-5}\ \mathrm{sec},\ 2^{1/5} \approx 1.1$ を代入して $\dfrac{m}{M_\odot}$ を求めます。
 
@@ -268,7 +270,7 @@ $$
 $$
 
 ### (8)
-公転半径が $a_0$ から $a_{\min}$ まで減少する間に重力波として放射される全エネルギー $\Delta E$ は，式 (3) と $a_0 \gg a_{\min}$ より次のように近似されます。
+公転半径が $a_0$ から $a_{\min}$ まで減少する間に重力波として放射される全エネルギー $\Delta E$ は，式 (3) と $a_0 \gg a_{\min}$ より
 
 $$
 \begin{aligned}
@@ -277,6 +279,8 @@ $$
 &\simeq \frac{G\mu M}{2a_{\min}}
 \end{aligned}
 $$
+
+と近似されます。
 
 等質量連星なので，
 

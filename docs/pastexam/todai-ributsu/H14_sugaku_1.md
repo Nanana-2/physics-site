@@ -57,11 +57,13 @@ $$
 \end{aligned}
 $$
 
-$\det(A - \lambda I) = 0$ より $(1 - \lambda)^2 = \gamma^2$ すなわち $\lambda = 1 \pm \gamma$ です。$0 < \gamma < 1$ および $\lambda_+ > \lambda_-$ より，固有値は次式となります。
+$\det(A - \lambda I) = 0$ より $(1 - \lambda)^2 = \gamma^2$ すなわち $\lambda = 1 \pm \gamma$ です。$0 < \gamma < 1$ および $\lambda_+ > \lambda_-$ より，固有値は
 
 $$
 \finalanswer{\lambda_+ = 1 + \gamma, \qquad \lambda_- = 1 - \gamma}
 $$
+
+となります。
 
 ### (2)
 
@@ -74,11 +76,13 @@ A - (1 + \gamma)I &= -\gamma\begin{pmatrix} 1 + \cos 2\phi & \sin 2\phi \\ \sin 
 \end{aligned}
 $$
 
-$\bigl(A - (1 + \gamma)I\bigr)\vec{w}_+ = \vec{0}$ より $\cos\phi\,x + \sin\phi\,y = 0$ です。$|\vec{w}_+| = 1$ となるように規格化すると，符号の自由度を除いて次式が得られます。
+$\bigl(A - (1 + \gamma)I\bigr)\vec{w}_+ = \vec{0}$ より $\cos\phi\,x + \sin\phi\,y = 0$ です。$|\vec{w}_+| = 1$ となるように規格化すると，符号の自由度を除いて
 
 $$
 \vec{w}_+ = \begin{pmatrix} -\sin\phi \\ \cos\phi \end{pmatrix}
 $$
+
+が得られます。
 
 次に固有値 $\lambda_- = 1 - \gamma$ に対する固有ベクトル $\vec{w}_- = \begin{pmatrix} x \\ y \end{pmatrix}$ を求めます。
 
@@ -89,17 +93,21 @@ A - (1 - \gamma)I &= \gamma\begin{pmatrix} 1 - \cos 2\phi & -\sin 2\phi \\ -\sin
 \end{aligned}
 $$
 
-$\bigl(A - (1 - \gamma)I\bigr)\vec{w}_- = \vec{0}$ より $\sin\phi\,x - \cos\phi\,y = 0$ です。規格化すると，符号の自由度を除いて次式が得られます。
+$\bigl(A - (1 - \gamma)I\bigr)\vec{w}_- = \vec{0}$ より $\sin\phi\,x - \cos\phi\,y = 0$ です。規格化すると，符号の自由度を除いて
 
 $$
 \vec{w}_- = \begin{pmatrix} \cos\phi \\ \sin\phi \end{pmatrix}
 $$
 
-したがって，符号の自由度を除いて，規格化された固有ベクトルは次式となります。
+が得られます。
+
+したがって，符号の自由度を除いて，規格化された固有ベクトルは
 
 $$
 \finalanswer{\vec{w}_+ = \begin{pmatrix} -\sin\phi \\ \cos\phi \end{pmatrix}, \qquad \vec{w}_- = \begin{pmatrix} \cos\phi \\ \sin\phi \end{pmatrix}}
 $$
+
+となります。
 
 ### (3)
 
@@ -109,11 +117,13 @@ $$
 P = \begin{pmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{pmatrix}
 $$
 
-$A\vec{w}_- = \lambda_-\vec{w}_-$ および $A\vec{w}_+ = \lambda_+\vec{w}_+$ より次式が成り立ちます。
+$A\vec{w}_- = \lambda_-\vec{w}_-$ および $A\vec{w}_+ = \lambda_+\vec{w}_+$ より
 
 $$
 AP = P\begin{pmatrix} \lambda_- & 0 \\ 0 & \lambda_+ \end{pmatrix}
 $$
+
+が成り立ちます。
 
 $P$ は直交行列なので $P^{-1} = P^T$ です。両辺の左から $P^{-1}$ を掛けます。
 
@@ -133,11 +143,13 @@ $$
 
 点 $\mathrm{P}(\cos\phi, \sin\phi)$ において，固有値 $\lambda_- = 1 - \gamma$（$0 < \lambda_- < 1$）に対応する固有ベクトル $\vec{w}_- = (\cos\phi, \sin\phi)^T$ は単位円 C の動径方向を向いており，固有値 $\lambda_+ = 1 + \gamma$（$\lambda_+ > 1$）に対応する固有ベクトル $\vec{w}_+ = (-\sin\phi, \cos\phi)^T$ は単位円 C の接線方向を向いています。
 
-点 P を原点とする任意のベクトル $\vec{w}$ を $\vec{w} = c_-\vec{w}_- + c_+\vec{w}_+$ と分解すると，変換後のベクトルは次式になります。
+点 P を原点とする任意のベクトル $\vec{w}$ を $\vec{w} = c_-\vec{w}_- + c_+\vec{w}_+$ と分解すると，変換後のベクトルは
 
 $$
 A\vec{w} = (1 - \gamma)c_-\vec{w}_- + (1 + \gamma)c_+\vec{w}_+
 $$
+
+となります。
 
 すなわち写像 $A$ は，各点 P を中心として動径方向に $1 - \gamma$ 倍に縮小し，接線方向に $1 + \gamma$ 倍に伸長する変形です。したがって，図に点線で示された半径 $r$ の8つの円は，それぞれ同じ中心 P をもち，単位円 C の接線方向に長半径 $(1 + \gamma)r$，動径方向に短半径 $(1 - \gamma)r$ をもつ8つの楕円へ変形します。変形前後の様子を次の図に示します。
 

@@ -82,11 +82,13 @@ $$
 \end{aligned}
 $$
 
-したがって，求める交換関係は次式となります。
+したがって，求める交換関係は
 
 $$
 \finalanswer{[l_z, x] = i\hbar y, \qquad [l_z, y] = -i\hbar x, \qquad [l_z, z] = 0}
 $$
+
+となります。
 
 ### (2)
 
@@ -118,11 +120,13 @@ $$
 \end{aligned}
 $$
 
-したがって，求める交換関係は次式となります。
+したがって，求める交換関係は
 
 $$
 \finalanswer{[l_z, p_x] = i\hbar p_y, \qquad [l_z, p_y] = -i\hbar p_x, \qquad [l_z, p_z] = 0}
 $$
+
+となります。
 
 ### (3)
 
@@ -138,11 +142,13 @@ $$
 \end{aligned}
 $$
 
-座標と運動量の定義は $x \to y \to z \to x$ の巡回置換に対して不変なので，$[l_x, l_y] = i\hbar l_z$ と $[l_y, l_z] = i\hbar l_x$ も同様に得られます。また，反対称性 $[l_b, l_a] = -[l_a, l_b]$ より $[l_a, l_a] = 0$ です。レヴィ・チヴィタ記号 $\varepsilon_{abc}$ を用いると，これらをまとめて次式で表すことができます。
+座標と運動量の定義は $x \to y \to z \to x$ の巡回置換に対して不変なので，$[l_x, l_y] = i\hbar l_z$ と $[l_y, l_z] = i\hbar l_x$ も同様に得られます。また，反対称性 $[l_b, l_a] = -[l_a, l_b]$ より $[l_a, l_a] = 0$ です。レヴィ・チヴィタ記号 $\varepsilon_{abc}$ を用いると，これらをまとめて
 
 $$
 \finalanswer{[l_a, l_b] = i\hbar\sum_{c = x, y, z} \varepsilon_{abc}\, l_c \quad \bigl([l_x, l_y] = i\hbar l_z,\ [l_y, l_z] = i\hbar l_x,\ [l_z, l_x] = i\hbar l_y,\ [l_a, l_a] = 0\bigr)}
 $$
+
+と表すことができます。
 
 ### (4)
 
@@ -168,11 +174,13 @@ A A^\dagger &= (J_x - iJ_y)(J_x + iJ_y) \\
 \end{aligned}
 $$
 
-したがって，$A^\dagger A$ と $A A^\dagger$ は次式となります。
+したがって，$A^\dagger A$ と $A A^\dagger$ は
 
 $$
 \finalanswer{A^\dagger A = B - J_z^2 + \hbar J_z, \qquad A A^\dagger = B - J_z^2 - \hbar J_z}
 $$
+
+となります。
 
 ### (5)
 
@@ -253,11 +261,13 @@ $$
 \end{aligned}
 $$
 
-$\langle\Theta_z|\Theta_z\rangle > 0$ より $(m + \Theta_z)(m + \hbar - \Theta_z) \ge 0$ です。$m \ge 0$ より $-m < m + \hbar$ なので，次式が得られます。
+$\langle\Theta_z|\Theta_z\rangle > 0$ より $(m + \Theta_z)(m + \hbar - \Theta_z) \ge 0$ です。$m \ge 0$ より $-m < m + \hbar$ なので
 
 $$
 -m \le \Theta_z \le m + \hbar
 $$
+
+が得られます。
 
 次に $\langle\Theta_z|A A^\dagger|\Theta_z\rangle \ge 0$ について同様に計算します。
 
@@ -269,11 +279,13 @@ $$
 \end{aligned}
 $$
 
-$\langle\Theta_z|\Theta_z\rangle > 0$ および $-(m + \hbar) < m$ より，次式が得られます。
+$\langle\Theta_z|\Theta_z\rangle > 0$ および $-(m + \hbar) < m$ より
 
 $$
 -(m + \hbar) \le \Theta_z \le m
 $$
+
+が得られます。
 
 2つの不等式の共通範囲をとると，$-m \le \Theta_z \le m$ が成り立ちます。
 
@@ -281,11 +293,13 @@ $$
 
 設問6より，固有状態 $|\Theta_z\rangle$ に $A$ を1回作用させるたびに，$0$ でない限り $J_z$ の固有値が $\hbar$ ずつ下がります。しかし設問7より固有値には下限 $-m$ があるため，$A$ を有限回作用させたところで必ず $A|\Theta_{\min}\rangle = 0$ となる最小固有値 $\Theta_{\min}$ と固有状態 $|\Theta_{\min}\rangle \neq 0$ に達します。
 
-このとき $\langle\Theta_{\min}|A^\dagger A|\Theta_{\min}\rangle = 0$ なので，設問7の因数分解から次式が成り立ちます。
+このとき $\langle\Theta_{\min}|A^\dagger A|\Theta_{\min}\rangle = 0$ なので，設問7の因数分解から
 
 $$
 (m + \Theta_{\min})(m + \hbar - \Theta_{\min}) = 0
 $$
+
+が成り立ちます。
 
 設問7より $\Theta_{\min} \le m < m + \hbar$ なので $m + \hbar - \Theta_{\min} > 0$ です。よって $m + \Theta_{\min} = 0$，すなわち $\Theta_{\min} = -m$ となります。
 
@@ -293,11 +307,13 @@ $$
 
 $|\Theta_{\min}\rangle$ に $A^\dagger$ を繰り返し作用させると，固有値は $-m$ から $\hbar$ ずつ増えますが，設問7の上限 $m$ を超えることはできません。したがって，ある非負整数 $k$ 回作用させたところで最大固有値 $\Theta_{\max} = -m + k\hbar$ の状態 $|\Theta_{\max}\rangle = (A^\dagger)^k|\Theta_{\min}\rangle \neq 0$ に達し，$A^\dagger|\Theta_{\max}\rangle = 0$ となります。
 
-このとき $\langle\Theta_{\max}|A A^\dagger|\Theta_{\max}\rangle = 0$ なので，設問7の因数分解から次式が成り立ちます。
+このとき $\langle\Theta_{\max}|A A^\dagger|\Theta_{\max}\rangle = 0$ なので，設問7の因数分解から
 
 $$
 (m - \Theta_{\max})(m + \hbar + \Theta_{\max}) = 0
 $$
+
+が成り立ちます。
 
 $\Theta_{\max} \ge -m > -(m + \hbar)$ より $m + \hbar + \Theta_{\max} > 0$ なので，$\Theta_{\max} = m$ です。これを $\Theta_{\max} = -m + k\hbar$ と等しいとおいて解きます。
 

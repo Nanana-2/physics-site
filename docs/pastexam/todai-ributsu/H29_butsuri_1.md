@@ -74,11 +74,13 @@ $$
 \frac{\partial}{\partial x_2} = \frac{1}{2}\frac{\partial}{\partial x} - \frac{\partial}{\partial y}
 $$
 
-これより2階微分の和は次のようになります。
+これより2階微分の和は
 
 $$
 \frac{\partial^2}{\partial x_1^2} + \frac{\partial^2}{\partial x_2^2} = \frac{1}{2}\frac{\partial^2}{\partial x^2} + 2\frac{\partial^2}{\partial y^2}
 $$
+
+となります。
 
 よって運動エネルギー $K$ は $K = -\dfrac{\hbar^2}{4m}\dfrac{\partial^2}{\partial x^2} - \dfrac{\hbar^2}{m}\dfrac{\partial^2}{\partial y^2}$ です。また $x_1^2 + x_2^2 = 2x^2 + \dfrac{1}{2}y^2$ をポテンシャル $V$ に代入します。
 
@@ -103,13 +105,15 @@ $$
 $$
 
 ### (3)
-重心運動の質量と角振動数を $M=2m$，$\omega_x=\omega$ とします。相対運動の換算質量と角振動数を $\mu=m/2$，$\omega_y=\omega\sqrt{1+\alpha}$ とすると，ハミルトニアンは次の和に分離されます。
+重心運動の質量と角振動数を $M=2m$，$\omega_x=\omega$ とします。相対運動の換算質量と角振動数を $\mu=m/2$，$\omega_y=\omega\sqrt{1+\alpha}$ とすると，ハミルトニアンは
 
 $$
 H = H_x + H_y,\qquad
 H_x = -\frac{\hbar^2}{2M}\frac{\partial^2}{\partial x^2} + \frac{1}{2}M\omega_x^2 x^2,\qquad
 H_y = -\frac{\hbar^2}{2\mu}\frac{\partial^2}{\partial y^2} + \frac{1}{2}\mu\omega_y^2 y^2
 $$
+
+の和に分離されます。
 
 基底状態のエネルギーは両者の零点エネルギーの和です。
 
@@ -187,11 +191,13 @@ $$
 H = H_x + H_y^{\mathrm{free}},\qquad H_x = -\frac{\hbar^2}{4m}\frac{\partial^2}{\partial x^2} + m\omega^2 x^2,\qquad H_y^{\mathrm{free}} = -\frac{\hbar^2}{m}\frac{\partial^2}{\partial y^2}
 $$
 
-となります。重心部分は $H_x$ の基底状態で，固有値は $\hbar\omega/2$ です。相対運動の平面波 $e^{iky}$ の固有値は $\hbar^2k^2/m$ なので，各フーリエ成分に次の時間発展因子が掛かります。
+となります。重心部分は $H_x$ の基底状態で，固有値は $\hbar\omega/2$ です。相対運動の平面波 $e^{iky}$ の固有値は $\hbar^2k^2/m$ なので，各フーリエ成分に
 
 $$
 \exp\left[-\frac{i}{\hbar}\left(\frac{\hbar\omega}{2}+\frac{\hbar^2k^2}{m}\right)t\right]
 $$
+
+という時間発展因子が掛かります。
 
 $$
 \begin{aligned}

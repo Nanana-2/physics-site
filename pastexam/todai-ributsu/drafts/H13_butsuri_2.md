@@ -74,27 +74,33 @@ $$
 
 ### (1)
 
-各格子点 $i = 1, 2, \dots, N$ のスピン $\sigma_i$ は $+1$ と $-1$ の2通りの値を独立にとります。格子点の総数は $N$ なので，全状態数は次の通りです。
+各格子点 $i = 1, 2, \dots, N$ のスピン $\sigma_i$ は $+1$ と $-1$ の2通りの値を独立にとります。格子点の総数は $N$ なので，全状態数は
 
 $$
 \finalanswer{2^N}
 $$
 
+となります。
+
 ### (2)
 
 各ボンドの積 $\sigma_i \sigma_{i+1}$ は $+1$ または $-1$ の値をとります。
 
-$J > 0$ のときは，すべてのボンドで $\sigma_i \sigma_{i+1} = +1$ となるときエネルギーが最小になります。したがって，基底状態のスピン配置はすべてのスピンが同じ向きにそろった次の2通りです。
+$J > 0$ のときは，すべてのボンドで $\sigma_i \sigma_{i+1} = +1$ となるときエネルギーが最小になります。したがって，基底状態のスピン配置はすべてのスピンが同じ向きにそろった
 
 $$
 \finalanswer{J > 0:\quad (\uparrow\uparrow\uparrow\cdots\uparrow), \quad (\downarrow\downarrow\downarrow\cdots\downarrow)}
 $$
 
-$J < 0$ のときは，すべてのボンドで $\sigma_i \sigma_{i+1} = -1$ となるときエネルギーが最小になります。格子点数 $N$ は偶数なので，$\sigma_{N+1} = \sigma_1$ を満たしながら隣り合うスピンをすべて反平行に並べることができます。したがって，基底状態のスピン配置は交互に並んだ次の2通りです。
+の2通りです。
+
+$J < 0$ のときは，すべてのボンドで $\sigma_i \sigma_{i+1} = -1$ となるときエネルギーが最小になります。格子点数 $N$ は偶数なので，$\sigma_{N+1} = \sigma_1$ を満たしながら隣り合うスピンをすべて反平行に並べることができます。したがって，基底状態のスピン配置は交互に並んだ
 
 $$
 \finalanswer{J < 0:\quad (\uparrow\downarrow\uparrow\downarrow\cdots\uparrow\downarrow), \quad (\downarrow\uparrow\downarrow\uparrow\cdots\downarrow\uparrow)}
 $$
+
+の2通りです。
 
 ### (3)
 
@@ -108,7 +114,7 @@ $$
 
 ### (4)
 
-ボンド変数 $\tau_i = \sigma_i\sigma_{i+1} \in \{+1, -1\}$ を導入します。周期的境界条件 $\sigma_{N+1} = \sigma_1$ より，全ボンドの積は次の恒等式を満たします。
+ボンド変数 $\tau_i = \sigma_i\sigma_{i+1} \in \{+1, -1\}$ を導入します。周期的境界条件 $\sigma_{N+1} = \sigma_1$ より，全ボンドの積は
 
 $$
 \begin{aligned}
@@ -118,11 +124,13 @@ $$
 \end{aligned}
 $$
 
+を満たします。
+
 したがって，$\tau_i = -1$ となる反平行ボンドの個数 $M$ は必ず偶数になります。
 
 $J > 0$ のとき，基底状態は $M = 0$ であり，エネルギーが次に低い第1励起状態は $M = 2$ の状態です。これは円環上に2か所の磁壁があり，ある連続した区間のスピンだけが反転した配置，すなわち $(\uparrow\cdots\uparrow\downarrow\cdots\downarrow\uparrow\cdots\uparrow)$ および全体の向きを反転した $(\downarrow\cdots\downarrow\uparrow\cdots\uparrow\downarrow\cdots\downarrow)$ の形の配置です。
 
-このとき平行ボンドが $N - 2$ 個，反平行ボンドが $2$ 個なので，エネルギー $E_1$ は次のようになります。
+このとき平行ボンドが $N - 2$ 個，反平行ボンドが $2$ 個なので，エネルギー $E_1$ は
 
 $$
 \begin{aligned}
@@ -131,17 +139,21 @@ E_1 &= -J(N - 2) + 2J \\
 \end{aligned}
 $$
 
+となります。
+
 縮重度 $g_1$ を求めます。$N$ 個のボンドから反平行にする2か所を選ぶ方法は ${}_N C_2 = \dfrac{N(N - 1)}{2}$ 通りです。反平行ボンドの位置を決めると，$\sigma_1$ の向きを $\uparrow$ か $\downarrow$ の2通りから選んだ時点で残りのスピン $\sigma_2, \dots, \sigma_N$ がすべて一意に定まります。よって縮重度は $g_1 = 2\,{}_N C_2 = N(N - 1)$ です。
 
-したがって，第1励起状態は連続する一部の区間のみスピンが反転した配置であり，エネルギーと縮重度は次の通りです。
+したがって，第1励起状態は連続する一部の区間のみスピンが反転した配置であり，エネルギーと縮重度は
 
 $$
 \finalanswer{E_1 = -(N - 4)J, \qquad g_1 = N(N - 1)}
 $$
 
+となります。
+
 ### (5)
 
-反平行ボンドの個数 $M$ は，(4) で示した通り偶数であり，$N$ が偶数なので $M = 0, 2, 4, \dots, N$ の値をとります。反平行ボンドが $M$ 個，平行ボンドが $N - M$ 個あるときのエネルギー固有値 $E_M$ は次の通りです。
+反平行ボンドの個数 $M$ は，(4) で示した通り偶数であり，$N$ が偶数なので $M = 0, 2, 4, \dots, N$ の値をとります。反平行ボンドが $M$ 個，平行ボンドが $N - M$ 個あるときのエネルギー固有値 $E_M$ は
 
 $$
 \begin{aligned}
@@ -149,6 +161,8 @@ E_M &= -J(N - M) + JM \\
 &= -(N - 2M)J
 \end{aligned}
 $$
+
+となります。
 
 縮重度 $g_M$ を求めます。$N$ 個のボンドから $\tau_i = -1$ とする $M$ 個を選ぶ方法は ${}_N C_M$ 通りです。選んだ $M$ 個が偶数個なので $\prod_{i=1}^{N}\tau_i = 1$ が成り立ち，$\sigma_1 \in \{+1, -1\}$ の2通りを決めると $\sigma_2 = \tau_1\sigma_1$，$\sigma_3 = \tau_2\sigma_2$，$\dots$ と順に定まり，$\sigma_{N+1} = \sigma_1$ も自動的に満たされます。したがって，各偶数 $M$ に対する縮重度は $g_M = 2\,{}_N C_M$ です。
 
@@ -183,11 +197,13 @@ Z &= e^{NK}\left[\left(1 + e^{-2K}\right)^N + \left(1 - e^{-2K}\right)^N\right] 
 \end{aligned}
 $$
 
-したがって，分配関数は次の通りです。
+したがって，分配関数は
 
 $$
 \finalanswer{Z = \left[2\cosh\left(\frac{J}{k_{\mathrm{B}}T}\right)\right]^N + \left[2\sinh\left(\frac{J}{k_{\mathrm{B}}T}\right)\right]^N}
 $$
+
+となります。
 
 ### (7)
 
@@ -200,11 +216,13 @@ f_N &= -\frac{k_{\mathrm{B}}T}{N}\ln\left\{(2\cosh K)^N\left[1 + (\tanh K)^N\rig
 \end{aligned}
 $$
 
-$J > 0$ および $T > 0$ より $K = \dfrac{J}{k_{\mathrm{B}}T} > 0$ であり，$0 < \tanh K < 1$ が成り立ちます。したがって $N \to \infty$ の極限で $(\tanh K)^N \to 0$ となり，第2項は $0$ に収束します。よって，1格子点当たりの自由エネルギー $f = \lim_{N \to \infty} f_N$ は次の式で与えられます。
+$J > 0$ および $T > 0$ より $K = \dfrac{J}{k_{\mathrm{B}}T} > 0$ であり，$0 < \tanh K < 1$ が成り立ちます。したがって $N \to \infty$ の極限で $(\tanh K)^N \to 0$ となり，第2項は $0$ に収束します。よって，1格子点当たりの自由エネルギー $f = \lim_{N \to \infty} f_N$ は
 
 $$
 f = -k_{\mathrm{B}}T \ln\left[2\cosh\left(\frac{J}{k_{\mathrm{B}}T}\right)\right]
 $$
+
+で与えられます。
 
 ### (8)
 
@@ -245,11 +263,13 @@ s &= k_{\mathrm{B}}\left[\ln 2 + \frac{1}{2}K^2 - K^2 + O(K^4)\right] \\
 \end{aligned}
 $$
 
-したがって，1格子点当たりのエネルギー，エントロピー，および高温でのエントロピーの漸近的振る舞いは次の通りです。
+したがって，1格子点当たりのエネルギー，エントロピー，および高温でのエントロピーの漸近的振る舞いは
 
 $$
 \finalanswer{u = -J\tanh\left(\frac{J}{k_{\mathrm{B}}T}\right), \qquad s = k_{\mathrm{B}}\ln\left[2\cosh\left(\frac{J}{k_{\mathrm{B}}T}\right)\right] - \frac{J}{T}\tanh\left(\frac{J}{k_{\mathrm{B}}T}\right)}
 $$
+
+となります。
 
 $$
 \finalanswer{s \approx k_{\mathrm{B}}\ln 2 - \frac{J^2}{2k_{\mathrm{B}}T^2} \qquad (k_{\mathrm{B}}T \gg J)}

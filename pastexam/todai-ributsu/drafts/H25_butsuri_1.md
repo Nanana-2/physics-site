@@ -221,7 +221,7 @@ $$
 ### (3)
 $\hat{a}|\phi_n\rangle = \sqrt{n}|\phi_{n-1}\rangle$，$\hat{a}^{\dagger}|\phi_n\rangle = \sqrt{n+1}|\phi_{n+1}\rangle$ と状態の直交性 $\langle\phi_m|\phi_n\rangle = \delta_{mn}$ より，$\langle\phi_n|\hat{a}|\phi_n\rangle = 0$，$\langle\phi_n|\hat{a}^{\dagger}|\phi_n\rangle = 0$ です。したがって，$\langle\phi_n|\hat{x}|\phi_n\rangle = 0$，$\langle\phi_n|\hat{p}|\phi_n\rangle = 0$ となります。
 
-同様に，$\langle\phi_n|\hat{a}^2|\phi_n\rangle = 0$，$\langle\phi_n|(\hat{a}^{\dagger})^2|\phi_n\rangle = 0$ なので，$\hat{x}^2$ と $\hat{p}^2$ の期待値は次のように計算されます。
+同様に，$\langle\phi_n|\hat{a}^2|\phi_n\rangle = 0$，$\langle\phi_n|(\hat{a}^{\dagger})^2|\phi_n\rangle = 0$ なので，$\hat{x}^2$ と $\hat{p}^2$ の期待値は
 
 $$
 \begin{aligned}
@@ -231,6 +231,8 @@ $$
 &= \frac{\hbar}{m\omega}\left(n + \frac{1}{2}\right)
 \end{aligned}
 $$
+
+と計算されます。
 
 $$
 \begin{aligned}
@@ -268,7 +270,7 @@ $$
 
 ここで $m = n - 1$ とおきました。したがって，$|\alpha\rangle$ は固有値 $\alpha$ に属する $\hat{a}$ の固有状態です。
 
-また，$|\alpha\rangle$ のノルムの2乗は次のように $1$ になります。
+また，$|\alpha\rangle$ のノルムの2乗は
 
 $$
 \begin{aligned}
@@ -277,6 +279,8 @@ $$
 &= 1
 \end{aligned}
 $$
+
+より $1$ になります。
 
 $\hat{a}|\alpha\rangle = \alpha|\alpha\rangle$ とそのエルミート共役 $\langle\alpha|\hat{a}^{\dagger} = \alpha^*\langle\alpha|$ を用いて，$\hat{x}$ と $\hat{p}$ の期待値を計算します。
 
@@ -312,7 +316,7 @@ $$
 \end{aligned}
 $$
 
- の展開係数は $c_n(0) = e^{-r_0^2/2}\dfrac{r_0^n}{\sqrt{n!}}$ です。設問2の結果を用いると，時刻 $t$ における状態 $|\psi(t)\rangle$ は次のようになります。
+ の展開係数は $c_n(0) = e^{-r_0^2/2}\dfrac{r_0^n}{\sqrt{n!}}$ です。設問2の結果を用いると，時刻 $t$ における状態 $|\psi(t)\rangle$ は
 
 $$
 \begin{aligned}
@@ -321,6 +325,8 @@ $$
 &= e^{-\frac{i\omega t}{2}}\,\left|r_0 e^{-i\omega t}\right\rangle
 \end{aligned}
 $$
+
+ となります。
 
 状態 $|\psi(t)\rangle$ は全体の位相因子 $e^{-i\omega t/2}$ を除いて，$r = r_0$，$\theta = -\omega t$ とした固有状態 $|\alpha\rangle$ に一致します。設問4の結果を用いて $\hat{X}$ と $\hat{P}$ の期待値を求めます。
 

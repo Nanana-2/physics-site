@@ -75,7 +75,7 @@ $$
 
 磁場 $\vec{H}$ の向きを $z$ 軸にとります。式 (1) のスピン演算子 $\vec{S}_i$ は無次元の大きさ $1/2$ のスピン演算子なので，各電子の $S_i^z$ の固有値は $+\dfrac{1}{2}$ と $-\dfrac{1}{2}$ です。したがって1電子のエネルギー固有値は $+\mu_{\mathrm{B}}H$ と $-\mu_{\mathrm{B}}H$ になります。
 
-逆温度を $\beta = \dfrac{1}{k_{\mathrm{B}}T}$ とすると，1電子の分配関数 $Z_1$ は次の通りです。
+逆温度を $\beta = \dfrac{1}{k_{\mathrm{B}}T}$ とすると，1電子の分配関数 $Z_1$ は
 
 $$
 \begin{aligned}
@@ -83,6 +83,8 @@ Z_1 &= e^{-\beta\mu_{\mathrm{B}}H} + e^{\beta\mu_{\mathrm{B}}H} \\
 &= 2\cosh(\beta\mu_{\mathrm{B}}H)
 \end{aligned}
 $$
+
+となります。
 
 単位体積当たり $n$ 個の局在電子は区別でき互いに独立であるため，単位体積当たりの分配関数は $Z = Z_1^n$ です。単位体積当たりのヘルムホルツ自由エネルギー $f = -\dfrac{1}{\beta}\ln Z$ を求めます。
 
@@ -99,11 +101,13 @@ M &= \frac{n}{\beta}\frac{\beta\mu_{\mathrm{B}}\sinh(\beta\mu_{\mathrm{B}}H)}{\c
 \end{aligned}
 $$
 
-これより弱磁場極限 $H \to 0$ での単位体積当たりの帯磁率 $\chi = \lim_{H \to 0}\dfrac{M}{H}$ は，$|x| \ll 1$ での近似 $\tanh x \approx x$ を用いて次のように求まります。
+これより弱磁場極限 $H \to 0$ での単位体積当たりの帯磁率 $\chi = \lim_{H \to 0}\dfrac{M}{H}$ は，$|x| \ll 1$ での近似 $\tanh x \approx x$ を用いて
 
 $$
 \chi = \frac{n\mu_{\mathrm{B}}^2}{k_{\mathrm{B}}T}
 $$
+
+と求まります。
 
 なお有限磁場 $H$ における微分帯磁率 $\chi(H) = \left(\dfrac{\partial M}{\partial H}\right)_T$ は $\dfrac{n\mu_{\mathrm{B}}^2}{k_{\mathrm{B}}T\cosh^2(\mu_{\mathrm{B}}H/(k_{\mathrm{B}}T))}$ です。
 
@@ -235,11 +239,13 @@ m_0^* T_{t0}(1 + bP_c) &= K(1 + aP_c) \\
 \end{aligned}
 $$
 
-したがって $P_c$ は次の通りです。
+したがって $P_c$ は
 
 $$
 P_c = \frac{K - m_0^* T_{t0}}{b\,m_0^* T_{t0} - aK}
 $$
+
+となります。
 
 次に臨界温度 $T_c = T_{t0}(1 + bP_c)$ を計算します。
 

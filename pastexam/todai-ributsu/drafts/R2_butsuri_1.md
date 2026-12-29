@@ -150,7 +150,7 @@ $$
 |\uparrow\rangle = \frac{1}{\sqrt{2}}\left(|+_x\rangle + |-_x\rangle\right)
 $$
 
-よって $s_x = +1$ と $s_x = -1$ がそれぞれ確率 $\left|\dfrac{1}{\sqrt{2}}\right|^2 = \dfrac{1}{2}$ で得られます。期待値は次のようになります。
+よって $s_x = +1$ と $s_x = -1$ がそれぞれ確率 $\left|\dfrac{1}{\sqrt{2}}\right|^2 = \dfrac{1}{2}$ で得られます。期待値は
 
 $$
 \begin{aligned}
@@ -160,6 +160,8 @@ $$
 \end{aligned}
 $$
 
+となります。
+
 したがって，
 
 $$
@@ -167,13 +169,13 @@ $$
 $$
 
 ### (3)
-$\sigma(\theta)$ の行列表記は次のとおりです。
+$\sigma(\theta)$ の行列表記は
 
 $$
 \sigma(\theta) = \begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}
 $$
 
-
+となります。
 
 $\sigma(\theta)^2 = (\cos^2\theta + \sin^2\theta)I = I$ なので，$\sigma(\theta)$ の固有値は $\pm 1$ です。それぞれに対応する規格化固有状態は
 
@@ -194,7 +196,7 @@ $$
 - $\theta = (2n + 1)\pi$ のとき：$s_\theta = -1$ のみ
 - それ以外の $\theta$ のとき：$s_\theta = \pm 1$
 
-また，期待値は次のとおりです。
+また，期待値は
 
 $$
 \begin{aligned}
@@ -203,6 +205,8 @@ $$
 &= \cos\theta
 \end{aligned}
 $$
+
+となります。
 
 したがって，
 
@@ -246,7 +250,7 @@ $$
 |\downarrow\rangle = \sin\frac{\theta}{2}|+\theta\rangle + \cos\frac{\theta}{2}|-\theta\rangle
 $$
 
-これらを $|\Psi\rangle$ に代入すると，展開の同符号項が打ち消し合い，次のようになります。
+これらを $|\Psi\rangle$ に代入すると，展開の同符号項が打ち消し合い
 
 $$
 \begin{aligned}
@@ -255,6 +259,8 @@ $$
 &= \frac{1}{\sqrt{2}}\left(|+\theta\rangle_A|-\theta\rangle_B - |-\theta\rangle_A|+\theta\rangle_B\right)
 \end{aligned}
 $$
+
+となります。
 
 よって $\sigma^A(\theta),\ \sigma^B(\theta)$ の測定で得られる組は $(+1, -1)$ と $(-1, +1)$ で，確率はそれぞれ $\dfrac12$ です。取りうる組はこの2通りのみであり，必ず $s_\theta^A=\pm1$，$s_\theta^B=\mp1$ が成り立ちます。
 
@@ -270,7 +276,7 @@ $$
 \end{aligned}
 $$
 
-なので，$|\Psi\rangle$ は次のように展開されます。
+なので，$|\Psi\rangle$ は
 
 $$
 \begin{aligned}
@@ -282,7 +288,9 @@ $$
 \end{aligned}
 $$
 
-各結果の確率は次のとおりです。
+と展開されます。
+
+各結果の確率は
 
 $$
 \begin{aligned}
@@ -293,13 +301,15 @@ P(+1, -1) &= P(-1, +1) & \\
 \end{aligned}
 $$
 
+となります。
+
 これより，取りうる組 $(s_\theta^A, s_\varphi^B)$ は角度差 $\theta - \varphi$ に応じて次のようになります。ここで $n$ は整数です。
 
 - $\theta - \varphi = 2n\pi$ のとき：$(+1, -1),\ (-1, +1)$
 - $\theta - \varphi = (2n + 1)\pi$ のとき：$(+1, +1),\ (-1, -1)$
 - それ以外のとき：$(+1, +1),\ (+1, -1),\ (-1, +1),\ (-1, -1)$ の4通りすべて
 
-また，積 $s_\theta^A s_\varphi^B$ の期待値は次のようになります。
+また，積 $s_\theta^A s_\varphi^B$ の期待値は
 
 $$
 \begin{aligned}
@@ -308,6 +318,8 @@ $$
 &= -\cos(\theta - \varphi)
 \end{aligned}
 $$
+
+となります。
 
 したがって，
 
@@ -350,7 +362,7 @@ $$
 となり，期待値が $0$ になることが確かめられます。
 
 ### (9)
-仮説の式 (5) より $s_\varphi^B = -s_\varphi^A$ なので，角度の組 $(\theta, \varphi)$ を選んだときの積は $s^A s^B = s_\theta^A s_\varphi^B = -s_\theta^A s_\varphi^A$ です。$9$ 通りの組 $(\theta, \varphi)$ が等確率 $\dfrac{1}{9}$ で選ばれるため，与えられた $(s_{0^\circ}^A, s_{120^\circ}^A, s_{240^\circ}^A)$ に対する期待値は次の式で求めることができます。
+仮説の式 (5) より $s_\varphi^B = -s_\varphi^A$ なので，角度の組 $(\theta, \varphi)$ を選んだときの積は $s^A s^B = s_\theta^A s_\varphi^B = -s_\theta^A s_\varphi^A$ です。$9$ 通りの組 $(\theta, \varphi)$ が等確率 $\dfrac{1}{9}$ で選ばれるため，与えられた $(s_{0^\circ}^A, s_{120^\circ}^A, s_{240^\circ}^A)$ に対する期待値は
 
 $$
 \begin{aligned}
@@ -359,6 +371,8 @@ $$
 &= -\frac{1}{9}\left(s_{0^\circ}^A + s_{120^\circ}^A + s_{240^\circ}^A\right)^2
 \end{aligned}
 $$
+
+で求めることができます。
 
 (i) $(s_{0^\circ}^A, s_{120^\circ}^A, s_{240^\circ}^A) = (+1, +1, +1)$ のとき，$9$ 通りのすべての組で $s^A s^B = -1$ となります。
 

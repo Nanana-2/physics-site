@@ -129,13 +129,15 @@ E^2 - (E_1 + E_2)E + E_1 E_2 - V^2 &= 0
 \end{aligned}
 $$
 
-2次方程式の解の公式から，$E$ は次のようになります。
+2次方程式の解の公式から，$E$ は
 
 $$
 E_\pm = \frac{E_1 + E_2}{2} \pm \sqrt{\left(\frac{E_1 - E_2}{2}\right)^2 + V^2}
 $$
 
-$V > 0$ より $E_- < E_+$ です。固有方程式 $(H - E_\pm\mathbf{1})|\psi_\pm\rangle = 0$ の第1行より $(E_1 - E_\pm)\langle 1|\psi_\pm\rangle + V\langle 2|\psi_\pm\rangle = 0$ となるため，係数の比は次のようになります。
+となります。
+
+$V > 0$ より $E_- < E_+$ です。固有方程式 $(H - E_\pm\mathbf{1})|\psi_\pm\rangle = 0$ の第1行より $(E_1 - E_\pm)\langle 1|\psi_\pm\rangle + V\langle 2|\psi_\pm\rangle = 0$ となるため，係数の比は
 
 $$
 \begin{aligned}
@@ -144,6 +146,8 @@ $$
 &= \frac{E_2 - E_1}{2V} \pm \sqrt{\left(\frac{E_2 - E_1}{2V}\right)^2 + 1}
 \end{aligned}
 $$
+
+となります。
 
 したがって，
 
@@ -199,12 +203,14 @@ $$
 |\psi_-^{(\lambda)}\rangle = -\sin\theta(\lambda)|1\rangle + \cos\theta(\lambda)|2\rangle
 $$
 
-ととることができます。時刻 $t$ に対する時間微分を $\dot{\theta}(t) = \dfrac{d}{dt}\theta(t/T) = \dfrac{1}{T}\theta'(t/T)$ とおくと，基底ベクトルの時間微分は次のようになります。
+ととることができます。時刻 $t$ に対する時間微分を $\dot{\theta}(t) = \dfrac{d}{dt}\theta(t/T) = \dfrac{1}{T}\theta'(t/T)$ とおくと，基底ベクトルの時間微分は
 
 $$
 \frac{\partial}{\partial t}|\psi_+^{(t/T)}\rangle = \dot{\theta}(t)\,|\psi_-^{(t/T)}\rangle,\qquad
 \frac{\partial}{\partial t}|\psi_-^{(t/T)}\rangle = -\dot{\theta}(t)\,|\psi_+^{(t/T)}\rangle
 $$
+
+となります。
 
 式 (6) をシュレディンガー方程式 $i\hbar\dfrac{\partial}{\partial t}|\psi(t)\rangle = H(t)|\psi(t)\rangle$ に代入します。
 
@@ -213,13 +219,13 @@ i\hbar\left[\left(\dot{c}_+ - \dot{\theta}\,c_-\right)|\psi_+^{(t/T)}\rangle + \
 = E_+(t/T) c_+|\psi_+^{(t/T)}\rangle + E_-(t/T) c_-|\psi_-^{(t/T)}\rangle
 $$
 
-正規直交基底 $|\psi_+^{(t/T)}\rangle,\ |\psi_-^{(t/T)}\rangle$ の係数を比較して次式を得ます。したがって，
+正規直交基底 $|\psi_+^{(t/T)}\rangle,\ |\psi_-^{(t/T)}\rangle$ の係数を比較して
 
 $$
 \finalanswer{i\hbar\frac{d}{dt}\begin{pmatrix} c_+(t) \\ c_-(t) \end{pmatrix} = \begin{pmatrix} E_+(t/T) & i\hbar\,\dot{\theta}(t) \\ -i\hbar\,\dot{\theta}(t) & E_-(t/T) \end{pmatrix}\begin{pmatrix} c_+(t) \\ c_-(t) \end{pmatrix}}
 $$
 
-
+を得ます。
 
 (ii) 式 (7) より $c_\pm(t) = \tilde{c}_\pm(t)\exp\left(-\dfrac{i}{\hbar}\displaystyle\int_{-T}^{t} E_\pm(t'/T)\,dt'\right)$ なので，時間微分は
 
@@ -227,11 +233,13 @@ $$
 i\hbar\dot{c}_\pm(t) = \left(i\hbar\dot{\tilde{c}}_\pm(t) + E_\pm(t/T)\tilde{c}_\pm(t)\right)\exp\left(-\frac{i}{\hbar}\int_{-T}^{t} E_\pm(t'/T)\,dt'\right)
 $$
 
-となります。これを (i) の方程式に代入すると対角項 $E_\pm \tilde{c}_\pm$ が打ち消し合い，$\Delta E(\lambda) = E_+(\lambda) - E_-(\lambda)$ とおいて次式が得られます。したがって，
+となります。これを (i) の方程式に代入すると対角項 $E_\pm \tilde{c}_\pm$ が打ち消し合い，$\Delta E(\lambda) = E_+(\lambda) - E_-(\lambda)$ とおいて
 
 $$
 \finalanswer{\frac{d\tilde{c}_+(t)}{dt} = \dot{\theta}(t)\,e^{\frac{i}{\hbar}\int_{-T}^{t}\Delta E(t'/T)\,dt'}\,\tilde{c}_-(t),\qquad \frac{d\tilde{c}_-(t)}{dt} = -\dot{\theta}(t)\,e^{-\frac{i}{\hbar}\int_{-T}^{t}\Delta E(t'/T)\,dt'}\,\tilde{c}_+(t)}
 $$
+
+が得られます。
 
 ### (6)
 初期条件は $\tilde c_+(-T)=1$，$\tilde c_-(-T)=0$ です。$\tilde c_+(t)\simeq1$ とする1次近似で，問5(ii)の第2式を積分します。最後にこの近似と整合することを確認します。

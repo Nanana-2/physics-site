@@ -53,7 +53,7 @@ $V_1$ が大きい極限は，デルタ関数を含む方程式を原点の前�
 </div>
 
 ### (1)
-$|x| \ge L$ ではポテンシャルが無限大なので $\psi(x) = 0$ です。$-L < x < L$ でのシュレーディンガー方程式は $E > 0$ に対して $k = \dfrac{\sqrt{2mE}}{\hbar} > 0$ とおくと次のようになります。
+$|x| \ge L$ ではポテンシャルが無限大なので $\psi(x) = 0$ です。$-L < x < L$ でのシュレーディンガー方程式は $E > 0$ に対して $k = \dfrac{\sqrt{2mE}}{\hbar} > 0$ とおくと
 
 $$
 \begin{aligned}
@@ -61,6 +61,8 @@ $$
 \frac{d^2\psi}{dx^2} + k^2\psi &= 0
 \end{aligned}
 $$
+
+となります。
 
 一般解は $\psi(x) = A\cos(kx) + B\sin(kx)$ です。境界条件 $\psi(-L)=0$，$\psi(L)=0$ を課します。
 
@@ -92,7 +94,7 @@ $$
 \finalanswer{E_n = \frac{\pi^2 \hbar^2 n^2}{8m L^2} \quad (n = 1, 2, 3, \dots)}
 $$
 
-対応する規格化波動関数は次のとおりです。
+対応する規格化波動関数は
 
 $$
 \finalanswer{\psi_n(x)=\begin{cases}
@@ -101,6 +103,8 @@ $$
 \dfrac{1}{\sqrt L}\sin\!\left(\dfrac{n\pi x}{2L}\right)&(|x|<L,\ n=2,4,6,\dots)
 \end{cases}}
 $$
+
+となります。
 
 ### (2)
 粒子は幅 $2L$ の有限領域に閉じ込められているため，位置の不確定さ $\Delta x$ は最大でも $L$ の程度に制限されます。ハイゼンベルクの不確定性関係 $\Delta x \cdot \Delta p \ge \dfrac{\hbar}{2}$ より，運動量の不確定さ $\Delta p$ は $0$ にならず $\Delta p \gtrsim \dfrac{\hbar}{2L} > 0$ を満たします。したがって運動量の2乗の期待値 $\langle p^2 \rangle \ge (\Delta p)^2 > 0$ となり，運動エネルギー $\dfrac{\langle p^2 \rangle}{2m}$ が $0$ より大きい値をとります。
@@ -116,11 +120,13 @@ E_1^{(1)} &= \int_{-L}^{L} \bigl|\psi_1^{(0)}(x)\bigr|^2 V_1\delta(x)\,dx \\
 \end{aligned}
 $$
 
-したがって基底状態のエネルギーを $V_1$ の1次まで求めると次のようになります。
+したがって基底状態のエネルギーを $V_1$ の1次まで求めると
 
 $$
 \finalanswer{E_1 \simeq \frac{\pi^2 \hbar^2}{8m L^2} + \frac{V_1}{L}}
 $$
+
+となります。
 
 ### (4)
 無摂動の第1励起状態は奇関数 $\psi_2^{(0)}(x) = \dfrac{1}{\sqrt{L}}\sin\!\left(\dfrac{\pi x}{L}\right)$ であり，原点で $\psi_2^{(0)}(0) = 0$ となります。したがって任意の $V_1 > 0$ に対して

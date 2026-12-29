@@ -63,11 +63,13 @@ $$
 
 ### (1)
 
-外部磁場がなく，電磁波の磁場による力を無視すると，電場 $\mathbf{E} \propto e^{i(kz - \omega t)}$ のもとでの電子の運動方程式は次の通りです。
+外部磁場がなく，電磁波の磁場による力を無視すると，電場 $\mathbf{E} \propto e^{i(kz - \omega t)}$ のもとでの電子の運動方程式は
 
 $$
 m\frac{d\mathbf{v}}{dt} = -e\mathbf{E}
 $$
+
+となります。
 
 定常振動解として速度も $\mathbf{v} \propto e^{i(kz - \omega t)}$ とおくと，$\dfrac{d\mathbf{v}}{dt} = -i\omega\mathbf{v}$ です。これを代入して $\mathbf{v}$ を求めます。
 
@@ -88,11 +90,13 @@ $$
 \end{aligned}
 $$
 
-$\mathbf{j} = \sigma\mathbf{E}$ と比較し，電子密度を問題文の記号 $n$ で書くと，電気伝導度 $\sigma(\omega)$ は次の通りです。
+$\mathbf{j} = \sigma\mathbf{E}$ と比較し，電子密度を問題文の記号 $n$ で書くと，電気伝導度 $\sigma(\omega)$ は
 
 $$
 \finalanswer{\sigma(\omega) = \frac{i n e^2}{m\omega}}
 $$
+
+となります。
 
 ### (2)
 
@@ -130,7 +134,7 @@ k^2 &= \frac{\omega^2}{c^2} + i\omega\cdot\frac{1}{\varepsilon_0 c^2}\cdot\frac{
 \end{aligned}
 $$
 
-よって分散関係は $\omega^2 = c^2 k^2 + \omega_p^2$ です。また屈折率 $n = \dfrac{ck}{\omega}$ は次のようになります。
+よって分散関係は $\omega^2 = c^2 k^2 + \omega_p^2$ です。また屈折率 $n = \dfrac{ck}{\omega}$ は
 
 $$
 \begin{aligned}
@@ -138,6 +142,8 @@ n^2 &= \frac{c^2 k^2}{\omega^2} \\
 &= 1 - \frac{\omega_p^2}{\omega^2}
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{\omega^2 = c^2 k^2 + \omega_p^2, \qquad n = \sqrt{1 - \frac{\omega_p^2}{\omega^2}}}
@@ -149,11 +155,13 @@ $\omega < \omega_p$ のとき，$k^2 = \dfrac{\omega^2 - \omega_p^2}{c^2} < 0$ �
 
 ### (3)
 
-一定磁場 $\mathbf{B}_0 = B_0\hat{\mathbf{z}}$ がかかっているときの電子の運動方程式は次の通りです。
+一定磁場 $\mathbf{B}_0 = B_0\hat{\mathbf{z}}$ がかかっているときの電子の運動方程式は
 
 $$
 m\frac{d\mathbf{v}}{dt} = -e\bigl(\mathbf{E} + \mathbf{v} \times \mathbf{B}_0\bigr)
 $$
+
+となります。
 
 右回り（$+$）および左回り（$-$）の円偏光基底ベクトル $\mathbf{e}_\pm = \dfrac{1}{\sqrt{2}}(\hat{\mathbf{x}} \pm i\hat{\mathbf{y}})$ に対して，外積 $\mathbf{e}_\pm \times \hat{\mathbf{z}}$ を計算します。$\hat{\mathbf{x}} \times \hat{\mathbf{z}} = -\hat{\mathbf{y}}$，$\hat{\mathbf{y}} \times \hat{\mathbf{z}} = \hat{\mathbf{x}}$ を用います。
 
@@ -193,11 +201,13 @@ $$
 \end{aligned}
 $$
 
-したがって，右回り（$+$）および左回り（$-$）の円偏光に対する電気伝導度 $\sigma_\pm(\omega)$ は次の通りです。
+したがって，右回り（$+$）および左回り（$-$）の円偏光に対する電気伝導度 $\sigma_\pm(\omega)$ は
 
 $$
 \finalanswer{\sigma_+(\omega) = \frac{i n e^2}{m(\omega - \omega_c)}, \qquad \sigma_-(\omega) = \frac{i n e^2}{m(\omega + \omega_c)}}
 $$
+
+となります。
 
 ### (4)
 
@@ -211,15 +221,17 @@ n_\pm^2 &= 1 + \frac{i\sigma_\pm(\omega)}{\varepsilon_0\omega} \\
 \end{aligned}
 $$
 
-したがって，右回り（$+$）と左回り（$-$）の屈折率は次の通りです。
+したがって，右回り（$+$）と左回り（$-$）の屈折率は
 
 $$
 \finalanswer{n_+ = \sqrt{1 - \frac{\omega_p^2}{\omega(\omega - \omega_c)}}, \qquad n_- = \sqrt{1 - \frac{\omega_p^2}{\omega(\omega + \omega_c)}}}
 $$
 
+となります。
+
 $\omega < \omega_p$ での伝搬条件を調べます。電磁波が伝搬できる条件は $n_\pm^2 > 0$，すなわち波数 $k_\pm$ が実数になることです。
 
-右回り（$+$）の円偏光では，$0 < \omega < \omega_c$ の周波数帯において $\omega - \omega_c < 0$ となります。このとき次が成り立ちます。
+右回り（$+$）の円偏光では，$0 < \omega < \omega_c$ の周波数帯において $\omega - \omega_c < 0$ となります。このとき
 
 $$
 \begin{aligned}
@@ -228,6 +240,8 @@ n_+^2 &= 1 - \frac{\omega_p^2}{\omega(\omega - \omega_c)} \\
 &> 1
 \end{aligned}
 $$
+
+が成り立ちます。
 
 よって $0 < \omega < \omega_c$ では $\omega < \omega_p$ であっても常に $n_+^2 > 0$ となり，右回りの円偏光は電離層を伝搬できます。なお，左回り（$-$）の円偏光についても，$n_-^2 > 0$ となる条件 $\omega(\omega + \omega_c) > \omega_p^2$ は $\omega > \dfrac{-\omega_c + \sqrt{\omega_c^2 + 4\omega_p^2}}{2}$ を与えます。この下限は $\omega_p$ より小さいため，左回りでも $\dfrac{-\omega_c + \sqrt{\omega_c^2 + 4\omega_p^2}}{2} < \omega < \omega_p$ の範囲では伝搬できますが，どれほど低い周波数でも $\omega < \omega_c$ である限り伝搬できるのは右回り円偏光だけです。
 

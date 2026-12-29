@@ -53,11 +53,13 @@ $$
 2\pi r L \cdot E(r) = \frac{Q L}{\varepsilon_0}
 $$
 
-したがって $a < r < b$ における電場は外向き動径方向で，その大きさは次式となります。
+したがって $a < r < b$ における電場は外向き動径方向で，その大きさは
 
 $$
 E(r) = \frac{Q}{2\pi\varepsilon_0 r} \qquad (a < r < b)
 $$
+
+となります。
 
 次に円筒 $\mathrm{B}$ の外側 $r > b$ を考えます。円筒 $\mathrm{B}$ は接地されており，無限遠と円筒 $\mathrm{B}$ の電位はいずれも $0$ です。もし $r > b$ のガウス面内部に $0$ でない電荷が囲まれていれば $E(r) \propto 1/r$ となり，無限遠までの電位差 $\int_b^\infty E(r)\,dr$ が発散してしまうため，円筒 $\mathrm{B}$ 上には静電誘導により単位長さあたり $-Q$ の電荷が誘起されます。よって $r > b$ のガウス面内部の総電荷は $Q L + (-Q L) = 0$ となり，円筒 $\mathrm{B}$ の外側では電場は $0$ です。なお円筒 $\mathrm{A}$ の内側 $r < a$ も総電荷が $0$ なので電場は $0$ です。
 
@@ -82,21 +84,25 @@ V &= \int_a^b E(r)\,dr \\
 \end{aligned}
 $$
 
-したがって二つの円筒間の単位長さあたりの静電容量 $C = \dfrac{Q}{V}$ は次式となります。
+したがって二つの円筒間の単位長さあたりの静電容量 $C = \dfrac{Q}{V}$ は
 
 $$
 \finalanswer{C = \frac{2\pi\varepsilon_0}{\ln(b/a)}}
 $$
 
+となります。
+
 ### (2)(イ)
 
 円筒 $\mathrm{A}$ に紙面裏から表へ向かう $+z$ 方向，円筒 $\mathrm{B}$ に紙面表から裏へ向かう $-z$ 方向へ大きさ $I$ の電流が一様に流れているとします。系の円筒対称性より，磁束密度 $\mathbf{B}$ は中心軸を囲む円周方向 $\hat{\mathbf{e}}_\phi$ のみを向き，大きさ $B(r)$ は $r$ のみに依存します。
 
-中心軸を中心とする半径 $r$ の円を積分経路としてアンペールの法則を用います。円筒 $\mathrm{A}$ と $\mathrm{B}$ の間 $a < r < b$ では，円周が囲む電流は円筒 $\mathrm{A}$ を流れる電流 $I$ のみなので，次式が成り立ちます。
+中心軸を中心とする半径 $r$ の円を積分経路としてアンペールの法則を用います。円筒 $\mathrm{A}$ と $\mathrm{B}$ の間 $a < r < b$ では，円周が囲む電流は円筒 $\mathrm{A}$ を流れる電流 $I$ のみなので
 
 $$
 2\pi r B(r) = \mu_0 I
 $$
+
+が成り立ちます。
 
 したがって $a < r < b$ における磁束密度の大きさは
 
@@ -125,7 +131,7 @@ $$
 B_{\mathrm{avg}} = \frac{B(a^-) + B(a^+)}{2} = \frac{\mu_0 I}{4\pi a}
 $$
 
-になります。面電流密度 $\mathbf{K} = K\hat{\mathbf{e}}_z$ がこの磁束密度 $\mathbf{B}_{\mathrm{avg}} = B_{\mathrm{avg}}\hat{\mathbf{e}}_\phi$ から受ける単位面積あたりの力すなわち圧力ベクトルは $\mathbf{f} = \mathbf{K} \times \mathbf{B}_{\mathrm{avg}}$ です。ここで $\hat{\mathbf{e}}_z \times \hat{\mathbf{e}}_\phi = -\hat{\mathbf{e}}_r$ なので，力は円筒 $\mathrm{A}$ を径方向内向きに圧縮する向きにはたらき，その大きさ $p$ は次式となります。
+になります。面電流密度 $\mathbf{K} = K\hat{\mathbf{e}}_z$ がこの磁束密度 $\mathbf{B}_{\mathrm{avg}} = B_{\mathrm{avg}}\hat{\mathbf{e}}_\phi$ から受ける単位面積あたりの力すなわち圧力ベクトルは $\mathbf{f} = \mathbf{K} \times \mathbf{B}_{\mathrm{avg}}$ です。ここで $\hat{\mathbf{e}}_z \times \hat{\mathbf{e}}_\phi = -\hat{\mathbf{e}}_r$ なので，力は円筒 $\mathrm{A}$ を径方向内向きに圧縮する向きにはたらき，その大きさ $p$ は
 
 $$
 \begin{aligned}
@@ -134,6 +140,8 @@ p &= K B_{\mathrm{avg}} \\
 &= \frac{\mu_0 I^2}{8\pi^2 a^2}
 \end{aligned}
 $$
+
+となります。
 
 次に，仮想仕事の原理からも同じ結果を確認します。電流 $I$ を一定に保った状態で，単位長さあたりの磁場エネルギー $U_m$ を計算します。
 
