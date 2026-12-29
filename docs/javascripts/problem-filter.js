@@ -1,6 +1,15 @@
-// 「問題を探す」ページ：キーワード・分野・難易度で絞り込み，結果を章ごとの見出しの下に並べる
+// 「問題を探す」ページ：キーワードと，区分・分野・章・難易度で絞り込む。
+// 絞り込みの部品は「プリントを作る」ページ（exam.md）と同じ形（区分のタブ，分野のボタン，章と難易度のチェックボックス）。
+// 結果は章ごと（「すべて」のときは分野ごと）の灰色の帯の下に並べ，行を押すと問題のページを開く。
 (() => {
   const LEVELS = { 基本: 1, 標準: 2, 発展: 3 };
+  // 区分は上のメニューと同じ分け方。「すべて」はサイトの問題全体からキーワードで探すためのもの
+  const GROUPS = [
+    ["すべて", () => true],
+    ["高校物理", (s) => /hs_/.test(s)],
+    ["大学物理", (s) => /^0[1-6]/.test(s)],
+    ["物理数学", (s) => /^(0[7-9]|1[0-4])/.test(s)],
+  ];
 
   const normalize = (value) =>
     String(value || "")
@@ -29,24 +38,36 @@
     return `<span class="finder__snippet">${start > 0 ? "…" : ""}${part.replace(pattern, "<mark>$1</mark>")}…</span>`;
   };
 
+  const press = (button, on) => {
+    button.classList.toggle("is-on", on);
+    button.setAttribute("aria-pressed", String(on));
+  };
+
   const setupFinder = async (finder) => {
     if (finder.dataset.ready === "true") return;
     finder.dataset.ready = "true";
 
-    const keyword = finder.querySelector("[data-finder-keyword]");
-    const subjects = finder.querySelector("[data-finder-subjects]");
-    const levels = finder.querySelector("[data-finder-levels]");
-    const count = finder.querySelector("[data-finder-count]");
-    const results = finder.querySelector("[data-finder-results]");
-    const state = { subject: "", level: "" };
+    const $ = (sel) => finder.querySelector(sel);
+    const keyword = $("[data-finder-keyword]");
+    const groupBox = $("[data-finder-groups]");
+    const subjectBox = $("[data-finder-subjects]");
+    const chapterBox = $("[data-finder-chapters]");
+    const levelBox = $("[data-finder-levels]");
+    const count = $("[data-finder-count]");
+    const results = $("[data-finder-results]");
     let problems = [];
+    let subjects = [];
+    const state = { group: 0, subject: "", chapters: new Set(), levels: new Set(Object.keys(LEVELS)) };
+    const lastInGroup = {};
+    const groupOf = (slug) => GROUPS.findIndex(([, f], i) => i > 0 && f(slug));
 
     const render = () => {
       const words = normalize(keyword.value).split(" ").filter(Boolean);
+      const all = state.group === 0;
       const hits = problems.filter(
         (p) =>
-          (!state.subject || p.subjectSlug === state.subject) &&
-          (!state.level || p.difficulty === state.level) &&
+          (all || (p.subjectSlug === state.subject && state.chapters.has(p.chapterSlug))) &&
+          state.levels.has(p.difficulty) &&
           words.every((w) => p.haystack.includes(w))
       );
       count.textContent = `${hits.length}問`;
@@ -54,28 +75,46 @@
         results.innerHTML = '<p class="finder__empty">条件に合う問題がありません。</p>';
         return;
       }
-
       let html = "";
       let group = "";
       hits.forEach((p) => {
-        // 分野を1つに絞ったときは章ごと，すべての分野のときは分野ごとに見出しを立てる（見出しに2種類の文字を混ぜない）
-        const key = state.subject ? `${p.subjectSlug}/${p.chapterSlug}` : p.subjectSlug;
+        // 分野を1つ選んだときは章ごと，「すべて」のときは分野ごとに灰色の帯を置く
+        const key = all ? p.subjectSlug : `${p.subjectSlug}/${p.chapterSlug}`;
         if (key !== group) {
-          if (group) html += "</div></section>";
           group = key;
-          const head = state.subject
-            ? `<span class="toc-chapter__no">${p.chapterNumber}</span><span class="toc-chapter__title">${escapeHtml(p.chapterName)}</span>`
-            : `<span class="toc-chapter__title">${escapeHtml(p.subject)}</span>`;
-          html += `<section class="toc-chapter"><h2 class="toc-chapter__head">${head}</h2><div class="toc-chapter__body">`;
+          html += `<div class="exam-builder__ch-head">${escapeHtml(all ? p.subject : p.chapter)}</div>`;
         }
         const href = new URL(`../${p.url}`, window.location.href).href;
         html += `<a class="toc-row finder__row" href="${escapeHtml(href)}"><span class="toc-row__num">${p.label}</span><span class="finder__text"><span class="toc-row__title">${escapeHtml(p.title)}</span>${snippet(p, words)}</span>${stars(LEVELS[p.difficulty] || 0, p.minor)}</a>`;
       });
-      results.innerHTML = `<div class="toc">${html}</div></section></div>`;
+      results.innerHTML = html;
     };
 
-    const select = (group, selector, attribute, value) => {
-      group.querySelectorAll(selector).forEach((button) => button.classList.toggle("is-on", button.dataset[attribute] === value));
+    const markChapters = () => {
+      const buttons = chapterBox.querySelectorAll("[data-chapter]");
+      buttons.forEach((b) => press(b, state.chapters.has(b.dataset.chapter)));
+      const allButton = chapterBox.querySelector("[data-chapter-all]");
+      if (allButton) press(allButton, state.chapters.size === buttons.length);
+    };
+
+    // 区分のタブ，その区分の分野のボタン，その分野の章のチェックボックスを作り直す
+    const fill = () => {
+      groupBox.innerHTML = GROUPS.map(([name], i) => `<button type="button" class="finder__subject${i === state.group ? " is-on" : ""}" data-group="${i}">${name}</button>`).join("");
+      const all = state.group === 0;
+      $("[data-finder-subject-dt]").hidden = subjectBox.hidden = all;
+      $("[data-finder-chapter-dt]").hidden = chapterBox.hidden = all;
+      if (all) {
+        subjectBox.innerHTML = chapterBox.innerHTML = "";
+        return;
+      }
+      lastInGroup[state.group] = state.subject;
+      const list = subjects.filter(([slug]) => groupOf(slug) === state.group);
+      subjectBox.innerHTML = list.map(([slug, name]) => `<button type="button" data-subject="${slug}" class="${slug === state.subject ? "is-on" : ""}">${escapeHtml(name.replace(/^高校/, ""))}</button>`).join("");
+      const chapters = [...new Map(problems.filter((p) => p.subjectSlug === state.subject).map((p) => [p.chapterSlug, p.chapter])).entries()];
+      state.chapters = new Set(chapters.map(([slug]) => slug));
+      chapterBox.innerHTML = '<button type="button" class="exam-builder__chip exam-builder__check" data-chapter-all>すべて</button>'
+        + chapters.map(([slug, name]) => `<button type="button" class="exam-builder__chip exam-builder__check" data-chapter="${slug}">${escapeHtml(name)}</button>`).join("");
+      markChapters();
     };
 
     try {
@@ -88,39 +127,60 @@
       problems.forEach((p) => {
         const key = `${p.subjectSlug}/${p.chapterSlug}`;
         position[key] = (position[key] || 0) + 1;
-        p.chapterNumber = parseInt(p.chapter, 10);
-        p.chapterName = p.chapter.replace(/^\d+\.\s*/, "");
-        p.label = `${p.chapterNumber}-${position[key]}`;
+        p.label = `${parseInt(p.chapter, 10)}-${position[key]}`;
         p.plainText = p.searchText.replace(/\$[^$]*\$/g, "…").replace(/\s+/g, " ");
         p.haystack = normalize(`${p.title} ${p.subject} ${p.chapter} ${p.searchText}`);
       });
+      subjects = [...new Map(problems.map((p) => [p.subjectSlug, p.subject])).entries()];
 
-      // ?keyword= / ?subject= / ?difficulty= で条件を引き継ぐ（右上の検索や難易度タグから来たとき）
+      // ?keyword= / ?subject= / ?difficulty= で条件を引き継ぐ（右上の検索や難易度タグ，分野の一覧から来たとき）
       const params = new URLSearchParams(window.location.search);
       keyword.value = params.get("keyword") || "";
-      // URL の値はセレクタに埋め込まず，ボタンの値と比べる（引用符などで querySelector が失敗しないように）
+      // URL の値はセレクタに埋め込まず，分野の一覧と比べる
       const requestedSubject = params.get("subject");
-      if ([...subjects.querySelectorAll("[data-subject]")].some((b) => b.dataset.subject === requestedSubject)) state.subject = requestedSubject;
+      if (subjects.some(([slug]) => slug === requestedSubject)) {
+        state.subject = requestedSubject;
+        state.group = groupOf(requestedSubject);
+      }
       const requestedLevel = params.get("difficulty");
-      if (Object.prototype.hasOwnProperty.call(LEVELS, requestedLevel)) state.level = requestedLevel;
-      select(subjects, "[data-subject]", "subject", state.subject);
-      select(levels, "[data-level]", "level", state.level);
+      if (Object.prototype.hasOwnProperty.call(LEVELS, requestedLevel)) state.levels = new Set([requestedLevel]);
+      levelBox.querySelectorAll("[data-level]").forEach((b) => press(b, state.levels.has(b.dataset.level)));
+      fill();
       render();
 
       keyword.addEventListener("input", render);
-      subjects.addEventListener("click", (event) => {
+      groupBox.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-group]");
+        if (!button) return;
+        state.group = Number(button.dataset.group);
+        if (state.group > 0) state.subject = lastInGroup[state.group] || subjects.find(([slug]) => groupOf(slug) === state.group)[0];
+        fill();
+        render();
+      });
+      subjectBox.addEventListener("click", (event) => {
         const button = event.target.closest("[data-subject]");
         if (!button) return;
         state.subject = button.dataset.subject;
-        select(subjects, "[data-subject]", "subject", state.subject);
-        button.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+        fill();
         render();
       });
-      levels.addEventListener("click", (event) => {
+      chapterBox.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+        if (button.dataset.chapterAll !== undefined) {
+          const every = [...chapterBox.querySelectorAll("[data-chapter]")].map((b) => b.dataset.chapter);
+          state.chapters = new Set(state.chapters.size === every.length ? [] : every);
+        } else if (state.chapters.has(button.dataset.chapter)) state.chapters.delete(button.dataset.chapter);
+        else state.chapters.add(button.dataset.chapter);
+        markChapters();
+        render();
+      });
+      levelBox.addEventListener("click", (event) => {
         const button = event.target.closest("[data-level]");
         if (!button) return;
-        state.level = state.level === button.dataset.level ? "" : button.dataset.level;
-        select(levels, "[data-level]", "level", state.level);
+        if (state.levels.has(button.dataset.level)) state.levels.delete(button.dataset.level);
+        else state.levels.add(button.dataset.level);
+        press(button, state.levels.has(button.dataset.level));
         render();
       });
     } catch (error) {
