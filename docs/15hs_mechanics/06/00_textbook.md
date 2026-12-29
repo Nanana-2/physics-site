@@ -22,7 +22,7 @@ type: textbook
 
 加速する乗り物の中で物体が $\boldsymbol{a}' = \boldsymbol{0}$ で静止しているときは，重力 $m\boldsymbol{g}$ と慣性力 $-m\boldsymbol{a}_0$ を合わせた見かけの重力 $m(\boldsymbol{g} - \boldsymbol{a}_0)$ が，張力や垂直抗力と釣り合っています。
 
-次に，半径 $r$ の円周上を一定の速さ $v$ で回る**等速円運動**を考えます。単位時間あたりの回転角を**角速度** $\omega$，1周する時間を**周期** $T$ といい，$v = r\omega$ および次の関係が成り立ちます。
+次に，半径 $r$ の円周上を一定の速さ $v$ で回る**等速円運動**を考えます。単位時間あたりの回転角を**角速度** $\omega$，1周する時間を**周期** $T$ といい，$v = r\omega$ と
 
 $$
 \begin{aligned}
@@ -30,6 +30,8 @@ T &= \frac{2\pi}{\omega} \\
 &= \frac{2\pi r}{v}
 \end{aligned}
 $$
+
+の関係が成り立ちます。
 
 等速円運動では速さは一定でも速度の向きが絶えず中心向きへ変わるため，常に円の中心に向かって**向心加速度**が生じています。
 
@@ -40,7 +42,7 @@ a &= \frac{v^2}{r} \\
 \end{aligned}
 $$
 
-したがって中心向きの合力を**向心力** $F$ として，運動方程式は次の形になります。
+したがって中心向きの合力を**向心力** $F$ として，運動方程式は
 
 $$
 m\frac{v^2}{r} = F
@@ -49,6 +51,8 @@ $$
 $$
 mr\omega^2 = F
 $$
+
+となります。
 
 物体と回る回転座標系から見ると物体は静止しています。そこで実在の向心力と釣り合うように，円の中心から外向きに大きさ $mr\omega^2 = \dfrac{mv^2}{r}$ の慣性力である**遠心力**が働いているように見えます。
 
@@ -81,11 +85,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="回転座標系における運動方程式と遠心力・コリオリ力" markdown>
-角速度ベクトル $\boldsymbol{\omega}$ で回転する非慣性系から質量 $m$ の物体の運動を見ると，運動方程式は外積を用いて次のように表されます。
+角速度ベクトル $\boldsymbol{\omega}$ で回転する非慣性系から質量 $m$ の物体の運動を見ると，運動方程式は外積を用いて
 
 $$
 m\boldsymbol{a}' = \boldsymbol{F} - 2m(\boldsymbol{\omega} \times \boldsymbol{v}') - m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \boldsymbol{r})
 $$
+
+と表されます。
 
 回転座標系から見て $\boldsymbol{v}' = \boldsymbol{0}$ で静止している場合には右辺第3項の遠心力 $-m\boldsymbol{\omega} \times (\boldsymbol{\omega} \times \boldsymbol{r})$ だけが現れます。一方，回転座標系の中で物体が $\boldsymbol{v}' \neq \boldsymbol{0}$ で動いているときには，速度に直交して進路を曲げる**コリオリ力** $-2m(\boldsymbol{\omega} \times \boldsymbol{v}')$ も現れます。
 </aside>
