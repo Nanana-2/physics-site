@@ -18,11 +18,13 @@ type: textbook
 
 ## 変数分離形と変数変換
 
-未知関数 $y(x)$ に関する1階常微分方程式は，一般に次の形に書かれます。
+未知関数 $y(x)$ に関する1階常微分方程式は，一般に
 
 $$
 \frac{dy}{dx} = f(x, y)
 $$
+
+の形に書かれます。
 
 <figure class="problem-figure" markdown>
 ![1階微分方程式の方向場と初期値を通る解曲線](../../assets/figures/differential-equations/01_000-t1-light.svg#only-light)
@@ -69,11 +71,13 @@ $$
 両辺に**積分因子** $\mu(x) = \exp\!\left(\int P(x)\,dx\right)$ を掛けると，$\mu'(x) = P(x)\mu(x)$ より左辺が積の微分 $(\mu y)'$ にまとまります。両辺を積分して $\mu(x)$ で割ることで一般解の公式が得られます。
 
 <div class="tb-box" data-title="1階線形微分方程式の一般解" markdown>
-積分因子 $\mu(x) = \exp\!\left(\int P(x)\,dx\right)$ を用いると，一般解は次の形に表せます。
+積分因子 $\mu(x) = \exp\!\left(\int P(x)\,dx\right)$ を用いると，一般解は
 
 $$
 \frac{d}{dx}\bigl(\mu(x)y\bigr) = \mu(x)Q(x)
 $$
+
+の形に表されます。
 
 $$
 y(x) = \frac{1}{\mu(x)}\left(\int \mu(x)Q(x)\,dx + C\right)
@@ -107,11 +111,13 @@ $$
 M(x, y)\,dx + N(x, y)\,dy = 0
 $$
 
-全微分となるための判定条件は，2階偏微分の順序交換 $\Phi_{xy} = \Phi_{yx}$ から導かれる次の等式です。
+全微分となるための判定条件は，2階偏微分の順序交換 $\Phi_{xy} = \Phi_{yx}$ から導かれる
 
 $$
 \frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}
 $$
+
+です。
 
 この条件が成り立つときは，$\Phi(x, y) = \int M(x, y)\,dx + g(y)$ とおいて $y$ で偏微分し，$\Phi_y = N(x, y)$ と比べることで $g(y)$ を決めることができます。また条件を満たさない式でも，適切な積分因子を両辺に掛けると完全微分方程式に直せる場合があります。
 

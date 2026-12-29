@@ -18,17 +18,21 @@ type: textbook
 
 ## 連立1階線形方程式と平衡点の分類
 
-定数行列 $A$ による連立1階線形微分方程式は，ベクトル $\boldsymbol{x}(t)$ を用いて次のように書くことができます。
+定数行列 $A$ による連立1階線形微分方程式は，ベクトル $\boldsymbol{x}(t)$ を用いて
 
 $$
 \frac{d\boldsymbol{x}}{dt} = A\boldsymbol{x}
 $$
 
-解として $\boldsymbol{x}(t) = e^{\lambda t}\boldsymbol{v}$ を試すと固有値問題 $A\boldsymbol{v} = \lambda\boldsymbol{v}$ に帰し，$A$ が対角化できるときは固有値 $\lambda_i$ と固有ベクトル $\boldsymbol{v}_i$ の重ね合わせで一般解が表せます。2次元系では次の形になります。
+と書くことができます。
+
+解として $\boldsymbol{x}(t) = e^{\lambda t}\boldsymbol{v}$ を試すと固有値問題 $A\boldsymbol{v} = \lambda\boldsymbol{v}$ に帰し，$A$ が対角化できるときは固有値 $\lambda_i$ と固有ベクトル $\boldsymbol{v}_i$ の重ね合わせで一般解が表されます。2次元系では
 
 $$
 \boldsymbol{x}(t) = c_1 e^{\lambda_1 t}\boldsymbol{v}_1 + c_2 e^{\lambda_2 t}\boldsymbol{v}_2
 $$
+
+の形になります。
 
 複素固有値 $\lambda = \alpha \pm i\beta$ が現れたときは，オイラーの公式によって解の実部と虚部を取り出すことで，振幅が $e^{\alpha t}$ で変化しながら角振動数 $\beta$ で回転する実数解が得られます。
 
@@ -42,11 +46,13 @@ $$
 上の図のように，固有値がともに負の実数ならすべての軌道が原点へ吸い込まれる**安定結節点**になり，実固有値の符号が異なればある方向に近づいて別の方向に離れていく**鞍点**になります。また固有値が複素共役になると平衡点のまわりを回転し，実部が負なら内向きに巻き込む**安定渦状点**，実部が $0$ なら閉じた軌道を回り続ける**中心**になります。
 
 <div class="tb-box" data-title="2次正方行列のトレース・行列式と平衡点" markdown>
-2次正方行列 $A$ のトレース $\tau = \operatorname{tr} A$ と行列式 $\Delta = \det A$ を用いると，固有方程式は次のように書くことができます。
+2次正方行列 $A$ のトレース $\tau = \operatorname{tr} A$ と行列式 $\Delta = \det A$ を用いると，固有方程式は
 
 $$
 \lambda^2 - \tau\lambda + \Delta = 0
 $$
+
+と書くことができます。
 
 - $\Delta < 0$ のとき，実固有値の符号が異なり**鞍点**になります。
 - $\Delta > 0$ かつ $\tau < 0$ のとき，すべての固有値の実部が負で**安定**になります。

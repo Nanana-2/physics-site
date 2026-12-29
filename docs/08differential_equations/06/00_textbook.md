@@ -20,11 +20,13 @@ type: textbook
 
 変数分離法がうまく働くための条件は，方程式の演算子が分離できることだけでなく，**領域の境界が座標の1つを一定においた面で表せること**です。円形領域なら極座標 $(r, \theta)$ で境界が $r = R$ となり，球領域なら球座標 $(r, \theta, \phi)$ で境界が $r = R$ となります。
 
-たとえば極座標のラプラス方程式では，$u(r, \theta) = R(r)\Theta(\theta)$ を代入して変数分離を行うと次の2本の方程式に分かれます。
+たとえば極座標のラプラス方程式では，$u(r, \theta) = R(r)\Theta(\theta)$ を代入して変数分離を行うと
 
 $$
 \frac{\partial^2 u}{\partial r^2} + \frac{1}{r}\frac{\partial u}{\partial r} + \frac{1}{r^2}\frac{\partial^2 u}{\partial \theta^2} = 0
 $$
+
+の2本の方程式に分かれます。
 
 $$
 \begin{aligned}

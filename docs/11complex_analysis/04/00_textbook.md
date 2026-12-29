@@ -28,17 +28,21 @@ type: textbook
 </figure>
 
 <div class="tb-box" data-title="留数定理と極の留数公式" markdown>
-単純閉曲線 $C$ の内部にある孤立特異点 $z_1, \dots, z_k$ に対し，反時計回りの周回積分は次式で与えられます。
+単純閉曲線 $C$ の内部にある孤立特異点 $z_1, \dots, z_k$ に対し，反時計回りの周回積分は
 
 $$
 \oint_C f(z)\,dz = 2\pi i \sum_{j=1}^{k} \operatorname{Res}(f, z_j)
 $$
 
-とくに $z_0$ が $1$ 位の極のとき，および $m$ 位の極であるときは，留数をそれぞれ次の微分極限で計算できます。
+で与えられます。
+
+とくに $z_0$ が $1$ 位の極のとき，および $m$ 位の極であるときは，留数をそれぞれ
 
 $$
 \operatorname{Res}(f, z_0) = \lim_{z \to z_0} (z - z_0)f(z)
 $$
+
+という微分極限で計算できます。
 
 $$
 \operatorname{Res}(f, z_0) = \frac{1}{(m - 1)!}\lim_{z \to z_0} \frac{d^{m-1}}{dz^{m-1}}\bigl[(z - z_0)^m f(z)\bigr]

@@ -18,11 +18,13 @@ type: textbook
 
 ## 線積分と仕事
 
-空間内の始点 $P$ から終点 $Q$ へ向かう向きづけられた滑らかな曲線 $C$ を考えます。曲線上の微小変位ベクトルを $d\boldsymbol{r}$ とするとき，ベクトル場 $\boldsymbol{F}(\boldsymbol{r})$ の $C$ に沿った**線積分**を次のように定めます。
+空間内の始点 $P$ から終点 $Q$ へ向かう向きづけられた滑らかな曲線 $C$ を考えます。曲線上の微小変位ベクトルを $d\boldsymbol{r}$ とするとき，ベクトル場 $\boldsymbol{F}(\boldsymbol{r})$ の $C$ に沿った**線積分**を
 
 $$
 \int_C \boldsymbol{F}\cdot d\boldsymbol{r} = \int_{t_1}^{t_2} \boldsymbol{F}(\boldsymbol{r}(t))\cdot \frac{d\boldsymbol{r}}{dt} dt
 $$
+
+と定めます。
 
 ここで $\boldsymbol{r}(t)\;(t_1 \le t \le t_2)$ は曲線 $C$ のパラメータ表示です。この積分は，各点で場の接線方向の成分を拾い上げて経路全体で足し合わせたものであり，力学では力 $\boldsymbol{F}$ が粒子に行う仕事に対応します。
 
@@ -62,17 +64,21 @@ $$
 
 ## 面積分と流束・立体角
 
-次に，空間内に置かれた滑らかな曲面 $S$ の各点に単位法線ベクトル $\boldsymbol{n}$ を連続的に選び，曲面の表裏の向きを定めます。面積要素 $dS$ に法線ベクトルを掛けた面素ベクトル $d\boldsymbol{S} = \boldsymbol{n}\,dS$ を用いると，ベクトル場 $\boldsymbol{A}$ が曲面 $S$ を貫いて通り抜ける量である**面積分**または**流束** $\Phi$ が次のように定義されます。
+次に，空間内に置かれた滑らかな曲面 $S$ の各点に単位法線ベクトル $\boldsymbol{n}$ を連続的に選び，曲面の表裏の向きを定めます。面積要素 $dS$ に法線ベクトルを掛けた面素ベクトル $d\boldsymbol{S} = \boldsymbol{n}\,dS$ を用いると，ベクトル場 $\boldsymbol{A}$ が曲面 $S$ を貫いて通り抜ける量である**面積分**または**流束** $\Phi$ が
 
 $$
 \Phi = \int_S \boldsymbol{A}\cdot\boldsymbol{n}\,dS = \int_S \boldsymbol{A}\cdot d\boldsymbol{S}
 $$
 
-曲面がパラメータ $(u, v)$ を用いて $\boldsymbol{r}(u, v)$ と表されるとき，接線方向の偏微分ベクトル $\partial\boldsymbol{r}/\partial u$ と $\partial\boldsymbol{r}/\partial v$ が張る微小平行四辺形の面積が面積要素を与え，向きを含めた面素ベクトルは次の外積で表せます。
+と定義されます。
+
+曲面がパラメータ $(u, v)$ を用いて $\boldsymbol{r}(u, v)$ と表されるとき，接線方向の偏微分ベクトル $\partial\boldsymbol{r}/\partial u$ と $\partial\boldsymbol{r}/\partial v$ が張る微小平行四辺形の面積が面積要素を与え，向きを含めた面素ベクトルは
 
 $$
 d\boldsymbol{S} = \left(\frac{\partial\boldsymbol{r}}{\partial u} \times \frac{\partial\boldsymbol{r}}{\partial v}\right) du dv
 $$
+
+の外積で表されます。
 
 <figure class="problem-figure" markdown>
 ![曲面の流束と立体角の投影図](../../assets/figures/vector-analysis/04_000-t2-light.svg#only-light)

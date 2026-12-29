@@ -52,18 +52,23 @@ $$
 \boldsymbol{a}\cdot(\boldsymbol{b}\times\boldsymbol{c}) = \boldsymbol{b}\cdot(\boldsymbol{c}\times\boldsymbol{a}) = \boldsymbol{c}\cdot(\boldsymbol{a}\times\boldsymbol{b})
 $$
 
-ベクトル三重積は次の展開公式を満たします。
+ベクトル三重積は
 
 $$
 \boldsymbol{a}\times(\boldsymbol{b}\times\boldsymbol{c}) = (\boldsymbol{a}\cdot\boldsymbol{c})\boldsymbol{b} - (\boldsymbol{a}\cdot\boldsymbol{b})\boldsymbol{c}
 $$
+
+を満たします。
+
 </div>
 
-ベクトル三重積では，$\boldsymbol{b}\times\boldsymbol{c}$ に直交する方向，つまり $\boldsymbol{b}$ と $\boldsymbol{c}$ が張る平面内のベクトルしか現れません。その結果，外積の結合律は成り立たず，次のヤコビ恒等式が成立します。
+ベクトル三重積では，$\boldsymbol{b}\times\boldsymbol{c}$ に直交する方向，つまり $\boldsymbol{b}$ と $\boldsymbol{c}$ が張る平面内のベクトルしか現れません。その結果，外積の結合律は成り立たず
 
 $$
 \boldsymbol{a}\times(\boldsymbol{b}\times\boldsymbol{c}) + \boldsymbol{b}\times(\boldsymbol{c}\times\boldsymbol{a}) + \boldsymbol{c}\times(\boldsymbol{a}\times\boldsymbol{b}) = \boldsymbol{0}
 $$
+
+というヤコビ恒等式が成立します。
 
 <div class="textbook-problems" markdown>
 - [内積・外積・スカラー三重積](01_010.md)
@@ -89,11 +94,13 @@ $$
 
 すなわち，大きさが変わらないベクトルの変化方向は，常にもとのベクトル自身に直交します。
 
-この性質は空間曲線の形を調べるうえで中心的な役割を果たします。位置ベクトル $\boldsymbol{r}(t)$ が描く曲線に沿った道のりである**弧長** $s$ は，速さ $|d\boldsymbol{r}/dt|$ を積分して次のように定義されます。
+この性質は空間曲線の形を調べるうえで中心的な役割を果たします。位置ベクトル $\boldsymbol{r}(t)$ が描く曲線に沿った道のりである**弧長** $s$ は，速さ $|d\boldsymbol{r}/dt|$ を積分して
 
 $$
 s(t) = \int_{t_0}^{t} \left|\frac{d\boldsymbol{r}}{dt'}\right| dt'
 $$
+
+と定義されます。
 
 弧長 $s$ で微分して得られる単位接線ベクトル $\boldsymbol{T} = d\boldsymbol{r}/ds$ は常に大きさ $1$ を保つため，その微分 $d\boldsymbol{T}/ds$ は $\boldsymbol{T}$ に直交します。
 
@@ -102,11 +109,13 @@ $$
 ![空間曲線の単位接線ベクトルと主法線ベクトルの図](../../assets/figures/vector-analysis/01_000-t2-dark.svg#only-dark)
 </figure>
 
-図のように，曲線が曲がっていく内向きの単位ベクトルを**主法線単位ベクトル** $\boldsymbol{N}$ とし，曲がり具合の大きさを**曲率** $\kappa \ge 0$ として次の関係を置きます。
+図のように，曲線が曲がっていく内向きの単位ベクトルを**主法線単位ベクトル** $\boldsymbol{N}$ とし，曲がり具合の大きさを**曲率** $\kappa \ge 0$ として
 
 $$
 \frac{d\boldsymbol{T}}{ds} = \kappa\boldsymbol{N}
 $$
+
+とおきます。
 
 曲率の逆数 $1/\kappa$ は，その点で曲線に最もよく接する円の半径である曲率半径に対応します。さらに $\boldsymbol{B} = \boldsymbol{T}\times\boldsymbol{N}$ を従法線ベクトルとして組 $(\boldsymbol{T}, \boldsymbol{N}, \boldsymbol{B})$ をつくると，曲線のねじれまで含めた空間構造を追うことができます。
 
@@ -123,7 +132,7 @@ $$
 ![平面極座標の基底ベクトルとその変化の図](../../assets/figures/vector-analysis/01_000-t3-dark.svg#only-dark)
 </figure>
 
-偏角 $\theta$ を使って基底ベクトルを書くと $\boldsymbol{e}_r = (\cos\theta, \sin\theta)$，$\boldsymbol{e}_\theta = (-\sin\theta, \cos\theta)$ であるため，連鎖律で時間微分すると次の関係が得られます。
+偏角 $\theta$ を使って基底ベクトルを書くと $\boldsymbol{e}_r = (\cos\theta, \sin\theta)$，$\boldsymbol{e}_\theta = (-\sin\theta, \cos\theta)$ であるため，連鎖律で時間微分すると
 
 $$
 \begin{aligned}
@@ -132,10 +141,12 @@ $$
 \end{aligned}
 $$
 
+という関係が得られます。
+
 この2式を位置ベクトル $\boldsymbol{r} = r\boldsymbol{e}_r$ の1階および2階の時間微分に当てはめることで，極座標での速度と加速度が基底ベクトルの変化まで含めて正しく導かれます。
 
 <div class="tb-box" data-title="平面極座標の速度と加速度" markdown>
-位置ベクトル $\boldsymbol{r} = r\boldsymbol{e}_r$ を時間で微分すると，速度と加速度は次のように表されます。
+位置ベクトル $\boldsymbol{r} = r\boldsymbol{e}_r$ を時間で微分すると，速度と加速度は
 
 $$
 \begin{aligned}
@@ -143,6 +154,9 @@ $$
 \boldsymbol{a} &= (\ddot{r} - r\dot{\theta}^2)\boldsymbol{e}_r + (r\ddot{\theta} + 2\dot{r}\dot{\theta})\boldsymbol{e}_\theta
 \end{aligned}
 $$
+
+と表されます。
+
 </div>
 
 加速度の $\boldsymbol{e}_r$ 成分に現れる $-r\dot{\theta}^2$ は円運動で中心へ向かう項，すなわち遠心力の裏返しに相当する向心成分です。また $\boldsymbol{e}_\theta$ 成分の $2\dot{r}\dot{\theta}$ は，動径方向の運動と回転が組み合わさって生じるコリオリの加速度に対応します。動く基底を微分するという単純な操作が，回転系特有の力の起源を直接浮かび上がらせます。

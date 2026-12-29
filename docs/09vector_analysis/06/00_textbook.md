@@ -33,11 +33,14 @@ $$
 この2つの事実をガウスの発散定理のもとで矛盾なく統一する式が，ポテンシャル論における基本関係です。
 
 <div class="tb-box" data-title="$1/r$ のラプラシアン" markdown>
-3次元空間において，距離 $r = |\boldsymbol{r}|$ の逆数のラプラシアンはディラックのデルタ関数を用いて次のように表されます。
+3次元空間において，距離 $r = |\boldsymbol{r}|$ の逆数のラプラシアンはディラックのデルタ関数を用いて
 
 $$
 \nabla^2 \left(\frac{1}{r}\right) = -4\pi \delta(\boldsymbol{r})
 $$
+
+と表されます。
+
 </div>
 
 より一般に，位置 $\boldsymbol{r}'$ に置かれた単位点源についても同様の関係が成り立ちます。
@@ -54,11 +57,13 @@ $$
 
 ## 点源の場とガウスの法則
 
-強さ $Q$ の点源がつくる逆2乗則のベクトル場は次の形をしています。
+強さ $Q$ の点源がつくる逆2乗則のベクトル場は
 
 $$
 \boldsymbol{E}(\boldsymbol{r}) = \frac{Q}{4\pi}\frac{\boldsymbol{r}}{r^3}
 $$
+
+の形をしています。
 
 これはスカラー場 $-Q/(4\pi r)$ の勾配になっており，原点以外の点では $\nabla\cdot\boldsymbol{E} = 0$ です。しかし原点に特異点があるため，原点を囲む任意の閉曲面 $S$ にそのまま発散定理をあてはめることはできません。
 
@@ -82,20 +87,25 @@ $$
 ![局在する源の分布と遠方の観測点の幾何関係を示す図](../../assets/figures/vector-analysis/06_000-t2-dark.svg#only-dark)
 </figure>
 
-この遠方での振る舞いを系統的に取り出す手法が**多重極展開**です。観測点と源の間の距離の逆数 $1/|\boldsymbol{r}-\boldsymbol{r}'|$ を微小比 $r'/r$ のべき級数で展開すると，第0次項から第1次項にかけて次の展開式が得られます。
+この遠方での振る舞いを系統的に取り出す手法が**多重極展開**です。観測点と源の間の距離の逆数 $1/|\boldsymbol{r}-\boldsymbol{r}'|$ を微小比 $r'/r$ のべき級数で展開すると，第0次項から第1次項にかけて
 
 $$
 \frac{1}{|\boldsymbol{r}-\boldsymbol{r}'|} = \frac{1}{r} + \frac{\boldsymbol{r}\cdot\boldsymbol{r}'}{r^3} + O\left(\frac{r'^2}{r^3}\right)
 $$
 
+が得られます。
+
 これを多数の点電荷や連続分布の重ね合わせに代入すると，遠方の静電ポテンシャルは**単極子**による項，**双極子モーメント** $\boldsymbol{p}$ による項の順に階層的に整理されます。
 
 <div class="tb-box" data-title="静電ポテンシャルの多重極展開" markdown>
-全電荷 $Q = \sum_i q_i$ および電気双極子モーメント $\boldsymbol{p} = \sum_i q_i \boldsymbol{r}_i$ を用いると，遠方の静電ポテンシャルは次のように展開されます。
+全電荷 $Q = \sum_i q_i$ および電気双極子モーメント $\boldsymbol{p} = \sum_i q_i \boldsymbol{r}_i$ を用いると，遠方の静電ポテンシャルは
 
 $$
 \phi(\boldsymbol{r}) = \frac{1}{4\pi\varepsilon_0}\left(\frac{Q}{r} + \frac{\boldsymbol{p}\cdot\boldsymbol{r}}{r^3} + \dots\right)
 $$
+
+と展開されます。
+
 </div>
 
 全体の電荷が $Q = 0$ の電気的に中性な系であっても，正負の電荷の重心にずれがあれば $\boldsymbol{p} \neq \boldsymbol{0}$ となり，$1/r^2$ で減衰する双極子のポテンシャルが主役として残ります。原子や分子間力の理解はまさにこの展開の最初の数項から始まります。

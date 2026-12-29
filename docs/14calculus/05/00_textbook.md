@@ -36,7 +36,7 @@ $$
 直交座標 $(x, y)$ で書かれた式を極座標 $(r, \theta)$ など別の座標へ移し替えるときは，多変数の合成関数の微分である**連鎖律**を使います。変数が増えると変化が複数の経路を通って伝わるため，それぞれの経路を通る偏微分の積を足し合わせます。
 
 <div class="tb-box" data-title="全微分と連鎖律" markdown>
-$u = u(r, \theta)$ かつ $r = r(x, y)$，$\theta = \theta(x, y)$ のとき，偏導関数の連鎖律は次のとおりです。
+$u = u(r, \theta)$ かつ $r = r(x, y)$，$\theta = \theta(x, y)$ のとき，偏導関数の連鎖律は
 
 $$
 \begin{aligned}
@@ -44,6 +44,9 @@ $$
 \frac{\partial u}{\partial y} &= \frac{\partial u}{\partial r}\frac{\partial r}{\partial y} + \frac{\partial u}{\partial \theta}\frac{\partial \theta}{\partial y}
 \end{aligned}
 $$
+
+となります。
+
 </div>
 
 同じ計算を2階微分へ繰り返せば，偏微分方程式に現れるラプラシアンを別の座標系で書き直すことができます。
@@ -61,11 +64,13 @@ $$
 \frac{dy}{dx} = -\frac{F_x}{F_y}
 $$
 
-同じ考え方は3つの変数 $x, y, z$ が状態方程式 $F(x, y, z) = 0$ で結ばれているときにも使えます。1つの変数を固定して残りの2変数の比をとる計算を3通り並べると，符号の打ち消し合いから次の循環関係式が得られます。
+同じ考え方は3つの変数 $x, y, z$ が状態方程式 $F(x, y, z) = 0$ で結ばれているときにも使えます。1つの変数を固定して残りの2変数の比をとる計算を3通り並べると，符号の打ち消し合いから
 
 $$
 \left(\frac{\partial x}{\partial y}\right)_z \left(\frac{\partial y}{\partial z}\right)_x \left(\frac{\partial z}{\partial x}\right)_y = -1
 $$
+
+が得られます。
 
 <aside class="rigor-note" data-summary="偏微分で固定する変数を明記する理由" markdown>
 多変数関数では，どの変数を定数として固定するかによって偏微分の値がまったく変わります。そのため熱力学のように同じ物理量を異なる独立変数の組で表す分野では，固定する変数を添字に付けて明記し，普通の分数のように約分しないよう注意します。

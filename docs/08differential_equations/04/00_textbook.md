@@ -99,11 +99,14 @@ $$
 
 <div class="tb-box" data-title="グリーン関数の構成条件" markdown>
 - $x \neq \xi$ で同次方程式を満たし，$x = a, b$ で同次境界条件を満たします。
-- $x = \xi$ で連続であり，1階導関数の跳びは次のように決まります。
+- $x = \xi$ で連続であり，1階導関数の跳びは
 
 $$
 G'(\xi + 0, \xi) - G'(\xi - 0, \xi) = -\frac{1}{p(\xi)}
 $$
+
+と決まります。
+
 </div>
 
 <aside class="rigor-note" data-summary="グリーン関数の対称性とデルタ関数での見方" markdown>
