@@ -19,7 +19,7 @@ type: textbook
 
 1辺の長さ $L$，体積 $V = L^3$ の立方体容器の中に，質量 $m$ の気体分子が $N$ 個入っているとします。分子どうしの衝突を無視し，壁との衝突は完全弾性衝突であると仮定します。
 
-$x$ 軸，$y$ 軸，$z$ 軸を容器の辺に平行にとり，速度成分が $(v_x, v_y, v_z)$ の1個の分子が $x = L$ の壁に衝突するとき，壁に垂直な速度成分だけが $-v_x$ に反転します。したがって壁が分子から受ける力積の大きさは $2m|v_x|$ です。この分子が反対側の壁で跳ね返って再び同じ壁に到達するまでの時間は $\Delta t = \dfrac{2L}{|v_x|}$ であるため，1個の分子が単位時間あたりに壁に与える平均の力 $\overline{f}$ は次のようになります。
+$x$ 軸，$y$ 軸，$z$ 軸を容器の辺に平行にとり，速度成分が $(v_x, v_y, v_z)$ の1個の分子が $x = L$ の壁に衝突するとき，壁に垂直な速度成分だけが $-v_x$ に反転します。したがって壁が分子から受ける力積の大きさは $2m|v_x|$ です。この分子が反対側の壁で跳ね返って再び同じ壁に到達するまでの時間は $\Delta t = \dfrac{2L}{|v_x|}$ であるため，1個の分子が単位時間あたりに壁に与える平均の力 $\overline{f}$ は
 
 $$
 \begin{aligned}
@@ -27,6 +27,8 @@ $$
 &= \frac{mv_x^2}{L}
 \end{aligned}
 $$
+
+となります。
 
 <figure class="problem-figure" markdown>
 ![1辺Lの立方体容器の壁に弾性衝突する気体分子](../../assets/figures/hs-thermodynamics/02_000-t1-light.svg#only-light)
@@ -39,13 +41,13 @@ $$
 \overline{v_x^2} = \overline{v_y^2} = \overline{v_z^2}
 $$
 
-これと $v^2 = v_x^2 + v_y^2 + v_z^2$ より $\overline{v_x^2} = \dfrac{1}{3}\overline{v^2}$ となります。これを用いると，圧力 $P$ は分子の数密度 $\dfrac{N}{V}$ と2乗平均速度 $\overline{v^2}$ で次のように表されます。
+これと $v^2 = v_x^2 + v_y^2 + v_z^2$ より $\overline{v_x^2} = \dfrac{1}{3}\overline{v^2}$ となります。これを用いると，圧力 $P$ は分子の数密度 $\dfrac{N}{V}$ と2乗平均速度 $\overline{v^2}$ で
 
 $$
 P = \frac{Nm\overline{v^2}}{3V}
 $$
 
-この式を $n = \dfrac{N}{N_{\mathrm{A}}}$，$N_{\mathrm{A}}$ をアボガドロ定数として $PV = nRT$ と比較すると，分子1個の平均並進運動エネルギーと絶対温度 $T$ を結ぶ基本関係が得られます。
+と表されます。この式を $n = \dfrac{N}{N_{\mathrm{A}}}$，$N_{\mathrm{A}}$ をアボガドロ定数として $PV = nRT$ と比較すると，分子1個の平均並進運動エネルギーと絶対温度 $T$ を結ぶ基本関係が得られます。
 
 $$
 \begin{aligned}
@@ -83,13 +85,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="マクスウェル・ボルツマンの速度分布とエフュージョンの精密な係数" markdown>
-ここでの導出では分子どうしは衝突しないと仮定しましたが，実際には分子どうしが互いに衝突して速度を交換し合い，温度 $T$ における平衡分布である**マクスウェル・ボルツマン分布**へと落ち着きます。速さ $v$ をもつ確率密度は次の式で表されます。
+ここでの導出では分子どうしは衝突しないと仮定しましたが，実際には分子どうしが互いに衝突して速度を交換し合い，温度 $T$ における平衡分布である**マクスウェル・ボルツマン分布**へと落ち着きます。速さ $v$ をもつ確率密度は
 
 $$
 f(v) = 4\pi\left(\frac{m}{2\pi k_{\mathrm{B}}T}\right)^{3/2} v^2 \exp\!\left(-\frac{mv^2}{2k_{\mathrm{B}}T}\right)
 $$
 
-この分布を用いても各速度成分の分散 $\overline{v_x^2} = \dfrac{k_{\mathrm{B}}T}{m}$ から $P = \dfrac{Nm\overline{v^2}}{3V}$ が厳密に再現されるだけでなく，平均の速さ $\overline{v} = \sqrt{\dfrac{8k_{\mathrm{B}}T}{\pi m}}$ や最確速さ $v_{\mathrm{p}} = \sqrt{\dfrac{2k_{\mathrm{B}}T}{m}}$ との違い，壁の微小な穴から単位時間に飛び出す分子数 $\dfrac{1}{4}\dfrac{N}{V}\overline{v}A$ も正確に計算することができます。
+で表されます。この分布を用いても各速度成分の分散 $\overline{v_x^2} = \dfrac{k_{\mathrm{B}}T}{m}$ から $P = \dfrac{Nm\overline{v^2}}{3V}$ が厳密に再現されるだけでなく，平均の速さ $\overline{v} = \sqrt{\dfrac{8k_{\mathrm{B}}T}{\pi m}}$ や最確速さ $v_{\mathrm{p}} = \sqrt{\dfrac{2k_{\mathrm{B}}T}{m}}$ との違い，壁の微小な穴から単位時間に飛び出す分子数 $\dfrac{1}{4}\dfrac{N}{V}\overline{v}A$ も正確に計算することができます。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -129,13 +131,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="エネルギー等分配則の根拠と量子力学による自由度の凍結" markdown>
-古典統計力学のカノニカル分布において，ハミルトニアンが $H = \alpha q^2 + H'$ のようにある変数 $q$ または運動量 $p$ の2次形式を含んでいるとき，ガウス積分の比が次の値になります。
+古典統計力学のカノニカル分布において，ハミルトニアンが $H = \alpha q^2 + H'$ のようにある変数 $q$ または運動量 $p$ の2次形式を含んでいるとき，ガウス積分の比は
 
 $$
 \frac{\int_{-\infty}^{\infty} \alpha q^2 e^{-\alpha q^2 / k_{\mathrm{B}}T}\,dq}{\int_{-\infty}^{\infty} e^{-\alpha q^2 / k_{\mathrm{B}}T}\,dq} = \frac{1}{2}k_{\mathrm{B}}T
 $$
 
-これがエネルギー等分配則であり，並進3自由度に加えて直線分子の回転2自由度がそれぞれ $\dfrac{1}{2}k_{\mathrm{B}}T$ を担います。
+となります。これがエネルギー等分配則であり，並進3自由度に加えて直線分子の回転2自由度がそれぞれ $\dfrac{1}{2}k_{\mathrm{B}}T$ を担います。
 
 しかし実際の二原子分子では，数十 $\mathrm{K}$ 以下の低温になると回転のエネルギー準位間隔が $k_{\mathrm{B}}T$ より大きくなって回転自由度が凍結し，比熱は単原子分子と同じ $\dfrac{3}{2}R$ に下がります。逆に数千 $\mathrm{K}$ 以上の高温になると運動エネルギーと位置エネルギーの2自由度分にあたる分子内の振動自由度が励起され，$U = \dfrac{7}{2}nRT$ へと段階的に変化します。
 </aside>

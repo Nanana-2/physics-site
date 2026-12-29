@@ -40,7 +40,7 @@ type: textbook
 </figure>
 
 <div class="tb-box" data-title="光子のエネルギーと運動量" markdown>
-振動数 $\nu$，波長 $\lambda$ の光子 1 個がもつエネルギー $E$ と運動量 $p$，および光電効果における光電子の最大運動エネルギー $K_{\max}$ は次の通りです。
+振動数 $\nu$，波長 $\lambda$ の光子 1 個がもつエネルギー $E$ と運動量 $p$ は
 
 $$
 \begin{aligned}
@@ -49,12 +49,16 @@ E &= h\nu \\
 \end{aligned}
 $$
 
+および
+
 $$
 \begin{aligned}
 p &= \frac{h\nu}{c} \\
 &= \frac{h}{\lambda}
 \end{aligned}
 $$
+
+です。光電効果における光電子の最大運動エネルギー $K_{\max}$ は
 
 $$
 \begin{aligned}
@@ -63,7 +67,7 @@ K_{\max} &= h\nu - W \\
 \end{aligned}
 $$
 
-ここで $W$ は金属の仕事関数，$V_0$ は阻止電圧です。
+と表されます。ここで $W$ は金属の仕事関数，$V_0$ は阻止電圧です。
 </div>
 
 <div class="textbook-problems" markdown>
@@ -82,7 +86,7 @@ $$
 物質波を狭い空間やスリットに閉じ込めると定常波条件からエネルギーが飛び飛びの値に制限され，また回折による運動量の広がりから位置と運動量の不確定性の積がプランク定数の程度より小さくできないことも見えてきます。これらは大学量子力学におけるシュレーディンガー方程式や不確定性関係へそのままつながります。
 
 <div class="tb-box" data-title="ド・ブロイ波長" markdown>
-運動量 $p = m v$ をもつ粒子の物質波の波長 $\lambda$ は次の式で与えられます。
+運動量 $p = m v$ をもつ粒子の物質波の波長 $\lambda$ は
 
 $$
 \begin{aligned}
@@ -90,6 +94,8 @@ $$
 &= \frac{h}{m v}
 \end{aligned}
 $$
+
+で与えられます。
 </div>
 
 <div class="textbook-problems" markdown>

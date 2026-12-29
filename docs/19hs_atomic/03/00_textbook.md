@@ -24,7 +24,7 @@ type: textbook
 </figure>
 
 <div class="tb-box" data-title="質量欠損と結合エネルギー" markdown>
-陽子の質量を $m_{\mathrm{p}}$，中性子の質量を $m_{\mathrm{n}}$，原子核 ${}_Z^A\mathrm{X}$ の質量を $M$ とするとき，質量欠損 $\Delta m$ と結合エネルギー $\Delta E$ は次の通りです。
+陽子の質量を $m_{\mathrm{p}}$，中性子の質量を $m_{\mathrm{n}}$，原子核 ${}_Z^A\mathrm{X}$ の質量を $M$ とするとき，質量欠損 $\Delta m$ と結合エネルギー $\Delta E$ はそれぞれ
 
 $$
 \Delta m = Z m_{\mathrm{p}} + (A - Z)m_{\mathrm{n}} - M
@@ -33,6 +33,8 @@ $$
 $$
 \Delta E = \Delta m\,c^2
 $$
+
+となります。
 </div>
 
 <div class="textbook-problems" markdown>
@@ -45,7 +47,7 @@ $$
 
 不安定な原子核が放射線を放出して別の原子核へ変わる現象を**放射性崩壊**といいます。代表的な崩壊には，ヘリウム原子核 ${}_2^4\mathrm{He}$ を放出する $\alpha$ 崩壊，中性子が陽子へ変わって電子 $e^-$ と反ニュートリノを放出する $\beta^-$ 崩壊，および高いエネルギー準位から電磁波を放出する $\gamma$ 崩壊があります。崩壊の前後では質量数の和と電荷の和が保存されます。
 
-時刻 $t = 0$ に $N_0$ 個あった放射性原子核の数は，半減期 $T$ ごとに半分へ減少し，**崩壊定数** $\lambda = \dfrac{\ln 2}{T}$ を用いて次のように指数関数的に減衰します。
+時刻 $t = 0$ に $N_0$ 個あった放射性原子核の数は，半減期 $T$ ごとに半分へ減少し，**崩壊定数** $\lambda = \dfrac{\ln 2}{T}$ を用いて
 
 $$
 \begin{aligned}
@@ -54,7 +56,7 @@ N(t) &= N_0 \left(\frac{1}{2}\right)^{t/T} \\
 \end{aligned}
 $$
 
-この規則は年代測定や 2 段階崩壊の解析に用いられます。
+のように指数関数的に減衰します。この規則は年代測定や 2 段階崩壊の解析に用いられます。
 
 <figure class="problem-figure" markdown>
 ![磁場中におけるアルファ線・ベータ線・ガンマ線の曲がり方と半減期による減衰曲線](../../assets/figures/hs-atomic/03_000-t2-light.svg#only-light)
@@ -63,7 +65,7 @@ $$
 </figure>
 
 <div class="tb-box" data-title="放射性崩壊の法則" markdown>
-崩壊定数 $\lambda$ と半減期 $T$ をもつ放射性原子核の時刻 $t$ における個数 $N(t)$ は次の通りです。
+崩壊定数 $\lambda$ と半減期 $T$ をもつ放射性原子核の時刻 $t$ における個数 $N(t)$ は
 
 $$
 \begin{aligned}
@@ -72,9 +74,13 @@ N(t) &= N_0 \left(\frac{1}{2}\right)^{t/T} \\
 \end{aligned}
 $$
 
+となり，崩壊定数 $\lambda$ と半減期 $T$ の間には
+
 $$
 \lambda = \frac{\ln 2}{T}
 $$
+
+の関係が成り立ちます。
 </div>
 
 <div class="textbook-problems" markdown>

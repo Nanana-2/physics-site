@@ -24,11 +24,13 @@ $$
 m\frac{\boldsymbol{v}' - \boldsymbol{v}}{\Delta t} = \boldsymbol{F}
 $$
 
-両辺に $\Delta t$ を掛けると次の関係が得られます。
+両辺に $\Delta t$ を掛けると
 
 $$
 m\boldsymbol{v}' - m\boldsymbol{v} = \boldsymbol{F}\Delta t
 $$
+
+の関係が得られます。
 
 この右辺の積 $\boldsymbol{I} = \boldsymbol{F}\Delta t$ を**力積**といいます。力 $\boldsymbol{F}(t)$ が時間変化する場合には，$F$-$t$ グラフと時間軸で囲まれた面積が力積の大きさにあたり，その面積を衝突時間 $\Delta t$ で割った高さが平均の力 $\bar{F}$ になります。運動量の変化はベクトルとして力積に等しいため，斜めに壁にぶつかる場合などは図形的なベクトルの引き算 $\boldsymbol{I} = \boldsymbol{p}' - \boldsymbol{p}$ や成分分解で求めます。
 
@@ -106,11 +108,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="重心速度と換算質量によって2体問題を分解する" markdown>
-全質量を $M = m_1 + m_2$，換算質量を $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ とおき，重心速度 $v_G$ を次のように定めます。
+全質量を $M = m_1 + m_2$，換算質量を $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ とおき，重心速度 $v_G$ を
 
 $$
 v_G = \frac{m_1 v_1 + m_2 v_2}{M}
 $$
+
+と定めます。
 
 2物体の全運動エネルギーは，この重心速度 $v_G$ と相対速度 $v_{\mathrm{rel}} = v_1 - v_2$ の項に正確に分解することができます。
 
