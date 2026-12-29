@@ -238,41 +238,80 @@
     if (fit) fit.setAttribute("aria-pressed", zoom === null ? "true" : "false");
   };
   const fitScreen = () => { document.getElementById("pages").style.zoom = ""; applyZoom(zoom ?? fitScale()); };
-  // (x, y) は枠の中の位置。その位置にある紙の上の点が，拡大・縮小のあとも同じ場所に来るようにする
+  // (x, y) は枠の中の位置。その位置にある紙の上の点が，拡大・縮小のあとも同じ場所に来るようにする。
+  // 用紙は画面より狭いと中央に寄るので，倍率から計算せず，最初の用紙の位置を測ってそろえる
   const zoomAt = (next, x, y) => {
     const v = viewport();
-    const now = Number(document.getElementById("pages").style.zoom) || 1;
+    const pages = document.getElementById("pages");
+    const ref = pages.querySelector(".sheet, .page") || pages;
+    const vr = v.getBoundingClientRect();
+    const now = Number(pages.style.zoom) || 1;
     next = Math.max(0.25, Math.min(3, next));
-    const px = (v.scrollLeft + x) / now, py = (v.scrollTop + y) / now;
+    const r0 = ref.getBoundingClientRect();
+    const u = (vr.left + x - r0.left) / now, w = (vr.top + y - r0.top) / now;
     zoom = next;
     applyZoom(next);
-    v.scrollLeft = px * next - x;
-    v.scrollTop = py * next - y;
+    const r1 = ref.getBoundingClientRect();
+    v.scrollLeft += r1.left + u * next - (vr.left + x);
+    v.scrollTop += r1.top + w * next - (vr.top + y);
   };
-  // つまんで拡大・縮小する。トラックパッドのピンチ（Chrome・Edge・Firefox は Ctrl つきのホイール，Safari は gesture），
-  // タッチ画面の2本指のピンチ，Ctrl＋ホイールに対応する
+  // つまんで拡大・縮小する。PC はトラックパッドのピンチと Ctrl＋ホイール（Chrome・Edge・Firefox は Ctrl つきのホイール，
+  // Safari は gesture のイベント），スマホ・タブレットは2本指のピンチ。
+  // 倍率（zoom）を変えると用紙の中身を全部組み直して重いので，つまんでいるあいだは transform で絵だけを拡大・縮小し，
+  // 指を離したとき（PC は手を止めたとき）に倍率を確定する
   const setupPinch = () => {
     const v = viewport();
+    const pages = document.getElementById("pages");
     const rel = (cx, cy) => { const r = v.getBoundingClientRect(); return [cx - r.left, cy - r.top]; };
-    const cur = () => Number(document.getElementById("pages").style.zoom) || 1;
+    const cur = () => Number(pages.style.zoom) || 1;
+    let base = null, anchor = null, scale = 1, timer = 0;
+    const commit = () => {
+      clearTimeout(timer);
+      if (base === null) return;
+      pages.style.transform = "";
+      pages.style.transformOrigin = "";
+      const next = base * scale;
+      const [x, y] = anchor;
+      base = null;
+      zoomAt(next, x, y);
+    };
+    const preview = (next, x, y, auto) => {
+      if (base === null) {
+        base = cur();
+        anchor = [x, y];
+        pages.style.transformOrigin = `${(v.scrollLeft + x) / base}px ${(v.scrollTop + y) / base}px`;
+      }
+      scale = Math.max(0.25, Math.min(3, next)) / base;
+      pages.style.transform = `scale(${scale})`;
+      const label = document.querySelector("[data-zoom-label]");
+      if (label) label.textContent = `${Math.round(base * scale * 100)}%`;
+      clearTimeout(timer);
+      if (auto) timer = setTimeout(commit, 180);
+    };
+    const now = () => (base === null ? cur() : base * scale);
     v.addEventListener("wheel", (e) => {
       if (!e.ctrlKey) return;
       e.preventDefault();
-      zoomAt(cur() * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.005), ...rel(e.clientX, e.clientY));
+      preview(now() * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.005), ...rel(e.clientX, e.clientY), true);
     }, { passive: false });
+    // iPhone・iPad の Safari は指のピンチでも gesture のイベントを出すので，タッチの画面では使わない
+    const touch = matchMedia("(pointer: coarse)").matches;
     let g0 = 1;
-    v.addEventListener("gesturestart", (e) => { e.preventDefault(); g0 = cur(); });
-    v.addEventListener("gesturechange", (e) => { e.preventDefault(); zoomAt(g0 * e.scale, ...rel(e.clientX, e.clientY)); });
+    v.addEventListener("gesturestart", (e) => { e.preventDefault(); if (!touch) g0 = now(); });
+    v.addEventListener("gesturechange", (e) => { e.preventDefault(); if (!touch) preview(g0 * e.scale, ...rel(e.clientX, e.clientY), true); });
+    v.addEventListener("gestureend", (e) => e.preventDefault());
     let t0 = null;
     const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     const mid = (t) => rel((t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
-    v.addEventListener("touchstart", (e) => { if (e.touches.length === 2) t0 = { d: dist(e.touches), z: cur() }; }, { passive: true });
+    v.addEventListener("touchstart", (e) => { if (e.touches.length === 2) t0 = { d: dist(e.touches), z: now(), m: mid(e.touches) }; }, { passive: true });
     v.addEventListener("touchmove", (e) => {
       if (!t0 || e.touches.length !== 2) return;
       e.preventDefault();
-      zoomAt(t0.z * dist(e.touches) / t0.d, ...mid(e.touches));
+      preview(t0.z * dist(e.touches) / t0.d, ...t0.m, false);
     }, { passive: false });
-    v.addEventListener("touchend", (e) => { if (e.touches.length < 2) t0 = null; });
+    const end = (e) => { if (t0 && e.touches.length < 2) { t0 = null; commit(); } };
+    v.addEventListener("touchend", end);
+    v.addEventListener("touchcancel", end);
   };
 
   // 数式の大きさを px に固定する。MathJax は数式の幅と高さを ex で書くので，そのままでは周りのフォントの
