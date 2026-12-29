@@ -92,13 +92,13 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="ゲージ変換に対する共変性の計算を確認する" markdown>
-運動量演算子を $\psi' = e^{i\Lambda}\psi$ に作用させると次のようになります。
+運動量演算子を $\psi' = e^{i\Lambda}\psi$ に作用させると
 
 $$
 -i\hbar\boldsymbol{\nabla}(e^{i\Lambda}\psi) = e^{i\Lambda}\bigl[-i\hbar\boldsymbol{\nabla}\psi + \hbar(\boldsymbol{\nabla}\Lambda)\psi\bigr]
 $$
 
-ここで $\hbar\boldsymbol{\nabla}\Lambda = q\boldsymbol{\nabla}\chi$ となるため，$-q\boldsymbol{A}' = -q\boldsymbol{A} - q\boldsymbol{\nabla}\chi$ の余分な勾配項が消えて $e^{i\Lambda}(\hat{\boldsymbol{p}} - q\boldsymbol{A})\psi$ だけが残ります。
+となります。ここで $\hbar\boldsymbol{\nabla}\Lambda = q\boldsymbol{\nabla}\chi$ となるため，$-q\boldsymbol{A}' = -q\boldsymbol{A} - q\boldsymbol{\nabla}\chi$ の余分な勾配項が消えて $e^{i\Lambda}(\hat{\boldsymbol{p}} - q\boldsymbol{A})\psi$ だけが残ります。
 
 左辺の $i\hbar\dfrac{\partial}{\partial t}(e^{i\Lambda}\psi)$ から出る $-\hbar\dfrac{\partial\Lambda}{\partial t} = -q\dfrac{\partial\chi}{\partial t}$ も右辺の $q\phi'$ の変化と打ち消し合うため，変換後のシュレーディンガー方程式は元の式に因子 $e^{i\Lambda}$ を掛けたものになります。
 </aside>
@@ -176,13 +176,13 @@ $$
 
 次に原子に束縛された電子へ弱い一様磁場 $\boldsymbol{B} = (0, 0, B_0)$ をかけたときの**ゼーマン効果**を考えます。
 
-第7章で触れたように電子のスピン磁気モーメントには軌道運動の2倍の $g$ 因子が掛かるため，ボーア磁子 $\mu_{\text{B}} = \dfrac{e\hbar}{2m}$ を用いたゼーマンハミルトニアンは次の形になります。
+第7章で触れたように電子のスピン磁気モーメントには軌道運動の2倍の $g$ 因子が掛かるため，ボーア磁子 $\mu_{\text{B}} = \dfrac{e\hbar}{2m}$ を用いたゼーマンハミルトニアンは
 
 $$
 \hat{H}_{\text{Z}} = \frac{\mu_{\text{B}}B_0}{\hbar}(\hat{L}_z + 2\hat{S}_z)
 $$
 
-磁場がスピン軌道相互作用より弱いとき，よい量子数は第8章の全角運動量 $\hat{\boldsymbol{J}} = \hat{\boldsymbol{L}} + \hat{\boldsymbol{S}}$ による固有状態 $|n, l, s, j, m_j\rangle$ です。スピンの係数 $2$ により $\hat{\boldsymbol{L}} + 2\hat{\boldsymbol{S}} = \hat{\boldsymbol{J}} + \hat{\boldsymbol{S}}$ は $\hat{\boldsymbol{J}}$ と平行でないため，$\hat{\boldsymbol{J}}$ のまわりに歳差運動する成分のうち $\hat{\boldsymbol{J}}$ 方向の射影をとって期待値を求めます。
+です。磁場がスピン軌道相互作用より弱いとき，よい量子数は第8章の全角運動量 $\hat{\boldsymbol{J}} = \hat{\boldsymbol{L}} + \hat{\boldsymbol{S}}$ による固有状態 $|n, l, s, j, m_j\rangle$ です。スピンの係数 $2$ により $\hat{\boldsymbol{L}} + 2\hat{\boldsymbol{S}} = \hat{\boldsymbol{J}} + \hat{\boldsymbol{S}}$ は $\hat{\boldsymbol{J}}$ と平行でないため，$\hat{\boldsymbol{J}}$ のまわりに歳差運動する成分のうち $\hat{\boldsymbol{J}}$ 方向の射影をとって期待値を求めます。
 
 $$
 \langle\hat{S}_z\rangle \approx \frac{\langle\hat{\boldsymbol{S}}\cdot\hat{\boldsymbol{J}}\rangle}{\langle\hat{\boldsymbol{J}}^2\rangle}\langle\hat{J}_z\rangle

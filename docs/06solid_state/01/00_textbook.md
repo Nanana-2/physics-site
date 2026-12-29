@@ -19,13 +19,13 @@ type: textbook
 
 ## ブラベー格子と結晶構造
 
-どの格子点から見ても周囲の原子の配置がまったく同じに見える点の集まりを**ブラベー格子**といいます。1次独立な3つのベクトル $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ と整数 $n_1, n_2, n_3$ を用いると，ブラベー格子の格子点 $\boldsymbol{R}$ は次のように表すことができます。
+どの格子点から見ても周囲の原子の配置がまったく同じに見える点の集まりを**ブラベー格子**といいます。1次独立な3つのベクトル $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ と整数 $n_1, n_2, n_3$ を用いると，ブラベー格子の格子点 $\boldsymbol{R}$ は
 
 $$
 \boldsymbol{R} = n_1\boldsymbol{a}_1 + n_2\boldsymbol{a}_2 + n_3\boldsymbol{a}_3
 $$
 
-この組 $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ を**基本並進ベクトル**といいます。ただし実際の結晶は，必ずしもすべての原子の位置が単独のブラベー格子に一致するわけではありません。たとえば2次元のハニカム格子では，下図のように隣り合う A サイトと B サイトで結合の伸びる向きが上下逆になっており，純粋な平行移動だけでは A と B を重ねることができません。
+と表すことができます。この組 $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ を**基本並進ベクトル**といいます。ただし実際の結晶は，必ずしもすべての原子の位置が単独のブラベー格子に一致するわけではありません。たとえば2次元のハニカム格子では，下図のように隣り合う A サイトと B サイトで結合の伸びる向きが上下逆になっており，純粋な平行移動だけでは A と B を重ねることができません。
 
 <figure class="problem-figure" markdown>
 ![ブラベー格子と基底から結晶構造をつくる模式図](../../assets/figures/solid-state/01_000-t1-light.svg#only-light)
@@ -93,18 +93,18 @@ $$
 
 周期的な関数を平面波でフーリエ展開すると，$f(\boldsymbol{r}) = \sum_{\boldsymbol{G}} f_{\boldsymbol{G}} e^{i\boldsymbol{G}\cdot\boldsymbol{r}}$ の形になります。この展開が任意の格子ベクトル $\boldsymbol{R}$ の平行移動に対して不変であるためには，すべての項で位相因子が $e^{i\boldsymbol{G}\cdot\boldsymbol{R}} = 1$ を満たす必要があります。
 
-$\boldsymbol{R} = n_1\boldsymbol{a}_1 + n_2\boldsymbol{a}_2 + n_3\boldsymbol{a}_3$ が任意の整数 $n_i$ を動くことから，これは $\boldsymbol{G}\cdot\boldsymbol{a}_i$ がそれぞれ $2\pi$ の整数倍になる条件と同じです。そこで $i, j = 1, 2, 3$ に対して次の直交関係を基準にして逆空間の基底 $\boldsymbol{b}_1, \boldsymbol{b}_2, \boldsymbol{b}_3$ を定めます。
+$\boldsymbol{R} = n_1\boldsymbol{a}_1 + n_2\boldsymbol{a}_2 + n_3\boldsymbol{a}_3$ が任意の整数 $n_i$ を動くことから，これは $\boldsymbol{G}\cdot\boldsymbol{a}_i$ がそれぞれ $2\pi$ の整数倍になる条件と同じです。そこで $i, j = 1, 2, 3$ に対して直交関係
 
 $$
 \boldsymbol{a}_i \cdot \boldsymbol{b}_j = 2\pi \delta_{ij}
 $$
 
-これを用いると，フーリエ展開に許される波数ベクトル $\boldsymbol{G}$ は整数 $h, k, l$ によって $\boldsymbol{G} = h\boldsymbol{b}_1 + k\boldsymbol{b}_2 + l\boldsymbol{b}_3$ と表すことができます。このベクトル $\boldsymbol{G}$ が張る波数空間の格子を**逆格子**といい，$\boldsymbol{b}_1, \boldsymbol{b}_2, \boldsymbol{b}_3$ を逆格子の基本ベクトルといいます。
+を基準にして逆空間の基底 $\boldsymbol{b}_1, \boldsymbol{b}_2, \boldsymbol{b}_3$ を定めます。これを用いると，フーリエ展開に許される波数ベクトル $\boldsymbol{G}$ は整数 $h, k, l$ によって $\boldsymbol{G} = h\boldsymbol{b}_1 + k\boldsymbol{b}_2 + l\boldsymbol{b}_3$ と表すことができます。このベクトル $\boldsymbol{G}$ が張る波数空間の格子を**逆格子**といい，$\boldsymbol{b}_1, \boldsymbol{b}_2, \boldsymbol{b}_3$ を逆格子の基本ベクトルといいます。
 
 $\boldsymbol{b}_1$ は $\boldsymbol{a}_2, \boldsymbol{a}_3$ の両方に直交して $\boldsymbol{a}_1\cdot\boldsymbol{b}_1 = 2\pi$ を満たすため，基本単位胞の体積 $V = \boldsymbol{a}_1\cdot(\boldsymbol{a}_2\times\boldsymbol{a}_3)$ を使って外積の形で具体的に構成することができます。
 
 <div class="tb-box" data-title="逆格子の基本ベクトルと性質" markdown>
-基本並進ベクトル $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ と基本単位胞の体積 $V = \boldsymbol{a}_1\cdot(\boldsymbol{a}_2\times\boldsymbol{a}_3)$ に対し，逆格子の基本ベクトルは次の式で与えられます。
+基本並進ベクトル $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ と基本単位胞の体積 $V = \boldsymbol{a}_1\cdot(\boldsymbol{a}_2\times\boldsymbol{a}_3)$ に対し，逆格子の基本ベクトルは
 
 $$
 \begin{aligned}
@@ -114,7 +114,7 @@ $$
 \end{aligned}
 $$
 
-逆格子ベクトル $\boldsymbol{G} = h\boldsymbol{b}_1 + k\boldsymbol{b}_2 + l\boldsymbol{b}_3$ とすべての実空間格子点 $\boldsymbol{R}$ は $e^{i\boldsymbol{G}\cdot\boldsymbol{R}} = 1$ を満たし，逆格子の基本単位胞の体積は $V^* = \dfrac{(2\pi)^3}{V}$ になります。
+で与えられます。逆格子ベクトル $\boldsymbol{G} = h\boldsymbol{b}_1 + k\boldsymbol{b}_2 + l\boldsymbol{b}_3$ とすべての実空間格子点 $\boldsymbol{R}$ は $e^{i\boldsymbol{G}\cdot\boldsymbol{R}} = 1$ を満たし，逆格子の基本単位胞の体積は $V^* = \dfrac{(2\pi)^3}{V}$ になります。
 </div>
 
 逆格子ベクトルの長さは実空間の格子定数に反比例するため，実空間で格子が広がると逆格子は縮み，実空間で格子が詰まると逆格子は広がります。また立方晶では，単純立方格子の逆格子は再び単純立方格子になり，面心立方格子の逆格子は体心立方格子に，体心立方格子の逆格子は面心立方格子になります。
@@ -143,13 +143,13 @@ $$
 
 ## 第1ブリルアンゾーンと状態数
 
-逆格子空間の原点 $\Gamma$ を中心としてつくったウィグナー・ザイツ胞を**第1ブリルアンゾーン**といいます。原点と他の逆格子点 $\boldsymbol{G}$ を結ぶ線分の垂直二等分面は，波数ベクトル $\boldsymbol{k}$ を使って次の式で表されます。
+逆格子空間の原点 $\Gamma$ を中心としてつくったウィグナー・ザイツ胞を**第1ブリルアンゾーン**といいます。原点と他の逆格子点 $\boldsymbol{G}$ を結ぶ線分の垂直二等分面は，波数ベクトル $\boldsymbol{k}$ を使って
 
 $$
 \boldsymbol{k}\cdot\left(\frac{1}{2}\boldsymbol{G}\right) = \left|\frac{1}{2}\boldsymbol{G}\right|^2 \iff 2\boldsymbol{k}\cdot\boldsymbol{G} = |\boldsymbol{G}|^2
 $$
 
-この面は第3章で扱う X 線のブラッグ反射の条件そのものであり，第7章で電子のバンドギャップが開く境界にも対応しています。
+と表されます。この面は第3章で扱う X 線のブラッグ反射の条件そのものであり，第7章で電子のバンドギャップが開く境界にも対応しています。
 
 さらに第1ブリルアンゾーンは，格子上の波の自由度を過不足なく数える役割をもちます。波数 $\boldsymbol{k}$ を逆格子ベクトル $\boldsymbol{G}$ だけずらした $\boldsymbol{k}' = \boldsymbol{k} - \boldsymbol{G}$ をとっても，格子点 $\boldsymbol{R}$ における位相因子は $e^{i\boldsymbol{G}\cdot\boldsymbol{R}} = 1$ のため変わりません。そのため任意の波数 $\boldsymbol{k}$ は，下図のように適切な逆格子ベクトルを引くことで第1ブリルアンゾーンの内部へ折り畳むことができます。
 
@@ -161,7 +161,7 @@ $$
 各方向に単位胞が $N_1, N_2, N_3$ 個だけ並んだ結晶を考え，単位胞の総数を $N = N_1 N_2 N_3$，全体の体積を $V_{\mathrm{sys}} = NV$ とおきます。周期境界条件を課すと，許される波数ベクトルは $\boldsymbol{b}_1, \boldsymbol{b}_2, \boldsymbol{b}_3$ をそれぞれ $N_1, N_2, N_3$ 等分した格子点上に並びます。第1ブリルアンゾーンは逆格子の基本単位胞と同じ体積 $V^*$ をもつため，その内部にある独立な波数 $\boldsymbol{k}$ の総数は単位胞の総数 $N$ にちょうど一致します。
 
 <div class="tb-box" data-title="第1ブリルアンゾーンと独立な波数の数" markdown>
-逆格子空間の波数1個が占める体積 $\Delta V_k$ と，第1ブリルアンゾーン内の独立な波数 $\boldsymbol{k}$ の総数 $N_{\mathrm{BZ}}$ は次のようになります。
+逆格子空間の波数1個が占める体積 $\Delta V_k$ と，第1ブリルアンゾーン内の独立な波数 $\boldsymbol{k}$ の総数 $N_{\mathrm{BZ}}$ は
 
 $$
 \begin{aligned}
@@ -170,7 +170,7 @@ N_{\mathrm{BZ}} &= \frac{V^*}{\Delta V_k} = N_1 N_2 N_3 = N
 \end{aligned}
 $$
 
-第1ブリルアンゾーンの境界では $|\boldsymbol{k}| = |\boldsymbol{k} - \boldsymbol{G}|$ が成り立ちます。
+となります。第1ブリルアンゾーンの境界では $|\boldsymbol{k}| = |\boldsymbol{k} - \boldsymbol{G}|$ が成り立ちます。
 </div>
 
 この数え上げは，第4章の格子振動の基準振動数や第6章の自由電子気体の状態数の根拠になります。さらに第7章で1つのエネルギーバンドに入る電子数が $2N$ 個になることも，この結果から導かれます。

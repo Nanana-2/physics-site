@@ -40,11 +40,13 @@ $$
 \langle (\Delta E)^2 \rangle = k_{\mathrm{B}}T^2 C_V
 $$
 
-この式からまずわかるのは，通常の熱平衡で平均値だけの熱力学が成り立つ理由です。示量変数である $\langle E\rangle$ と $C_V$ はどちらも粒子数 $N$ に比例するため，エネルギーの相対的な揺らぎは次の大きさになります。
+この式からまずわかるのは，通常の熱平衡で平均値だけの熱力学が成り立つ理由です。示量変数である $\langle E\rangle$ と $C_V$ はどちらも粒子数 $N$ に比例するため，エネルギーの相対的な揺らぎは
 
 $$
 \frac{\sqrt{\langle(\Delta E)^2\rangle}}{\langle E\rangle} = \frac{\sqrt{k_{\mathrm{B}}T^2 C_V}}{\langle E\rangle} \propto \frac{1}{\sqrt{N}}
 $$
+
+の大きさになります。
 
 アボガドロ数 $N \sim 10^{23}$ 程度の巨視的な物質では，相対揺らぎは $10^{-12}$ ほどにすぎません。だからこそ，エネルギーが厳密には一定でないカノニカル分布でも，ミクロカノニカル分布と同じ鋭い平均値が観測されます。同時に，分散は定義から必ず $0$ 以上なので，$C_V \ge 0$ という熱力学の安定性条件が統計力学から自動的に導かれます。
 
@@ -91,11 +93,13 @@ $$
 \end{aligned}
 $$
 
-ここで磁化率を $\chi = \left(\dfrac{\partial\langle M\rangle}{\partial B}\right)_T$ と定義すると，次のように簡潔な関係が成り立ちます。
+ここで磁化率を $\chi = \left(\dfrac{\partial\langle M\rangle}{\partial B}\right)_T$ と定義すると
 
 $$
 \chi = \frac{\langle (\Delta M)^2 \rangle}{k_{\mathrm{B}}T}
 $$
+
+という簡潔な関係が成り立ちます。
 
 とりわけ $B \to 0$ の極限では，外場をかけたときの応答である零磁場磁化率 $\chi_0$ が，外場ゼロの熱平衡における自発的な揺らぎ $\langle(\Delta M)^2\rangle_0$ だけで決まります。
 

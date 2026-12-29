@@ -28,18 +28,20 @@ type: textbook
 
 この積分は，左側の関数に複素共役をとって掛けて足し上げるため，線形代数のベクトルの内積と同じ構造をしています。
 
-そこで位置 $x$ という具体的な変数から離れ，状態そのものを**ケット** $|\psi\rangle$ と書き，左側から複素共役をとって内積を作る相棒を**ブラ** $\langle\phi|$ と書きます。正規直交基底 $\{|n\rangle\}$ で $|\psi\rangle = \sum_n c_n |n\rangle$ と展開されるとき，対応するブラは各係数の複素共役をとって次の形になります。
+そこで位置 $x$ という具体的な変数から離れ，状態そのものを**ケット** $|\psi\rangle$ と書き，左側から複素共役をとって内積を作る相棒を**ブラ** $\langle\phi|$ と書きます。正規直交基底 $\{|n\rangle\}$ で $|\psi\rangle = \sum_n c_n |n\rangle$ と展開されるとき，対応するブラは各係数の複素共役をとって
 
 $$
 \langle\psi| = \sum_n c_n^* \langle n|
 $$
+
+の形になります。
 
 <figure class="problem-figure" markdown>
 ![正規直交基底への状態ベクトルの射影](../../assets/figures/quantum-mechanics/02_000-t1-light.svg#only-light)
 ![正規直交基底への状態ベクトルの射影](../../assets/figures/quantum-mechanics/02_000-t1-dark.svg#only-dark)
 </figure>
 
-ブラとケットを並べた $\langle\phi|\psi\rangle$ は複素数の内積を表し，順序を入れ替えると複素共役をとった $(\langle\phi|\psi\rangle)^* = \langle\psi|\phi\rangle$ になります。位置基底で表した第1章の積分は，ブラケット記法ではそのまま次の式に対応します。
+ブラとケットを並べた $\langle\phi|\psi\rangle$ は複素数の内積を表し，順序を入れ替えると複素共役をとった $(\langle\phi|\psi\rangle)^* = \langle\psi|\phi\rangle$ になります。位置基底で表した第1章の積分は，ブラケット記法ではそのまま
 
 $$
 \begin{aligned}
@@ -47,6 +49,8 @@ $$
 \langle\psi|\hat{A}|\psi\rangle &= \int_{-\infty}^{\infty} \psi^*(x)\hat{A}\psi(x)\,dx
 \end{aligned}
 $$
+
+に対応します。
 
 第1章で見慣れた位置の積分を $\langle\phi|\psi\rangle$ や $\langle\psi|\hat{A}|\psi\rangle$ と書けば，離散的な基底の和 $\sum_n b_n^* c_n$ とまったく同じ形で扱えます。エルミート演算子の固有関数の直交性と規格化条件も，$\langle m|n\rangle = \delta_{mn}$ の1本にまとまります。
 
@@ -89,11 +93,13 @@ $$
 
 ## 完全性関係と表示の変換
 
-ブラケット記法で最も頻繁に登場する道具が，次の**完全性関係**です。
+ブラケット記法では**完全性関係**
 
 $$
 \sum_n |n\rangle\langle n| = \hat{I}
 $$
+
+が最も頻繁に登場します。
 
 右辺の $\hat{I}$ は状態を変えない単位演算子です。そのため数式の途中にいつでも好きな基底の $\hat{I}$ を差し込んで，抽象的な式を具体的な成分へ展開できます。
 
@@ -221,17 +227,19 @@ $\hat{U}_0(t) = e^{-i\hat{H}_0 t/\hbar}$ を用いて，状態と演算子を $|
 
 演算子 $\hat{A}_{\mathrm{I}}(t)$ はハイゼンベルク描像と同じ手順で $\dfrac{d\hat{A}_{\mathrm{I}}}{dt} = \dfrac{1}{i\hbar}[\hat{A}_{\mathrm{I}}, \hat{H}_0]$ に従います。
 
-一方，状態 $|\psi_{\mathrm{I}}(t)\rangle$ を時間微分してシュレーディンガー方程式 $i\hbar\dfrac{d}{dt}|\psi_{\mathrm{S}}(t)\rangle = (\hat{H}_0 + \hat{H}_{\mathrm{I}})|\psi_{\mathrm{S}}(t)\rangle$ を代入すると，$\hat{H}_0$ の項が打ち消し合って次の式だけが残ります。
+一方，状態 $|\psi_{\mathrm{I}}(t)\rangle$ を時間微分してシュレーディンガー方程式 $i\hbar\dfrac{d}{dt}|\psi_{\mathrm{S}}(t)\rangle = (\hat{H}_0 + \hat{H}_{\mathrm{I}})|\psi_{\mathrm{S}}(t)\rangle$ を代入すると，$\hat{H}_0$ の項が打ち消し合って
 
 $$
 i\hbar\frac{d}{dt}|\psi_{\mathrm{I}}(t)\rangle = \hat{H}_{\mathrm{I,I}}(t)|\psi_{\mathrm{I}}(t)\rangle
 $$
 
+だけが残ります。
+
 ここで $\hat{H}_{\mathrm{I,I}}(t) = \hat{U}_0^\dagger(t)\hat{H}_{\mathrm{I}}\hat{U}_0(t)$ であり，相互作用が小さいときの時間依存摂動論の出発点になります。
 </aside>
 
 <div class="tb-box" data-title="時間発展の表式とハイゼンベルク方程式" markdown>
-$\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ とおくと，2つの描像は次のように書けます。
+$\hat{U}(t) = e^{-i\hat{H}t/\hbar}$ とおくと，2つの描像は
 
 $$
 \begin{aligned}
@@ -240,6 +248,8 @@ $$
 \frac{d\hat{A}_{\mathrm{H}}(t)}{dt} &= \frac{1}{i\hbar}[\hat{A}_{\mathrm{H}}(t), \hat{H}]
 \end{aligned}
 $$
+
+と表されます。
 
 $[\hat{A}_{\mathrm{S}}, \hat{H}] = 0$ を満たす物理量は時間によらず保存します。
 </div>

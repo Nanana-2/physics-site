@@ -30,11 +30,13 @@ $$
 |+\rangle = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \qquad |-\rangle = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
 $$
 
-第6章の昇降演算子の係数公式 $\sqrt{s(s+1) - m(m\pm 1)}\,\hbar$ に $s = \dfrac{1}{2}$ と $m = \pm\dfrac{1}{2}$ を代入すると，状態を移す係数はちょうど $\hbar$ になります。つまり $\hat{S}_+|-\rangle = \hbar|+\rangle$ および $\hat{S}_-|+\rangle = \hbar|-\rangle$ となり，次のように行列で表せます。
+第6章の昇降演算子の係数公式 $\sqrt{s(s+1) - m(m\pm 1)}\,\hbar$ に $s = \dfrac{1}{2}$ と $m = \pm\dfrac{1}{2}$ を代入すると，状態を移す係数はちょうど $\hbar$ になります。つまり $\hat{S}_+|-\rangle = \hbar|+\rangle$ および $\hat{S}_-|+\rangle = \hbar|-\rangle$ となり，行列で
 
 $$
 S_+ = \hbar\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad S_- = \hbar\begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}
 $$
+
+と表されます。
 
 これを用いて $\hat{S}_x = \dfrac{1}{2}(\hat{S}_+ + \hat{S}_-)$ と $\hat{S}_y = \dfrac{1}{2i}(\hat{S}_+ - \hat{S}_-)$ を計算すると，スピン演算子は $\hat{\boldsymbol{S}} = \dfrac{\hbar}{2}\boldsymbol{\sigma}$ と書けます。ここに現れる3つの2行2列行列 $\boldsymbol{\sigma} = (\sigma_x, \sigma_y, \sigma_z)$ が**パウリ行列**です。
 
@@ -52,11 +54,13 @@ $\hat{\boldsymbol{S}} = \dfrac{\hbar}{2}\boldsymbol{\sigma}$ に対して $\sigm
 
 $z$ 軸だけを基準にする代わりに，極角 $\theta$ と方位角 $\phi$ で指定される任意の単位ベクトル $\boldsymbol{n} = (\sin\theta\cos\phi, \sin\theta\sin\phi, \cos\theta)$ に沿ったスピン成分を調べます。
 
-$\boldsymbol{n}$ 方向のスピン演算子 $\hat{S}_n = \hat{\boldsymbol{S}}\cdot\boldsymbol{n} = \dfrac{\hbar}{2}\boldsymbol{\sigma}\cdot\boldsymbol{n}$ をパウリ行列で表し，オイラーの公式 $e^{\pm i\phi} = \cos\phi \pm i\sin\phi$ で整理すると次の形になります。
+$\boldsymbol{n}$ 方向のスピン演算子 $\hat{S}_n = \hat{\boldsymbol{S}}\cdot\boldsymbol{n} = \dfrac{\hbar}{2}\boldsymbol{\sigma}\cdot\boldsymbol{n}$ をパウリ行列で表し，オイラーの公式 $e^{\pm i\phi} = \cos\phi \pm i\sin\phi$ で整理すると
 
 $$
 \hat{S}_n = \frac{\hbar}{2}\begin{pmatrix} \cos\theta & e^{-i\phi}\sin\theta \\ e^{i\phi}\sin\theta & -\cos\theta \end{pmatrix}
 $$
+
+の形になります。
 
 この行列の固有方程式を解くと，方向 $(\theta, \phi)$ によらず固有値は常に $\pm\dfrac{\hbar}{2}$ になります。どの軸を選んで測定しても，得られる値は2通りです。
 
@@ -77,11 +81,13 @@ $$
 \hat{S}_n\begin{pmatrix} a \\ b \end{pmatrix} = +\frac{\hbar}{2}\begin{pmatrix} a \\ b \end{pmatrix} \implies (\cos\theta - 1)a + e^{-i\phi}\sin\theta\,b = 0
 $$
 
-半角の公式 $1 - \cos\theta = 2\sin^2\dfrac{\theta}{2}$ と $\sin\theta = 2\sin\dfrac{\theta}{2}\cos\dfrac{\theta}{2}$ を代入すると，次の式になります。
+半角の公式 $1 - \cos\theta = 2\sin^2\dfrac{\theta}{2}$ と $\sin\theta = 2\sin\dfrac{\theta}{2}\cos\dfrac{\theta}{2}$ を代入すると
 
 $$
 -2\sin\frac{\theta}{2}\left(\sin\frac{\theta}{2}\,a - e^{-i\phi}\cos\frac{\theta}{2}\,b\right) = 0
 $$
+
+となります。
 
 規格化条件 $|a|^2 + |b|^2 = 1$ から全体の位相を選んで $a = \cos\dfrac{\theta}{2}$，$b = e^{i\phi}\sin\dfrac{\theta}{2}$ が求まります。
 </aside>
@@ -135,11 +141,13 @@ $$
 
 ### 一様磁場中の時間発展：ラーモア歳差運動
 
-次に $z$ 方向の一様な磁場 $\boldsymbol{B} = (0, 0, B_0)$ の中での時間発展を調べます。符号付きのラーモア角振動数 $\omega_0 = -\gamma B_0$ を置くと，ハミルトニアンは次のように表せます。
+次に $z$ 方向の一様な磁場 $\boldsymbol{B} = (0, 0, B_0)$ の中での時間発展を調べます。符号付きのラーモア角振動数 $\omega_0 = -\gamma B_0$ を置くと，ハミルトニアンは
 
 $$
 \hat{H} = -\gamma\hat{S}_z B_0 = \frac{\hbar\omega_0}{2}\sigma_z
 $$
+
+と表されます。
 
 $|+\rangle$ と $|-\rangle$ のエネルギー固有値はそれぞれ $+\dfrac{\hbar\omega_0}{2}$ と $-\dfrac{\hbar\omega_0}{2}$ です。時刻 $t = 0$ に状態が $+x$ 方向 $|\psi(0)\rangle = \dfrac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$ にあると，時間経過とともに2つの固有状態の位相が逆向きに進みます。
 
@@ -168,11 +176,13 @@ $$
 
 ここまでの2成分ベクトルの枠組みは，エネルギー $E_1 = 0$ の準位 $|1\rangle$ と $E_2 = \hbar\omega_0$ の準位 $|2\rangle$ の2つだけが関わる一般の**二準位系**にもそのまま使えます。
 
-この系に角振動数 $\omega$ で振動する外場を加え，状態間の結合の強さを $G \gt 0$ とします。$\omega$ が準位差の振動数 $\omega_0$ に近い領域で回転波近似を行うと，状態 $|\psi(t)\rangle = c_1(t)|1\rangle + c_2(t)|2\rangle$ の係数は次の連立微分方程式に従います。
+この系に角振動数 $\omega$ で振動する外場を加え，状態間の結合の強さを $G \gt 0$ とします。$\omega$ が準位差の振動数 $\omega_0$ に近い領域で回転波近似を行うと，状態 $|\psi(t)\rangle = c_1(t)|1\rangle + c_2(t)|2\rangle$ の係数は連立微分方程式
 
 $$
 i\frac{dc_1(t)}{dt} = G e^{i\omega t}c_2(t), \qquad i\frac{dc_2(t)}{dt} = \omega_0 c_2(t) + G e^{-i\omega t}c_1(t)
 $$
+
+に従います。
 
 右辺に時刻 $t$ を含む指数関数が残っているため，そのままでは解きにくくなります。そこで外場と同じ角振動数 $\omega$ で回転する変数 $\tilde{c}_2(t) = c_2(t)e^{i\omega t}$ を導入します。
 

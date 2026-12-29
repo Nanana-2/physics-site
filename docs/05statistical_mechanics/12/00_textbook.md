@@ -53,7 +53,7 @@ $$
 ![スピン1/2における古典混合状態Aと量子重ね合わせ状態Bの密度行列と期待値の違い](../../assets/figures/statistical-mechanics/12_000-t1-dark.svg#only-dark)
 </figure>
 
-スピン $1/2$ 系で比べると，古典的な混合と量子的な重ね合わせの違いがはっきりと見えます。確率 $\dfrac{1}{2}$ ずつで $|+\rangle$ と $|-\rangle$ を混ぜた状態Aと，重ね合わせ状態 $|+x\rangle = \dfrac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$ の状態Bは，$z$ 方向のスピン $\sigma_z$ を測るとどちらも確率 $\dfrac{1}{2}$ ずつで $+1$ と $-1$ が出ます。しかし密度行列を $|+\rangle, |-\rangle$ 基底で並べると次のようになります。
+スピン $1/2$ 系で比べると，古典的な混合と量子的な重ね合わせの違いがはっきりと見えます。確率 $\dfrac{1}{2}$ ずつで $|+\rangle$ と $|-\rangle$ を混ぜた状態Aと，重ね合わせ状態 $|+x\rangle = \dfrac{1}{\sqrt{2}}(|+\rangle + |-\rangle)$ の状態Bは，$z$ 方向のスピン $\sigma_z$ を測るとどちらも確率 $\dfrac{1}{2}$ ずつで $+1$ と $-1$ が出ます。しかし密度行列を $|+\rangle, |-\rangle$ 基底で並べると
 
 $$
 \begin{aligned}
@@ -62,7 +62,7 @@ $$
 \end{aligned}
 $$
 
-対角成分はどちらも $\dfrac{1}{2}$ で同じですが，**非対角成分**が状態Aでは $0$，状態Bでは $\dfrac{1}{2}$ です。実際にパウリ行列 $\sigma_x$ について $\langle\sigma_x\rangle = \mathrm{Tr}(\rho\sigma_x)$ を計算すると，次の通り非対角成分がそのまま拾い出されます。
+となります。対角成分はどちらも $\dfrac{1}{2}$ で同じですが，**非対角成分**が状態Aでは $0$，状態Bでは $\dfrac{1}{2}$ です。実際にパウリ行列 $\sigma_x$ について $\langle\sigma_x\rangle = \mathrm{Tr}(\rho\sigma_x)$ を計算すると，次の通り非対角成分がそのまま拾い出されます。
 
 $$
 \begin{aligned}

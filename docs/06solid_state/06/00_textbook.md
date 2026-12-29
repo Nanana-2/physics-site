@@ -36,13 +36,13 @@ $$
 R_{\mathrm{H}} = -\frac{1}{ne}
 $$
 
-一方，角振動数 $\omega$ の交流電場 $\boldsymbol{\mathcal{E}}(t) \propto e^{-i\omega t}$ を加えると，時間微分が $-i\omega$ に置き換わるため交流電気伝導度は $\sigma(\omega) = \dfrac{\sigma_0}{1 - i\omega\tau}$ になります。マクスウェル方程式の電流項へ組み込むと，散乱を無視できる高い振動数 $\omega\tau \gg 1$ において金属の比誘電関数は次の形になります。
+一方，角振動数 $\omega$ の交流電場 $\boldsymbol{\mathcal{E}}(t) \propto e^{-i\omega t}$ を加えると，時間微分が $-i\omega$ に置き換わるため交流電気伝導度は $\sigma(\omega) = \dfrac{\sigma_0}{1 - i\omega\tau}$ になります。マクスウェル方程式の電流項へ組み込むと，散乱を無視できる高い振動数 $\omega\tau \gg 1$ において金属の比誘電関数は
 
 $$
 \varepsilon_{\mathrm{r}}(\omega) = 1 - \frac{\omega_{\mathrm{p}}^{\,2}}{\omega^2}
 $$
 
-ここで $\omega_{\mathrm{p}} = \sqrt{\dfrac{ne^2}{\varepsilon_0 m}}$ を**プラズマ角振動数**といいます。下の図のように $\omega < \omega_{\mathrm{p}}$ の領域では $\varepsilon_{\mathrm{r}}(\omega) < 0$ となるため電磁波は金属の内部へ進めず表面で全反射されますが，紫外域の $\omega > \omega_{\mathrm{p}}$ に達すると $\varepsilon_{\mathrm{r}}(\omega) > 0$ に転じて金属は光を通すようになります。
+となります。ここで $\omega_{\mathrm{p}} = \sqrt{\dfrac{ne^2}{\varepsilon_0 m}}$ を**プラズマ角振動数**といいます。下の図のように $\omega < \omega_{\mathrm{p}}$ の領域では $\varepsilon_{\mathrm{r}}(\omega) < 0$ となるため電磁波は金属の内部へ進めず表面で全反射されますが，紫外域の $\omega > \omega_{\mathrm{p}}$ に達すると $\varepsilon_{\mathrm{r}}(\omega) > 0$ に転じて金属は光を通すようになります。
 
 <figure class="problem-figure" markdown>
 ![プラズマ角振動数の前後における比誘電関数の符号変化](../../assets/figures/solid-state/06_000-t2-light.svg#only-light)

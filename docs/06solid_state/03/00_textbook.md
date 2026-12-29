@@ -34,13 +34,13 @@ $$
 
 ここで $\sin\theta \le 1$ であるため，1次の反射であっても $\lambda \le 2d$ を満たす短い波長でなければ回折は起きません。これが可視光ではなくX線や熱中性子線を用いる理由です。
 
-ブラッグ条件は1つの格子面族だけを見るには明快ですが，3次元結晶でどの向きの面から同時に反射が起きるかを一度に調べるには，第1章で導入した逆格子空間へ移したほうが整理しやすくなります。入射波数ベクトルを $\boldsymbol{k}$，散乱波数ベクトルを $\boldsymbol{k}'$，散乱ベクトルを $\Delta\boldsymbol{k} = \boldsymbol{k}' - \boldsymbol{k}$ とおくと，すべての格子点 $\boldsymbol{R}$ からの散乱振幅の和は次の形になります。
+ブラッグ条件は1つの格子面族だけを見るには明快ですが，3次元結晶でどの向きの面から同時に反射が起きるかを一度に調べるには，第1章で導入した逆格子空間へ移したほうが整理しやすくなります。入射波数ベクトルを $\boldsymbol{k}$，散乱波数ベクトルを $\boldsymbol{k}'$，散乱ベクトルを $\Delta\boldsymbol{k} = \boldsymbol{k}' - \boldsymbol{k}$ とおくと，すべての格子点 $\boldsymbol{R}$ からの散乱振幅の和は
 
 $$
 F = \sum_{\boldsymbol{R}} e^{-i\Delta\boldsymbol{k}\cdot\boldsymbol{R}}
 $$
 
-各項の位相がそろって強い散乱を起こすには，すべての格子点 $\boldsymbol{R}$ に対して $e^{-i\Delta\boldsymbol{k}\cdot\boldsymbol{R}} = 1$ が成り立つ必要があります。これは第1章で見た通り，$\Delta\boldsymbol{k}$ が**逆格子ベクトル** $\boldsymbol{G}$ に一致する条件にほかなりません。この関係 $\Delta\boldsymbol{k} = \boldsymbol{G}$ を**ラウエ条件**といいます。
+となります。各項の位相がそろって強い散乱を起こすには，すべての格子点 $\boldsymbol{R}$ に対して $e^{-i\Delta\boldsymbol{k}\cdot\boldsymbol{R}} = 1$ が成り立つ必要があります。これは第1章で見た通り，$\Delta\boldsymbol{k}$ が**逆格子ベクトル** $\boldsymbol{G}$ に一致する条件にほかなりません。この関係 $\Delta\boldsymbol{k} = \boldsymbol{G}$ を**ラウエ条件**といいます。
 
 X線回折は原子の重心を変えない弾性散乱なので，$|\boldsymbol{k}'| = |\boldsymbol{k}| = k_0 = \dfrac{2\pi}{\lambda}$ が保たれます。これを $\boldsymbol{k}' = \boldsymbol{k} + \boldsymbol{G}$ に代入して整理すると，回折が起こる波数 $\boldsymbol{k}$ の図形的な条件が得られます。
 
@@ -81,11 +81,13 @@ $$
 F(\Delta\boldsymbol{k}) = \left(\sum_{\boldsymbol{R}} e^{-i\Delta\boldsymbol{k}\cdot\boldsymbol{R}}\right)\left(\sum_j f_j\,e^{-i\Delta\boldsymbol{k}\cdot\boldsymbol{r}_j}\right)
 $$
 
-ラウエ条件 $\Delta\boldsymbol{k} = \boldsymbol{G}_{hkl} = \dfrac{2\pi}{a}(h\boldsymbol{e}_x + k\boldsymbol{e}_y + l\boldsymbol{e}_z)$ を満たすとき，第2因子の単位胞内の和を**結晶構造因子** $S_{hkl}$ といいます。相対座標 $\boldsymbol{r}_j = a(x_j\boldsymbol{e}_x + y_j\boldsymbol{e}_y + z_j\boldsymbol{e}_z)$ を用いると次の形になります。
+ラウエ条件 $\Delta\boldsymbol{k} = \boldsymbol{G}_{hkl} = \dfrac{2\pi}{a}(h\boldsymbol{e}_x + k\boldsymbol{e}_y + l\boldsymbol{e}_z)$ を満たすとき，第2因子の単位胞内の和を**結晶構造因子** $S_{hkl}$ といいます。相対座標 $\boldsymbol{r}_j = a(x_j\boldsymbol{e}_x + y_j\boldsymbol{e}_y + z_j\boldsymbol{e}_z)$ を用いると
 
 $$
 S_{hkl} = \sum_j f_j \exp\!\left[-2\pi i(hx_j + ky_j + lz_j)\right]
 $$
+
+と表すことができます。
 
 たとえば同種原子からなる体心立方格子では，慣用単位胞の中に $(0,0,0)$ と $(1/2, 1/2, 1/2)$ の2個があるため，$S_{hkl} = f\left[1 + (-1)^{h+k+l}\right]$ になります。下の図のように，$(100)$ 面では頂点の面と中心の面から来る波の位相差が $\pi$ となって $S_{100} = 0$ で消えますが，$(110)$ 面では両者が同位相になって強め合います。
 
@@ -136,13 +138,13 @@ $G$ が小さい領域で $\dfrac{\sin(Gr)}{Gr} \simeq 1 - \dfrac{G^2 r^2}{6}$ �
 
 最後に，結晶中の原子が格子点 $\boldsymbol{R}$ に完全に静止しているという仮定を外します。第2章で見たポテンシャルの谷の底で原子は熱エネルギーや量子力学的な零点振動によって絶えず揺らいでおり，時刻ごとの原子位置は平衡位置から $\boldsymbol{u}_{\boldsymbol{R}}$ だけずれています。
 
-このときブラッグ反射の強度 $I(\boldsymbol{G})$ には統計平均 $\left\langle e^{-i\boldsymbol{G}\cdot\boldsymbol{u}_{\boldsymbol{R}}}\right\rangle$ が掛かります。変位の $\boldsymbol{G}$ 方向成分が等方的な正規分布に従うとすると，平均二乗変位 $\langle u^2\rangle = \langle|\boldsymbol{u}_{\boldsymbol{R}}|^2\rangle$ を用いて強度は次の割合に減衰します。
+このときブラッグ反射の強度 $I(\boldsymbol{G})$ には統計平均 $\left\langle e^{-i\boldsymbol{G}\cdot\boldsymbol{u}_{\boldsymbol{R}}}\right\rangle$ が掛かります。変位の $\boldsymbol{G}$ 方向成分が等方的な正規分布に従うとすると，平均二乗変位 $\langle u^2\rangle = \langle|\boldsymbol{u}_{\boldsymbol{R}}|^2\rangle$ を用いると，強度は
 
 $$
 \frac{I}{I_0} = \exp\!\left(-\frac{G^2\langle u^2\rangle}{3}\right)
 $$
 
-この指数因子を**デバイ・ワラー因子**といいます。原子が揺らいでも平均の位置が格子点 $\boldsymbol{R}$ に保たれるためブラッグピークの位置や鋭さは変わりませんが，温度が上がるにつれて，また高角で $G$ が大きいピークほど強度は弱くなり，減少した分のエネルギーは背景の熱散漫散乱へ移ります。さらに量子力学的な調和振動子として扱うと，$T \to 0$ でも零点振動のために $I/I_0$ は $1$ より小さい値にとどまります。
+の割合に減衰します。この指数因子を**デバイ・ワラー因子**といいます。原子が揺らいでも平均の位置が格子点 $\boldsymbol{R}$ に保たれるためブラッグピークの位置や鋭さは変わりませんが，温度が上がるにつれて，また高角で $G$ が大きいピークほど強度は弱くなり，減少した分のエネルギーは背景の熱散漫散乱へ移ります。さらに量子力学的な調和振動子として扱うと，$T \to 0$ でも零点振動のために $I/I_0$ は $1$ より小さい値にとどまります。
 
 <aside class="rigor-note" data-summary="X線回折の強度を決める3つの因子の役割" markdown>
 実空間の配置から観測されるブラッグ反射の強度 $I(\boldsymbol{G})$ は，単位胞内の原子の干渉を表す構造因子 $S_{hkl}$，個々の原子の電子雲の広がりを表す原子形状因子 $f(G)$，および格子振動による減衰を表すデバイ・ワラー因子 $\exp\!\left(-\dfrac{1}{3}G^2\langle u^2\rangle\right)$ を組み合わせて決まります。実験の回折図形を解析するときは，ピークの角度から逆格子と格子定数を読み取り，ピークの欠如と強さから基底原子の配置や熱振動の大きさを調べます。

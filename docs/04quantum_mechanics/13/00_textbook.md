@@ -88,13 +88,13 @@ $$
 
 ## 光と物質の相互作用と自然放出
 
-量子化された電磁場と電荷 $q$，質量 $m$ の粒子が相互作用する系は，第9章で見た通り運動量 $\hat{\boldsymbol{p}}$ を $\hat{\boldsymbol{p}} - q\hat{\boldsymbol{A}}(\boldsymbol{r})$ で置き換えて表します。クーロンゲージ $\boldsymbol{\nabla}\cdot\hat{\boldsymbol{A}} = 0$ では $\hat{\boldsymbol{p}}\cdot\hat{\boldsymbol{A}} = \hat{\boldsymbol{A}}\cdot\hat{\boldsymbol{p}}$ が成り立つため，弱い場の1次相互作用は次の形になります。
+量子化された電磁場と電荷 $q$，質量 $m$ の粒子が相互作用する系は，第9章で見た通り運動量 $\hat{\boldsymbol{p}}$ を $\hat{\boldsymbol{p}} - q\hat{\boldsymbol{A}}(\boldsymbol{r})$ で置き換えて表します。クーロンゲージ $\boldsymbol{\nabla}\cdot\hat{\boldsymbol{A}} = 0$ では $\hat{\boldsymbol{p}}\cdot\hat{\boldsymbol{A}} = \hat{\boldsymbol{A}}\cdot\hat{\boldsymbol{p}}$ が成り立つため，弱い場の1次相互作用は
 
 $$
 \hat{H}_{\text{int}} = -\frac{q}{m}\hat{\boldsymbol{A}}(\boldsymbol{r})\cdot\hat{\boldsymbol{p}}
 $$
 
-$\hat{\boldsymbol{A}}$ は $\hat{a}$ と $\hat{a}^\dagger$ の1次式なので，$\hat{H}_{\text{int}}$ は光子の数をちょうど1個増やすか減らす過程だけを起こします。
+となります。$\hat{\boldsymbol{A}}$ は $\hat{a}$ と $\hat{a}^\dagger$ の1次式なので，$\hat{H}_{\text{int}}$ は光子の数をちょうど1個増やすか減らす過程だけを起こします。
 
 可視光のように波長が原子サイズよりはるかに長いときは，原子の広がりの範囲で $e^{i\boldsymbol{k}\cdot\boldsymbol{r}} \approx 1$ とみなせる**長波長近似**が使えます。このとき1光子吸収 $|i, n\rangle \to |f, n-1\rangle$ と1光子放出 $|i, n\rangle \to |f, n+1\rangle$ の遷移行列要素には，それぞれ $\langle n-1|\hat{a}|n\rangle = \sqrt{n}$ と $\langle n+1|\hat{a}^\dagger|n\rangle = \sqrt{n+1}$ が掛かります。
 

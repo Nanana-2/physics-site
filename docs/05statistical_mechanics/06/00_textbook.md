@@ -102,11 +102,13 @@ $$
 
 そのときエネルギー $\epsilon$ と $\epsilon + d\epsilon$ のあいだに何個の1粒子状態があるかを表す重みが**状態密度** $D(\epsilon)$ です。
 
-一辺 $L$，体積 $V = L^3$ の立方体に閉じ込められた質量 $m$ の自由粒子では，正の整数 $(n_x, n_y, n_z)$ でエネルギー準位が次のように与えられます。
+一辺 $L$，体積 $V = L^3$ の立方体に閉じ込められた質量 $m$ の自由粒子では，正の整数 $(n_x, n_y, n_z)$ でエネルギー準位が
 
 $$
 \epsilon_{\boldsymbol{n}} = \frac{h^2}{8mL^2}\left(n_x^2 + n_y^2 + n_z^2\right)
 $$
+
+と与えられます。
 
 エネルギーが $\epsilon$ 以下となる状態の個数 $N(\epsilon)$ は，$n_x, n_y, n_z$ がすべて正の領域で半径 $R = \dfrac{2L}{h}\sqrt{2m\epsilon}$ の球の $\dfrac{1}{8}$ の体積にあたります。
 
@@ -115,15 +117,19 @@ $$
 ![波数空間の正の領域にある半径Rの球の8分の1](../../assets/figures/statistical-mechanics/06_000-t3-dark.svg#only-dark)
 </figure>
 
-スピン自由度 $g$ を掛けない1成分あたりの総数関数 $N(\epsilon)$ とその微分である状態密度 $D(\epsilon) = \dfrac{dN}{d\epsilon}$ は次のようになります。
+スピン自由度 $g$ を掛けない1成分あたりの総数関数 $N(\epsilon)$ は
 
 $$
 N(\epsilon) = \frac{1}{8}\cdot\frac{4\pi}{3}R^3 = \frac{4\pi V}{3h^3}(2m\epsilon)^{3/2}
 $$
 
+であり，その微分である状態密度 $D(\epsilon) = \dfrac{dN}{d\epsilon}$ は
+
 $$
 D(\epsilon) = \frac{dN}{d\epsilon} = \frac{2\pi V}{h^3}(2m)^{3/2}\sqrt{\epsilon}
 $$
+
+となります。
 
 スピン自由度がある粒子では，この式に $g$ を掛けます。3次元自由粒子の状態密度は $\sqrt{\epsilon}$ に比例するため，低エネルギーの $\epsilon = 0$ で $0$ になり，エネルギーが高いほど状態が密に詰まっています。
 

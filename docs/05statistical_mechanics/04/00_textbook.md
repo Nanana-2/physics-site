@@ -30,11 +30,13 @@ type: textbook
 
 小さな系が粒子数 $N$，エネルギー $E_r$ の微視的状態 $r$ にあるとき，外部環境にはエネルギー $E_{\mathrm{tot}} - E_r$ と粒子数 $N_{\mathrm{tot}} - N$ が残ります。第2章と同じように外部環境のエントロピー $S_{\mathrm{B}}$ を1次まで展開します。
 
-熱力学の微分関係 $\left(\dfrac{\partial S_{\mathrm{B}}}{\partial E_{\mathrm{B}}}\right)_{V, N_{\mathrm{B}}} = \dfrac{1}{T}$ と $\left(\dfrac{\partial S_{\mathrm{B}}}{\partial N_{\mathrm{B}}}\right)_{E_{\mathrm{B}}, V} = -\dfrac{\mu}{T}$ を用いると，次の式が得られます。
+熱力学の微分関係 $\left(\dfrac{\partial S_{\mathrm{B}}}{\partial E_{\mathrm{B}}}\right)_{V, N_{\mathrm{B}}} = \dfrac{1}{T}$ と $\left(\dfrac{\partial S_{\mathrm{B}}}{\partial N_{\mathrm{B}}}\right)_{E_{\mathrm{B}}, V} = -\dfrac{\mu}{T}$ を用いると
 
 $$
 S_{\mathrm{B}}(E_{\mathrm{tot}} - E_r, N_{\mathrm{tot}} - N) \simeq S_{\mathrm{B}}(E_{\mathrm{tot}}, N_{\mathrm{tot}}) - \frac{E_r - \mu N}{T}
 $$
+
+が得られます。
 
 確率 $P_{r, N} \propto \exp\left(\dfrac{S_{\mathrm{B}}}{k_{\mathrm{B}}}\right)$ を全状態と全粒子数 $N = 0, 1, 2, \dots$ にわたって規格化すると，グランドカノニカル分布の確率と**大分配関数** $\Xi$ が定まります。
 
@@ -66,11 +68,13 @@ $$
 
 ## グランドポテンシャルと粒子数揺らぎ
 
-カノニカル分布で $F = -k_{\mathrm{B}}T\ln Z$ が熱力学とつながったのと同じく，グランドカノニカル分布では次の**グランドポテンシャル** $\Omega(T, V, \mu)$ が熱力学への橋渡しになります。状態数の記号と同じ文字を使いますが，変数が $(T, V, \mu)$ になっている点で見分けます。
+カノニカル分布で $F = -k_{\mathrm{B}}T\ln Z$ が熱力学とつながったのと同じく，グランドカノニカル分布では**グランドポテンシャル** $\Omega(T, V, \mu)$ が熱力学への橋渡しになります。状態数の記号と同じ文字を使いますが，変数が $(T, V, \mu)$ になっている点で見分けます。グランドポテンシャルは
 
 $$
 \Omega(T, V, \mu) = -k_{\mathrm{B}}T\ln\Xi
 $$
+
+と定義されます。
 
 熱力学での全微分は $d\Omega = -S\,dT - p\,dV - N\,d\mu$ です。またエネルギーや粒子数と同じように $\Omega$ も体積 $V$ に比例する示量的な量であるため，一様な系では $\Omega = -pV$ すなわち圧力と直接結びつく式 $pV = k_{\mathrm{B}}T\ln\Xi$ が成り立ちます。
 
@@ -125,11 +129,13 @@ $$
 ![気体浴と粒子を交換する独立な吸着サイトの模型](../../assets/figures/statistical-mechanics/04_000-t4-dark.svg#only-dark)
 </figure>
 
-サイトどうしは独立なので，全体の大分配関数は1サイトの大分配関数 $\xi = 1 + e^{\beta(\mu + \epsilon)}$ の $M$ 乗 $\Xi = \xi^M$ に分解します。1サイトあたりの平均占有数は次のように求まります。
+サイトどうしは独立なので，全体の大分配関数は1サイトの大分配関数 $\xi = 1 + e^{\beta(\mu + \epsilon)}$ の $M$ 乗 $\Xi = \xi^M$ に分解します。1サイトあたりの平均占有数は
 
 $$
 \langle n \rangle = \frac{1}{\beta}\frac{\partial\ln\xi}{\partial\mu} = \frac{e^{\beta(\mu + \epsilon)}}{1 + e^{\beta(\mu + \epsilon)}} = \frac{1}{e^{-\beta(\mu + \epsilon)} + 1}
 $$
+
+と求まります。
 
 <figure class="problem-figure" markdown>
 ![1サイト吸着模型の平均占有数](../../assets/figures/statistical-mechanics/04_000-t3-light.svg#only-light)

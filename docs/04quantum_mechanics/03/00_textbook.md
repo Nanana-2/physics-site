@@ -61,11 +61,13 @@ $$
 
 現実の量子井戸は壁の高さが無限大ではなく，有限の深さ $V_0 > 0$ をもちます。$-a < x < a$ で $V = -V_0$，外側 $|x| \ge a$ で $V = 0$ となる幅 $2a$ の左右対称な井戸で，エネルギー $-V_0 < E < 0$ の束縛状態を考えます。
 
-古典力学の粒子であれば，$V(x) > E$ となる壁の外側では運動エネルギーが負になるため絶対に外へ出られません。しかし量子力学では，外側 $|x| \ge a$ のシュレーディンガー方程式は次の形をとります。
+古典力学の粒子であれば，$V(x) > E$ となる壁の外側では運動エネルギーが負になるため絶対に外へ出られません。しかし量子力学では，外側 $|x| \ge a$ のシュレーディンガー方程式は
 
 $$
 -\frac{\hbar^2}{2m}\frac{d^2\psi_{\mathrm{out}}}{dx^2} = E\psi_{\mathrm{out}} \implies \frac{d^2\psi_{\mathrm{out}}}{dx^2} = \kappa^2\psi_{\mathrm{out}}
 $$
+
+の形をとります。
 
 ここで $E < 0$ なので $\kappa = \sqrt{\dfrac{2m(-E)}{\hbar^2}}$ は正の実数です。右辺の符号がプラスであるため解は振動せず，指数関数 $C e^{-\kappa x} + D e^{\kappa x}$ になります。
 
@@ -174,7 +176,7 @@ $$
 
 ところが障壁が有限になると，左右の波動関数が障壁の中へしみ出してわずかに重なり合います。その結果，ハミルトニアンの非対角な**トンネル積分** $\beta = \langle\phi_L|\hat{H}|\phi_R\rangle = \langle\phi_R|\hat{H}|\phi_L\rangle$ が $0$ でなくなり，左右が混ざった状態へ組み替わります。
 
-全系のハミルトニアンも左右対称なので，固有状態はパリティの固有状態である対称状態 $\psi_+$ と反対称状態 $\psi_-$ になります。$\phi_R$ と $\phi_L$ の重なりが小さくほぼ直交しているとして規格化すると $\psi_\pm(x) = \dfrac{1}{\sqrt{2}}\bigl[\phi_R(x) \pm \phi_L(x)\bigr]$ となり，エネルギー期待値は次のように展開できます。
+全系のハミルトニアンも左右対称なので，固有状態はパリティの固有状態である対称状態 $\psi_+$ と反対称状態 $\psi_-$ になります。$\phi_R$ と $\phi_L$ の重なりが小さくほぼ直交しているとして規格化すると $\psi_\pm(x) = \dfrac{1}{\sqrt{2}}\bigl[\phi_R(x) \pm \phi_L(x)\bigr]$ となり，エネルギー期待値は
 
 $$
 \begin{aligned}
@@ -183,6 +185,8 @@ E_\pm &= \langle\psi_\pm|\hat{H}|\psi_\pm\rangle \\
 &= \alpha \pm \beta
 \end{aligned}
 $$
+
+と展開できます。
 
 <figure class="problem-figure" markdown>
 ![二重井戸ポテンシャルにおける対称状態・反対称状態と準位分裂](../../assets/figures/quantum-mechanics/03_000-t2-light.svg#only-light)

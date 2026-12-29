@@ -23,21 +23,25 @@ type: textbook
 
 位置演算子 $\hat{\boldsymbol{r}} = (\hat{x}, \hat{y}, \hat{z})$ と運動量演算子 $\hat{\boldsymbol{p}} = (\hat{p}_x, \hat{p}_y, \hat{p}_z)$ の外積として，軌道角運動量演算子 $\hat{\boldsymbol{L}} = \hat{\boldsymbol{r}} \times \hat{\boldsymbol{p}}$ を定義します。
 
-各成分を書き下すと次のようになります。
+各成分を書き下すと
 
 $$
 \hat{L}_x = \hat{y}\hat{p}_z - \hat{z}\hat{p}_y, \qquad \hat{L}_y = \hat{z}\hat{p}_x - \hat{x}\hat{p}_z, \qquad \hat{L}_z = \hat{x}\hat{p}_y - \hat{y}\hat{p}_x
 $$
 
+となります。
+
 各項に現れる位置と運動量は異なる座標軸の成分なので，互いに可換です。そのため積の順番を入れ替えても演算子は変わらず，3つの成分 $\hat{L}_x, \hat{L}_y, \hat{L}_z$ はすべてエルミート演算子になります。
 
 次に，成分どうしが同時に確定した値をとれるかどうかを交換関係で調べます。正準交換関係 $[\hat{x}, \hat{p}_x] = [\hat{y}, \hat{p}_y] = [\hat{z}, \hat{p}_z] = i\hbar$ と公式 $[A, BC] = [A, B]C + B[A, C]$ を使います。
 
-たとえば $\hat{L}_x$ と $\hat{y}, \hat{p}_y$ の交換関係では，可換な成分が落ちることで次の2式が得られます。
+たとえば $\hat{L}_x$ と $\hat{y}, \hat{p}_y$ の交換関係では，可換な成分が落ちることで
 
 $$
 [\hat{L}_x, \hat{y}] = -[\hat{z}\hat{p}_y, \hat{y}] = i\hbar\hat{z}, \qquad [\hat{L}_x, \hat{p}_y] = [\hat{y}\hat{p}_z, \hat{p}_y] = i\hbar\hat{p}_z
 $$
+
+の2式が得られます。
 
 添字を入れ替えれば $[\hat{L}_x, \hat{z}] = -i\hbar\hat{y}$ と $[\hat{L}_x, \hat{p}_z] = -i\hbar\hat{p}_y$ も求まります。これらを使って $[\hat{L}_x, \hat{L}_y] = [\hat{L}_x, \hat{z}\hat{p}_x - \hat{x}\hat{p}_z]$ を展開します。
 
@@ -72,11 +76,13 @@ $$
 
 前節で得た交換関係は，空間座標を使わなくても角運動量の固有値をすべて決める力をもっています。第5章で調和振動子を $\hat{a}, \hat{a}^\dagger$ で解いたように，ここでも昇降演算子を作って固有値の範囲を導きます。
 
-$\hat{L}^2$ と $\hat{L}_z$ の同時固有状態を $|l, m\rangle$ と書き，固有値方程式を次のように置きます。
+$\hat{L}^2$ と $\hat{L}_z$ の同時固有状態を $|l, m\rangle$ と書き，固有値方程式を
 
 $$
 \hat{L}^2|l, m\rangle = \lambda|l, m\rangle, \qquad \hat{L}_z|l, m\rangle = m\hbar|l, m\rangle
 $$
+
+と置きます。
 
 ここで $\hat{L}_x$ と $\hat{L}_y$ を組み合わせた**昇降演算子** $\hat{L}_\pm$ を導入します。
 
@@ -84,11 +90,13 @@ $$
 \hat{L}_+ = \hat{L}_x + i\hat{L}_y, \qquad \hat{L}_- = \hat{L}_x - i\hat{L}_y
 $$
 
-成分間の交換関係より，$[\hat{L}_z, \hat{L}_\pm] = \pm\hbar\hat{L}_\pm$ が成り立ちます。これを使って $\hat{L}_\pm|l, m\rangle$ に左から $\hat{L}_z$ を作用させると，次の式が得られます。
+成分間の交換関係より，$[\hat{L}_z, \hat{L}_\pm] = \pm\hbar\hat{L}_\pm$ が成り立ちます。これを使って $\hat{L}_\pm|l, m\rangle$ に左から $\hat{L}_z$ を作用させると
 
 $$
 \hat{L}_z(\hat{L}_\pm|l, m\rangle) = (\hat{L}_\pm\hat{L}_z \pm \hbar\hat{L}_\pm)|l, m\rangle = (m \pm 1)\hbar(\hat{L}_\pm|l, m\rangle)
 $$
+
+が得られます。
 
 $\hat{L}^2$ は $\hat{L}_\pm$ とも可換であるため，$\hat{L}_+$ は $\lambda$ を変えずに $m$ を $1$ つ上げ，$\hat{L}_-$ は $1$ つ下げる働きをします。
 
@@ -220,11 +228,13 @@ $$
 
 たとえば原子内の電子がもつ軌道角運動量とスピンの間に相互作用 $\hat{\boldsymbol{L}}\cdot\hat{\boldsymbol{S}}$ が働くと，個々の $z$ 成分 $m_1, m_2$ は保存しなくなります。しかし全角運動量 $\hat{\boldsymbol{J}}^2$ と $\hat{J}_z$ は依然として保存するため，直積基底 $|m_1, m_2\rangle$ を組み替えて全角運動量の同時固有状態 $|J, M\rangle$ を作るほうが扱いやすくなります。
 
-合成後の量子数 $J$ は三角形の辺の条件に似た次の範囲を $1$ ずつ変化し，$z$ 成分は単純に和 $M = m_1 + m_2$ になります。
+合成後の量子数 $J$ と $z$ 成分 $M = m_1 + m_2$ は，三角形の辺の条件に似た
 
 $$
 |j_1 - j_2| \le J \le j_1 + j_2, \qquad -J \le M \le J
 $$
+
+の範囲を $1$ ずつ変化します。
 
 具体的な作り方を見るため，$j_1 = \dfrac{1}{2}$ と $j_2 = \dfrac{1}{2}$ の2つを合成してみます。とりうる全角運動量は $J = 1$ と $J = 0$ であり，状態数の合計は $3 + 1 = 4$ 個となって直積基底の数 $2 \times 2 = 4$ と一致します。
 

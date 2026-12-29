@@ -100,13 +100,13 @@ $$
 
 第12章で見たフォン・ノイマン方程式 $i\hbar\dfrac{d\rho}{dt} = [\hat{H}, \rho]$ は，外部から完全に孤立した系の時間発展です。そのため純粋度 $\mathrm{Tr}(\rho^2)$ は不変であり，コヒーレンスが自然に失われたり熱平衡へ緩和したりすることはありません。
 
-しかし現実の量子系 $S$ は必ず周囲の環境 $E$ と相互作用しています。全系 $S + E$ の初期状態が $\rho_S(0)\otimes|e_0\rangle\langle e_0|$ の直積であり，全体がユニタリー演算子 $\hat{U}(t)$ で発展したあとで環境 $E$ を部分トレースすると，系 $S$ の密度行列は次のように変わります。
+しかし現実の量子系 $S$ は必ず周囲の環境 $E$ と相互作用しています。全系 $S + E$ の初期状態が $\rho_S(0)\otimes|e_0\rangle\langle e_0|$ の直積であり，全体がユニタリー演算子 $\hat{U}(t)$ で発展したあとで環境 $E$ を部分トレースすると，系 $S$ の密度行列は
 
 $$
 \rho_S(t) = \mathrm{Tr}_E\!\left\{\hat{U}(t)\bigl(\rho_S(0)\otimes|e_0\rangle\langle e_0|\bigr)\hat{U}^\dagger(t)\right\} = \sum_k \hat{K}_k(t)\,\rho_S(0)\,\hat{K}_k^\dagger(t)
 $$
 
-ここで $\hat{K}_k(t) = \langle e_k|\hat{U}(t)|e_0\rangle$ は**クラウス演算子**と呼ばれ，規格化を保つための完全関係 $\displaystyle\sum_k \hat{K}_k^\dagger \hat{K}_k = I_S$ を満たします。全体はユニタリーでも，系 $S$ だけを見るとコヒーレンスが失われて純粋状態が混合状態へ変化する**非ユニタリー時間発展**になります。
+のように変わります。ここで $\hat{K}_k(t) = \langle e_k|\hat{U}(t)|e_0\rangle$ は**クラウス演算子**と呼ばれ，規格化を保つための完全関係 $\displaystyle\sum_k \hat{K}_k^\dagger \hat{K}_k = I_S$ を満たします。全体はユニタリーでも，系 $S$ だけを見るとコヒーレンスが失われて純粋状態が混合状態へ変化する**非ユニタリー時間発展**になります。
 
 <figure class="problem-figure" markdown>
 ![対象系Sと環境Eのユニタリー時間発展から部分トレースによって非ユニタリー発展が得られる模式図](../../assets/figures/statistical-mechanics/16_000-t4-light.svg#only-light)

@@ -21,11 +21,13 @@ type: textbook
 
 ## 中心力場での変数分離と有効ポテンシャル
 
-中心力場 $V(r)$ の中にある質量 $m$ の粒子に対して，時間に依存しない3次元シュレーディンガー方程式は次の形をとります。
+中心力場 $V(r)$ の中にある質量 $m$ の粒子に対して，時間に依存しない3次元シュレーディンガー方程式は
 
 $$
 \left[-\frac{\hbar^2}{2m}\nabla^2 + V(r)\right]\psi(r, \theta, \phi) = E\psi(r, \theta, \phi)
 $$
+
+の形をとります。
 
 球座標 $(r, \theta, \phi)$ を用いると，ラプラシアン $\nabla^2$ の角度微分の部分は第6章の軌道角運動量演算子の2乗 $\hat{\boldsymbol{L}}^2$ で書き表せます。
 
@@ -44,17 +46,19 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="u(r) = rR(r) による動径微分の変形を確認する" markdown>
-$u(r) = rR(r)$ を $r$ で2回微分すると次のようになります。
+$u(r) = rR(r)$ を $r$ で2回微分すると
 
 $$
 \frac{du}{dr} = R + r\frac{dR}{dr}, \qquad \frac{d^2 u}{dr^2} = 2\frac{dR}{dr} + r\frac{d^2 R}{dr^2}
 $$
 
-一方，ラプラシアンの動径部分を展開すると次のようになり，両者は一致します。
+となります。一方，ラプラシアンの動径部分を展開すると
 
 $$
 \frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dR}{dr}\right) = \frac{d^2 R}{dr^2} + \frac{2}{r}\frac{dR}{dr} = \frac{1}{r}\frac{d^2 u}{dr^2}
 $$
+
+となり，両者は一致します。
 </aside>
 
 有効ポテンシャル $V_{\text{eff}}(r)$ の第2項 $\dfrac{\hbar^2 l(l+1)}{2mr^2}$ は，角運動量をもつ粒子が中心から遠ざかろうとする**遠心力ポテンシャル**です。
@@ -79,34 +83,38 @@ $$
 
 ### 無次元化とエネルギーの量子化
 
-エネルギーと長さの尺度を整理するため，次の無次元変数 $\rho$ と無次元パラメータ $\lambda$ を導入します。
+エネルギーと長さの尺度を整理するため，無次元変数 $\rho$ と無次元パラメータ $\lambda$ を
 
 $$
 \rho = \frac{\sqrt{8m|E|}}{\hbar}r, \qquad \lambda = \frac{me^2}{4\pi\varepsilon_0\hbar\sqrt{2m|E|}}
 $$
 
-すると動径方程式は次の標準形になります。
+と導入します。すると動径方程式は
 
 $$
 \frac{d^2 u}{d\rho^2} = \left[\frac{1}{4} - \frac{\lambda}{\rho} + \frac{l(l+1)}{\rho^2}\right]u
 $$
+
+の標準形になります。
 
 遠方 $\rho \to \infty$ では $\dfrac{d^2 u}{d\rho^2} \approx \dfrac{1}{4}u$ となり，規格化できる解として $e^{-\rho/2}$ が選ばれます。また原点付近 $\rho \to 0$ では $\dfrac{d^2 u}{d\rho^2} \approx \dfrac{l(l+1)}{\rho^2}u$ に $u \sim \rho^s$ を代入して $s(s-1) = l(l+1)$ が得られ，$R(r) = u/r$ が発散しない解 $s = l + 1$ が選ばれます。
 
 そこで両端の振る舞いを括り出して $u(\rho) = \rho^{l+1}e^{-\rho/2}v(\rho)$ と置き，残りの関数 $v(\rho)$ をべき級数 $v(\rho) = \sum_{k=0}^\infty a_k \rho^k$ で展開します。調和振動子のときと同じように，もし級数が無限に続くと遠方で $v(\rho)$ が $e^{+\rho}$ のように増大し，波動関数が発散してしまいます。
 
 <aside class="rigor-note" data-summary="動径多項式の微分方程式と打ち切り条件を確認する" markdown>
-$u(\rho) = \rho^{l+1}e^{-\rho/2}v(\rho)$ を動径方程式へ代入すると，次の方程式が得られます。
+$u(\rho) = \rho^{l+1}e^{-\rho/2}v(\rho)$ を動径方程式へ代入すると，微分方程式
 
 $$
 \rho\frac{d^2 v}{d\rho^2} + [2(l+1) - \rho]\frac{dv}{d\rho} + (\lambda - l - 1)v = 0
 $$
 
-級数展開から係数の漸化式が次の通り従います。
+が得られます。級数展開から係数の漸化式
 
 $$
 a_{k+1} = \frac{k + l + 1 - \lambda}{(k+1)(k+2l+2)}a_k
 $$
+
+が従います。
 
 $k \to \infty$ で $a_{k+1}/a_k \to 1/k$ となり $e^{\rho}$ と同じ増え方をするため，有限次数 $k = N \ge 0$ で打ち切る条件 $\lambda = N + l + 1$ が必要になります。
 </aside>
@@ -127,11 +135,13 @@ $$
 
 ### 波動関数と動径分布関数
 
-定常状態の波動関数は $\psi_{n,l,m}(r, \theta, \phi) = R_{n,l}(r)Y_{l,m}(\theta, \phi)$ と表されます。たとえば $n=2, l=1, m=0$ の状態では動径部分と角度部分が次のようになります。
+定常状態の波動関数は $\psi_{n,l,m}(r, \theta, \phi) = R_{n,l}(r)Y_{l,m}(\theta, \phi)$ と表されます。たとえば $n=2, l=1, m=0$ の状態では動径部分と角度部分は
 
 $$
 R_{2,1}(r) = \frac{1}{\sqrt{24}a_0^{3/2}}\frac{r}{a_0}e^{-r/(2a_0)}, \qquad Y_{1,0}(\theta, \phi) = \sqrt{\frac{3}{4\pi}}\cos\theta
 $$
+
+となります。
 
 角度部分 $|Y_{1,0}|^2 \propto \cos^2\theta$ は $z$ 軸方向 $\theta = 0, \pi$ で最大になり，赤道面 $\theta = \dfrac{\pi}{2}$ で $0$ になるため，$2p$ 軌道は空間的な向きをもちます。
 
@@ -169,11 +179,13 @@ $1s$ 状態ではボーア半径 $r = a_0$ で極大になり，$2p$ 状態で�
 
 古典力学のケプラー運動では，軌道が楕円のまま閉じていることに対応して，角運動量のほかに長軸の向きを指す**ルンゲ・レンツベクトル**が保存します。
 
-量子力学でもハミルトニアンと可換なルンゲ・レンツ演算子 $\hat{\boldsymbol{M}}$ を定義でき，束縛状態のエネルギー $E \lt 0$ に対して $\hat{\boldsymbol{K}} = \sqrt{-\dfrac{m}{2E}}\hat{\boldsymbol{M}}$ と規格化すると，次の交換関係を満たします。
+量子力学でもハミルトニアンと可換なルンゲ・レンツ演算子 $\hat{\boldsymbol{M}}$ を定義でき，束縛状態のエネルギー $E \lt 0$ に対して $\hat{\boldsymbol{K}} = \sqrt{-\dfrac{m}{2E}}\hat{\boldsymbol{M}}$ と規格化すると，交換関係
 
 $$
 [\hat{L}_i, \hat{K}_j] = i\hbar\sum_k \epsilon_{ijk}\hat{K}_k, \qquad [\hat{K}_i, \hat{K}_j] = i\hbar\sum_k \epsilon_{ijk}\hat{L}_k
 $$
+
+を満たします。
 
 $\hat{K}_z$ は $\hat{L}_z$ と可換ですが $\hat{\boldsymbol{L}}^2$ とは交換しないため，同じエネルギー $E_n$ と同じ $m$ を保ったまま異なる $l$ の状態を結びつけます。その結果，$n=2$ の $|0, 0\rangle$ と $|1, 0\rangle$ は互いに混ざり合う固有空間を作ります。
 
