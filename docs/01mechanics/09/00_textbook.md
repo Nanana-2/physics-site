@@ -21,7 +21,7 @@ type: textbook
 
 剛体が固定された $z$ 軸のまわりを角速度 $\omega$ で回転する場合を考えます。剛体を小さな質点 $m_i$ の集まりとみなすと，軸から距離 $\rho_i = \sqrt{x_i^2 + y_i^2}$ の質点は速さ $v_i = \rho_i\omega$ で円運動します。
 
-したがって剛体全体の運動エネルギー $T$ と $z$ 軸まわりの角運動量 $L_z$ は次の形にまとまります。
+したがって剛体全体の運動エネルギー $T$ と $z$ 軸まわりの角運動量 $L_z$ は
 
 $$
 \begin{aligned}
@@ -30,11 +30,15 @@ L_z &= \sum_i m_i\rho_i(\rho_i\omega) = I\omega
 \end{aligned}
 $$
 
-ここで現れた $I = \displaystyle\sum_i m_i\rho_i^2$ を**慣性モーメント**といいます。連続体では質量要素 $dm$ を用いて次の積分で求めます。
+にまとまります。
+
+ここで現れた $I = \displaystyle\sum_i m_i\rho_i^2$ を**慣性モーメント**といいます。連続体では質量要素 $dm$ を用いて積分
 
 $$
 I = \int \rho^2\,dm
 $$
+
+で求めます。
 
 同じ質量 $M$ と半径 $R$ でも，質量が軸から離れているほど $I$ は大きくなります。円環は $I = MR^2$，一様な円盤は $I = \dfrac{1}{2}MR^2$，一様な球は $I = \dfrac{2}{5}MR^2$ です。
 
@@ -52,11 +56,13 @@ $$
 </figure>
 
 <aside class="rigor-note" data-summary="一般の3次元回転における慣性テンソルを見る" markdown>
-一般の角速度ベクトル $\boldsymbol{\omega} = (\omega_x, \omega_y, \omega_z)$ で回転する剛体では，角運動量ベクトル $\boldsymbol{L}$ は $3 \times 3$ 行列である**慣性テンソル** $\boldsymbol{I}$ を用いて次のように表されます。
+一般の角速度ベクトル $\boldsymbol{\omega} = (\omega_x, \omega_y, \omega_z)$ で回転する剛体では，角運動量ベクトル $\boldsymbol{L}$ は $3 \times 3$ 行列である**慣性テンソル** $\boldsymbol{I}$ を用いて
 
 $$
 \boldsymbol{L} = \boldsymbol{I}\boldsymbol{\omega}
 $$
+
+と表されます。
 
 各成分は $I_{xx} = \displaystyle\int (y^2 + z^2)\,dm$，$I_{xy} = -\displaystyle\int xy\,dm$ などと定まります。実対称行列 $\boldsymbol{I}$ を対角化する直交座標軸を**主軸**といい，角速度 $\boldsymbol{\omega}$ が主軸の1つに沿うとき，$\boldsymbol{L}$ と $\boldsymbol{\omega}$ は平行になります。
 </aside>
@@ -85,7 +91,7 @@ $\boldsymbol{v}_G$ は重心の速度，$\boldsymbol{F}_{\mathrm{ext}}$ は外�
 
 傾角 $\theta$ の斜面を半径 $R$，質量 $M$ の円柱が滑らずに転がる運動を考えます。接触点で滑らないため，重心の速度 $v_G$ と角速度 $\omega$ のあいだに $v_G = R\omega$ が成り立ちます。
 
-斜面に沿った静止摩擦力を $f$ とすると，並進と回転の方程式は次の2本になります。
+斜面に沿った静止摩擦力を $f$ とすると，並進と回転の方程式は
 
 $$
 \begin{aligned}
@@ -93,6 +99,8 @@ M\ddot{x} &= Mg\sin\theta - f \\
 I\ddot{\phi} &= fR
 \end{aligned}
 $$
+
+の2本になります。
 
 <figure class="problem-figure" markdown>
 ![斜面を滑らずに転がる円柱](../../assets/figures/mechanics/09_000-t2-light.svg#only-light)

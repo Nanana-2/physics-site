@@ -19,7 +19,7 @@ type: textbook
 
 ## 2質点の連成振動と基準モード
 
-両端を壁に固定したばね定数 $k$ のばねと，中央を結ぶばね定数 $k'$ のばねでつながれた質量 $m$ の2質点を考えます。つり合いの位置からの水平変位を $x_1, x_2$ とすると，運動方程式は次の連立式になります。
+両端を壁に固定したばね定数 $k$ のばねと，中央を結ぶばね定数 $k'$ のばねでつながれた質量 $m$ の2質点を考えます。つり合いの位置からの水平変位を $x_1, x_2$ とすると，運動方程式は
 
 $$
 \begin{aligned}
@@ -28,7 +28,7 @@ m\ddot{x}_2 &= k'x_1 - (k + k')x_2
 \end{aligned}
 $$
 
-1本目の式に $x_2$ が入り，2本目の式に $x_1$ が入っているため，1本ずつ独立に積分することはできません。そこで2本の式の和と差をとり，新しい変数 $y_1 = x_1 + x_2$ と $y_2 = x_1 - x_2$ を作ります。
+という連立式になります。1本目の式に $x_2$ が入り，2本目の式に $x_1$ が入っているため，1本ずつ独立に積分することはできません。そこで2本の式の和と差をとり，新しい変数 $y_1 = x_1 + x_2$ と $y_2 = x_1 - x_2$ を作ります。
 
 $$
 \begin{aligned}
@@ -70,13 +70,13 @@ $\boldsymbol{A} \neq \mathbf{0}$ の解が存在する条件 $\det(\boldsymbol{K
 <aside class="rigor-note" data-summary="質量が異なる系でも基準座標へ分解できる理由を見る" markdown>
 質量行列 $\boldsymbol{M}$ と剛性行列 $\boldsymbol{K}$ がどちらも実対称行列であり，$\boldsymbol{M}$ が正定値であるとき，固有値 $\omega_r^2$ は実数になります。
 
-異なる固有値 $\omega_r^2 \neq \omega_s^2$ に対応する固有ベクトル $\boldsymbol{A}_r, \boldsymbol{A}_s$ については，次の直交性が成り立ちます。
+異なる固有値 $\omega_r^2 \neq \omega_s^2$ に対応する固有ベクトル $\boldsymbol{A}_r, \boldsymbol{A}_s$ については，直交性
 
 $$
 \boldsymbol{A}_r^{\mathsf{T}}\boldsymbol{M}\boldsymbol{A}_s = 0
 $$
 
-このため固有ベクトルを並べた行列で座標変換すると，運動エネルギー $T = \dfrac{1}{2}\dot{\boldsymbol{x}}^{\mathsf{T}}\boldsymbol{M}\dot{\boldsymbol{x}}$ とポテンシャルエネルギー $U = \dfrac{1}{2}\boldsymbol{x}^{\mathsf{T}}\boldsymbol{K}\boldsymbol{x}$ が同時に対角化され，独立な単振動の和へ分解できます。
+が成り立ちます。このため固有ベクトルを並べた行列で座標変換すると，運動エネルギー $T = \dfrac{1}{2}\dot{\boldsymbol{x}}^{\mathsf{T}}\boldsymbol{M}\dot{\boldsymbol{x}}$ とポテンシャルエネルギー $U = \dfrac{1}{2}\boldsymbol{x}^{\mathsf{T}}\boldsymbol{K}\boldsymbol{x}$ が同時に対角化され，独立な単振動の和へ分解できます。
 </aside>
 
 <div class="tb-box" data-title="多自由度の小振動と基準振動" markdown>
@@ -106,13 +106,13 @@ $$
 ![等間隔aでばねにつながれた1次元格子鎖](../../assets/figures/mechanics/06_000-t3-dark.svg#only-dark)
 </figure>
 
-$n$ 番目の質点の変位を $y_n(t)$ とすると，左右のばねからの力より運動方程式は次のようになります。
+$n$ 番目の質点の変位を $y_n(t)$ とすると，左右のばねからの力より運動方程式は
 
 $$
 m\ddot{y}_n = k(y_{n+1} - 2y_n + y_{n-1})
 $$
 
-まず波長が格子間隔 $a$ より十分長い連続体極限を見ます。$x = na$ として $y_n(t) = y(x, t)$ とおき，$y(x \pm a, t)$ を $a$ の2次までテイラー展開すると，$y_{n+1} - 2y_n + y_{n-1} \simeq a^2\dfrac{\partial^2 y}{\partial x^2}$ となります。
+となります。まず波長が格子間隔 $a$ より十分長い連続体極限を見ます。$x = na$ として $y_n(t) = y(x, t)$ とおき，$y(x \pm a, t)$ を $a$ の2次までテイラー展開すると，$y_{n+1} - 2y_n + y_{n-1} \simeq a^2\dfrac{\partial^2 y}{\partial x^2}$ となります。
 
 線密度 $\rho = \dfrac{m}{a}$ と弾性定数 $T = ka$ を一定に保って $a \to 0$ とすると，1次元の**波動方程式**が現れます。
 
@@ -122,17 +122,19 @@ $$
 
 この極限では，波の速さは波長によらず一定の値 $v = \sqrt{\dfrac{T}{\rho}}$ になります。
 
-次に格子間隔 $a$ を有限のまま残し，波動解 $y_n(t) = A e^{i(k_x n a - \omega t)}$ を運動方程式に代入します。オイラーの公式 $e^{ik_x a} + e^{-ik_x a} = 2\cos(k_x a)$ と半角の公式を使うと，次の関係が得られます。
+次に格子間隔 $a$ を有限のまま残し，波動解 $y_n(t) = A e^{i(k_x n a - \omega t)}$ を運動方程式に代入します。オイラーの公式 $e^{ik_x a} + e^{-ik_x a} = 2\cos(k_x a)$ と半角の公式を使うと
 
 $$
 -m\omega^2 = k\left(2\cos(k_x a) - 2\right) = -4k\sin^2\frac{k_x a}{2}
 $$
 
-したがって角振動数 $\omega$ と波数 $k_x$ を結ぶ**分散関係**は次の形になります。
+が得られます。したがって角振動数 $\omega$ と波数 $k_x$ を結ぶ**分散関係**は
 
 $$
 \omega(k_x) = 2\sqrt{\frac{k}{m}}\left|\sin\frac{k_x a}{2}\right|
 $$
+
+となります。
 
 <figure class="problem-figure" markdown>
 ![1次元単原子格子の分散関係](../../assets/figures/mechanics/06_000-t2-light.svg#only-light)

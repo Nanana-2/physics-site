@@ -46,11 +46,13 @@ $\boldsymbol{r} \cdot \boldsymbol{L} = \boldsymbol{r} \cdot (\boldsymbol{r} \tim
 
 ## 有効ポテンシャルと動径運動
 
-運動が1つの平面内に限られるので，次は動径 $r$ の動きを調べます。万有引力の位置エネルギー $U(r) = -\dfrac{GMm}{r}$ を使うと，極座標での力学的エネルギー保存則は次の形になります。
+運動が1つの平面内に限られるので，次は動径 $r$ の動きを調べます。万有引力の位置エネルギー $U(r) = -\dfrac{GMm}{r}$ を使うと，極座標での力学的エネルギー保存則は
 
 $$
 E = \frac{1}{2}m\left(\dot{r}^2 + r^2\dot{\theta}^2\right) - \frac{GMm}{r}
 $$
+
+と表されます。
 
 ここで角運動量保存則から得られる $\dot{\theta} = \dfrac{L}{mr^2}$ を代入して $\dot{\theta}$ を消します。すると全エネルギー $E$ を動径 $r$ と $\dot{r}$ だけで書くことができます。
 
@@ -123,17 +125,21 @@ $$
 - $E > 0$： $\epsilon > 1$ の双曲線を描き，一度近づいたあとは無限遠へ飛び去ります。クーロン斥力によるラザフォード散乱でも力の符号だけが逆の同じ形が現れます。
 
 <aside class="rigor-note" data-summary="エネルギーと離心率の関係式を見る" markdown>
-$\dot{r} = -\dfrac{L}{m}\dfrac{du}{d\theta}$ をエネルギー保存則に代入すると，次の式になります。
+$\dot{r} = -\dfrac{L}{m}\dfrac{du}{d\theta}$ をエネルギー保存則に代入すると
 
 $$
 E = \frac{L^2}{2m}\left\{\left(\frac{du}{d\theta}\right)^2 + u^2\right\} - GMm u
 $$
 
-これに解 $u(\theta) = \dfrac{1}{p}(1 + \epsilon\cos\theta)$ を代入して $\cos^2\theta + \sin^2\theta = 1$ を使うと角度 $\theta$ が消え，$E$ と $\epsilon$ が次の関係で結ばれます。
+が得られます。
+
+これに解 $u(\theta) = \dfrac{1}{p}(1 + \epsilon\cos\theta)$ を代入して $\cos^2\theta + \sin^2\theta = 1$ を使うと角度 $\theta$ が消え，$E$ と $\epsilon$ は
 
 $$
 \epsilon = \sqrt{1 + \frac{2EL^2}{G^2 M^2 m^3}}
 $$
+
+と結ばれます。
 
 この式から，$E < 0$ なら $\epsilon < 1$，$E = 0$ なら $\epsilon = 1$，$E > 0$ なら $\epsilon > 1$ となることがわかります。
 </aside>

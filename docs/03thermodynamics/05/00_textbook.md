@@ -82,7 +82,7 @@ $$
 
 4つの全微分の式が手に入ると，2階偏微分の順序を入れ替えても等しいという性質から，一見すると無関係に見える熱力学量の関係を導くことができます。
 
-たとえば $dF = -S\,dT - P\,dV$ を偏微分の形で見ると，次の関係が読み取れます。
+たとえば $dF = -S\,dT - P\,dV$ を偏微分の形で見ると
 
 $$
 \begin{aligned}
@@ -91,11 +91,15 @@ $$
 \end{aligned}
 $$
 
-1つ目の式を $V$ で偏微分したものと，2つ目の式を $T$ で偏微分したものはどちらも $\dfrac{\partial^2 F}{\partial T \partial V}$ に等しいため，次の等式が得られます。
+という関係が読み取れます。
+
+1つ目の式を $V$ で偏微分したものと，2つ目の式を $T$ で偏微分したものはどちらも $\dfrac{\partial^2 F}{\partial T \partial V}$ に等しいため
 
 $$
 \left(\frac{\partial S}{\partial V}\right)_T = \left(\frac{\partial P}{\partial T}\right)_V
 $$
+
+が得られます。
 
 同じ手順を $U$，$H$，$G$ に使うと合計4本の**マクスウェルの関係式**が得られます。実験で直接測りにくいエントロピーの変化 $\left(\dfrac{\partial S}{\partial V}\right)_T$ を，圧力計と温度計で測れる $\left(\dfrac{\partial P}{\partial T}\right)_V$ に書き換えることができるため，きわめて実用的です。この式を使うと，定圧熱容量 $C_P$ と定積熱容量 $C_V$ の差を表すマイヤーの関係式の一般化や，体積膨張率 $\alpha = \dfrac{1}{V}\left(\dfrac{\partial V}{\partial T}\right)_P$・等温圧縮率 $\kappa_T = -\dfrac{1}{V}\left(\dfrac{\partial V}{\partial P}\right)_T$ との関係式を導くことができます。
 
@@ -109,11 +113,13 @@ dS &= \left(\frac{\partial S}{\partial T}\right)_V dT + \left(\frac{\partial S}{
 \end{aligned}
 $$
 
-両辺に $T$ を掛けて $C_P = T\left(\dfrac{\partial S}{\partial T}\right)_P$，$C_V = T\left(\dfrac{\partial S}{\partial T}\right)_V$ とマクスウェルの関係式を入れると，次の一般式が得られます。
+両辺に $T$ を掛けて $C_P = T\left(\dfrac{\partial S}{\partial T}\right)_P$，$C_V = T\left(\dfrac{\partial S}{\partial T}\right)_V$ とマクスウェルの関係式を入れると
 
 $$
 C_P - C_V = T\left(\frac{\partial P}{\partial T}\right)_V \left(\frac{\partial V}{\partial T}\right)_P = \frac{TV\alpha^2}{\kappa_T}
 $$
+
+という一般式が得られます。
 </aside>
 
 <div class="tb-box" data-title="マクスウェルの関係式" markdown>
@@ -134,11 +140,13 @@ $$
 
 ## 粒子数の変化とギブズ・デュエムの関係式
 
-これまでの式は物質量 $n$ を固定していましたが，相転移や化学反応のように物質の量が変わる系では，$n$ の変化も組み込む必要があります。温度と圧力を一定にして1モル増えたときのギブズ自由エネルギーの増加を**化学ポテンシャル** $\mu$ と書くと，たとえば $dG$ は次のように広がります。
+これまでの式は物質量 $n$ を固定していましたが，相転移や化学反応のように物質の量が変わる系では，$n$ の変化も組み込む必要があります。温度と圧力を一定にして1モル増えたときのギブズ自由エネルギーの増加を**化学ポテンシャル** $\mu$ と書くと，たとえば $dG$ は
 
 $$
 dG = -S\,dT + V\,dP + \mu\,dn
 $$
+
+のように広がります。
 
 ここで示量性の性質を使います。温度 $T$ と圧力 $P$ を変えずに系全体を $\lambda$ 倍の大きさにすると，ギブズ自由エネルギー $G(T, P, n)$ も $\lambda$ 倍になります。そのため $G$ は $n$ に比例する形 $G = \mu n$ で書くことができます。この両辺を微分した $dG = \mu\,dn + n\,d\mu$ を上の $dG$ と見比べると，**ギブズ・デュエムの関係式**が得られます。
 

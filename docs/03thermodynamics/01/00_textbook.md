@@ -33,11 +33,13 @@ type: textbook
 気体が体積を微小量 $dV$ だけ増やすときにピストンを押して外部にする微小仕事は $d'W = P\,dV$ です。したがって全仕事 $W = \displaystyle\int_{V_{\mathrm{A}}}^{V_{\mathrm{B}}} P\,dV$ は曲線の下の面積に等しくなり，上の図の灰色の領域の面積だけ経路 $C_1$ と経路 $C_2$ で異なる値をとります。微小熱量 $d'Q$ や微小仕事 $d'W$ にプライムを付けて表すのは，これらが全微分 $df$ にはならないことを区別するためです。
 
 <aside class="rigor-note" data-summary="全微分と状態量の判定条件" markdown>
-独立な変数 $(x, y)$ について微小変化の式 $df = M(x, y)\,dx + N(x, y)\,dy$ が与えられたとき，$f(x, y)$ が経路によらない状態量であるためには，2階偏微分の順序交換 $\dfrac{\partial^2 f}{\partial y\partial x} = \dfrac{\partial^2 f}{\partial x\partial y}$ から次の条件が成り立つ必要があります。
+独立な変数 $(x, y)$ について微小変化の式 $df = M(x, y)\,dx + N(x, y)\,dy$ が与えられたとき，$f(x, y)$ が経路によらない状態量であるためには，2階偏微分の順序交換 $\dfrac{\partial^2 f}{\partial y\partial x} = \dfrac{\partial^2 f}{\partial x\partial y}$ から
 
 $$
 \left(\frac{\partial M}{\partial y}\right)_x = \left(\frac{\partial N}{\partial x}\right)_y
 $$
+
+が成り立つ必要があります。
 
 たとえば気体の仕事 $d'W = P\,dV + 0\,dT$ では $\left(\dfrac{\partial P}{\partial T}\right)_V \neq 0$ となるため，仕事 $W$ は状態量になりません。
 </aside>

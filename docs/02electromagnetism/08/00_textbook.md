@@ -19,11 +19,13 @@ type: textbook
 
 ## ラプラス方程式の変数分離
 
-電荷のない領域では電位がラプラス方程式 $\nabla^2\phi = 0$ を満たします。たとえば $z$ によらない2次元直交座標では，次の偏微分方程式になります。
+電荷のない領域では電位がラプラス方程式 $\nabla^2\phi = 0$ を満たします。たとえば $z$ によらない2次元直交座標では
 
 $$
 \frac{\partial^2\phi}{\partial x^2} + \frac{\partial^2\phi}{\partial y^2} = 0
 $$
+
+となります。
 
 偏微分方程式をそのまま解く代わりに，解が $x$ だけの関数と $y$ だけの関数の積 $\phi(x, y) = X(x)Y(y)$ になっていると仮定します。代入して両辺を $X(x)Y(y)$ で割ると，$x$ だけの式と $y$ だけの式に分かれます。
 
@@ -52,13 +54,13 @@ $X(x)$ は $\sin kx$ や $\cos kx$ の振動関数になり，$Y(y)$ は $\sinh 
 
 第2章で平面に対して使った鏡像法は，半径 $R$ の接地導体球にも使えます。球の中心から距離 $d > R$ の位置 $\boldsymbol{d}$ に点電荷 $q$ があるとき，同じ向きで距離 $d' = \dfrac{R^2}{d}$ の位置 $\boldsymbol{d}'$ に鏡像電荷 $q' = -\dfrac{R}{d}q$ を置きます。
 
-球面上の点 $\boldsymbol{r}$ では $|\boldsymbol{r}| = R$ が成り立つため，次の比が一定になります。
+球面上の点 $\boldsymbol{r}$ では $|\boldsymbol{r}| = R$ が成り立つため，
 
 $$
 |\boldsymbol{r} - \boldsymbol{d}'|^2 = R^2 - 2\frac{R^2}{d^2}\boldsymbol{r}\cdot\boldsymbol{d} + \frac{R^4}{d^2} = \frac{R^2}{d^2}|\boldsymbol{r} - \boldsymbol{d}|^2
 $$
 
-そのため $|\boldsymbol{r} - \boldsymbol{d}'| = \dfrac{R}{d}|\boldsymbol{r} - \boldsymbol{d}|$ となり，2つの電荷がつくる電位の和は球面上で $\dfrac{q}{|\boldsymbol{r} - \boldsymbol{d}|} + \dfrac{q'}{|\boldsymbol{r} - \boldsymbol{d}'|} = 0$ と消えます。一意性から，この和が球の外側 $r \ge R$ の正しい電位です。
+が得られます。そのため $|\boldsymbol{r} - \boldsymbol{d}'| = \dfrac{R}{d}|\boldsymbol{r} - \boldsymbol{d}|$ となり，2つの電荷がつくる電位の和は球面上で $\dfrac{q}{|\boldsymbol{r} - \boldsymbol{d}|} + \dfrac{q'}{|\boldsymbol{r} - \boldsymbol{d}'|} = 0$ と消えます。一意性から，この和が球の外側 $r \ge R$ の正しい電位です。
 
 次に，原点の近くに局在した電荷分布 $\rho(\boldsymbol{r}')$ が $r \gg r'$ の遠方につくる電位を考えます。相対距離の逆数を $\dfrac{r'}{r}$ の1次まで展開します。
 
@@ -71,11 +73,13 @@ $$
 ![局在した電荷分布と遠方での多重極展開の座標](../../assets/figures/electromagnetism/08_000-t1-dark.svg#only-dark)
 </figure>
 
-これを電位の積分へ代入すると，全電荷 $Q = \displaystyle\int \rho(\boldsymbol{r}')\,dV'$ と**電気双極子モーメント** $\boldsymbol{p} = \displaystyle\int \boldsymbol{r}'\rho(\boldsymbol{r}')\,dV'$ を用いて次の展開が得られます。
+これを電位の積分へ代入すると，全電荷 $Q = \displaystyle\int \rho(\boldsymbol{r}')\,dV'$ と**電気双極子モーメント** $\boldsymbol{p} = \displaystyle\int \boldsymbol{r}'\rho(\boldsymbol{r}')\,dV'$ を用いて
 
 $$
 \phi(\boldsymbol{r}) \simeq \frac{1}{4\pi\varepsilon_0}\left(\frac{Q}{r} + \frac{\boldsymbol{p}\cdot\boldsymbol{r}}{r^3}\right)
 $$
+
+が得られます。
 
 このように遠方の場を $\dfrac{1}{r}$ のべきで整理する手法を**多重極展開**といいます。全体が中性で $Q = 0$ のときは，双極子モーメントが0でなければ第2項の双極子項が主役になり，電場 $\boldsymbol{E} = -\nabla\phi$ は $\dfrac{1}{r^3}$ で減衰します。
 

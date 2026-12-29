@@ -23,11 +23,13 @@ type: textbook
 
 たとえば傾角 $\alpha$ の滑らかな斜面上を動く質点では，斜面に沿った距離 $s$ だけを座標にとれば拘束条件が最初から座標の選び方に織り込まれます。
 
-次に，運動エネルギー $T$ とポテンシャルエネルギー $U$ の差 $L(q, \dot{q}, t) = T - U$ を**ラグランジアン**と定義し，次の**オイラー・ラグランジュ方程式**を立てます。
+次に，運動エネルギー $T$ とポテンシャルエネルギー $U$ の差 $L(q, \dot{q}, t) = T - U$ を**ラグランジアン**と定義し，**オイラー・ラグランジュ方程式**
 
 $$
 \frac{d}{dt}\left(\frac{\partial L}{\partial \dot{q}_i}\right) - \frac{\partial L}{\partial q_i} = 0
 $$
+
+を立てます。
 
 $T + U$ ではなく引き算の $T - U$ を使う理由は，1次元の質点 $L = \dfrac{1}{2}m\dot{x}^2 - U(x)$ で確かめることができます。偏微分をとると $\dfrac{\partial L}{\partial \dot{x}} = m\dot{x}$ と $\dfrac{\partial L}{\partial x} = -\dfrac{dU}{dx} = F(x)$ が現れます。
 
@@ -90,11 +92,13 @@ $$
 途中の $\delta q(t)$ は自由に動かせるため，括弧の中身が恒等的に $0$ になる必要があり，ここからオイラー・ラグランジュ方程式が導かれます。作用 $S$ は座標変換で値が変わらないスカラーであるため，方程式の形も座標によらず保たれます。
 
 <aside class="rigor-note" data-summary="作用の変分から部分積分でオイラー・ラグランジュ方程式を出す計算を見る" markdown>
-軌道 $q(t)$ を $q(t) + \delta q(t)$ に変えると速度も $\dot{q}(t) + \dfrac{d(\delta q)}{dt}$ に変わるため，作用の1次の変化 $\delta S$ は次のようになります。
+軌道 $q(t)$ を $q(t) + \delta q(t)$ に変えると速度も $\dot{q}(t) + \dfrac{d(\delta q)}{dt}$ に変わるため，作用の1次の変化 $\delta S$ は
 
 $$
 \delta S = \int_{t_1}^{t_2} \left(\frac{\partial L}{\partial q}\delta q + \frac{\partial L}{\partial \dot{q}}\frac{d(\delta q)}{dt}\right)dt
 $$
+
+となります。
 
 第2項を部分積分すると，境界項 $\left[\dfrac{\partial L}{\partial \dot{q}}\delta q\right]_{t_1}^{t_2}$ は両端の条件 $\delta q(t_1) = \delta q(t_2) = 0$ で消えます。残りの項を $\delta q$ でくくると本文の式が得られます。
 </aside>
@@ -162,11 +166,13 @@ $(q, p)$ を座標軸にとった**位相空間**では，系の状態が1つの
 
 ## ポアソン括弧と正準変換
 
-任意の物理量 $A(q, p, t)$ の時間微分に正準方程式を代入すると，次の形になります。
+任意の物理量 $A(q, p, t)$ の時間微分に正準方程式を代入すると
 
 $$
 \frac{dA}{dt} = \frac{\partial A}{\partial t} + \sum_{i=1}^n \left(\frac{\partial A}{\partial q_i}\frac{\partial H}{\partial p_i} - \frac{\partial A}{\partial p_i}\frac{\partial H}{\partial q_i}\right)
 $$
+
+という形になります。
 
 右辺の和の組は2つの関数 $f, g$ に対する**ポアソン括弧** $\{f, g\}$ として定義されます。
 
