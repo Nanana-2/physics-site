@@ -257,7 +257,7 @@
     const dock = document.createElement("button");
     dock.type = "button";
     dock.className = "exam-builder__dock";
-    dock.innerHTML = '<span>選んだ問題</span><span data-dock-count></span><span class="exam-builder__dock-go">見る ↑</span>';
+    dock.innerHTML = '<span class="exam-builder__dock-up" aria-hidden="true">↑</span><span>選んだ問題</span><span data-dock-count></span><span class="exam-builder__dock-go">上に戻る ↑</span>';
     document.body.appendChild(dock);
     dock.addEventListener("click", () => chosenBox.scrollIntoView({ behavior: "smooth", block: "start" }));
     const listEnd = root.querySelector("[data-exam-list]");
