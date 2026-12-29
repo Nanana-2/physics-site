@@ -241,12 +241,14 @@
 
     // 問題の一覧を見ていて選んだ問題が画面の外にあるあいだ，画面の下に数の帯を出す。押すと選んだ問題へ移る
     const chosenBox = root.querySelector(".exam-builder__chosen-box");
-    const dock = document.createElement("button");
-    dock.type = "button";
+    // 右に「作成する」を並べ，一覧から直接印刷用のページを開けるようにする
+    const dock = document.createElement("div");
     dock.className = "exam-builder__dock";
-    dock.innerHTML = '<span class="exam-builder__dock-up" aria-hidden="true">↑</span><span>選んだ問題</span><span data-dock-count></span><span class="exam-builder__dock-go">上に戻る ↑</span>';
+    dock.innerHTML = '<button type="button" class="exam-builder__dock-back"><span class="exam-builder__dock-up" aria-hidden="true">↑</span><span>選んだ問題</span><span data-dock-count></span><span class="exam-builder__dock-go">上に戻る ↑</span></button>'
+      + '<a class="exam-builder__dock-make" data-dock-make href="print/" target="_blank" rel="noopener">作成する</a>';
     document.body.appendChild(dock);
-    dock.addEventListener("click", () => chosenBox.scrollIntoView({ behavior: "smooth", block: "start" }));
+    dock.querySelector(".exam-builder__dock-back").addEventListener("click", () => chosenBox.scrollIntoView({ behavior: "smooth", block: "start" }));
+    dock.querySelector("[data-dock-make]").addEventListener("click", (e) => { if (!chosen().length) e.preventDefault(); });
     const listEnd = root.querySelector("[data-exam-list]");
     let chosenSeen = true, listSeen = false;
     const showDock = () => dock.classList.toggle("is-shown", !chosenSeen && listSeen);
@@ -272,6 +274,9 @@
       const open = $("[data-exam-open]");
       open.href = `print/${query()}`;
       open.classList.toggle("is-disabled", !list.length);
+      const make = dock.querySelector("[data-dock-make]");
+      make.href = open.href;
+      make.classList.toggle("is-disabled", !list.length);
       renderList();
     };
     $("[data-exam-chosen]").addEventListener("click", (e) => {

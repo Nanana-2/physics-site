@@ -22,6 +22,18 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 .toolbar__status { flex: 1; text-align: right; opacity: .8; }
 .toolbar__print { padding: 6px 18px; border: none; border-radius: 3px; background: #f2c200; color: #1a1a1a; font: inherit; cursor: pointer; }
 .toolbar__print:disabled { opacity: .5; cursor: default; }
+/* PDF で保存：ブラウザーの印刷の画面を開き，送信先を「PDF に保存」にするよう案内する */
+.toolbar__pdf { padding: 6px 14px; border: none; border-radius: 3px; background: rgba(255, 255, 255, .15); color: #fff; font: inherit; cursor: pointer; }
+.toolbar__pdf:disabled { opacity: .5; cursor: default; }
+.toolbar__pdf, .toolbar__print { flex: none; white-space: nowrap; }
+/* スマホでは，戻るリンクを短くし，ページ数の表示を外して1行に収める */
+@media (max-width: 600px) {
+  .toolbar { gap: 8px; padding: 8px 10px; }
+  .toolbar__status { display: none; }
+  .toolbar__back { flex: 1; font-size: 0; }
+  .toolbar__back::before { content: "← 戻る"; font-size: 14px; }
+}
+.toolbar__hint { position: absolute; right: 12px; top: 100%; margin-top: 6px; padding: 6px 10px; border-radius: 3px; background: #1a1a1a; color: #fff; font-size: 13px; }
 /* 組み終えるまでの進み具合（操作欄の下端の細い線） */
 .toolbar__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .15); }
 .toolbar__progress span { display: block; width: 0; height: 100%; background: #f2c200; transition: width .3s; }
