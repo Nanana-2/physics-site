@@ -55,7 +55,7 @@ hide:
       <dt>大問番号</dt>
       <dd data-exam-option="num"><button type="button" data-value="mon">問題 1</button><button type="button" data-value="dai">第 1 問</button><button type="button" data-value="box" aria-label="四角数字"><span class="exam-builder__box">1</span></button></dd>
       <dt>用紙</dt>
-      <dd data-exam-option="paper"><button type="button" data-value="A4">A4</button><button type="button" data-value="B5">B5</button></dd>
+      <dd data-exam-option="paper"><button type="button" data-value="A4">A4</button><button type="button" data-value="B5">B5</button><button type="button" data-value="B4">B4（2面）</button></dd>
       <dt>形式</dt>
       <dd data-exam-option="book"><button type="button" data-value="0">プリント</button><button type="button" data-value="1">冊子</button></dd>
       <dt>改ページ</dt>
