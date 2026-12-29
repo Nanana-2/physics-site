@@ -2824,7 +2824,7 @@ html { scroll-behavior: smooth; }
 :root .md-typeset .exam-builder__slot > span:last-child { height: 1.5rem; }
 @media (min-width: 1100px) { :root .md-typeset .exam-builder__slot { padding: 0; } }
 /* 問題の一覧を見ていて選んだ問題が画面の外にあるあいだ出す「選んだ問題」のボタン。押すと選んだ問題へ戻る。
-   スマホ・タブレットは画面の下の帯，PC は右下の「トップへ」の左に並ぶ小さな丸いボタン。どちらも少し透かす */
+   スマホ・タブレットは画面の下の帯，PC は右下の小さな丸いボタン。どちらも少し透かす */
 .exam-builder__dock {
   position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: .8em;
   padding: .75rem 1.2rem calc(.75rem + env(safe-area-inset-bottom)); border: none; background: rgba(31, 31, 31, .9); color: #fff;
@@ -2834,10 +2834,8 @@ html { scroll-behavior: smooth; }
 .exam-builder__dock.is-shown { transform: none; }
 .exam-builder__dock-up { display: none; }
 .exam-builder__dock-go { margin-left: auto; }
-/* 帯が出ているあいだは，「トップへ」のボタンを帯の上に上げる */
-@media (max-width: 1099px) {
-  body:has(.exam-builder__dock.is-shown) .md-top { inset: auto 1rem calc(3.4rem + env(safe-area-inset-bottom)) auto !important; }
-}
+/* このページでは「トップへ」を出さない（選んだ問題へ戻るボタンが代わりになる） */
+body:has(.exam-builder__dock) .md-top { display: none !important; }
 /* 選んだ問題の行の分野・章の行は外す（題名だけにする） */
 :root .md-typeset .exam-builder__chosen-box .exam-builder__meta { display: none; }
 /* 選んだ問題を一番上の節にする（見出しは他の節と同じ形） */
@@ -2856,14 +2854,12 @@ html { scroll-behavior: smooth; }
 }
 @media (min-width: 1100px) {
   .exam-builder__dock {
-    left: auto; right: 4.5rem; bottom: 1.2rem; height: 2.9rem; gap: .5em; padding: 0 1.2rem; border-radius: 1.45rem;
+    left: auto; right: 1rem; bottom: 1.2rem; height: 2.9rem; gap: .5em; padding: 0 1.2rem; border-radius: 1.45rem;
     box-shadow: 0 .2rem .7rem rgba(0, 0, 0, .22); font-size: .7rem;
-    opacity: 0; transform: translateY(.8rem); pointer-events: none; transition: opacity .3s, transform .3s, background .3s, right .3s;
+    opacity: 0; transform: translateY(.8rem); pointer-events: none; transition: opacity .3s, transform .3s, background .3s;
   }
   .exam-builder__dock.is-shown { opacity: 1; transform: none; pointer-events: auto; }
   .exam-builder__dock.is-shown:is(:hover, :focus-visible) { background: #383838; transform: translateY(-.15rem); }
-  /* 「トップへ」が隠れているあいだは，その位置（右端）に寄せる */
-  body:has(.md-top[hidden]) .exam-builder__dock, body:has(.md-top--hidden) .exam-builder__dock { right: 1rem; }
   .exam-builder__dock-up { display: inline; }
   .exam-builder__dock-go { display: none; }
 }
