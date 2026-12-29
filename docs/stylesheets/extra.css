@@ -5,33 +5,38 @@
    文字の大きさ
    ========================================== */
 /* このファイルで使う文字の大きさの一覧。名前の数字は rem の100倍。
-   px は PC の標準の幅（1rem = 20px）での大きさ。大きさをまとめるときは，ここの値を書き換える。 */
+   px は 1rem = 18.25px（本文 14.6px）での大きさ。大きさをまとめるときは，ここの値を書き換える。 */
 :root {
-  --fs-45: .45rem;    /* 9px・1か所 */
-  --fs-55: .55rem;    /* 11px・1か所 */
-  --fs-58: .58rem;    /* 11.6px・1か所 */
-  --fs-60: .6rem;     /* 12px・3か所 */
-  --fs-62: .62rem;    /* 12.4px・7か所 */
-  --fs-64: .64rem;    /* 12.8px・3か所 */
-  --fs-65: .65rem;    /* 13px・3か所 */
-  --fs-66: .66rem;    /* 13.2px・8か所 */
-  --fs-68: .68rem;    /* 13.6px・11か所 */
-  --fs-70: .7rem;     /* 14px・11か所 */
-  --fs-72: .72rem;    /* 14.4px・15か所 */
-  --fs-74: .74rem;    /* 14.8px・8か所 */
-  --fs-75: .75rem;    /* 15px・4か所 */
-  --fs-76: .76rem;    /* 15.2px・2か所 */
-  --fs-78: .78rem;    /* 15.6px・4か所 */
-  --fs-80: .8rem;     /* 16px・6か所 */
-  --fs-85: .85rem;    /* 17px・6か所 */
-  --fs-88: .88rem;    /* 17.6px・1か所 */
-  --fs-90: .9rem;     /* 18px・6か所 */
-  --fs-92: .92rem;    /* 18.4px・1か所 */
-  --fs-95: .95rem;    /* 19px・2か所 */
-  --fs-120: 1.2rem;   /* 24px・1か所 */
-  --fs-145: 1.45rem;  /* 29px・1か所 */
-  --fs-240: 2.4rem;   /* 48px・1か所 */
+  --fs-45: .45rem;    /* 8.2px・1か所 */
+  --fs-55: .55rem;    /* 10px・1か所 */
+  --fs-58: .58rem;    /* 10.6px・1か所 */
+  --fs-60: .6rem;     /* 10.9px・3か所 */
+  --fs-62: .62rem;    /* 11.3px・7か所 */
+  --fs-64: .64rem;    /* 11.7px・3か所 */
+  --fs-65: .65rem;    /* 11.9px・3か所 */
+  --fs-66: .66rem;    /* 12px・8か所 */
+  --fs-68: .68rem;    /* 12.4px・11か所 */
+  --fs-70: .7rem;     /* 12.8px・11か所 */
+  --fs-72: .72rem;    /* 13.1px・15か所 */
+  --fs-74: .74rem;    /* 13.5px・8か所 */
+  --fs-75: .75rem;    /* 13.7px・4か所 */
+  --fs-76: .76rem;    /* 13.9px・2か所 */
+  --fs-78: .78rem;    /* 14.2px・4か所 */
+  --fs-80: .8rem;     /* 14.6px・6か所 */
+  --fs-85: .85rem;    /* 15.5px・6か所 */
+  --fs-88: .88rem;    /* 16.1px・1か所 */
+  --fs-90: .9rem;     /* 16.4px・6か所 */
+  --fs-92: .92rem;    /* 16.8px・1か所 */
+  --fs-95: .95rem;    /* 17.3px・2か所 */
+  --fs-120: 1.2rem;   /* 21.9px・1か所 */
+  --fs-145: 1.45rem;  /* 26.5px・1か所 */
+  --fs-240: 2.4rem;   /* 43.8px・1か所 */
 }
+/* サイト全体の文字の大きさ。テーマは 1rem を 20px（本文 16px）にし，画面の幅が 1600px 以上で 22px，2000px 以上で 24px に大きくする。
+   ここでは，どの画面の幅でも 1rem を 18.25px（本文 14.6px）にする。見出しやメニューも rem で決めているので，同じ割合で小さくなる */
+html { font-size: 114.0625%; }
+@media screen and (min-width: 100em) { html { font-size: 114.0625%; } }
+@media screen and (min-width: 125em) { html { font-size: 114.0625%; } }
 
 /* ==========================================
    0. サイト全体の基準色
@@ -294,10 +299,11 @@ span.arithmatex mjx-mfrac {
 .md-typeset .problem-box__body p.problem-source { margin: 1.6em 0 0; padding-top: .8em; border-top: 1px solid var(--md-default-fg-color--lightest); color: var(--md-default-fg-color--light); }
 /* (1) の中の (a)，(b)：番号を1段下げ，間隔を詰める */
 .md-typeset .problem-box__body p.subq--sub { margin: .6em 0; }
-/* スマホ：問題のページは本文の左右の余白を 1.6rem（テーマの .8rem＋.8rem）にし，問題の枠と題名の下線の端をそろえる。
+/* スマホ：本文の左右の余白を 24px（外側 12px＋内側 12px）にし，問題の枠と題名の下線の端をそろえる。トップは別に決める。
   小問は番号の幅のぶら下げをやめ，番号を行頭に置いて2行目以降を1字だけ下げる */
 @media screen and (max-width: 600px) {
-  .md-content__inner:has(.problem-box) { padding-left: .8rem; padding-right: .8rem; }
+  .md-main .md-content__inner:not(:has(.home-head)) { margin-left: 12px; margin-right: 12px; padding-left: 12px; padding-right: 12px; }
+  .md-typeset .problem-box__body { padding-left: 14px; padding-right: 14px; }
   .md-typeset .problem-box__body p.subq { display: block; padding-left: 1em; text-indent: -1em; }
   .md-typeset .problem-box__body p.subq mjx-container { text-indent: 0; }
   .md-typeset .problem-box__body p.subq .subq__number { margin-right: .5em; }
