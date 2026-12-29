@@ -198,7 +198,7 @@
     return pages;
   };
 
-  const padTo4 = (pages, site) => { while (pages.length % 4) pages.push(newPage(site)); };
+  const padTo4 = (pages, site) => { while (pages.length % 4) pages.push(newPage(site)); return pages; };
   // 題名の下に置くもの：注意書き（問題の側だけ）と，院試過去問の出典の注（問題と解答の両方）
   // 出典の注は，問題の側では注意事項の最後の番号として入れる。解答・解説の側では「注」の段落にする
   let cites = [];
@@ -306,17 +306,18 @@
     // 図はサイトでは 1.4 倍に拡大して表示している。印刷では TikZ で描いたときの大きさに戻す
     flow.querySelectorAll("img").forEach((img) => { if (img.naturalWidth) img.style.width = `${(img.naturalWidth * 0.75 / 1.4).toFixed(1)}pt`; });
 
+    const books = [];
     if (opt.book) {
       // 冊子：問題と解答・解説に表紙をつけ，それぞれ 4 の倍数のページにそろえる
       const c1 = cover(false);
       const p1 = paginate(prob, false);
       number(p1);
       document.querySelectorAll("[data-page-count]").forEach((n) => { n.textContent = p1.length; });
-      padTo4([c1, ...p1], false);
+      books.push(padTo4([c1, ...p1], false));
       const c2 = cover(true);
       const p2 = paginate(ans, true);
       number(p2);
-      padTo4([c2, ...p2], true);
+      books.push(padTo4([c2, ...p2], true));
     } else {
       const first = newPage(false);
       first.querySelector(".page__body").append(...el(`<h1 class="exam-title">${opt.title}</h1>${notesHtml(false)}`));
@@ -332,11 +333,20 @@
     const total = document.querySelectorAll(".page").length;
     if (twoUp) {
       // B5 のページを 2 ページずつ 1 枚の用紙（.sheet）にまとめる
-      const all = [...document.querySelectorAll(".page")];
-      for (let k = 0; k < all.length; k += 2) {
-        const [sheet] = el('<div class="sheet"></div>');
-        all[k].before(sheet);
-        sheet.append(...all.slice(k, k + 2));
+      const sheet = (pair) => { const [s] = el('<div class="sheet"></div>'); s.append(...pair); document.getElementById("pages").append(s); };
+      if (opt.book) {
+        // 冊子は中とじの順に並べる。両面（短辺とじ）で印刷して重ね，真ん中で折ると B5 の冊子になる。
+        // n ページの冊子の k 枚目は，表が [n - 2k, 2k + 1]，裏が [2k + 2, n - 2k - 1] ページ（1 から数える）
+        books.forEach((b) => {
+          const n = b.length;
+          for (let k = 0; k < n / 4; k++) {
+            sheet([b[n - 1 - 2 * k], b[2 * k]]);
+            sheet([b[2 * k + 1], b[n - 2 - 2 * k]]);
+          }
+        });
+      } else {
+        const all = [...document.querySelectorAll(".page")];
+        for (let k = 0; k < all.length; k += 2) sheet(all.slice(k, k + 2));
       }
     }
     progress(1, twoUp ? `B4（B5 を2面）・${total} ページ・用紙 ${Math.ceil(total / 2)} 枚` : `${opt.paper}・${total} ページ`);
