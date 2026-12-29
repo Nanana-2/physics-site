@@ -39,12 +39,17 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 .page__body { height: 100%; overflow: hidden; }
 .page__foot { position: absolute; left: var(--margin-x); right: var(--margin-x); bottom: var(--foot); text-align: center; font-size: 9pt; }
 .page__site { position: absolute; right: 0; bottom: 0; font-size: 7pt; }
-@media screen { .pages { padding: 8mm 0; } .page { box-shadow: 0 1px 6px rgba(0, 0, 0, .25); } }
+/* B4（B5 を2面）：B5 のページを 2 ページずつ横に並べた 1 枚の用紙 */
+.sheet { display: flex; width: calc(2 * var(--paper-w)); height: var(--paper-h); margin: 0 auto 8mm; background: #fff; }
+.sheet > .page { margin: 0; flex: none; }
+@media screen { .pages { padding: 8mm 0; } .page, .sheet { box-shadow: 0 1px 6px rgba(0, 0, 0, .25); } .sheet > .page { box-shadow: none; } }
 @media print {
   html { background: #fff; }
   .toolbar { display: none; }
   .pages { padding: 0; zoom: 1 !important; }
   .page { margin: 0; break-after: page; }
+  .sheet { margin: 0; break-after: page; }
+  .sheet > .page { break-after: auto; }
 }
 
 /* 表題（プリント形式の1ページ目）と表紙（冊子形式） */

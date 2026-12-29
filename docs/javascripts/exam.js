@@ -1,5 +1,6 @@
-// 問題を印刷する：選んだ問題（6問まで）をブラウザに保存する（登録不要・この端末だけ）。
-// 問題を印刷するページ（exam.md）で，問題の選択と設定を受け持つ。
+// プリントを作る：選んだ問題（6問まで）をブラウザに保存する（登録不要・この端末だけ）。
+// プリントを作るページ（exam.md）で，問題の選択と設定を受け持つ。
+// ページの並びは「選んだ問題 → 印刷の設定 → 印刷のボタン → 問題を選ぶ（一覧）」。一覧は長いので一番下に置く。
 // 印刷用のページ（exam/print/）には，選んだ問題と設定を URL で渡す。
 // 院試過去問は problem-index.json の exams にあり，「院試過去問」のタブで年度と分野から選ぶ。
 (() => {
@@ -15,7 +16,7 @@
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
   const chosen = () => read(KEY, []).filter((id) => ID.test(id)).slice(0, MAX);
 
-  // 問題を印刷するページ
+  // プリントを作るページ
   const setupBuilder = async () => {
     const root = document.querySelector("[data-exam-builder]");
     if (!root) return;
@@ -29,25 +30,27 @@
     const base = new URL(".", location.href);
     const site = new URL("../", base);
     const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-    const label = (p) => `${Number(p.chapterSlug) || p.chapterSlug}-${Number(p.number.split("_")[1]) / 10}`;
+    // 問題番号は，サイトの一覧と同じく章の中で何番目かで付ける（ファイル名の番号を10で割ると 17-91 や 1-2.5 になる）
+    const ordinal = new Map();
+    { const seen = {}; data.problems.forEach((p) => { const k = `${p.subjectSlug}/${p.chapterSlug}`; seen[k] = (seen[k] || 0) + 1; ordinal.set(p.url, seen[k]); }); }
+    const label = (p) => `${Number(p.chapterSlug) || p.chapterSlug}-${ordinal.get(p.url)}`;
     const LEVELS = { "基本": 1, "標準": 2, "発展": 3 };
     const stars = (p) => { const n = LEVELS[p.difficulty] || 0; return `<span class="toc-row__stars${p.minor ? " stars--minor" : ""}" aria-label="難易度 ${n}/3"><span class="on">${"★".repeat(n)}</span><span class="off">${"☆".repeat(3 - n)}</span></span>`; };
 
     // URL に問題や設定があれば，それを読み込む（共有されたリンク）
     const params = new URLSearchParams(location.search);
-    const settings = Object.assign({ title: "", num: "mon", paper: "A4", book: "0", break: "0", notes: "", time: "", memos: [], notesOn: "0" }, read(SETTINGS, {}));
+    const settings = Object.assign({ title: "", num: "mon", paper: "A4", book: "0", break: "0", notes: "", time: "", memos: [] }, read(SETTINGS, {}));
     if (!Array.isArray(settings.memos)) settings.memos = [];
     delete settings.memo;
+    delete settings.notesOn;
     if (params.get("p")) write(KEY, params.get("p").split(",").filter((id) => ID.test(id) && byId.has(id)).slice(0, MAX));
     ["title", "num", "paper", "book", "break", "notes", "time"].forEach((k) => { if (params.has(k)) settings[k] = params.get(k); });
     if (params.has("memo")) settings.memos = params.getAll("memo").slice(0, MEMO_MAX);
-    if (params.has("notes") || params.has("memo")) settings.notesOn = "1";
     write(SETTINGS, settings);
 
     const query = () => {
       const q = new URLSearchParams({ p: chosen().join(","), title: settings.title || "物理学 問題", num: settings.num, paper: settings.paper, book: settings.book, break: settings.break });
-      // 注意書きは「入れる」を選んだときだけ渡す（「なし」にしても書いた内容は残しておく）
-      if (settings.notesOn !== "1") return `?${q.toString()}`;
+      // 注意書きは，チェックを入れた定型文と，書いた行だけを渡す
       const notes = noteKeys();
       if (notes.length) q.set("notes", notes.join(","));
       if (notes.includes("time")) q.set("time", settings.time);
@@ -57,14 +60,29 @@
     // 操作の結果は文で知らせない（選んだ問題の一覧と数が変わるので見ればわかる）。コピーだけはボタンの文字で知らせる
     const status = () => {};
 
-    // 分野のタブと章の選択。その範囲の問題を一覧にし，行の「追加」で選ぶ
+    // 区分のタブ・分野・章の選択。その範囲の問題を一覧にし，行のチェックボックスで選ぶ
     const subjects = [...new Map(index.map((p) => [p.subjectSlug, p.subject])).entries()];
     // 院試過去問のタブでは，章の行を年度（選択欄），難易度の行を分野（複数選ぶ）に替える
     const FIELD_ORDER = ["力学", "電磁気学", "熱力学", "量子力学", "統計力学", "物性物理学", "微積分", "線形代数", "微分方程式", "ベクトル解析", "積分変換", "複素関数", "特殊関数・変分法", "確率・統計"];
     const examFields = [...new Set(exams.flatMap((e) => e.fields))].sort((a, b) => (FIELD_ORDER.indexOf(a) + 99) % 99 - (FIELD_ORDER.indexOf(b) + 99) % 99);
     let examYear = "";
     let fields = new Set(examFields);
-    const dts = root.querySelectorAll(".exam-builder__filters dt");
+    const dts = root.querySelectorAll(".exam-builder__filters dt:not([data-sub-dt])");
+    // 分野は，区分（高校物理・大学物理・物理数学・院試過去問。上のメニューと同じ分け方）のタブと，その区分の分野のボタンの2段にする
+    const GROUPS = [["高校物理", (s) => /hs_/.test(s)], ["大学物理", (s) => /^0[1-6]/.test(s)], ["物理数学", (s) => /^(0[7-9]|1[0-4])/.test(s)], ["院試過去問", (s) => s === EXAM]];
+    const groupOf = (slug) => GROUPS.findIndex(([, f]) => f(slug));
+    const subBox = root.querySelector("[data-exam-subjects2]");
+    const subDt = root.querySelector("[data-sub-dt]");
+    const lastInGroup = {};
+    const renderTabs = () => {
+      const g = groupOf(subject);
+      lastInGroup[g] = subject;
+      tabs.innerHTML = GROUPS.map(([name], i) => `<button type="button" class="finder__subject${i === g ? " is-on" : ""}" data-group="${i}">${name}</button>`).join("");
+      const list = subjects.filter(([slug]) => groupOf(slug) === g);
+      const one = list.length < 2;
+      subBox.hidden = subDt.hidden = one;
+      subBox.innerHTML = one ? "" : list.map(([slug, name]) => `<button type="button" data-subject="${slug}" class="${slug === subject ? "is-on" : ""}">${esc(name.replace(/^高校/, ""))}</button>`).join("");
+    };
     const isExam = () => subject === EXAM;
     let subject = subjects[0][0];
     // 章と難易度はチェックで複数選ぶ。分野を替えると章はすべて選んだ状態に戻す
@@ -74,7 +92,6 @@
     const tabs = $("[data-exam-subjects]");
     let chapters = new Set();
     const levels = new Set(Object.keys(LEVELS));
-    tabs.innerHTML = subjects.map(([slug, name]) => `<button type="button" class="finder__subject finder__subject--${slug}" data-subject="${slug}">${esc(name)}</button>`).join("");
     const markChapters = () => {
       const all = chapterBox.querySelectorAll("[data-chapter]");
       all.forEach((b) => { const on = chapters.has(b.dataset.chapter); b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", String(on)); });
@@ -100,8 +117,7 @@
       markFields();
     };
     const fillChapters = () => {
-      tabs.querySelectorAll("button").forEach((b) => b.classList.toggle("is-on", b.dataset.subject === subject));
-      $("[data-exam-random-label]").textContent = `選んだ${isExam() ? "年度と分野" : "章と難易度"}からランダムに`;
+      renderTabs();
       if (isExam()) { fillExam(); return; }
       dts[0].textContent = "章";
       dts[1].textContent = "難易度";
@@ -122,16 +138,24 @@
     const row = (p, list, full) => {
       const id = idOf(p);
       const on = list.includes(id);
-      return `<div class="toc-row exam-builder__row${on ? " is-on" : ""}"><span class="toc-row__num">${p.exam ? `第${p.number}問` : label(p)}</span>`
-        + `<a class="toc-row__title" href="${new URL(p.url, site)}">${esc(p.title)}</a>${p.exam ? `<span class="exam-builder__fields">${esc(p.fields.join("・"))}</span>` : stars(p)}`
-        + `<button type="button" class="exam-builder__add" data-toggle="${id}"${!on && full ? " disabled" : ""}>${on ? "✓ 追加済み" : "＋ 追加"}</button></div>`;
+      // 行の左にチェックボックスを置き，行のどこを押しても入れる・外す（題名だけは問題のページを新しいタブで開く）
+      const off = !on && full;
+      return `<div class="toc-row exam-builder__row exam-builder__row--check${on ? " is-on" : ""}${off ? " is-full" : ""}" data-toggle="${id}" role="checkbox" aria-checked="${on}" tabindex="0">`
+        + `<span class="exam-builder__box2" aria-hidden="true"></span><span class="toc-row__num">${p.exam ? `第${p.number}問` : label(p)}</span>`
+        + `<a class="toc-row__title" href="${new URL(p.url, site)}" target="_blank" rel="noopener">${esc(p.title)}</a>${p.exam ? `<span class="exam-builder__fields">${esc(p.fields.join("・"))}</span>` : stars(p)}</div>`;
     };
     const renderList = () => {
       const list = chosen();
       const full = list.length >= MAX;
       const rows = inRange();
       let html = "", last = "";
+      let lastCh = "";
       rows.forEach((p) => {
+        // 章ごとに灰色の帯の見出しを置く
+        if (!p.exam && p.chapterSlug !== lastCh) {
+          lastCh = p.chapterSlug;
+          html += `<div class="exam-builder__ch-head">${esc(p.chapter)}</div>`;
+        }
         // 院試過去問は年度と科目ごとに見出しを置き，その年度の大問をまとめて加えるボタンを付ける
         if (p.exam && groupKey(p) !== last) {
           last = groupKey(p);
@@ -155,20 +179,31 @@
         status(`${add.length}問を加えました`);
         return;
       }
+      if (e.target.closest("a")) return;
       const b = e.target.closest("[data-toggle]");
-      if (!b) return;
+      if (!b || b.classList.contains("is-full")) return;
       const id = b.dataset.toggle;
       const list = chosen();
       write(KEY, list.includes(id) ? list.filter((x) => x !== id) : [...list, id].slice(0, MAX));
       renderChosen();
     });
-    tabs.addEventListener("click", (e) => {
+    const pick = (e) => {
+      const grp = e.target.closest("[data-group]");
+      if (grp) {
+        const g = Number(grp.dataset.group);
+        subject = lastInGroup[g] || subjects.find(([slug]) => groupOf(slug) === g)[0];
+        fillChapters();
+        renderList();
+        return;
+      }
       const b = e.target.closest("[data-subject]");
       if (!b) return;
       subject = b.dataset.subject;
       fillChapters();
       renderList();
-    });
+    };
+    tabs.addEventListener("click", pick);
+    subBox.addEventListener("click", pick);
     chapterBox.addEventListener("change", (e) => {
       if (!e.target.matches("[data-exam-year]")) return;
       examYear = e.target.value;
@@ -204,26 +239,37 @@
       renderList();
     });
 
-    // 範囲からランダムに選ぶ（すでに選んだ問題は除き，上限を超えない）。選んだ問題は問題番号の順に加える
-    const countSel = $("[data-exam-random-count]");
-    countSel.innerHTML = Array.from({ length: MAX }, (_, i) => i + 1).map((n) => `<option value="${n}"${n === 3 ? " selected" : ""}>${n}</option>`).join("");
+    // 範囲からランダムに1問選ぶ（すでに選んだ問題は除き，上限を超えない）
     $("[data-exam-random]").addEventListener("click", () => {
       const list = chosen();
       const room = MAX - list.length;
       if (room <= 0) { status(`すでに${MAX}問選んでいます`); return; }
       const pool = inRange().map(idOf).filter((id) => !list.includes(id));
       for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-      const order = new Map(index.map((p, i) => [idOf(p), i]));
-      const add = pool.slice(0, Math.min(Number(countSel.value), room)).sort((a, b) => order.get(a) - order.get(b));
+      const add = pool.slice(0, 1);
       write(KEY, [...list, ...add]);
       renderChosen();
       status(add.length ? `${add.length}問を加えました` : `選んだ${isExam() ? "年度と分野" : "章と難易度"}に加えられる問題がありません`);
     });
 
+    // 問題の一覧を見ていて選んだ問題が画面の外にあるあいだ，画面の下に数の帯を出す。押すと選んだ問題へ移る
+    const chosenBox = root.querySelector(".exam-builder__chosen-box");
+    const dock = document.createElement("button");
+    dock.type = "button";
+    dock.className = "exam-builder__dock";
+    dock.innerHTML = '<span>選んだ問題</span><span data-dock-count></span><span class="exam-builder__dock-go">見る ↑</span>';
+    document.body.appendChild(dock);
+    dock.addEventListener("click", () => chosenBox.scrollIntoView({ behavior: "smooth", block: "start" }));
+    const listEnd = root.querySelector("[data-exam-list]");
+    let chosenSeen = true, listSeen = false;
+    const showDock = () => dock.classList.toggle("is-shown", !chosenSeen && listSeen);
+    new IntersectionObserver(([e]) => { chosenSeen = e.isIntersecting; showDock(); }).observe(chosenBox);
+    new IntersectionObserver(([e]) => { listSeen = e.isIntersecting; showDock(); }).observe(listEnd);
     // 選んだ問題の一覧（並べ替え・外す）
     const renderChosen = () => {
       const list = chosen();
       $("[data-exam-count]").textContent = `${list.length} / ${MAX}`;
+      dock.querySelector("[data-dock-count]").textContent = `${list.length} / ${MAX}`;
       $("[data-exam-empty]").hidden = list.length > 0;
       $("[data-exam-clear]").hidden = !list.length;
       $("[data-exam-chosen]").innerHTML = list.map((id, i) => {
@@ -234,7 +280,8 @@
           + `<button type="button" data-down="${i}" aria-label="下へ"${i < list.length - 1 ? "" : " disabled"}>↓</button>`
           + `<button type="button" data-remove="${i}" aria-label="外す">×</button></span></div>`;
       }).join("");
-      $("[data-exam-notes]").hidden = settings.notesOn !== "1";
+      // 空いている枠も番号つきで並べ，ここに問題が入ることを見せる
+      $("[data-exam-chosen]").innerHTML += Array.from({ length: MAX - list.length }, (_, k) => `<div class="exam-builder__slot"><span class="toc-row__num">${list.length + k + 1}</span><span></span></div>`).join("");
       const open = $("[data-exam-open]");
       open.href = `print/${query()}`;
       open.classList.toggle("is-disabled", !list.length);
@@ -249,6 +296,14 @@
       else { const j = b.dataset.up !== undefined ? i - 1 : i + 1; [list[i], list[j]] = [list[j], list[i]]; }
       write(KEY, list);
       renderChosen();
+    });
+
+    // 「下の問題の一覧」は，押すと問題を選ぶ欄までなめらかに移る（上のヘッダーに隠れない位置で止める）
+    $("[data-jump-list]").addEventListener("click", (e) => {
+      e.preventDefault();
+      const head = document.querySelector(".md-header");
+      const y = $("#exam-pick").getBoundingClientRect().top + window.scrollY - (head ? head.offsetHeight : 0) - 16;
+      window.scrollTo({ top: y, behavior: "smooth" });
     });
 
     $("[data-exam-clear]").addEventListener("click", () => {
@@ -269,30 +324,47 @@
         settings[key] = b.dataset.value;
         write(SETTINGS, settings);
         mark();
+        if (key === "book") renderNoteList();
         renderChosen();
       });
       mark();
     });
 
-    // 注意書き：定型文は押すたびに入れる・外すを切り替える。合わせて4行を超えるものは押せなくする
+    // 注意書き：定型文は印刷される文のまま1行ずつ並べ，チェックボックスで入れる・外す。解答時間の欄は文の中に置く
     const notesBox = $("[data-exam-notes]");
     const noteKeys = () => settings.notes.split(",").filter((k) => NOTES.some(([key]) => key === k));
     const timeInput = $("[data-exam-time]");
     const memoInputs = [...root.querySelectorAll("[data-exam-memo]")];
     const markNotes = () => {
+      // 自由に書く行も左のチェックボックスで見せ，書いた行にチェックを入れる
+      memoInputs.forEach((x) => x.parentNode.classList.toggle("is-on", !!x.value.trim()));
       const keys = noteKeys();
       notesBox.querySelectorAll("[data-note]").forEach((b) => {
         const on = keys.includes(b.dataset.note);
         b.classList.toggle("is-on", on);
-        b.setAttribute("aria-pressed", String(on));
+        b.setAttribute(b.getAttribute("role") === "checkbox" ? "aria-checked" : "aria-pressed", String(on));
       });
       timeInput.disabled = !keys.includes("time");
-
     };
-    notesBox.querySelector("[data-exam-note-list]").innerHTML = NOTES.map(([key, name]) => `<button type="button" data-note="${key}">${name}</button>`).join("");
+    // 冊子を選ぶと，冊子の文に変わる
+    const renderNoteList = () => {
+      const list = notesBox.querySelector("[data-exam-note-list]");
+      const book = settings.book === "1";
+      const text = {
+        open: book ? "試験開始の合図があるまで，この問題冊子を開いてはいけません。" : "試験開始の合図があるまで，問題を見てはいけません。",
+        time: "解答時間は <span data-time-slot></span> 分です。",
+        pages: book ? "この問題冊子は，表紙を除いて ○ ページあります。" : "問題は ○ ページあります。",
+        sheet: "解答は，別紙の解答用紙に書きなさい。",
+      };
+      list.innerHTML = NOTES.map(([key]) => `<div class="exam-builder__note-row" data-note="${key}" role="checkbox" tabindex="0"><span>${text[key]}</span></div>`).join("");
+      list.querySelector("[data-time-slot]").replaceWith(timeInput);
+      markNotes();
+    };
+    renderNoteList();
     timeInput.value = settings.time;
     memoInputs.forEach((input, i) => { input.value = settings.memos[i] || ""; });
     notesBox.addEventListener("click", (e) => {
+      if (e.target.closest("input")) return;
       const b = e.target.closest("[data-note]");
       if (!b) return;
       const keys = noteKeys();

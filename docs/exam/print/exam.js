@@ -8,13 +8,14 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // 用紙の大きさと余白（上下，左右，ページ番号の下端からの位置）。B5 は日本の B5（JIS）。
   // 余白は LaTeX（jsarticle）の A4 の標準に合わせ，B5 は用紙の大きさに比例させる
+  // B4 は B5 で組んだページを 2 ページずつ B4 の横向き（364 × 257 mm）に並べる
   const PAPER = { A4: [210, 297, 35, 25, 20], B5: [182, 257, 30, 22, 17] };
   const q = new URLSearchParams(location.search);
   const ids = (q.get("p") || "").split(",").filter((id) => /^[0-9a-z_-]+\/[0-9a-z_-]+\/[0-9A-Za-z_]+$/.test(id)).slice(0, MAX);
   const opt = {
     title: (q.get("title") || "物理学 問題").replace(/[<>&"]/g, ""),
     num: ["box", "dai", "mon"].includes(q.get("num")) ? q.get("num") : "mon",
-    paper: q.get("paper") === "B5" ? "B5" : "A4",
+    paper: ["B5", "B4"].includes(q.get("paper")) ? q.get("paper") : "A4",
     breakEach: q.get("break") === "1",
     book: q.get("book") === "1",
     notes: (q.get("notes") || "").split(","),
@@ -197,7 +198,7 @@
     return pages;
   };
 
-  const padTo4 = (pages, site) => { while (pages.length % 4) pages.push(newPage(site)); };
+  const padTo4 = (pages, site) => { while (pages.length % 4) pages.push(newPage(site)); return pages; };
   // 題名の下に置くもの：注意書き（問題の側だけ）と，院試過去問の出典の注（問題と解答の両方）
   // 出典の注は，問題の側では注意事項の最後の番号として入れる。解答・解説の側では「注」の段落にする
   let cites = [];
@@ -218,7 +219,7 @@
   // スマホなど画面が用紙より狭いときは，画面の上だけ縮めて見せる（印刷には影響しない）
   const fitScreen = () => {
     const pages = document.getElementById("pages");
-    const page = pages.querySelector(".page");
+    const page = pages.querySelector(".sheet") || pages.querySelector(".page");
     if (!page) return;
     pages.style.zoom = "";
     const scale = Math.min(1, (document.documentElement.clientWidth - 16) / page.offsetWidth);
@@ -248,10 +249,11 @@
   const build = async () => {
     document.querySelector("[data-back]").href = `../${location.search}`;
     if (!ids.length) { status(""); document.getElementById("pages").innerHTML = '<p class="message">問題が選ばれていません。問題を印刷するページで問題を選んでください。</p>'; return; }
-    const [w, h, my, mx, foot] = PAPER[opt.paper];
+    const twoUp = opt.paper === "B4";
+    const [w, h, my, mx, foot] = PAPER[twoUp ? "B5" : opt.paper];
     const css = { "--paper-w": w, "--paper-h": h, "--margin-y": my, "--margin-x": mx, "--foot": foot };
     Object.entries(css).forEach(([k, v]) => document.documentElement.style.setProperty(k, `${v}mm`));
-    document.getElementById("paper").textContent = `@page { size: ${w}mm ${h}mm; margin: 0; }`;
+    document.getElementById("paper").textContent = `@page { size: ${twoUp ? 2 * w : w}mm ${h}mm; margin: 0; }`;
     document.title = `${opt.title}｜Practice Physics`;
 
     const base = new URL("../../", location.href);
@@ -304,29 +306,50 @@
     // 図はサイトでは 1.4 倍に拡大して表示している。印刷では TikZ で描いたときの大きさに戻す
     flow.querySelectorAll("img").forEach((img) => { if (img.naturalWidth) img.style.width = `${(img.naturalWidth * 0.75 / 1.4).toFixed(1)}pt`; });
 
+    const books = [];
     if (opt.book) {
       // 冊子：問題と解答・解説に表紙をつけ，それぞれ 4 の倍数のページにそろえる
       const c1 = cover(false);
       const p1 = paginate(prob, false);
       number(p1);
       document.querySelectorAll("[data-page-count]").forEach((n) => { n.textContent = p1.length; });
-      padTo4([c1, ...p1], false);
+      books.push(padTo4([c1, ...p1], false));
       const c2 = cover(true);
       const p2 = paginate(ans, true);
       number(p2);
-      padTo4([c2, ...p2], true);
+      books.push(padTo4([c2, ...p2], true));
     } else {
       const first = newPage(false);
       first.querySelector(".page__body").append(...el(`<h1 class="exam-title">${opt.title}</h1>${notesHtml(false)}`));
       const p1 = paginate(prob, false, first);
       document.querySelectorAll("[data-page-count]").forEach((n) => { n.textContent = p1.length; });
+      // B4 に 2 ページずつ並べるときは，解答・解説が新しい用紙から始まるよう，問題のページを偶数にそろえる
+      if (twoUp && p1.length % 2) newPage(false);
       const head = [{ node: el('<h1 class="exam-title">解答・解説</h1>')[0], keep: true }, ...el(notesHtml(true) || "<i></i>").filter((n) => n.tagName === "P").map((node) => ({ node, keep: true }))];
       const p2 = paginate([...head, ...ans], true);
       number([...p1, ...p2]);
     }
     flow.remove();
     const total = document.querySelectorAll(".page").length;
-    progress(1, `${opt.paper}・${total} ページ`);
+    if (twoUp) {
+      // B5 のページを 2 ページずつ 1 枚の用紙（.sheet）にまとめる
+      const sheet = (pair) => { const [s] = el('<div class="sheet"></div>'); s.append(...pair); document.getElementById("pages").append(s); };
+      if (opt.book) {
+        // 冊子は中とじの順に並べる。両面（短辺とじ）で印刷して重ね，真ん中で折ると B5 の冊子になる。
+        // n ページの冊子の k 枚目は，表が [n - 2k, 2k + 1]，裏が [2k + 2, n - 2k - 1] ページ（1 から数える）
+        books.forEach((b) => {
+          const n = b.length;
+          for (let k = 0; k < n / 4; k++) {
+            sheet([b[n - 1 - 2 * k], b[2 * k]]);
+            sheet([b[2 * k + 1], b[n - 2 - 2 * k]]);
+          }
+        });
+      } else {
+        const all = [...document.querySelectorAll(".page")];
+        for (let k = 0; k < all.length; k += 2) sheet(all.slice(k, k + 2));
+      }
+    }
+    progress(1, twoUp ? `B4（B5 を2面）・${total} ページ・用紙 ${Math.ceil(total / 2)} 枚` : `${opt.paper}・${total} ページ`);
     const button = document.querySelector("[data-print]");
     button.disabled = false;
     button.addEventListener("click", () => window.print());
