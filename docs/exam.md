@@ -49,7 +49,7 @@ hide:
   </section>
 
   <div class="exam-builder__actions">
-    <a class="exam-builder__open" data-exam-open href="print/" target="_blank" rel="noopener">印刷用のページを開く</a>
+    <a class="exam-builder__open" data-exam-open href="print/" target="_blank" rel="noopener">プリントを作成する</a>
     <button type="button" class="exam-builder__chip" data-exam-share>このセットのリンクをコピー</button>
   </div>
   <p class="exam-builder__note">院試過去問を選んだときは，題名の下に出典の注が入ります。</p>

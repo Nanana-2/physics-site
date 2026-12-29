@@ -1897,6 +1897,12 @@ html { scroll-behavior: smooth; }
 .md-typeset a.exam-builder__open:is(:hover, :focus-visible) { background-size: 100% 100%; color: #1f1f1f; }
 [data-md-color-scheme="slate"] .md-typeset a.exam-builder__open { background-color: #4b4b4b; }
 .md-typeset a.exam-builder__open.is-disabled { opacity: .45; }
+/* 「プリントを作成する」は，トップの入口のボタンと同じ左下の黄色の三角で少しだけ目立たせる */
+.md-typeset a.exam-builder__open { position: relative; isolation: isolate; }
+.md-typeset a.exam-builder__open::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--site-star);
+  clip-path: polygon(0 100%, 0 calc(100% - .7rem), .7rem 100%);
+}
 .md-typeset .exam-builder__status { font-size: var(--fs-70); color: var(--md-default-fg-color--light); }
 .md-typeset .exam-builder__note { font-size: var(--fs-66); color: var(--md-typeset-color); }
 /* PC：ほかの一覧ページと同じく，見出しを左の列，中身を右の列に並べる。見出しの外に置くもの（ボタンと注記）は右の列にそろえる */
@@ -2823,21 +2829,24 @@ html { scroll-behavior: smooth; }
 :root .md-typeset .exam-builder__slot { padding: 0 .2rem; }
 :root .md-typeset .exam-builder__slot > span:last-child { height: 1.5rem; }
 @media (min-width: 1100px) { :root .md-typeset .exam-builder__slot { padding: 0; } }
-/* 問題の一覧を見ていて選んだ問題が画面の外にあるあいだ出す「選んだ問題」のボタン。押すと選んだ問題へ戻る。
-   スマホ・タブレットは画面の下の帯，PC は右下の「トップへ」の左に並ぶ小さな丸いボタン。どちらも少し透かす */
+/* 問題の一覧を見ていて選んだ問題が画面の外にあるあいだ出す欄。左は選んだ問題へ戻るボタン，右は印刷用のページを開く「作成する」。
+   スマホ・タブレットは画面の下の帯，PC は右下の小さな丸い欄。どちらも少し透かす。「作成する」は白地にして色だけで目立たせる */
 .exam-builder__dock {
-  position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: .8em;
-  padding: .75rem 1.2rem calc(.75rem + env(safe-area-inset-bottom)); border: none; background: rgba(31, 31, 31, .9); color: #fff;
-  font: inherit; font-size: .8rem; text-align: left; cursor: pointer;
+  position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: .6rem;
+  padding: .55rem .8rem calc(.55rem + env(safe-area-inset-bottom)) 0; background: rgba(31, 31, 31, .9); color: #fff; font-size: .8rem;
   transform: translateY(100%); transition: transform .2s ease;
 }
 .exam-builder__dock.is-shown { transform: none; }
+.exam-builder__dock-back {
+  flex: 1; display: flex; align-items: center; gap: .8em; min-width: 0; padding: .2rem 0 .2rem 1.2rem; border: none; background: none; color: inherit;
+  font: inherit; text-align: left; cursor: pointer;
+}
 .exam-builder__dock-up { display: none; }
 .exam-builder__dock-go { margin-left: auto; }
-/* 帯が出ているあいだは，「トップへ」のボタンを帯の上に上げる */
-@media (max-width: 1099px) {
-  body:has(.exam-builder__dock.is-shown) .md-top { inset: auto 1rem calc(3.4rem + env(safe-area-inset-bottom)) auto !important; }
-}
+.exam-builder__dock-make { flex: none; padding: .35rem 1.1rem; border-radius: 1rem; background: #fff; color: #1f1f1f !important; text-decoration: none; }
+.exam-builder__dock-make.is-disabled { opacity: .45; cursor: default; }
+/* このページでは「トップへ」を出さない（選んだ問題へ戻るボタンが代わりになる） */
+body:has(.exam-builder__dock) .md-top { display: none !important; }
 /* 選んだ問題の行の分野・章の行は外す（題名だけにする） */
 :root .md-typeset .exam-builder__chosen-box .exam-builder__meta { display: none; }
 /* 選んだ問題を一番上の節にする（見出しは他の節と同じ形） */
@@ -2848,7 +2857,7 @@ html { scroll-behavior: smooth; }
 :root .md-typeset .exam-builder__chosen-box.is-top > .toc-chapter__head .exam-builder__count { font-size: var(--fs-72); opacity: .75; }
 :root .md-typeset .exam-builder > .exam-builder__actions { margin-bottom: 1rem; }
 @media (min-width: 1100px) {
-  :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top { display: grid; grid-template-columns: 17rem 1fr; }
+  :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top { display: grid; grid-template-columns: 14rem minmax(0, 1fr); }
   :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top > .toc-chapter__head { grid-column: 1; }
   :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top > .toc-chapter__body { grid-column: 2; }
   :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top [data-exam-chosen] .exam-builder__row { grid-template-columns: 2.6rem 1fr auto; gap: .6rem; padding: .45rem .2rem; }
@@ -2856,14 +2865,14 @@ html { scroll-behavior: smooth; }
 }
 @media (min-width: 1100px) {
   .exam-builder__dock {
-    left: auto; right: 4.5rem; bottom: 1.2rem; height: 2.9rem; gap: .5em; padding: 0 1.2rem; border-radius: 1.45rem;
+    left: auto; right: 1rem; bottom: 1.2rem; height: 2.9rem; gap: .2rem; padding: 0 .35rem 0 0; border-radius: 1.45rem;
     box-shadow: 0 .2rem .7rem rgba(0, 0, 0, .22); font-size: .7rem;
-    opacity: 0; transform: translateY(.8rem); pointer-events: none; transition: opacity .3s, transform .3s, background .3s, right .3s;
+    opacity: 0; transform: translateY(.8rem); pointer-events: none; transition: opacity .3s, transform .3s;
   }
   .exam-builder__dock.is-shown { opacity: 1; transform: none; pointer-events: auto; }
-  .exam-builder__dock.is-shown:is(:hover, :focus-visible) { background: #383838; transform: translateY(-.15rem); }
-  /* 「トップへ」が隠れているあいだは，その位置（右端）に寄せる */
-  body:has(.md-top[hidden]) .exam-builder__dock, body:has(.md-top--hidden) .exam-builder__dock { right: 1rem; }
+  .exam-builder__dock-back { height: 100%; gap: .5em; padding: 0 .9rem 0 1.2rem; border-radius: 1.45rem 0 0 1.45rem; }
+  .exam-builder__dock-back:is(:hover, :focus-visible) { background: rgba(255, 255, 255, .1); }
+  .exam-builder__dock-make { padding: .45rem 1rem; border-radius: 1.1rem; }
   .exam-builder__dock-up { display: inline; }
   .exam-builder__dock-go { display: none; }
 }
@@ -2880,3 +2889,30 @@ html { scroll-behavior: smooth; }
 :root .md-typeset .exam-builder__notes-field--memo.is-on > span::before { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; }
 :root [data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-field--memo.is-on > span { background: #d0d0d0; border-color: #d0d0d0; }
 :root [data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-field--memo.is-on > span::before { color: #1f1f1f; }
+
+/* チェックを入れたときの動き：四角が小さく弾み，周りに薄い輪が広がって消える（exam.js が is-pop を付ける） */
+@keyframes exam-check-pop {
+  0% { transform: scale(.6); box-shadow: 0 0 0 0 rgba(31, 31, 31, .28); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); box-shadow: 0 0 0 .6em rgba(31, 31, 31, 0); }
+}
+@keyframes exam-check-pop-dark {
+  0% { transform: scale(.6); box-shadow: 0 0 0 0 rgba(255, 255, 255, .3); }
+  55% { transform: scale(1.12); }
+  100% { transform: scale(1); box-shadow: 0 0 0 .6em rgba(255, 255, 255, 0); }
+}
+:root .md-typeset .exam-builder__row--check.is-on.is-pop .exam-builder__box2,
+:root .md-typeset .exam-builder__filters .exam-builder__check.is-on.is-pop::before,
+:root .md-typeset .exam-builder__note-row.is-on.is-pop::before,
+:root .md-typeset .exam-builder__notes-field--memo.is-on.is-pop > span { animation: exam-check-pop .32s ease-out; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__row--check.is-on.is-pop .exam-builder__box2,
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__filters .exam-builder__check.is-on.is-pop::before,
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__note-row.is-on.is-pop::before,
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-field--memo.is-on.is-pop > span { animation-name: exam-check-pop-dark; }
+@media (prefers-reduced-motion: reduce) {
+  :root .md-typeset .exam-builder .is-pop .exam-builder__box2, :root .md-typeset .exam-builder .is-pop::before, :root .md-typeset .exam-builder .is-pop > span { animation: none !important; }
+}
+/* PC では，選んだ問題の見出しもほかの節の見出しと同じく画面に付いてくる */
+@media (min-width: 1100px) {
+  :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top > .toc-chapter__head { position: sticky; top: 7rem; align-self: start; margin-top: 0; padding-top: .2rem; }
+}

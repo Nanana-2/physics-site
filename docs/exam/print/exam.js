@@ -217,13 +217,33 @@
   const number = (pages) => pages.forEach((p, i) => { p.querySelector(".page__no").textContent = i + 1; });
 
   // スマホなど画面が用紙より狭いときは，画面の上だけ縮めて見せる（印刷には影響しない）
+  // 画面での表示の倍率。印刷には影響しない。初めは用紙1枚（B4 の2面なら見開き）が画面に収まる大きさにする。
+  // スマホのように縦長の画面では高さに合わせると小さすぎるので，幅だけに合わせる
+  let zoom = null; // null は「全体」，数は倍率
+  const fitScale = () => {
+    const page = document.querySelector("#pages .sheet") || document.querySelector("#pages .page");
+    if (!page) return 1;
+    const w = (document.documentElement.clientWidth - 32) / page.offsetWidth;
+    if (document.documentElement.clientWidth < 700) return Math.min(1, w);
+    const toolbar = document.querySelector(".toolbar").offsetHeight;
+    const h = (window.innerHeight - toolbar - 48) / page.offsetHeight;
+    return Math.min(w, h);
+  };
   const fitScreen = () => {
     const pages = document.getElementById("pages");
-    const page = pages.querySelector(".sheet") || pages.querySelector(".page");
-    if (!page) return;
     pages.style.zoom = "";
-    const scale = Math.min(1, (document.documentElement.clientWidth - 16) / page.offsetWidth);
-    if (scale < 1) pages.style.zoom = scale;
+    const scale = zoom ?? fitScale();
+    pages.style.zoom = scale;
+    const label = document.querySelector("[data-zoom-label]");
+    if (label) label.textContent = `${Math.round(scale * 100)}%`;
+    const fit = document.querySelector("[data-zoom-fit]");
+    if (fit) fit.setAttribute("aria-pressed", zoom === null ? "true" : "false");
+  };
+  const STEPS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
+  const stepZoom = (dir) => {
+    const now = zoom ?? fitScale();
+    const next = dir > 0 ? STEPS.find((v) => v > now + 0.001) : [...STEPS].reverse().find((v) => v < now - 0.001);
+    if (next) { zoom = next; fitScreen(); }
   };
 
   // 数式の大きさを px に固定する。MathJax は数式の幅と高さを ex で書くので，そのままでは周りのフォントの
@@ -254,7 +274,7 @@
     const css = { "--paper-w": w, "--paper-h": h, "--margin-y": my, "--margin-x": mx, "--foot": foot };
     Object.entries(css).forEach(([k, v]) => document.documentElement.style.setProperty(k, `${v}mm`));
     document.getElementById("paper").textContent = `@page { size: ${twoUp ? 2 * w : w}mm ${h}mm; margin: 0; }`;
-    document.title = `${opt.title}｜Practice Physics`;
+    document.title = opt.title;
 
     const base = new URL("../../", location.href);
     let loaded = 0;
@@ -353,8 +373,26 @@
     const button = document.querySelector("[data-print]");
     button.disabled = false;
     button.addEventListener("click", () => window.print());
+    // ブラウザーだけで PDF のファイルを直接作る方法はない（数式と書体をそのまま埋め込めない）ので，
+    // 印刷の画面を開き，送信先を「PDF に保存」にするよう一言添える。ファイル名には題名が入る
+    const pdf = document.querySelector("[data-pdf]");
+    pdf.disabled = false;
+    pdf.addEventListener("click", () => {
+      let hint = document.querySelector(".toolbar__hint");
+      if (!hint) {
+        hint = document.createElement("p");
+        hint.className = "toolbar__hint";
+        hint.textContent = "印刷の画面で，送信先（プリンター）を「PDF に保存」にしてください。";
+        document.querySelector(".toolbar").appendChild(hint);
+      }
+      setTimeout(() => window.print(), 300);
+    });
     fitScreen();
     window.addEventListener("resize", fitScreen);
+    document.querySelector("[data-zoom-out]").addEventListener("click", () => stepZoom(-1));
+    document.querySelector("[data-zoom-in]").addEventListener("click", () => stepZoom(1));
+    document.querySelector("[data-zoom-fit]").addEventListener("click", () => { zoom = null; fitScreen(); });
+    document.querySelector("[data-zoom]").hidden = false;
     document.body.dataset.ready = "1";
   };
   build().catch(() => status("問題を読み込めませんでした。時間をおいて開き直してください。"));

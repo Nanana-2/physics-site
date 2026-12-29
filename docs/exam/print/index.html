@@ -6,19 +6,26 @@
 <meta name="robots" content="noindex">
 <title>問題の印刷｜Practice Physics</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
-<link rel="stylesheet" href="exam.css?v=20261229a">
+<link rel="stylesheet" href="exam.css?v=20261229c">
 <style id="paper"></style>
 </head>
 <body>
 <div class="toolbar">
   <a class="toolbar__back" href="../" data-back>← プリントを作るページへ</a>
   <span class="toolbar__status" data-status>組んでいます…</span>
+  <span class="toolbar__zoom" data-zoom hidden>
+    <button type="button" data-zoom-out aria-label="縮小">−</button>
+    <span data-zoom-label>100%</span>
+    <button type="button" data-zoom-in aria-label="拡大">＋</button>
+    <button type="button" class="toolbar__fit" data-zoom-fit aria-pressed="true">全体</button>
+  </span>
+  <button type="button" class="toolbar__pdf" data-pdf disabled title="印刷の画面で，送信先を「PDF に保存」にしてください">PDF で保存</button>
   <button type="button" class="toolbar__print" data-print disabled>印刷する</button>
   <div class="toolbar__progress" data-progress><span></span></div>
 </div>
 <div id="flow" class="flow" aria-hidden="true"></div>
 <main id="pages" class="pages"></main>
-<script src="exam.js?v=20261229c"></script>
+<script src="exam.js?v=20261229e"></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js" async></script>
 </body>
 </html>

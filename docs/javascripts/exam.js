@@ -241,12 +241,26 @@
 
     // 問題の一覧を見ていて選んだ問題が画面の外にあるあいだ，画面の下に数の帯を出す。押すと選んだ問題へ移る
     const chosenBox = root.querySelector(".exam-builder__chosen-box");
-    const dock = document.createElement("button");
-    dock.type = "button";
+    // チェックを入れたときだけ，チェックボックスを小さく弾ませる（Google フォームのような動き）。
+    // 一覧や章の欄は押すたびに作り直すので，作り直したあとで同じ項目を探して印を付ける
+    const pop = (el) => { el.classList.remove("is-pop"); void el.offsetWidth; el.classList.add("is-pop"); };
+    const POP_KEYS = ["toggle", "chapter", "level", "field", "note"];
+    root.addEventListener("click", (e) => {
+      const t = e.target.closest(POP_KEYS.map((k) => `[data-${k}]`).join(","));
+      if (!t || e.target.closest("a")) return;
+      const k = POP_KEYS.find((x) => t.dataset[x] !== undefined);
+      const sel = `[data-${k}="${CSS.escape(t.dataset[k])}"]`;
+      setTimeout(() => { const el = root.querySelector(sel); if (el && el.classList.contains("is-on")) pop(el); }, 0);
+    }, true);
+
+    // 右に「作成する」を並べ，一覧から直接印刷用のページを開けるようにする
+    const dock = document.createElement("div");
     dock.className = "exam-builder__dock";
-    dock.innerHTML = '<span class="exam-builder__dock-up" aria-hidden="true">↑</span><span>選んだ問題</span><span data-dock-count></span><span class="exam-builder__dock-go">上に戻る ↑</span>';
+    dock.innerHTML = '<button type="button" class="exam-builder__dock-back"><span class="exam-builder__dock-up" aria-hidden="true">↑</span><span>選んだ問題</span><span data-dock-count></span><span class="exam-builder__dock-go">上に戻る ↑</span></button>'
+      + '<a class="exam-builder__dock-make" data-dock-make href="print/" target="_blank" rel="noopener">作成する</a>';
     document.body.appendChild(dock);
-    dock.addEventListener("click", () => chosenBox.scrollIntoView({ behavior: "smooth", block: "start" }));
+    dock.querySelector(".exam-builder__dock-back").addEventListener("click", () => chosenBox.scrollIntoView({ behavior: "smooth", block: "start" }));
+    dock.querySelector("[data-dock-make]").addEventListener("click", (e) => { if (!chosen().length) e.preventDefault(); });
     const listEnd = root.querySelector("[data-exam-list]");
     let chosenSeen = true, listSeen = false;
     const showDock = () => dock.classList.toggle("is-shown", !chosenSeen && listSeen);
@@ -272,6 +286,9 @@
       const open = $("[data-exam-open]");
       open.href = `print/${query()}`;
       open.classList.toggle("is-disabled", !list.length);
+      const make = dock.querySelector("[data-dock-make]");
+      make.href = open.href;
+      make.classList.toggle("is-disabled", !list.length);
       renderList();
     };
     $("[data-exam-chosen]").addEventListener("click", (e) => {
@@ -324,7 +341,11 @@
     const memoInputs = [...root.querySelectorAll("[data-exam-memo]")];
     const markNotes = () => {
       // 自由に書く行も左のチェックボックスで見せ，書いた行にチェックを入れる
-      memoInputs.forEach((x) => x.parentNode.classList.toggle("is-on", !!x.value.trim()));
+      memoInputs.forEach((x) => {
+        const was = x.parentNode.classList.contains("is-on");
+        x.parentNode.classList.toggle("is-on", !!x.value.trim());
+        if (!was && x.value.trim()) pop(x.parentNode);
+      });
       const keys = noteKeys();
       notesBox.querySelectorAll("[data-note]").forEach((b) => {
         const on = keys.includes(b.dataset.note);
