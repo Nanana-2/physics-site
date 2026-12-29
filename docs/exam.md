@@ -8,7 +8,7 @@ hide:
 
 # プリントを作る
 
-院試過去問を含むサイト内のすべての問題から好きな問題を選んで，問題用紙と解答・解説の別冊を印刷できます。
+院試過去問を含むサイト内のすべての問題から好きな問題を選んで，問題用紙と解答・解説の別冊を作成できます。
 
 <div class="toc exam-builder" data-exam-builder data-index-url="../problem-index.json" markdown="0">
   <section class="toc-chapter">
