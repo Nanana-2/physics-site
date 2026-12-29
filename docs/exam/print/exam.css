@@ -26,10 +26,17 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 .toolbar__pdf { padding: 6px 14px; border: none; border-radius: 3px; background: rgba(255, 255, 255, .15); color: #fff; font: inherit; cursor: pointer; }
 .toolbar__pdf:disabled { opacity: .5; cursor: default; }
 .toolbar__pdf, .toolbar__print { flex: none; white-space: nowrap; }
+/* 画面での拡大・縮小（印刷には影響しない） */
+.toolbar__zoom { display: flex; align-items: center; gap: 4px; margin-right: 8px; }
+.toolbar__zoom[hidden] { display: none; }
+.toolbar__zoom button { min-width: 30px; padding: 6px 8px; border: none; border-radius: 3px; background: rgba(255, 255, 255, .15); color: #fff; font: inherit; line-height: 1; cursor: pointer; }
+.toolbar__zoom [data-zoom-label] { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
+.toolbar__zoom .toolbar__fit { margin-left: 4px; padding: 6px 12px; }
+.toolbar__zoom .toolbar__fit[aria-pressed="true"] { background: #fff; color: #1a1a1a; }
 /* スマホでは，戻るリンクを短くし，ページ数の表示を外して1行に収める */
 @media (max-width: 600px) {
   .toolbar { gap: 8px; padding: 8px 10px; }
-  .toolbar__status { display: none; }
+  .toolbar__status, .toolbar__zoom { display: none; }
   .toolbar__back { flex: 1; font-size: 0; }
   .toolbar__back::before { content: "← 戻る"; font-size: 14px; }
 }
