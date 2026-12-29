@@ -218,98 +218,80 @@
 
   // 画面での表示の倍率。印刷には影響しない。初めは用紙1枚（B4 の2面なら見開き）が画面に収まる大きさにする。
   // スマホのように縦長の画面では高さに合わせると小さすぎるので，幅だけに合わせる。
+  // 拡大・縮小は transform だけで行い，用紙の中身は組み直さない（組み直すと文字と数式が多くて重い）。
+  // transform は場所を取らないので，拡大したぶんの大きさを外側の箱（.sizer）に持たせ，スクロールできる範囲を合わせる。
   // 用紙は操作欄の下の枠（.viewport）の中でスクロールするので，拡大しても操作欄は動かない
   let zoom = null; // null は「全体」，数は倍率
+  let scale = 1, natural = null;
   const viewport = () => document.querySelector(".viewport");
+  const sizer = () => document.querySelector(".sizer");
+  const pagesEl = () => document.getElementById("pages");
+  const measure = () => { const p = pagesEl(); natural = [p.offsetWidth, p.offsetHeight]; };
   const fitScale = () => {
     const page = document.querySelector("#pages .sheet") || document.querySelector("#pages .page");
     const v = viewport();
     if (!page) return 1;
-    const w = (v.clientWidth - 32) / page.offsetWidth;
+    const w = (v.clientWidth - 16) / natural[0];
     if (v.clientWidth < 700) return Math.min(1, w);
-    const h = (v.clientHeight - 48) / page.offsetHeight;
+    const h = (v.clientHeight - 16) / (page.offsetHeight + 60);
     return Math.min(w, h);
   };
-  const applyZoom = (scale) => {
-    document.getElementById("pages").style.zoom = scale;
+  const applyZoom = (next) => {
+    scale = next;
+    pagesEl().style.transform = `scale(${next})`;
+    const box = sizer();
+    box.style.width = `${natural[0] * next}px`;
+    box.style.height = `${natural[1] * next}px`;
     const label = document.querySelector("[data-zoom-label]");
-    if (label) label.textContent = `${Math.round(scale * 100)}%`;
+    if (label) label.textContent = `${Math.round(next * 100)}%`;
     const fit = document.querySelector("[data-zoom-fit]");
     if (fit) fit.setAttribute("aria-pressed", zoom === null ? "true" : "false");
   };
-  const fitScreen = () => { document.getElementById("pages").style.zoom = ""; applyZoom(zoom ?? fitScale()); };
-  // (x, y) は枠の中の位置。その位置にある紙の上の点が，拡大・縮小のあとも同じ場所に来るようにする。
-  // 用紙は画面より狭いと中央に寄るので，倍率から計算せず，最初の用紙の位置を測ってそろえる
+  const fitScreen = () => { if (!natural) measure(); applyZoom(zoom ?? fitScale()); };
+  // (x, y) は枠の中の位置。その位置にある紙の上の点が，拡大・縮小のあとも同じ場所に来るようにする
   const zoomAt = (next, x, y) => {
-    const v = viewport();
-    const pages = document.getElementById("pages");
-    const ref = pages.querySelector(".sheet, .page") || pages;
-    const vr = v.getBoundingClientRect();
-    const now = Number(pages.style.zoom) || 1;
-    next = Math.max(0.25, Math.min(3, next));
-    const r0 = ref.getBoundingClientRect();
-    const u = (vr.left + x - r0.left) / now, w = (vr.top + y - r0.top) / now;
+    const v = viewport(), box = sizer();
+    next = Math.max(0.2, Math.min(3, next));
+    const vr = v.getBoundingClientRect(), r0 = box.getBoundingClientRect();
+    const u = (vr.left + x - r0.left) / scale, w = (vr.top + y - r0.top) / scale;
     zoom = next;
     applyZoom(next);
-    const r1 = ref.getBoundingClientRect();
+    const r1 = box.getBoundingClientRect();
     v.scrollLeft += r1.left + u * next - (vr.left + x);
     v.scrollTop += r1.top + w * next - (vr.top + y);
   };
   // つまんで拡大・縮小する。PC はトラックパッドのピンチと Ctrl＋ホイール（Chrome・Edge・Firefox は Ctrl つきのホイール，
-  // Safari は gesture のイベント），スマホ・タブレットは2本指のピンチ。
-  // 倍率（zoom）を変えると用紙の中身を全部組み直して重いので，つまんでいるあいだは transform で絵だけを拡大・縮小し，
-  // 指を離したとき（PC は手を止めたとき）に倍率を確定する
+  // Safari は gesture のイベント），スマホ・タブレットは2本指のピンチ。画面の描き直しは1コマに1回にまとめる
   const setupPinch = () => {
     const v = viewport();
-    const pages = document.getElementById("pages");
     const rel = (cx, cy) => { const r = v.getBoundingClientRect(); return [cx - r.left, cy - r.top]; };
-    const cur = () => Number(pages.style.zoom) || 1;
-    let base = null, anchor = null, scale = 1, timer = 0;
-    const commit = () => {
-      clearTimeout(timer);
-      if (base === null) return;
-      pages.style.transform = "";
-      pages.style.transformOrigin = "";
-      const next = base * scale;
-      const [x, y] = anchor;
-      base = null;
-      zoomAt(next, x, y);
+    let pending = null;
+    const request = (next, x, y) => {
+      if (!pending) requestAnimationFrame(() => { const [n, px, py] = pending; pending = null; zoomAt(n, px, py); });
+      pending = [next, x, y];
     };
-    const preview = (next, x, y, auto) => {
-      if (base === null) {
-        base = cur();
-        anchor = [x, y];
-        pages.style.transformOrigin = `${(v.scrollLeft + x) / base}px ${(v.scrollTop + y) / base}px`;
-      }
-      scale = Math.max(0.25, Math.min(3, next)) / base;
-      pages.style.transform = `scale(${scale})`;
-      const label = document.querySelector("[data-zoom-label]");
-      if (label) label.textContent = `${Math.round(base * scale * 100)}%`;
-      clearTimeout(timer);
-      if (auto) timer = setTimeout(commit, 180);
-    };
-    const now = () => (base === null ? cur() : base * scale);
+    const now = () => (pending ? pending[0] : scale);
     v.addEventListener("wheel", (e) => {
       if (!e.ctrlKey) return;
       e.preventDefault();
-      preview(now() * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.005), ...rel(e.clientX, e.clientY), true);
+      request(now() * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.005), ...rel(e.clientX, e.clientY));
     }, { passive: false });
     // iPhone・iPad の Safari は指のピンチでも gesture のイベントを出すので，タッチの画面では使わない
     const touch = matchMedia("(pointer: coarse)").matches;
     let g0 = 1;
     v.addEventListener("gesturestart", (e) => { e.preventDefault(); if (!touch) g0 = now(); });
-    v.addEventListener("gesturechange", (e) => { e.preventDefault(); if (!touch) preview(g0 * e.scale, ...rel(e.clientX, e.clientY), true); });
+    v.addEventListener("gesturechange", (e) => { e.preventDefault(); if (!touch) request(g0 * e.scale, ...rel(e.clientX, e.clientY)); });
     v.addEventListener("gestureend", (e) => e.preventDefault());
     let t0 = null;
     const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
     const mid = (t) => rel((t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
-    v.addEventListener("touchstart", (e) => { if (e.touches.length === 2) t0 = { d: dist(e.touches), z: now(), m: mid(e.touches) }; }, { passive: true });
+    v.addEventListener("touchstart", (e) => { if (e.touches.length === 2) t0 = { d: dist(e.touches), z: now() }; }, { passive: true });
     v.addEventListener("touchmove", (e) => {
       if (!t0 || e.touches.length !== 2) return;
       e.preventDefault();
-      preview(t0.z * dist(e.touches) / t0.d, ...t0.m, false);
+      request(t0.z * dist(e.touches) / t0.d, ...mid(e.touches));
     }, { passive: false });
-    const end = (e) => { if (t0 && e.touches.length < 2) { t0 = null; commit(); } };
+    const end = (e) => { if (e.touches.length < 2) t0 = null; };
     v.addEventListener("touchend", end);
     v.addEventListener("touchcancel", end);
   };
@@ -441,6 +423,7 @@
     const button = document.querySelector("[data-print]");
     button.disabled = false;
     button.addEventListener("click", () => window.print());
+    measure();
     fitScreen();
     window.addEventListener("resize", fitScreen);
     setupPinch();
