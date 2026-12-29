@@ -402,20 +402,6 @@
     const button = document.querySelector("[data-print]");
     button.disabled = false;
     button.addEventListener("click", () => window.print());
-    // ブラウザーだけで PDF のファイルを直接作る方法はない（数式と書体をそのまま埋め込めない）ので，
-    // 印刷の画面を開き，送信先を「PDF に保存」にするよう一言添える。ファイル名には題名が入る
-    const pdf = document.querySelector("[data-pdf]");
-    pdf.disabled = false;
-    pdf.addEventListener("click", () => {
-      let hint = document.querySelector(".toolbar__hint");
-      if (!hint) {
-        hint = document.createElement("p");
-        hint.className = "toolbar__hint";
-        hint.textContent = "印刷の画面で，送信先（プリンター）を「PDF に保存」にしてください。";
-        document.querySelector(".toolbar").appendChild(hint);
-      }
-      setTimeout(() => window.print(), 300);
-    });
     fitScreen();
     window.addEventListener("resize", fitScreen);
     setupPinch();
