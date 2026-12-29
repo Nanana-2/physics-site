@@ -2674,3 +2674,190 @@ html { scroll-behavior: smooth; }
    小見出しの大きさは，タイルの分野名と同じにする */
 .home-fieldsdark .md-typeset h3.home-subhead { color: #fff; font-size: var(--fs-88); }
 .home-fieldsdark .md-typeset :is(.home-tile__name, .home-tile__count:not(.has-solved)) { color: #fff; }
+
+/* プリントを作るページ（2026-12-29 の見直し）：区分のタブと分野のボタン，チェックボックスで選ぶ一覧，
+   並びは「選んだ問題 → 印刷の設定 → 印刷のボタン → 問題を選ぶ」。上の exam-builder の決まりを :root で上書きする */
+
+.md-typeset .exam-builder [hidden] { display: none !important; }
+
+/* 選んでいない分野の下線は，マウスを載せたときだけ出す（タッチの端末では出さない） */
+@media (hover: none) {
+  .md-typeset .exam-builder .finder__subject:hover:not(.is-on)::after { transform: scaleX(0); }
+}
+
+/* 区分の下の分野は，印刷の設定と同じ幅のそろったボタン（選んだものは黒地） */
+:root .md-typeset .exam-builder__subjects2 { display: grid; grid-template-columns: repeat(auto-fill, 7.4rem); gap: .35rem; }
+:root .md-typeset .exam-builder__subjects2 button {
+  width: 100%; padding: .3rem .4rem; text-align: center; border: none; background: #f6f6f6; color: var(--md-typeset-color); font: inherit; font-size: var(--fs-68); cursor: pointer;
+}
+:root .md-typeset .exam-builder__subjects2 button:hover { background: #e3e3e3; }
+:root .md-typeset .exam-builder__subjects2 button.is-on { background: var(--site-navy); color: #fff; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__subjects2 button { background: rgba(255,255,255,.06); }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__subjects2 button.is-on { background: #4b4b4b; }
+
+/* 章は同じ幅の欄にそろえ，文字は左寄せ */
+:root .md-typeset .exam-builder__chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .35rem; }
+:root .md-typeset .exam-builder__chapters .exam-builder__check { text-align: left; }
+:root .md-typeset .exam-builder__chapters select { justify-self: start; }
+/* 選んでいなくても ✓ の幅を取っておき，押しても文字が横にずれないようにする */
+:root .md-typeset .exam-builder__filters .exam-builder__check::before { width: 1em; margin-right: .15em; visibility: hidden; }
+:root .md-typeset .exam-builder__filters .exam-builder__check.is-on::before { visibility: visible; }
+/* 難易度・院試の分野も同じ幅にそろえる */
+:root .md-typeset .exam-builder__filters .finder__levels { display: grid; grid-template-columns: repeat(auto-fill, 7.4rem); gap: .35rem; }
+:root .md-typeset .exam-builder__filters .finder__levels .exam-builder__check { text-align: left; }
+
+@media screen and (max-width: 44.9375em) {
+  :root .md-typeset .finder__subjects { flex-wrap: nowrap; overflow-x: visible; justify-content: space-between; column-gap: 0; }
+  :root .md-typeset .exam-builder__filters { grid-template-columns: 1fr; gap: .3rem; }
+  :root .md-typeset .exam-builder__filters dt { padding-top: .5rem; }
+  :root .md-typeset .exam-builder__subjects2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  :root .md-typeset .exam-builder__chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root .md-typeset .exam-builder__chapters .exam-builder__check { display: flex; align-items: flex-start; line-height: 1.35; padding-top: .35rem; padding-bottom: .35rem; }
+  :root .md-typeset .exam-builder__filters .finder__levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 44.9375em) {
+  :root .md-typeset .exam-builder__subjects2 button { padding-left: 0; padding-right: 0; white-space: nowrap; }
+}
+/* PC：章のボタンは半分の幅にして4列ほど並べ，長い名前は2行に折り返す */
+@media screen and (min-width: 45em) {
+  :root .md-typeset .exam-builder__chapters { grid-template-columns: repeat(2, 12rem); }
+  :root .md-typeset .exam-builder__chapters .exam-builder__check { display: flex; align-items: flex-start; line-height: 1.35; padding-top: .35rem; padding-bottom: .35rem; }
+}
+/* 「追加」のボタンは枠線をやめて塗りにし，追加済みでも幅を変えない */
+:root .md-typeset .exam-builder__add { width: 6.9em; min-width: 0; padding: .25rem 0; text-align: center; border: none; background: #f6f6f6; color: var(--md-typeset-color); white-space: nowrap; }
+:root .md-typeset .exam-builder__add:not(:disabled):hover { background: #e3e3e3; }
+:root .md-typeset .exam-builder__row.is-on .exam-builder__add { background: var(--site-navy); color: #fff; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__add { background: rgba(255,255,255,.06); }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__row.is-on .exam-builder__add { background: #4b4b4b; }
+/* PC：分野・章・難易度のボタンの幅を 12rem にそろえる */
+@media screen and (min-width: 45em) {
+  :root .md-typeset .exam-builder__subjects2,
+  :root .md-typeset .exam-builder__filters .finder__levels { grid-template-columns: repeat(auto-fill, 12rem); }
+}
+/* ランダムに加えるのは1問ずつのボタン1つにする（問題数の選択欄と文はなくす） */
+:root .md-typeset [data-exam-random-label],
+:root .md-typeset [data-exam-random-count] { display: none; }
+:root .md-typeset .exam-builder__random .exam-builder__chip { width: 12rem; padding-left: 0; padding-right: 0; text-align: center; font-size: var(--fs-68); }
+@media screen and (min-width: 45em) {
+  :root .md-typeset .exam-builder__bar { padding-left: calc(4em + 1rem); }
+}
+/* PC：分野・章・難易度・ランダムの全体の幅を 26rem にそろえ，その中を分野3列・章2列・難易度3列に分ける */
+@media screen and (min-width: 45em) {
+  :root .md-typeset .exam-builder__subjects2 { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 26rem; max-width: 100%; }
+  :root .md-typeset .exam-builder__chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 26rem; max-width: 100%; }
+  :root .md-typeset .exam-builder__filters .finder__levels { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 26rem; max-width: 100%; }
+  :root .md-typeset .exam-builder__random .exam-builder__chip { width: 26rem; }
+}
+/* 複数選ぶ章・難易度・院試の分野は，塗りのボタンをやめてチェックボックスの形にする（分野は1つだけ選ぶのでボタンのまま） */
+:root .md-typeset .exam-builder__filters .exam-builder__check,
+:root .md-typeset .exam-builder__filters .finder__level.exam-builder__check,
+:root .md-typeset .exam-builder__filters .exam-builder__check.is-on,
+:root .md-typeset .exam-builder__filters .finder__level.exam-builder__check.is-on {
+  display: flex; align-items: flex-start; gap: .5em; padding: .3rem .2rem; background: transparent; color: var(--md-typeset-color); opacity: 1; line-height: 1.35;
+}
+:root .md-typeset .exam-builder__filters .exam-builder__check:hover { background: rgba(0,0,0,.04); }
+:root .md-typeset .exam-builder__filters .exam-builder__check::before,
+:root .md-typeset .exam-builder__filters .exam-builder__check.is-on::before {
+  content: ""; visibility: visible; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 1.05em; height: 1.05em; margin: .1em 0 0; overflow: visible; box-sizing: border-box;
+  border: 1.5px solid #8a8a8a; background: transparent; color: #fff; font-size: 1em; line-height: 1;
+}
+:root .md-typeset .exam-builder__filters .exam-builder__check.is-on::before { content: "✓"; border-color: var(--site-navy); background: var(--site-navy); font-size: .8em; width: 1.3em; height: 1.3em; margin-top: .1em; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__filters .exam-builder__check.is-on::before { background: #d0d0d0; border-color: #d0d0d0; color: #1f1f1f; }
+:root .md-typeset .exam-builder__filters .finder__level.exam-builder__check { color: #f2c200; }
+:root .md-typeset .exam-builder__filters .finder__level.exam-builder__check.is-on { color: #f2c200; }
+:root .md-typeset .exam-builder__filters .finder__level.exam-builder__check:not(.is-on) { color: #f2c200; opacity: .45; }
+/* 問題を選ぶ・選んだ問題・印刷の設定の文字は，見出しの下の説明文と同じ本文の大きさ（.8rem）にそろえる */
+:root .md-typeset .exam-builder :is(dl, dt, dd, button, select, input, label, p, a, span, div):not(.toc-chapter__head, .toc-chapter__head *) { font-size: .8rem; }
+:root .md-typeset .exam-builder .exam-builder__box { font-size: inherit; }
+@media screen and (max-width: 44.9375em) {
+  :root .md-typeset .exam-builder__subjects2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* 「選んだ問題」は手順ではなく「問題を選ぶ」の結果なので，番号と見出しの形をやめ，本文と同じ大きさの小さなラベルにする。「印刷の設定」は 2 になる */
+:root .md-typeset .exam-builder__chosen-box .toc-chapter__no { display: none; }
+:root .md-typeset .exam-builder__chosen-box > .toc-chapter__head { margin-bottom: .4rem; padding-bottom: 0; }
+:root .md-typeset .exam-builder__chosen-box > .toc-chapter__head::after,
+:root .md-typeset .exam-builder__chosen-box > .toc-chapter__head::before { display: none; }
+:root .md-typeset .exam-builder__chosen-box > .toc-chapter__head .toc-chapter__title { font-size: .8rem; font-weight: 400; letter-spacing: 0; }
+:root .md-typeset .exam-builder__chosen-box > .toc-chapter__head .exam-builder__count { font-size: .8rem; opacity: 1; }
+:root .md-typeset .exam-builder__chosen-box .toc-chapter__title::after { display: none; }
+/* 注意書きの定型文は，印刷される文のまま1行ずつチェックボックスで並べる */
+:root .md-typeset .exam-builder__notes-list.exam-builder__notes-rows { display: block; }
+:root .md-typeset .exam-builder__note-row { display: flex; align-items: flex-start; gap: .5em; padding: .35rem .2rem; cursor: pointer; line-height: 1.5; }
+:root .md-typeset .exam-builder__note-row:hover { background: rgba(0,0,0,.04); }
+:root .md-typeset .exam-builder__note-row::before {
+  content: ""; flex: none; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 1.05em; height: 1.05em; margin-top: .22em; border: 1.5px solid #8a8a8a; color: #fff; font-size: 1em; line-height: 1;
+}
+:root .md-typeset .exam-builder__note-row.is-on::before { content: "✓"; border-color: var(--site-navy); background: var(--site-navy); font-size: .8em; width: 1.3em; height: 1.3em; margin-top: .28em; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__note-row.is-on::before { background: #d0d0d0; border-color: #d0d0d0; color: #1f1f1f; }
+:root .md-typeset .exam-builder__note-row input { width: 3.6em; margin: 0 .2em; padding: 0 .3em; border: none; border-bottom: 1px solid currentColor; background: transparent; color: inherit; font: inherit; text-align: center; }
+:root .md-typeset .exam-builder__note-row input:disabled { opacity: .45; }
+/* 手順が2つだけなので見出しの番号を外す */
+:root .md-typeset .exam-builder .toc-chapter__no { display: none; }
+/* 問題の一覧は枠の中でスクロールさせず，章ごとに見出しを置く。行の左のチェックボックスで選ぶ */
+:root .md-typeset .exam-builder__list { max-height: none; overflow: visible; border-top: none; }
+:root .md-typeset .exam-builder__ch-head { margin-top: 1rem; padding: .4rem .6rem; font-weight: 500; color: var(--md-typeset-color); background: #ececec; }
+:root .md-typeset .exam-builder__ch-head:first-child { margin-top: 0; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__ch-head { background: rgba(255,255,255,.08); }
+:root .md-typeset .toc-row.exam-builder__row--check { grid-template-columns: 1.1em 2.6rem 1fr auto; cursor: pointer; }
+:root .md-typeset .exam-builder__row--check:hover { background: rgba(0,0,0,.03); }
+:root .md-typeset .exam-builder__row--check.is-full { cursor: default; opacity: .45; }
+:root .md-typeset .exam-builder__box2 { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 1.05em; height: 1.05em; border: 1.5px solid #8a8a8a; color: #fff; line-height: 1; }
+:root .md-typeset .exam-builder__row--check.is-on .exam-builder__box2 { border-color: var(--site-navy); background: var(--site-navy); }
+:root .md-typeset .exam-builder__row--check.is-on .exam-builder__box2::before { content: "✓"; font-size: .8em; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__row--check.is-on .exam-builder__box2 { background: #d0d0d0; border-color: #d0d0d0; color: #1f1f1f; }
+/* 選んだ問題の空いている枠 */
+:root .md-typeset .exam-builder__slot { display: grid; grid-template-columns: 2.6rem 1fr; gap: .6rem; align-items: center; margin: .3rem 0; }
+:root .md-typeset .exam-builder__slot > span:last-child { height: 1.9rem; background: #f6f6f6; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__slot > span:last-child { background: rgba(255,255,255,.05); }
+@media (min-width: 1100px) {
+  :root .md-typeset .exam-builder__slot { grid-template-columns: 1.1rem minmax(0, 1fr); gap: .35rem; }
+}
+/* PC 以外では，選んだ問題を「問題を選ぶ」の見出しのすぐ下（分野のタブの上）に置く */
+@media (max-width: 1099px) {
+  :root .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(1) { display: flex; flex-direction: column; }
+  :root .md-typeset .toc.exam-builder > .toc-chapter:nth-of-type(1) > h2.toc-chapter__head { order: -2; }
+  :root .md-typeset .toc.exam-builder .exam-builder__chosen-box { order: -1; margin: 0 0 1.6rem; }
+}
+:root .md-typeset .exam-builder__slot { padding: 0 .2rem; }
+:root .md-typeset .exam-builder__slot > span:last-child { height: 1.5rem; }
+@media (min-width: 1100px) { :root .md-typeset .exam-builder__slot { padding: 0; } }
+/* 問題の一覧を見ていて選んだ問題が画面の外にあるあいだ，画面の下に出す「選んだ問題」の帯（PC は中央の小さな帯） */
+.exam-builder__dock {
+  position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: .8em;
+  padding: .75rem 1.2rem calc(.75rem + env(safe-area-inset-bottom)); border: none; background: #1f1f1f; color: #fff;
+  font: inherit; font-size: .8rem; text-align: left; cursor: pointer;
+  transform: translateY(100%); transition: transform .2s ease;
+}
+.exam-builder__dock.is-shown { transform: none; }
+.exam-builder__dock-go { margin-left: 1.6em; }
+/* 選んだ問題の行の分野・章の行は外す（題名だけにする） */
+:root .md-typeset .exam-builder__chosen-box .exam-builder__meta { display: none; }
+/* 選んだ問題を一番上の節にする（見出しは他の節と同じ形） */
+:root .md-typeset .exam-builder__chosen-box.is-top { order: 0; margin: 0; position: static; }
+:root .md-typeset .exam-builder__chosen-box.is-top > .toc-chapter__head { margin: 1rem 0 .6rem; }
+:root .md-typeset .exam-builder__chosen-box.is-top > .toc-chapter__head .toc-chapter__title { font-size: 1.1rem; font-weight: 500; letter-spacing: .08em; }
+:root .md-typeset .exam-builder__chosen-box.is-top .toc-chapter__title::after { display: block; }
+:root .md-typeset .exam-builder__chosen-box.is-top > .toc-chapter__head .exam-builder__count { font-size: var(--fs-72); opacity: .75; }
+:root .md-typeset .exam-builder > .exam-builder__actions { margin-bottom: 1rem; }
+@media (min-width: 1100px) {
+  :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top { display: grid; grid-template-columns: 17rem 1fr; }
+  :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top > .toc-chapter__head { grid-column: 1; }
+  :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top > .toc-chapter__body { grid-column: 2; }
+  :root .md-typeset .toc.exam-builder > .exam-builder__chosen-box.is-top [data-exam-chosen] .exam-builder__row { grid-template-columns: 2.6rem 1fr auto; gap: .6rem; padding: .45rem .2rem; }
+  :root .md-typeset .exam-builder__chosen-box.is-top .exam-builder__slot { grid-template-columns: 2.6rem 1fr; gap: .6rem; padding: 0 .2rem; }
+}
+@media (min-width: 1100px) { .exam-builder__dock { left: 50%; right: auto; transform: translate(-50%, 100%); min-width: 22rem; } .exam-builder__dock.is-shown { transform: translate(-50%, 0); } }
+@media (max-width: 1099px) { :root .md-typeset .exam-builder__slot { grid-template-columns: 1.2rem 1fr; gap: .4rem; } }
+
+/* 自由に書く注意書き：番号の代わりにチェックボックス（書いた行にチェック） */
+:root .md-typeset .exam-builder__notes-field--memo { padding-left: .2rem; gap: .5em; }
+:root .md-typeset .exam-builder__notes-field--memo > span {
+  position: relative; box-sizing: border-box; width: .84rem; height: .84rem; border: 1.5px solid #8a8a8a;
+  font-size: .64rem; line-height: 1; color: transparent; overflow: hidden;
+}
+:root .md-typeset .exam-builder__notes-field--memo.is-on > span { border-color: var(--site-navy); background: var(--site-navy); }
+:root .md-typeset .exam-builder__notes-field--memo.is-on > span::before { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-field--memo.is-on > span { background: #d0d0d0; border-color: #d0d0d0; }
+:root [data-md-color-scheme="slate"] .md-typeset .exam-builder__notes-field--memo.is-on > span::before { color: #1f1f1f; }
