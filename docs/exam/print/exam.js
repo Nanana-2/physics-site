@@ -216,34 +216,63 @@
   };
   const number = (pages) => pages.forEach((p, i) => { p.querySelector(".page__no").textContent = i + 1; });
 
-  // スマホなど画面が用紙より狭いときは，画面の上だけ縮めて見せる（印刷には影響しない）
   // 画面での表示の倍率。印刷には影響しない。初めは用紙1枚（B4 の2面なら見開き）が画面に収まる大きさにする。
-  // スマホのように縦長の画面では高さに合わせると小さすぎるので，幅だけに合わせる
+  // スマホのように縦長の画面では高さに合わせると小さすぎるので，幅だけに合わせる。
+  // 用紙は操作欄の下の枠（.viewport）の中でスクロールするので，拡大しても操作欄は動かない
   let zoom = null; // null は「全体」，数は倍率
+  const viewport = () => document.querySelector(".viewport");
   const fitScale = () => {
     const page = document.querySelector("#pages .sheet") || document.querySelector("#pages .page");
+    const v = viewport();
     if (!page) return 1;
-    const w = (document.documentElement.clientWidth - 32) / page.offsetWidth;
-    if (document.documentElement.clientWidth < 700) return Math.min(1, w);
-    const toolbar = document.querySelector(".toolbar").offsetHeight;
-    const h = (window.innerHeight - toolbar - 48) / page.offsetHeight;
+    const w = (v.clientWidth - 32) / page.offsetWidth;
+    if (v.clientWidth < 700) return Math.min(1, w);
+    const h = (v.clientHeight - 48) / page.offsetHeight;
     return Math.min(w, h);
   };
-  const fitScreen = () => {
-    const pages = document.getElementById("pages");
-    pages.style.zoom = "";
-    const scale = zoom ?? fitScale();
-    pages.style.zoom = scale;
+  const applyZoom = (scale) => {
+    document.getElementById("pages").style.zoom = scale;
     const label = document.querySelector("[data-zoom-label]");
     if (label) label.textContent = `${Math.round(scale * 100)}%`;
     const fit = document.querySelector("[data-zoom-fit]");
     if (fit) fit.setAttribute("aria-pressed", zoom === null ? "true" : "false");
   };
-  const STEPS = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2];
-  const stepZoom = (dir) => {
-    const now = zoom ?? fitScale();
-    const next = dir > 0 ? STEPS.find((v) => v > now + 0.001) : [...STEPS].reverse().find((v) => v < now - 0.001);
-    if (next) { zoom = next; fitScreen(); }
+  const fitScreen = () => { document.getElementById("pages").style.zoom = ""; applyZoom(zoom ?? fitScale()); };
+  // (x, y) は枠の中の位置。その位置にある紙の上の点が，拡大・縮小のあとも同じ場所に来るようにする
+  const zoomAt = (next, x, y) => {
+    const v = viewport();
+    const now = Number(document.getElementById("pages").style.zoom) || 1;
+    next = Math.max(0.25, Math.min(3, next));
+    const px = (v.scrollLeft + x) / now, py = (v.scrollTop + y) / now;
+    zoom = next;
+    applyZoom(next);
+    v.scrollLeft = px * next - x;
+    v.scrollTop = py * next - y;
+  };
+  // つまんで拡大・縮小する。トラックパッドのピンチ（Chrome・Edge・Firefox は Ctrl つきのホイール，Safari は gesture），
+  // タッチ画面の2本指のピンチ，Ctrl＋ホイールに対応する
+  const setupPinch = () => {
+    const v = viewport();
+    const rel = (cx, cy) => { const r = v.getBoundingClientRect(); return [cx - r.left, cy - r.top]; };
+    const cur = () => Number(document.getElementById("pages").style.zoom) || 1;
+    v.addEventListener("wheel", (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      zoomAt(cur() * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.005), ...rel(e.clientX, e.clientY));
+    }, { passive: false });
+    let g0 = 1;
+    v.addEventListener("gesturestart", (e) => { e.preventDefault(); g0 = cur(); });
+    v.addEventListener("gesturechange", (e) => { e.preventDefault(); zoomAt(g0 * e.scale, ...rel(e.clientX, e.clientY)); });
+    let t0 = null;
+    const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    const mid = (t) => rel((t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2);
+    v.addEventListener("touchstart", (e) => { if (e.touches.length === 2) t0 = { d: dist(e.touches), z: cur() }; }, { passive: true });
+    v.addEventListener("touchmove", (e) => {
+      if (!t0 || e.touches.length !== 2) return;
+      e.preventDefault();
+      zoomAt(t0.z * dist(e.touches) / t0.d, ...mid(e.touches));
+    }, { passive: false });
+    v.addEventListener("touchend", (e) => { if (e.touches.length < 2) t0 = null; });
   };
 
   // 数式の大きさを px に固定する。MathJax は数式の幅と高さを ex で書くので，そのままでは周りのフォントの
@@ -373,25 +402,10 @@
     const button = document.querySelector("[data-print]");
     button.disabled = false;
     button.addEventListener("click", () => window.print());
-    // ブラウザーだけで PDF のファイルを直接作る方法はない（数式と書体をそのまま埋め込めない）ので，
-    // 印刷の画面を開き，送信先を「PDF に保存」にするよう一言添える。ファイル名には題名が入る
-    const pdf = document.querySelector("[data-pdf]");
-    pdf.disabled = false;
-    pdf.addEventListener("click", () => {
-      let hint = document.querySelector(".toolbar__hint");
-      if (!hint) {
-        hint = document.createElement("p");
-        hint.className = "toolbar__hint";
-        hint.textContent = "印刷の画面で，送信先（プリンター）を「PDF に保存」にしてください。";
-        document.querySelector(".toolbar").appendChild(hint);
-      }
-      setTimeout(() => window.print(), 300);
-    });
     fitScreen();
     window.addEventListener("resize", fitScreen);
-    document.querySelector("[data-zoom-out]").addEventListener("click", () => stepZoom(-1));
-    document.querySelector("[data-zoom-in]").addEventListener("click", () => stepZoom(1));
-    document.querySelector("[data-zoom-fit]").addEventListener("click", () => { zoom = null; fitScreen(); });
+    setupPinch();
+    document.querySelector("[data-zoom-fit]").addEventListener("click", () => { zoom = null; fitScreen(); viewport().scrollTo(0, 0); });
     document.querySelector("[data-zoom]").hidden = false;
     document.body.dataset.ready = "1";
   };

@@ -14,20 +14,24 @@ body { margin: 0; font-family: var(--mincho); font-size: 9.25pt; line-height: 16
 b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 
 /* 画面の上の操作欄（印刷しない） */
+/* 画面では操作欄を上に固定し，その下の枠（.viewport）の中で用紙をスクロール・拡大する。
+   拡大して横に広げても，操作欄は画面の幅のまま動かない */
+@media screen {
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .viewport { flex: 1; min-height: 0; overflow: auto; touch-action: pan-x pan-y; }
+}
 .toolbar {
-  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px;
+  position: relative; flex: none; z-index: 1; display: flex; align-items: center; gap: 12px;
   padding: 10px 16px; background: #1a1a1a; color: #fff; font-family: var(--gothic); font-size: 14px;
 }
 .toolbar__back { color: #fff; text-decoration: none; }
 .toolbar__status { flex: 1; text-align: right; opacity: .8; }
 .toolbar__print { padding: 6px 18px; border: none; border-radius: 3px; background: #f2c200; color: #1a1a1a; font: inherit; cursor: pointer; }
 .toolbar__print:disabled { opacity: .5; cursor: default; }
-/* PDF で保存：ブラウザーの印刷の画面を開き，送信先を「PDF に保存」にするよう案内する */
-.toolbar__pdf { padding: 6px 14px; border: none; border-radius: 3px; background: rgba(255, 255, 255, .15); color: #fff; font: inherit; cursor: pointer; }
-.toolbar__pdf:disabled { opacity: .5; cursor: default; }
-.toolbar__pdf, .toolbar__print { flex: none; white-space: nowrap; }
+.toolbar__print { flex: none; white-space: nowrap; }
 /* 画面での拡大・縮小（印刷には影響しない） */
-.toolbar__zoom { display: flex; align-items: center; gap: 4px; margin-right: 8px; }
+.toolbar__zoom { display: flex; align-items: center; gap: 8px; margin-right: 8px; }
 .toolbar__zoom[hidden] { display: none; }
 .toolbar__zoom button { min-width: 30px; padding: 6px 8px; border: none; border-radius: 3px; background: rgba(255, 255, 255, .15); color: #fff; font: inherit; line-height: 1; cursor: pointer; }
 .toolbar__zoom [data-zoom-label] { min-width: 3.2em; text-align: center; font-variant-numeric: tabular-nums; }
@@ -40,7 +44,6 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
   .toolbar__back { flex: 1; font-size: 0; }
   .toolbar__back::before { content: "← 戻る"; font-size: 14px; }
 }
-.toolbar__hint { position: absolute; right: 12px; top: 100%; margin-top: 6px; padding: 6px 10px; border-radius: 3px; background: #1a1a1a; color: #fff; font-size: 13px; }
 /* 組み終えるまでの進み具合（操作欄の下端の細い線） */
 .toolbar__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .15); }
 .toolbar__progress span { display: block; width: 0; height: 100%; background: #f2c200; transition: width .3s; }
@@ -65,6 +68,7 @@ b, strong, h1, h2, h3, h4 { font-family: var(--gothic); font-weight: 400; }
 @media print {
   html { background: #fff; }
   .toolbar { display: none; }
+  .viewport { overflow: visible; }
   .pages { padding: 0; zoom: 1 !important; }
   .page { margin: 0; break-after: page; }
   .sheet { margin: 0; break-after: page; }
