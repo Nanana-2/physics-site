@@ -38,7 +38,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 
 ### (1)
 
-非相対論的な荷電粒子にはたらくローレンツ力による運動方程式は $m\ddot{\mathbf{r}} = q\dot{\mathbf{r}} \times \mathbf{B}$ です。$\mathbf{B} = (0, 0, B)$ を代入して成分ごとに書き下すと次式になります。
+非相対論的な荷電粒子にはたらくローレンツ力による運動方程式は $m\ddot{\mathbf{r}} = q\dot{\mathbf{r}} \times \mathbf{B}$ です。$\mathbf{B} = (0, 0, B)$ を代入して成分ごとに書き下すと
 
 $$
 \begin{aligned}
@@ -47,6 +47,8 @@ m\ddot{y} &= -q B \dot{x} \\
 m\ddot{z} &= 0
 \end{aligned}
 $$
+
+となります。
 
 ここで $\omega = \dfrac{qB}{m}$ とおきます。$z$ 成分は $\ddot{z} = 0$ より初期条件 $z(0) = 0$，$\dot{z}(0) = u_0$ より
 
@@ -109,11 +111,13 @@ $$
 
 $z$ 成分は初期条件 $z(0) = 0$，$\dot{z}(0) = 0$ よりすべての時刻で $z(t) = 0$ です。
 
-$x, y$ 成分について複素変数 $w(t) = \dot{x}(t) + i\dot{y}(t)$ を導入すると，$\cos\omega t - i\sin\omega t = e^{-i\omega t}$ を用いて次式が得られます。
+$x, y$ 成分について複素変数 $w(t) = \dot{x}(t) + i\dot{y}(t)$ を導入すると，$\cos\omega t - i\sin\omega t = e^{-i\omega t}$ を用いて
 
 $$
 \dot{w} + i\omega w = \frac{qE}{m} e^{-i\omega t}
 $$
+
+が得られます。
 
 両辺に積分因子 $e^{i\omega t}$ を掛けると，左辺は完全微分になります。
 
@@ -121,7 +125,7 @@ $$
 \frac{d}{dt}\left(e^{i\omega t} w\right) = \frac{qE}{m}
 $$
 
-初期条件 $w(0) = 0$ のもとで $0$ から $t$ まで積分すると $e^{i\omega t} w(t) = \dfrac{qE}{m}t$ となり，複素速度は次のように求まります。
+初期条件 $w(0) = 0$ のもとで $0$ から $t$ まで積分すると $e^{i\omega t} w(t) = \dfrac{qE}{m}t$ となり，複素速度は
 
 $$
 \begin{aligned}
@@ -129,6 +133,8 @@ w(t) &= \frac{qE}{m} t e^{-i\omega t} \\
 &= \frac{qE}{m} t \cos\omega t - i\frac{qE}{m} t \sin\omega t
 \end{aligned}
 $$
+
+と求まります。
 
 したがって速度の各成分は $\dot{x}(t) = \dfrac{qE}{m} t \cos\omega t$，$\dot{y}(t) = -\dfrac{qE}{m} t \sin\omega t$ です。複素位置 $\zeta(t) = x(t) + i y(t)$ を初期条件 $\zeta(0) = 0$ のもとで部分積分により求めます。
 
@@ -164,7 +170,7 @@ $$
 \mathbf{v}(t) = \left(\frac{qE}{m} t \cos\omega t,\ -\frac{qE}{m} t \sin\omega t,\ 0\right)
 $$
 
-なので，その大きさの2乗は $|w(t)|^2$ に等しく，$|\mathbf{v}(t)|^2 = \left(\dfrac{qE}{m}t\right)^2$ となります。したがって運動エネルギー $K(t)$ は次式で与えられます。
+なので，その大きさの2乗は $|w(t)|^2$ に等しく，$|\mathbf{v}(t)|^2 = \left(\dfrac{qE}{m}t\right)^2$ となります。したがって運動エネルギー $K(t)$ は
 
 $$
 \begin{aligned}
@@ -172,6 +178,8 @@ K(t) &= \frac{1}{2}m|\mathbf{v}(t)|^2 \\
 &= \frac{q^2 E^2}{2m} t^2
 \end{aligned}
 $$
+
+で与えられます。
 
 これを時間 $t$ で微分すると，運動エネルギーの変化率が求まります。
 

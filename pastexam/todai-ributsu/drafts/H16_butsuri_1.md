@@ -98,11 +98,13 @@ $$
 \end{aligned}
 $$
 
-したがって，求める交換関係は次式となります。
+したがって，求める交換関係は
 
 $$
 \finalanswer{[\mathbf{N}, a^\dagger] = a^\dagger, \qquad [\mathbf{N}, a] = -a}
 $$
+
+となります。
 
 ### (2)
 
@@ -189,11 +191,13 @@ $$
 \end{aligned}
 $$
 
-したがって，ハイゼンベルグ方程式は次式となります。
+したがって，ハイゼンベルグ方程式は
 
 $$
 \finalanswer{\frac{d\mathbf{x}(t)}{dt} = \frac{\mathbf{p}(t)}{m}, \qquad \frac{d\mathbf{p}(t)}{dt} = -m\omega^2\mathbf{x}(t)}
 $$
+
+となります。
 
 ### (5)
 
@@ -206,11 +210,13 @@ $$
 \end{aligned}
 $$
 
-これは単振動の2階線形常微分方程式なので，一般解は時刻 $t = 0$ の演算子 $\mathbf{x}(0)$ と $\dot{\mathbf{x}}(0) = \dfrac{\mathbf{p}(0)}{m}$ を用いて次のように表されます。
+これは単振動の2階線形常微分方程式なので，一般解は時刻 $t = 0$ の演算子 $\mathbf{x}(0)$ と $\dot{\mathbf{x}}(0) = \dfrac{\mathbf{p}(0)}{m}$ を用いて
 
 $$
 \mathbf{x}(t) = \mathbf{x}(0)\cos\omega t + \frac{\mathbf{p}(0)}{m\omega}\sin\omega t
 $$
+
+と表されます。
 
 これを時間微分して $m$ を掛けると $\mathbf{p}(t)$ が得られます。
 
@@ -218,7 +224,7 @@ $$
 \mathbf{p}(t) = \mathbf{p}(0)\cos\omega t - m\omega\mathbf{x}(0)\sin\omega t
 $$
 
-また，$a$ と $a^\dagger$ の定義から $\mathbf{x}(0) = \sqrt{\dfrac{\hbar}{2m\omega}}(a + a^\dagger)$，$\mathbf{p}(0) = -i\sqrt{\dfrac{m\hbar\omega}{2}}(a - a^\dagger)$ を代入すると，次式になります。
+また，$a$ と $a^\dagger$ の定義から $\mathbf{x}(0) = \sqrt{\dfrac{\hbar}{2m\omega}}(a + a^\dagger)$，$\mathbf{p}(0) = -i\sqrt{\dfrac{m\hbar\omega}{2}}(a - a^\dagger)$ を代入すると
 
 $$
 \begin{aligned}
@@ -226,6 +232,8 @@ $$
 \mathbf{p}(t) &= -i\sqrt{\frac{m\hbar\omega}{2}}\bigl(a e^{-i\omega t} - a^\dagger e^{i\omega t}\bigr)
 \end{aligned}
 $$
+
+となります。
 
 演算子 $\mathbf{x}(t)$ と $\mathbf{p}(t)$ の時間依存性は，初期値 $\mathbf{x}(0), \mathbf{p}(0)$ に対して $\cos\omega t$ と $\sin\omega t$ で振動する形になっており，古典調和振動子の運動の解と同じ形の時間変動をします。
 
@@ -261,7 +269,7 @@ $$
 
 ### (7)
 
-$0$ でない複素数 $\lambda$ を用いて，関数 $F(a, a^\dagger)$ を次のように選びます。
+$0$ でない複素数 $\lambda$ を用いて，関数 $F(a, a^\dagger)$ を
 
 $$
 \begin{aligned}
@@ -269,6 +277,8 @@ F(a, a^\dagger) &= e^{\lambda a^\dagger} \\
 &= \sum_{n=0}^{\infty} \frac{\lambda^n}{n!}(a^\dagger)^n
 \end{aligned}
 $$
+
+のように選びます。
 
 この状態 $|\lambda\rangle = e^{\lambda a^\dagger}|G\rangle$ に消滅演算子 $a$ を作用させます。$[a, (a^\dagger)^n] = n(a^\dagger)^{n-1}$ と $a|G\rangle = 0$ を用います。
 
@@ -296,8 +306,10 @@ $$
 \end{aligned}
 $$
 
-これらは角振動数 $\omega$ の古典的な単振動と同じ時間変動を示します。したがって，$F(a, a^\dagger)$ の具体例は次式となります。
+これらは角振動数 $\omega$ の古典的な単振動と同じ時間変動を示します。したがって，$F(a, a^\dagger)$ の具体例は
 
 $$
 \finalanswer{F(a, a^\dagger) = e^{\lambda a^\dagger} \qquad (\lambda \neq 0)}
 $$
+
+となります。

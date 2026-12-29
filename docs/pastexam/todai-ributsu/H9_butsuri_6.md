@@ -118,11 +118,13 @@ $$
 
 ### (1)(i)
 
-流体の密度を $\rho(\vec{r}, t)$ とすると，質量保存を表す連続の方程式は次の通りです。
+流体の密度を $\rho(\vec{r}, t)$ とすると，質量保存を表す連続の方程式は
 
 $$
 \frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\vec{v}) = 0
 $$
+
+となります。
 
 液滴は一様密度 $\rho_0$ の非圧縮性流体なので，$\rho(\vec{r}, t) = \rho_0$ は時間にも空間にもよらない定数です。したがって $\dfrac{\partial\rho}{\partial t} = 0$ および $\nabla\cdot(\rho_0\vec{v}) = \rho_0\nabla\cdot\vec{v}$ となり，非圧縮性の条件が得られます。
 
@@ -159,11 +161,13 @@ $$
 \end{aligned}
 $$
 
-したがって特性根は $\alpha = \ell$ と $\alpha = -(\ell + 1)$ の2つであり，$\ell = 0, 1, 2, \dots$ に対して両者は常に異なるため，一般解は定数 $c_1, c_2$ を用いて次のように表されます。
+したがって特性根は $\alpha = \ell$ と $\alpha = -(\ell + 1)$ の2つであり，$\ell = 0, 1, 2, \dots$ に対して両者は常に異なるため，一般解は定数 $c_1, c_2$ を用いて
 
 $$
 f_\ell(r) = c_1 r^\ell + c_2 r^{-(\ell + 1)}
 $$
+
+と表されます。
 
 $\ell \ge 0$ より $\ell + 1 \ge 1$ であるため，他方の独立解 $r^{-(\ell + 1)}$ は原点 $r \to 0$ で発散し，原点で正則ではありません。一方 $r^\ell$ は原点を含め液滴内部全体で正則です。したがって液滴内部で正則な解は定数倍を除いて $f_\ell(r) = r^\ell$ に限られます。
 
@@ -178,17 +182,21 @@ $$
 \end{aligned}
 $$
 
-両辺を比較し，球面調和関数 $Y_{\ell m}(\theta, \varphi)$ の直交性を用いて各 $(\ell, m)$ の係数を比較します。$\ell = 2, m = 0$ 以外の $\ell \ge 1$ の項はすべて $a_{\ell m}(t) = 0$ となり，$\ell = 2, m = 0$ については次式が得られます。
+両辺を比較し，球面調和関数 $Y_{\ell m}(\theta, \varphi)$ の直交性を用いて各 $(\ell, m)$ の係数を比較します。$\ell = 2, m = 0$ 以外の $\ell \ge 1$ の項はすべて $a_{\ell m}(t) = 0$ となり，$\ell = 2, m = 0$ については
 
 $$
 -2 R_0 a_{20}(t) = \dot{q}(t)
 $$
 
-これより $a_{20}(t) = -\dfrac{\dot{q}(t)}{2R_0}$ です。なお $\ell = 0$ の空間定数項 $a_{00}(t)$ は速度 $\vec{v} = -\nabla\chi$ に寄与しないため $0$ に選べます。したがって速度ポテンシャルは次の通りです。
+が得られます。
+
+これより $a_{20}(t) = -\dfrac{\dot{q}(t)}{2R_0}$ です。なお $\ell = 0$ の空間定数項 $a_{00}(t)$ は速度 $\vec{v} = -\nabla\chi$ に寄与しないため $0$ に選ぶことができます。したがって速度ポテンシャルは
 
 $$
 \finalanswer{\chi(\vec{r}, t) = -\frac{\dot{q}(t)}{2R_0}r^2 Y_{20}(\theta, \varphi)}
 $$
+
+となります。
 
 ### (2)(ii)
 
@@ -202,11 +210,13 @@ r^2 Y_{20}(\theta, \varphi) &= \sqrt{\frac{5}{16\pi}}\bigl(3r^2\cos^2\theta - r^
 \end{aligned}
 $$
 
-したがって速度ポテンシャルを直交座標で表すと次の通りです。
+したがって速度ポテンシャルを直交座標で表すと
 
 $$
 \chi(x, y, z, t) = -\frac{\dot{q}(t)}{2R_0}\sqrt{\frac{5}{16\pi}}\bigl(2z^2 - x^2 - y^2\bigr)
 $$
+
+となります。
 
 $\vec{v} = -\nabla\chi$ の各成分を偏微分して求めます。
 
@@ -227,7 +237,7 @@ T &= \frac{1}{2}\rho_0\int_{r \le R_0} (v_x^2 + v_y^2 + v_z^2)\,d^3r \\
 \end{aligned}
 $$
 
-球領域 $r \le R_0$ の対称性より，$\int_{r \le R_0} x^2\,d^3r$，$\int_{r \le R_0} y^2\,d^3r$，$\int_{r \le R_0} z^2\,d^3r$ はすべて等しく，それぞれの値は次の通りです。
+球領域 $r \le R_0$ の対称性より，$\int_{r \le R_0} x^2\,d^3r$，$\int_{r \le R_0} y^2\,d^3r$，$\int_{r \le R_0} z^2\,d^3r$ はすべて等しく，それぞれの値は
 
 $$
 \begin{aligned}
@@ -236,6 +246,8 @@ $$
 &= \frac{4\pi}{15}R_0^5
 \end{aligned}
 $$
+
+となります。
 
 したがって $\int_{r \le R_0}(x^2 + y^2 + 4z^2)\,d^3r$ は $6 \cdot \dfrac{4\pi}{15}R_0^5$ すなわち $\dfrac{8\pi}{5}R_0^5$ となります。これを $T$ の式に代入します。
 
@@ -252,11 +264,13 @@ $$
 
 ### (2)(iii)
 
-表面張力 $\sigma$ は単位面積当たりの表面エネルギーなので，球形からの表面積の増加分 $\Delta S = 2q^2(t)$ に対するポテンシャルエネルギーの変化 $V(q)$ は次の通りです。
+表面張力 $\sigma$ は単位面積当たりの表面エネルギーなので，球形からの表面積の増加分 $\Delta S = 2q^2(t)$ に対するポテンシャルエネルギーの変化 $V(q)$ は
 
 $$
 \finalanswer{V(q) = 2\sigma q^2(t)}
 $$
+
+となります。
 
 ### (3)(i)
 
@@ -269,7 +283,7 @@ H &= \frac{1}{2M}p^2 + \frac{1}{2}M\omega^2 q^2 \\
 \end{aligned}
 $$
 
-係数を比較すると，$M$ と $M\omega^2$ は次のように定まります。
+係数を比較すると，$M$ と $M\omega^2$ は
 
 $$
 \begin{aligned}
@@ -277,6 +291,8 @@ M &= \frac{1}{2}\rho_0 R_0^3 \\
 \frac{1}{2}M\omega^2 &= 2\sigma
 \end{aligned}
 $$
+
+と定まります。
 
 第2式に $M$ を代入して $\omega > 0$ を求めます。
 
@@ -302,7 +318,7 @@ $$
 \end{aligned}
 $$
 
-交換関係 $[\hat{a}, \hat{a}^\dagger] = 1$ より $[\hat{a}^\dagger\hat{a}, \hat{a}] = -\hat{a}$ なので，次式が成り立ちます。
+交換関係 $[\hat{a}, \hat{a}^\dagger] = 1$ より $[\hat{a}^\dagger\hat{a}, \hat{a}] = -\hat{a}$ なので
 
 $$
 \begin{aligned}
@@ -310,6 +326,8 @@ $$
 &= -i\omega\hat{a}_{\mathrm{H}}(t)
 \end{aligned}
 $$
+
+が成り立ちます。
 
 初期条件 $\hat{a}_{\mathrm{H}}(0) = \hat{a}$ のもとでこの1階線形微分方程式を積分すると，求める式が導かれます。
 
@@ -331,11 +349,13 @@ $$
 \end{aligned}
 $$
 
-したがって $|\psi(t)\rangle$ は任意の時刻 $t$ において $\hat{a}$ の固有状態であり，その固有値 $z(t)$ は次の通りです。
+したがって $|\psi(t)\rangle$ は任意の時刻 $t$ において $\hat{a}$ の固有状態であり，その固有値 $z(t)$ は
 
 $$
 \finalanswer{z(t) = z_0 e^{-i\omega t} = i\sqrt{\frac{M\omega}{2\hbar}}A_0 e^{-i\omega t}}
 $$
+
+となります。
 
 ### (3)(iv)
 

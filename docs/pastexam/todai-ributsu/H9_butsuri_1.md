@@ -122,11 +122,13 @@ $$
 
 ### (1)(i)
 
-質量 $m_e$ の電子と質量 $m_h$ の正孔の相対運動に対する換算質量 $\mu$ は次式で与えられます。
+質量 $m_e$ の電子と質量 $m_h$ の正孔の相対運動に対する換算質量 $\mu$ は
 
 $$
 \mu = \frac{m_e m_h}{m_e + m_h}
 $$
+
+で与えられます。
 
 ポテンシャル $V = -\dfrac{e^2}{\varepsilon r}$ は，水素原子のポテンシャル $V = -\dfrac{e^2}{r}$ において $e^2$ を $\dfrac{e^2}{\varepsilon}$ に置き換えた形です。したがって式 (3) の $R_y = \dfrac{me^4}{2\hbar^2}$ において $m \to \mu$，$e^2 \to \dfrac{e^2}{\varepsilon}$ と置き換えると，電子と正孔の束縛状態の固有エネルギー $E_n^*$ が得られます。
 
@@ -137,15 +139,17 @@ E_n^* &= -\frac{\mu (e^2/\varepsilon)^2}{2\hbar^2 n^2} \\
 \end{aligned}
 $$
 
-最も低いエネルギーをもつ束縛状態は $n = 1$ の基底状態です。その束縛エネルギー $E_{\mathrm{b}} = |E_1^*|$ は次の通りです。
+最も低いエネルギーをもつ束縛状態は $n = 1$ の基底状態です。その束縛エネルギー $E_{\mathrm{b}} = |E_1^*|$ は
 
 $$
 \finalanswer{E_{\mathrm{b}} = \frac{m_e m_h e^4}{2(m_e + m_h)\varepsilon^2 \hbar^2}}
 $$
 
+となります。
+
 ### (1)(ii)
 
-同様にボーア半径 $a = \dfrac{\hbar^2}{me^2}$ において $m \to \mu$，$e^2 \to \dfrac{e^2}{\varepsilon}$ と置き換えると，電子と正孔の束縛状態に対する有効ボーア半径 $a^*$ は次のようになります。
+同様にボーア半径 $a = \dfrac{\hbar^2}{me^2}$ において $m \to \mu$，$e^2 \to \dfrac{e^2}{\varepsilon}$ と置き換えると，電子と正孔の束縛状態に対する有効ボーア半径 $a^*$ は
 
 $$
 \begin{aligned}
@@ -153,6 +157,8 @@ a^* &= \frac{\hbar^2 \varepsilon}{\mu e^2} \\
 &= \frac{(m_e + m_h)\varepsilon\hbar^2}{m_e m_h e^2}
 \end{aligned}
 $$
+
+となります。
 
 基底状態の波動関数は式 (5) で $a \to a^*$ とした $\psi_{100}^*(\mathbf{r}) = R_{10}^*(r)Y_{00}$ です。球面調和関数の規格化 $\int |Y_{00}|^2\,d\Omega = 1$ を用いて，$r$ の期待値 $\langle r \rangle$ を計算します。
 
@@ -180,7 +186,7 @@ $$
 
 ### (2)(i)
 
-摂動ハミルトニアンを $H' = -\lambda\delta^3(\mathbf{r})$ とおきます。非摂動固有関数 $\psi_{n\ell m}(\mathbf{r})$ に対する行列要素は次の通りです。
+摂動ハミルトニアンを $H' = -\lambda\delta^3(\mathbf{r})$ とおきます。非摂動固有関数 $\psi_{n\ell m}(\mathbf{r})$ に対する行列要素は
 
 $$
 \begin{aligned}
@@ -188,6 +194,8 @@ $$
 &= -\lambda\,\psi_{n'\ell' m'}^*(\mathbf{0})\psi_{n\ell m}(\mathbf{0})
 \end{aligned}
 $$
+
+となります。
 
 式 (5)〜(7) および $Y_{00} = \dfrac{1}{\sqrt{4\pi}}$ より，原点 $\mathbf{r} = \mathbf{0}$ における各波動関数の値を計算します。
 
@@ -218,7 +226,7 @@ $$
 \end{aligned}
 $$
 
-次に $n = 2$ の $2s$ 状態と $2p$ の3状態を合わせた4状態は非摂動エネルギー $E_2 = -\dfrac{R_y}{4}$ に4重縮退しているため，この4次元部分空間内で $H'$ の行列を対角化する必要があります。しかし $\psi_{21m}(\mathbf{0}) = 0$ であるため，$2p$ 状態を含む行列要素は対角成分も非対角成分もすべて $0$ になります。したがって $H'$ は基底 $\{2s, 2p\}$ においてすでに完全に対角化されており，各状態の1次エネルギー変化は次の通りです。
+次に $n = 2$ の $2s$ 状態と $2p$ の3状態を合わせた4状態は非摂動エネルギー $E_2 = -\dfrac{R_y}{4}$ に4重縮退しているため，この4次元部分空間内で $H'$ の行列を対角化する必要があります。しかし $\psi_{21m}(\mathbf{0}) = 0$ であるため，$2p$ 状態を含む行列要素は対角成分も非対角成分もすべて $0$ になります。したがって $H'$ は基底 $\{2s, 2p\}$ においてすでに完全に対角化されており，各状態の1次エネルギー変化は
 
 $$
 \begin{aligned}
@@ -228,19 +236,25 @@ $$
 \end{aligned}
 $$
 
-よって $\lambda$ の1次の精度での各エネルギー固有値は次のようになります。
+となります。
+
+よって $\lambda$ の1次の精度での各エネルギー固有値は
 
 $$
 \finalanswer{E_{1s} = -R_y - \frac{\lambda}{\pi a^3},\qquad E_{2s} = -\frac{R_y}{4} - \frac{\lambda}{8\pi a^3},\qquad E_{2p} = -\frac{R_y}{4}}
 $$
 
+となります。
+
 ### (2)(ii)
 
-非縮退の1次摂動論により，$1s, 2s, 2p$ 状態のみを考慮した摂動後の $1s$ 状態の波動関数 $\tilde{\psi}_{1s}(\mathbf{r})$ は，$\lambda$ の1次まで次の式で与えられます。
+非縮退の1次摂動論により，$1s, 2s, 2p$ 状態のみを考慮した摂動後の $1s$ 状態の波動関数 $\tilde{\psi}_{1s}(\mathbf{r})$ は，$\lambda$ の1次まで
 
 $$
 \tilde{\psi}_{1s}(\mathbf{r}) = \psi_{100}(\mathbf{r}) + \frac{\langle 200 | H' | 100 \rangle}{E_1 - E_2}\psi_{200}(\mathbf{r}) + \sum_{m=-1}^{1}\frac{\langle 21m | H' | 100 \rangle}{E_1 - E_2}\psi_{21m}(\mathbf{r})
 $$
+
+で与えられます。
 
 なお，規格化定数の補正は $O(\lambda^2)$ から現れるため，$\lambda$ の1次の精度では考慮する必要はありません。
 
@@ -261,7 +275,7 @@ E_1 - E_2 &= -R_y - \left(-\frac{R_y}{4}\right) \\
 \end{aligned}
 $$
 
-したがって $2s$ 状態の混合係数 $c_{2s}$ は次のようになります。
+したがって $2s$ 状態の混合係数 $c_{2s}$ は
 
 $$
 \begin{aligned}
@@ -269,6 +283,8 @@ c_{2s} &= \frac{-\lambda/(2\sqrt{2}\pi a^3)}{-3R_y/4} \\
 &= \frac{\sqrt{2}\lambda}{3\pi a^3 R_y}
 \end{aligned}
 $$
+
+となります。
 
 これより原点 $\mathbf{r} = \mathbf{0}$ における波動関数の値 $\tilde{\psi}_{1s}(\mathbf{0})$ を求めます。
 
@@ -304,13 +320,15 @@ $\lambda > 0$ より $\dfrac{\lambda}{3\pi a^3 R_y} > 0$ であるため，$r = 
 
 ### (3)(i)
 
-時刻 $t = t_0$ で式 (10) の状態にあるとき，定常状態 $\psi_{100}$ と $\psi_{200}$ はそれぞれ時間因子 $e^{-iE_1(t - t_0)/\hbar}$，$e^{-iE_2(t - t_0)/\hbar}$ を伴って時間発展します。したがって時刻 $t$ における波動関数は次の通りです。
+時刻 $t = t_0$ で式 (10) の状態にあるとき，定常状態 $\psi_{100}$ と $\psi_{200}$ はそれぞれ時間因子 $e^{-iE_1(t - t_0)/\hbar}$，$e^{-iE_2(t - t_0)/\hbar}$ を伴って時間発展します。したがって時刻 $t$ における波動関数は
 
 $$
 \psi(\mathbf{r}, t) = \frac{1}{\sqrt{2}}\left[\psi_{100}(\mathbf{r})e^{-iE_1(t - t_0)/\hbar} + \psi_{200}(\mathbf{r})e^{-iE_2(t - t_0)/\hbar}\right]
 $$
 
-$\psi_{100}(\mathbf{r})$ と $\psi_{200}(\mathbf{r})$ は実関数なので，確率密度 $|\psi(\mathbf{r}, t)|^2$ を展開すると次のようになります。
+となります。
+
+$\psi_{100}(\mathbf{r})$ と $\psi_{200}(\mathbf{r})$ は実関数なので，確率密度 $|\psi(\mathbf{r}, t)|^2$ を展開すると
 
 $$
 \begin{aligned}
@@ -319,7 +337,9 @@ $$
 \end{aligned}
 $$
 
-第3項の干渉項が余弦関数として時間振動するため，$|\psi(\mathbf{r}, t)|^2$ は $t$ の周期関数になります。$E_2 - E_1 = \dfrac{3}{4}R_y$ より，その周期 $T$ は次のように求まります。
+となります。
+
+第3項の干渉項が余弦関数として時間振動するため，$|\psi(\mathbf{r}, t)|^2$ は $t$ の周期関数になります。$E_2 - E_1 = \dfrac{3}{4}R_y$ より，その周期 $T$ は
 
 $$
 \begin{aligned}
@@ -328,6 +348,8 @@ T &= \frac{2\pi\hbar}{E_2 - E_1} \\
 &= \frac{8\pi\hbar}{3R_y}
 \end{aligned}
 $$
+
+と求まります。
 
 $$
 \finalanswer{T = \frac{8\pi\hbar}{3R_y}}
@@ -365,11 +387,13 @@ $$
 \end{aligned}
 $$
 
-各測定は毎回新たに式 (10) の状態を用意して独立に行われるため，$i \neq j$ のとき $\varepsilon_i - \langle E \rangle$ と $\varepsilon_j - \langle E \rangle$ は互いに独立であり，次の関係が成り立ちます。
+各測定は毎回新たに式 (10) の状態を用意して独立に行われるため，$i \neq j$ のとき $\varepsilon_i - \langle E \rangle$ と $\varepsilon_j - \langle E \rangle$ は互いに独立であり
 
 $$
 \langle (\varepsilon_i - \langle E \rangle)(\varepsilon_j - \langle E \rangle) \rangle = \sigma_E^2 \delta_{ij}
 $$
+
+という関係が成り立ちます。
 
 これを用いて $\langle \delta^2 \rangle = \langle (\bar{\varepsilon}_N - \langle E \rangle)^2 \rangle$ を展開して計算します。
 

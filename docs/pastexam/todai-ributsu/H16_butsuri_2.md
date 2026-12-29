@@ -91,11 +91,13 @@ $$
 
 ### (1)
 
-$N_\alpha$ 個の単量体が長さ $a$・エネルギー $+\varepsilon$ の状態 $\alpha$ をとり，$N_\beta$ 個の単量体が長さ $b$・エネルギー $-\varepsilon$ の状態 $\beta$ をとるので，鎖状分子の長さ $L$ とエネルギー $E_L$ は次式になります。
+$N_\alpha$ 個の単量体が長さ $a$・エネルギー $+\varepsilon$ の状態 $\alpha$ をとり，$N_\beta$ 個の単量体が長さ $b$・エネルギー $-\varepsilon$ の状態 $\beta$ をとるので，鎖状分子の長さ $L$ とエネルギー $E_L$ は
 
 $$
 L = N_\alpha a + N_\beta b, \qquad E_L = (N_\alpha - N_\beta)\varepsilon
 $$
+
+となります。
 
 $N$ 個の単量体のうち状態 $\alpha$ をとる $N_\alpha$ 個を選ぶ場合の数が熱力学的重率 $W(N_\alpha, N_\beta)$ です。
 
@@ -114,15 +116,17 @@ S &= k_{\mathrm{B}}\bigl(\log N! - \log N_\alpha! - \log N_\beta!\bigr) \\
 \end{aligned}
 $$
 
-これにより式 (1) が導かれます。求める $L, E_L, W(N_\alpha, N_\beta)$ は次式となります。
+これにより式 (1) が導かれます。求める $L, E_L, W(N_\alpha, N_\beta)$ は
 
 $$
 \finalanswer{L = N_\alpha a + N_\beta b, \qquad E_L = (N_\alpha - N_\beta)\varepsilon, \qquad W(N_\alpha, N_\beta) = \frac{N!}{N_\alpha!\,N_\beta!}}
 $$
 
+となります。
+
 ### (2)
 
-熱浴のエネルギーが $E_B$ であるときのエントロピーを $S_B(E_B) = k_{\mathrm{B}}\log\bigl(\Omega(E_B)\delta E\bigr)$ とおきます。すると $\Omega(E_B)\delta E = \exp\!\left(\dfrac{S_B(E_B)}{k_{\mathrm{B}}}\right)$ なので，式 (2) は次のように書き換えることができます。
+熱浴のエネルギーが $E_B$ であるときのエントロピーを $S_B(E_B) = k_{\mathrm{B}}\log\bigl(\Omega(E_B)\delta E\bigr)$ とおきます。すると $\Omega(E_B)\delta E = \exp\!\left(\dfrac{S_B(E_B)}{k_{\mathrm{B}}}\right)$ なので，式 (2) は
 
 $$
 \begin{aligned}
@@ -130,6 +134,8 @@ P(E_l) &\propto \frac{\exp\!\left(\dfrac{S_B(E_T - E_l)}{k_{\mathrm{B}}}\right)}
 &= \exp\!\left(\frac{S_B(E_T - E_l) - S_B(E_T)}{k_{\mathrm{B}}}\right)
 \end{aligned}
 $$
+
+と書き換えることができます。
 
 熱浴は鎖状分子に比べて十分大きく $E_l \ll E_T$ なので，$S_B(E_T - E_l)$ を $E_T$ のまわりで $E_l$ の1次までテイラー展開します。
 
@@ -140,15 +146,17 @@ S_B(E_T - E_l) - S_B(E_T) &\simeq -\left.\frac{\partial S_B}{\partial E}\right|_
 \end{aligned}
 $$
 
-ここで熱浴の温度の定義 $\left.\dfrac{\partial S_B}{\partial E}\right|_{E = E_T} = \dfrac{1}{T}$ を用いました。これを上の指数関数に代入すると，次式が得られます。
+ここで熱浴の温度の定義 $\left.\dfrac{\partial S_B}{\partial E}\right|_{E = E_T} = \dfrac{1}{T}$ を用いました。これを上の指数関数に代入すると
 
 $$
 P(E_l) \propto \exp\!\left(-\frac{E_l}{k_{\mathrm{B}}T}\right)
 $$
 
+が得られます。
+
 ### (3)
 
-1つの単量体はエネルギー $+\varepsilon$ と $-\varepsilon$ の2状態をとるため，1つの単量体の分配関数 $Z_1$ は次式になります。
+1つの単量体はエネルギー $+\varepsilon$ と $-\varepsilon$ の2状態をとるため，1つの単量体の分配関数 $Z_1$ は
 
 $$
 \begin{aligned}
@@ -156,6 +164,8 @@ Z_1 &= e^{-\varepsilon/(k_{\mathrm{B}}T)} + e^{\varepsilon/(k_{\mathrm{B}}T)} \\
 &= 2\cosh\!\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right)
 \end{aligned}
 $$
+
+となります。
 
 $N$ 個の単量体は互いに独立なので，鎖状分子全体の分配関数 $Z_N$ は $Z_1$ の $N$ 乗です。
 
@@ -166,11 +176,13 @@ Z_N &= Z_1^N \\
 \end{aligned}
 $$
 
-したがって，$Z_1$ と $Z_N$ は次式となります。
+したがって，$Z_1$ と $Z_N$ は
 
 $$
 \finalanswer{Z_1 = 2\cosh\!\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right), \qquad Z_N = \left\{2\cosh\!\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right)\right\}^N}
 $$
+
+となります。
 
 ### (4)
 
@@ -199,11 +211,13 @@ E &= -Nk_{\mathrm{B}}T\log\!\left\{2\cosh\!\left(\frac{\varepsilon}{k_{\mathrm{B
 \end{aligned}
 $$
 
-したがって，$F, S, E$ は次式となります。
+したがって，$F, S, E$ は
 
 $$
 \finalanswer{F = -Nk_{\mathrm{B}}T\log\!\left\{2\cosh\!\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right)\right\}, \quad S = Nk_{\mathrm{B}}\log\!\left\{2\cosh\!\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right)\right\} - \frac{N\varepsilon}{T}\tanh\!\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right), \quad E = -N\varepsilon\tanh\!\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right)}
 $$
+
+となります。
 
 ### (5)
 
@@ -217,11 +231,13 @@ C &= \frac{\partial}{\partial T}\left\{-N\varepsilon\tanh\!\left(\frac{\varepsil
 \end{aligned}
 $$
 
-したがって，比熱 $C$ は次式となります。
+したがって，比熱 $C$ は
 
 $$
 \finalanswer{C = Nk_{\mathrm{B}}\left(\frac{\varepsilon}{k_{\mathrm{B}}T}\right)^2\frac{1}{\cosh^2\!\left(\dfrac{\varepsilon}{k_{\mathrm{B}}T}\right)}}
 $$
+
+となります。
 
 無次元変数 $x = \dfrac{\varepsilon}{k_{\mathrm{B}}T}$ を用いると $\dfrac{C}{Nk_{\mathrm{B}}} = \dfrac{x^2}{\cosh^2 x}$ です。$t = \dfrac{k_{\mathrm{B}}T}{\varepsilon} = \dfrac{1}{x}$ の関数として調べると，低温 $t \to 0$ では $4x^2 e^{-2x} \to 0$ と急激に $0$ へ近づき，高温 $t \to \infty$ では $x^2 = \dfrac{1}{t^2} \to 0$ と減衰します。極大は $\dfrac{d}{dx}\left(\dfrac{x}{\cosh x}\right) = 0$ すなわち $x\tanh x = 1$（$x \simeq 1.20$，$t \simeq 0.83$）のときに現れ，最大値は約 $0.44$ です。概形は次の図のようになります。
 
@@ -233,17 +249,21 @@ $$
 
 ### (6)
 
-熱浴のエントロピーを $S_B(E_B, L_B) = k_{\mathrm{B}}\log\bigl(\Omega(E_B, L_B)\delta E\bigr)$ とおくと，式 (3) は次式になります。
+熱浴のエントロピーを $S_B(E_B, L_B) = k_{\mathrm{B}}\log\bigl(\Omega(E_B, L_B)\delta E\bigr)$ とおくと，式 (3) は
 
 $$
 p(E_L, L) \propto \exp\!\left(\frac{S_B(E_T - E_L, L_T - L) - S_B(E_T, L_T)}{k_{\mathrm{B}}}\right)
 $$
 
-熱浴に対する熱力学第一法則 $T\,dS_B = dE_B - X\,dL_B$ より，$dS_B = \dfrac{1}{T}\,dE_B - \dfrac{X}{T}\,dL_B$ です。したがって，熱浴のエントロピーの偏微分は次式になります。
+となります。
+
+熱浴に対する熱力学第一法則 $T\,dS_B = dE_B - X\,dL_B$ より，$dS_B = \dfrac{1}{T}\,dE_B - \dfrac{X}{T}\,dL_B$ です。したがって，熱浴のエントロピーの偏微分は
 
 $$
 \left(\frac{\partial S_B}{\partial E_B}\right)_{L_B} = \frac{1}{T}, \qquad \left(\frac{\partial S_B}{\partial L_B}\right)_{E_B} = -\frac{X}{T}
 $$
+
+となります。
 
 $E_L \ll E_T$ かつ $L \ll L_T$ なので，$S_B(E_T - E_L, L_T - L)$ を1次までテイラー展開します。
 
@@ -273,11 +293,13 @@ Y &= \sum_{N_\alpha = 0}^{N} \frac{N!}{N_\alpha!(N - N_\alpha)!}\exp\!\left\{\fr
 \end{aligned}
 $$
 
-二項定理を用いて和をまとめると，分配関数 $Y$ は次式となります。
+二項定理を用いて和をまとめると，分配関数 $Y$ は
 
 $$
 \finalanswer{Y = \left\{\exp\!\left(\frac{Xa - \varepsilon}{k_{\mathrm{B}}T}\right) + \exp\!\left(\frac{Xb + \varepsilon}{k_{\mathrm{B}}T}\right)\right\}^N}
 $$
+
+となります。
 
 ### (8)
 
@@ -303,8 +325,10 @@ $$
 L = N\frac{a + b}{2} + N\frac{a - b}{2}\tanh\!\left(\frac{X(a - b) - 2\varepsilon}{2k_{\mathrm{B}}T}\right)
 $$
 
-したがって，ギブスの自由エネルギー $G$ と長さ $L$・張力 $X$ の関係式は次式となります。
+したがって，ギブスの自由エネルギー $G$ と長さ $L$・張力 $X$ の関係式は
 
 $$
 \finalanswer{G = -Nk_{\mathrm{B}}T\log\!\left\{e^{(Xa - \varepsilon)/(k_{\mathrm{B}}T)} + e^{(Xb + \varepsilon)/(k_{\mathrm{B}}T)}\right\}, \qquad L = N\frac{a + b}{2} + N\frac{a - b}{2}\tanh\!\left(\frac{X(a - b) - 2\varepsilon}{2k_{\mathrm{B}}T}\right)}
 $$
+
+となります。

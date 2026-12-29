@@ -61,11 +61,13 @@ $$
 ### (1)
 $V(x) = 0$ のシュレディンガー方程式は $-\dfrac{\hbar^2}{2m}\psi''(x) = E\psi(x)$ です。周期境界条件 $\psi(x + 2\pi L) = \psi(x)$ を満たす有界解は $E \ge 0$ に限られ，波数 $k_n$ を用いて $\psi(x) = C e^{i k_n x}$ とおくと $e^{i k_n \cdot 2\pi L} = 1$ より $k_n = \dfrac{n}{L}\ (n = 0, \pm 1, \pm 2, \dots)$ となります。
 
-規格化された固有関数とエネルギー固有値は次のとおりです。
+規格化された固有関数とエネルギー固有値は
 
 $$
 \psi_n(x) = \frac{1}{\sqrt{2\pi L}} e^{i\frac{n}{L}x},\qquad E_n = \frac{\hbar^2 n^2}{2m L^2} \qquad (n = 0, \pm 1, \pm 2, \dots)
 $$
+
+となります。
 
 $n = 0$ の基底状態は $E_0 = 0$ で，波動関数は定数関数 $\psi_0(x) = \dfrac{1}{\sqrt{2\pi L}}$ です。独立な固有関数は1つなので，縮退はありません。
 
@@ -76,11 +78,13 @@ $$
 $$
 
 ### (2)
-シュレディンガー方程式を整理すると次式になります。
+シュレディンガー方程式を整理すると
 
 $$
 \psi''(x) - v\delta(x)\psi(x) = -\frac{2mE}{\hbar^2}\psi(x)
 $$
+
+となります。
 
 両辺を $x = -\epsilon$ から $x = \epsilon$（$\epsilon > 0$）まで積分します。
 
@@ -88,11 +92,13 @@ $$
 \int_{-\epsilon}^{\epsilon} \psi''(x)\,dx - v\int_{-\epsilon}^{\epsilon} \delta(x)\psi(x)\,dx = -\frac{2mE}{\hbar^2}\int_{-\epsilon}^{\epsilon}\psi(x)\,dx
 $$
 
-左辺第1項は $\psi'(\epsilon) - \psi'(-\epsilon)$，第2項は $-v\psi(0)$ です。波動関数 $\psi(x)$ は $x = 0$ で連続かつ有界なので，$\epsilon \to 0+$ の極限で右辺の積分は $0$ に収束します。よって次式が得られます。
+左辺第1項は $\psi'(\epsilon) - \psi'(-\epsilon)$，第2項は $-v\psi(0)$ です。波動関数 $\psi(x)$ は $x = 0$ で連続かつ有界なので，$\epsilon \to 0+$ の極限で右辺の積分は $0$ に収束します。よって
 
 $$
 \lim_{\epsilon \to 0+}\bigl(\psi'(\epsilon) - \psi'(-\epsilon)\bigr) = v\psi(0)
 $$
+
+が得られます。
 
 ### (3)
 $x \in (0, 2\pi L)$ では $\delta(x) = 0$ なので，$\psi(x) = e^{\kappa x} + A e^{-\kappa x}$ を2回微分すると $\psi''(x) = \kappa^2(e^{\kappa x} + A e^{-\kappa x}) = \kappa^2\psi(x)$ となり，
@@ -152,11 +158,13 @@ $$
 2k\sin(\pi L k) = v\cos(\pi L k) \implies 2k\tan(\pi L k) = v
 $$
 
-$\cos(\pi L k) = 0$ のときは，$2k\sin(\pi Lk)=v\cos(\pi Lk)$ の左辺が $0$ でなく右辺が $0$ になるため，解になりません。したがって，奇対称解と偶対称解はそれぞれ次のとおりです。
+$\cos(\pi L k) = 0$ のときは，$2k\sin(\pi Lk)=v\cos(\pi Lk)$ の左辺が $0$ でなく右辺が $0$ になるため，解になりません。したがって，奇対称解と偶対称解はそれぞれ
 
 $$
 \finalanswer{\psi_{\mathrm{odd}}(x) \propto \sin\left(\frac{n}{L}x\right),\ k = \frac{n}{L} \ (n = 1, 2, \dots);\qquad \psi_{\mathrm{even}}(x) \propto \cos\bigl(k(x - \pi L)\bigr),\ 2k\tan(\pi L k) = v}
 $$
+
+となります。
 
 ### (5)
 まず，$v = 0$ のとき $k_n^{(0)} = \dfrac{n}{L}\ (n = 1, 2, \dots)$ であった2重縮退準位の補正を調べます。

@@ -108,7 +108,7 @@ Z_1 &= \frac{1}{h}\int_{-\infty}^{\infty} e^{-\frac{\beta p^2}{2m}}\,dp \int_{-\
 \end{aligned}
 $$
 
-これより1質点あたりの内部エネルギー $U$ と比熱 $C$ は次のようになります。
+これより1質点あたりの内部エネルギー $U$ と比熱 $C$ は
 
 $$
 \begin{aligned}
@@ -119,6 +119,8 @@ C&=\frac{\partial U}{\partial T}\\
 &=k_{\mathrm B}
 \end{aligned}
 $$
+
+となります。
 
 また $X = x_1 - a$ の分布は偶関数なので $\langle X \rangle = 0$，すなわち $\langle x_1 \rangle = a$ です。$\alpha=\dfrac{\beta m\omega^2}{2}$ とおき，式 (2) から位置の分散 $\langle X^2\rangle$ を求めます。
 
@@ -192,11 +194,13 @@ $$
 $k_{\mathrm{B}}T \ll \hbar\omega$ の低温では，$C_{\mathrm{Q}} \simeq k_{\mathrm{B}}\left(\dfrac{\hbar\omega}{k_{\mathrm{B}}T}\right)^2 e^{-\hbar\omega/(k_{\mathrm{B}}T)}$ となり，$C_{\mathrm{Q}}$ は指数関数的に $0$ に近づきます。古典論の比熱は温度によらず $k_{\mathrm{B}}$ なので，低温では2つの結果は大きく異なります。
 
 ### (3)
-平衡位置からの変位を $u_j = x_j - ja\ (j = 1, 2, \dots, N)$ とおき，固定端条件を $u_0 = u_{N+1} = 0$ で表します。ハミルトニアン (5) は次のように書かれます。
+平衡位置からの変位を $u_j = x_j - ja\ (j = 1, 2, \dots, N)$ とおき，固定端条件を $u_0 = u_{N+1} = 0$ で表します。ハミルトニアン (5) は
 
 $$
 H = \sum_{j=1}^{N} \frac{p_j^2}{2m} + \frac{m\omega^2}{2}\sum_{j=0}^{N} \left(u_{j+1} - u_j\right)^2
 $$
+
+と書かれます。
 
 離散サイン変換という直交変換により基準座標 $Q_\ell$ と基準運動量 $P_\ell\ (\ell = 1, 2, \dots, N)$ を定義します。
 
@@ -220,12 +224,14 @@ $$
 = \left[2 - 2\cos\left(\frac{\ell\pi}{N + 1}\right)\right]\sin\left(\frac{\ell j\pi}{N + 1}\right)
 $$
 
-なので，再び直交性を用いてハミルトニアンは次のように対角化されます。
+なので，再び直交性を用いてハミルトニアンは
 
 $$
 H = \sum_{\ell=1}^{N}\left(\frac{P_\ell^2}{2m} + \frac{m\omega_\ell^2}{2} Q_\ell^2\right),\qquad
 \omega_\ell = \omega\sqrt{2 - 2\cos\left(\frac{\ell}{N + 1}\pi\right)} \quad (\ell = 1, 2, \dots, N)
 $$
+
+と対角化されます。
 
 よって $N$ 個の独立な基準振動の和で表され，各固有振動数が式 (6) で与えられることが確かめられます。
 

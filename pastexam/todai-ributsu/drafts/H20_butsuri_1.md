@@ -128,7 +128,7 @@ a_k^\dagger a_k &= \frac{1}{2\hbar}\left(\sqrt{m\omega}x_k - \frac{i}{\sqrt{m\om
 \end{aligned}
 $$
 
-両辺に $\hbar\omega$ を掛けて整理すると，$\dfrac{1}{2}\left(\dfrac{p_k^2}{m} + m\omega^2 x_k^2\right) = \hbar\omega\left(a_k^\dagger a_k + \dfrac{1}{2}\right)$ です。$k = 1, 2$ について足し合わせると，ハミルトニアン $\mathcal{H}$ は次式になります。
+両辺に $\hbar\omega$ を掛けて整理すると，$\dfrac{1}{2}\left(\dfrac{p_k^2}{m} + m\omega^2 x_k^2\right) = \hbar\omega\left(a_k^\dagger a_k + \dfrac{1}{2}\right)$ です。$k = 1, 2$ について足し合わせると，ハミルトニアン $\mathcal{H}$ は
 
 $$
 \begin{aligned}
@@ -137,11 +137,15 @@ $$
 \end{aligned}
 $$
 
-したがって，交換関係とハミルトニアンは次のようになります。
+となります。
+
+したがって，交換関係とハミルトニアンは
 
 $$
 \finalanswer{[a_k, a_l^\dagger] = \delta_{kl}, \quad [a_k, a_l] = [a_k^\dagger, a_l^\dagger] = 0, \quad \mathcal{H} = \hbar\omega\bigl(a_1^\dagger a_1 + a_2^\dagger a_2 + 1\bigr)}
 $$
+
+となります。
 
 ### (2)
 
@@ -158,29 +162,37 @@ $$
 \left(m\omega x_k+\hbar\frac{\partial}{\partial x_k}\right)\psi_0=0
 $$
 
-微分の項を残して解くと，次の条件になります。
+微分の項を残して解くと
 
 $$
 \frac{\partial\psi_0}{\partial x_k}=-\frac{m\omega}{\hbar}x_k\psi_0
 $$
 
-$k = 1, 2$ について変数分離で積分します。まず $k = 1$ の式から次式が得られます。
+という条件になります。
+
+$k = 1, 2$ について変数分離で積分します。まず $k = 1$ の式から
 
 $$
 \frac{1}{\psi_0}\frac{\partial\psi_0}{\partial x_1}=-\frac{m\omega}{\hbar}x_1
 $$
 
-$x_2$ を固定して積分します。積分定数に相当する関数を $g(x_2)$ とおくと，次の式になります。
+が得られます。
+
+$x_2$ を固定して積分します。積分定数に相当する関数を $g(x_2)$ とおくと
 
 $$
 \psi_0(x_1,x_2)=g(x_2)\exp\!\left(-\frac{m\omega}{2\hbar}x_1^2\right)
 $$
 
-これを $k=2$ の式に代入すると，$g$ は次の微分方程式を満たします。
+となります。
+
+これを $k=2$ の式に代入すると，$g$ は
 
 $$
 g'(x_2)=-\frac{m\omega}{\hbar}x_2g(x_2)
 $$
+
+を満たします。
 
 変数を分離して積分します。$C$ は $0$ でない任意定数です。
 
@@ -188,7 +200,7 @@ $$
 g(x_2)=C\exp\!\left(-\frac{m\omega}{2\hbar}x_2^2\right)
 $$
 
-したがって，$r=\sqrt{x_1^2+x_2^2}$ を用いると次の式になります。
+したがって，$r=\sqrt{x_1^2+x_2^2}$ を用いると
 
 $$
 \begin{aligned}
@@ -197,11 +209,15 @@ $$
 \end{aligned}
 $$
 
-したがって，基底状態の波動関数は任意定数 $C$ を用いて次式となります。
+となります。
+
+したがって，基底状態の波動関数は任意定数 $C$ を用いて
 
 $$
 \finalanswer{\psi_0(r) = C\exp\!\left(-\frac{m\omega}{2\hbar}r^2\right)}
 $$
+
+となります。
 
 ### (3)
 
@@ -213,7 +229,7 @@ $$
 |n_1, n_2\rangle = \frac{1}{\sqrt{n_1!\,n_2!}}(a_1^\dagger)^{n_1}(a_2^\dagger)^{n_2}|0\rangle
 $$
 
-交換関係 $[N_k, (a_k^\dagger)^{n_k}] = n_k (a_k^\dagger)^{n_k}$ と $N_k|0\rangle = 0$ より，$N_k|n_1, n_2\rangle = n_k|n_1, n_2\rangle$ です。よって，ハミルトニアン $\mathcal{H} = \hbar\omega(N_1 + N_2 + 1)$ を作用させると次式が得られます。
+交換関係 $[N_k, (a_k^\dagger)^{n_k}] = n_k (a_k^\dagger)^{n_k}$ と $N_k|0\rangle = 0$ より，$N_k|n_1, n_2\rangle = n_k|n_1, n_2\rangle$ です。よって，ハミルトニアン $\mathcal{H} = \hbar\omega(N_1 + N_2 + 1)$ を作用させると
 
 $$
 \begin{aligned}
@@ -221,6 +237,8 @@ $$
 &= \hbar\omega(n_1 + n_2 + 1)|n_1, n_2\rangle
 \end{aligned}
 $$
+
+が得られます。
 
 逆に，任意の固有状態に消滅演算子 $a_1, a_2$ を繰り返し作用させると固有値が $\hbar\omega$ ずつ下がりますが，$N_k = a_k^\dagger a_k$ の固有値は $0$ 以上なので，有限回で $a_1|\psi\rangle=0$，$a_2|\psi\rangle=0$ となる基底状態 $|0\rangle$ に達します。設問2より基底状態は定数倍を除いて一意なので，すべての固有状態は $|n_1, n_2\rangle$ の線形結合で尽くされます。
 
@@ -232,11 +250,13 @@ $$
 
 ### (4)
 
-$\hbar=1$，$m=1$，$\omega=1$ のとき，座標表示のシュレーディンガー方程式は次の通りです。
+$\hbar=1$，$m=1$，$\omega=1$ のとき，座標表示のシュレーディンガー方程式は
 
 $$
 \left(-\frac{1}{2}\left(\frac{\partial^2}{\partial x_1^2} + \frac{\partial^2}{\partial x_2^2}\right) + \frac{1}{2}(x_1^2 + x_2^2)\right)\psi = E\psi
 $$
+
+となります。
 
 両辺に $-2$ を掛け，ラプラシアンを極座標で表します。
 
@@ -264,11 +284,13 @@ $$
 
 です。この一般解は $n \neq 0$ で $\Theta(\theta) = A e^{in\theta} + B e^{-in\theta}$，$n = 0$ で $\Theta(\theta) = A + B\theta$ となります。波動関数 $\psi(r, \theta)$ は同じ空間点を表す角度 $\theta$ と $\theta + 2\pi$ で同じ値をとる1価関数でなければならないため，周期条件 $\Theta(\theta + 2\pi) = \Theta(\theta)$ が課されます。この条件から，$n = 0$ では $B = 0$ となり，$n \neq 0$ では $e^{\pm 2\pi i n} = 1$ すなわち $n$ が整数であることが必要です。
 
-また，動径方向の方程式を $r^2$ で割って $R(r)$ を掛けると次式が導かれます。
+また，動径方向の方程式を $r^2$ で割って $R(r)$ を掛けると
 
 $$
 \frac{d^2 R}{dr^2} + \frac{1}{r}\frac{dR}{dr} + \left(2E - r^2 - \frac{n^2}{r^2}\right)R = 0
 $$
+
+が導かれます。
 
 波動関数の1価性から，角度方向の量子数は整数です。
 
@@ -304,17 +326,19 @@ $$
 
 $f_0 = 1 \neq 0$ なので，$\alpha^2 = n^2$ すなわち $\alpha = |n|$ または $\alpha = -|n|$ です。
 
-ここで $r \to 0$ のとき $f(r) \sim r^\alpha$ です。$\alpha = -|n|$ で $n \neq 0$ のときは $r \to 0$ で $f(r)$ が発散します。また $n = 0$ のときは $\alpha=0$，$|n|=0$，$-|n|=0$ です。したがって，$f(r)$ が原点 $r = 0$ で発散しない条件から，$\alpha$ は次式となります。
+ここで $r \to 0$ のとき $f(r) \sim r^\alpha$ です。$\alpha = -|n|$ で $n \neq 0$ のときは $r \to 0$ で $f(r)$ が発散します。また $n = 0$ のときは $\alpha=0$，$|n|=0$，$-|n|=0$ です。したがって，$f(r)$ が原点 $r = 0$ で発散しない条件から，$\alpha$ は
 
 $$
 \finalanswer{\alpha = |n|}
 $$
 
+となります。
+
 ### (6)
 
 設問5で得た級数方程式に $\alpha = |n|$ を代入し，$r^{s + |n| - 2}$ のべきごとに係数をまとめます。
 
-まず $s = 1$ の項である $r^{|n| - 1}$ の係数は次式になります。
+まず $s = 1$ の項である $r^{|n| - 1}$ の係数は
 
 $$
 \begin{aligned}
@@ -322,6 +346,8 @@ $$
 &= 0
 \end{aligned}
 $$
+
+となります。
 
 $|n| \ge 0$ より $2|n| + 1 \neq 0$ なので，$f_1 = 0$ です。
 
@@ -331,11 +357,13 @@ $$
 \bigl((s + |n|)^2 - n^2\bigr)f_s + \bigl(2E - 2 - 2(s - 2 + |n|)\bigr)f_{s-2} = 0
 $$
 
-左辺の第1項の係数は $(s + |n|)^2 - n^2 = s(s + 2|n|)$ です。第2項を右辺に移すと，次の漸化式になります。
+左辺の第1項の係数は $(s + |n|)^2 - n^2 = s(s + 2|n|)$ です。第2項を右辺に移すと
 
 $$
 s(s + 2|n|)f_s = 2\bigl(s + |n| - 1 - E\bigr)f_{s-2}
 $$
+
+という漸化式になります。
 
 $f_1 = 0$ とこの漸化式より，すべての奇数 $s = 1, 3, 5, \dots$ に対して $f_s = 0$ となります。一方，偶数 $s = 2k$（$k = 0, 1, 2, \dots$）については $f_0 = 1$ から順に決まります。
 
@@ -345,11 +373,13 @@ $$
 (2k+2)+|n|-1-E=0
 $$
 
-$E$ について解くと，次の固有値になります。
+$E$ について解くと
 
 $$
 E=2k+|n|+1
 $$
+
+となります。
 
 ここで $k = 0, 1, 2, \dots$，$n = 0, \pm 1, \pm 2, \dots$ なので，$N = 2k + |n|$ とおくと，$N$ はすべての非負整数 $0, 1, 2, \dots$ をとります。したがって，固有値は $E = N + 1$ となり，設問3で求めた固有値 $E_N = \hbar\omega(N + 1)$ において $\hbar=1$，$m=1$，$\omega=1$ とおいたものと一致します。
 

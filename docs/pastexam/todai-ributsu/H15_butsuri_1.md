@@ -67,13 +67,15 @@ $$
 
 ### (1)
 
-粒子は $0 < x < L$ に閉じ込められているため，この領域での時間によらないシュレーディンガー方程式は次式になります。
+粒子は $0 < x < L$ に閉じ込められているため，この領域での時間によらないシュレーディンガー方程式は
 
 $$
 -\frac{\hbar^2}{2m}\frac{d^2 \psi}{dx^2} = E\psi
 $$
 
-境界条件は $\psi(0) = \psi(L) = 0$ です。波数を $k = \dfrac{\sqrt{2mE}}{\hbar}$ とおくと，この境界条件を満たす解は正の整数 $n$ に対して $\sin(kx)$ の形となり，$kL = n\pi$ です。基底状態は $n = 1$ のときなので，エネルギー $E_0$ と規格化された波動関数 $\psi_0(x)$ は次式になります。
+となります。
+
+境界条件は $\psi(0) = \psi(L) = 0$ です。波数を $k = \dfrac{\sqrt{2mE}}{\hbar}$ とおくと，この境界条件を満たす解は正の整数 $n$ に対して $\sin(kx)$ の形となり，$kL = n\pi$ です。基底状態は $n = 1$ のときなので，エネルギー $E_0$ と規格化された波動関数 $\psi_0(x)$ は
 
 $$
 \psi_0(x) = \begin{cases}
@@ -82,17 +84,21 @@ $$
 \end{cases}
 $$
 
+となります。
+
 $$
 \finalanswer{E_0 = \frac{\pi^2\hbar^2}{2mL^2}}
 $$
 
 ### (2)
 
-障壁を取り去った後の幅 $2L$ の井戸における規格化された固有状態 $\varphi_k(x)$ と固有エネルギー $\mathcal{E}_k$ は，正の整数 $k = 1, 2, 3, \dots$ に対して次式です。
+障壁を取り去った後の幅 $2L$ の井戸における規格化された固有状態 $\varphi_k(x)$ と固有エネルギー $\mathcal{E}_k$ は，正の整数 $k = 1, 2, 3, \dots$ に対して
 
 $$
 \varphi_k(x) = \sqrt{\frac{1}{L}}\sin\!\left(\frac{k\pi x}{2L}\right), \qquad \mathcal{E}_k = \frac{k^2\pi^2\hbar^2}{8mL^2}
 $$
+
+です。
 
 ここで $\mathcal{E}_k = \dfrac{k^2}{4}E_0$ の関係があります。障壁を突然取り去った直後の波動関数は $\psi_0(x)$ のまま変化しません。幅 $2L$ の井戸の基底状態 $\varphi_1(x)$ との内積 $c_1$ を計算します。
 
@@ -107,7 +113,7 @@ c_1 &= \int_{0}^{2L} \varphi_1^*(x)\psi_0(x)\,dx \\
 \end{aligned}
 $$
 
-したがって，粒子が基底状態にある確率 $P_1 = |c_1|^2$ は次式になります。
+したがって，粒子が基底状態にある確率 $P_1 = |c_1|^2$ は
 
 $$
 \begin{aligned}
@@ -115,6 +121,8 @@ P_1 &= \left(\frac{4\sqrt{2}}{3\pi}\right)^2 \\
 &= \frac{32}{9\pi^2}
 \end{aligned}
 $$
+
+となります。
 
 次にエネルギー期待値を求めます。障壁を取り去った直後の状態 $\psi_0(x)$ は $L \le x < 2L$ で $0$ であり，ポテンシャルエネルギーは $0 < x < 2L$ で $0$ です。したがって，新しいハミルトニアン $H$ に対する期待値は取り去る前と同じになります。
 
@@ -126,25 +134,29 @@ $$
 \end{aligned}
 $$
 
-以上より，基底状態にある確率とエネルギー期待値は次式となります。
+以上より，基底状態にある確率とエネルギー期待値は
 
 $$
 \finalanswer{P_1 = \frac{32}{9\pi^2}, \qquad \langle E \rangle = E_0 = \frac{\pi^2\hbar^2}{2mL^2}}
 $$
 
+となります。
+
 ### (3)
 
-時刻 $t$ における位置の存在確率密度は $|\psi(x, t)|^2$ です。井戸の左半分は $0 \le x \le L$ なので，粒子が左半分で見つかる確率 $P_{\mathrm{left}}(t)$ は次式となります。
+時刻 $t$ における位置の存在確率密度は $|\psi(x, t)|^2$ です。井戸の左半分は $0 \le x \le L$ なので，粒子が左半分で見つかる確率 $P_{\mathrm{left}}(t)$ は
 
 $$
 \finalanswer{P_{\mathrm{left}}(t) = \int_{0}^{L} |\psi(x, t)|^2\,dx}
 $$
 
+となります。
+
 ### (4)
 
 時刻 $t = 0$ の状態 $\psi_0(x)$ を幅 $2L$ の井戸の固有状態 $\varphi_k(x)$ で展開し，各展開係数 $c_k = \int_{0}^{L} \varphi_k^*(x)\psi_0(x)\,dx$ を求めます。
 
-まず $k = 2$ のとき，$\varphi_2(x) = \sqrt{\dfrac{1}{L}}\sin\!\left(\dfrac{\pi x}{L}\right)$ なので，積分の値は次式になります。
+まず $k = 2$ のとき，$\varphi_2(x) = \sqrt{\dfrac{1}{L}}\sin\!\left(\dfrac{\pi x}{L}\right)$ なので，積分の値は
 
 $$
 \begin{aligned}
@@ -153,6 +165,8 @@ c_2 &= \frac{\sqrt{2}}{L}\int_{0}^{L} \sin^2\!\left(\frac{\pi x}{L}\right)dx \\
 &= \frac{1}{\sqrt{2}}
 \end{aligned}
 $$
+
+となります。
 
 $k = 2j$（$j \ge 2$ の整数）のとき，$\sin\!\left(\dfrac{j\pi x}{L}\right)$ と $\sin\!\left(\dfrac{\pi x}{L}\right)$ は区間 $[0, L]$ で直交するため，$c_{2j} = 0$ となります。
 
@@ -165,7 +179,7 @@ c_k &= \frac{\sqrt{2}}{2L}\int_{0}^{L} \left\{\cos\!\left(\frac{(k - 2)\pi x}{2L
 \end{aligned}
 $$
 
-奇数 $k = 2j + 1$ に対して $\sin\!\left(\dfrac{(k - 2)\pi}{2}\right) = -(-1)^j$ かつ $\sin\!\left(\dfrac{(k + 2)\pi}{2}\right) = -(-1)^j$ が成り立つため，次のように整理することができます。
+奇数 $k = 2j + 1$ に対して $\sin\!\left(\dfrac{(k - 2)\pi}{2}\right) = -(-1)^j$ かつ $\sin\!\left(\dfrac{(k + 2)\pi}{2}\right) = -(-1)^j$ が成り立つため
 
 $$
 \begin{aligned}
@@ -175,19 +189,25 @@ c_{2j+1} &= -\frac{\sqrt{2}\,(-1)^j}{\pi}\left(\frac{1}{2j - 1} - \frac{1}{2j + 
 \end{aligned}
 $$
 
-各固有状態は時間とともに $e^{-i\mathcal{E}_k t/\hbar}$ の位相因子をもつため，時刻 $t$ の波動関数 $\psi(x, t) = \sum_{k=1}^{\infty} c_k \varphi_k(x) e^{-i\mathcal{E}_k t/\hbar}$ は次式となります。ここで $\mathcal{E}_k = \dfrac{k^2}{4}E_0$ です。
+と整理することができます。
+
+各固有状態は時間とともに $e^{-i\mathcal{E}_k t/\hbar}$ の位相因子をもつため，時刻 $t$ の波動関数 $\psi(x, t) = \sum_{k=1}^{\infty} c_k \varphi_k(x) e^{-i\mathcal{E}_k t/\hbar}$ は
 
 $$
 \finalanswer{\psi(x, t) = \frac{1}{\sqrt{2L}}\sin\!\left(\frac{\pi x}{L}\right)e^{-i E_0 t/\hbar} + \frac{4\sqrt{2}}{\pi\sqrt{L}}\sum_{j=0}^{\infty} \frac{(-1)^j}{4 - (2j + 1)^2}\sin\!\left(\frac{(2j + 1)\pi x}{2L}\right)\exp\!\left(-i\frac{(2j + 1)^2 E_0 t}{4\hbar}\right)}
 $$
 
+となります。ここで $\mathcal{E}_k = \dfrac{k^2}{4}E_0$ です。
+
 ### (5)
 
-断熱定理により，障壁を十分ゆっくり右端 $x = 2L$ まで動かすと，粒子は常にその時点の井戸の基底状態にとどまります。幅 $2L$ になった後の基底状態エネルギーは $\mathcal{E}_1 = \dfrac{\pi^2\hbar^2}{2m(2L)^2}$ なので，$E_0 = \dfrac{\pi^2\hbar^2}{2mL^2}$ を用いて次式となります。
+断熱定理により，障壁を十分ゆっくり右端 $x = 2L$ まで動かすと，粒子は常にその時点の井戸の基底状態にとどまります。幅 $2L$ になった後の基底状態エネルギーは $\mathcal{E}_1 = \dfrac{\pi^2\hbar^2}{2m(2L)^2}$ なので，$E_0 = \dfrac{\pi^2\hbar^2}{2mL^2}$ を用いて
 
 $$
 \finalanswer{\langle E \rangle = \frac{1}{4}E_0}
 $$
+
+となります。
 
 ### (6)
 
@@ -199,11 +219,13 @@ i\hbar\frac{\partial\psi}{\partial t} &= \sum_{m} \left\{i\hbar\frac{dc_m}{dt}\p
 \end{aligned}
 $$
 
-右辺は $H(a)\phi_m(x, a) = \varepsilon_m(a)\phi_m(x, a)$ より左辺の最後の項と一致して打ち消し合います。したがって，次式が残ります。
+右辺は $H(a)\phi_m(x, a) = \varepsilon_m(a)\phi_m(x, a)$ より左辺の最後の項と一致して打ち消し合います。したがって
 
 $$
 \sum_{m} \left\{\frac{dc_m}{dt}\phi_m(x, a) + c_m\frac{da}{dt}\frac{\partial\phi_m(x, a)}{\partial a}\right\}\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,d\tau\right\} = 0
 $$
+
+が残ります。
 
 両辺に $\phi_n^*(x, a)$ を掛けて $x$ について $0$ から $a$ まで積分し，正規直交性 $\int_{0}^{a} \phi_n^*(x, a)\phi_m(x, a)\,dx = \delta_{nm}$ を用います。
 
@@ -211,17 +233,21 @@ $$
 \frac{dc_n}{dt}\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,d\tau\right\} + \sum_{m} c_m\frac{da}{dt}\left(\int_{0}^{a} \phi_n^*(x, a)\frac{\partial\phi_m(x, a)}{\partial a}\,dx\right)\exp\!\left\{-\frac{i}{\hbar}\int_{0}^{t} \varepsilon_m(a)\,d\tau\right\} = 0
 $$
 
-両辺に $\exp\!\left\{+\dfrac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,d\tau\right\}$ を掛けて移項すると，次の形になります。
+両辺に $\exp\!\left\{+\dfrac{i}{\hbar}\int_{0}^{t} \varepsilon_n(a)\,d\tau\right\}$ を掛けて移項すると
 
 $$
 \frac{dc_n(t)}{dt} = -\sum_{m} c_m(t)\frac{1}{a}\frac{da}{dt} J_{mn}\exp\!\left\{+\frac{i}{\hbar}\int_{0}^{t} \bigl[\varepsilon_n(a) - \varepsilon_m(a)\bigr]d\tau\right\}
 $$
 
-ここで $J_{mn}$ は次式で定義されます。
+の形になります。
+
+ここで $J_{mn}$ は
 
 $$
 J_{mn} = a\int_{0}^{a} \phi_n^*(x, a)\frac{\partial\phi_m(x, a)}{\partial a}\,dx
 $$
+
+と定義されます。
 
 非負整数 $n, m = 0, 1, 2, \dots$ に対して $N = n + 1$，$M = m + 1$ とおくと，$\phi_m(x, a) = \sqrt{\dfrac{2}{a}}\sin\!\left(\dfrac{M\pi x}{a}\right)$ は実関数です。これを $a$ で偏微分します。
 
@@ -259,11 +285,13 @@ J_{mn} &= -M\pi\int_{0}^{1} \xi\Bigl\{\sin\bigl((N + M)\pi\xi\bigr) + \sin\bigl(
 \end{aligned}
 $$
 
-これは $a$ にも $t$ にもよりません。$N = n + 1$，$M = m + 1$ を戻すと $J_{mn}$ は次式となります。
+これは $a$ にも $t$ にもよりません。$N = n + 1$，$M = m + 1$ を戻すと $J_{mn}$ は
 
 $$
 \finalanswer{J_{mn} = \begin{cases} (-1)^{n+m}\dfrac{2(m + 1)(n + 1)}{(n + 1)^2 - (m + 1)^2} & (m \neq n) \\ 0 & (m = n) \end{cases}}
 $$
+
+となります。
 
 次に断熱定理が成り立つ理由を説明します。時刻 $t = 0$ で基底状態 $c_0(0) = 1$，$c_n(0) = 0$（$n \ge 1$）にあるとし，壁の移動速度が十分遅い場合を考えます。1次の摂動近似で右辺に $c_m(t) \simeq \delta_{m0}$ を代入して $n \ge 1$ の係数 $c_n(t)$ を時間積分します。
 
@@ -289,7 +317,7 @@ $$
 
 壁の幅が $a(t)$ であるとき，古典粒子の速さを $v(t)$，壁の移動速度を $u = \dfrac{da}{dt} > 0$ とおきます。壁は十分ゆっくり動くため $u \ll v$ です。
 
-粒子が速さ $v$ で右向きの動く壁に衝突すると，壁とともに動く座標系では粒子は速さ $v - u$ で衝突し，弾性衝突によって逆向きに速さ $v - u$ ではね返ります。静止座標系に戻すと，衝突後の粒子の速さ $v'$ は次式になります。
+粒子が速さ $v$ で右向きの動く壁に衝突すると，壁とともに動く座標系では粒子は速さ $v - u$ で衝突し，弾性衝突によって逆向きに速さ $v - u$ ではね返ります。静止座標系に戻すと，衝突後の粒子の速さ $v'$ は
 
 $$
 \begin{aligned}
@@ -297,6 +325,8 @@ v' &= (v - u) - u \\
 &= v - 2u
 \end{aligned}
 $$
+
+となります。
 
 したがって，1回の衝突による速さの変化は $\Delta v = -2\dfrac{da}{dt}$ です。一方，粒子が左端 $x = 0$ で反射して再び右の壁に戻るまでの時間間隔は，壁の動きが十分遅いので $\Delta t \simeq \dfrac{2a}{v}$ です。
 
@@ -322,7 +352,7 @@ $$
 \frac{d(va)}{dt} = 0
 $$
 
-よって積 $va$ は壁をゆっくり動かす過程で一定に保たれます。壁の位置が $a = L$ から $a = 2L$ へ変化すると，粒子の速さは初速 $v_0$ から $v_1 = \dfrac{1}{2}v_0$ になります。したがって，変化後の運動エネルギー $E_1$ は次式となります。
+よって積 $va$ は壁をゆっくり動かす過程で一定に保たれます。壁の位置が $a = L$ から $a = 2L$ へ変化すると，粒子の速さは初速 $v_0$ から $v_1 = \dfrac{1}{2}v_0$ になります。したがって，変化後の運動エネルギー $E_1$ は
 
 $$
 \begin{aligned}
@@ -331,5 +361,7 @@ E_1 &= \frac{1}{2}m v_1^2 \\
 &= \frac{1}{4}E_0
 \end{aligned}
 $$
+
+となります。
 
 これは設問 (5) で求めた量子系の結果 $\dfrac{1}{4}E_0$ と一致します。

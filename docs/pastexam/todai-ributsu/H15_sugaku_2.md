@@ -75,19 +75,23 @@ $$
 \frac{\partial^2 w}{\partial t^2} = c^2\frac{\partial^2 w}{\partial r^2}
 $$
 
-特性変数 $\xi = r - ct$，$\eta = r + ct$ を導入すると，$\dfrac{\partial^2 w}{\partial\xi\partial\eta} = 0$ となります。したがって，2つの2階微分可能な任意関数 $F, G$ を用いて一般解は $w(t, r) = F(r - ct) + G(r + ct)$ となります。$u = \dfrac{w}{r}$ より，求める一般解は次式となります。
+特性変数 $\xi = r - ct$，$\eta = r + ct$ を導入すると，$\dfrac{\partial^2 w}{\partial\xi\partial\eta} = 0$ となります。したがって，2つの2階微分可能な任意関数 $F, G$ を用いて一般解は $w(t, r) = F(r - ct) + G(r + ct)$ となります。$u = \dfrac{w}{r}$ より，求める一般解は
 
 $$
 \finalanswer{u(t, r) = \frac{F(r - ct) + G(r + ct)}{r}}
 $$
 
+となります。
+
 ### (2)
 
-$w(t, r) = r u(t, r)$ に対する $t = 0$ の初期条件は次式です。
+$w(t, r) = r u(t, r)$ に対する $t = 0$ の初期条件は
 
 $$
 w(0, r) = r e^{-r^2/(2r_0^2)}, \qquad \left.\frac{\partial w}{\partial t}\right|_{t = 0} = 0
 $$
+
+です。
 
 また，$u(t, r) = \dfrac{w(t, r)}{r}$ が原点 $r = 0$ で発散しないためには，任意の時刻 $t$ で $w(t, 0) = 0$ を満たす必要があります。$w(0, r) = r e^{-r^2/(2r_0^2)}$ は $r$ の奇関数として全実数 $r \in (-\infty, \infty)$ に延長することができ，1次元波動方程式のダランベールの公式を当てはめます。
 
@@ -95,21 +99,25 @@ $$
 w(t, r) = \frac{1}{2}\Bigl\{w(0, r - ct) + w(0, r + ct)\Bigr\}
 $$
 
-$r = 0$ を代入すると $w(0, -ct) + w(0, ct) = 0$ となり，境界条件 $w(t, 0) = 0$ を自動的に満たします。具体的に $w(0, s) = s e^{-s^2/(2r_0^2)}$ を代入して $r$ で割ると，求める解は次式となります。
+$r = 0$ を代入すると $w(0, -ct) + w(0, ct) = 0$ となり，境界条件 $w(t, 0) = 0$ を自動的に満たします。具体的に $w(0, s) = s e^{-s^2/(2r_0^2)}$ を代入して $r$ で割ると，求める解は
 
 $$
 \finalanswer{u(t, r) = \frac{1}{2r}\left\{(r - ct)\exp\!\left(-\frac{(r - ct)^2}{2r_0^2}\right) + (r + ct)\exp\!\left(-\frac{(r + ct)^2}{2r_0^2}\right)\right\}}
 $$
 
+となります。
+
 ### (3)
 
-$w(t, r) = r u(t, r)$ に対する $t = 0$ の初期条件は次式です。
+$w(t, r) = r u(t, r)$ に対する $t = 0$ の初期条件は
 
 $$
 w(0, r) = 0, \qquad \left.\frac{\partial w}{\partial t}\right|_{t = 0} = r e^{-r^2/(2r_0^2)}
 $$
 
-$\left.\dfrac{\partial w}{\partial t}\right|_{t = 0}$ も $r$ の奇関数なので，ダランベールの公式により $w(t, 0) = 0$ を満たす解が次のように得られます。
+です。
+
+$\left.\dfrac{\partial w}{\partial t}\right|_{t = 0}$ も $r$ の奇関数なので，ダランベールの公式により $w(t, 0) = 0$ を満たす解が
 
 $$
 \begin{aligned}
@@ -119,11 +127,15 @@ w(t, r) &= \frac{1}{2c}\int_{r - ct}^{r + ct} s\exp\!\left(-\frac{s^2}{2r_0^2}\r
 \end{aligned}
 $$
 
-両辺を $r$ で割ると，求める解は次式となります。
+が得られます。
+
+両辺を $r$ で割ると，求める解は
 
 $$
 \finalanswer{u(t, r) = \frac{r_0^2}{2cr}\left\{\exp\!\left(-\frac{(r - ct)^2}{2r_0^2}\right) - \exp\!\left(-\frac{(r + ct)^2}{2r_0^2}\right)\right\}}
 $$
+
+となります。
 
 ### (4)
 
@@ -143,11 +155,13 @@ I_+(r) &= \frac{1}{c}e^{i\omega r/c}\int_{-\infty}^{\infty} \exp\!\left(-\frac{\
 \end{aligned}
 $$
 
-第2の積分 $I_-(r)$ は $r$ を $-r$ に置き換えたものなので，次式になります。
+第2の積分 $I_-(r)$ は $r$ を $-r$ に置き換えたものなので
 
 $$
 I_-(r) = \frac{\sqrt{2\pi}\,r_0}{c}e^{-i\omega r/c}\exp\!\left(-\frac{r_0^2\omega^2}{2c^2}\right)
 $$
+
+となります。
 
 両者の差をとり，$e^{i\omega r/c} - e^{-i\omega r/c} = 2i\sin\!\left(\dfrac{\omega r}{c}\right)$ を用います。
 
@@ -158,11 +172,13 @@ U(\omega, r) &= \frac{r_0^2}{2cr}\cdot\frac{\sqrt{2\pi}\,r_0}{c}\bigl(e^{i\omega
 \end{aligned}
 $$
 
-したがって，フーリエ変換 $U(\omega, r)$ は次式となります。
+したがって，フーリエ変換 $U(\omega, r)$ は
 
 $$
 \finalanswer{U(\omega, r) = i\frac{\sqrt{2\pi}\,r_0^3}{c^2 r}\sin\!\left(\frac{\omega r}{c}\right)\exp\!\left(-\frac{r_0^2\omega^2}{2c^2}\right)}
 $$
+
+となります。
 
 ### (5)
 
@@ -183,8 +199,10 @@ $$
 
 $\dfrac{dh}{d\omega} = 0$ より $\omega = \pm\dfrac{c}{r_0}$ です。増減を調べると，虚部 $h(\omega)$ は $\omega = \dfrac{c}{r_0}$ で最大値，$\omega = -\dfrac{c}{r_0}$ で最小値をとります。また振幅 $|g(\omega)| = |h(\omega)|$ は $\omega = \pm\dfrac{c}{r_0}$ で最大値をとります。
 
-したがって，虚部 $\operatorname{Im} g(\omega)$ が最大となる $\omega$ は次式となります。なお絶対値 $|g(\omega)|$ が最大となるのは $\omega = \pm\dfrac{c}{r_0}$ です。
+したがって，虚部 $\operatorname{Im} g(\omega)$ が最大となる $\omega$ は
 
 $$
 \finalanswer{\omega = \frac{c}{r_0}}
 $$
+
+となります。なお絶対値 $|g(\omega)|$ が最大となるのは $\omega = \pm\dfrac{c}{r_0}$ です。

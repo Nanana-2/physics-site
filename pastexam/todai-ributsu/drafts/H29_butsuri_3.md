@@ -67,11 +67,13 @@ $$
 $$
 
 ### (2)
-図1から，各質点の座標は次のようになります。
+図1から，各質点の座標は
 
 $$
 \finalanswer{x_1 = \ell_1\sin\theta_1,\qquad y_1 = \ell_1\cos\theta_1,\qquad x_2 = \ell_1\sin\theta_1 + \ell_2\sin\theta_2,\qquad y_2 = \ell_1\cos\theta_1 + \ell_2\cos\theta_2}
 $$
+
+となります。
 
 ### (3)
 問2の座標を時間微分します。
@@ -156,11 +158,13 @@ $$
 X^2 - (\ell_1 + \ell_2)X + \frac{m_1}{m_1 + m_2}\ell_1\ell_2 = 0
 $$
 
-解の公式から，$X$ は次のようになります。
+解の公式から，$X$ は
 
 $$
 X = \frac{1}{2}\left[\ell_1 + \ell_2 \pm \sqrt{(\ell_1 - \ell_2)^2 + \frac{4m_2}{m_1 + m_2}\ell_1\ell_2}\right]
 $$
+
+となります。
 
 ここで $4\ell_1\ell_2 \le (\ell_1 + \ell_2)^2$ であり，条件 $|\ell_1 - \ell_2| \gg \sqrt{\dfrac{m_2}{m_1}}(\ell_1 + \ell_2)$ より根号内の第2項は第1項に比べて十分小さいため省略することができます。すると $X = \ell_1$ または $X = \ell_2$，すなわち
 
@@ -199,11 +203,13 @@ $$
 $$
 
 ### (7)
-$\ell_1 + \ell_2 = \ell$，$u = \dfrac{\ell_2}{\ell}\ (0 < u < 1)$ とおくと $\dfrac{\ell_1}{\ell} = 1 - u$ であり，問6の $X = \dfrac{g}{\omega^2}$ を $\ell$ で割った量は次のようになります。
+$\ell_1 + \ell_2 = \ell$，$u = \dfrac{\ell_2}{\ell}\ (0 < u < 1)$ とおくと $\dfrac{\ell_1}{\ell} = 1 - u$ であり，問6の $X = \dfrac{g}{\omega^2}$ を $\ell$ で割った量は
 
 $$
 \frac{g}{\omega_\mp^2 \ell} = \frac{1}{2}\left[1 \pm \sqrt{(1 - 2u)^2 + \frac{4m_2}{m_1 + m_2}u(1 - u)}\right]
 $$
+
+となります。
 
 $u=1/2$ から離れた領域では，2本の曲線は $y=1-u$ と $y=u$ に近づきます。それぞれ $\omega^2=g/\ell_1$ と $\omega^2=g/\ell_2$ の振動です。$u=1/2$ では $\ell_1=\ell_2$ ですが，2本の曲線は交差しません。最小間隔は $\sqrt{\dfrac{m_2}{m_1+m_2}}\simeq\sqrt{\dfrac{m_2}{m_1}}$ です。
 

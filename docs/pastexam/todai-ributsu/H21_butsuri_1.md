@@ -104,7 +104,7 @@ $$
 
 両辺を $-i$ で割ると，$R^\dagger = R$ が得られます。したがって，演算子 $R$ は自己共役です。
 
-(ii) $\bar{P} = \langle\psi|P|\psi\rangle$，$\bar{Q} = \langle\psi|Q|\psi\rangle$ とおきます。$\bar{P}$ と $\bar{Q}$ は複素数であり，任意の演算子と可換です。よって，交換関係を次のように展開します。
+(ii) $\bar{P} = \langle\psi|P|\psi\rangle$，$\bar{Q} = \langle\psi|Q|\psi\rangle$ とおきます。$\bar{P}$ と $\bar{Q}$ は複素数であり，任意の演算子と可換です。よって，交換関係を
 
 $$
 \begin{aligned}
@@ -114,6 +114,8 @@ $$
 &= iR
 \end{aligned}
 $$
+
+のように展開します。
 
 (iii) $P, Q$ は自己共役なので，$\bar{P}, \bar{Q}$ は実数であり，$(\Delta P)^\dagger = \Delta P$，$(\Delta Q)^\dagger = \Delta Q$ です。任意の実数 $x$ に対して状態 $|\phi\rangle = (\Delta P + ix\Delta Q)|\psi\rangle$ を考え，そのノルムの2乗を計算します。
 
@@ -138,23 +140,29 @@ $$
 
 $A=0$ のとき，全実数 $x$ で $-Bx+C\ge0$ となるには $B=0$ が必要です。したがって $AC$ と $B^2/4$ はともに $0$ となり，式(1)が成り立ちます。
 
-$A>0$ のときは，2次関数 $Ax^2-Bx+C$ が全実数で非負となる条件を用います。判別式は次の条件を満たします。
+$A>0$ のときは，2次関数 $Ax^2-Bx+C$ が全実数で非負となる条件を用います。判別式は
 
 $$
 B^2-4AC\le0
 $$
 
-$AC$ の項を右辺に移して4で割ると，次の不等式になります。
+を満たします。
+
+$AC$ の項を右辺に移して4で割ると
 
 $$
 AC\ge\frac14B^2
 $$
 
-$A, B, C$ を元に戻すと，次式が成り立ちます。
+となります。
+
+$A, B, C$ を元に戻すと
 
 $$
 \langle\psi|(\Delta P)^2|\psi\rangle\langle\psi|(\Delta Q)^2|\psi\rangle \ge \frac{1}{4}\langle\psi|R|\psi\rangle^2
 $$
+
+が成り立ちます。
 
 ### (2)
 
@@ -192,7 +200,7 @@ $$
 
 よって固有値は $\lambda = \pm\dfrac{\hbar}{2}$ です。次に各固有値に対する規格化された固有状態 $\begin{pmatrix} \xi \\ \eta \end{pmatrix}$ を求めます。
 
-まず $\lambda = +\dfrac{\hbar}{2}$ のとき，固有値方程式の1行目は次式になります。
+まず $\lambda = +\dfrac{\hbar}{2}$ のとき，固有値方程式の1行目は
 
 $$
 \begin{aligned}
@@ -201,9 +209,11 @@ $$
 \end{aligned}
 $$
 
+となります。
+
 これより $\xi : \eta = \cos\dfrac{\theta}{2} : \sin\dfrac{\theta}{2}$ です。$|\xi|^2 + |\eta|^2 = 1$ を満たすように規格化すると，実数 $\alpha$ に対する任意の全体位相 $e^{i\alpha}$ を除いて $\begin{pmatrix} \cos\dfrac{\theta}{2} \\ \sin\dfrac{\theta}{2} \end{pmatrix}$ となります。この表示は $\sin\dfrac{\theta}{2} = 0$ や $\cos\dfrac{\theta}{2} = 0$ の場合にも固有値方程式を満たします。
 
-次に $\lambda = -\dfrac{\hbar}{2}$ のとき，固有値方程式の1行目は次式になります。
+次に $\lambda = -\dfrac{\hbar}{2}$ のとき，固有値方程式の1行目は
 
 $$
 \begin{aligned}
@@ -212,9 +222,11 @@ $$
 \end{aligned}
 $$
 
+となります。
+
 これより $\xi : \eta = -\sin\dfrac{\theta}{2} : \cos\dfrac{\theta}{2}$ です。規格化すると，全体位相を除いて $\begin{pmatrix} -\sin\dfrac{\theta}{2} \\ \cos\dfrac{\theta}{2} \end{pmatrix}$ となります。これも $\sin\dfrac{\theta}{2} = 0$ や $\cos\dfrac{\theta}{2} = 0$ の場合に成り立ちます。
 
-したがって，固有値と対応する固有状態は全体位相を除いて次のようになります。
+したがって，固有値と対応する固有状態は全体位相を除いて
 
 $$
 \finalanswer{
@@ -225,11 +237,13 @@ $$
 }
 $$
 
+となります。
+
 ### (3)
 
 固有値 $+\dfrac{\hbar}{2}$ の固有状態を $|+\rangle_{\boldsymbol{n}}$，固有値 $-\dfrac{\hbar}{2}$ の固有状態を $|-\rangle_{\boldsymbol{n}}$ とおきます。それぞれの状態で $s_z = \dfrac{\hbar}{2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ の期待値を計算します。
 
-まず $|+\rangle_{\boldsymbol{n}}$ については次のようになります。
+まず $|+\rangle_{\boldsymbol{n}}$ については
 
 $$
 \begin{aligned}
@@ -239,7 +253,9 @@ $$
 \end{aligned}
 $$
 
-次に $|-\rangle_{\boldsymbol{n}}$ については次のようになります。
+となります。
+
+次に $|-\rangle_{\boldsymbol{n}}$ については
 
 $$
 \begin{aligned}
@@ -248,6 +264,8 @@ $$
 &= -\frac{\hbar}{2}\cos\theta
 \end{aligned}
 $$
+
+となります。
 
 したがって，固有値 $+\dfrac{\hbar}{2}$ の固有状態に対する期待値は $+\dfrac{\hbar}{2}\cos\theta$，固有値 $-\dfrac{\hbar}{2}$ の固有状態に対する期待値は $-\dfrac{\hbar}{2}\cos\theta$ です。
 
@@ -259,7 +277,7 @@ $$
 
 非可換な自己共役演算子の例として $P = s_x$，$Q = s_y$ を選びます。交換関係 $[s_x, s_y] = i\hbar s_z$ より，$R = \hbar s_z$ です。
 
-状態のノルムは次のようになります。
+状態のノルムは
 
 $$
 \begin{aligned}
@@ -267,6 +285,8 @@ $$
 &=1
 \end{aligned}
 $$
+
+となります。
 
 規格化された状態で，各スピン成分の期待値を計算します。
 
@@ -294,7 +314,7 @@ $$
 \end{aligned}
 $$
 
-パウリ行列の性質 $\sigma_x^2=I$，$\sigma_y^2=I$ より，$s_x^2=\dfrac{\hbar^2}{4}I$，$s_y^2=\dfrac{\hbar^2}{4}I$ です。よって，ゆらぎの2乗平均は次式になります。
+パウリ行列の性質 $\sigma_x^2=I$，$\sigma_y^2=I$ より，$s_x^2=\dfrac{\hbar^2}{4}I$，$s_y^2=\dfrac{\hbar^2}{4}I$ です。よって，ゆらぎの2乗平均は
 
 $$
 \begin{aligned}
@@ -303,6 +323,8 @@ $$
 &= \frac{\hbar^2}{16}
 \end{aligned}
 $$
+
+となります。
 
 $$
 \begin{aligned}
@@ -333,7 +355,7 @@ $$
 
 ### (5)
 
-$s_{\mathrm{A}}(\boldsymbol{a})$ は粒子 $\mathrm{A}$ のみに作用し，$s_{\mathrm{B}}(\boldsymbol{b})$ は粒子 $\mathrm{B}$ のみに作用します。設問2より，$s_{\mathrm{A}}(\boldsymbol{a})$ と $s_{\mathrm{B}}(\boldsymbol{b})$ の最大固有値はいずれも $+\dfrac{\hbar}{2}$ です。よって，任意の状態 $|\Phi\rangle$ に対して次の不等式が成り立ちます。
+$s_{\mathrm{A}}(\boldsymbol{a})$ は粒子 $\mathrm{A}$ のみに作用し，$s_{\mathrm{B}}(\boldsymbol{b})$ は粒子 $\mathrm{B}$ のみに作用します。設問2より，$s_{\mathrm{A}}(\boldsymbol{a})$ と $s_{\mathrm{B}}(\boldsymbol{b})$ の最大固有値はいずれも $+\dfrac{\hbar}{2}$ です。よって，任意の状態 $|\Phi\rangle$ に対して
 
 $$
 \begin{aligned}
@@ -342,6 +364,8 @@ $$
 &= \hbar
 \end{aligned}
 $$
+
+が成り立ちます。
 
 $|\Phi\rangle$ が両演算子の固有値 $+\hbar/2$ の共通固有状態であるとき，期待値は上限の $\hbar$ に等しくなります。各最大固有値は非縮重なので，最大化する状態は設問2で求めた1粒子固有状態の直積に全体位相を掛けたものに限られます。
 
@@ -354,11 +378,13 @@ $$
 \end{aligned}
 $$
 
-したがって，期待値を最大にする状態は全体位相を除いて次式となります。
+したがって，期待値を最大にする状態は全体位相を除いて
 
 $$
 \finalanswer{\cos\frac{\theta_{\boldsymbol{a}}}{2}\cos\frac{\theta_{\boldsymbol{b}}}{2}|\uparrow, \uparrow\rangle + \cos\frac{\theta_{\boldsymbol{a}}}{2}\sin\frac{\theta_{\boldsymbol{b}}}{2}|\uparrow, \downarrow\rangle + \sin\frac{\theta_{\boldsymbol{a}}}{2}\cos\frac{\theta_{\boldsymbol{b}}}{2}|\downarrow, \uparrow\rangle + \sin\frac{\theta_{\boldsymbol{a}}}{2}\sin\frac{\theta_{\boldsymbol{b}}}{2}|\downarrow, \downarrow\rangle}
 $$
+
+となります。
 
 ### (6)
 
@@ -384,7 +410,7 @@ s_{\mathrm{A}z}s_{\mathrm{B}x}|\psi\rangle &= \frac{1}{\sqrt{2}}\frac{\hbar^2}{4
 \end{aligned}
 $$
 
-$|\uparrow, \uparrow\rangle$ と $|\downarrow, \downarrow\rangle$ は $|\psi\rangle$ に直交するため，$\langle\psi|s_{\mathrm{A}x}s_{\mathrm{B}z}|\psi\rangle = 0$，$\langle\psi|s_{\mathrm{A}z}s_{\mathrm{B}x}|\psi\rangle = 0$ です。以上をまとめると，相関は次のように計算することができます。
+$|\uparrow, \uparrow\rangle$ と $|\downarrow, \downarrow\rangle$ は $|\psi\rangle$ に直交するため，$\langle\psi|s_{\mathrm{A}x}s_{\mathrm{B}z}|\psi\rangle = 0$，$\langle\psi|s_{\mathrm{A}z}s_{\mathrm{B}x}|\psi\rangle = 0$ です。以上をまとめると，相関は
 
 $$
 \begin{aligned}
@@ -394,8 +420,12 @@ $$
 \end{aligned}
 $$
 
-したがって，求める相関は次式となります。
+と計算することができます。
+
+したがって，求める相関は
 
 $$
 \finalanswer{\langle\psi|s_{\mathrm{A}}(\boldsymbol{a})s_{\mathrm{B}}(\boldsymbol{b})|\psi\rangle = -\frac{\hbar^2}{4}\cos(\theta_{\boldsymbol{a}} - \theta_{\boldsymbol{b}})}
 $$
+
+となります。

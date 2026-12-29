@@ -118,11 +118,13 @@ $$
 ### (3)
 系 $\mathcal{O}'$ では荷電粒子群は $z'$ 軸上に間隔 $a' = \gamma a$ で静止しているため，電流は $0$ であり磁束密度は $\boldsymbol{B}' = \mathbf{0}$ です。
 
-また $r' = \sqrt{x'^2 + y'^2} \gg a'$ では一様な線電荷密度 $\lambda' = \dfrac{q}{a'} = \dfrac{q}{\gamma a}$ とみなせるため，ガウスの法則より動径方向の電場 $E_{r'}' = \dfrac{q}{2\pi\epsilon_0 a' r'}$ が生じます。直交座標成分で表すと次のとおりです。したがって，
+また $r' = \sqrt{x'^2 + y'^2} \gg a'$ では一様な線電荷密度 $\lambda' = \dfrac{q}{a'} = \dfrac{q}{\gamma a}$ とみなせるため，ガウスの法則より動径方向の電場 $E_{r'}' = \dfrac{q}{2\pi\epsilon_0 a' r'}$ が生じます。直交座標成分で表すと
 
 $$
 \finalanswer{\boldsymbol{E}' = \frac{q}{2\pi\epsilon_0 \gamma a (x'^2 + y'^2)}(x',\ y',\ 0),\qquad \boldsymbol{B}' = (0,\ 0,\ 0)}
 $$
+
+となります。
 
 ### (4)
 式 (1) より $x' = x,\ y' = y$ です。問3の $\boldsymbol{E}',\ \boldsymbol{B}' = \mathbf{0}$ を式 (2)，(3) に代入します。 設問3の条件 $r'=\sqrt{x'^2+y'^2}\gg a'$ は，$r=\sqrt{x^2+y^2}\gg\gamma a$ となります。以下はこの連続近似が成り立つ範囲で考えます。

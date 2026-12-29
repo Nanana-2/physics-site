@@ -72,7 +72,7 @@ $B$ は，$A(0,t)$ と $A(0,2t)$ を対角に置き，その間を $\lambda I$ �
 </div>
 
 ### (1)(i)
-任意の縦ベクトル $\boldsymbol{x} = {}^t(x_1, \dots, x_n)$ に対して $(P\boldsymbol{x})_i = x_{i+1}$（$i = 1, \dots, n - 1$），$(P\boldsymbol{x})_n = x_1$ となる行列 $P$ の成分は，$P_{i, i+1} = 1$（$i = 1, 2, \dots, n - 1$），$P_{n, 1} = 1$，およびそれ以外の成分はすべて $0$ です。行列の形で書き表すと次のとおりです。
+任意の縦ベクトル $\boldsymbol{x} = {}^t(x_1, \dots, x_n)$ に対して $(P\boldsymbol{x})_i = x_{i+1}$（$i = 1, \dots, n - 1$），$(P\boldsymbol{x})_n = x_1$ となる行列 $P$ の成分は，$P_{i, i+1} = 1$（$i = 1, 2, \dots, n - 1$），$P_{n, 1} = 1$，およびそれ以外の成分はすべて $0$ です。行列の形で書き表すと
 
 $$
 \finalanswer{P = \begin{pmatrix}
@@ -83,6 +83,8 @@ $$
 1 & 0 & \cdots & 0 & 0
 \end{pmatrix}}
 $$
+
+となります。
 
 ### (1)(ii)
 $P$ は実の直交行列であり，逆行列 $P^{-1} = {}^t P$ は $(P^{-1})_{i+1, i} = 1$（$i = 1, \dots, n - 1$），$(P^{-1})_{1, n} = 1$，その他は $0$ です。よって行列 $A(\epsilon, t)$ は
@@ -196,11 +198,13 @@ $$
 \end{aligned}
 $$
 
-これにより，$B$ の $2n$ 個の固有値が次のように求まります。
+これにより，$B$ の $2n$ 個の固有値が
 
 $$
 \finalanswer{\mu_{k, \pm} = 3t\cos\frac{2\pi k}{n} \pm \sqrt{t^2\cos^2\frac{2\pi k}{n} + \lambda^2} \qquad (k = 1, 2, \dots, n)}
 $$
+
+と求まります。
 
 ### (2)(ii)
 $\lambda = 0$ のとき，各 $k$ に対する 2 つの固有値は $\mu_{k, \pm}(0) = 3t\cos\theta_k \pm t|\cos\theta_k|$，すなわち $2t\cos\theta_k$ と $4t\cos\theta_k$ です。$\lambda > 0$ になると $\sqrt{t^2\cos^2\theta_k + \lambda^2} > t|\cos\theta_k|$ となるため，各 $k$ について大きい方の固有値 $\mu_{k,+}$ は増加し，小さい方の固有値 $\mu_{k,-}$ は同じ大きさだけ減少します。この変化を**準位反発**といいます。

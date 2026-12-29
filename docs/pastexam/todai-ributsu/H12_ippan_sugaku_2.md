@@ -106,11 +106,13 @@ $$
 
 よって $y = -x$，$z = x$ です。$x = 1$ とおくと $(1, -1, 1)^{\mathrm{T}}$ となり，大きさ $\sqrt{3}$ で割ると正規化固有ベクトルは $\mathbf{u}_3 = \dfrac{1}{\sqrt{3}}\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}$ です。
 
-以上より，固有値と正規化固有ベクトルは次の通りです。なお，各固有ベクトルには絶対値 $1$ の位相因子，実ベクトルの場合は符号 $\pm 1$ の任意性があります。
+以上より，固有値と正規化固有ベクトルは
 
 $$
 \finalanswer{\lambda_1 = 2:\ \mathbf{u}_1 = \frac{1}{\sqrt{6}}\begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix}, \qquad \lambda_2 = 0:\ \mathbf{u}_2 = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}, \qquad \lambda_3 = -1:\ \mathbf{u}_3 = \frac{1}{\sqrt{3}}\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}}
 $$
+
+となります。なお，各固有ベクトルには絶対値 $1$ の位相因子，実ベクトルの場合は符号 $\pm 1$ の任意性があります。
 
 ### (2)
 
@@ -169,11 +171,13 @@ $$
 \end{aligned}
 $$
 
-したがって，$\mathbf{B}$ の固有値と正規化固有ベクトルは次の通りです。
+したがって，$\mathbf{B}$ の固有値と正規化固有ベクトルは
 
 $$
 \finalanswer{\lambda_1 = 2:\ \mathbf{v}_1 = \frac{1}{2\sqrt{3}}\begin{pmatrix} 3 \\ -1 \\ \sqrt{2} \end{pmatrix}, \qquad \lambda_2 = 0:\ \mathbf{v}_2 = \frac{1}{2}\begin{pmatrix} 1 \\ 1 \\ -\sqrt{2} \end{pmatrix}, \qquad \lambda_3 = -1:\ \mathbf{v}_3 = \frac{1}{\sqrt{3}}\begin{pmatrix} 0 \\ \sqrt{2} \\ 1 \end{pmatrix}}
 $$
+
+となります。
 
 ### (3)
 

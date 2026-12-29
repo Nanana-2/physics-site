@@ -137,7 +137,7 @@ c_a &= (\boldsymbol{u}_a, \boldsymbol{x}) \\
 \end{aligned}
 $$
 
-であり，任意の $\boldsymbol{x}$ は次のように表されます。
+であり，任意の $\boldsymbol{x}$ は
 
 $$
 \begin{aligned}
@@ -146,6 +146,8 @@ $$
 &= \sum_a P(a)\boldsymbol{x}
 \end{aligned}
 $$
+
+と表されます。
 
 この両辺に左から $A$ を掛けて，設問 (ii) の結果 $AP(a)\boldsymbol{x} = aP(a)\boldsymbol{x}$ を用います。
 
@@ -196,10 +198,12 @@ $$
 \end{aligned}
 $$
 
-$A$ の固有値に縮退がなく $a_0$ が最小固有値なので，すべての $a \neq a_0$ に対して $a - a_0 > 0$ です。したがって $t \to \infty$ の極限で $e^{-(a - a_0)t} \to 0$ となり，仮定 $P(a_0)\boldsymbol{x} \neq \boldsymbol{0}$ より分母の極限 $\|P(a_0)\boldsymbol{x}\|$ は $0$ でありません。よって極限 $\boldsymbol{v}$ は次式になります。
+$A$ の固有値に縮退がなく $a_0$ が最小固有値なので，すべての $a \neq a_0$ に対して $a - a_0 > 0$ です。したがって $t \to \infty$ の極限で $e^{-(a - a_0)t} \to 0$ となり，仮定 $P(a_0)\boldsymbol{x} \neq \boldsymbol{0}$ より分母の極限 $\|P(a_0)\boldsymbol{x}\|$ は $0$ でありません。よって極限 $\boldsymbol{v}$ は
 
 $$
 \boldsymbol{v} = \frac{P(a_0)\boldsymbol{x}}{\|P(a_0)\boldsymbol{x}\|}
 $$
+
+となります。
 
 $\boldsymbol{v}$ はノルム $1$ のゼロでないベクトルであり，設問 (ii) より $P(a_0)\boldsymbol{x}$ は固有値 $a_0$ の固有ベクトルなので，その定数倍である $\boldsymbol{v}$ も固有値 $a_0$ に対応する $A$ の固有ベクトルです。

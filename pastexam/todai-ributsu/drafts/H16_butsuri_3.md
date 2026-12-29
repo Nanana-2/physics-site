@@ -62,11 +62,13 @@ $$
 
 ### (1)
 
-$\vec{E} = \vec{0}$，$\vec{B} = (0, 0, B)$ のとき，$\vec{v}\times\vec{B} = (v_y B, -v_x B, 0)$ です。$\omega = \dfrac{qB}{m}$ とおくと，運動方程式の各成分は次式になります。
+$\vec{E} = \vec{0}$，$\vec{B} = (0, 0, B)$ のとき，$\vec{v}\times\vec{B} = (v_y B, -v_x B, 0)$ です。$\omega = \dfrac{qB}{m}$ とおくと，運動方程式の各成分は
 
 $$
 \frac{dv_x}{dt} = \omega v_y, \qquad \frac{dv_y}{dt} = -\omega v_x, \qquad \frac{dv_z}{dt} = 0
 $$
+
+となります。
 
 複素速度 $w(t) = v_x(t) + i v_y(t)$ を導入すると，最初の2式は1つの式にまとまります。
 
@@ -78,11 +80,13 @@ $$
 \end{aligned}
 $$
 
-初期条件 $w(0) = v_0$ のもとで積分すると $w(t) = v_0 e^{-i\omega t} = v_0\cos(\omega t) - i v_0\sin(\omega t)$ です。また $v_z(0) = 0$ より $v_z(t) = 0$ なので，時刻 $t$ での速度 $\vec{v}(t)$ は次式になります。
+初期条件 $w(0) = v_0$ のもとで積分すると $w(t) = v_0 e^{-i\omega t} = v_0\cos(\omega t) - i v_0\sin(\omega t)$ です。また $v_z(0) = 0$ より $v_z(t) = 0$ なので，時刻 $t$ での速度 $\vec{v}(t)$ は
 
 $$
 \vec{v}(t) = \bigl(v_0\cos(\omega t),\ -v_0\sin(\omega t),\ 0\bigr)
 $$
+
+となります。
 
 これを初期位置 $\vec{x}(0) = (0, 0, 0)$ から時刻 $t$ まで積分して位置を求めます。
 
@@ -100,19 +104,23 @@ y(t) &= \int_{0}^{t} \bigl(-v_0\sin(\omega t')\bigr)\,dt' \\
 \end{aligned}
 $$
 
-$z(t) = 0$ なので，$\omega = \dfrac{qB}{m}$ を用いて速度と位置は次式となります。
+$z(t) = 0$ なので，$\omega = \dfrac{qB}{m}$ を用いて速度と位置は
 
 $$
 \finalanswer{\vec{v}(t) = \left(v_0\cos\frac{qB}{m}t,\ -v_0\sin\frac{qB}{m}t,\ 0\right), \qquad \vec{x}(t) = \left(\frac{mv_0}{qB}\sin\frac{qB}{m}t,\ \frac{mv_0}{qB}\left(\cos\frac{qB}{m}t - 1\right),\ 0\right)}
 $$
 
+となります。
+
 ### (2)
 
-$\vec{E} = (-E\sin(\Omega t), -E\cos(\Omega t), 0)$ を加えると，運動方程式の $x, y, z$ 成分は次式になります。
+$\vec{E} = (-E\sin(\Omega t), -E\cos(\Omega t), 0)$ を加えると，運動方程式の $x, y, z$ 成分は
 
 $$
 \frac{dv_x}{dt} = \omega v_y - \frac{qE}{m}\sin(\Omega t), \qquad \frac{dv_y}{dt} = -\omega v_x - \frac{qE}{m}\cos(\Omega t), \qquad \frac{dv_z}{dt} = 0
 $$
+
+となります。
 
 $v_z(0) = 0$ より $v_z(t) = 0$ です。設問1と同様に $w(t) = v_x(t) + i v_y(t)$ を導入し，運動方程式を1本にまとめます。
 
@@ -149,7 +157,7 @@ w(t) &= v_0 e^{-i\omega t} + \frac{qE}{m(\omega - \Omega)}\bigl(e^{-i\omega t} -
 \end{aligned}
 $$
 
-実部と虚部をとると，$v_x(t)$ と $v_y(t)$ は次式になります。
+実部と虚部をとると，$v_x(t)$ と $v_y(t)$ は
 
 $$
 \begin{aligned}
@@ -158,11 +166,15 @@ v_y(t) &= -v_0\sin(\omega t) - \frac{qE}{m(\omega - \Omega)}\bigl(\sin(\omega t)
 \end{aligned}
 $$
 
-次に $\Omega = \omega$ のとき，右辺は定数 $-i\dfrac{qE}{m}$ なので積分は次式になります。
+となります。
+
+次に $\Omega = \omega$ のとき，右辺は定数 $-i\dfrac{qE}{m}$ なので積分は
 
 $$
 e^{i\omega t}w(t) - v_0 = -i\frac{qE}{m}t
 $$
+
+となります。
 
 両辺に $e^{-i\omega t}$ を掛けます。
 
@@ -173,7 +185,7 @@ w(t) &= \left(v_0 - i\frac{qE}{m}t\right)e^{-i\omega t} \\
 \end{aligned}
 $$
 
-したがって，$\omega = \dfrac{qB}{m}$ を用いて速度 $\vec{v}(t) = (v_x(t), v_y(t), 0)$ は次のようになります。
+したがって，$\omega = \dfrac{qB}{m}$ を用いて速度 $\vec{v}(t) = (v_x(t), v_y(t), 0)$ は
 
 $$
 \finalanswer{
@@ -185,6 +197,8 @@ $$
 \end{aligned}
 }
 $$
+
+となります。
 
 ### (3)
 
@@ -198,11 +212,13 @@ $$
 \end{aligned}
 $$
 
-したがって，時刻 $t$ における荷電粒子の運動エネルギー $K(t) = \dfrac{1}{2}m|\vec{v}(t)|^2$ は次式になります。
+したがって，時刻 $t$ における荷電粒子の運動エネルギー $K(t) = \dfrac{1}{2}m|\vec{v}(t)|^2$ は
 
 $$
 K(t) = \frac{1}{2}m v_0^2 + \frac{q^2 E^2}{2m}t^2
 $$
+
+となります。
 
 $qE \neq 0$ より第2項は $t^2$ に比例して正の値をとりながら単調に増加します。よって荷電粒子の運動エネルギーは時間とともに増大します。
 
@@ -232,11 +248,13 @@ $$
 
 ### (5)
 
-設問4より，粒子の速さ $v$ は初期値 $v_0$ のまま一定なので，ローレンツ因子 $\gamma_0 = \dfrac{1}{\sqrt{1 - v_0^2/c^2}}$ も時間によらない定数になります。したがって，相対論的運動方程式は次のように書くことができます。
+設問4より，粒子の速さ $v$ は初期値 $v_0$ のまま一定なので，ローレンツ因子 $\gamma_0 = \dfrac{1}{\sqrt{1 - v_0^2/c^2}}$ も時間によらない定数になります。したがって，相対論的運動方程式は
 
 $$
 \gamma_0 m\frac{d\vec{v}}{dt} = q(\vec{v}\times\vec{B})
 $$
+
+と書くことができます。
 
 これは設問1の非相対論的運動方程式において，質量 $m$ を $\gamma_0 m$ に置き換えたものと全く同じです。角周波数を
 
@@ -247,11 +265,13 @@ $$
 \end{aligned}
 $$
 
-とおくと，初期条件 $\vec{v}(0) = (v_0, 0, 0)$ のもとでの解は次式となります。
+とおくと，初期条件 $\vec{v}(0) = (v_0, 0, 0)$ のもとでの解は
 
 $$
 \finalanswer{\vec{v}(t) = \bigl(v_0\cos(\omega_{\mathrm{rel}} t),\ -v_0\sin(\omega_{\mathrm{rel}} t),\ 0\bigr), \qquad \omega_{\mathrm{rel}} = \frac{qB}{m}\sqrt{1 - \frac{v_0^2}{c^2}}}
 $$
+
+となります。
 
 ### (6)
 

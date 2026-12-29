@@ -132,7 +132,7 @@ $$
 $$
 
 ### (3)
-$\hbar = 1$，$\boldsymbol{H} = (H, 0, 0)$ のとき，ハミルトニアン (1) の行列表示は次式になります。
+$\hbar = 1$，$\boldsymbol{H} = (H, 0, 0)$ のとき，ハミルトニアン (1) の行列表示は
 
 $$
 \begin{aligned}
@@ -140,6 +140,8 @@ $$
 &= -\frac{\mu H}{2}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
 \end{aligned}
 $$
+
+となります。
 
 固有方程式を解いて固有値 $\lambda_j$ を求めます。
 
@@ -273,18 +275,22 @@ $$
 \end{aligned}
 $$
 
-したがって，$|\psi(t)\rangle$ の時間発展方程式は次のとおりです。
+したがって，$|\psi(t)\rangle$ の時間発展方程式は
 
 $$
 \finalanswer{i\frac{d}{dt}|\psi(t)\rangle = -a_0\bigl(S_x \cos(\omega - a)t - S_y \sin(\omega - a)t\bigr)|\psi(t)\rangle}
 $$
 
+となります。
+
 ### (6)
-$\omega = a$ を設問5の方程式に代入すると，時間依存性が消えて次式になります。
+$\omega = a$ を設問5の方程式に代入すると，時間依存性が消えて
 
 $$
 i\frac{d}{dt}|\psi(t)\rangle = -a_0 S_x|\psi(t)\rangle
 $$
+
+となります。
 
 初期条件は 
 
@@ -303,7 +309,7 @@ $$
 
 であり，$\langle\psi(t)|S_z|\psi(t)\rangle = \dfrac{1}{2}\cos(a_0 t)$ です。
 
-$S_z$ は $\mathcal{H}_1 = -a S_z$ と可換なので，$e^{i\mathcal{H}_1 t} S_z e^{-i\mathcal{H}_1 t} = S_z$ が成り立ちます。よってシュレーディンガー表示での期待値 $\langle\varphi(t)|S_z|\varphi(t)\rangle$ は次のように求まります。
+$S_z$ は $\mathcal{H}_1 = -a S_z$ と可換なので，$e^{i\mathcal{H}_1 t} S_z e^{-i\mathcal{H}_1 t} = S_z$ が成り立ちます。よってシュレーディンガー表示での期待値 $\langle\varphi(t)|S_z|\varphi(t)\rangle$ は
 
 $$
 \begin{aligned}
@@ -312,6 +318,8 @@ $$
 &= \frac{1}{2}\cos(a_0 t)
 \end{aligned}
 $$
+
+と求まります。
 
 $$
 \finalanswer{\langle\varphi(t)|S_z|\varphi(t)\rangle = \frac{1}{2}\cos(a_0 t)}

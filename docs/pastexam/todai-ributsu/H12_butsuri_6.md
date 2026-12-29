@@ -58,11 +58,13 @@ $$
 
 ### (1)
 
-2次元自由電子の時間によらないシュレーディンガー方程式は次の通りです。
+2次元自由電子の時間によらないシュレーディンガー方程式は
 
 $$
 -\frac{\hbar^2}{2m}\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2}\right)\Psi(x, y) = E\Psi(x, y)
 $$
+
+となります。
 
 変数分離形 $\Psi(x, y) = X(x)Y(y)$ を代入し，両辺を $\Psi$ で割ります。
 
@@ -149,11 +151,13 @@ $$
 
 ### (5)
 
-逆格子ベクトルを $G = \dfrac{2\pi}{a}$ とおくと，摂動ポテンシャル $V(x)$ は次の形になります。
+逆格子ベクトルを $G = \dfrac{2\pi}{a}$ とおくと，摂動ポテンシャル $V(x)$ は
 
 $$
 V(x) = \frac{V_0}{2}\left(e^{iGx} + e^{-iGx}\right)
 $$
+
+の形になります。
 
 無摂動ハミルトニアン $H_0 = -\dfrac{\hbar^2}{2m}\dfrac{d^2}{dx^2}$ の固有状態は $|k\rangle = \dfrac{1}{\sqrt{L}}e^{ikx}$，固有エネルギーは $E^{(0)}(k) = \dfrac{\hbar^2 k^2}{2m}$ です。摂動 $V$ の行列要素 $\langle k'|V|k\rangle$ を計算します。
 
@@ -176,19 +180,23 @@ E^{(2)}(k) &= \frac{|\langle k + G|V|k\rangle|^2}{E^{(0)}(k) - E^{(0)}(k + G)} +
 \end{aligned}
 $$
 
-$G = \dfrac{2\pi}{a}$ を代入すると，ブリルアンゾーン境界 $k = \pm\dfrac{\pi}{a}$ から離れた波数でのエネルギーは次の通りです。
+$G = \dfrac{2\pi}{a}$ を代入すると，ブリルアンゾーン境界 $k = \pm\dfrac{\pi}{a}$ から離れた波数でのエネルギーは
 
 $$
 E(k) \approx \frac{\hbar^2 k^2}{2m} + \frac{mV_0^2 a^2}{4\hbar^2(k^2 a^2 - \pi^2)}
 $$
 
+となります。
+
 この表式は $k \to \pm\dfrac{\pi}{a}$ で発散します。これは $k = \dfrac{G}{2}$ で $E^{(0)}(k) = E^{(0)}(k - G)$，および $k = -\dfrac{G}{2}$ で $E^{(0)}(k) = E^{(0)}(k + G)$ と縮退が起こるためです。
 
-そこで $k \approx \dfrac{\pi}{a}$ の近傍では，強く結合する2状態 $|k\rangle$ と $|k - G\rangle$ の部分空間で縮退摂動論を用います。この2状態に対するハミルトニアン行列は次の通りです。
+そこで $k \approx \dfrac{\pi}{a}$ の近傍では，強く結合する2状態 $|k\rangle$ と $|k - G\rangle$ の部分空間で縮退摂動論を用います。この2状態に対するハミルトニアン行列は
 
 $$
 H_{\mathrm{eff}} = \begin{pmatrix} E^{(0)}(k) & \dfrac{V_0}{2} \\[1.2ex] \dfrac{V_0}{2} & E^{(0)}(k - G) \end{pmatrix}
 $$
+
+となります。
 
 永年方程式 $\det(H_{\mathrm{eff}} - E I) = 0$ を展開して解きます。
 
@@ -207,11 +215,13 @@ E_\pm(k) &= \frac{E^{(0)}(k) + E^{(0)}(k - G)}{2} \pm \sqrt{\left(\frac{E^{(0)}(
 \end{aligned}
 $$
 
-特に $k = \dfrac{\pi}{a}$ では $E^{(0)}\left(\dfrac{\pi}{a}\right)$ と $E^{(0)}\left(-\dfrac{\pi}{a}\right)$ がともに $\dfrac{\hbar^2\pi^2}{2ma^2}$ に等しいため，2つの固有エネルギーは次の値に分裂します。
+特に $k = \dfrac{\pi}{a}$ では $E^{(0)}\left(\dfrac{\pi}{a}\right)$ と $E^{(0)}\left(-\dfrac{\pi}{a}\right)$ がともに $\dfrac{\hbar^2\pi^2}{2ma^2}$ に等しいため，2つの固有エネルギーは
 
 $$
 E_\pm\left(\frac{\pi}{a}\right) = \frac{\hbar^2\pi^2}{2ma^2} \pm \frac{|V_0|}{2}
 $$
+
+に分裂します。
 
 $k = -\dfrac{\pi}{a}$ の近傍でも $|k\rangle$ と $|k + G\rangle$ を用いて同様の式が得られます。したがって，$k = \pm\dfrac{\pi}{a}$ において幅 $\Delta E = |V_0|$ のエネルギーギャップが開き，自由電子の放物線 $E^{(0)}(k)$ が上下のエネルギーバンドに分裂します。
 

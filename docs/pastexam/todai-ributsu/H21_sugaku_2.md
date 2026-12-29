@@ -61,17 +61,21 @@ $$
 
 ### (1)
 
-式 (1) を成分ごとに書くと，次の2式になります。
+式 (1) を成分ごとに書くと
 
 $$
 i\dot{f}_1 = a f_1 + b f_2, \qquad i\dot{f}_2 = b f_1 + c f_2
 $$
 
-ここでドットは $t$ による微分を表します。$a, b, c$ は実関数なので，両辺の複素共役をとると次式になります。
+の2式になります。
+
+ここでドットは $t$ による微分を表します。$a, b, c$ は実関数なので，両辺の複素共役をとると
 
 $$
 -i\dot{f}_1^* = a f_1^* + b f_2^*, \qquad -i\dot{f}_2^* = b f_1^* + c f_2^*
 $$
+
+となります。
 
 これを用いて $|f_1(t)|^2 + |f_2(t)|^2 = f_1^* f_1 + f_2^* f_2$ の時間微分を計算します。
 
@@ -98,11 +102,13 @@ i\frac{df_1}{dt} &= i\left(-ia(t)e^{-iA(t)}\tilde{f}_1 + e^{-iA(t)}\frac{d\tilde
 \end{aligned}
 $$
 
-同様に $f_2$ についても次式が得られます。
+同様に $f_2$ についても
 
 $$
 i\frac{df_2}{dt} = c(t)e^{-iC(t)}\tilde{f}_2 + ie^{-iC(t)}\frac{d\tilde{f}_2}{dt}
 $$
+
+が得られます。
 
 これらを式 (1) の2つの式に代入します。
 
@@ -122,25 +128,31 @@ i\frac{d\tilde{f}_2}{dt} &= b(t)e^{-i(A(t) - C(t))}\tilde{f}_1
 \end{aligned}
 $$
 
-ここで $\tilde{b}(t) = b(t)e^{i(A(t) - C(t))}$ とおきます。$a, b, c$ は実関数なので $A(t), C(t)$ も実関数であり，$\tilde{b}(t)^* = b(t)e^{-i(A(t) - C(t))}$ です。よって行列の形で書くと次式を満たします。
+ここで $\tilde{b}(t) = b(t)e^{i(A(t) - C(t))}$ とおきます。$a, b, c$ は実関数なので $A(t), C(t)$ も実関数であり，$\tilde{b}(t)^* = b(t)e^{-i(A(t) - C(t))}$ です。よって行列の形で書くと
 
 $$
 i\frac{d}{dt}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix} = \begin{pmatrix} 0 & \tilde{b}(t) \\ \tilde{b}(t)^* & 0 \end{pmatrix}\begin{pmatrix} \tilde{f}_1(t) \\ \tilde{f}_2(t) \end{pmatrix}
 $$
 
-また，$\tilde{b}(t)$ の表式は次式となります。
+を満たします。
+
+また，$\tilde{b}(t)$ の表式は
 
 $$
 \finalanswer{\tilde{b}(t) = b(t)\exp\!\left(i\int_0^t \bigl(a(\tau) - c(\tau)\bigr)\,d\tau\right)}
 $$
 
+となります。
+
 ### (3)
 
-$a(t) = c(t) = 0$，$b(t) = b_0$ のとき，式 (1) は次の2式になります。
+$a(t) = c(t) = 0$，$b(t) = b_0$ のとき，式 (1) は
 
 $$
 i\frac{df_1}{dt} = b_0 f_2, \qquad i\frac{df_2}{dt} = b_0 f_1
 $$
+
+の2式になります。
 
 和 $g_+(t) = f_1(t) + f_2(t)$ と差 $g_-(t) = f_1(t) - f_2(t)$ を導入し，2式の和と差をとります。
 
@@ -151,11 +163,13 @@ i\frac{dg_-}{dt} &= -b_0 g_-
 \end{aligned}
 $$
 
-それぞれ積分すると，初期値 $g_\pm(0) = f_1(0) \pm f_2(0)$ を用いて次式が得られます。
+それぞれ積分すると，初期値 $g_\pm(0) = f_1(0) \pm f_2(0)$ を用いて
 
 $$
 g_+(t) = \bigl(f_1(0) + f_2(0)\bigr)e^{-ib_0 t}, \qquad g_-(t) = \bigl(f_1(0) - f_2(0)\bigr)e^{ib_0 t}
 $$
+
+が得られます。
 
 これより $f_1(t) = \dfrac{g_+(t) + g_-(t)}{2}$ を計算します。
 
@@ -167,11 +181,13 @@ f_1(t) &= \frac{1}{2}\Bigl(\bigl(f_1(0) + f_2(0)\bigr)e^{-ib_0 t} + \bigl(f_1(0)
 \end{aligned}
 $$
 
-したがって，解 $f_1(t)$ は次式となります。
+したがって，解 $f_1(t)$ は
 
 $$
 \finalanswer{f_1(t) = f_1(0)\cos(b_0 t) - i f_2(0)\sin(b_0 t)}
 $$
+
+となります。
 
 ### (4)
 
@@ -181,7 +197,7 @@ $$
 i\frac{df_1}{dt} = b(t)f_2, \qquad i\frac{df_2}{dt} = b(t)f_1
 $$
 
-です。設問3と同様に $g_\pm(t) = f_1(t) \pm f_2(t)$ とおくと，次式が得られます。
+です。設問3と同様に $g_\pm(t) = f_1(t) \pm f_2(t)$ とおくと
 
 $$
 \begin{aligned}
@@ -189,6 +205,8 @@ $$
 \frac{dg_-}{dt} &= i b(t) g_-
 \end{aligned}
 $$
+
+が得られます。
 
 $b(t)$ は $t \to -\infty$ で十分はやく減衰するため，積分 $\displaystyle \Phi(t) = \int_{-\infty}^{t} b(\tau)\,d\tau$ が収束します。各微分方程式を $-\infty$ から $t$ まで積分します。
 
@@ -211,21 +229,25 @@ f_1(t) &= \frac{1}{2}\Bigl(\bigl(f_1(-\infty) + f_2(-\infty)\bigr)e^{-i\Phi(t)} 
 \end{aligned}
 $$
 
-したがって，解 $f_1(t)$ は次式となります。
+したがって，解 $f_1(t)$ は
 
 $$
 \finalanswer{f_1(t) = f_1(-\infty)\cos\!\left(\int_{-\infty}^{t} b(\tau)\,d\tau\right) - i f_2(-\infty)\sin\!\left(\int_{-\infty}^{t} b(\tau)\,d\tau\right)}
 $$
 
+となります。
+
 ### (5)
 
-設問4に初期値を代入すると，$f_1(t)=\cos\Phi(t)$ です。設問1のノルム保存から，次の式が成り立ちます。
+設問4に初期値を代入すると，$f_1(t)=\cos\Phi(t)$ です。設問1のノルム保存から
 
 $$
 |f_1(t)|^2+|f_2(t)|^2=1
 $$
 
-したがって，第2成分の確率は次のようになります。
+が成り立ちます。
+
+したがって，第2成分の確率は
 
 $$
 \begin{aligned}
@@ -234,17 +256,21 @@ $$
 \end{aligned}
 $$
 
+となります。
+
 ここで $\Phi(+\infty)$ を求めます。
 
 $$
 \Phi(+\infty) = \int_{-\infty}^{\infty} \frac{\beta\cos\omega t}{t^2 + t_0^2}\,dt
 $$
 
-$\dfrac{\beta\sin\omega t}{t^2 + t_0^2}$ は奇関数なので積分が $0$ です。よって，複素積分として次のように書くことができます。
+$\dfrac{\beta\sin\omega t}{t^2 + t_0^2}$ は奇関数なので積分が $0$ です。よって，複素積分として
 
 $$
 \Phi(+\infty) = \int_{-\infty}^{\infty} \frac{\beta e^{i\omega t}}{t^2 + t_0^2}\,dt
 $$
+
+と書くことができます。
 
 複素変数 $z$ の関数 $h(z) = \dfrac{\beta e^{i\omega z}}{z^2 + t_0^2}$ を考えます。半径 $R > t_0$ に対して，実軸上の区間 $[-R, R]$ と上半平面の半円弧 $C_R$（$z = Re^{i\theta},\ 0 \le \theta \le \pi$）からなる閉経路を反時計回りに積分します。
 
@@ -258,7 +284,7 @@ $$
 \end{aligned}
 $$
 
-一方，$\omega > 0$ のとき半円弧 $C_R$ 上では $|e^{i\omega z}| = e^{-\omega R\sin\theta} \le 1$ であり，$|z^2 + t_0^2| \ge R^2 - t_0^2$ なので，半円弧上の積分は次のように上から抑えることができます。
+一方，$\omega > 0$ のとき半円弧 $C_R$ 上では $|e^{i\omega z}| = e^{-\omega R\sin\theta} \le 1$ であり，$|z^2 + t_0^2| \ge R^2 - t_0^2$ なので，半円弧上の積分は
 
 $$
 \begin{aligned}
@@ -267,7 +293,9 @@ $$
 \end{aligned}
 $$
 
-したがって，留数定理より $R \to \infty$ の極限をとって次式が得られます。
+のように上から抑えることができます。
+
+したがって，留数定理より $R \to \infty$ の極限をとって
 
 $$
 \begin{aligned}
@@ -276,8 +304,12 @@ $$
 \end{aligned}
 $$
 
-以上より，$|f_1(+\infty)|^2$ と $|f_2(+\infty)|^2$ の値は次式となります。
+が得られます。
+
+以上より，$|f_1(+\infty)|^2$ と $|f_2(+\infty)|^2$ の値は
 
 $$
 \finalanswer{|f_1(+\infty)|^2 = \cos^2\!\left(\frac{\pi\beta}{t_0}e^{-\omega t_0}\right), \qquad |f_2(+\infty)|^2 = \sin^2\!\left(\frac{\pi\beta}{t_0}e^{-\omega t_0}\right)}
 $$
+
+となります。

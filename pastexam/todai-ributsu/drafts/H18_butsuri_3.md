@@ -142,11 +142,13 @@ $$
 \left(\nabla^2 - \epsilon_0\mu_0\frac{\partial^2}{\partial t^2}\right)\vec{B} = \vec{0}
 $$
 
-したがって，$\vec{E}$ と $\vec{B}$ に対する波動方程式は次式となります。
+したがって，$\vec{E}$ と $\vec{B}$ に対する波動方程式は
 
 $$
 \finalanswer{\left(\nabla^2 - \epsilon_0\mu_0\frac{\partial^2}{\partial t^2}\right)\vec{E} = \vec{0}, \qquad \left(\nabla^2 - \epsilon_0\mu_0\frac{\partial^2}{\partial t^2}\right)\vec{B} = \vec{0}}
 $$
+
+となります。
 
 ### (3)
 
@@ -203,7 +205,7 @@ $$
 
 となり，$\vec{E}$ は波数ベクトル $\vec{k}$ に垂直です。
 
-同様に式 (6) を式 (3) に代入すると，次式が得られます。
+同様に式 (6) を式 (3) に代入すると
 
 $$
 \begin{aligned}
@@ -211,6 +213,8 @@ $$
 &= 0
 \end{aligned}
 $$
+
+が得られます。
 
 よって $\vec{k}'\cdot\vec{B}_0 = 0$ となり，$\vec{k}'\cdot\vec{B} = 0$ です。したがって，$\vec{E}$ と $\vec{B}$ はそれぞれの波数ベクトルに垂直であり，横波です。
 
@@ -225,11 +229,13 @@ $$
 \end{aligned}
 $$
 
-よって，すべての $\vec{r}, t$ に対して次式が恒等的に成り立ちます。
+よって，すべての $\vec{r}, t$ に対して
 
 $$
 (\vec{k}\times\vec{E}_0)\cos(\vec{k}\cdot\vec{r} - \omega t + \alpha) = \omega'\vec{B}_0\cos(\vec{k}'\cdot\vec{r} - \omega' t + \alpha')
 $$
+
+が恒等的に成り立ちます。
 
 $\vec{E}_0 \neq \vec{0}$，$\vec{B}_0 \neq \vec{0}$ かつ $\vec{k}\perp\vec{E}_0$ より $\vec{k}\times\vec{E}_0 \neq \vec{0}$ です。上の等式がすべての $\vec{r}, t$ で成り立つためには，左辺の $\cos(\vec{k}\cdot\vec{r} - \omega t + \alpha)$ が $0$ になる超平面の集合と，右辺の $\cos(\vec{k}'\cdot\vec{r} - \omega' t + \alpha')$ が $0$ になる超平面の集合が一致しなければなりません。
 
@@ -239,11 +245,13 @@ $\vec{E}_0 \neq \vec{0}$，$\vec{B}_0 \neq \vec{0}$ かつ $\vec{k}\perp\vec{E}_
 
 ### (6)
 
-設問5で得られた $\vec{k} = \vec{k}'$，$\omega = \omega'$，$\alpha = \alpha'$ を式 (4) の代入式に用いると，すべての $\vec{r}, t$ で次式が成り立ちます。
+設問5で得られた $\vec{k} = \vec{k}'$，$\omega = \omega'$，$\alpha = \alpha'$ を式 (4) の代入式に用いると，すべての $\vec{r}, t$ で
 
 $$
 (\vec{k}\times\vec{E}_0 - \omega\vec{B}_0)\cos(\vec{k}\cdot\vec{r} - \omega t + \alpha) = \vec{0}
 $$
+
+が成り立ちます。
 
 したがって，$\vec{B}_0 = \dfrac{1}{\omega}(\vec{k}\times\vec{E}_0)$ です。$\vec{E}_0$ と $\vec{B}_0$ の内積を計算します。
 
@@ -276,15 +284,17 @@ v_{\mathrm{p}} &= \frac{\omega}{|\vec{k}|} \\
 \end{aligned}
 $$
 
-したがって，平面電磁波の位相速度は次式となります。
+したがって，平面電磁波の位相速度は
 
 $$
 \finalanswer{v_{\mathrm{p}} = \frac{1}{\sqrt{\epsilon_0\mu_0}}}
 $$
 
+となります。
+
 ### (8)
 
-設問4より $\vec{k}$ と $\vec{E}_0$ は垂直なので，設問6の $\vec{B}_0 = \dfrac{1}{\omega}(\vec{k}\times\vec{E}_0)$ の大きさは次式になります。
+設問4より $\vec{k}$ と $\vec{E}_0$ は垂直なので，設問6の $\vec{B}_0 = \dfrac{1}{\omega}(\vec{k}\times\vec{E}_0)$ の大きさは
 
 $$
 \begin{aligned}
@@ -293,7 +303,9 @@ $$
 \end{aligned}
 $$
 
-設問5より $\vec{E}$ と $\vec{B}$ は位相が完全に一致しているため，$\sin(\vec{k}\cdot\vec{r} - \omega t + \alpha) \neq 0$ のすべての点と時刻において，電場と磁場 $\vec{H} = \vec{B}/\mu_0$ の大きさの比は次のようになります。
+となります。
+
+設問5より $\vec{E}$ と $\vec{B}$ は位相が完全に一致しているため，$\sin(\vec{k}\cdot\vec{r} - \omega t + \alpha) \neq 0$ のすべての点と時刻において，電場と磁場 $\vec{H} = \vec{B}/\mu_0$ の大きさの比は
 
 $$
 \begin{aligned}
@@ -304,9 +316,11 @@ $$
 \end{aligned}
 $$
 
+となります。
+
 これは真空の誘電率と透磁率だけで決まる定数なので，常に一定です。
 
-次に比の次元を調べます。電場の単位は $\mathrm{V/m}$ です。磁場 $\vec H$ の単位は，静磁場におけるアンペールの法則から $\mathrm{A/m}$ です。したがって，比の単位は次のようになります。
+次に比の次元を調べます。電場の単位は $\mathrm{V/m}$ です。磁場 $\vec H$ の単位は，静磁場におけるアンペールの法則から $\mathrm{A/m}$ です。したがって，比の単位は
 
 $$
 \begin{aligned}
@@ -315,5 +329,7 @@ $$
 &= \Omega
 \end{aligned}
 $$
+
+となります。
 
 オームの法則 $R = V/I$ より $\mathrm{V/A}$ は電気抵抗の単位 $\Omega$ なので，この比は抵抗の次元をもちます。

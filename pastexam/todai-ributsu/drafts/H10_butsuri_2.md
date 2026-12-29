@@ -78,11 +78,13 @@ $$
 \oint_C \mathbf{E}\cdot d\mathbf{l} = -\int_S \frac{\partial\mathbf{B}}{\partial t}\cdot d\mathbf{S}
 $$
 
-長方形の各辺に沿う線積分は，$\Delta h \to 0$ の極限で垂直な2辺の寄与が $O(\Delta h) \to 0$ となり消えます。また右辺の面積分も，境界面上で $\dfrac{\partial\mathbf{B}}{\partial t}$ が有限であるため面積 $\Delta l\Delta h \to 0$ とともに $0$ に収束します。残る平行な2辺の寄与より次式が得られます。
+長方形の各辺に沿う線積分は，$\Delta h \to 0$ の極限で垂直な2辺の寄与が $O(\Delta h) \to 0$ となり消えます。また右辺の面積分も，境界面上で $\dfrac{\partial\mathbf{B}}{\partial t}$ が有限であるため面積 $\Delta l\Delta h \to 0$ とともに $0$ に収束します。残る平行な2辺の寄与より
 
 $$
 \bigl(E_{\mathrm{t}}(\mathrm{I}) - E_{\mathrm{t}}(\mathrm{II})\bigr)\Delta l = 0
 $$
+
+が得られます。
 
 $\Delta l \neq 0$ で割ると，式 (1) が導かれます。
 
@@ -150,11 +152,13 @@ i\omega\mu_0 H_{z,\mathrm{i}} &= \frac{\partial E_{y,\mathrm{i}}}{\partial x} \\
 \end{aligned}
 $$
 
-$\dfrac{k}{\omega\mu_0} = \sqrt{\dfrac{\varepsilon_0}{\mu_0}}$ なので，入射波の磁場は次式で与えられます。
+$\dfrac{k}{\omega\mu_0} = \sqrt{\dfrac{\varepsilon_0}{\mu_0}}$ なので，入射波の磁場は
 
 $$
 H_{z,\mathrm{i}}(x, t) = \sqrt{\frac{\varepsilon_0}{\mu_0}}\,E_0 e^{-i\omega t + ikx}
 $$
+
+で与えられます。
 
 $-x$ 方向に反射する反射波の電場を $E_{y,\mathrm{r}}(x, t) = E_{\mathrm{r}} e^{-i\omega t - ikx}$ とすると，同様にして反射波の磁場は
 
@@ -164,7 +168,7 @@ $$
 
 となります。完全導体表面 $x = 0$ での境界条件 $E_y(0, t) = 0$ より，$E_0 + E_{\mathrm{r}} = 0$ すなわち $E_{\mathrm{r}} = -E_0$ です。
 
-よって導体表面 $x = 0$ の真空側における全磁場は次のように求まります。
+よって導体表面 $x = 0$ の真空側における全磁場は
 
 $$
 \begin{aligned}
@@ -172,6 +176,8 @@ H_z(0, t) &= H_{z,\mathrm{i}}(0, t) + H_{z,\mathrm{r}}(0, t) \\
 &= 2\sqrt{\frac{\varepsilon_0}{\mu_0}}\,E_0 e^{-2\pi i\nu t}
 \end{aligned}
 $$
+
+と求まります。
 
 完全導体表面の境界条件をベクトル形で書くと，媒質 $(\mathrm{II})$ から $(\mathrm{I})$ へ向かう単位法線ベクトル $\mathbf{n} = -\hat{\mathbf{x}}$ を用いて $\mathbf{J} = \mathbf{n} \times \mathbf{H}(\mathrm{I})$ です。成分を計算します。
 
@@ -193,7 +199,7 @@ $$
 
 角振動数を $\omega = 2\pi\nu$ とし，媒質 $(\mathrm{I})$ および媒質 $(\mathrm{II})$ での波数をそれぞれ $k_1 = \omega\sqrt{\varepsilon_1\mu_0}$，$k_2 = \omega\sqrt{\varepsilon_2\mu_0}$ とします。入射波，反射波，透過波の電場（$y$ 成分）および対応する磁場（$z$ 成分）を各領域ごとに表します。
 
-まず媒質 $(\mathrm{I})$（$x < 0$）での電磁場は次の通りです。
+まず媒質 $(\mathrm{I})$（$x < 0$）での電磁場は
 
 $$
 \begin{aligned}
@@ -202,7 +208,9 @@ H_z(\mathrm{I}) &= \sqrt{\frac{\varepsilon_1}{\mu_0}}\left(E_0 e^{ik_1 x} - E_{\
 \end{aligned}
 $$
 
-次に媒質 $(\mathrm{II})$（$x > 0$）での電磁場は次の通りです。
+となります。
+
+次に媒質 $(\mathrm{II})$（$x > 0$）での電磁場は
 
 $$
 \begin{aligned}
@@ -210,6 +218,8 @@ E_y(\mathrm{II}) &= E_{\mathrm{t}} e^{ik_2 x - i\omega t} \\
 H_z(\mathrm{II}) &= \sqrt{\frac{\varepsilon_2}{\mu_0}}\,E_{\mathrm{t}} e^{ik_2 x - i\omega t}
 \end{aligned}
 $$
+
+となります。
 
 誘電体境界面 $x = 0$ には自由表面電流が存在しないため $J = 0$ です。境界条件 (1) と (3) より $E_y$ と $H_z$ が $x = 0$ で連続となります。
 
@@ -229,11 +239,13 @@ $$
 \end{aligned}
 $$
 
-これより振幅反射率 $r = \dfrac{E_{\mathrm{r}}}{E_0}$ および振幅透過率 $t = \dfrac{E_{\mathrm{t}}}{E_0}$ は $t = 1 + r$ を用いて次のように得られます。
+これより振幅反射率 $r = \dfrac{E_{\mathrm{r}}}{E_0}$ および振幅透過率 $t = \dfrac{E_{\mathrm{t}}}{E_0}$ は $t = 1 + r$ を用いて
 
 $$
 \finalanswer{r = \frac{\sqrt{\varepsilon_1} - \sqrt{\varepsilon_2}}{\sqrt{\varepsilon_1} + \sqrt{\varepsilon_2}},\qquad t = \frac{2\sqrt{\varepsilon_1}}{\sqrt{\varepsilon_1} + \sqrt{\varepsilon_2}}}
 $$
+
+が得られます。
 
 ### (6)
 
@@ -305,7 +317,7 @@ $$
 \end{aligned}
 $$
 
-透過波は真空中を伝播する単色平面波なので，その時間平均ポインティングベクトルの大きさ $I_{\mathrm{t}}$ は入射強度 $I_0 = \dfrac{1}{2}\sqrt{\dfrac{\varepsilon_0}{\mu_0}}\,E_0^2$ を用いて次式で与えられます。
+透過波は真空中を伝播する単色平面波なので，その時間平均ポインティングベクトルの大きさ $I_{\mathrm{t}}$ は入射強度 $I_0 = \dfrac{1}{2}\sqrt{\dfrac{\varepsilon_0}{\mu_0}}\,E_0^2$ を用いて
 
 $$
 \begin{aligned}
@@ -314,17 +326,21 @@ I_{\mathrm{t}} &= \frac{1}{2}\sqrt{\frac{\varepsilon_0}{\mu_0}}\,|E_{\mathrm{t}}
 \end{aligned}
 $$
 
+で与えられます。
+
 $$
 \finalanswer{I_{\mathrm{t}} = \frac{\dfrac{1}{2}\sqrt{\dfrac{\varepsilon_0}{\mu_0}}\,E_0^2}{1 + \dfrac{(\varepsilon_1 - \varepsilon_0)^2}{4\varepsilon_0\varepsilon_1}\sin^2\left(2\pi\nu\sqrt{\varepsilon_1\mu_0}\,L\right)}}
 $$
 
 ### (7)
 
-(6) で求めた透過強度 $I_{\mathrm{t}}$ の分母が最小値 $1$ をとるとき，$I_{\mathrm{t}}$ は最大になります。その条件は $\sin\left(2\pi\nu\sqrt{\varepsilon_1\mu_0}\,L\right) = 0$ です。$L > 0$ より，正の整数 $m = 1, 2, 3, \dots$ を用いて次式が得られます。
+(6) で求めた透過強度 $I_{\mathrm{t}}$ の分母が最小値 $1$ をとるとき，$I_{\mathrm{t}}$ は最大になります。その条件は $\sin\left(2\pi\nu\sqrt{\varepsilon_1\mu_0}\,L\right) = 0$ です。$L > 0$ より，正の整数 $m = 1, 2, 3, \dots$ を用いて
 
 $$
 2\pi\nu\sqrt{\varepsilon_1\mu_0}\,L = m\pi
 $$
+
+が得られます。
 
 これを $L$ について解きます。
 
@@ -332,11 +348,13 @@ $$
 L = \frac{m}{2\nu\sqrt{\varepsilon_1\mu_0}} \qquad (m = 1, 2, 3, \dots)
 $$
 
-このとき分母は $1$ となるため，透過強度 $I_{\mathrm{t}}$ の入射強度 $I_0 = \dfrac{1}{2}\sqrt{\dfrac{\varepsilon_0}{\mu_0}}\,E_0^2$ に対する比は次の通りです。
+このとき分母は $1$ となるため，透過強度 $I_{\mathrm{t}}$ の入射強度 $I_0 = \dfrac{1}{2}\sqrt{\dfrac{\varepsilon_0}{\mu_0}}\,E_0^2$ に対する比は
 
 $$
 \frac{I_{\mathrm{t}}}{I_0} = 1
 $$
+
+となります。
 
 誘電体中の電磁波の波長は $\lambda_1 = \dfrac{1}{\nu\sqrt{\varepsilon_1\mu_0}}$ なので，最大透過条件は $L = m\dfrac{\lambda_1}{2}$ と書き換えられます。この条件のもとでは，板内を1往復する光路長 $2L = m\lambda_1$ が波長の整数倍となります。板の表面 $x = 0$ での真空から誘電体への反射波には位相のずれ $\pi$ が生じるのに対し，裏面 $x = L$ での誘電体から真空への反射波には位相のずれが生じないため，表面反射波と板内多重反射を経て戻る反射波とがちょうど逆位相で打ち消し合います。その結果，反射波全体が完全に消滅し，入射したエネルギーの $100\%$ が透過します。
 

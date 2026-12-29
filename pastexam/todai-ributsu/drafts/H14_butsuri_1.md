@@ -88,11 +88,13 @@ a^\dagger a &= \left(\sqrt{\frac{m\omega}{2\hbar}}\hat{x} - \frac{i}{\sqrt{2m\hb
 \end{aligned}
 $$
 
-したがって，ハミルトニアン $H$ は次式となります。
+したがって，ハミルトニアン $H$ は
 
 $$
 \finalanswer{H = \hbar\omega\left(a^\dagger a + \frac{1}{2}\right)}
 $$
+
+となります。
 
 同様に計算すると交換関係 $[a, a^\dagger] = 1$ が成り立つため，$[H, a] = -\hbar\omega a$，$[H, a^\dagger] = +\hbar\omega a^\dagger$ となります。エネルギー固有値 $E$ をもつ固有状態 $|E\rangle$ に $a$ や $a^\dagger$ を作用させると，$H(a|E\rangle) = (E - \hbar\omega)(a|E\rangle)$，$H(a^\dagger|E\rangle) = (E + \hbar\omega)(a^\dagger|E\rangle)$ となります。すなわち，$a$ は調和振動子のエネルギー量子を1個減らしてエネルギーを $\hbar\omega$ だけ下げる**消滅演算子**，$a^\dagger$ はエネルギー量子を1個増やしてエネルギーを $\hbar\omega$ だけ上げる**生成演算子**です。
 
@@ -126,11 +128,13 @@ a^\dagger\psi_0(x) &= \sqrt{\frac{\hbar}{2m\omega}}\left(\frac{m\omega}{\hbar}x 
 \end{aligned}
 $$
 
-規格化定数を除くと，基底状態と第1励起状態の波動関数は次式となります。
+規格化定数を除くと，基底状態と第1励起状態の波動関数は
 
 $$
 \finalanswer{\psi_0(x) = \exp\!\left(-\frac{m\omega}{2\hbar}x^2\right), \qquad \psi_1(x) = x\exp\!\left(-\frac{m\omega}{2\hbar}x^2\right)}
 $$
+
+となります。
 
 ### (3)
 
@@ -167,15 +171,17 @@ $$
 \end{aligned}
 $$
 
-したがって，内積は次式となります。
+したがって，内積は
 
 $$
 \finalanswer{\langle\beta^*|\alpha\rangle = \exp(\beta^*\alpha)}
 $$
 
+となります。
+
 #### (c)
 
-小問 (b) より，コヒーレント状態のノルムの2乗は $\langle\alpha^*|\alpha\rangle = \exp(|\alpha|^2)$ です。また，規格化された $n$ 番目の励起状態 $|n\rangle$ との内積は $\langle n|\alpha\rangle = \dfrac{\alpha^n}{\sqrt{n!}}$ です。したがって，状態 $|\alpha\rangle$ の中に $|n\rangle$ を見いだす確率 $P_n$ は次式となります。
+小問 (b) より，コヒーレント状態のノルムの2乗は $\langle\alpha^*|\alpha\rangle = \exp(|\alpha|^2)$ です。また，規格化された $n$ 番目の励起状態 $|n\rangle$ との内積は $\langle n|\alpha\rangle = \dfrac{\alpha^n}{\sqrt{n!}}$ です。したがって，状態 $|\alpha\rangle$ の中に $|n\rangle$ を見いだす確率 $P_n$ は
 
 $$
 \begin{aligned}
@@ -184,6 +190,8 @@ P_n &= \frac{|\langle n|\alpha\rangle|^2}{\langle\alpha^*|\alpha\rangle} \\
 &= e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{P_n = e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}}
@@ -224,7 +232,7 @@ $$
 \end{aligned}
 $$
 
-したがって，座標の不確定さの2乗 $(\Delta x)^2 = \langle\hat{x}^2\rangle - \langle\hat{x}\rangle^2$ は次式となります。
+したがって，座標の不確定さの2乗 $(\Delta x)^2 = \langle\hat{x}^2\rangle - \langle\hat{x}\rangle^2$ は
 
 $$
 \begin{aligned}
@@ -232,6 +240,8 @@ $$
 &= \frac{\hbar}{2m\omega}
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{\langle\hat{x}\rangle = \sqrt{\frac{\hbar}{2m\omega}}(\alpha + \alpha^*), \qquad \langle\hat{x}^2\rangle = \frac{\hbar}{2m\omega}\bigl((\alpha + \alpha^*)^2 + 1\bigr), \qquad (\Delta x)^2 = \frac{\hbar}{2m\omega}}
@@ -270,7 +280,7 @@ $$
 \end{aligned}
 $$
 
-したがって，運動量の不確定さの2乗 $(\Delta p)^2 = \langle\hat{p}^2\rangle - \langle\hat{p}\rangle^2$ は次式となります。
+したがって，運動量の不確定さの2乗 $(\Delta p)^2 = \langle\hat{p}^2\rangle - \langle\hat{p}\rangle^2$ は
 
 $$
 \begin{aligned}
@@ -278,6 +288,8 @@ $$
 &= \frac{m\hbar\omega}{2}
 \end{aligned}
 $$
+
+となります。
 
 小問 (d) の結果と掛け合わせて不確定性の積を求めます。
 

@@ -52,7 +52,7 @@ $$
 
 ### (1)
 
-電子にはたらく電気力の振幅は $F_E = e E_0$ です。一方，磁場成分による力の大きさは $|\boldsymbol{v}\times\boldsymbol{B}| \le |\boldsymbol{v}|B_0$ であり，$B_0 = \dfrac{E_0}{c}$ を用いると次の不等式が成り立ちます。
+電子にはたらく電気力の振幅は $F_E = e E_0$ です。一方，磁場成分による力の大きさは $|\boldsymbol{v}\times\boldsymbol{B}| \le |\boldsymbol{v}|B_0$ であり，$B_0 = \dfrac{E_0}{c}$ を用いると
 
 $$
 \begin{aligned}
@@ -62,25 +62,33 @@ F_B &= e|\boldsymbol{v}\times\boldsymbol{B}| \\
 \end{aligned}
 $$
 
-電気力との大きさの比は次式になります。
+が成り立ちます。
+
+電気力との大きさの比は
 
 $$
 \frac{F_B}{F_E} \le \frac{|\boldsymbol{v}|}{c}
 $$
 
-したがって，磁場成分と電子との相互作用の寄与が十分小さくなるための条件は次式となります。
+となります。
+
+したがって，磁場成分と電子との相互作用の寄与が十分小さくなるための条件は
 
 $$
 \finalanswer{|\boldsymbol{v}| \ll c}
 $$
 
+となります。
+
 ### (2)
 
-磁場からの力を無視すると，電子には $x$ 方向の電気力のみがはたらきます。時刻 $t = t_0$ で速度が $0$ なので $y, z$ 方向の速度は常に $0$ であり，$x$ 方向の運動方程式は次式になります。
+磁場からの力を無視すると，電子には $x$ 方向の電気力のみがはたらきます。時刻 $t = t_0$ で速度が $0$ なので $y, z$ 方向の速度は常に $0$ であり，$x$ 方向の運動方程式は
 
 $$
 m\frac{dv_x}{dt} = -e E_0\sin\omega t
 $$
+
+となります。
 
 両辺を $t_0$ から $t$ まで積分し，$v_x(t_0) = 0$ を用います。
 
@@ -92,11 +100,13 @@ v_x(t) &= -\frac{e E_0}{m}\int_{t_0}^{t} \sin\omega t'\,dt' \\
 \end{aligned}
 $$
 
-したがって，時刻 $t > t_0$ における電子の運動エネルギー $K(t) = \dfrac{1}{2}m v_x(t)^2$ は次式となります。
+したがって，時刻 $t > t_0$ における電子の運動エネルギー $K(t) = \dfrac{1}{2}m v_x(t)^2$ は
 
 $$
 \finalanswer{K(t) = \frac{e^2 E_0^2}{2m\omega^2}\bigl(\cos\omega t - \cos\omega t_0\bigr)^2}
 $$
+
+となります。
 
 ### (3)
 
@@ -151,17 +161,21 @@ $$
 \end{aligned}
 $$
 
-$\sin^2\omega t$ の1周期平均は $\dfrac{1}{2}$ なので，光の強度 $I = \langle |\boldsymbol{S}| \rangle$ は次式になります。
+$\sin^2\omega t$ の1周期平均は $\dfrac{1}{2}$ なので，光の強度 $I = \langle |\boldsymbol{S}| \rangle$ は
 
 $$
 I = \frac{E_0^2}{2Z_0}
 $$
 
-これを $E_0 > 0$ について解くと，次式となります。
+となります。
+
+これを $E_0 > 0$ について解くと
 
 $$
 \finalanswer{E_0 = \sqrt{2Z_0 I}}
 $$
+
+となります。
 
 ### (5)
 
@@ -175,11 +189,13 @@ U &= \frac{e^2 (2Z_0 I)}{4m\left(\dfrac{2\pi c}{\lambda}\right)^2} \\
 \end{aligned}
 $$
 
-したがって，$U$ の表式は次式となります。
+したがって，$U$ の表式は
 
 $$
 \finalanswer{U = \frac{e^2 Z_0}{8\pi^2 m c^2}\,I\lambda^2}
 $$
+
+となります。
 
 ### (6)
 

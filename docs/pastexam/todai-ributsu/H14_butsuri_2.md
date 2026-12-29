@@ -65,11 +65,13 @@ $$
 
 #### (a)
 
-$N$ 個の要素のうち，$\mu_i = +1$ であるものの個数を $N_+$，$\mu_i = -1$ であるものの個数を $N_-$ とおきます。総数と端点位置 $x_N$ より次の関係が成り立ちます。
+$N$ 個の要素のうち，$\mu_i = +1$ であるものの個数を $N_+$，$\mu_i = -1$ であるものの個数を $N_-$ とおきます。総数と端点位置 $x_N$ より
 
 $$
 N_+ + N_- = N, \qquad b(N_+ - N_-) = x_N
 $$
+
+という関係が成り立ちます。
 
 $L = bN$ を用いて $N_+, N_-$ を解きます。
 
@@ -112,11 +114,13 @@ X &= -T\frac{\partial S}{\partial x_N} \\
 \end{aligned}
 $$
 
-ここで $N/L = 1/b$ を用いました。したがって，$X$ と $x_N$ の関係は次式となります。
+ここで $N/L = 1/b$ を用いました。したがって，$X$ と $x_N$ の関係は
 
 $$
 \finalanswer{X = \frac{k_{\mathrm{B}}T}{2b}\log\!\left(\frac{1 + x_N/L}{1 - x_N/L}\right)}
 $$
+
+となります。
 
 #### (c)
 
@@ -161,15 +165,17 @@ Z_N &= \sum_{\mu_1 = \pm 1} \cdots \sum_{\mu_N = \pm 1} \exp\!\left\{A\sum_{j=1}
 \end{aligned}
 $$
 
-$k = N - j + 1$ とおき直すと，$Z_N$ は次式となります。
+$k = N - j + 1$ とおき直すと，$Z_N$ は
 
 $$
 \finalanswer{Z_N = 2^N \prod_{k=1}^{N} \cosh(kA)}
 $$
 
+となります。
+
 #### (b)
 
-各要素 $\mu_i$ は互いに独立であり，$\mu_i$ に関するボルツマン因子は $\exp\!\bigl((N - i + 1)A\mu_i\bigr)$ です。したがって平均値 $\langle\mu_i\rangle$ は次式になります。
+各要素 $\mu_i$ は互いに独立であり，$\mu_i$ に関するボルツマン因子は $\exp\!\bigl((N - i + 1)A\mu_i\bigr)$ です。したがって平均値 $\langle\mu_i\rangle$ は
 
 $$
 \begin{aligned}
@@ -177,6 +183,8 @@ $$
 &= \tanh\!\bigl((N - i + 1)A\bigr)
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{\langle\mu_i\rangle = \tanh\!\bigl((N - i + 1)A\bigr)}
@@ -200,10 +208,12 @@ $$
 \end{aligned}
 $$
 
-$N \gg 1$ では $N + 1 \simeq N$ なので，外力の総和 $F_{\mathrm{tot}} = NQE$ を用いて次のように書くことができます。
+$N \gg 1$ では $N + 1 \simeq N$ なので，外力の総和 $F_{\mathrm{tot}} = NQE$ を用いて
 
 $$
 \finalanswer{\langle x_N \rangle \simeq \frac{N(N + 1)}{2}bA \simeq \frac{Nb^2}{2k_{\mathrm{B}}T}(NQE)}
 $$
+
+と書くことができます。
 
 設問 (1)(c) の結果を伸びについて解くと $x_N \simeq \dfrac{Nb^2}{k_{\mathrm{B}}T}X$ となります。外力の総和 $NQE$ を端点張力 $X$ に対応させて比べると，一様電場のもとでの伸び $\langle x_N \rangle$ は端点に同じ大きさの力 $X = NQE$ を加えた場合のちょうど半分になっています。これは，端点に力 $X$ を加えたときはすべての要素に一様に張力 $X$ がはたらくのに対し，一様電場では $i$ 番目の要素より先端側にある $N - i + 1$ 個の電荷からの力 $(N - i + 1)QE$ だけが $i$ 番目の要素にはたらき，分子全体で平均した張力が $\dfrac{1}{2}NQE$ になるためです。

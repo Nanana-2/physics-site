@@ -66,11 +66,13 @@ F(x^2 + x + 1) &= (ax + b)^2 + (ax + b) + 1 \\
 \end{aligned}
 $$
 
-したがって，求める多項式は次式となります。
+したがって，求める多項式は
 
 $$
 \finalanswer{F(x^2 + x + 1) = a^2 x^2 + (2ab + a)x + (b^2 + b + 1)}
 $$
+
+となります。
 
 ### (2)
 
@@ -162,11 +164,13 @@ F^k\bigl(e_1(x)\bigr) &= F^k\bigl(p_1(x)\bigr) - \frac{b}{a - 1}F^k\bigl(p_0(x)\
 \end{aligned}
 $$
 
-この式は $a = 0$（$k \ge 1$）のときも $F^k(e_1(x)) = b$ として成り立ちます。したがって，求める $V$ の元は次式となります。
+この式は $a = 0$（$k \ge 1$）のときも $F^k(e_1(x)) = b$ として成り立ちます。したがって，求める $V$ の元は
 
 $$
 \finalanswer{F^k\bigl(e_1(x)\bigr) = a^k x + \frac{a^k - 1}{a - 1}b}
 $$
+
+となります。
 
 ### (5)
 
@@ -188,8 +192,10 @@ F^k\bigl(e_2(x)\bigr) &= a^{2k}p_2(x) - \frac{2b}{a - 1}a^k p_1(x) + \frac{b^2}{
 \end{aligned}
 $$
 
-したがって，求める $V$ の元は次式となります。
+したがって，求める $V$ の元は
 
 $$
 \finalanswer{F^k\bigl(e_2(x)\bigr) = \left(a^k x + \frac{a^k - 1}{a - 1}b\right)^2 = a^{2k}x^2 + 2a^k\frac{a^k - 1}{a - 1}bx + \left(\frac{a^k - 1}{a - 1}\right)^2 b^2}
 $$
+
+となります。

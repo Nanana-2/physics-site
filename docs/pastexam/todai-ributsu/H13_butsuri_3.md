@@ -85,11 +85,13 @@ $$
 
 ### (2)
 
-時刻 $t'$ に位置 $\mathbf{x}(t')$ にあり，速度 $\mathbf{v}(t') = \dfrac{d\mathbf{x}(t')}{dt'}$ で運動する電荷 $e$ の点粒子の電荷密度と電流密度は，3次元のディラックのデルタ関数 $\delta(\mathbf{r}' - \mathbf{x}(t'))$ を用いて次のように表されます。
+時刻 $t'$ に位置 $\mathbf{x}(t')$ にあり，速度 $\mathbf{v}(t') = \dfrac{d\mathbf{x}(t')}{dt'}$ で運動する電荷 $e$ の点粒子の電荷密度と電流密度は，3次元のディラックのデルタ関数 $\delta(\mathbf{r}' - \mathbf{x}(t'))$ を用いて
 
 $$
 \finalanswer{\rho(\mathbf{r}', t') = e\,\delta\bigl(\mathbf{r}' - \mathbf{x}(t')\bigr), \qquad \mathbf{j}(\mathbf{r}', t') = e\,\mathbf{v}(t')\,\delta\bigl(\mathbf{r}' - \mathbf{x}(t')\bigr)}
 $$
+
+と表されます。
 
 ### (3)
 
@@ -103,7 +105,7 @@ $$
 \end{aligned}
 $$
 
-これより遅延時刻 $t'$ は $t_0 = t - \dfrac{r}{c}$ を用いて次のように近似されます。
+これより遅延時刻 $t'$ は $t_0 = t - \dfrac{r}{c}$ を用いて
 
 $$
 \begin{aligned}
@@ -111,6 +113,8 @@ t' &= t - \frac{|\mathbf{r} - \mathbf{r}'|}{c} \\
 &\approx t_0 + \frac{\hat{\mathbf{r}}\cdot\mathbf{r}'}{c}
 \end{aligned}
 $$
+
+と近似されます。
 
 式 (1) の分母の $\dfrac{1}{|\mathbf{r} - \mathbf{r}'|}$ を $\dfrac{1}{r}$ で置き換え，分子の $\rho(\mathbf{r}', t')$ を $t_0$ の周りに $\dfrac{\hat{\mathbf{r}}\cdot\mathbf{r}'}{c}$ の1次までテイラー展開します。
 
@@ -131,11 +135,13 @@ $$
 \end{aligned}
 $$
 
-第2式を $t_0$ で微分すると $e\,\mathbf{v}(t_0)$ となるため，$\phi(\mathbf{r}, t)$ は次の形になります。
+第2式を $t_0$ で微分すると $e\,\mathbf{v}(t_0)$ となるため，$\phi(\mathbf{r}, t)$ は
 
 $$
 \phi(\mathbf{r}, t) = \frac{e}{4\pi\varepsilon_0 r}\left(1 + \frac{\hat{\mathbf{r}}\cdot\mathbf{v}(t_0)}{c}\right)
 $$
+
+の形になります。
 
 次にベクトルポテンシャル $\mathbf{A}(\mathbf{r}, t)$ を求めます。$\mathbf{j}$ はすでに速度 $\mathbf{v}$ に比例する $O(v/c)$ の量なので，$c\mathbf{A}$ を $v/c$ の1次まで求めるには $\mathbf{j}(\mathbf{r}', t') \approx \mathbf{j}(\mathbf{r}', t_0)$ として十分です。$\mu_0 = \dfrac{1}{\varepsilon_0 c^2}$ を用います。
 
@@ -151,11 +157,13 @@ $$
 
 ### (4)
 
-$t_0 = t - \dfrac{r}{c}$ より，空間微分と時間微分に関して次が成り立ちます。
+$t_0 = t - \dfrac{r}{c}$ より，空間微分と時間微分に関して
 
 $$
 \nabla t_0 = -\frac{1}{c}\nabla r = -\frac{\hat{\mathbf{r}}}{c}, \qquad \frac{\partial t_0}{\partial t} = 1
 $$
+
+が成り立ちます。
 
 また $\dfrac{1}{r}$ や $\hat{\mathbf{r}} = \dfrac{\mathbf{r}}{r}$ を空間微分すると $O(1/r^2)$ の項が生じるため，遠方で $1/r$ に比例する主要項だけを取り出すには，$t_0$ に依存する $\mathbf{v}(t_0)$ だけを微分します。$\dfrac{d\mathbf{v}(t_0)}{dt_0} = \mathbf{a}(t_0)$ を用いて，$-\nabla\phi$ と $-\dfrac{\partial\mathbf{A}}{\partial t}$ の $1/r$ の項をそれぞれ計算します。
 
@@ -174,7 +182,7 @@ $$
 \end{aligned}
 $$
 
-これらを足し合わせ，公式 $\mathbf{X} \times (\mathbf{Y} \times \mathbf{Z}) = \mathbf{Y}(\mathbf{X}\cdot\mathbf{Z}) - \mathbf{Z}(\mathbf{X}\cdot\mathbf{Y})$ に $\mathbf{X} = \hat{\mathbf{r}}$，$\mathbf{Y} = \hat{\mathbf{r}}$，$\mathbf{Z} = \mathbf{a}(t_0)$ を代入すると，$\hat{\mathbf{r}}\cdot\hat{\mathbf{r}} = 1$ より次が成り立ちます。
+これらを足し合わせ，公式 $\mathbf{X} \times (\mathbf{Y} \times \mathbf{Z}) = \mathbf{Y}(\mathbf{X}\cdot\mathbf{Z}) - \mathbf{Z}(\mathbf{X}\cdot\mathbf{Y})$ に $\mathbf{X} = \hat{\mathbf{r}}$，$\mathbf{Y} = \hat{\mathbf{r}}$，$\mathbf{Z} = \mathbf{a}(t_0)$ を代入すると，$\hat{\mathbf{r}}\cdot\hat{\mathbf{r}} = 1$ より
 
 $$
 \begin{aligned}
@@ -182,6 +190,8 @@ $$
 &= \frac{e}{4\pi\varepsilon_0 c^2 r}\,\hat{\mathbf{r}} \times \bigl(\hat{\mathbf{r}} \times \mathbf{a}(t_0)\bigr)
 \end{aligned}
 $$
+
+が成り立ちます。
 
 次に磁束密度の主要項 $c\mathbf{B} = c\nabla \times \mathbf{A}$ を計算します。任意のベクトル関数 $\mathbf{v}(t_0)$ に対して $\nabla \times \mathbf{v}(t_0) = (\nabla t_0) \times \mathbf{a}(t_0)$ が成り立つことを用います。
 
@@ -197,11 +207,13 @@ $$
 
 ### (5)
 
-まず，式 (3) から電磁波のエネルギー流束を表すポインティングベクトル $\mathbf{S} = \dfrac{1}{\mu_0}\mathbf{E} \times \mathbf{B}$ を求めます。$\mathbf{w} = \hat{\mathbf{r}} \times \mathbf{a}(t_0)$ とおくと，$\hat{\mathbf{r}} \perp \mathbf{w}$ であり，式 (3) は次の形になります。
+まず，式 (3) から電磁波のエネルギー流束を表すポインティングベクトル $\mathbf{S} = \dfrac{1}{\mu_0}\mathbf{E} \times \mathbf{B}$ を求めます。$\mathbf{w} = \hat{\mathbf{r}} \times \mathbf{a}(t_0)$ とおくと，$\hat{\mathbf{r}} \perp \mathbf{w}$ であり，式 (3) は
 
 $$
 \mathbf{E} = \frac{e}{4\pi\varepsilon_0 c^2 r}\,\hat{\mathbf{r}} \times \mathbf{w}, \qquad \mathbf{B} = -\frac{e}{4\pi\varepsilon_0 c^3 r}\,\mathbf{w}
 $$
+
+の形になります。
 
 ベクトル積の公式から，外積 $(\hat{\mathbf{r}} \times \mathbf{w}) \times (-\mathbf{w})$ を計算します。
 
@@ -227,13 +239,15 @@ $$
 
 #### (a)
 
-$x$ 軸上の単振動の角振動数を $\omega$ とすると，位置と加速度は次の通りです。
+$x$ 軸上の単振動の角振動数を $\omega$ とすると，位置と加速度は
 
 $$
 \mathbf{x}(t) = \bigl(b\cos(\omega t),\, 0,\, 0\bigr), \qquad \mathbf{a}(t_0) = \bigl(-b\omega^2\cos(\omega t_0),\, 0,\, 0\bigr)
 $$
 
-観測方向 $\hat{\mathbf{r}} = (\hat{r}_x, \hat{r}_y, \hat{r}_z)$ が $x$ 軸となす角を $\alpha$ とすると，$\hat{r}_x = \cos\alpha$ なので $|\hat{\mathbf{r}} \times \mathbf{a}(t_0)|^2$ は次のようになります。
+となります。
+
+観測方向 $\hat{\mathbf{r}} = (\hat{r}_x, \hat{r}_y, \hat{r}_z)$ が $x$ 軸となす角を $\alpha$ とすると，$\hat{r}_x = \cos\alpha$ なので $|\hat{\mathbf{r}} \times \mathbf{a}(t_0)|^2$ は
 
 $$
 \begin{aligned}
@@ -241,6 +255,8 @@ $$
 &= b^2\omega^4 \cos^2(\omega t_0) \sin^2\alpha
 \end{aligned}
 $$
+
+となります。
 
 1周期にわたる時間平均は $\langle \cos^2(\omega t_0) \rangle = \dfrac{1}{2}$ です。
 
@@ -256,11 +272,13 @@ $$
 
 #### (b)
 
-$xy$ 平面上の等速円運動の角振動数を $\omega$ とすると，位置と加速度は次の通りです。
+$xy$ 平面上の等速円運動の角振動数を $\omega$ とすると，位置と加速度は
 
 $$
 \mathbf{x}(t) = \bigl(b\cos(\omega t),\, b\sin(\omega t),\, 0\bigr), \qquad \mathbf{a}(t_0) = \bigl(-b\omega^2\cos(\omega t_0),\, -b\omega^2\sin(\omega t_0),\, 0\bigr)
 $$
+
+となります。
 
 極座標 $(\theta, \varphi)$ を用いて $\hat{\mathbf{r}} = (\sin\theta\cos\varphi,\, \sin\theta\sin\varphi,\, \cos\theta)$ とおきます。内積 $\hat{\mathbf{r}}\cdot\mathbf{a}(t_0)$ を計算します。
 
@@ -289,17 +307,21 @@ $$
 \end{aligned}
 $$
 
-したがって，1周期平均の電磁波の強度は次のようになります。
+したがって，1周期平均の電磁波の強度は
 
 $$
 \bigl\langle |\mathbf{S}| \bigr\rangle = \frac{e^2 b^2\omega^4}{32\pi^2\varepsilon_0 c^3 r^2}\left(1 + \cos^2\theta\right)
 $$
 
-$1 + \cos^2\theta$ は $\theta = 0$ および $\theta = \pi$ で最大値 $2$ をとります。これは，円運動の加速度ベクトルが常に $xy$ 平面内にあり，$z$ 軸方向から見れば加速度が常に視線に垂直となって $|\hat{\mathbf{r}} \times \mathbf{a}| = |\mathbf{a}|$ が1周期中ずっと最大になるためです。したがって，強度が最大となる場所は $z$ 軸と球面の交点である次の2点です。
+となります。
+
+$1 + \cos^2\theta$ は $\theta = 0$ および $\theta = \pi$ で最大値 $2$ をとります。これは，円運動の加速度ベクトルが常に $xy$ 平面内にあり，$z$ 軸方向から見れば加速度が常に視線に垂直となって $|\hat{\mathbf{r}} \times \mathbf{a}| = |\mathbf{a}|$ が1周期中ずっと最大になるためです。したがって，強度が最大となる場所は $z$ 軸と球面の交点である
 
 $$
 \finalanswer{(0, 0, r), \qquad (0, 0, -r)}
 $$
+
+の2点です。
 
 <aside class="rigor-note" markdown>
 (3) のスカラーポテンシャルの第2項 $\dfrac{\hat{\mathbf{r}}\cdot\mathbf{v}(t_0)}{c}$ は，点粒子に対する厳密なリエナール・ヴィーヘルトポテンシャルの分母 $1 - \dfrac{\hat{\mathbf{r}}\cdot\mathbf{v}}{c}$ を $v/c$ の1次まで展開した項と一致します。また (3) のテイラー展開で $2$ 次以上の項を無視してよい条件は，波源の大きさ $b$ が放射される電磁波の波長 $\lambda \sim c/\omega$ より十分小さいこと，すなわち $b\omega/c \sim v/c \ll 1$ です。

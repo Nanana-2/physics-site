@@ -113,27 +113,33 @@ $$
 
 可能な一般の状態は，この6状態の線形結合です。
 
-ボソンはスピン $0$ なので軌道部分が対称です。次の3状態が基底になります。
+ボソンはスピン $0$ なので軌道部分が対称です。
 
 $$
 \finalanswer{\Phi_{aa},\quad\Phi_{bb},\quad\Phi_+}
 $$
 
+の3状態が基底になります。
+
 可能な一般の状態は，この3状態の線形結合です。
 
 ### (3)
 
-1粒子のシュレーディンガー方程式は $-\dfrac{\hbar^2}{2m}\nabla^2\varphi(\boldsymbol{r}) = E\varphi(\boldsymbol{r})$ です。一辺 $L$ の箱に対する周期的境界条件 $\varphi(x + L, y, z) = \varphi(x, y, z)$ などを課すと，波数ベクトル $\boldsymbol{k} = (k_x, k_y, k_z)$ は整数 $n_x, n_y, n_z$ を用いて次のように離散化されます。
+1粒子のシュレーディンガー方程式は $-\dfrac{\hbar^2}{2m}\nabla^2\varphi(\boldsymbol{r}) = E\varphi(\boldsymbol{r})$ です。一辺 $L$ の箱に対する周期的境界条件 $\varphi(x + L, y, z) = \varphi(x, y, z)$ などを課すと，波数ベクトル $\boldsymbol{k} = (k_x, k_y, k_z)$ は整数 $n_x, n_y, n_z$ を用いて
 
 $$
 k_x = \frac{2\pi}{L}n_x, \qquad k_y = \frac{2\pi}{L}n_y, \qquad k_z = \frac{2\pi}{L}n_z \qquad (n_x, n_y, n_z = 0, \pm 1, \pm 2, \dots)
 $$
 
-これに対応する規格化された1粒子の固有状態と固有エネルギーは次式になります。
+と離散化されます。
+
+これに対応する規格化された1粒子の固有状態と固有エネルギーは
 
 $$
 \varphi_{\boldsymbol{k}}(\boldsymbol{r})=\frac{1}{L^{3/2}}e^{i\boldsymbol{k}\cdot\boldsymbol{r}}
 $$
+
+となります。
 
 対応する固有エネルギーに，離散化された波数を代入します。
 
@@ -163,11 +169,13 @@ D(E) &= \frac{d\Omega(E)}{dE} \\
 \end{aligned}
 $$
 
-したがって，固有状態，固有エネルギー，状態密度は次式となります。
+したがって，固有状態，固有エネルギー，状態密度は
 
 $$
 \finalanswer{\varphi_{\boldsymbol{k}}(\boldsymbol{r}) = \frac{1}{L^{3/2}}e^{i\boldsymbol{k}\cdot\boldsymbol{r}}, \quad E_{\boldsymbol{k}} = \frac{\hbar^2 \boldsymbol{k}^2}{2m} \ \left(\boldsymbol{k} = \frac{2\pi}{L}\boldsymbol{n},\ \boldsymbol{n}\in\mathbb{Z}^3\right), \quad D(E) = \frac{L^3}{4\pi^2}\left(\frac{2m}{\hbar^2}\right)^{3/2}\sqrt{E}}
 $$
+
+となります。
 
 ### (4)
 
@@ -237,19 +245,23 @@ $$
 \end{aligned}
 $$
 
-したがって，大分配関数はそれぞれ次式となります。
+したがって，大分配関数はそれぞれ
 
 $$
 \finalanswer{\Xi_{\mathrm{Fermi}} = \prod_i \left(1 + e^{-\beta(\varepsilon_i - \mu)}\right), \qquad \Xi_{\mathrm{Bose}} = \prod_i \frac{1}{1 - e^{-\beta(\varepsilon_i - \mu)}}}
 $$
 
+となります。
+
 ### (6)
 
-$x = e^{-\beta(\varepsilon_i - \mu)}$ とおきます。確率分布から平均値 $\langle n_i \rangle$ は次式で与えられます。
+$x = e^{-\beta(\varepsilon_i - \mu)}$ とおきます。確率分布から平均値 $\langle n_i \rangle$ は
 
 $$
 \langle n_i \rangle = \frac{\sum_n n x^n}{\sum_n x^n}
 $$
+
+で与えられます。
 
 理想フェルミ気体では $n = 0, 1$ の和をとります。
 
@@ -268,11 +280,13 @@ $$
 \sum_{n=0}^\infty x^n=\frac1{1-x}
 $$
 
-両辺の $x$ 微分は次のとおりです。
+両辺の $x$ 微分は
 
 $$
 \sum_{n=0}^\infty nx^{n-1}=\frac1{(1-x)^2}
 $$
+
+となります。
 
 両辺に $x$ を掛けます。
 
@@ -289,11 +303,13 @@ $$
 \end{aligned}
 $$
 
-したがって，平均粒子数はそれぞれ次式となります。
+したがって，平均粒子数はそれぞれ
 
 $$
 \finalanswer{\langle n_i \rangle_{\mathrm{Fermi}} = \frac{1}{e^{\beta(\varepsilon_i - \mu)} + 1}, \qquad \langle n_i \rangle_{\mathrm{Bose}} = \frac{1}{e^{\beta(\varepsilon_i - \mu)} - 1}}
 $$
+
+となります。
 
 理想フェルミ気体の分布は，$T = 0$ では $\varepsilon_i < \mu$ で $1$，$\varepsilon_i > \mu$ で $0$ の階段関数になります。$0 < k_{\mathrm{B}}T \ll \mu$ では $\varepsilon_i = \mu$ でちょうど $\dfrac{1}{2}$ をとり，$\varepsilon_i = \mu$ の前後で幅 $k_{\mathrm{B}}T$ 程度の範囲でなだらかに $1$ から $0$ へ減少します。概形は次の図のようになります。
 
@@ -319,11 +335,13 @@ $\langle n_i \rangle$ を $\varepsilon_i \ge 0$ の関数として描くと，$\
 <figcaption markdown="span">理想ボース気体の $\langle n_i \rangle$ の概形（実線：$\mu = 0$，破線：$\mu < 0$）。</figcaption>
 </figure>
 
-次に，ボース・アインシュタイン凝縮しているときの $\mu$ の値を求めます。励起状態にある粒子数の総和 $N_{\mathrm{ex}}$ は，3次元の状態密度 $D(\varepsilon) \propto \sqrt{\varepsilon}$ を用いて次のように評価することができます。
+次に，ボース・アインシュタイン凝縮しているときの $\mu$ の値を求めます。励起状態にある粒子数の総和 $N_{\mathrm{ex}}$ は，3次元の状態密度 $D(\varepsilon) \propto \sqrt{\varepsilon}$ を用いて
 
 $$
 N_{\mathrm{ex}}(T, \mu) = \int_0^\infty \frac{D(\varepsilon)}{e^{\beta(\varepsilon - \mu)} - 1}\,d\varepsilon
 $$
+
+と評価することができます。
 
 $\mu \le 0$ の範囲で $N_{\mathrm{ex}}(T, \mu)$ は $\mu = 0$ のときに最大値 $N_{\mathrm{ex}}(T, 0)$ をとり，この積分は有限値に収束します。温度が転移温度より低く，全粒子数 $N$ が $N_{\mathrm{ex}}(T, 0)$ を超えると，励起状態に入りきらない粒子 $N_0 = N - N_{\mathrm{ex}}$ が巨視的な個数だけ基底状態 $\varepsilon_0 = 0$ に凝縮します。基底状態の占有数は
 
@@ -343,7 +361,7 @@ $$
 \mu=-k_{\mathrm{B}}T\log\!\left(1+\frac1{N_0}\right)
 $$
 
-凝縮している熱力学極限では，粒子数 $N$ と体積 $L^3$ を密度 $N/L^3$ を保って大きくし，$N_0$ も体積に比例して増えます。したがって，次の極限になります。
+凝縮している熱力学極限では，粒子数 $N$ と体積 $L^3$ を密度 $N/L^3$ を保って大きくし，$N_0$ も体積に比例して増えます。したがって
 
 $$
 \begin{aligned}
@@ -352,6 +370,8 @@ $$
 &\longrightarrow0^-
 \end{aligned}
 $$
+
+となります。
 
 有限系では $\mu<0$ です。凝縮相で $\mu=0$ とするのは，密度 $N/L^3$ を一定に保ったまま $N,\ L^3\to\infty$ とした熱力学極限での値です。
 

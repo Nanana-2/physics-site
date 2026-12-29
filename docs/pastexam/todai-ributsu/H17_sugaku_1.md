@@ -60,11 +60,13 @@ $$
 \end{aligned}
 $$
 
-$U$ はユニタリー行列なので $U^\dagger U = I$ であり，すべての $j, k = 1, \dots, n$ に対して $(U^\dagger U)_{jk} = \delta_{jk}$ が成り立ちます。よって次式が得られます。
+$U$ はユニタリー行列なので $U^\dagger U = I$ であり，すべての $j, k = 1, \dots, n$ に対して $(U^\dagger U)_{jk} = \delta_{jk}$ が成り立ちます。よって
 
 $$
 (\boldsymbol{u}_j, \boldsymbol{u}_k) = \delta_{jk} \qquad (j, k = 1, \dots, n)
 $$
+
+が得られます。
 
 したがって，$\{\boldsymbol{u}_j\}$ は正規直交系をなします。
 
@@ -123,7 +125,7 @@ $$
 
 第2式から第3式を引くと $-4v_2 + 4v_3 = 0$ より $v_2 = v_3$，第1式より $v_1 = -2v_2$ です。規格化すると $\boldsymbol{p}_3 = \dfrac{1}{\sqrt{6}}\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}$ が得られます。
 
-実対称行列の異なる固有値に属する固有ベクトルなので $\boldsymbol{p}_1, \boldsymbol{p}_2, \boldsymbol{p}_3$ は互いに直交します。これらを列に並べた行列 $P = (\boldsymbol{p}_1, \boldsymbol{p}_2, \boldsymbol{p}_3)$ は直交行列であり，$P^T A P = \operatorname{diag}(1, 2, 5)$ です。したがって求める $A, P, \lambda_i$ および標準形は次式となります。
+実対称行列の異なる固有値に属する固有ベクトルなので $\boldsymbol{p}_1, \boldsymbol{p}_2, \boldsymbol{p}_3$ は互いに直交します。これらを列に並べた行列 $P = (\boldsymbol{p}_1, \boldsymbol{p}_2, \boldsymbol{p}_3)$ は直交行列であり，$P^T A P = \operatorname{diag}(1, 2, 5)$ です。したがって求める $A, P, \lambda_i$ および標準形は
 
 $$
 \finalanswer{
@@ -134,9 +136,11 @@ P = \begin{pmatrix} 0 & \dfrac{1}{\sqrt{3}} & -\dfrac{2}{\sqrt{6}} \\[6pt] \dfra
 }
 $$
 
+となります。
+
 ### (3)
 
-スカラー関数 $\Phi(\boldsymbol{x})$ を次式で定義します。
+スカラー関数 $\Phi(\boldsymbol{x})$ を
 
 $$
 \begin{aligned}
@@ -144,6 +148,8 @@ $$
 &= -\frac{1}{2}\sum_{j=1}^{n}\sum_{k=1}^{n} a_{jk} x_j x_k
 \end{aligned}
 $$
+
+と定義します。
 
 ここで $a_{jk}$ は $A$ の $(j, k)$ 成分であり，$A$ が実対称行列なので $a_{jk} = a_{kj}$ です。$\Phi(\boldsymbol{x})$ を $x_i$ で偏微分します。
 
@@ -177,7 +183,7 @@ $$
 
 これにより $\dfrac{d\Phi(\boldsymbol{x}(t))}{dt} \le 0$ が成り立ちます。
 
-次に，$\Phi(\boldsymbol{x}) = -\dfrac{1}{2}\boldsymbol{x}^T A\boldsymbol{x}$ が任意の $\boldsymbol{x} \neq \boldsymbol{0}$ に対して $\Phi(\boldsymbol{x}) > 0$ を満たす場合を考えます。$A$ は実対称行列なので，実直交行列 $P$ を用いて $P^T A P = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ と対角化することができます。$\boldsymbol{x} = P\boldsymbol{y}$ と変換すると，$\Phi(\boldsymbol{x})$ は次式になります。
+次に，$\Phi(\boldsymbol{x}) = -\dfrac{1}{2}\boldsymbol{x}^T A\boldsymbol{x}$ が任意の $\boldsymbol{x} \neq \boldsymbol{0}$ に対して $\Phi(\boldsymbol{x}) > 0$ を満たす場合を考えます。$A$ は実対称行列なので，実直交行列 $P$ を用いて $P^T A P = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ と対角化することができます。$\boldsymbol{x} = P\boldsymbol{y}$ と変換すると，$\Phi(\boldsymbol{x})$ は
 
 $$
 \begin{aligned}
@@ -185,6 +191,8 @@ $$
 &= -\frac{1}{2}\sum_{i=1}^{n} \lambda_i y_i^2
 \end{aligned}
 $$
+
+となります。
 
 任意の $\boldsymbol{y} \neq \boldsymbol{0}$ に対して $\Phi > 0$ が成り立つため，各 $k = 1, \dots, n$ について $y_k = 1$，他の成分を $0$ と選ぶと $-\dfrac{1}{2}\lambda_k > 0$，すなわちすべての固有値が $\lambda_k < 0$ となります。
 
@@ -194,10 +202,12 @@ $$
 \frac{d\boldsymbol{y}}{dt} = P^T A P\boldsymbol{y}
 $$
 
-これを各成分ごとに書くと，次式になります。
+これを各成分ごとに書くと
 
 $$
 \frac{dy_i}{dt} = \lambda_i y_i \qquad (i = 1, \dots, n)
 $$
+
+となります。
 
 各成分を積分すると $y_i(t) = y_i(0)e^{\lambda_i t}$ が得られます。すべての $i$ で $\lambda_i < 0$ なので，$t \to \infty$ の極限で $y_i(t) \to 0$ となります。したがって $\boldsymbol{x}(t) = P\boldsymbol{y}(t) \to \boldsymbol{0}$ となり，解軌道は最終的に $\boldsymbol{x} = \boldsymbol{0}$ に漸近します。

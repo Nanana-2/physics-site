@@ -94,11 +94,13 @@ $$
 \end{aligned}
 $$
 
-オイラー・ラグランジュ方程式 $\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial \dot{x}_i}\right) - \dfrac{\partial L}{\partial x_i} = 0$ に代入すると，各成分 $i = 1, 2, 3$ について次式が得られます。
+オイラー・ラグランジュ方程式 $\dfrac{d}{dt}\left(\dfrac{\partial L}{\partial \dot{x}_i}\right) - \dfrac{\partial L}{\partial x_i} = 0$ に代入すると，各成分 $i = 1, 2, 3$ について
 
 $$
 \finalanswer{\frac{d}{dt}\left(m\frac{dx_i}{dt} + q A_i\right) - q\sum_{j=1}^3 \frac{dx_j}{dt}\frac{\partial A_j}{\partial x_i} + q\frac{\partial \varphi}{\partial x_i} = 0 \qquad (i = 1, 2, 3)}
 $$
+
+が得られます。
 
 ### (2)
 設問1の方程式で $A_i(\boldsymbol{r}(t), t)$ の時間全微分を連鎖律で展開します。
@@ -214,11 +216,13 @@ $$
 $$
 
 ### (5)
-設問4の結果を式 (2) の $z$ 成分に代入します。$(\dot{\boldsymbol{r}} \times \boldsymbol{B})_z = 0$ なので，次式が得られます。
+設問4の結果を式 (2) の $z$ 成分に代入します。$(\dot{\boldsymbol{r}} \times \boldsymbol{B})_z = 0$ なので
 
 $$
 m\frac{d^2 z}{dt^2} = -2q\alpha z
 $$
+
+が得られます。
 
 $q > 0$，$\alpha > 0$ なので，$\omega_z = \sqrt{\dfrac{2q\alpha}{m}}$ とおくと $\dfrac{d^2 z}{dt^2} + \omega_z^2 z = 0$ となります。したがって，粒子は $z = 0$ を中心として角振動数 $\sqrt{\dfrac{2q\alpha}{m}}$ の単振動を行います。
 

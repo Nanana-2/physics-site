@@ -77,7 +77,7 @@ $$
 k = \frac{\sqrt{2mE}}{\hbar}, \qquad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}
 $$
 
-各領域のシュレーディンガー方程式は次の通りです。
+各領域のシュレーディンガー方程式は
 
 $$
 \begin{aligned}
@@ -85,6 +85,8 @@ $$
 \frac{d^2\Psi}{dx^2} - \kappa^2\Psi &= 0 \qquad (|x| < d)
 \end{aligned}
 $$
+
+となります。
 
 $|x| \ge d + a$ で $V(x) = \infty$ なので境界条件は $\Psi(\pm(d + a)) = 0$ です。$d < x < d + a$ における解は任意定数 $A$ を用いて次になります。
 
@@ -121,11 +123,13 @@ $$
 \end{aligned}
 $$
 
-以上より，$E < V_0$ のエネルギー固有値 $E$ を決める式は偶パリティと奇パリティについてそれぞれ次の通りです。ただし $k = \dfrac{\sqrt{2mE}}{\hbar}$，$\kappa = \dfrac{\sqrt{2m(V_0 - E)}}{\hbar}$ です。
+以上より，$E < V_0$ のエネルギー固有値 $E$ を決める式は偶パリティと奇パリティについてそれぞれ
 
 $$
 \finalanswer{\kappa\tanh(\kappa d) = -k\cot(ka), \qquad \kappa\coth(\kappa d) = -k\cot(ka)}
 $$
+
+となります。ただし $k = \dfrac{\sqrt{2mE}}{\hbar}$，$\kappa = \dfrac{\sqrt{2m(V_0 - E)}}{\hbar}$ です。
 
 ### (2)
 
@@ -228,11 +232,13 @@ $$
 
 ### (5)
 
-左右反転演算子 $P$ に対して，$|R\rangle$ と $|L\rangle$ の位相を $P|R\rangle = |L\rangle$ かつ $P|L\rangle = |R\rangle$ となるように選びます。$|R\rangle$ と $|L\rangle$ は正規直交なので，$|\Psi_0\rangle$ が偶パリティ（$P|\Psi_0\rangle = +|\Psi_0\rangle$），$|\Psi_1\rangle$ が奇パリティ（$P|\Psi_1\rangle = -|\Psi_1\rangle$）を満たす規格化された1次結合は次の通りです。
+左右反転演算子 $P$ に対して，$|R\rangle$ と $|L\rangle$ の位相を $P|R\rangle = |L\rangle$ かつ $P|L\rangle = |R\rangle$ となるように選びます。$|R\rangle$ と $|L\rangle$ は正規直交なので，$|\Psi_0\rangle$ が偶パリティ（$P|\Psi_0\rangle = +|\Psi_0\rangle$），$|\Psi_1\rangle$ が奇パリティ（$P|\Psi_1\rangle = -|\Psi_1\rangle$）を満たす規格化された1次結合は
 
 $$
 \finalanswer{|\Psi_0\rangle = \frac{1}{\sqrt{2}}\bigl(|R\rangle + |L\rangle\bigr), \qquad |\Psi_1\rangle = \frac{1}{\sqrt{2}}\bigl(|R\rangle - |L\rangle\bigr)}
 $$
+
+となります。
 
 ### (6)
 
@@ -290,11 +296,13 @@ $$
 \end{aligned}
 $$
 
-求める確率 $P_{R \to L}(t) = \bigl|\langle L|\psi(t)\rangle\bigr|^2$ は次の通りです。
+求める確率 $P_{R \to L}(t) = \bigl|\langle L|\psi(t)\rangle\bigr|^2$ は
 
 $$
 \finalanswer{P_{R \to L}(t) = \sin^2\left(\frac{\Delta t}{2\hbar}\right)}
 $$
+
+となります。
 
 この式から，粒子は周期 $T = \dfrac{2\pi\hbar}{\Delta}$ で左右の井戸の間を往復し，右の井戸から左の井戸へ完全に移るまでの時間は $\tau = \dfrac{\pi\hbar}{\Delta}$ となります。(4) の結果から $\Delta \propto e^{-2\overline{\kappa}d}$ なので，トンネル遷移時間 $\tau$ は障壁幅 $2d$ に対して $\tau \propto \exp\left(\dfrac{2d\sqrt{2m(V_0 - \overline{E}_0)}}{\hbar}\right)$ と指数関数的に長くなります。障壁が厚くなるほど $|R\rangle$ と $|L\rangle$ の重なりが小さくなってエネルギー分裂 $\Delta$ が $0$ に近づき，極限 $d \to \infty$ では $\Delta \to 0$ となって粒子は右の井戸にとどまり続けます。
 

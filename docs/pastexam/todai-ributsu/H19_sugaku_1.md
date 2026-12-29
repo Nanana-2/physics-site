@@ -140,7 +140,7 @@ $$
 \end{aligned}
 $$
 
-2次方程式を解くと，固有値は次のとおりです。
+2次方程式を解くと，固有値は
 
 $$
 \begin{aligned}
@@ -148,6 +148,8 @@ $$
 &= e^{\pm i\theta}
 \end{aligned}
 $$
+
+となります。
 
 固有値 $\lambda_1 = e^{i\theta}$ に対する固有ベクトル $\boldsymbol{u}_1 = \begin{pmatrix} x \\ y \end{pmatrix}$ を求めます。$(B - e^{i\theta}I)\boldsymbol{u}_1 = \boldsymbol{0}$ の1行目を書き出します。
 
@@ -187,17 +189,19 @@ U^{-1}BU &= \frac{1}{2}\begin{pmatrix} 1 & i \\ 1 & -i \end{pmatrix}\begin{pmatr
 \end{aligned}
 $$
 
-したがって，ユニタリ行列 $U$ により次のように対角化されます。
+したがって，ユニタリ行列 $U$ により
 
 $$
 \finalanswer{U = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ -i & i \end{pmatrix}, \qquad U^{-1}BU = \begin{pmatrix} e^{i\theta} & 0 \\ 0 & e^{-i\theta} \end{pmatrix}}
 $$
 
+と対角化されます。
+
 ### (4)
 
 $n$ 次の行列 $C$ の行列式を $D_n(x_1, \dots, x_n) = |C|$ とおき，数学的帰納法によって $\displaystyle D_n(x_1, \dots, x_n) = \prod_{1 \le i < j \le n}(x_j - x_i)$ が成り立つことを示します。
 
-$n=1$ なら $C=(1)$ で行列式は $1$ です。空積を $1$ とする約束により，差積の式も成り立ちます。$n=2$ の場合は，次のように直接計算します。
+$n=1$ なら $C=(1)$ で行列式は $1$ です。空積を $1$ とする約束により，差積の式も成り立ちます。$n=2$ の場合は
 
 $$
 \begin{aligned}
@@ -205,6 +209,8 @@ D_2(x_1, x_2) &= \begin{vmatrix} 1 & 1 \\ x_1 & x_2 \end{vmatrix} \\
 &= x_2 - x_1
 \end{aligned}
 $$
+
+のように直接計算します。
 
 次に $n - 1$ 次で成り立つと仮定し，$n$ 次の行列式 $D_n$ を変形します。下の行から順に，第 $k$ 行（$k = n, n - 1, \dots, 2$）から第 $k - 1$ 行の $x_1$ 倍を引きます。この行基本変形で行列式の値は変わりません。第 $k$ 行の第 $j$ 成分は $x_j^{k-1} - x_1 x_j^{k-2} = (x_j - x_1)x_j^{k-2}$ となります。
 
@@ -240,7 +246,7 @@ x_2^{n-2} & \dots & x_n^{n-2}
 \end{aligned}
 $$
 
-帰納法の仮定 $\displaystyle D_{n-1}(x_2, \dots, x_n) = \prod_{2 \le i < j \le n}(x_j - x_i)$ を代入すると，次式が得られます。
+帰納法の仮定 $\displaystyle D_{n-1}(x_2, \dots, x_n) = \prod_{2 \le i < j \le n}(x_j - x_i)$ を代入すると
 
 $$
 \begin{aligned}
@@ -248,6 +254,8 @@ D_n(x_1, \dots, x_n) &= \left(\prod_{j=2}^{n}(x_j - x_1)\right)\left(\prod_{2 \l
 &= \prod_{1 \le i < j \le n}(x_j - x_i)
 \end{aligned}
 $$
+
+が得られます。
 
 以上より，任意の $n \ge 2$ に対して $\displaystyle |C| = \prod_{i < j}(x_j - x_i)$ となり，特に $\displaystyle |C| \propto \prod_{i < j}(x_j - x_i)$ が成り立ちます。
 

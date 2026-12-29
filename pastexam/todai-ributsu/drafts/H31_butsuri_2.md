@@ -82,7 +82,7 @@ $\hat{x}\cdot\hat{x} = \hat{y}\cdot\hat{y} = 1$， $\hat{x}\cdot\hat{y} = \hat{y
 - $(\hat{y}, \hat{x})$：$E = 0$
 - $(\hat{y}, \hat{y})$：$E = -J$
 
-よって分配関数 $Z_2(\beta)$ は次のように求まります。
+よって分配関数 $Z_2(\beta)$ は
 
 $$
 \begin{aligned}
@@ -90,6 +90,8 @@ Z_2(\beta) &= e^{\beta J} + 1 + 1 + e^{\beta J} \\
 &= 2\left(e^{\beta J} + 1\right)
 \end{aligned}
 $$
+
+と求まります。
 
 したがって，
 
@@ -104,7 +106,7 @@ $L = 3$ の可能なスピン配置は $2^3 = 8$ 通りあり，それぞれの�
 - $(\hat{x}, \hat{x}, \hat{y})$，$(\hat{x}, \hat{y}, \hat{y})$，$(\hat{y}, \hat{x}, \hat{x})$，$(\hat{y}, \hat{y}, \hat{x})$：$E=-J$ です。計4通りあります。
 - $(\hat{x}, \hat{y}, \hat{x})$，$(\hat{y}, \hat{x}, \hat{y})$：$E=0$ です。計2通りあります。
 
-よって分配関数 $Z_3(\beta)$ は次のように求まります。
+よって分配関数 $Z_3(\beta)$ は
 
 $$
 \begin{aligned}
@@ -113,6 +115,8 @@ Z_3(\beta) &= 2e^{2\beta J} + 4e^{\beta J} + 2 \\
 \end{aligned}
 $$
 
+と求まります。
+
 したがって，
 
 $$
@@ -120,7 +124,7 @@ $$
 $$
 
 ### (3)
-$L \ge 3$ のとき，右端のスピン $\mathbf{S}_L$ についての和を先に計算します。$\mathbf{S}_{L-1}$ が $\hat{x}, \hat{y}$ のいずれであっても $\displaystyle\sum_{\mathbf{S}_L \in \{\hat{x}, \hat{y}\}} e^{\beta J\,\mathbf{S}_{L-1}\cdot\mathbf{S}_L} = e^{\beta J} + 1$ となるため，次の漸化式が成り立ちます。
+$L \ge 3$ のとき，右端のスピン $\mathbf{S}_L$ についての和を先に計算します。$\mathbf{S}_{L-1}$ が $\hat{x}, \hat{y}$ のいずれであっても $\displaystyle\sum_{\mathbf{S}_L \in \{\hat{x}, \hat{y}\}} e^{\beta J\,\mathbf{S}_{L-1}\cdot\mathbf{S}_L} = e^{\beta J} + 1$ となるため
 
 $$
 \begin{aligned}
@@ -130,11 +134,15 @@ Z_L(\beta)
 \end{aligned}
 $$
 
-問1の $Z_2(\beta) = 2(e^{\beta J} + 1)$ から繰り返し用いると，一般の $L \ge 2$ に対して次式が得られます。したがって，
+という漸化式が成り立ちます。
+
+問1の $Z_2(\beta) = 2(e^{\beta J} + 1)$ から繰り返し用いると，一般の $L \ge 2$ に対して
 
 $$
 \finalanswer{Z_L(\beta) = 2\left(e^{\beta J} + 1\right)^{L - 1}}
 $$
+
+が得られます。
 
 ### (4)
 ヘルムホルツの自由エネルギー $F_L(\beta) = -\dfrac{1}{\beta}\ln Z_L(\beta)$ に問3の結果を代入します。
@@ -234,7 +242,7 @@ $$
 \end{aligned}
 $$
 
-式 (3) と比較すると，$A = \dfrac{1}{2},\ B = \dfrac{1}{2}$ であり，$J > 0$ より $0 < \tanh\left(\dfrac{\beta J}{2}\right) < 1$ なので，相関長 $\xi$ は次のように表されます。
+式 (3) と比較すると，$A = \dfrac{1}{2},\ B = \dfrac{1}{2}$ であり，$J > 0$ より $0 < \tanh\left(\dfrac{\beta J}{2}\right) < 1$ なので，相関長 $\xi$ は
 
 $$
 \begin{aligned}
@@ -243,7 +251,9 @@ $$
 \end{aligned}
 $$
 
-まず，$\beta J \ll 1$ の高温を考えます。$\tanh\left(\dfrac{\beta J}{2}\right) \simeq \dfrac{\beta J}{2}$ なので，相関長は次のようになります。
+と表されます。
+
+まず，$\beta J \ll 1$ の高温を考えます。$\tanh\left(\dfrac{\beta J}{2}\right) \simeq \dfrac{\beta J}{2}$ なので，相関長は
 
 $$
 \begin{aligned}
@@ -251,6 +261,8 @@ $$
 &= \frac{1}{\ln\left(\dfrac{2}{\beta J}\right)}
 \end{aligned}
 $$
+
+となります。
 
 次に，$\beta J \gg 1$ の低温を考えます。$e^{-\beta J}$ の1次まで展開します。
 

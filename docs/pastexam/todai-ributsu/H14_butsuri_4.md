@@ -57,11 +57,13 @@ v^2 &= \dot{z}^2\tan^2\alpha + z^2\tan^2\alpha\,\dot{\theta}^2 + \dot{z}^2 \\
 \end{aligned}
 $$
 
-重力による位置エネルギーは $U = mgz$ なので，ラグランジアン $L = \dfrac{1}{2}mv^2 - U$ は次式となります。
+重力による位置エネルギーは $U = mgz$ なので，ラグランジアン $L = \dfrac{1}{2}mv^2 - U$ は
 
 $$
 \finalanswer{L = \frac{1}{2}m\left(\frac{\dot{z}^2}{\cos^2\alpha} + z^2\tan^2\alpha\,\dot{\theta}^2\right) - mgz}
 $$
+
+となります。
 
 ### (2)
 
@@ -88,11 +90,13 @@ $$
 
 ### (3)
 
-初期状態は $z(0) = 2h$，$\dot{z}(0) = 0$，水平速度 $\rho(0)\dot{\theta}(0) = v_0$（$\rho(0) = 2h\tan\alpha$）です。したがって保存量 $\ell = m\rho(0)v_0$ と $E$ の値は次式になります。
+初期状態は $z(0) = 2h$，$\dot{z}(0) = 0$，水平速度 $\rho(0)\dot{\theta}(0) = v_0$（$\rho(0) = 2h\tan\alpha$）です。したがって保存量 $\ell = m\rho(0)v_0$ と $E$ の値は
 
 $$
 \ell = 2mh v_0\tan\alpha, \qquad E = \frac{1}{2}m v_0^2 + 2mgh
 $$
+
+となります。
 
 $\dot{\theta} = \dfrac{\ell}{m z^2\tan^2\alpha}$ をエネルギー保存則に代入して $\dot{\theta}$ を消去します。
 

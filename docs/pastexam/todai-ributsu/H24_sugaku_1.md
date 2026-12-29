@@ -106,11 +106,13 @@ $$
 \end{aligned}
 $$
 
-クロネッカーのデルタ $\delta_{jk}$ とレビ・チビタ記号 $\epsilon_{jk\ell}$ を用いると，次のように1つの式にまとめられます。
+クロネッカーのデルタ $\delta_{jk}$ とレビ・チビタ記号 $\epsilon_{jk\ell}$ を用いると
 
 $$
 \finalanswer{\sigma_j \sigma_k = \delta_{jk} I + i\sum_{\ell=1}^3 \epsilon_{jk\ell}\sigma_\ell \qquad (j, k = 1, 2, 3)}
 $$
+
+のように1つの式にまとめられます。
 
 ### (1)(ii)
 設問 (1)(i) の結果を用いて $S(\boldsymbol{a}) S(\boldsymbol{b})$ を展開します。
@@ -192,18 +194,22 @@ X(\boldsymbol{n}, \theta) S(\boldsymbol{v}) X(\boldsymbol{n}, -\theta) &= (\cos^
 \end{aligned}
 $$
 
-したがって $X(\boldsymbol{n}, \theta) S(\boldsymbol{v}) X(\boldsymbol{n}, -\theta) = S(\boldsymbol{v}')$ の形に表され，$\boldsymbol{v}'$ は次のとおりです。
+したがって $X(\boldsymbol{n}, \theta) S(\boldsymbol{v}) X(\boldsymbol{n}, -\theta) = S(\boldsymbol{v}')$ の形に表され，$\boldsymbol{v}'$ は
 
 $$
 \finalanswer{\boldsymbol{v}' = \cos(2\theta)\,\boldsymbol{v} + \bigl(1 - \cos(2\theta)\bigr)(\boldsymbol{n}\cdot\boldsymbol{v})\boldsymbol{n} + \sin(2\theta)\,(\boldsymbol{n}\times\boldsymbol{v})}
 $$
 
+となります。
+
 ### (1)(v)
-$\boldsymbol{n}$ と $\boldsymbol{v}$ が直交するとき $\boldsymbol{n}\cdot\boldsymbol{v} = 0$ なので，設問 (1)(iv) の式は次のようになります。
+$\boldsymbol{n}$ と $\boldsymbol{v}$ が直交するとき $\boldsymbol{n}\cdot\boldsymbol{v} = 0$ なので，設問 (1)(iv) の式は
 
 $$
 \boldsymbol{v}' = \cos(2\theta)\,\boldsymbol{v} + \sin(2\theta)\,(\boldsymbol{n}\times\boldsymbol{v})
 $$
+
+となります。
 
 $\boldsymbol v\ne\boldsymbol0$ では，$\boldsymbol v$ と $\boldsymbol n\times\boldsymbol v$ は直交し，どちらの長さも $|\boldsymbol v|$ です。したがって，$\boldsymbol v'$ は $\boldsymbol n$ に垂直な平面内で長さを保ち，右ねじの向きに角 $2\theta$ だけ回転します。$\theta$ が0から $2\pi$ へ変化すると2周します。$\boldsymbol v=\boldsymbol0$ の場合は，すべての $\theta$ で $\boldsymbol v'=\boldsymbol0$ です。
 

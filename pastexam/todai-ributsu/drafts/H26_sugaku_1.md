@@ -93,7 +93,7 @@ $$
 $$
 
 ### (2)
-第 1 式と初期条件 $y_1(0) = A$ より，(1) と同様にして $y_1(x) = A e^{-\alpha x}$ が得られます。これを第 2 式に代入して両辺に積分因子 $e^{\gamma x}$ を掛けると，次式が得られます。
+第 1 式と初期条件 $y_1(0) = A$ より，(1) と同様にして $y_1(x) = A e^{-\alpha x}$ が得られます。これを第 2 式に代入して両辺に積分因子 $e^{\gamma x}$ を掛けると
 
 $$
 \begin{aligned}
@@ -102,6 +102,8 @@ e^{\gamma x} y_2(x) - y_2(0) &= \beta A \int_0^x e^{(\gamma - \alpha) s}\,ds \\
 &= \frac{\beta A}{\gamma - \alpha}\left(e^{(\gamma - \alpha)x} - 1\right)
 \end{aligned}
 $$
+
+が得られます。
 
 $y_2(0) = 0$ より，$y_2(x) = \dfrac{\beta A}{\gamma - \alpha}\left(e^{-\alpha x} - e^{-\gamma x}\right)$ となります。
 
@@ -140,11 +142,13 @@ $$
 \end{aligned}
 $$
 
-より，固有値は $\lambda_1 = 0$，$\lambda_2 = -4$ です。それぞれに対応する規格化された固有ベクトルは次のとおりです。
+より，固有値は $\lambda_1 = 0$，$\lambda_2 = -4$ です。それぞれに対応する規格化された固有ベクトルは
 
 $$
 \boldsymbol{v}_1 = \frac{1}{2}\begin{pmatrix} \sqrt{3} \\ 1 \end{pmatrix}, \qquad \boldsymbol{v}_2 = \frac{1}{2}\begin{pmatrix} -1 \\ \sqrt{3} \end{pmatrix}
 $$
+
+となります。
 
 初期値ベクトルを $\boldsymbol{v}_1, \boldsymbol{v}_2$ で展開すると，
 
@@ -154,13 +158,15 @@ $$
 = \boldsymbol{v}_1 + \boldsymbol{v}_2
 $$
 
-と表されます。したがって，一般解に初期条件を代入すると次の結果が得られます。
+と表されます。したがって，一般解に初期条件を代入すると
 
 $$
 \begin{pmatrix} y_1(x) \\ y_2(x) \end{pmatrix}
 = e^{\lambda_1 c x}\boldsymbol{v}_1 + e^{\lambda_2 c x}\boldsymbol{v}_2
 = \frac{1}{2}\begin{pmatrix} \sqrt{3} \\ 1 \end{pmatrix} + \frac{1}{2}e^{-4cx}\begin{pmatrix} -1 \\ \sqrt{3} \end{pmatrix}
 $$
+
+が得られます。
 
 $$
 \finalanswer{y_1(x) = \frac{\sqrt{3} - e^{-4cx}}{2}, \qquad y_2(x) = \frac{1 + \sqrt{3}\,e^{-4cx}}{2}}
@@ -197,7 +203,7 @@ $$
 $$
 
 ### (5)
-$y(0) = A > 0$ であり，$y \equiv 0$ は方程式の解であるため，解の一意性より解の存在区間内で $y(x) \neq 0$ です。そこで $u(x) = \dfrac{1}{y(x)}$ と変数変換します。$\dfrac{dy}{dx} = -\dfrac{1}{u^2}\dfrac{du}{dx}$ より，方程式は次のように 1 階線形常微分方程式に変形されます。
+$y(0) = A > 0$ であり，$y \equiv 0$ は方程式の解であるため，解の一意性より解の存在区間内で $y(x) \neq 0$ です。そこで $u(x) = \dfrac{1}{y(x)}$ と変数変換します。$\dfrac{dy}{dx} = -\dfrac{1}{u^2}\dfrac{du}{dx}$ より，方程式は
 
 $$
 \begin{aligned}
@@ -206,7 +212,9 @@ $$
 \end{aligned}
 $$
 
-これを (1) と同様に解くと，初期条件 $u(0) = \dfrac{1}{A}$ より次のようになります。
+と 1 階線形常微分方程式に変形されます。
+
+これを (1) と同様に解くと，初期条件 $u(0) = \dfrac{1}{A}$ より
 
 $$
 \begin{aligned}
@@ -217,11 +225,15 @@ u(x) &= \beta + \left(\frac{1}{A} - \beta\right) e^{\alpha x} \\
 \end{aligned}
 $$
 
-$y(x)=\dfrac{1}{u(x)}$ より，求める解は次のとおりです。$A\beta=1$ の場合は定数解 $y(x)=\dfrac{1}{\beta}$ に一致します。
+となります。
+
+$y(x)=\dfrac{1}{u(x)}$ より，求める解は
 
 $$
 \finalanswer{y(x) = \frac{A}{A\beta + (1 - A\beta) e^{\alpha x}}}
 $$
+
+となります。$A\beta=1$ の場合は定数解 $y(x)=\dfrac{1}{\beta}$ に一致します。
 
 <aside class="rigor-note" markdown>
 (5) の解の存在区間は，初期値 $A$ と平衡点 $1/\beta$ の大小関係に依存します。$0 < A < 1/\beta$ では分母が全実数 $x$ で正なので，解は全実数軸上で存在します。$x\to+\infty$ で $0$，$x\to-\infty$ で $1/\beta$ に漸近します。$A=1/\beta$ では，常に $y(x)=1/\beta$ です。

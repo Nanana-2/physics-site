@@ -115,11 +115,13 @@ $x=0$ の条件だけを満たす解 $g_\alpha(x;\lambda)$ を作ると，固有
 </div>
 
 ### (1)
-固有値方程式は次のように書き換えられます。
+固有値方程式は
 
 $$
 \frac{d^2 f_\alpha}{dx^2} + \left(\lambda + m_\alpha^2\right) f_\alpha = 0
 $$
+
+と書き換えられます。
 
 $\lambda + m_\alpha^2$ の符号で場合分けして調べます。
 
@@ -164,7 +166,7 @@ $$
 Z'(s) = -\sum_{n=1}^{\infty} \left[\left(\lambda_2^{(n)}\right)^{-s}\ln\lambda_2^{(n)} - \left(\lambda_1^{(n)}\right)^{-s}\ln\lambda_1^{(n)}\right]
 $$
 
-解析接続された $Z(s)$ の $s=0$ での微分は，次のように $D$ の対数と結び付きます。
+解析接続された $Z(s)$ の $s=0$ での微分は
 
 $$
 \begin{aligned}
@@ -173,6 +175,8 @@ Z'(0) &= -\sum_{n=1}^{\infty} \left(\ln\lambda_2^{(n)} - \ln\lambda_1^{(n)}\righ
 &= -\ln D
 \end{aligned}
 $$
+
+のように $D$ の対数と結び付きます。
 
 よって $D = e^{-Z'(0)}$ です。したがって，
 
@@ -219,7 +223,7 @@ $$
 - 経路 $C_{\mathrm{in}}$ はブランチカットの下側です。$r = \infty \to 0$ で積分します。$\lambda = r e^{i\theta}$ より $\lambda^{-s} = r^{-s} e^{-i\theta s}$。
 - 経路 $C_{\mathrm{out}}$ はブランチカットの上側です。$r = 0 \to \infty$ で積分します。$\lambda = r e^{i(\theta - 2\pi)}$ より $\lambda^{-s} = r^{-s} e^{-i\theta s} e^{2\pi i s}$。
 
-被積分関数の大括弧内は $\dfrac{d}{d\lambda}\ln\dfrac{\tilde{g}_2(\lambda)}{\tilde{g}_1(\lambda)}$ であり，ブランチカットをまたいでも1価正則なので，経路を $C_{\mathrm{in}} + C_{\mathrm{out}}$ に変形すると次のようになります。原点周りの微小円の寄与は $\operatorname{Re}s<1$ の範囲で $0$ になります。
+被積分関数の大括弧内は $\dfrac{d}{d\lambda}\ln\dfrac{\tilde{g}_2(\lambda)}{\tilde{g}_1(\lambda)}$ であり，ブランチカットをまたいでも1価正則なので，経路を $C_{\mathrm{in}} + C_{\mathrm{out}}$ に変形すると
 
 $$
 \begin{aligned}
@@ -229,6 +233,8 @@ Z(s)
 &= \frac{e^{-i\theta s}\left(e^{2\pi i s} - 1\right)}{2\pi i}\int_0^\infty r^{-s}\,\frac{d}{dr}\ln\frac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})}\,dr
 \end{aligned}
 $$
+
+となります。原点周りの微小円の寄与は $\operatorname{Re}s<1$ の範囲で $0$ になります。
 
 ここで $r \to \infty$ の漸近挙動を確認します。$\theta \in (0, \pi)$ に対し $\operatorname{Im}\left(e^{i\theta/2}\right) > 0$ なので，$\sqrt{re^{i\theta} + m_\alpha^2} = \sqrt{r}\,e^{i\theta/2} + \dfrac{m_\alpha^2}{2\sqrt{r}}e^{-i\theta/2} + \mathcal{O}(r^{-3/2})$ より
 
@@ -240,7 +246,7 @@ $$
 
 となり，$\ln\dfrac{\tilde{g}_2(re^{i\theta})}{\tilde{g}_1(re^{i\theta})} = \mathcal{O}(r^{-1/2}) \to 0$ です。したがって上の積分は $s = 0$ の近傍（$-1/2 < \operatorname{Re} s < 1$）で絶対収束し，$Z(s)$ の解析接続を与えます。
 
-係数 $F(s) = \dfrac{e^{-i\theta s}(e^{2\pi i s} - 1)}{2\pi i}$ は $F(0) = 0$ かつ $F'(0) = \dfrac{2\pi i}{2\pi i} = 1$ を満たすため，$Z(s)$ を $s$ で微分して $s = 0$ を代入すると次式が得られます。
+係数 $F(s) = \dfrac{e^{-i\theta s}(e^{2\pi i s} - 1)}{2\pi i}$ は $F(0) = 0$ かつ $F'(0) = \dfrac{2\pi i}{2\pi i} = 1$ を満たすため，$Z(s)$ を $s$ で微分して $s = 0$ を代入すると
 
 $$
 \begin{aligned}
@@ -250,6 +256,8 @@ Z'(0) &= F'(0)\int_0^\infty \frac{d}{dr}\ln\frac{\tilde{g}_2(re^{i\theta})}{\til
 &= \ln\frac{\tilde{g}_1(0)}{\tilde{g}_2(0)}
 \end{aligned}
 $$
+
+が得られます。
 
 したがって，
 

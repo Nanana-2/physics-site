@@ -96,12 +96,14 @@ R_x=\begin{pmatrix}1&0&0\\0&0&-1\\0&1&0\end{pmatrix},\qquad
 R_y=\begin{pmatrix}0&0&1\\0&1&0\\-1&0&0\end{pmatrix}
 $$
 
-積の順序を変えると，次のようになります。
+積の順序を変えると
 
 $$
 R_xR_y=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},\qquad
 R_yR_x=\begin{pmatrix}0&1&0\\0&0&-1\\-1&0&0\end{pmatrix}
 $$
+
+となります。
 
 両者は等しくありません。
 
@@ -113,11 +115,13 @@ $$
 
 ### (ii) (1)
 
-$\boldsymbol{n} = (0, 0, 1)$，すなわち $z$ 軸周りの角度 $\theta$ の回転行列は次式です。
+$\boldsymbol{n} = (0, 0, 1)$，すなわち $z$ 軸周りの角度 $\theta$ の回転行列は
 
 $$
 \Omega(\boldsymbol{e}_3, \theta) = \begin{pmatrix} \cos\theta & -\sin\theta & 0 \\ \sin\theta & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix}
 $$
+
+です。
 
 固有値を $\lambda$ として固有方程式を解きます。
 
@@ -130,19 +134,23 @@ $$
 \end{aligned}
 $$
 
-したがって，3つの固有値は次式となります。
+したがって，3つの固有値は
 
 $$
 \finalanswer{1, \quad e^{i\theta}, \quad e^{-i\theta}}
 $$
 
+となります。
+
 ### (ii) (2)
 
-任意の単位ベクトル $\boldsymbol{n}$ に対し，$\boldsymbol{e}_3 = (0, 0, 1)$ を $\boldsymbol{n}$ に移すような3次元回転行列 $P \in R$ を選ぶことができます。すなわち $P\boldsymbol{e}_3 = \boldsymbol{n}$ です。このとき，回転軸 $\boldsymbol{n}$ 周りの角度 $\theta$ の回転は，まず $P^{-1}$ で $\boldsymbol{n}$ を $\boldsymbol{e}_3$ に移し，次に $\boldsymbol{e}_3$ 周りに $\theta$ だけ回転してから，$P$ で元に戻す操作に等しいため，次式が成り立ちます。
+任意の単位ベクトル $\boldsymbol{n}$ に対し，$\boldsymbol{e}_3 = (0, 0, 1)$ を $\boldsymbol{n}$ に移すような3次元回転行列 $P \in R$ を選ぶことができます。すなわち $P\boldsymbol{e}_3 = \boldsymbol{n}$ です。このとき，回転軸 $\boldsymbol{n}$ 周りの角度 $\theta$ の回転は，まず $P^{-1}$ で $\boldsymbol{n}$ を $\boldsymbol{e}_3$ に移し，次に $\boldsymbol{e}_3$ 周りに $\theta$ だけ回転してから，$P$ で元に戻す操作に等しいため
 
 $$
 \Omega(\boldsymbol{n}, \theta) = P\Omega(\boldsymbol{e}_3, \theta)P^{-1}
 $$
+
+が成り立ちます。
 
 相似変換によって固有多項式は不変です。
 
@@ -181,16 +189,18 @@ $$
 
 ここで $|\boldsymbol{n}|=1$ を用いました。$\Delta\theta>0$ のとき，円軌道の接線は $\boldsymbol{n}\times\boldsymbol{v}(\theta)$ の向きです。有限の移動ベクトルは弦の向きですが，1次の項では接線の向きと一致します。$\Delta\theta<0$ では逆向きになります。
 
-したがって，設問の等式は $\Delta\theta$ の1次までの関係です。誤差も含めると次のようになります。
+したがって，設問の等式は $\Delta\theta$ の1次までの関係です。誤差も含めると
 
 $$
 \boldsymbol{v}(\theta+\Delta\theta)-\boldsymbol{v}(\theta)
 =\boldsymbol{n}\times\boldsymbol{v}(\theta)\,\Delta\theta+O((\Delta\theta)^2)
 $$
 
+となります。
+
 ### (ii) (4)
 
-設問 (3) の両辺を $\Delta\theta$ で割り，$\Delta\theta \to 0$ の極限をとります。$A(\boldsymbol{n})\boldsymbol{v}(\theta) = \boldsymbol{n}\times\boldsymbol{v}(\theta)$ を用いると，次の常微分方程式が得られます。
+設問 (3) の両辺を $\Delta\theta$ で割り，$\Delta\theta \to 0$ の極限をとります。$A(\boldsymbol{n})\boldsymbol{v}(\theta) = \boldsymbol{n}\times\boldsymbol{v}(\theta)$ を用いると
 
 $$
 \begin{aligned}
@@ -198,6 +208,8 @@ $$
 &= A(\boldsymbol{n})\boldsymbol{v}(\theta)
 \end{aligned}
 $$
+
+という常微分方程式が得られます。
 
 また，回転角 $\theta = 0$ のとき $\Omega(\boldsymbol{n}, 0) = I$ なので，初期条件は $\boldsymbol{v}(0) = \boldsymbol{v}_0$ です。ここで行列指数関数をべき級数で定義します。
 
@@ -214,7 +226,7 @@ $$
 \end{aligned}
 $$
 
-であり，項別微分を行うと次式を満たします。
+であり，項別微分を行うと
 
 $$
 \begin{aligned}
@@ -223,6 +235,8 @@ $$
 &= A(\boldsymbol{n})\tilde{\boldsymbol{v}}(\theta)
 \end{aligned}
 $$
+
+を満たします。
 
 線形常微分方程式の初期値問題の解の一意性より，$\boldsymbol{v}(\theta) = e^{\theta A(\boldsymbol{n})}\boldsymbol{v}_0$ です。定義から $\boldsymbol{v}(\theta) = \Omega(\boldsymbol{n}, \theta)\boldsymbol{v}_0$ なので，任意の3次元実ベクトル $\boldsymbol{v}_0$ に対して
 
@@ -243,11 +257,13 @@ $$
 \end{aligned}
 $$
 
-したがって，行列 $A(\boldsymbol{a}_0)$ は次式になります。
+したがって，行列 $A(\boldsymbol{a}_0)$ は
 
 $$
 A(\boldsymbol{a}_0) = \begin{pmatrix} 0 & -a_3 & a_2 \\ a_3 & 0 & -a_1 \\ -a_2 & a_1 & 0 \end{pmatrix}
 $$
+
+となります。
 
 これを与えられた実交代行列 $X$ の各成分と比べます。
 
@@ -285,7 +301,7 @@ a_3 &= -x_{12} \\
 \end{aligned}
 $$
 
-が得られます。したがって，求めるベクトル $\boldsymbol{a}_0$ は次式となります。
+が得られます。したがって，求めるベクトル $\boldsymbol{a}_0$ は
 
 $$
 \finalanswer{\begin{aligned}
@@ -293,6 +309,8 @@ $$
 &= \begin{pmatrix} x_{32} \\ x_{13} \\ x_{21} \end{pmatrix}
 \end{aligned}}
 $$
+
+となります。
 
 ### (ii) (6)
 
@@ -319,7 +337,7 @@ X &= A(\boldsymbol{a}_0) \\
 \end{aligned}
 $$
 
-です。したがって，設問 (4) の結果から次式が得られます。
+です。したがって，設問 (4) の結果から
 
 $$
 \begin{aligned}
@@ -328,5 +346,7 @@ Y &= e^X \\
 &= \Omega(\boldsymbol{n}, \theta)
 \end{aligned}
 $$
+
+が得られます。
 
 よって $Y$ は単位ベクトル $\boldsymbol{n}$ を軸とする角度 $\theta$ の3次元回転を表す行列です。

@@ -108,13 +108,15 @@ $$
 $$
 
 ### (2)
-各エネルギー準位 $E_\ell = \dfrac{\hbar^2}{2I}\ell(\ell + 1)$ の縮退度が $2\ell + 1$ なので，量子論での分配関数 $Z$ は次式で与えられます。
+各エネルギー準位 $E_\ell = \dfrac{\hbar^2}{2I}\ell(\ell + 1)$ の縮退度が $2\ell + 1$ なので，量子論での分配関数 $Z$ は
 
 $$
 Z = \sum_{\ell=0}^{\infty} (2\ell + 1)\exp\!\left[-\frac{\beta\hbar^2}{2I}\ell(\ell + 1)\right]
 $$
 
-十分高温で $\dfrac{\beta\hbar^2}{2I} \ll 1$ のとき，和を $\ell = 0$ から $\infty$ までの積分で近似します。$u = \ell(\ell + 1)$ とおくと $du = (2\ell + 1)\,d\ell$ なので，積分は次のように計算することができます。
+で与えられます。
+
+十分高温で $\dfrac{\beta\hbar^2}{2I} \ll 1$ のとき，和を $\ell = 0$ から $\infty$ までの積分で近似します。$u = \ell(\ell + 1)$ とおくと $du = (2\ell + 1)\,d\ell$ なので，積分は
 
 $$
 \begin{aligned}
@@ -124,6 +126,8 @@ Z &\simeq \int_0^{\infty} (2\ell + 1)\exp\!\left[-\frac{\beta\hbar^2}{2I}\ell(\e
 &= \frac{2I k_{\mathrm{B}} T}{\hbar^2}
 \end{aligned}
 $$
+
+と計算することができます。
 
 したがって高温極限の分配関数は設問1の古典的な分配関数に一致し，比熱への寄与も $C = k_{\mathrm{B}}$ となって設問1の結果と一致します。
 
@@ -182,7 +186,7 @@ $$
 です。
 
 ### (5)
-オルソ水素の核スピン状態の縮退度は $2S + 1 = 3$，パラ水素の核スピン状態の縮退度は $2S + 1 = 1$ です。それぞれの分配関数 $Z_{\mathrm{o}}, Z_{\mathrm{p}}$ は次式で与えられます。
+オルソ水素の核スピン状態の縮退度は $2S + 1 = 3$，パラ水素の核スピン状態の縮退度は $2S + 1 = 1$ です。それぞれの分配関数 $Z_{\mathrm{o}}, Z_{\mathrm{p}}$ は
 
 $$
 \begin{aligned}
@@ -190,6 +194,8 @@ Z_{\mathrm{o}} &= 3\sum_{\ell = 1, 3, 5, \dots} (2\ell + 1)\exp\!\left[-\frac{\b
 Z_{\mathrm{p}} &= \sum_{\ell = 0, 2, 4, \dots} (2\ell + 1)\exp\!\left[-\frac{\beta\hbar^2}{2I}\ell(\ell + 1)\right]
 \end{aligned}
 $$
+
+で与えられます。
 
 十分高温では，奇数 $\ell$ についての和と偶数 $\ell$ についての和は，いずれもすべての $\ell$ についての和のちょうど半分に近づきます。
 
@@ -265,11 +271,13 @@ $$
 \end{aligned}
 $$
 
-有効数字2桁で表すと次のとおりです。
+有効数字2桁で表すと
 
 $$
 \finalanswer{\frac{U}{k_{\mathrm{B}}} \simeq 1.4 \times 10^2\ \mathrm{K}}
 $$
+
+となります。
 
 <aside class="rigor-note" markdown>
 設問1では向きの全領域を積分しました。同種の2原子分子の回転を古典的に数える場合には，対称性因子 $1/2$ が分配関数に掛かります。$Z'=Z/2$ とすると，

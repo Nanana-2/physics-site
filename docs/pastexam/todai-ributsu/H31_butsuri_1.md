@@ -188,11 +188,13 @@ $$
 |\psi_n^{(1)}\rangle = \sum_{k \neq n} \frac{V_{kn}}{E_n^{(0)} - E_k^{(0)}}|k\rangle
 $$
 
-となります。これを第2式に代入して左から $\langle n|$ を掛けると，$E_n^{(2)} = \langle n|V|\psi_n^{(1)}\rangle$ および $V$ のエルミート性 $V_{nk} = V_{kn}^*$ より次式が得られます。したがって，
+となります。これを第2式に代入して左から $\langle n|$ を掛けると，$E_n^{(2)} = \langle n|V|\psi_n^{(1)}\rangle$ および $V$ のエルミート性 $V_{nk} = V_{kn}^*$ より
 
 $$
 \finalanswer{E_n^{(1)} = V_{nn},\qquad E_n^{(2)} = \sum_{k \neq n} \frac{|V_{kn}|^2}{E_n^{(0)} - E_k^{(0)}}}
 $$
+
+が得られます。
 
 (ii) $x = \sqrt{\dfrac{\hbar}{2m\omega}}(a + a^\dagger)$ より，摂動ポテンシャルは
 
@@ -216,11 +218,13 @@ $$
 \end{aligned}
 $$
 
-よって $V_{k0} = \langle k|V|0\rangle$ は $k = 0, 2, 4$ のみ $0$ でなく，次のように求まります。
+よって $V_{k0} = \langle k|V|0\rangle$ は $k = 0, 2, 4$ のみ $0$ でなく
 
 $$
 \finalanswer{V_{k0}=\lambda\left(\frac{\hbar}{2m\omega}\right)^2\left(3\delta_{k0}+6\sqrt2\,\delta_{k2}+2\sqrt6\,\delta_{k4}\right)}
 $$
+
+と求まります。
 
 これらを (i) の公式に代入し，$E_0^{(0)} - E_2^{(0)} = -2\hbar\omega$，$E_0^{(0)} - E_4^{(0)} = -4\hbar\omega$ を用いて基底状態の1次・2次摂動エネルギーを求めます。
 

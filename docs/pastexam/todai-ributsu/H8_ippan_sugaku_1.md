@@ -85,7 +85,7 @@ y_0'(0) + \varepsilon y_1'(0) + O(\varepsilon^2) &= 0
 \end{aligned}
 $$
 
-これより，$y_0$ と $y_1$ の初期条件が次のように定まります。
+これより，$y_0$ と $y_1$ の初期条件が
 
 $$
 \finalanswer{\begin{aligned}
@@ -94,13 +94,17 @@ y_1'' + y_1 &= y_0^3,\quad y_1(0) = 0,\ y_1'(0) = 0
 \end{aligned}}
 $$
 
+と定まります。
+
 ### (b)
 
-まず $y_0'' + y_0 = 0$ の一般解は $y_0(t) = A\cos t + B\sin t$ です。初期条件 $y_0(0) = 1$，$y_0'(0) = 0$ より $A = 1$，$B = 0$ となり，次式が得られます。
+まず $y_0'' + y_0 = 0$ の一般解は $y_0(t) = A\cos t + B\sin t$ です。初期条件 $y_0(0) = 1$，$y_0'(0) = 0$ より $A = 1$，$B = 0$ となり
 
 $$
 y_0(t) = \cos t
 $$
+
+が得られます。
 
 次に $y_1$ の方程式 $y_1'' + y_1 = \cos^3 t$ を解きます。与えられた恒等式 $(\cos\theta + i\sin\theta)^3 = \cos 3\theta + i\sin 3\theta$ の実部をとると
 
@@ -114,11 +118,13 @@ $$
 \cos^3 t = \frac{3}{4}\cos t + \frac{1}{4}\cos 3t
 $$
 
-が得られます。したがって $y_1$ の方程式は次の通りです。
+が得られます。したがって $y_1$ の方程式は
 
 $$
 y_1'' + y_1 = \frac{3}{4}\cos t + \frac{1}{4}\cos 3t
 $$
+
+となります。
 
 右辺の $\cos t$ は同次方程式 $y_1'' + y_1 = 0$ の解と共鳴するため，特解を
 
@@ -126,17 +132,21 @@ $$
 y_{1,\mathrm{p}}(t) = c_1 t\sin t + c_2 \cos 3t
 $$
 
-とおいて代入します。2階微分を計算すると $(t\sin t)'' = 2\cos t - t\sin t$，$(\cos 3t)'' = -9\cos 3t$ なので，左辺は次のようになります。
+とおいて代入します。2階微分を計算すると $(t\sin t)'' = 2\cos t - t\sin t$，$(\cos 3t)'' = -9\cos 3t$ なので，左辺は
 
 $$
 y_{1,\mathrm{p}}'' + y_{1,\mathrm{p}} = 2 c_1 \cos t - 8 c_2 \cos 3t
 $$
 
-右辺と係数を比較すると $2 c_1 = \dfrac{3}{4}$，$-8 c_2 = \dfrac{1}{4}$ より $c_1 = \dfrac{3}{8}$，$c_2 = -\dfrac{1}{32}$ が得られます。したがって一般解は任意定数 $C_1, C_2$ を用いて次のように表されます。
+となります。
+
+右辺と係数を比較すると $2 c_1 = \dfrac{3}{4}$，$-8 c_2 = \dfrac{1}{4}$ より $c_1 = \dfrac{3}{8}$，$c_2 = -\dfrac{1}{32}$ が得られます。したがって一般解は任意定数 $C_1, C_2$ を用いて
 
 $$
 y_1(t) = C_1 \cos t + C_2 \sin t + \frac{3}{8} t\sin t - \frac{1}{32}\cos 3t
 $$
+
+と表されます。
 
 初期条件 $y_1(0) = 0$，$y_1'(0) = 0$ を課します。
 
@@ -155,19 +165,23 @@ $$
 
 ### (c)
 
-(b) の結果を用いると，$\varepsilon$ の1次までの摂動展開は次の形をとります。
+(b) の結果を用いると，$\varepsilon$ の1次までの摂動展開は
 
 $$
 y(t; \varepsilon) = \cos t + \varepsilon\left[\frac{3}{8} t\sin t + \frac{1}{32}(\cos t - \cos 3t)\right] + O(\varepsilon^2)
 $$
 
+の形をとります。
+
 この第1次補正項に含まれる $\dfrac{3}{8}\varepsilon t\sin t$ は時間 $t$ に比例して振幅が増大する永年項であり，$t \to \infty$ で発散します。
 
-一方，元の非線形方程式 $y'' + y - \varepsilon y^3 = 0$ の両辺に $y'$ を掛けて積分すると，次のエネルギー保存則が得られます。
+一方，元の非線形方程式 $y'' + y - \varepsilon y^3 = 0$ の両辺に $y'$ を掛けて積分すると
 
 $$
 \frac{1}{2}\left(\frac{dy}{dt}\right)^2 + V(y) = E, \qquad V(y) = \frac{1}{2}y^2 - \frac{1}{4}\varepsilon y^4
 $$
+
+というエネルギー保存則が得られます。
 
 ポテンシャル $V(y)$ は $y = 0$ に極小値 $0$ をもち，$y = \pm\dfrac{1}{\sqrt{\varepsilon}}$ に極大値 $\dfrac{1}{4\varepsilon}$ をもつ対称な山を形成します。初期条件 $y(0) = 1$，$y'(0) = 0$ に対するエネルギーは $E = \dfrac{1}{2} - \dfrac{1}{4}\varepsilon$ であり，微小な $\varepsilon$ すなわち $0 < \varepsilon < 1$ では $1 < \dfrac{1}{\sqrt{\varepsilon}}$ かつ $E < \dfrac{1}{4\varepsilon}$ が成り立ちます。したがって厳密解 $y(t; \varepsilon)$ はすべての時刻 $t$ でポテンシャルの谷の内部 $-1 \le y(t; \varepsilon) \le 1$ に閉じ込められた有界な周期振動解となります。
 

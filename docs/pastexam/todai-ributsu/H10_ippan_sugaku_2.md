@@ -53,11 +53,13 @@ $$
 \frac{dy}{dx} = \frac{da}{dx}\cos\omega x + \frac{db}{dx}\sin\omega x - \omega a(x)\sin\omega x + \omega b(x)\cos\omega x
 $$
 
-条件 $\dfrac{da}{dx}\cos\omega x + \dfrac{db}{dx}\sin\omega x = 0$ を用いると，1階導関数は次の形になります。
+条件 $\dfrac{da}{dx}\cos\omega x + \dfrac{db}{dx}\sin\omega x = 0$ を用いると，1階導関数は
 
 $$
 \frac{dy}{dx} = -\omega a(x)\sin\omega x + \omega b(x)\cos\omega x
 $$
+
+の形になります。
 
 これをさらに $x$ で微分します。
 
@@ -65,11 +67,13 @@ $$
 \frac{d^2 y}{dx^2} = -\omega\frac{da}{dx}\sin\omega x + \omega\frac{db}{dx}\cos\omega x - \omega^2 a(x)\cos\omega x - \omega^2 b(x)\sin\omega x
 $$
 
-元の微分方程式 $\dfrac{d^2 y}{dx^2} + \omega^2 y = f(x)$ に代入すると，$a(x), b(x)$ の項が互いに打ち消し合い，次の関係式が得られます。
+元の微分方程式 $\dfrac{d^2 y}{dx^2} + \omega^2 y = f(x)$ に代入すると，$a(x), b(x)$ の項が互いに打ち消し合い
 
 $$
 -\omega\frac{da}{dx}\sin\omega x + \omega\frac{db}{dx}\cos\omega x = f(x)
 $$
+
+という関係式が得られます。
 
 これを与えられた条件式と連立させます。
 
@@ -88,17 +92,19 @@ $$
 
 ### (b)
 
-(a) で求めた両式を $0$ から $x$ まで積分します。積分定数を $a_0 = a(0)$，$b_0 = b(0)$ とすると，$a(x)$ と $b(x)$ は次のように表されます。
+(a) で求めた両式を $0$ から $x$ まで積分します。積分定数を $a_0 = a(0)$，$b_0 = b(0)$ とすると，$a(x)$ と $b(x)$ は
 
 $$
 \finalanswer{a(x) = a_0 - \frac{1}{\omega}\int_0^x f(t)\sin(\omega t)\,dt,\qquad b(x) = b_0 + \frac{1}{\omega}\int_0^x f(t)\cos(\omega t)\,dt}
 $$
 
+と表されます。
+
 ### (c)
 
 初期条件から積分定数 $a_0, b_0$ を定めます。(a) の途中の式より $y(0) = a_0$ および $y'(0) = \omega b_0$ です。条件 $y(0) = 0$，$y'(0) = 0$ および $\omega > 0$ より，$a_0 = 0$，$b_0 = 0$ となります。
 
-このとき (b) の結果を $y(x) = a(x)\cos\omega x + b(x)\sin\omega x$ に代入し，三角関数の加法定理でまとめると，次式が得られます。
+このとき (b) の結果を $y(x) = a(x)\cos\omega x + b(x)\sin\omega x$ に代入し，三角関数の加法定理でまとめると
 
 $$
 \begin{aligned}
@@ -107,9 +113,11 @@ y(x) &= -\frac{\cos\omega x}{\omega}\int_0^x f(t)\sin(\omega t)\,dt + \frac{\sin
 \end{aligned}
 $$
 
+が得られます。
+
 外力 $f(t)$ の定義に従って，$0 \le x \le \lambda$ と $x > \lambda$ に場合分けして積分を計算します。
 
-まず $0 \le x \le \lambda$ のとき，区間 $[0, x]$ 上で $f(t) = \dfrac{1}{\lambda}$ なので，次のように積分されます。
+まず $0 \le x \le \lambda$ のとき，区間 $[0, x]$ 上で $f(t) = \dfrac{1}{\lambda}$ なので
 
 $$
 \begin{aligned}
@@ -119,7 +127,9 @@ y(x) &= \frac{1}{\lambda\omega}\int_0^x \sin\bigl(\omega(x - t)\bigr)\,dt \\
 \end{aligned}
 $$
 
-次に $x > \lambda$ のとき，区間 $[0, \lambda]$ で $f(t) = \dfrac{1}{\lambda}$，区間 $(\lambda, x]$ で $f(t) = 0$ なので，次のように積分されます。
+と積分されます。
+
+次に $x > \lambda$ のとき，区間 $[0, \lambda]$ で $f(t) = \dfrac{1}{\lambda}$，区間 $(\lambda, x]$ で $f(t) = 0$ なので
 
 $$
 \begin{aligned}
@@ -128,6 +138,8 @@ y(x) &= \frac{1}{\lambda\omega}\int_0^\lambda \sin\bigl(\omega(x - t)\bigr)\,dt 
 &= \frac{\cos\bigl(\omega(x - \lambda)\bigr) - \cos\omega x}{\lambda\omega^2}
 \end{aligned}
 $$
+
+と積分されます。
 
 なお $x = \lambda$ において両式はともに $\dfrac{1 - \cos\omega\lambda}{\lambda\omega^2}$ に一致し，$y(x)$ と $y'(x)$ はともに連続につながります。
 

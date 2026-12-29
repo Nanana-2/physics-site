@@ -78,7 +78,7 @@ $$
 </div>
 
 ### (1)
-周期境界条件のもとで，波数 $\boldsymbol{k} = (k_x, k_y)$ は整数 $n_x, n_y$ を用いて $k_x = \dfrac{2\pi}{L}n_x$，$k_y = \dfrac{2\pi}{L}n_y$ と離散化されます。1 粒子の固有エネルギーは次のとおりです。
+周期境界条件のもとで，波数 $\boldsymbol{k} = (k_x, k_y)$ は整数 $n_x, n_y$ を用いて $k_x = \dfrac{2\pi}{L}n_x$，$k_y = \dfrac{2\pi}{L}n_y$ と離散化されます。1 粒子の固有エネルギーは
 
 $$
 \begin{aligned}
@@ -86,6 +86,8 @@ $$
 &= \frac{\hbar^2(k_x^2 + k_y^2)}{2m}
 \end{aligned}
 $$
+
+となります。
 
 スピンの自由度がないため，各波数状態にはフェルミ粒子が最大 1 個まで入ります。$N_0$ が十分大きいとき，占有される波数空間の領域は半径 $k_{\mathrm{F}}$ の円とみなされます。1 状態あたりの波数空間の面積は $\left(\dfrac{2\pi}{L}\right)^2$ なので，
 
@@ -111,7 +113,7 @@ $$
 $$
 
 ### (2)
-全粒子数 $N$ についての和と $N = \displaystyle\sum_{\boldsymbol{k}} n_{\boldsymbol{k}}$ の制約つき和を合わせると，各波数 $\boldsymbol{k}$ の占有数 $n_{\boldsymbol{k}}$ を独立にすべての可能な値にわたって足し合わせる和に一致します。フェルミ粒子ではパウリの排他原理により $n_{\boldsymbol{k}} = 0, 1$ なので，次のように変形されます。
+全粒子数 $N$ についての和と $N = \displaystyle\sum_{\boldsymbol{k}} n_{\boldsymbol{k}}$ の制約つき和を合わせると，各波数 $\boldsymbol{k}$ の占有数 $n_{\boldsymbol{k}}$ を独立にすべての可能な値にわたって足し合わせる和に一致します。フェルミ粒子ではパウリの排他原理により $n_{\boldsymbol{k}} = 0, 1$ なので
 
 $$
 \begin{aligned}
@@ -122,12 +124,14 @@ $$
 \end{aligned}
 $$
 
+と変形されます。
+
 $$
 \finalanswer{\Xi(T, \mu) = \prod_{\boldsymbol{k}}\left(1 + e^{-\beta(\varepsilon_{\boldsymbol{k}} - \mu)}\right)}
 $$
 
 ### (3)
-大分配関数 (1) を $\mu$ で偏微分すると $\dfrac{\partial \Xi}{\partial \mu} = \beta \displaystyle\sum_{N}\sum_{\{n_{\boldsymbol{k}}\}} N e^{-\beta(E_N - \mu N)}$ となるため，全粒子数の期待値 $\overline{N}$ は (2) で得た積表示を用いて次のように計算されます。
+大分配関数 (1) を $\mu$ で偏微分すると $\dfrac{\partial \Xi}{\partial \mu} = \beta \displaystyle\sum_{N}\sum_{\{n_{\boldsymbol{k}}\}} N e^{-\beta(E_N - \mu N)}$ となるため，全粒子数の期待値 $\overline{N}$ は (2) で得た積表示を用いて
 
 $$
 \begin{aligned}
@@ -138,6 +142,8 @@ $$
 &= \sum_{\boldsymbol{k}} f(\varepsilon_{\boldsymbol{k}})
 \end{aligned}
 $$
+
+と計算されます。
 
 ここに $f(\varepsilon) = \dfrac{1}{e^{\beta(\varepsilon - \mu)} + 1}$ はフェルミ分布関数であり，(2) 式が成り立ちます。
 
@@ -156,7 +162,7 @@ D(\varepsilon)&=\frac{L^2}{(2\pi)^2}\,2\pi\frac{m}{\hbar^2}\\
 \end{aligned}
 $$
 
-となり，エネルギーによらない定数です。したがって，粒子数の積分は次のようになります。
+となり，エネルギーによらない定数です。したがって，粒子数の積分は
 
 $$
 \begin{aligned}
@@ -167,6 +173,8 @@ $$
 &= \frac{m L^2 k_{\mathrm{B}} T}{2\pi\hbar^2}\ln\!\left(1 + e^{\beta\mu}\right)
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{\overline{N} = \frac{m L^2 k_{\mathrm{B}} T}{2\pi\hbar^2}\ln\!\left(1 + e^{\beta\mu}\right)}
@@ -199,7 +207,7 @@ $$
 \overline{N}_1(T) + \overline{N}_2(T) = \overline{N}_1(0) \implies \overline{N}_1(0) - \overline{N}_1(T) = \overline{N}_2(T)
 $$
 
-が成り立ちます。左辺は負のエネルギー帯に生じた正孔数であり，次のように表されます。
+が成り立ちます。左辺は負のエネルギー帯に生じた正孔数であり
 
 $$
 \begin{aligned}
@@ -208,9 +216,11 @@ $$
 \end{aligned}
 $$
 
+と表されます。
+
 ここでは $-\Delta<\mu<\Delta$ かつ $\beta(\mu+\Delta)\gg1$，$\beta(\Delta-\mu)\gg1$ として，分母の $1$ を無視するボルツマン近似を用います。得られた結果が仮定を満たす温度範囲は後で確認します。また，波数和を積分に置き換えるため $L$ を十分大きくとり，$K$ が熱的に励起される波数より十分大きいとして積分の上限を $\infty$ に伸ばします。
 
-まず負のエネルギー帯の空席数は次のように計算されます。
+まず負のエネルギー帯の空席数は
 
 $$
 \begin{aligned}
@@ -222,7 +232,9 @@ $$
 \end{aligned}
 $$
 
-同様に，正のエネルギー帯の粒子数は次のようになります。
+と計算されます。
+
+同様に，正のエネルギー帯の粒子数は
 
 $$
 \begin{aligned}
@@ -233,6 +245,8 @@ $$
 = \frac{m L^2 k_{\mathrm{B}} T}{2\pi\hbar^2} e^{-\beta(\Delta - \mu)}
 \end{aligned}
 $$
+
+となります。
 
 両者を等しいとおくと，
 

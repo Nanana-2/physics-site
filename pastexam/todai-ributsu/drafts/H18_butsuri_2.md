@@ -61,7 +61,7 @@ Z &= \sum_{n=0}^{\infty} e^{-\beta\hbar\omega(n + 1/2)} \\
 \end{aligned}
 $$
 
-したがって，分配関数は次式となります。
+したがって，分配関数は
 
 $$
 \finalanswer{\begin{aligned}
@@ -69,6 +69,8 @@ Z &= \frac{e^{-\hbar\omega/(2k_{\mathrm{B}}T)}}{1 - e^{-\hbar\omega/(k_{\mathrm{
 &= \frac{1}{2\sinh\!\left(\frac{\hbar\omega}{2k_{\mathrm{B}}T}\right)}
 \end{aligned}}
 $$
+
+となります。
 
 ### (2)
 
@@ -82,17 +84,21 @@ $$
 \end{aligned}
 $$
 
-したがって，平均エネルギーは次式となります。
+したがって，平均エネルギーは
 
 $$
 \finalanswer{\langle\varepsilon\rangle = \frac{1}{2}\hbar\omega + \frac{\hbar\omega}{e^{\hbar\omega/(k_{\mathrm{B}}T)} - 1}}
 $$
 
-非常に低温の場合，すなわち $k_{\mathrm{B}}T \ll \hbar\omega$ のときは $e^{\beta\hbar\omega} \gg 1$ なので，次のように近似することができます。
+となります。
+
+非常に低温の場合，すなわち $k_{\mathrm{B}}T \ll \hbar\omega$ のときは $e^{\beta\hbar\omega} \gg 1$ なので
 
 $$
 \langle\varepsilon\rangle \simeq \frac{1}{2}\hbar\omega + \hbar\omega e^{-\hbar\omega/(k_{\mathrm{B}}T)}
 $$
+
+と近似することができます。
 
 熱エネルギー $k_{\mathrm{B}}T$ がエネルギー準位の間隔 $\hbar\omega$ より十分小さいため，励起状態への熱励起は指数関数的に抑えられます。そのため平均エネルギーは温度によらない零点振動のエネルギー $\dfrac{1}{2}\hbar\omega$ に近づきます。
 
@@ -120,7 +126,7 @@ $$
 
 ### (4)
 
-波数空間の第1象限 $k_x, k_y, k_z > 0$ において，1つの波数ベクトル $\vec{k}$ が占める体積は $\left(\dfrac{\pi}{L}\right)^3$ です。半径が $k$ から $k + dk$ の間の球殻のうち第1象限に含まれる体積は $\dfrac{1}{8}\cdot 4\pi k^2\,dk = \dfrac{\pi}{2}k^2\,dk$ なので，波数の大きさが $k$ から $k + dk$ の間にある偏光を含めたモード数 $dN(k)$ は，偏光の2通りを掛けて次式になります。
+波数空間の第1象限 $k_x, k_y, k_z > 0$ において，1つの波数ベクトル $\vec{k}$ が占める体積は $\left(\dfrac{\pi}{L}\right)^3$ です。半径が $k$ から $k + dk$ の間の球殻のうち第1象限に含まれる体積は $\dfrac{1}{8}\cdot 4\pi k^2\,dk = \dfrac{\pi}{2}k^2\,dk$ なので，波数の大きさが $k$ から $k + dk$ の間にある偏光を含めたモード数 $dN(k)$ は，偏光の2通りを掛けて
 
 $$
 \begin{aligned}
@@ -128,6 +134,8 @@ dN(k) &= 2\cdot\frac{\dfrac{\pi}{2}k^2\,dk}{\left(\dfrac{\pi}{L}\right)^3} \\
 &= \frac{L^3}{\pi^2}k^2\,dk
 \end{aligned}
 $$
+
+となります。
 
 設問2より零点振動のエネルギーを除いた1モードあたりの平均エネルギーは $\dfrac{\hbar\omega}{e^{\beta\hbar\omega} - 1} = \dfrac{\hbar ck}{e^{\hbar ck / (k_{\mathrm{B}}T)} - 1}$ です。これを $dN(k)$ に掛けて積分すると全エネルギー $E$ になります。
 
@@ -138,11 +146,13 @@ E &= \int_{0}^{\infty} \frac{\hbar ck}{e^{\hbar ck/(k_{\mathrm{B}}T)} - 1}\cdot\
 \end{aligned}
 $$
 
-したがって，$\varepsilon(k)$ は次式となります。
+したがって，$\varepsilon(k)$ は
 
 $$
 \finalanswer{\varepsilon(k) = \frac{L^3 \hbar c}{\pi^2}\frac{k^3}{e^{\hbar ck/(k_{\mathrm{B}}T)} - 1}}
 $$
+
+となります。
 
 ### (5)
 
@@ -163,11 +173,13 @@ $$
 
 ### (6)
 
-問題文の「非常に低温の場合」は，分母の $-1$ を無視して $e^{\hbar ck/(k_{\mathrm{B}}T)}$ だけを残す近似を使うという指定と読みます。この近似をウィーン近似といいます。$\varepsilon(k)$ は次のように近似されます。
+問題文の「非常に低温の場合」は，分母の $-1$ を無視して $e^{\hbar ck/(k_{\mathrm{B}}T)}$ だけを残す近似を使うという指定と読みます。この近似をウィーン近似といいます。$\varepsilon(k)$ は
 
 $$
 \varepsilon(k) \simeq \frac{L^3 \hbar c}{\pi^2} k^3 e^{-\hbar ck/(k_{\mathrm{B}}T)}
 $$
+
+と近似されます。
 
 この関数が極大となる $k = k_{\max}$ を求めるため，$k$ で微分して $0$ とおきます。
 
@@ -178,11 +190,13 @@ $$
 \end{aligned}
 $$
 
-$k > 0$ より $3 - \dfrac{\hbar c k_{\max}}{k_{\mathrm{B}}T} = 0$ となり，$k_{\max}$ の表式は次式になります。
+$k > 0$ より $3 - \dfrac{\hbar c k_{\max}}{k_{\mathrm{B}}T} = 0$ となり，$k_{\max}$ の表式は
 
 $$
 k_{\max} = \frac{3k_{\mathrm{B}}T}{\hbar c}
 $$
+
+となります。
 
 次に $T = 2.7\,\mathrm{K}$ における波長 $\lambda = \dfrac{2\pi}{k_{\max}}$ を計算します。
 

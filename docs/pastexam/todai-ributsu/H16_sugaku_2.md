@@ -85,17 +85,21 @@ $$
 
 ### (2)
 
-設問 (1) より $u_k(x, t) = e^{ikx - a^2 k^2 t}$ なので，$t = 0$ を代入すると初期条件は次式になります。
+設問 (1) より $u_k(x, t) = e^{ikx - a^2 k^2 t}$ なので，$t = 0$ を代入すると初期条件は
 
 $$
 \int_{-\infty}^{\infty} A_k e^{ikx}\,dk = f(x)
 $$
 
-フーリエ変換の反転公式を用いると，$A_k$ は $f(x)$ を用いて次のように表されます。
+となります。
+
+フーリエ変換の反転公式を用いると，$A_k$ は $f(x)$ を用いて
 
 $$
 \finalanswer{A_k = \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)e^{-ik\xi}\,d\xi}
 $$
+
+と表されます。
 
 ### (3)
 
@@ -118,11 +122,13 @@ $$
 \end{aligned}
 $$
 
-したがって，求める積分は次式となります。
+したがって，求める積分は
 
 $$
 \finalanswer{\int_{-\infty}^{\infty} e^{iky} e^{-a^2 k^2 t}\,dk = \frac{\sqrt{\pi}}{a\sqrt{t}}\exp\!\left(-\frac{y^2}{4a^2 t}\right)}
 $$
+
+となります。
 
 ### (4)
 
@@ -144,11 +150,13 @@ u(x, t) &= \frac{1}{2\pi}\int_{-\infty}^{\infty} f(\xi)\cdot\frac{\sqrt{\pi}}{a\
 \end{aligned}
 $$
 
-したがって，初期値問題の解は次式となります。
+したがって，初期値問題の解は
 
 $$
 \finalanswer{u(x, t) = \frac{1}{2a\sqrt{\pi t}}\int_{-\infty}^{\infty} f(\xi)\exp\!\left(-\frac{(x - \xi)^2}{4a^2 t}\right)d\xi}
 $$
+
+となります。
 
 ### (5)
 
@@ -177,8 +185,10 @@ u(x, t) &= \frac{U}{2}\left\{\operatorname{erf}\!\left(\frac{L - x}{2a\sqrt{t}}\
 \end{aligned}
 $$
 
-したがって，$u(x, t)$ は次式となります。
+したがって，$u(x, t)$ は
 
 $$
 \finalanswer{u(x, t) = \frac{U}{2}\left\{\operatorname{erf}\!\left(\frac{x + L}{2a\sqrt{t}}\right) - \operatorname{erf}\!\left(\frac{x - L}{2a\sqrt{t}}\right)\right\}}
 $$
+
+となります。

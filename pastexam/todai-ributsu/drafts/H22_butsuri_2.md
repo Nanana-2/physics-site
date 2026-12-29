@@ -61,11 +61,13 @@ $$
 </div>
 
 ### (1)
-$N = N_\alpha + N_\beta$ 個の単量体のうち $N_\alpha$ 個が状態 $\alpha$，残り $N_\beta$ 個が状態 $\beta$ をとる微視的状態の数 $W$ は二項係数 $\dfrac{(N_\alpha + N_\beta)!}{N_\alpha! N_\beta!}$ です。ボルツマンの公式 $S = k_{\mathrm{B}}\log W$ より，エントロピー $S$ は次のとおりです。
+$N = N_\alpha + N_\beta$ 個の単量体のうち $N_\alpha$ 個が状態 $\alpha$，残り $N_\beta$ 個が状態 $\beta$ をとる微視的状態の数 $W$ は二項係数 $\dfrac{(N_\alpha + N_\beta)!}{N_\alpha! N_\beta!}$ です。ボルツマンの公式 $S = k_{\mathrm{B}}\log W$ より，エントロピー $S$ は
 
 $$
 \finalanswer{S = k_{\mathrm{B}}\log\frac{(N_\alpha + N_\beta)!}{N_\alpha! N_\beta!}}
 $$
+
+となります。
 
 ### (2)
 $p \equiv \dfrac{N_\alpha}{N}$ とおくと，$\dfrac{N_\beta}{N} = 1 - p$ であり，$0 \le p \le 1$ です。単量体1個あたりのエネルギー $\epsilon$ は
@@ -78,11 +80,13 @@ $$
 \end{aligned}
 $$
 
-なので，$p$ と $1 - p$ は $\epsilon$ を用いて次のように表されます。ここで $-fa \le \epsilon \le -fb$ です。
+なので，$p$ と $1 - p$ は $\epsilon$ を用いて
 
 $$
 p = \frac{-\epsilon - fb}{f(a - b)}, \qquad 1 - p = \frac{\epsilon + fa}{f(a - b)}
 $$
+
+と表されます。ここで $-fa \le \epsilon \le -fb$ です。
 
 スターリングの公式 $\log M! \sim M\log M - M$ を設問1の式に用いて $s = S / N$ を計算します。
 
@@ -94,11 +98,13 @@ s &= -k_{\mathrm{B}}\bigl[p\log p + (1 - p)\log(1 - p)\bigr]
 \end{aligned}
 $$
 
-$p$ と $1 - p$ を代入すると，次式が得られます。
+$p$ と $1 - p$ を代入すると
 
 $$
 s(\epsilon) = -k_{\mathrm{B}}\left[\frac{-\epsilon - fb}{f(a - b)}\log\frac{-\epsilon - fb}{f(a - b)} + \frac{\epsilon + fa}{f(a - b)}\log\frac{\epsilon + fa}{f(a - b)}\right] \qquad (-fa \le \epsilon \le -fb)
 $$
+
+が得られます。
 
 式の両端では $0\log0=0$ を極限の意味で用います。$s(\epsilon)$ は $\epsilon = -fa$ と $\epsilon = -fb$ で $0$ となり，中点 $\epsilon = -\dfrac{f(a + b)}{2}$ に関して対称で，中点で最大値 $k_{\mathrm{B}}\log 2$ をとる上に凸の曲線です。両端での傾きは発散します。グラフの概形は次の図のとおりです。
 
@@ -166,7 +172,7 @@ $$
 $$
 
 ### (6)
-$f = 0$ のとき，状態 $\alpha$ と状態 $\beta$ のエネルギーはともに $0$ で等しいため，任意の温度 $T > 0$ で両者の出現確率は等しく $p_\alpha = p_\beta = 1/2$ となります。よって単量体1個あたりの長さは次のとおりです。
+$f = 0$ のとき，状態 $\alpha$ と状態 $\beta$ のエネルギーはともに $0$ で等しいため，任意の温度 $T > 0$ で両者の出現確率は等しく $p_\alpha = p_\beta = 1/2$ となります。よって単量体1個あたりの長さは
 
 $$
 \begin{aligned}
@@ -174,6 +180,8 @@ l &= \frac{1}{2}a + \frac{1}{2}b \\
 &= \frac{a + b}{2}
 \end{aligned}
 $$
+
+となります。
 
 $$
 \finalanswer{\frac{a + b}{2}}

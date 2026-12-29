@@ -78,11 +78,13 @@ $$
 
 ### (2)
 
-定常解では $\dfrac{\partial g}{\partial t} = 0$ なので，次式が成り立ちます。
+定常解では $\dfrac{\partial g}{\partial t} = 0$ なので
 
 $$
 \frac{\partial}{\partial x}\left(xg + D\frac{\partial g}{\partial x}\right) = 0
 $$
+
+が成り立ちます。
 
 まず $g(x, \sigma) = \dfrac{1}{\sqrt{2\pi}\sigma}e^{-x^2/(2\sigma^2)}$ の1階導関数を計算します。
 
@@ -153,11 +155,13 @@ $f(x, t) > 0$ なので，偏微分方程式がすべての $u$ について成�
 - $u^0$ の係数より $-\dfrac{\dot{\sigma}}{\sigma} = 1 - \dfrac{D}{\sigma^2}$，すなわち $\dfrac{d\sigma}{dt} = \dfrac{D}{\sigma} - \sigma$ です。
 - $u^2$ の係数より $\dfrac{\dot{\sigma}}{\sigma^3} = -\dfrac{1}{\sigma^2} + \dfrac{D}{\sigma^4}$ となり，両辺に $\sigma^3$ を掛けると $\dfrac{d\sigma}{dt} = \dfrac{D}{\sigma} - \sigma$ となって $u^0$ の条件と一致します。
 
-したがって，$X(t)$ と $\sigma(t)$ の満たすべき常微分方程式は次式となります。
+したがって，$X(t)$ と $\sigma(t)$ の満たすべき常微分方程式は
 
 $$
 \finalanswer{\frac{dX}{dt} = -X, \qquad \frac{d\sigma}{dt} = \frac{D}{\sigma} - \sigma}
 $$
+
+となります。
 
 ### (4)
 
@@ -195,13 +199,15 @@ $$
 v(t) = D\bigl(1 - e^{-2t}\bigr)
 $$
 
-$\sigma(t) > 0$（$t > 0$）なので，$\sigma(t) = \sqrt{D(1 - e^{-2t})}$ です。これらを $f(x, t) = g\bigl(x - X(t), \sigma(t)\bigr)$ に代入すると，求める解は次式となります。
+$\sigma(t) > 0$（$t > 0$）なので，$\sigma(t) = \sqrt{D(1 - e^{-2t})}$ です。これらを $f(x, t) = g\bigl(x - X(t), \sigma(t)\bigr)$ に代入すると，求める解は
 
 $$
 \finalanswer{f(x, t) = \frac{1}{\sqrt{2\pi D(1 - e^{-2t})}}\exp\!\left(-\frac{(x - e^{-t})^2}{2D(1 - e^{-2t})}\right)}
 $$
 
-$t \to \infty$ の極限では $X(t) = e^{-t} \to 0$ かつ $\sigma(t) = \sqrt{D(1 - e^{-2t})} \to \sqrt{D}$ となります。したがって，解 $f(x, t)$ は $t \to \infty$ において次のようになります。
+となります。
+
+$t \to \infty$ の極限では $X(t) = e^{-t} \to 0$ かつ $\sigma(t) = \sqrt{D(1 - e^{-2t})} \to \sqrt{D}$ となります。したがって，解 $f(x, t)$ は $t \to \infty$ において
 
 $$
 \begin{aligned}
@@ -209,5 +215,7 @@ $$
 &= g\bigl(x, \sqrt{D}\bigr)
 \end{aligned}
 $$
+
+となります。
 
 このように，$f(x, t)$ は設問 (2) で求めた定常解に近づきます。

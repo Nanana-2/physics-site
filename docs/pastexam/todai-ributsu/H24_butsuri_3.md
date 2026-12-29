@@ -64,11 +64,13 @@ $$
 </div>
 
 ### (1)
-固有角振動数 $\omega_0$ の単振動の復元力は $-m\omega_0^2 \boldsymbol{r}$ であり，電場から受ける力は $e\boldsymbol{E} = e\boldsymbol{E}_0 \cos\omega t$ です。電子の運動方程式は次のとおりです。
+固有角振動数 $\omega_0$ の単振動の復元力は $-m\omega_0^2 \boldsymbol{r}$ であり，電場から受ける力は $e\boldsymbol{E} = e\boldsymbol{E}_0 \cos\omega t$ です。電子の運動方程式は
 
 $$
 \finalanswer{m\frac{d^2\boldsymbol{r}}{dt^2} = -m\omega_0^2 \boldsymbol{r} + e\boldsymbol{E}_0 \cos\omega t}
 $$
+
+となります。
 
 ### (2)
 以下では $\omega\ne\omega_0$ の周期的な特解を求めます。$\boldsymbol r=\boldsymbol R\cos\omega t$ を代入し，$\ddot{\boldsymbol r}=-\omega^2\boldsymbol R\cos\omega t$ を用います。$\omega=\omega_0$ で $\boldsymbol E_0\ne0$ の場合，有限の一定振幅 $\boldsymbol R$ をもつこの形の特解はありません。
@@ -134,11 +136,13 @@ $$
 \end{aligned}
 $$
 
-これを式 (2) と比較すると，係数 $C$ は次のとおりです。
+これを式 (2) と比較すると，係数 $C$ は
 
 $$
 \finalanswer{\operatorname{rot}\boldsymbol{B} = -C\omega\boldsymbol{E}_0 \sin\omega t, \qquad C = \varepsilon_0 \mu_0\left(1 + \frac{N e^2}{m\varepsilon_0(\omega_0^2 - \omega^2)}\right)}
 $$
+
+となります。
 
 ### (5)
 設問4で求めた $C = \varepsilon\mu$ を $\varepsilon_0 \mu_0$ で割り，$\omega_{\mathrm{p}}^2 = \dfrac{N e^2}{m\varepsilon_0}$ を代入します。

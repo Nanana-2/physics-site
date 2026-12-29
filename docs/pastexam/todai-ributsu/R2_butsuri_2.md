@@ -114,7 +114,7 @@ $$
 </div>
 
 ### (1)
-位置座標の積分は各粒子につき体積 $V$ を与え，運動量の各成分の積分はガウス積分公式 (4) に $a=\dfrac{\beta}{2m}$ を代入すると $\sqrt{\dfrac{2\pi m}{\beta}} = \sqrt{2\pi m k_{\mathrm{B}} T}$ となります。よって分配関数 $Z(T, V, N)$ は次のようになります。
+位置座標の積分は各粒子につき体積 $V$ を与え，運動量の各成分の積分はガウス積分公式 (4) に $a=\dfrac{\beta}{2m}$ を代入すると $\sqrt{\dfrac{2\pi m}{\beta}} = \sqrt{2\pi m k_{\mathrm{B}} T}$ となります。よって分配関数 $Z(T, V, N)$ は
 
 $$
 \begin{aligned}
@@ -124,6 +124,8 @@ Z(T, V, N)
 &= \frac{V^N}{N!}\left(\frac{2\pi m k_{\mathrm{B}} T}{h^2}\right)^{\frac{3N}{2}}
 \end{aligned}
 $$
+
+となります。
 
 ヘルムホルツの自由エネルギー $F = -k_{\mathrm{B}} T \ln Z$ より，圧力 $P = -\left(\dfrac{\partial F}{\partial V}\right)_{T,N}$ を求めます。
 
@@ -142,11 +144,13 @@ $$
 $$
 
 ### (2)
-$1/N!$ の因子を除いた分配関数を $Z' = N! Z$ とすると，ヘルムホルツの自由エネルギー $F' = -k_{\mathrm{B}} T \ln Z'$ は次のようになります。
+$1/N!$ の因子を除いた分配関数を $Z' = N! Z$ とすると，ヘルムホルツの自由エネルギー $F' = -k_{\mathrm{B}} T \ln Z'$ は
 
 $$
 F'(T, V, N) = -N k_{\mathrm{B}} T \left[\ln V + \frac{3}{2}\ln\left(\frac{2\pi m k_{\mathrm{B}} T}{h^2}\right)\right]
 $$
+
+となります。
 
 ここで体積と粒子数をともに $\alpha$ 倍すると，
 
@@ -157,7 +161,7 @@ $$
 となり，自由エネルギーが系の大きさに比例する性質である示量性を満たさなくなります。因子 $1/N!$ は同種粒子の不可弁別性に由来し，自由エネルギーの示量性を保証する役割をもちます。
 
 ### (3)
-$N$ が十分大きいとしてスターリングの公式 $\ln N! \approx N\ln N - N$ を用いると，自由エネルギーは次のようになります。
+$N$ が十分大きいとしてスターリングの公式 $\ln N! \approx N\ln N - N$ を用いると，自由エネルギーは
 
 $$
 \begin{aligned}
@@ -166,6 +170,8 @@ F(T, V, N)
 &= -N k_{\mathrm{B}} T \left[\ln\left(\frac{V}{N}\right) + \frac{3}{2}\ln\left(\frac{2\pi m k_{\mathrm{B}} T}{h^2}\right) + 1\right]
 \end{aligned}
 $$
+
+となります。
 
 熱力学関係式 (1) より $dF = -S\,dT - P\,dV + \mu\,dN$ なので，$S = -\left(\dfrac{\partial F}{\partial T}\right)_{V,N}$ を計算します。
 

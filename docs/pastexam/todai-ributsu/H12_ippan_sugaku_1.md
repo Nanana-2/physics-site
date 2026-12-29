@@ -69,7 +69,7 @@ $$
 \end{aligned}
 $$
 
-ここで平面上の基準点 $P_0(x_0, y_0)$ を固定し，$P_0$ から任意の点 $P(x, y)$ に至る2つの任意の経路 $C_1, C_2$ を考えます。$C_1$ に沿って $P_0$ から $P$ へ進み，$C_2$ を逆向きにたどって $P$ から $P_0$ へ戻る閉曲線 $C = C_1 - C_2$ に上式を用いると次が成り立ちます。
+ここで平面上の基準点 $P_0(x_0, y_0)$ を固定し，$P_0$ から任意の点 $P(x, y)$ に至る2つの任意の経路 $C_1, C_2$ を考えます。$C_1$ に沿って $P_0$ から $P$ へ進み，$C_2$ を逆向きにたどって $P$ から $P_0$ へ戻る閉曲線 $C = C_1 - C_2$ に上式を用いると
 
 $$
 \begin{aligned}
@@ -77,6 +77,8 @@ $$
 &= 0
 \end{aligned}
 $$
+
+が成り立ちます。
 
 よって $\int_{C_1}\mathbf{E}\cdot d\mathbf{r} = \int_{C_2}\mathbf{E}\cdot d\mathbf{r}$ となり，$P_0$ から $P(x, y)$ への線積分は経路によらず終点 $(x, y)$ のみで定まります。そこでスカラー場 $\varphi(x, y)$ を次で定義します。
 
@@ -94,7 +96,7 @@ $$
 \end{aligned}
 $$
 
-同様に，$(x, y)$ から $y$ 軸に平行に $(x, y + \Delta y)$ へ進む線分を用いると $x' = x$ が一定で $dx' = 0$ なので次が成り立ちます。
+同様に，$(x, y)$ から $y$ 軸に平行に $(x, y + \Delta y)$ へ進む線分を用いると $x' = x$ が一定で $dx' = 0$ なので
 
 $$
 \begin{aligned}
@@ -103,6 +105,8 @@ $$
 &= E_y(x, y)
 \end{aligned}
 $$
+
+が成り立ちます。
 
 以上より，$\mathbf{E} = \left(\dfrac{\partial\varphi}{\partial x}, \dfrac{\partial\varphi}{\partial y}\right) = \operatorname{grad}\varphi$ を満たすスカラー場 $\varphi(x, y)$ の存在が成り立ちます。
 
@@ -135,11 +139,13 @@ $$
 \end{aligned}
 $$
 
-よって $f'(y) = 0$ となり，$f(y) = C$（$C$ は任意定数）です。したがって，$\varphi(x, y)$ は任意定数 $C$ を用いて次のように表されます。
+よって $f'(y) = 0$ となり，$f(y) = C$（$C$ は任意定数）です。したがって，$\varphi(x, y)$ は任意定数 $C$ を用いて
 
 $$
 \finalanswer{\varphi(x, y) = \frac{1}{3}x^3 - xy^2 + C}
 $$
+
+と表されます。
 
 ### (3)
 
@@ -176,11 +182,13 @@ g'(y) &= -y^2
 \end{aligned}
 $$
 
-積分定数を $a$ に吸収させると $g(y) = -\dfrac{1}{3}y^3$ となります。したがって，定数 $a$ を用いた曲線群 $\psi(x, y) = a$ は次の通りです。
+積分定数を $a$ に吸収させると $g(y) = -\dfrac{1}{3}y^3$ となります。したがって，定数 $a$ を用いた曲線群 $\psi(x, y) = a$ は
 
 $$
 \finalanswer{\psi(x, y) = x^2 y - \frac{1}{3}y^3 = a}
 $$
+
+となります。
 
 <aside class="rigor-note" markdown>
 (2) の $\varphi(x, y) = \dfrac{1}{3}x^3 - xy^2$ と (3) の $\psi(x, y) = x^2 y - \dfrac{1}{3}y^3$ は，複素変数 $z = x + iy$ に対する正則関数 $\dfrac{1}{3}z^3 = \left(\dfrac{1}{3}x^3 - xy^2\right) + i\left(x^2 y - \dfrac{1}{3}y^3\right)$ の実部と虚部になっています。そのためコーシー・リーマンの方程式から $\operatorname{grad}\varphi\cdot\operatorname{grad}\psi = 0$ が成り立ち，等ポテンシャル線 $\varphi(x, y) = \text{const.}$ と力線 $\psi(x, y) = a$ は至るところ直交します。

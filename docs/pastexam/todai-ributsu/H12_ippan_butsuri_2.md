@@ -49,7 +49,7 @@ exam_modified: Web掲載にあたり数式をテキスト化し，小問番号�
 
 ### (1)
 
-単位体積当たりの電子の電荷は $-\rho_-$，電子の速度は $\mathbf{v} = -v\hat{\mathbf{z}}$ なので，電流密度ベクトル $\mathbf{j}$ は次の通りです。
+単位体積当たりの電子の電荷は $-\rho_-$，電子の速度は $\mathbf{v} = -v\hat{\mathbf{z}}$ なので，電流密度ベクトル $\mathbf{j}$ は
 
 $$
 \begin{aligned}
@@ -59,11 +59,15 @@ $$
 \end{aligned}
 $$
 
-したがって，電流の向きを正とした電流密度 $j$ は次の通りです。なお，電子のドリフトの向きを正にとる場合は $j = -\rho_- v$ となり，電流は電子のドリフトと逆向きに流れます。
+となります。
+
+したがって，電流の向きを正とした電流密度 $j$ は
 
 $$
 \finalanswer{j = \rho_- v}
 $$
+
+となります。なお，電子のドリフトの向きを正にとる場合は $j = -\rho_- v$ となり，電流は電子のドリフトと逆向きに流れます。
 
 ### (2)
 
@@ -87,11 +91,13 @@ B(r) &= \frac{\mu_0 \rho_- v a^2}{2r}
 \end{aligned}
 $$
 
-したがって，磁束密度 $B(r)$ は次の通りです。向きは電流に対して右ねじの向きであり，(3)，(4) の向きと合わせて下の図に示します。
+したがって，磁束密度 $B(r)$ は
 
 $$
 \finalanswer{B(r) = \begin{cases} \dfrac{\mu_0 \rho_- v}{2}r & (r \le a) \\[1.5ex] \dfrac{\mu_0 \rho_- v a^2}{2r} & (r > a) \end{cases}}
 $$
+
+となります。向きは電流に対して右ねじの向きであり，(3)，(4) の向きと合わせて下の図に示します。
 
 <figure class="problem-figure" markdown>
 ![導線内の電流，電子のドリフト速度，磁場，ローレンツ力，および電場の向き](../../assets/figures/pastexam-todai-ributsu/H12_ippan_butsuri_2-s-light.svg#only-light){ loading=lazy }
@@ -152,7 +158,7 @@ $$
 
 結晶格子をつくる陽イオンは動かないため，正電荷密度は電流の有無によらず $\rho_+ = \rho_0$ のままで変化は $0$ です。
 
-導線内部（$r < a$）の半径 $r$，長さ $\ell$ の同軸円筒にガウスの法則を当てはめます。側面の外向き法線ベクトルは $+\hat{\mathbf{r}}$ であり，$\mathbf{E} = -E(r)\hat{\mathbf{r}}$ は内向きなので，表面を貫く電束は次の通りです。
+導線内部（$r < a$）の半径 $r$，長さ $\ell$ の同軸円筒にガウスの法則を当てはめます。側面の外向き法線ベクトルは $+\hat{\mathbf{r}}$ であり，$\mathbf{E} = -E(r)\hat{\mathbf{r}}$ は内向きなので，表面を貫く電束は
 
 $$
 \begin{aligned}
@@ -162,7 +168,9 @@ $$
 \end{aligned}
 $$
 
-円筒内部の正味電荷は $(\rho_+ - \rho_-)\pi r^2 \ell$ なので，ガウスの法則から次が成り立ちます。
+となります。
+
+円筒内部の正味電荷は $(\rho_+ - \rho_-)\pi r^2 \ell$ なので，ガウスの法則から
 
 $$
 \begin{aligned}
@@ -170,6 +178,8 @@ $$
 \rho_+ - \rho_- &= -\varepsilon_0\mu_0 v^2 \rho_-
 \end{aligned}
 $$
+
+が成り立ちます。
 
 真空の光速 $c = \dfrac{1}{\sqrt{\varepsilon_0\mu_0}}$ より $\varepsilon_0\mu_0 = \dfrac{1}{c^2}$ です。また $\rho_+ = \rho_0$ を代入して移項します。
 
@@ -195,11 +205,13 @@ $$
 \end{aligned}
 $$
 
-したがって，各電荷密度および電流が流れていない場合からの変化は次の通りです。
+したがって，各電荷密度および電流が流れていない場合からの変化は
 
 $$
 \finalanswer{\rho_+ = \rho_0 \quad (\Delta\rho_+ = 0), \qquad -\rho_- = -\frac{\rho_0}{1 - v^2/c^2} \quad \left(\Delta(-\rho_-) = -\frac{v^2/c^2}{1 - v^2/c^2}\rho_0 \approx -\frac{v^2}{c^2}\rho_0\right)}
 $$
+
+となります。
 
 ### (7)
 
@@ -234,11 +246,13 @@ $$
 \end{aligned}
 $$
 
-したがって，電子のドリフト速度と電荷密度の変化の割合は次の通りです。
+したがって，電子のドリフト速度と電荷密度の変化の割合は
 
 $$
 \finalanswer{v \approx 7.4 \times 10^{-5}\,\mathrm{m\cdot s^{-1}}, \qquad \frac{\rho_- - \rho_0}{\rho_0} \approx 6.0 \times 10^{-26}}
 $$
+
+となります。
 
 <aside class="rigor-note" markdown>
 (5) と (6) で生じた導線内部の余剰負電荷は，単位長さ当たり $\pi a^2(\rho_0 - \rho_-) = -\pi a^2\dfrac{v^2/c^2}{1 - v^2/c^2}\rho_0$ です。導線全体が電気的に中性を保つとき，外表面 $r = a$ に面電荷密度 $\sigma_s = \dfrac{a}{2}\dfrac{v^2/c^2}{1 - v^2/c^2}\rho_0$ の正電荷が現れ，その結果 $r > a$ の外部空間の動径電場は $0$ になります。また (7) の通り通常の銅線では $v/c \sim 10^{-13}$ と小さいため，電荷密度の変化の割合は $10^{-26}$ の桁にとどまります。

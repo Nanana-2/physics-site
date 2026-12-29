@@ -86,17 +86,21 @@ $$
 
 ### (1)
 
-領域 $-a < x < a$ において，時間に依存しないシュレーディンガー方程式は次式になります。
+領域 $-a < x < a$ において，時間に依存しないシュレーディンガー方程式は
 
 $$
 -\frac{\hbar^2}{2m}\frac{d^2\phi_n(x)}{dx^2} + U(x)\phi_n(x) = E_n\phi_n(x)
 $$
 
-壁の外側 $|x| \ge a$ ではポテンシャルが無限大なので粒子は存在できず，$\phi_n(x) = 0$ です。波動関数の連続性より，境界条件は次式になります。
+となります。
+
+壁の外側 $|x| \ge a$ ではポテンシャルが無限大なので粒子は存在できず，$\phi_n(x) = 0$ です。波動関数の連続性より，境界条件は
 
 $$
 \phi_n(-a) = 0, \qquad \phi_n(a) = 0
 $$
+
+となります。
 
 $U(x) = 0$ のとき，方程式は $\dfrac{d^2\phi_n}{dx^2} + k_n^2\phi_n = 0$ となります。ここで $k_n = \dfrac{\sqrt{2mE_n}}{\hbar} > 0$ とおきました。この一般解は定数 $A, B$ を用いて
 
@@ -115,7 +119,7 @@ $$
 
 2式の和と差から $A\cos(k_na)=0$，$B\sin(k_na)=0$ が得られます。恒等的に $0$ でない解は，$B=0$ かつ $\cos(k_na)=0$ の場合と，$A=0$ かつ $\sin(k_na)=0$ の場合に存在します。
 
-前者は $k_n a = \dfrac{\pi}{2}, \dfrac{3\pi}{2}, \dfrac{5\pi}{2}, \dots$ を与え，後者は $k_n a = \pi, 2\pi, 3\pi, \dots$ を与えます。これらを小さい順にまとめて $n = 0, 1, 2, \dots$ で番号を付けると，波数は $k_n = \dfrac{(n + 1)\pi}{2a}$ となります。これよりエネルギー固有値 $E_n$ は次式になります。
+前者は $k_n a = \dfrac{\pi}{2}, \dfrac{3\pi}{2}, \dfrac{5\pi}{2}, \dots$ を与え，後者は $k_n a = \pi, 2\pi, 3\pi, \dots$ を与えます。これらを小さい順にまとめて $n = 0, 1, 2, \dots$ で番号を付けると，波数は $k_n = \dfrac{(n + 1)\pi}{2a}$ となります。これよりエネルギー固有値 $E_n$ は
 
 $$
 \begin{aligned}
@@ -123,6 +127,8 @@ E_n &= \frac{\hbar^2 k_n^2}{2m} \\
 &= \frac{\hbar^2 \pi^2 (n + 1)^2}{8ma^2} \qquad (n = 0, 1, 2, \dots)
 \end{aligned}
 $$
+
+となります。
 
 次に $n = 0$ と $n = 1$ の固有波動関数を規格化します。$n = 0$ では $k_0 = \dfrac{\pi}{2a}$ の偶関数 $\phi_0(x) = A\cos\!\left(\dfrac{\pi x}{2a}\right)$ です。
 
@@ -136,19 +142,23 @@ $$
 
 正の定数として $A = \dfrac{1}{\sqrt{a}}$ をとります。同様に $n = 1$ では $k_1 = \dfrac{\pi}{a}$ の奇関数 $\phi_1(x) = B\sin\!\left(\dfrac{\pi x}{a}\right)$ であり，$\displaystyle \int_{-a}^{a}\sin^2\!\left(\dfrac{\pi x}{a}\right)dx = a$ なので $B = \dfrac{1}{\sqrt{a}}$ です。
 
-したがって，エネルギー固有値と $n = 0, 1$ の固有波動関数は次式となります。
+したがって，エネルギー固有値と $n = 0, 1$ の固有波動関数は
 
 $$
 \finalanswer{E_n = \frac{\hbar^2 \pi^2 (n + 1)^2}{8ma^2} \ (n = 0, 1, 2, \dots), \quad \phi_0(x) = \frac{1}{\sqrt{a}}\cos\!\left(\frac{\pi x}{2a}\right), \quad \phi_1(x) = \frac{1}{\sqrt{a}}\sin\!\left(\frac{\pi x}{a}\right)}
 $$
 
+となります。
+
 ### (2)
 
-設問1で求めた固有関数 $\phi_n(x)$ は，$n$ が偶数のとき $\phi_n(x) = \dfrac{1}{\sqrt{a}}\cos\!\left(\dfrac{(n + 1)\pi x}{2a}\right)$，$n$ が奇数のとき $\phi_n(x) = \dfrac{1}{\sqrt{a}}\sin\!\left(\dfrac{(n + 1)\pi x}{2a}\right)$ です。したがって，$x \to -x$ の変換に対して次のように変化します。
+設問1で求めた固有関数 $\phi_n(x)$ は，$n$ が偶数のとき $\phi_n(x) = \dfrac{1}{\sqrt{a}}\cos\!\left(\dfrac{(n + 1)\pi x}{2a}\right)$，$n$ が奇数のとき $\phi_n(x) = \dfrac{1}{\sqrt{a}}\sin\!\left(\dfrac{(n + 1)\pi x}{2a}\right)$ です。したがって，$x \to -x$ の変換に対して
 
 $$
 \phi_n(-x) = (-1)^n \phi_n(x)
 $$
+
+のように変化します。
 
 すなわち，$n$ が偶数のときは偶関数であり変化せず，$n$ が奇数のときは奇関数であり符号が反転します。
 
@@ -171,19 +181,23 @@ E_n^{(1)} &= \int_{-a}^{a} |\phi_n(x)|^2 U(x)\,dx \\
 \end{aligned}
 $$
 
-これは $n = 0$ でも $n = 1$ でも同じ値 $-\dfrac{w}{2}$ です。無摂動の固有値 $E_0^{(0)} = \dfrac{\hbar^2\pi^2}{8ma^2}$，$E_1^{(0)} = \dfrac{\hbar^2\pi^2}{2ma^2}$ に加えると，$w$ の1次までのエネルギー固有値は次式となります。
+これは $n = 0$ でも $n = 1$ でも同じ値 $-\dfrac{w}{2}$ です。無摂動の固有値 $E_0^{(0)} = \dfrac{\hbar^2\pi^2}{8ma^2}$，$E_1^{(0)} = \dfrac{\hbar^2\pi^2}{2ma^2}$ に加えると，$w$ の1次までのエネルギー固有値は
 
 $$
 \finalanswer{E_0 = \frac{\hbar^2 \pi^2}{8ma^2} - \frac{w}{2}, \qquad E_1 = \frac{\hbar^2 \pi^2}{2ma^2} - \frac{w}{2}}
 $$
 
+となります。
+
 ### (4)
 
-縮退のない定常摂動論により，基底状態 $\psi_0(x)$ を無摂動の固有関数 $\phi_n(x)$ で展開すると，$w$ の1次まで次式になります。
+縮退のない定常摂動論により，基底状態 $\psi_0(x)$ を無摂動の固有関数 $\phi_n(x)$ で展開すると，$w$ の1次まで
 
 $$
 \psi_0(x) = \phi_0(x) + \sum_{n=1}^{\infty} \frac{\langle\phi_n|H'|\phi_0\rangle}{E_0^{(0)} - E_n^{(0)}}\phi_n(x)
 $$
+
+となります。
 
 規格化による $\phi_0(x)$ の係数の補正は $w^2$ の次数から現れるため，$w$ の1次までで $\phi_0(x)$ の確率振幅は $c_0 = 1$ です。
 
@@ -200,7 +214,7 @@ $$
 \end{aligned}
 $$
 
-エネルギー差は次式になります。
+エネルギー差は
 
 $$
 \begin{aligned}
@@ -208,6 +222,8 @@ E_0^{(0)} - E_1^{(0)} &= \frac{\hbar^2\pi^2}{8ma^2} - \frac{4\hbar^2\pi^2}{8ma^2
 &= -\frac{3\hbar^2\pi^2}{8ma^2}
 \end{aligned}
 $$
+
+となります。
 
 これらを $c_1$ に代入します。
 
@@ -218,19 +234,23 @@ c_1 &= \frac{-\dfrac{4w}{3\pi}}{-\dfrac{3\hbar^2\pi^2}{8ma^2}} \\
 \end{aligned}
 $$
 
-したがって，$\phi_0(x)$ と $\phi_1(x)$ の確率振幅は $w$ の1次まで次式となります。
+したがって，$\phi_0(x)$ と $\phi_1(x)$ の確率振幅は $w$ の1次まで
 
 $$
 \finalanswer{c_0 = 1, \qquad c_1 = \frac{32\,ma^2 w}{9\pi^3\hbar^2}}
 $$
 
+となります。
+
 ### (5)
 
-波動関数 $\phi_0(x)$ に対する座標 $x$ の期待値 $\langle x \rangle$ は次式です。
+波動関数 $\phi_0(x)$ に対する座標 $x$ の期待値 $\langle x \rangle$ は
 
 $$
 \langle x \rangle = \int_{-a}^{a} x|\phi_0(x)|^2\,dx
 $$
+
+です。
 
 設問2より $\phi_0(-x) = \phi_0(x)$ なので $|\phi_0(x)|^2$ は偶関数です。したがって被積分関数 $x|\phi_0(x)|^2$ は奇関数となり，原点に関して対称な区間 $[-a, a]$ で積分すると $0$ になります。
 
@@ -261,7 +281,7 @@ $$
 \end{aligned}
 $$
 
-$k = \dfrac{3}{2}, \dfrac{1}{2}$ に対して $\cos(k\pi) = 0$ なので，部分積分は次のようになります。
+$k = \dfrac{3}{2}, \dfrac{1}{2}$ に対して $\cos(k\pi) = 0$ なので，部分積分は
 
 $$
 \begin{aligned}
@@ -270,6 +290,8 @@ $$
 &= \frac{\sin(k\pi)}{k^2}
 \end{aligned}
 $$
+
+となります。
 
 これを用いて $\langle\phi_0|x|\phi_1\rangle$ を計算します。
 
@@ -290,11 +312,13 @@ $$
 \end{aligned}
 $$
 
-したがって，$w$ の1次までの期待値 $\langle x \rangle$ は次式となります。
+したがって，$w$ の1次までの期待値 $\langle x \rangle$ は
 
 $$
 \finalanswer{\langle x \rangle = \frac{2048\,ma^3 w}{81\pi^5\hbar^2}}
 $$
+
+となります。
 
 $w > 0$ なので $\langle x \rangle > 0$ です。$0 < x < a$ の領域でポテンシャルエネルギーが $-w$ だけ低くなったため，粒子はより低いポテンシャルの領域である $x > 0$ 側に見出されやすくなり，位置の期待値が正の側へずれます。
 

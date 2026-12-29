@@ -104,11 +104,13 @@ Z_1 &= e^{\beta\mu H} + e^{-\beta\mu H} \\
 \end{aligned}
 $$
 
-なので，ボルツマン分布より各状態の確率は次のようになります。したがって，
+なので，ボルツマン分布より各状態の確率は
 
 $$
 \finalanswer{p_+ = \frac{e^{\frac{\mu H}{k_{\mathrm{B}}T}}}{e^{\frac{\mu H}{k_{\mathrm{B}}T}} + e^{-\frac{\mu H}{k_{\mathrm{B}}T}}},\qquad p_- = \frac{e^{-\frac{\mu H}{k_{\mathrm{B}}T}}}{e^{\frac{\mu H}{k_{\mathrm{B}}T}} + e^{-\frac{\mu H}{k_{\mathrm{B}}T}}}}
 $$
+
+となります。
 
 ### (2)
 問1の確率を用いて $\sigma$ の期待値を計算します。
@@ -190,19 +192,23 @@ $$
 ### (6)
 格子 A の1つのスピンは，相互作用 $J$ で格子 B の4個のスピンと結ばれています。対角線方向の相互作用 $J'$ は，同じ格子 A の4個のスピンを結びます。格子 B についても同様です。
 
-よって $H = 0$ での平均場近似の有効磁場はそれぞれ次のようになります。
+よって $H = 0$ での平均場近似の有効磁場はそれぞれ
 
 $$
 \mu H_{\mathrm{eff, A}} = -4J\langle\sigma_{\mathrm{B}}\rangle - 4J'\langle\sigma_{\mathrm{A}}\rangle,\qquad
 \mu H_{\mathrm{eff, B}} = -4J\langle\sigma_{\mathrm{A}}\rangle - 4J'\langle\sigma_{\mathrm{B}}\rangle
 $$
 
-したがってセルフ・コンシステント方程式は次のとおりです。
+となります。
+
+したがってセルフ・コンシステント方程式は
 
 $$
 \langle\sigma_{\mathrm{A}}\rangle = \tanh\left(-\frac{4J\langle\sigma_{\mathrm{B}}\rangle + 4J'\langle\sigma_{\mathrm{A}}\rangle}{k_{\mathrm{B}}T}\right),\qquad
 \langle\sigma_{\mathrm{B}}\rangle = \tanh\left(-\frac{4J\langle\sigma_{\mathrm{A}}\rangle + 4J'\langle\sigma_{\mathrm{B}}\rangle}{k_{\mathrm{B}}T}\right)
 $$
+
+となります。
 
 ここに反強磁性秩序解 $\langle\sigma_{\mathrm{A}}\rangle = -\langle\sigma_{\mathrm{B}}\rangle = m\ (\neq 0)$ を代入します。
 

@@ -56,11 +56,13 @@ $$
 
 ### (1)
 
-2原子分子の回転運動は極角 $\theta$ と方位角 $\phi$ の2つの自由度をもち，古典ハミルトニアンは一般化運動量 $p_\theta, p_\phi$ を用いて次式になります。
+2原子分子の回転運動は極角 $\theta$ と方位角 $\phi$ の2つの自由度をもち，古典ハミルトニアンは一般化運動量 $p_\theta, p_\phi$ を用いて
 
 $$
 H_{\mathrm{cl}} = \frac{1}{2I}\left(p_\theta^2 + \frac{p_\phi^2}{\sin^2\theta}\right)
 $$
+
+となります。
 
 古典分配関数 $Z_{\mathrm{cl}}$ を計算します。
 
@@ -89,27 +91,33 @@ C &= \frac{\partial \langle E \rangle}{\partial T} \\
 \end{aligned}
 $$
 
-したがって，古典統計力学による回転比熱は次式となります。
+したがって，古典統計力学による回転比熱は
 
 $$
 \finalanswer{C = k_{\mathrm{B}}}
 $$
 
+となります。
+
 ### (2)
 
-角運動量演算子の2乗 $\mathbf{L}^2$ の固有値は $\hbar^2 l(l + 1)$，縮重度は磁気量子数 $m = -l, -l + 1, \dots, l$ の個数 $2l + 1$ です。したがって，ハミルトニアン $H = \dfrac{\mathbf{L}^2}{2I}$ の固有値 $E_l$ と縮重度 $g_l$ は次式となります。
+角運動量演算子の2乗 $\mathbf{L}^2$ の固有値は $\hbar^2 l(l + 1)$，縮重度は磁気量子数 $m = -l, -l + 1, \dots, l$ の個数 $2l + 1$ です。したがって，ハミルトニアン $H = \dfrac{\mathbf{L}^2}{2I}$ の固有値 $E_l$ と縮重度 $g_l$ は
 
 $$
 \finalanswer{E_l = \frac{\hbar^2}{2I}l(l + 1), \qquad g_l = 2l + 1 \qquad (l = 0, 1, 2, \dots)}
 $$
 
+となります。
+
 ### (3)
 
-正準分布より，分配関数 $Z$ とエネルギー期待値 $\langle E \rangle$ は次式となります。
+正準分布より，分配関数 $Z$ とエネルギー期待値 $\langle E \rangle$ は
 
 $$
 \finalanswer{Z = \sum_{l=0}^{\infty} g_l e^{-E_l/(k_{\mathrm{B}}T)}, \qquad \langle E \rangle = \frac{1}{Z}\sum_{l=0}^{\infty} g_l E_l e^{-E_l/(k_{\mathrm{B}}T)}}
 $$
+
+となります。
 
 ### (4)
 
@@ -189,11 +197,13 @@ $$
 Z_{\mathrm{eq}} \simeq 1 + 9\exp\!\left(-\frac{\hbar^2}{Ik_{\mathrm{B}}T}\right)
 $$
 
-設問 (4) と同様に計算すると，低温極限の回転比熱 $C(T)$ は次式となります。
+設問 (4) と同様に計算すると，低温極限の回転比熱 $C(T)$ は
 
 $$
 \finalanswer{C(T) \simeq 9k_{\mathrm{B}}\left(\frac{\hbar^2}{Ik_{\mathrm{B}}T}\right)^2\exp\!\left(-\frac{\hbar^2}{Ik_{\mathrm{B}}T}\right)}
 $$
+
+となります。
 
 ### (7)
 
