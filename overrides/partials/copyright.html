@@ -1,5 +1,5 @@
 {#-
-  サイトのフッター：サイト全体の地図。上にロゴとサイト名・運営者，その下に 大きな分類 › 分野 の2段のリンク，最下段に著作権表示。
+  サイトのフッター：サイト全体の地図。上に題名の画像（ヘッダーと同じもの。トップページへのリンク）と運営者，その下に 大きな分類 › 分野 の2段のリンク，最下段に著作権表示。
   分類と分野はメニュー（docs/.pages の nav）から組むので，分野を足せばここにも出る。
   見出し（site-footer__head）は，その分類の一覧ページへのリンク。一覧ページのない分類は文字だけにする。
 -#}
@@ -25,11 +25,8 @@
 {% endmacro %}
 <div class="site-footer">
   <div class="site-footer__brand">
-    <img src="{{ 'assets/logo.svg' | url }}" alt="" class="site-footer__logo" width="52" height="52">
-    <div>
-      <p class="site-footer__name"><a href="{{ nav.homepage.url | url }}">{{ config.site_name }}</a></p>
-      <p class="site-footer__by">運営：ななな２</p>
-    </div>
+    <a href="{{ nav.homepage.url | url }}" class="site-wordmark site-footer__logo" aria-label="{{ config.site_name }} トップページ"></a>
+    <p class="site-footer__by">運営：ななな２</p>
   </div>
   <nav class="site-footer__map" aria-label="サイトマップ">
     {% for item in nav.items if item.title in ('高校物理', '大学物理', '物理数学') and item.children %}

@@ -839,10 +839,9 @@ body, input {
   font-size: var(--fs-68);
 }
 .site-footer p { margin: 0; }
-.site-footer__brand { display: flex; gap: .8rem; align-items: center; }
-.site-footer__logo { flex: none; width: 2.6rem; height: 2.6rem; }
-.site-footer__name { font-size: var(--fs-85); font-weight: 500; }
-.site-footer__by { margin-top: .25rem !important; font-size: var(--fs-62); color: rgba(255, 255, 255, .55); }
+/* 題名はヘッダーと同じ画像（.site-wordmark）を少し大きくして使う */
+.md-typeset .site-footer__logo { width: 8.8rem; height: 1.67rem; margin-left: -.2rem; border: none; }
+.site-footer__by { margin-top: .6rem !important; font-size: var(--fs-62); color: rgba(255, 255, 255, .55); }
 /* サイトの地図：大きな分類を横に並べ，その下に分野を字下げして置く */
 .site-footer__map {
   display: grid;
@@ -866,7 +865,7 @@ body, input {
   transition: width .3s;
 }
 .site-footer__head a:is(:hover, :focus-visible)::after { width: 100%; }
-html .md-footer-meta .site-footer :is(.site-footer__head, .site-footer__name) a { border: none; color: inherit; }
+html .md-footer-meta .site-footer .site-footer__head a { border: none; color: inherit; }
 .md-typeset .site-footer ul { margin: .5rem 0 0; padding: 0 0 0 .9rem; list-style: none; }
 .md-typeset .site-footer li { margin: 0 0 .2rem !important; padding: 0; }
 /* リンク：ほかの場所と同じく，横から黄色で塗られる。文字の長さによらず列の幅いっぱいに塗る（サイドバーと同じ形） */
