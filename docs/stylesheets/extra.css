@@ -1597,8 +1597,12 @@ html { scroll-behavior: smooth; }
 @media screen and (min-width: 76.25em) {
   #tabs-menu-tools .md-tabs__menu-list { grid-template-columns: 6.6rem; justify-content: end; position: relative; left: .95rem; }
 }
-/* スマホ・タブレットでは分野だけを2列に並べる（章は移った先の目次から選ぶ） */
+/* タブの文字が小さくなる幅では，一覧の文字も同じ大きさにそろえる */
 @media screen and (max-width: 76.234375em) {
+  .md-tabs__menu-link, .md-tabs__chapter { font-size: var(--fs-68); }
+}
+/* 幅の狭い画面（スマホなど）では分野だけを2列に並べる（章は移った先の目次から選ぶ） */
+@media screen and (max-width: 51.984375em) {
   .md-tabs__menu { padding: .5rem 0 .8rem; }
   .md-tabs__menu-list { grid-template-columns: 1fr 1fr; margin: 0 .6rem; }
   .md-tabs__menu-link { grid-column: auto; padding: .6rem .75rem; }
