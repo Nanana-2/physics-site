@@ -24,20 +24,20 @@ $$
 \rho = \sum_k p_k \rho_A^{(k)} \otimes \rho_B^{(k)}
 $$
 
-の形で書かれる状態は**分離可能状態**と呼ばれ，古典的な相関しかもちません。この形では絶対に書けない状態が**量子もつれ状態**，すなわちエンタングル状態です。
+の形で書かれる状態は**分離可能状態**と呼ばれ，古典的な相関しかもちません。この形では書けない状態が**量子もつれ状態**，すなわちエンタングル状態です。
 
 <figure class="problem-figure" markdown>
 ![直積状態・古典的相関をもつ分離可能状態・量子もつれ状態の概念図](../../assets/figures/statistical-mechanics/16_000-t3-light.svg#only-light)
 ![直積状態・古典的相関をもつ分離可能状態・量子もつれ状態の概念図](../../assets/figures/statistical-mechanics/16_000-t3-dark.svg#only-dark)
 </figure>
 
-合成系全体が純粋状態 $|\Psi\rangle$ のとき，もつれの有無を簡単に判定する強力な分解が**シュミット分解**です。系Aと系Bのそれぞれの正規直交基底 $\{|i_A\rangle\}, \{|i_B\rangle\}$ をうまく選ぶと，任意の純粋状態は次の単一の和で表すことができます。
+合成系全体が純粋状態 $|\Psi\rangle$ のとき，もつれの有無を簡単に判定する方法が**シュミット分解**です。系Aと系Bのそれぞれの正規直交基底 $\{|i_A\rangle\}, \{|i_B\rangle\}$ をうまく選ぶと，任意の純粋状態は次の単一の和で表すことができます。
 
 $$
 |\Psi\rangle = \sum_{i=1}^d \lambda_i |i_A\rangle\otimes|i_B\rangle
 $$
 
-ここで $d = \min(d_A, d_B)$，$\lambda_i \ge 0$ は**シュミット係数**であり，規格化から $\displaystyle\sum_i \lambda_i^2 = 1$ を満たします。この表示では部分トレースが一瞬で計算でき，縮約密度行列は $\rho_A = \displaystyle\sum_i \lambda_i^2 |i_A\rangle\langle i_A|$ と対角化された形で出てきます。
+ここで $d = \min(d_A, d_B)$，$\lambda_i \ge 0$ は**シュミット係数**であり，規格化から $\displaystyle\sum_i \lambda_i^2 = 1$ を満たします。この表示では部分トレースをすぐ計算でき，縮約密度行列は $\rho_A = \displaystyle\sum_i \lambda_i^2 |i_A\rangle\langle i_A|$ と対角化された形で出てきます。
 
 したがって0でないシュミット係数の数が $1$ 個なら直積状態，$2$ 個以上なら量子もつれ状態です。さらにその縮約密度行列のフォン・ノイマンエントロピー $E(|\Psi\rangle) = S(\rho_A) = -k_{\mathrm{B}}\displaystyle\sum_i \lambda_i^2 \ln\lambda_i^2$ を**エンタングルメントエントロピー**といいます。
 
@@ -78,7 +78,7 @@ $$
 
 これらはいずれもシュミット係数が $\left(\dfrac{1}{\sqrt{2}}, \dfrac{1}{\sqrt{2}}\right)$ であり，片方の縮約密度行列は最大混合状態 $\dfrac{1}{2}I$ になります。
 
-量子もつれの相関が単なるあらかじめ封筒に入れておいた情報のような古典的相関とは根本から異なることを実験で判定する道具が，**ベルの不等式**，なかでも **CHSH 不等式**です。系Aの測定方向 $\boldsymbol{a}, \boldsymbol{a}'$ と系Bの測定方向 $\boldsymbol{b}, \boldsymbol{b}'$ に対して，測定結果が局所的な隠れた変数 $\lambda$ で事前に決まっており $\pm 1$ をとると仮定すると，次の不等式が必ず成り立ちます。
+量子もつれの相関が単なるあらかじめ封筒に入れておいた情報のような古典的相関とは根本から異なることを実験で判定する道具が，**ベルの不等式**，なかでも **CHSH 不等式**です。系Aの測定方向 $\boldsymbol{a}, \boldsymbol{a}'$ と系Bの測定方向 $\boldsymbol{b}, \boldsymbol{b}'$ に対して，測定結果が局所的な隠れた変数 $\lambda$ で事前に決まっており $\pm 1$ をとると仮定すると，次の不等式が成り立ちます。
 
 $$
 S_{\mathrm{CHSH}} = \bigl|E(\boldsymbol{a}, \boldsymbol{b}) - E(\boldsymbol{a}, \boldsymbol{b}') + E(\boldsymbol{a}', \boldsymbol{b}) + E(\boldsymbol{a}', \boldsymbol{b}')\bigr| \le 2
@@ -100,7 +100,7 @@ $$
 
 第12章で見たフォン・ノイマン方程式 $i\hbar\dfrac{d\rho}{dt} = [\hat{H}, \rho]$ は，外部から完全に孤立した系の時間発展です。そのため純粋度 $\mathrm{Tr}(\rho^2)$ は不変であり，コヒーレンスが自然に失われたり熱平衡へ緩和したりすることはありません。
 
-しかし現実の量子系 $S$ は必ず周囲の環境 $E$ と相互作用しています。全系 $S + E$ の初期状態が $\rho_S(0)\otimes|e_0\rangle\langle e_0|$ の直積であり，全体がユニタリー演算子 $\hat{U}(t)$ で発展したあとで環境 $E$ を部分トレースすると，系 $S$ の密度行列は
+しかし現実の量子系 $S$ は周囲の環境 $E$ と相互作用しています。全系 $S + E$ の初期状態が $\rho_S(0)\otimes|e_0\rangle\langle e_0|$ の直積であり，全体がユニタリー演算子 $\hat{U}(t)$ で発展したあとで環境 $E$ を部分トレースすると，系 $S$ の密度行列は
 
 $$
 \rho_S(t) = \mathrm{Tr}_E\!\left\{\hat{U}(t)\bigl(\rho_S(0)\otimes|e_0\rangle\langle e_0|\bigr)\hat{U}^\dagger(t)\right\} = \sum_k \hat{K}_k(t)\,\rho_S(0)\,\hat{K}_k^\dagger(t)

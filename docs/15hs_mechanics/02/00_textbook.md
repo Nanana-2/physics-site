@@ -125,7 +125,7 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="運動方程式の一般形と変数分離法による積分を見る" markdown>
-質量が変化するロケットなどの運動も統一的に扱うため，運動量 $\boldsymbol{p} = m\boldsymbol{v}$ の時間微分を用いて運動方程式を表します。
+質量が変化するロケットなどの運動もまとめて扱うため，運動量 $\boldsymbol{p} = m\boldsymbol{v}$ の時間微分を用いて運動方程式を表します。
 
 $$
 \frac{d\boldsymbol{p}}{dt} = \boldsymbol{F}
