@@ -86,7 +86,7 @@ function setupTabMenu(toggle, tabs) {
   menu.addEventListener("focusout", (e) => { if (!menu.contains(e.relatedTarget) && e.relatedTarget !== toggle) setOpen(false); });
 }
 
-// 一覧の左の分野に触れると，右にその分野の章を出す。開いたときは今いる分野（なければ最初の分野）を出す。
+// 一覧の左の分野に触れる（タッチの端末では押す）と，右にその分野の章を出す。開いたときは今いる分野（なければ最初の分野）を出す。
 function setupFields(menu) {
   const items = [...menu.querySelectorAll(".md-tabs__menu-item")].filter((el) => el.querySelector(".md-tabs__chapters"));
   if (!items.length) return () => {};
@@ -102,6 +102,11 @@ function setupFields(menu) {
       timer = setTimeout(() => show(item), e.clientX > lastX + 2 ? 220 : 50);
     });
     link.addEventListener("focus", () => show(item));
+    // タッチの端末では，章が出ていない分野を押したら章を出すだけにする（もう一度押すと分野の一覧へ移る）。
+    // 押した時点で focus が先に起きる端末があるので，押し始めの状態を覚えておく
+    let wasShown = true;
+    link.addEventListener("pointerdown", (e) => { wasShown = e.pointerType === "mouse" || item.classList.contains("is-shown"); });
+    link.addEventListener("click", (e) => { if (!wasShown) { e.preventDefault(); show(item); } wasShown = true; });
     item.querySelector(".md-tabs__chapters").addEventListener("mouseenter", () => clearTimeout(timer));
   });
   return () => { clearTimeout(timer); show(items.find((el) => el.classList.contains("md-tabs__menu-item--active")) || items[0]); };

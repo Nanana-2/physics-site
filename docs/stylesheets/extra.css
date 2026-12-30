@@ -1559,7 +1559,7 @@ html { scroll-behavior: smooth; }
 .md-tabs__menu {
   position: fixed; left: 0; right: 0;
   z-index: 4;
-  max-height: calc(100vh - 6rem); overflow-y: auto;
+  max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto; overscroll-behavior: contain;
   padding: 1rem 0 1.4rem;
   background: rgba(26, 26, 26, .86);
   -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
@@ -1572,12 +1572,12 @@ html { scroll-behavior: smooth; }
 .home-motion .md-header:has(.md-tabs__item--open) { background-color: rgba(26, 26, 26, .86); }
 [data-md-color-scheme="slate"].home-motion .md-header:has(.md-tabs__item--open) { background-color: rgba(14, 14, 14, .86); }
 .md-tabs__menu-list, .md-tabs__chapters { padding: 0; list-style: none; }
-/* 分野の数だけ行を作り，章の欄は全部の行にまたがらせる。選んでいない分野の章も場所は取るので，高さは変わらない */
-.md-tabs__menu-list { display: grid; grid-template-columns: 11rem 1fr; grid-auto-rows: auto; }
+/* 分野の行（最大8）を作り，章の欄は全部の行にまたがらせる。選んでいない分野の章も場所は取るので，高さは変わらない */
+.md-tabs__menu-list { display: grid; grid-template-columns: 11rem 1fr; grid-template-rows: repeat(8, min-content) 1fr; }
 .md-tabs__menu-item { display: contents; }
 .md-tabs__menu-link { grid-column: 1; }
 .md-tabs__chapters {
-  grid-column: 2; grid-row: 1 / span 30; align-self: start;
+  grid-column: 2; grid-row: 1 / -1; align-self: start;
   display: grid; grid-auto-flow: column; grid-template-rows: repeat(9, auto); justify-content: start; column-gap: 1.5rem;
   margin: 0 0 0 1.5rem; visibility: hidden;
 }
@@ -1601,13 +1601,13 @@ html { scroll-behavior: smooth; }
 @media screen and (max-width: 76.234375em) {
   .md-tabs__menu-link, .md-tabs__chapter { font-size: var(--fs-68); }
 }
-/* 幅の狭い画面（スマホなど）では分野だけを2列に並べる（章は移った先の目次から選ぶ） */
-@media screen and (max-width: 51.984375em) {
+/* 幅の狭い画面（スマホなど）でも左に分野，右に章を並べる。章は1列にし，長い題名は折り返す。高さは選んだ分野に合わせる */
+@media screen and (max-width: 44.984375em) {
   .md-tabs__menu { padding: .5rem 0 .8rem; }
-  .md-tabs__menu-list { grid-template-columns: 1fr 1fr; margin: 0 .6rem; }
-  .md-tabs__menu-link { grid-column: auto; padding: .6rem .75rem; }
-  .md-tabs__chapters { display: none; }
-  .md-tabs__menu-item.is-shown:not(.md-tabs__menu-item--active) .md-tabs__menu-link:not(:active) { background-size: 0 100%; }
+  .md-tabs__menu-list { grid-template-columns: max-content minmax(0, 1fr); }
+  .md-tabs__chapters { display: none; margin-left: .3rem; }
+  .md-tabs__menu-item.is-shown .md-tabs__chapters { display: block; }
+  .md-tabs__chapter { white-space: normal; line-height: 1.5; padding-left: 2.1em; text-indent: -1.3em; }
 }
 @media (prefers-reduced-motion: reduce) { .md-tabs__menu, .md-tabs__caret { transition: none; } }
 
