@@ -966,6 +966,9 @@ def _home(html: str, page, config) -> str:
     for m in re.finditer(r'<h2 id="[^"]+">(.*?)</h2>(.*?)(?=<h2 |\Z)', html, re.DOTALL):
         sections[re.sub(r"<[^>]+>", "", m.group(1)).strip()] = m.group(2)
 
+    # 「何のサイト？」の問題数は，見出しの下と同じく実際の数に置き換える
+    what = re.sub(r"\d+問", f"{page.meta['problem_total']}問", sections.get("何のサイト？", ""))
+
     tiles = _subject_tiles(HOME_SUBJECTS, counts, figs=True)
     math_tiles = _subject_tiles(math_subjects, counts, figs=True)
     hs_tiles = _subject_tiles(hs_subjects, counts, figs=True)
@@ -1022,7 +1025,7 @@ def _home(html: str, page, config) -> str:
         # 便利な機能（問題を探す・印刷・参考書紹介）の欄は置かない。入口は見出しの下のボタンとタブにある
         # 「何のサイト？」「AIの利用について」「推奨される使い方」は「このサイトについて」1つの節にまとめ，小見出しで分ける
         + _home_heading("このサイトについて", "about")
-        + '<h3 class="home-minihead" id="what">何のサイト？</h3>' + sections.get("何のサイト？", "")
+        + '<h3 class="home-minihead" id="what">何のサイト？</h3>' + what
         + '<h3 class="home-minihead" id="ai">AIの利用について</h3>' + sections.get("AIの利用について", "")
         + '<h3 class="home-minihead" id="usage">推奨される使い方</h3>'
         + f'<div class="home-promise">{sections.get("推奨される使い方", "")}</div>'
