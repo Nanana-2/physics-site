@@ -275,7 +275,7 @@
       $("[data-exam-clear]").hidden = !list.length;
       $("[data-exam-chosen]").innerHTML = list.map((id, i) => {
         const p = byId.get(id);
-        return `<div class="toc-row exam-builder__row"><span class="toc-row__num">${i + 1}</span>`
+        return `<div class="toc-row exam-builder__row" data-id="${id}"><span class="toc-row__num">${i + 1}</span>`
           + `<span class="exam-builder__text"><a class="toc-row__title" href="${new URL(`${id}/`, site)}">${p ? esc(p.title) : id}</a><span class="exam-builder__meta">${p ? (p.exam ? `${esc(p.univName)}・${esc(p.yearName)} ${esc(p.groupName)} ${esc(p.examNumber)}` : `${esc(p.subject)}・${esc(p.chapter)}`) : ""}</span></span>`
           + `<span class="exam-builder__ops"><button type="button" data-up="${i}" aria-label="上へ"${i ? "" : " disabled"}>↑</button>`
           + `<button type="button" data-down="${i}" aria-label="下へ"${i < list.length - 1 ? "" : " disabled"}>↓</button>`
@@ -296,10 +296,33 @@
       if (!b) return;
       const list = chosen();
       const i = Number(b.dataset.up ?? b.dataset.down ?? b.dataset.remove);
+      const box = $("[data-exam-chosen]");
+      // 入れ替える前の各行の位置を覚えておき，組み直したあと，元の位置から新しい位置へ滑らせる（番号は動かさない）
+      const before = new Map([...box.querySelectorAll("[data-id]")].map((r) => [r.dataset.id, r.getBoundingClientRect().top]));
+      const moved = list[i];
+      let j = i;
       if (b.dataset.remove !== undefined) list.splice(i, 1);
-      else { const j = b.dataset.up !== undefined ? i - 1 : i + 1; [list[i], list[j]] = [list[j], list[i]]; }
+      else { j = b.dataset.up !== undefined ? i - 1 : i + 1; [list[i], list[j]] = [list[j], list[i]]; }
       write(KEY, list);
       renderChosen();
+      const still = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      box.querySelectorAll("[data-id]").forEach((r) => {
+        const top = before.get(r.dataset.id);
+        if (top === undefined || !still) return;
+        const dy = top - r.getBoundingClientRect().top;
+        if (!dy) return;
+        r.querySelectorAll(".exam-builder__text").forEach((el) => el.animate(
+          [{ transform: `translateY(${dy}px)` }, { transform: "none" }],
+          { duration: 420, easing: "cubic-bezier(.4, 0, .2, 1)" },
+        ));
+        if (r.dataset.id === moved) r.animate([{ background: "rgba(0, 0, 0, .06)" }, { background: "transparent" }], { duration: 900, easing: "ease-out" });
+      });
+      // 続けて同じ向きに動かせるよう，動かした行の同じボタンにフォーカスを移す
+      if (b.dataset.remove === undefined) {
+        const key = b.dataset.up !== undefined ? "up" : "down";
+        const next = box.querySelector(`[data-${key}="${j}"]`);
+        if (next && !next.disabled) next.focus({ preventScroll: true });
+      }
     });
 
     // 「下の問題の一覧」は，押すと問題を選ぶ欄までなめらかに移る（上のヘッダーに隠れない位置で止める）
