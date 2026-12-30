@@ -41,8 +41,8 @@ type: textbook
 - 静止および等速直線運動では，各座標軸の成分ごとに力の和が $0$ になります。
 </div>
 
-<aside class="rigor-note" data-summary="力をポテンシャルの傾きで統一する" markdown>
-重力 $mg$ やばねの弾性力 $kx$ のような [保存力とポテンシャルエネルギー](../../01mechanics/03/03_020.md) の関係は，位置エネルギー $U(\boldsymbol{r})$ の負の勾配 $\boldsymbol{F} = -\nabla U$ という1本の式に統一されます。1次元では $F = -\dfrac{dU}{dx}$ となり，ばねは $U(x) = \dfrac{1}{2}kx^2$ を微分して $F = -kx$，重力は $U(y) = mgy$ を微分して $F = -mg$ になります。つり合いの位置 $\dfrac{dU}{dx} = 0$ が安定か不安定かも，[ポテンシャルの展開と安定平衡](../../01mechanics/03/03_070.md) のように2階微分 $\dfrac{d^2 U}{dx^2}$ の符号だけで見分けることができます。
+<aside class="rigor-note" data-summary="力をポテンシャルの傾きで表す" markdown>
+重力 $mg$ やばねの弾性力 $kx$ のような [保存力とポテンシャルエネルギー](../../01mechanics/03/03_020.md) の関係は，位置エネルギー $U(\boldsymbol{r})$ の負の勾配 $\boldsymbol{F} = -\nabla U$ という1本の式で表されます。1次元では $F = -\dfrac{dU}{dx}$ となり，ばねは $U(x) = \dfrac{1}{2}kx^2$ を微分して $F = -kx$，重力は $U(y) = mgy$ を微分して $F = -mg$ になります。つり合いの位置 $\dfrac{dU}{dx} = 0$ が安定か不安定かも，[ポテンシャルの展開と安定平衡](../../01mechanics/03/03_070.md) のように2階微分 $\dfrac{d^2 U}{dx^2}$ の符号だけで見分けることができます。
 </aside>
 
 <div class="textbook-problems" markdown>
@@ -116,7 +116,7 @@ $$
 ![抵抗力を受けて落下する物体の終端速度](../../assets/figures/hs-mechanics/02_000-t3-dark.svg#only-dark)
 </figure>
 
-このように速度が最終的に落ち着く一定の値を**終端速度**といいます。力のつり合いから終端速度の値や開始直後の加速度を求めることはできますが，途中の時刻での速度変化を厳密に追うには運動方程式を微分方程式として積分する必要があります。
+このように速度が最終的に落ち着く一定の値を**終端速度**といいます。力のつり合いから終端速度の値や開始直後の加速度を求めることはできますが，途中の時刻での速度変化を追うには運動方程式を微分方程式として積分する必要があります。
 
 <div class="textbook-problems" markdown>
 - [動摩擦力を受けながら滑る運動](02_060.md)
@@ -125,7 +125,7 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="運動方程式の一般形と変数分離法による積分を見る" markdown>
-質量が変化するロケットなどの運動も統一的に扱うため，運動量 $\boldsymbol{p} = m\boldsymbol{v}$ の時間微分を用いて運動方程式を表します。
+質量が変化するロケットなどの運動もまとめて扱うため，運動量 $\boldsymbol{p} = m\boldsymbol{v}$ の時間微分を用いて運動方程式を表します。
 
 $$
 \frac{d\boldsymbol{p}}{dt} = \boldsymbol{F}

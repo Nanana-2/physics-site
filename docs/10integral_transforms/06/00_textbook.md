@@ -87,7 +87,7 @@ x_n &= \frac{1}{N}\sum_{k=0}^{N-1} X_k W_N^{-kn} \quad (n = 0, 1, \dots, N-1)
 \end{aligned}
 $$
 
-回転因子が満たす直交関係 $\sum_{n=0}^{N-1} W_N^{mn} = N\,\delta_{m,0 \pmod N}$ によって厳密な逆変換が保証され，高速フーリエ変換 FFT はこの対称性を利用して計算量を大幅に削減します。
+回転因子が満たす直交関係 $\sum_{n=0}^{N-1} W_N^{mn} = N\,\delta_{m,0 \pmod N}$ によって元の列への逆変換が成り立ち，高速フーリエ変換 FFT はこの対称性を利用して計算量を大幅に削減します。
 
 <div class="textbook-problems" markdown>
 - [ラプラス変換による連立微分方程式](06_040.md)

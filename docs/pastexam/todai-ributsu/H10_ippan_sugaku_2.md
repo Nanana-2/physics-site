@@ -42,7 +42,7 @@ $$
 <div class="approach" markdown>
 調和振動子の強制振動を表す非同次2階常微分方程式を，定数変化法を用いて一般解の形に積分表示します。
 
-(c) では幅 $\lambda$・面積 $1$ の矩形パルス外力に対する初期値問題を $0 \le x \le \lambda$ と $x > \lambda$ に分けて厳密に解き，(d) では $\lambda \to +0$ の極限をとることでデルタ関数撃力に対するグリーン関数 $\dfrac{\sin\omega x}{\omega}$ を導出します。
+(c) では幅 $\lambda$・面積 $1$ の矩形パルス外力に対する初期値問題を $0 \le x \le \lambda$ と $x > \lambda$ に分けて解き，(d) では $\lambda \to +0$ の極限をとることでデルタ関数撃力に対するグリーン関数 $\dfrac{\sin\omega x}{\omega}$ を導出します。
 </div>
 
 ### (a)

@@ -118,7 +118,7 @@ $$
 ![ランジュバン方程式における平均速度の指数減衰と熱的なランダム力のイメージ](../../assets/figures/statistical-mechanics/11_000-t4-dark.svg#only-dark)
 </figure>
 
-十分に時間がたったあとで粒子の平均運動エネルギーが等分配則 $\dfrac{1}{2}m\langle v^2\rangle = \dfrac{1}{2}k_{\mathrm{B}}T$ に一致するには，ランダム力の強さが摩擦係数 $\gamma$ と温度 $T$ で厳密に決まる必要があります。
+十分に時間がたったあとで粒子の平均運動エネルギーが等分配則 $\dfrac{1}{2}m\langle v^2\rangle = \dfrac{1}{2}k_{\mathrm{B}}T$ に一致するには，ランダム力の強さが摩擦係数 $\gamma$ と温度 $T$ で決まる必要があります。
 
 $$
 \langle R(t) R(t') \rangle = 2\gamma k_{\mathrm{B}}T\,\delta(t - t')

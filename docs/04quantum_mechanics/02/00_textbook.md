@@ -52,7 +52,7 @@ $$
 
 に対応します。
 
-第1章で見慣れた位置の積分を $\langle\phi|\psi\rangle$ や $\langle\psi|\hat{A}|\psi\rangle$ と書けば，離散的な基底の和 $\sum_n b_n^* c_n$ とまったく同じ形で扱えます。エルミート演算子の固有関数の直交性と規格化条件も，$\langle m|n\rangle = \delta_{mn}$ の1本にまとまります。
+第1章で見慣れた位置の積分を $\langle\phi|\psi\rangle$ や $\langle\psi|\hat{A}|\psi\rangle$ と書けば，離散的な基底の和 $\sum_n b_n^* c_n$ と同じ形で扱えます。エルミート演算子の固有関数の直交性と規格化条件も，$\langle m|n\rangle = \delta_{mn}$ の1本にまとまります。
 
 逆にケットの後ろにブラを背中合わせに並べた $|\phi\rangle\langle\psi|$ は数ではありません。右から来た状態 $|\chi\rangle$ を受け取ると，$\bigl(|\phi\rangle\langle\psi|\bigr)|\chi\rangle = \bigl(\langle\psi|\chi\rangle\bigr)|\phi\rangle$ のように内積 $\langle\psi|\chi\rangle$ 倍して $|\phi\rangle$ の向きへ移す演算子です。
 
@@ -123,7 +123,7 @@ $$
 
 規格化条件 $\langle\psi|\psi\rangle = 1$ と比べると，物理量を測ったときに固有状態 $|n\rangle$ が見つかる確率は展開係数の絶対値の2乗 $|c_n|^2 = |\langle n|\psi\rangle|^2$ であることが読み取れます。
 
-位置や運動量のように連続な値をとる基底でも，和を積分に替えるだけでまったく同じ仕組みが使えます。
+位置や運動量のように連続な値をとる基底でも，和を積分に替えるだけで同じ仕組みが使えます。
 
 $$
 \begin{aligned}
@@ -184,7 +184,7 @@ $$
 
 $\hat{H}$ がエルミート演算子 $\hat{H}^\dagger = \hat{H}$ であるため，その指数関数 $\hat{U}(t)$ は $\hat{U}^\dagger(t)\hat{U}(t) = e^{i\hat{H}t/\hbar}e^{-i\hat{H}t/\hbar} = \hat{I}$ を満たすユニタリー演算子になります。その結果，時間発展の途中で状態のノルム $\langle\psi_{\mathrm{S}}(t)|\psi_{\mathrm{S}}(t)\rangle = \langle\psi_{\mathrm{S}}(0)|\hat{U}^\dagger\hat{U}|\psi_{\mathrm{S}}(0)\rangle = 1$ はつねに保たれます。
 
-測定をくり返したときの平均は，物理量 $\hat{A}$ の期待値になります。この期待値に $\hat{U}(t)$ を代入して括弧の結び方を変えると，まったく同じ期待値を与える2通りの見方が現れます。
+測定をくり返したときの平均は，物理量 $\hat{A}$ の期待値になります。この期待値に $\hat{U}(t)$ を代入して括弧の結び方を変えると，同じ期待値を与える2通りの見方が現れます。
 
 $$
 \begin{aligned}

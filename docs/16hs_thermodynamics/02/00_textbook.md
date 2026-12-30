@@ -91,7 +91,7 @@ $$
 f(v) = 4\pi\left(\frac{m}{2\pi k_{\mathrm{B}}T}\right)^{3/2} v^2 \exp\!\left(-\frac{mv^2}{2k_{\mathrm{B}}T}\right)
 $$
 
-で表されます。この分布を用いても各速度成分の分散 $\overline{v_x^2} = \dfrac{k_{\mathrm{B}}T}{m}$ から $P = \dfrac{Nm\overline{v^2}}{3V}$ が厳密に再現されるだけでなく，平均の速さ $\overline{v} = \sqrt{\dfrac{8k_{\mathrm{B}}T}{\pi m}}$ や最確速さ $v_{\mathrm{p}} = \sqrt{\dfrac{2k_{\mathrm{B}}T}{m}}$ との違い，壁の微小な穴から単位時間に飛び出す分子数 $\dfrac{1}{4}\dfrac{N}{V}\overline{v}A$ も正確に計算することができます。
+で表されます。この分布を用いても各速度成分の分散 $\overline{v_x^2} = \dfrac{k_{\mathrm{B}}T}{m}$ から $P = \dfrac{Nm\overline{v^2}}{3V}$ がそのまま再現されるだけでなく，平均の速さ $\overline{v} = \sqrt{\dfrac{8k_{\mathrm{B}}T}{\pi m}}$ や最確速さ $v_{\mathrm{p}} = \sqrt{\dfrac{2k_{\mathrm{B}}T}{m}}$ との違い，壁の微小な穴から単位時間に飛び出す分子数 $\dfrac{1}{4}\dfrac{N}{V}\overline{v}A$ も正確に計算することができます。
 </aside>
 
 <div class="textbook-problems" markdown>

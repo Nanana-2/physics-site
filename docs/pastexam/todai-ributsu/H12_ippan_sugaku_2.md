@@ -136,7 +136,7 @@ $$
 \end{aligned}
 $$
 
-したがって，$\mathbf{B}$ の固有値は $\mathbf{A}$ と同じ $\lambda_1 = 2$，$\lambda_2 = 0$，$\lambda_3 = -1$ であり，対応する固有ベクトルは $\mathbf{v}_k = \mathbf{X}\mathbf{u}_k$ です。さらに $\mathbf{X}$ はユニタリなので，ノルムも保たれて自動的に正規化されています。
+したがって，$\mathbf{B}$ の固有値は $\mathbf{A}$ と同じ $\lambda_1 = 2$，$\lambda_2 = 0$，$\lambda_3 = -1$ であり，対応する固有ベクトルは $\mathbf{v}_k = \mathbf{X}\mathbf{u}_k$ です。さらに $\mathbf{X}$ はユニタリなので，ノルムも保たれてそのまま正規化されています。
 
 $$
 \begin{aligned}

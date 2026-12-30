@@ -163,7 +163,7 @@ $$
 
 で与えられます。
 
-境界での値 $u_a = u(a)$ を用いて，$A\sin(Ka) = u_a$ および $B e^{-\kappa a} = u_a$ より各領域の積分を厳密に計算します。まず井戸の外側 $r > a$ の積分です。
+境界での値 $u_a = u(a)$ を用いて，$A\sin(Ka) = u_a$ および $B e^{-\kappa a} = u_a$ より各領域の積分を直接計算します。まず井戸の外側 $r > a$ の積分です。
 
 $$
 \begin{aligned}
@@ -196,7 +196,7 @@ $$
 
 と因数分解できます。
 
-ここで $1 + \dfrac{\kappa^2}{K^2} = \dfrac{V_0}{V_0 - \varepsilon}$ です。よって $P(r > a)$ の厳密な表式は
+ここで $1 + \dfrac{\kappa^2}{K^2} = \dfrac{V_0}{V_0 - \varepsilon}$ です。よって $P(r > a)$ の表式は
 
 $$
 P(r > a) = \frac{1 - \dfrac{\varepsilon}{V_0}}{1 + \kappa a}

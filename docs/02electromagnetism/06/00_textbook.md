@@ -51,7 +51,7 @@ $$
 
 広い導体板を磁場中で動かしたり変化する磁場にさらしたりすると，導体内部に渦状の**渦電流**が流れます。この電流によるジュール熱の散逸が運動を弱める現象が電磁ブレーキです。
 
-<aside class="rigor-note" data-summary="誘導起電力の2つの要因を統一して見る" markdown>
+<aside class="rigor-note" data-summary="誘導起電力の2つの要因を1つの式で表す" markdown>
 磁場 $\boldsymbol{B}(\boldsymbol{r}, t)$ が時間変化しながら，閉曲線 $C$ も速度 $\boldsymbol{v}$ で動いている一般的な場合を考えます。
 
 単位電荷に働く力 $\boldsymbol{E} + \boldsymbol{v} \times \boldsymbol{B}$ を $C$ に沿って1周積分した $\mathcal{E} = \displaystyle\oint_C (\boldsymbol{E} + \boldsymbol{v} \times \boldsymbol{B})\cdot d\boldsymbol{r}$ を計算すると，$\nabla \times \boldsymbol{E} = -\dfrac{\partial\boldsymbol{B}}{\partial t}$ によりつねに $-\dfrac{d\Phi_B}{dt}$ と一致します。
