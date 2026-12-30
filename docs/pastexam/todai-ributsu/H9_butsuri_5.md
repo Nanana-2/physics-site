@@ -173,7 +173,7 @@ s_{\mathrm{H}} &= k_{\mathrm{B}}\ln(2^n) \\
 \end{aligned}
 $$
 
-温度 $T = T_t$ において $T \le T_t$ の低温相から $T \ge T_t$ の高温相への1次相転移が起こるためには，$T < T_t$ で $g_{\mathrm{L}} < g_{\mathrm{H}}$，$T > T_t$ で $g_{\mathrm{H}} < g_{\mathrm{L}}$ が成り立つ必要があります。ギブズ自由エネルギーの差の傾きは $\dfrac{\partial(g_{\mathrm{H}} - g_{\mathrm{L}})}{\partial T} = -(s_{\mathrm{H}} - s_{\mathrm{L}})$ なので，転移点 $T = T_t$ で高温相のエントロピーが低温相のエントロピーより厳密に大きいこと，すなわち正の潜熱 $T_t(s_{\mathrm{H}} - s_{\mathrm{L}}(T_t)) > 0$ をもつことが必要です。
+温度 $T = T_t$ において $T \le T_t$ の低温相から $T \ge T_t$ の高温相への1次相転移が起こるためには，$T < T_t$ で $g_{\mathrm{L}} < g_{\mathrm{H}}$，$T > T_t$ で $g_{\mathrm{H}} < g_{\mathrm{L}}$ が成り立つ必要があります。ギブズ自由エネルギーの差の傾きは $\dfrac{\partial(g_{\mathrm{H}} - g_{\mathrm{L}})}{\partial T} = -(s_{\mathrm{H}} - s_{\mathrm{L}})$ なので，転移点 $T = T_t$ で高温相のエントロピーが低温相のエントロピーより大きいこと，すなわち正の潜熱 $T_t(s_{\mathrm{H}} - s_{\mathrm{L}}(T_t)) > 0$ をもつことが必要です。
 
 $$
 s_{\mathrm{L}}(T_t) < s_{\mathrm{H}}

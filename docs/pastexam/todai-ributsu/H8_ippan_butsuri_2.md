@@ -199,7 +199,7 @@ $$
 2\dot{\theta}\ddot{\theta} = -\frac{3g}{\ell}\sin\theta\,\dot{\theta}
 $$
 
-$\dot{\theta}$ が恒等的に $0$ でない運動に対して両辺を $2\dot{\theta}$ で割ると，$\theta$ に関する厳密な運動方程式が得られます。
+$\dot{\theta}$ が恒等的に $0$ でない運動に対して両辺を $2\dot{\theta}$ で割ると，$\theta$ に関する運動方程式が得られます。
 
 $$
 \ddot{\theta} + \frac{3g}{2\ell}\sin\theta = 0

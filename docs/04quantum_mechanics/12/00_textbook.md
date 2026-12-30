@@ -73,7 +73,7 @@ $$
 
 両端が $0$ に固定されたずれ $y(\tau)$ の経路積分は始点と終点 $x_i, x_f$ によらない時間だけの関数 $F(t)$ になるため，位置への依存性は古典作用 $S_{\text{cl}}$ の位相因子だけにまとまります。
 
-<div class="tb-box" data-title="2次作用の厳密な伝播核" markdown>
+<div class="tb-box" data-title="2次作用の伝播核" markdown>
 $$
 \begin{aligned}
 K(x_f, t; x_i, 0) &= F(t)\exp\!\left(\frac{i}{\hbar}S_{\text{cl}}(x_f, x_i; t)\right) \\
@@ -81,7 +81,7 @@ K_{\text{free}}(x_f, t; x_i, 0) &= \sqrt{\frac{m}{2\pi i\hbar t}}\exp\!\left(\fr
 \end{aligned}
 $$
 
-調和振動子でも同じ形で，古典経路の作用と前因子 $F(t) \propto 1/\sqrt{\sin\omega t}$ の積で厳密に表されます。
+調和振動子でも同じ形で，古典経路の作用と前因子 $F(t) \propto 1/\sqrt{\sin\omega t}$ の積で表されます。
 </div>
 
 自由粒子の伝播核を初期幅 $\Delta$ のガウス型波束に掛けると，時刻 $t$ での幅の2乗は $\Delta(t)^2 = \Delta^2 + \left(\dfrac{\hbar t}{2m\Delta}\right)^2$ になります。最初に狭い場所へ押し込めた波束ほど運動量の不確定性が大きくなるため，時間がたつと速く広がっていきます。

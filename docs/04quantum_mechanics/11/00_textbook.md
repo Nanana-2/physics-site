@@ -35,7 +35,7 @@ $$
 
 これを全立体角で積分した $\sigma = \displaystyle\int |f(\theta,\phi)|^2\,d\Omega$ が**全断面積**で，標的に対して散乱が実質どれだけの面積として効いているかを表します。
 
-では与えられたポテンシャル $V(\boldsymbol{r})$ から散乱振幅 $f(\theta,\phi)$ を求めるにはどうすればよいでしょうか。シュレーディンガー方程式を外向き球面波のグリーン関数 $G(\boldsymbol{r}, \boldsymbol{r}') = -\dfrac{1}{4\pi}\dfrac{e^{ik|\boldsymbol{r}-\boldsymbol{r}'|}}{|\boldsymbol{r}-\boldsymbol{r}'|}$ を用いて積分方程式に直し，観測点 $r \gg r'$ で $|\boldsymbol{r}-\boldsymbol{r}'| \approx r - \hat{\boldsymbol{r}}\cdot\boldsymbol{r}'$ と近似すると，次の厳密な式が得られます。
+では与えられたポテンシャル $V(\boldsymbol{r})$ から散乱振幅 $f(\theta,\phi)$ を求めるにはどうすればよいでしょうか。シュレーディンガー方程式を外向き球面波のグリーン関数 $G(\boldsymbol{r}, \boldsymbol{r}') = -\dfrac{1}{4\pi}\dfrac{e^{ik|\boldsymbol{r}-\boldsymbol{r}'|}}{|\boldsymbol{r}-\boldsymbol{r}'|}$ を用いて積分方程式に直し，観測点 $r \gg r'$ で $|\boldsymbol{r}-\boldsymbol{r}'| \approx r - \hat{\boldsymbol{r}}\cdot\boldsymbol{r}'$ と近似すると，次の式が得られます。
 
 $$
 f(\theta,\phi) = -\frac{m}{2\pi\hbar^2}\int e^{-i\boldsymbol{k}_{\text{sc}}\cdot\boldsymbol{r}'} V(\boldsymbol{r}') \psi(\boldsymbol{r}')\,d^3r'

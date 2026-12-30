@@ -194,7 +194,7 @@ $$
 r(\theta) = \frac{p}{1 + e\cos\theta}
 $$
 
-$E < 0$ の離心率 $0 \le e < 1$ が楕円，$E = 0$ の $e = 1$ が放物線，$E > 0$ の $e > 1$ が双曲線に対応することが厳密に導かれます。
+$E < 0$ の離心率 $0 \le e < 1$ が楕円，$E = 0$ の $e = 1$ が放物線，$E > 0$ の $e > 1$ が双曲線に対応することが導かれます。
 </aside>
 
 <div class="textbook-problems" markdown>

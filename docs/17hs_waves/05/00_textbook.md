@@ -56,7 +56,7 @@ $$
 I(\theta) = I_0 \frac{\sin^2(N\delta/2)}{\sin^2(\delta/2)}
 $$
 
-$N$ が大きいほど主極大の幅が $1/N$ に狭まり，回折格子が鋭いスペクトル線を作る仕組みが厳密にわかります。さらにスリット幅 $a$ を連続的な波源の集まりとして積分すると，$\alpha = \dfrac{\pi a\sin\theta}{\lambda_0}$ を用いて
+$N$ が大きいほど主極大の幅が $1/N$ に狭まり，回折格子が鋭いスペクトル線を作る仕組みがわかります。さらにスリット幅 $a$ を連続的な波源の集まりとして積分すると，$\alpha = \dfrac{\pi a\sin\theta}{\lambda_0}$ を用いて
 
 $$
 I \propto \left(\frac{\sin\alpha}{\alpha}\right)^2

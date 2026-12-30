@@ -241,7 +241,7 @@ $$
 
 ### (5)
 
-4個のスピン系に $z$ 方向の磁場 $H$ を印加したときのハミルトニアンは $\mathcal{H} = J\vec{S}_A\cdot\vec{S}_B - 2\mu_{\mathrm{B}}H S^z$ であり，分配関数 $Z_4$ は (4) の結果を用いて厳密に表されます。
+4個のスピン系に $z$ 方向の磁場 $H$ を印加したときのハミルトニアンは $\mathcal{H} = J\vec{S}_A\cdot\vec{S}_B - 2\mu_{\mathrm{B}}H S^z$ であり，分配関数 $Z_4$ は (4) の結果を用いてそのまま表されます。
 
 $$
 Z_4 = e^{2\beta J} + e^{\beta J}\bigl(1 + 2\cosh(2\beta\mu_{\mathrm{B}}H)\bigr) + 1 + 2\bigl(1 + 2\cosh(2\beta\mu_{\mathrm{B}}H)\bigr) + e^{-\beta J}\bigl(1 + 2\cosh(2\beta\mu_{\mathrm{B}}H) + 2\cosh(4\beta\mu_{\mathrm{B}}H)\bigr)
