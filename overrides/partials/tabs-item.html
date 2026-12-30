@@ -1,10 +1,17 @@
 {#-
   Material for MkDocs の tabs-item.html をもとに，
   ・ホームのタブは出さない（左上のサイト名がホームへのリンク）
-  ・「参考書紹介」「問題を探す」「プリントを作る」は右端に寄せる（tools）
-  ・「物理数学」「高校物理」「大学物理」はページへ移らず，タブの下に分野の一覧を開くボタンにする（tabs.js がバーの下へ移す）
+  ・左に読むもの（高校物理〜参考書紹介），右端に「便利な機能」（問題を探す・プリントを作る）を置く
+  ・「高校物理」「大学物理」「物理数学」「便利な機能」はページへ移らず，ヘッダーの下に画面の幅いっぱいの一覧を開く
+    ボタンにする（tabs.js がヘッダーの直後へ移す）。分野の一覧では，左に分野，右にその分野の章を並べる
 -#}
-{% set tool_tabs = ['参考書紹介', '問題を探す', 'プリントを作る'] %}
+{% set tool_tabs = ['問題を探す', 'プリントを作る'] %}
+{% macro toggle(title, menu_id) %}
+      <button type="button" class="md-tabs__link md-tabs__menu-toggle" aria-expanded="false" aria-controls="{{ menu_id }}">
+        {{ title }}
+        <span class="md-tabs__caret" aria-hidden="true">{% include ".icons/fontawesome/solid/chevron-down.svg" %}</span>
+      </button>
+{% endmacro %}
 {% macro render_content(nav_item, ref) %}
   {% set ref = ref or nav_item %}
   {{ ref.title }}
@@ -15,25 +22,42 @@
   {% if ref.active %}
     {% set class = class ~ " md-tabs__item--active" %}
   {% endif %}
-  {% if ref.title in tool_tabs %}
-    {% set class = class ~ " md-tabs__item--tool" %}
-  {% endif %}
   {% if nav_item.is_homepage %}
+  {% elif ref.title in tool_tabs %}
+    {#- 2つを「便利な機能」の1つのタブにまとめる（1つ目の位置でまとめて出し，2つ目では何も出さない） -#}
+    {% if ref.title == tool_tabs[0] %}
+      {% set tools = nav.items | selectattr('title', 'in', tool_tabs) | list %}
+      <li class="md-tabs__item md-tabs__item--menu md-tabs__item--tool{% if tools | selectattr('active') | list %} md-tabs__item--active{% endif %}">
+        {{ toggle('便利な機能', 'tabs-menu-tools') }}
+        <div class="md-tabs__menu" id="tabs-menu-tools" hidden>
+          <ul class="md-tabs__menu-list md-grid">
+            {% for tool in tools %}
+              <li class="md-tabs__menu-item{% if tool.active %} md-tabs__menu-item--active{% endif %}">
+                <a href="{{ tool.url | url }}" class="md-tabs__menu-link">{{ tool.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </li>
+    {% endif %}
   {% elif ref.title in ('物理数学', '高校物理', '大学物理') and nav_item.children %}
     {% set menu_id = {'高校物理': 'tabs-menu-hsphys', '大学物理': 'tabs-menu-univphys'}.get(ref.title, 'tabs-menu-physmath') %}
     <li class="{{ class }} md-tabs__item--menu">
-      <button type="button" class="md-tabs__link md-tabs__menu-toggle" aria-expanded="false" aria-controls="{{ menu_id }}">
-        {{ render_content(nav_item, ref) }}
-        <span class="md-tabs__caret" aria-hidden="true">{% include ".icons/fontawesome/solid/chevron-down.svg" %}</span>
-      </button>
+      {{ toggle(ref.title, menu_id) }}
       <div class="md-tabs__menu" id="{{ menu_id }}" hidden>
-        <ul class="md-tabs__menu-list">
+        <ul class="md-tabs__menu-list md-grid">
           {% for child in nav_item.children if child.children %}
-            {% set first = child.children | first %}
+            {% set index = (child.children | first).url | url %}
             <li class="md-tabs__menu-item{% if child.active %} md-tabs__menu-item--active{% endif %}">
-              <a href="{{ first.url | url }}" class="md-tabs__menu-link">
-                {{ child.title[2:] if child.title.startswith('高校') else child.title }}
+              <a href="{{ index }}" class="md-tabs__menu-link">
+                {{- child.title[2:] if child.title.startswith('高校') else child.title -}}
               </a>
+              {#- 章の一覧（PC だけ。リンク先は分野の一覧ページの中の章の位置） -#}
+              <ul class="md-tabs__chapters">
+                {% for chapter in child.children if chapter.children %}
+                <li><a href="{{ index }}#ch{{ chapter.title.split('.')[0] }}" class="md-tabs__chapter">{{ chapter.title }}</a></li>
+                {% endfor %}
+              </ul>
             </li>
           {% endfor %}
         </ul>
