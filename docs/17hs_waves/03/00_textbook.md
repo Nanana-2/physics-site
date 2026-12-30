@@ -133,7 +133,7 @@ $$
 \frac{\partial^2 y}{\partial t^2} = V^2\frac{\partial^2 y}{\partial x^2}
 $$
 
-では，情報が伝わる速さの上限が $V$ に限られることがダランベールの解 $F(x - Vt) + G(x + Vt)$ から直接わかります。
+では，情報が伝わる速さの上限が $V$ に限られることがダランベールの解 $F(x - Vt) + G(x + Vt)$ からわかります。
 
 空間 3 次元で速さ $v_{\mathrm{s}} > V$ の点波源が動くときも，時刻 $t_{\mathrm{e}}$ に放たれた球面波 $|\boldsymbol{x} - \boldsymbol{r}_{\mathrm{s}}(t_{\mathrm{e}})| = V(t - t_{\mathrm{e}})$ の包絡面としてマッハコーンが形成されます。これは荷電粒子が媒質中の光速を超えて走るときに放つチェレンコフ放射と同じ幾何構造です。波動方程式の一般解は [波動方程式とダランベールの解](../../08differential_equations/05/05_020.md) で扱います。
 </aside>

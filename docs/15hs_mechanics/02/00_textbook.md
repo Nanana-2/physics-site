@@ -91,7 +91,7 @@ $$
 \frac{d}{dt}\frac{\partial L}{\partial \dot{q}} - \frac{\partial L}{\partial q} = 0
 $$
 
-内力である束縛力を登場させずに全体の運動方程式が1本で得られ，束縛力自体を知りたいときはラグランジュ未定乗数法で幾何条件から直接取り出します。
+内力である束縛力を登場させずに全体の運動方程式が1本で得られ，束縛力自体を知りたいときはラグランジュ未定乗数法で幾何条件から取り出します。
 </aside>
 
 <div class="textbook-problems" markdown>
