@@ -427,8 +427,7 @@ span.arithmatex mjx-mfrac {
   .md-tabs__link { font-size: var(--fs-68); margin-top: .6rem; }
   .md-tabs__item--tool { margin-left: 0 !important; }
 }
-.md-tabs__item--tool { order: 1; }
-.md-tabs__item--tool:not(.md-tabs__item--tool ~ .md-tabs__item--tool) { margin-left: auto; }
+.md-tabs__item--tool { margin-left: auto; }
 
 /* ==========================================
    10. 記事エリアの可読性向上
@@ -1549,40 +1548,63 @@ html { scroll-behavior: smooth; }
 /* パンくず */
 .md-typeset .md-path__link { display: inline-flex; align-items: center; }
 
-/* ヘッダー：「物理数学」タブで開く分野の一覧（タブの真下に縦に並べる。背景は少し透かす） */
+/* ヘッダーのタブで開く一覧。画面の幅いっぱいに開き，左に分野，右にその分野の章を並べる */
 .md-tabs__menu-toggle { padding: 0; border: none; background: none; color: inherit; font-family: inherit; line-height: inherit; cursor: pointer; }
 .md-tabs__caret { display: inline-flex; width: .6em; height: .6em; margin-left: .1em; transition: transform .2s ease; }
 .md-tabs__link .md-tabs__caret svg { flex: none; width: 100%; height: 100%; margin: 0 !important; fill: currentColor; }
 .md-tabs__item--open .md-tabs__caret { transform: rotate(180deg); }
 .md-tabs__item--open .md-tabs__link { opacity: 1; }
+/* 背景はヘッダーと同じく透かし，後ろの文字は読めない程度にぼかす。
+   ヘッダーの中に置くとぼかしが効かないので，tabs.js がヘッダーの外（直後）へ移し，top にヘッダーの下端を入れる */
 .md-tabs__menu {
-  position: absolute; top: 100%; left: 0;
-  z-index: 3;
-  padding: .3rem 0 .4rem;
-  border-radius: 0 0 .3rem .3rem;
-  background: rgba(21, 21, 21, .74);
-  -webkit-backdrop-filter: blur(4px) saturate(120%);
-  backdrop-filter: blur(4px) saturate(120%);
-  box-shadow: 0 .6rem 1.4rem rgba(0, 0, 0, .22);
-  transform: translateY(-.35rem); opacity: 0;
-  transition: transform .18s ease, opacity .18s ease;
+  position: fixed; left: 0; right: 0;
+  z-index: 4;
+  max-height: calc(100vh - 6rem); overflow-y: auto;
+  padding: 1rem 0 1.4rem;
+  background: rgba(26, 26, 26, .86);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  opacity: 0;
+  transition: opacity .18s ease;
 }
-[data-md-color-scheme="slate"] .md-tabs__menu { background: rgba(16, 16, 16, .72); }
-.md-tabs__menu.is-open { transform: none; opacity: 1; }
-.md-tabs__menu-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.md-tabs__menu-link {
-  display: flex; align-items: center; gap: .55em;
-  padding: .42rem 1.1rem .42rem .75rem;
-  color: var(--md-primary-bg-color); font-size: var(--fs-70); white-space: nowrap; opacity: .82;
+[data-md-color-scheme="slate"] .md-tabs__menu { background: rgba(14, 14, 14, .86); }
+.md-tabs__menu.is-open { opacity: 1; }
+/* 開いている間はトップのヘッダーも一覧と同じ濃さにし，1枚の面に見せる */
+.home-motion .md-header:has(.md-tabs__item--open) { background-color: rgba(26, 26, 26, .86); }
+[data-md-color-scheme="slate"].home-motion .md-header:has(.md-tabs__item--open) { background-color: rgba(14, 14, 14, .86); }
+.md-tabs__menu-list, .md-tabs__chapters { padding: 0; list-style: none; }
+/* 分野の数だけ行を作り，章の欄は全部の行にまたがらせる。選んでいない分野の章も場所は取るので，高さは変わらない */
+.md-tabs__menu-list { display: grid; grid-template-columns: 11rem 1fr; grid-auto-rows: auto; }
+.md-tabs__menu-item { display: contents; }
+.md-tabs__menu-link { grid-column: 1; }
+.md-tabs__chapters {
+  grid-column: 2; grid-row: 1 / span 30; align-self: start;
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(9, auto); justify-content: start; column-gap: 1.5rem;
+  margin: 0 0 0 1.5rem; visibility: hidden;
 }
-/* 触れると，サイドバーと同じように左から薄い色が塗られる */
-.md-tabs__menu-link {
+.md-tabs__menu-item.is-shown .md-tabs__chapters { visibility: visible; }
+.md-tabs__menu-link, .md-tabs__chapter {
+  display: block; padding: .42rem .75rem;
+  color: var(--md-primary-bg-color); font-size: var(--fs-72); white-space: nowrap; opacity: .82;
+  /* 触れると，サイドバーと同じように左から薄い色が塗られる */
   background-image: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .12));
   background-repeat: no-repeat; background-size: 0 100%;
   transition: background-size .45s cubic-bezier(.25, .8, .25, 1), opacity .3s;
 }
-.md-tabs__menu-link:is(:hover, :focus-visible, :active) { opacity: 1; background-size: 100% 100%; }
-.md-tabs__menu-item--active .md-tabs__menu-link { opacity: 1; font-weight: 500; box-shadow: inset 2px 0 0 var(--md-accent-fg-color); }
+:is(.md-tabs__menu-link, .md-tabs__chapter):is(:hover, :focus-visible, :active),
+.md-tabs__menu-item.is-shown .md-tabs__menu-link { opacity: 1; background-size: 100% 100%; }
+.md-tabs__menu-item--active .md-tabs__menu-link { opacity: 1; font-weight: 500; box-shadow: inset 2px 0 0 var(--site-star); }
+/* 「便利な機能」は右端のタブの真下に，文字の左端をそろえて置く */
+@media screen and (min-width: 76.25em) {
+  #tabs-menu-tools .md-tabs__menu-list { grid-template-columns: 6.6rem; justify-content: end; position: relative; left: .95rem; }
+}
+/* スマホ・タブレットでは分野だけを2列に並べる（章は移った先の目次から選ぶ） */
+@media screen and (max-width: 76.234375em) {
+  .md-tabs__menu { padding: .5rem 0 .8rem; }
+  .md-tabs__menu-list { grid-template-columns: 1fr 1fr; margin: 0 .6rem; }
+  .md-tabs__menu-link { grid-column: auto; padding: .6rem .75rem; }
+  .md-tabs__chapters { display: none; }
+  .md-tabs__menu-item.is-shown:not(.md-tabs__menu-item--active) .md-tabs__menu-link:not(:active) { background-size: 0 100%; }
+}
 @media (prefers-reduced-motion: reduce) { .md-tabs__menu, .md-tabs__caret { transition: none; } }
 
 /* 関連：前後の問題の真上に，同じ線と同じ形で1段足す（左に「関連」，右に問題の一覧） */
