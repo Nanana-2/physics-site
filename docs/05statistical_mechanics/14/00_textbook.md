@@ -89,7 +89,7 @@ $$
 |\psi(t)\rangle = e^{-i\omega t/2}\bigl|\alpha_0 e^{-i\omega t}\bigr\rangle
 $$
 
-位置と運動量の期待値は古典的な単振動と完全に一致し，最小不確定性 $\Delta x\,\Delta p = \dfrac{\hbar}{2}$ もつねに保たれます。無次元化した位相空間で見れば，真空状態と同じ丸い不確定性の円が原点まわりを角振動数 $\omega$ で等速回転するだけです。
+位置と運動量の期待値は古典的な単振動と同じ時間変化を示し，最小不確定性 $\Delta x\,\Delta p = \dfrac{\hbar}{2}$ もつねに保たれます。無次元化した位相空間で見れば，真空状態と同じ丸い不確定性の円が原点まわりを角振動数 $\omega$ で等速回転するだけです。
 
 <figure class="problem-figure" markdown>
 ![位相空間におけるコヒーレント状態の最小不確定性円が形を保って回転する様子](../../assets/figures/statistical-mechanics/14_000-t3-light.svg#only-light)

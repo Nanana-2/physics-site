@@ -120,7 +120,7 @@ $$
 \mu\ddot{\boldsymbol{r}} = \boldsymbol{F}_{12}
 $$
 
-ここで $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ を**換算質量**といいます。孤立した2体問題は，重心全体の等速直線運動と，質量 $\mu$ の1つの質点が内力 $\boldsymbol{F}_{12}$ を受ける運動の2つに完全に分かれます。
+ここで $\mu = \dfrac{m_1 m_2}{m_1 + m_2}$ を**換算質量**といいます。孤立した2体問題は，重心全体の等速直線運動と，質量 $\mu$ の1つの質点が内力 $\boldsymbol{F}_{12}$ を受ける運動の2つに独立して分かれます。
 
 $\boldsymbol{v}_1 = \boldsymbol{v}_{\mathrm{G}} + \dfrac{m_2}{M}\dot{\boldsymbol{r}}$，$\boldsymbol{v}_2 = \boldsymbol{v}_{\mathrm{G}} - \dfrac{m_1}{M}\dot{\boldsymbol{r}}$ を $\dfrac{1}{2}m_1|\boldsymbol{v}_1|^2 + \dfrac{1}{2}m_2|\boldsymbol{v}_2|^2$ へ代入すると，$\boldsymbol{v}_{\mathrm{G}}\cdot\dot{\boldsymbol{r}}$ の項が打ち消し合って
 
