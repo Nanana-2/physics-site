@@ -97,7 +97,7 @@ $$
 
 ### 変分法による基底エネルギーの評価
 
-任意の規格化された試行波動関数 $|\psi\rangle$ を真のエネルギー固有状態 $|\phi_n\rangle$ で展開し，対応する固有値を $E_0 \le E_1 \le \dots$ とします。$|\psi\rangle = \sum_n a_n|\phi_n\rangle$ を代入すると，エネルギー期待値は必ず真の基底エネルギー $E_0$ 以上になります。
+任意の規格化された試行波動関数 $|\psi\rangle$ を真のエネルギー固有状態 $|\phi_n\rangle$ で展開し，対応する固有値を $E_0 \le E_1 \le \dots$ とします。$|\psi\rangle = \sum_n a_n|\phi_n\rangle$ を代入すると，エネルギー期待値は真の基底エネルギー $E_0$ 以上になります。
 
 $$
 \langle\psi|\hat{H}|\psi\rangle = \sum_n |a_n|^2 E_n \ge E_0\sum_n |a_n|^2 = E_0

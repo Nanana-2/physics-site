@@ -118,7 +118,7 @@ $$
 
 糸がたるまない条件は $T \ge 0$ であり，曲面から離れない条件は $N \ge 0$ です。$T$ や $N$ が負になる必要が生じると，$0$ になった点で物体は束縛を失い，放物運動を行います。
 
-円周上の運動を一般的に表すには，半径方向の単位ベクトル $\boldsymbol{e}_r = (\cos\theta, \sin\theta)$ と接線方向の $\boldsymbol{e}_\theta = (-\sin\theta, \cos\theta)$ を用います。位置ベクトル $\boldsymbol{r} = r\boldsymbol{e}_r$ を時刻 $t$ で微分することで，速さと加速度の接線成分・向心成分が統一的に導かれます。
+円周上の運動を一般的に表すには，半径方向の単位ベクトル $\boldsymbol{e}_r = (\cos\theta, \sin\theta)$ と接線方向の $\boldsymbol{e}_\theta = (-\sin\theta, \cos\theta)$ を用います。位置ベクトル $\boldsymbol{r} = r\boldsymbol{e}_r$ を時刻 $t$ で微分することで，速さと加速度の接線成分・向心成分がまとめて導かれます。
 
 <figure class="problem-figure" markdown>
 ![鉛直面内の円運動と極座標の単位ベクトル](../../assets/figures/hs-mechanics/06_000-t2-light.svg#only-light)

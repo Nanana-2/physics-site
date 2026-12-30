@@ -65,8 +65,8 @@ $$
 これに対して，作用の1次変分がゼロになる停留条件 $\delta S = 0$ を満たす**古典経路** $x_{\text{cl}}(t)$ のすぐ近くでは位相がほとんど変わらず，振幅が強め合って残ります。解析力学の最小作用の原理は，このように波の干渉の結果として量子力学から導かれます。
 
 <figure class="problem-figure" markdown>
-![作用の停留点のまわりで位相がそろい古典経路が生き残る様子](../../assets/figures/quantum-mechanics/12_000-t2-light.svg#only-light)
-![作用の停留点のまわりで位相がそろい古典経路が生き残る様子](../../assets/figures/quantum-mechanics/12_000-t2-dark.svg#only-dark)
+![作用の停留点のまわりで位相がそろい古典経路が残る様子](../../assets/figures/quantum-mechanics/12_000-t2-light.svg#only-light)
+![作用の停留点のまわりで位相がそろい古典経路が残る様子](../../assets/figures/quantum-mechanics/12_000-t2-dark.svg#only-dark)
 </figure>
 
 自由粒子や調和振動子のようにラグランジアンが位置と速度の2次式以下で表される系では，任意の経路を古典経路とそこからのずれに分けて $x(\tau) = x_{\text{cl}}(\tau) + y(\tau)$ と書くと，$\delta S = 0$ によって1次の項が消え，作用が $S[x] = S_{\text{cl}} + S_0[y]$ の和にきれいに分かれます。

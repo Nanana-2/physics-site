@@ -305,7 +305,7 @@ $$
 
 となります。
 
-設問5より $\vec{E}$ と $\vec{B}$ は位相が完全に一致しているため，$\sin(\vec{k}\cdot\vec{r} - \omega t + \alpha) \neq 0$ のすべての点と時刻において，電場と磁場 $\vec{H} = \vec{B}/\mu_0$ の大きさの比は
+設問5より $\vec{E}$ と $\vec{B}$ は位相が一致しているため，$\sin(\vec{k}\cdot\vec{r} - \omega t + \alpha) \neq 0$ のすべての点と時刻において，電場と磁場 $\vec{H} = \vec{B}/\mu_0$ の大きさの比は
 
 $$
 \begin{aligned}

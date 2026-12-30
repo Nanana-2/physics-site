@@ -19,7 +19,7 @@ type: textbook
 
 ## ブラベー格子と結晶構造
 
-どの格子点から見ても周囲の原子の配置がまったく同じに見える点の集まりを**ブラベー格子**といいます。1次独立な3つのベクトル $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ と整数 $n_1, n_2, n_3$ を用いると，ブラベー格子の格子点 $\boldsymbol{R}$ は
+どの格子点から見ても周囲の原子の配置が同じに見える点の集まりを**ブラベー格子**といいます。1次独立な3つのベクトル $\boldsymbol{a}_1, \boldsymbol{a}_2, \boldsymbol{a}_3$ と整数 $n_1, n_2, n_3$ を用いると，ブラベー格子の格子点 $\boldsymbol{R}$ は
 
 $$
 \boldsymbol{R} = n_1\boldsymbol{a}_1 + n_2\boldsymbol{a}_2 + n_3\boldsymbol{a}_3
