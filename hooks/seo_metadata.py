@@ -109,9 +109,10 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
 
     if len(parts) == 2 and parts[0] in SUBJECT_NAMES and parts[1] == "index.md":
         subject = SUBJECT_NAMES[parts[0]]
+        exams = "高校の定期試験や大学入試" if parts[0][2:].startswith("hs_") else "大学の定期試験や大学院入試"
         page.meta["description"] = (
             f"{subject}の演習問題を章別に掲載しています。"
-            "各問題には解答・解説があり、大学の定期試験や大学院入試の学習に利用できます。"
+            f"各問題には解答・解説があり、{exams}の学習に利用できます。"
         )
         return markdown
 
