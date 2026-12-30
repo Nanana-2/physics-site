@@ -2729,6 +2729,8 @@ html { scroll-behavior: smooth; }
 /* トップの分野の欄：小見出し（高校物理・大学物理・物理数学）と，タイルの分野名・問題数は白にする（ユーザーの希望）。
    小見出しの大きさは，タイルの分野名と同じにする */
 .home-fieldsdark .md-typeset h3.home-subhead { color: #fff; font-size: var(--fs-88); }
+/* 入口のボタンから小見出しへ移ったとき，固定のヘッダーとタブ（スマホにもある）に隠れない位置で止める */
+.home-fieldsdark .md-typeset h3.home-subhead[id] { scroll-margin-top: 5.3rem; }
 .home-fieldsdark .md-typeset :is(.home-tile__name, .home-tile__count:not(.has-solved)) { color: #fff; }
 
 /* プリントを作るページ（2026-12-29 の見直し）：区分のタブと分野のボタン，チェックボックスで選ぶ一覧，
