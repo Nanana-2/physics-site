@@ -1,46 +1,59 @@
 {#-
-  サイトのフッター：ロゴとサイト名・運営者，分野／探す／このサイトのリンク，最下段に著作権表示。
+  サイトのフッター：サイト全体の地図。上に題名の画像（ヘッダーと同じもの。トップページへのリンク）と運営者，その下に 大きな分類 › 分野 の2段のリンク，最下段に著作権表示。
+  分類と分野はメニュー（docs/.pages の nav）から組むので，分野を足せばここにも出る。
+  見出し（site-footer__head）は，その分類の一覧ページへのリンク。一覧ページのない分類は文字だけにする。
 -#}
-{% set footer_subjects = [
-  ('高校物理', 'hsphys/'),
-  ('力学', '01mechanics/'),
-  ('電磁気学', '02electromagnetism/'),
-  ('熱力学', '03thermodynamics/'),
-  ('量子力学', '04quantum_mechanics/'),
-  ('統計力学', '05statistical_mechanics/'),
-  ('物性物理学', '06solid_state/'),
-  ('物理数学', 'physmath/')
-] %}
-<div class="site-footer">
-  <div class="site-footer__brand">
-    <img src="{{ 'assets/logo.svg' | url }}" alt="" class="site-footer__logo" width="52" height="52">
-    <div>
-      <p class="site-footer__name">{{ config.site_name }}</p>
-      <p class="site-footer__by">運営：ななな２</p>
-    </div>
-  </div>
-  <nav class="site-footer__col" aria-label="分野">
-    <p class="site-footer__head">分野</p>
+{% macro head(title, href) %}
+    <p class="site-footer__head">{% if href %}<a href="{{ href }}">{{ title }}</a>{% else %}<span>{{ title }}</span>{% endif %}</p>
+{% endmacro %}
+{% macro group(item) %}
+  <section class="site-footer__group">
+    {{ head(item.title, (item.children | first).url | url) }}
     <ul>
-      {% for name, href in footer_subjects %}
-        <li><a href="{{ href | url }}">{{ name }}</a></li>
+      {% for sub in item.children if sub.children %}
+        <li><a href="{{ (sub.children | first).url | url }}">{{ sub.title[2:] if sub.title.startswith('高校') else sub.title }}</a></li>
       {% endfor %}
     </ul>
-  </nav>
-  <nav class="site-footer__col" aria-label="探す">
-    <p class="site-footer__head">探す</p>
+  </section>
+{% endmacro %}
+{% macro page_links(items) %}
     <ul>
-      <li><a href="{{ 'tags/' | url }}">問題を探す</a></li>
-      <li><a href="{{ 'books/' | url }}">参考書紹介</a></li>
-      <li><a href="{{ 'exam/' | url }}">プリントを作る</a></li>
+      {% for item in items %}
+        <li><a href="{{ item.url | url }}">{{ item.title }}</a></li>
+      {% endfor %}
     </ul>
-  </nav>
-  <nav class="site-footer__col" aria-label="このサイト">
-    <p class="site-footer__head">このサイト</p>
-    <ul>
-      <li><a href="{{ 'privacy/' | url }}">プライバシーポリシー</a></li>
-      <li><a href="{{ 'terms/' | url }}">このサイトの利用について</a></li>
-    </ul>
+{% endmacro %}
+<div class="site-footer">
+  <div class="site-footer__brand">
+    <a href="{{ nav.homepage.url | url }}" class="site-wordmark site-footer__logo" aria-label="{{ config.site_name }} トップページ"></a>
+    <p class="site-footer__by">運営：ななな２</p>
+  </div>
+  <nav class="site-footer__map" aria-label="サイトマップ">
+    {% for item in nav.items if item.title in ('高校物理', '大学物理', '物理数学') and item.children %}
+      {{ group(item) }}
+    {% endfor %}
+    <div class="site-footer__stack">
+      {% for item in nav.items if item.children and item.title not in ('高校物理', '大学物理', '物理数学') %}
+        {{ group(item) }}
+      {% endfor %}
+      <section class="site-footer__group">
+        {{ head('参考書紹介', 'books/' | url) }}
+      </section>
+    </div>
+    <div class="site-footer__stack">
+      <section class="site-footer__group">
+        {{ head('便利な機能') }}
+        {{ page_links(nav.items | selectattr('title', 'in', ['問題を探す', 'プリントを作る']) | list) }}
+      </section>
+      <section class="site-footer__group">
+        {{ head('サイト案内') }}
+        {{ page_links([
+          {'title': 'トップページ', 'url': nav.homepage.url},
+          {'title': 'このサイトの利用について', 'url': 'terms/'},
+          {'title': 'プライバシーポリシー', 'url': 'privacy/'}
+        ]) }}
+      </section>
+    </div>
   </nav>
   <p class="site-footer__bottom">
     © 2026 ななな２
