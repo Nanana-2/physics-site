@@ -60,7 +60,7 @@ $$
 </div>
 
 <aside class="rigor-note" data-summary="マクスウェル方程式からの屈折率と境界条件" markdown>
-光の本質は空間を伝わる電磁波です。比誘電率 $\varepsilon_{\mathrm{r}}$ と比透磁率 $\mu_{\mathrm{r}}$ をもつ等方的な誘電体中では位相速度が $v = \dfrac{c}{\sqrt{\varepsilon_{\mathrm{r}}\mu_{\mathrm{r}}}}$ となるため，屈折率は $n = \sqrt{\varepsilon_{\mathrm{r}}\mu_{\mathrm{r}}}$ で与えられます。さらに境界面の両側で電場と磁場の接線成分が連続であるという条件を平面波に課すと，境界面に沿った波数ベクトルの成分 $k\sin\theta$ が保存され，$n_1\sin\theta_1 = n_2\sin\theta_2$ が自然に導かれます。全反射の条件 $\theta_1 > \theta_{\mathrm{c}}$ のときも，媒質 2 側には境界面から指数関数的に減衰するエバネッセント波がわずかにしみ出します。詳しくは [媒質中の電磁波](../../02electromagnetism/07/07_060.md) および [斜め入射とブルースター角・全反射](../../02electromagnetism/07/07_090.md) で扱います。
+光の本質は空間を伝わる電磁波です。比誘電率 $\varepsilon_{\mathrm{r}}$ と比透磁率 $\mu_{\mathrm{r}}$ をもつ等方的な誘電体中では位相速度が $v = \dfrac{c}{\sqrt{\varepsilon_{\mathrm{r}}\mu_{\mathrm{r}}}}$ となるため，屈折率は $n = \sqrt{\varepsilon_{\mathrm{r}}\mu_{\mathrm{r}}}$ で与えられます。さらに境界面の両側で電場と磁場の接線成分が連続であるという条件を平面波に課すと，境界面に沿った波数ベクトルの成分 $k\sin\theta$ が保存され，$n_1\sin\theta_1 = n_2\sin\theta_2$ が導かれます。全反射の条件 $\theta_1 > \theta_{\mathrm{c}}$ のときも，媒質 2 側には境界面から指数関数的に減衰するエバネッセント波がわずかにしみ出します。詳しくは [媒質中の電磁波](../../02electromagnetism/07/07_060.md) および [斜め入射とブルースター角・全反射](../../02electromagnetism/07/07_090.md) で扱います。
 </aside>
 
 <div class="textbook-problems" markdown>
