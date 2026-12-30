@@ -65,7 +65,7 @@ $$
 \end{aligned}
 $$
 
-$2\times 2$ 行列では反交換する独立なエルミート行列がパウリ行列 $\sigma_x, \sigma_y, \sigma_z$ の3個しかないため，4個目の $\beta$ を加えるには最小でも **$4\times 4$ 行列** にしなければなりません。つまり波動関数 $\Psi$ は自動的に4つの成分をもつ**4成分スピノル**になります。
+$2\times 2$ 行列では反交換する独立なエルミート行列がパウリ行列 $\sigma_x, \sigma_y, \sigma_z$ の3個しかないため，4個目の $\beta$ を加えるには最小でも **$4\times 4$ 行列** にしなければなりません。したがって波動関数 $\Psi$ は4つの成分をもつ**4成分スピノル**になります。
 
 <div class="tb-box" data-title="ディラック方程式と静止系の解" markdown>
 $$
@@ -104,7 +104,7 @@ $$
 
 パウリ行列の積公式から $(\boldsymbol{\sigma}\cdot\boldsymbol{\Pi})^2 = \boldsymbol{\Pi}^2 I + i\boldsymbol{\sigma}\cdot(\boldsymbol{\Pi}\times\boldsymbol{\Pi})$ と展開すると，$\hat{\boldsymbol{p}}$ と $\boldsymbol{A}$ が交換しないことから $\hat{\boldsymbol{p}}\times\boldsymbol{A} + \boldsymbol{A}\times\hat{\boldsymbol{p}} = -i\hbar\boldsymbol{B}$ が残ります。
 
-その結果，上位2成分 $\psi$ は磁場とスピンの結合を最初から含んだ**パウリ方程式**を満たします。スピン演算子 $\hat{\boldsymbol{S}} = \dfrac{\hbar}{2}\boldsymbol{\sigma}$ で書き直すと磁場項は $-\dfrac{q}{m}\hat{\boldsymbol{S}}\cdot\boldsymbol{B}$ となり，非相対論では実験に合わせて手で入れるしかなかった電子の $g$ 因子 **$g_s = 2$** が自動的に導かれます。
+その結果，上位2成分 $\psi$ は磁場とスピンの結合を最初から含んだ**パウリ方程式**を満たします。スピン演算子 $\hat{\boldsymbol{S}} = \dfrac{\hbar}{2}\boldsymbol{\sigma}$ で書き直すと磁場項は $-\dfrac{q}{m}\hat{\boldsymbol{S}}\cdot\boldsymbol{B}$ となり，非相対論では実験に合わせて手で入れるしかなかった電子の $g$ 因子 **$g_s = 2$** が自然に導かれます。
 
 <div class="tb-box" data-title="非相対論極限と質量ゼロ極限" markdown>
 $$

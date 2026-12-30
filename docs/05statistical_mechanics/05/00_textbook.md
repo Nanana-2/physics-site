@@ -49,7 +49,7 @@ $$
 - 圧力：$p = -\left(\dfrac{\partial F}{\partial V}\right)_{T, N} = \dfrac{Nk_{\mathrm{B}}T}{V}$ より状態方程式 $pV = Nk_{\mathrm{B}}T$
 - 内部エネルギー：$U = -\dfrac{\partial\ln Z}{\partial\beta} = \dfrac{3}{2}Nk_{\mathrm{B}}T$，定積熱容量 $C_V = \dfrac{3}{2}Nk_{\mathrm{B}}$
 
-これは第3章の等分配則で並進の自由度3つに $\dfrac{1}{2}k_{\mathrm{B}}T$ ずつ割り当てた結果と完全に一致します。
+これは第3章の等分配則で並進の自由度3つに $\dfrac{1}{2}k_{\mathrm{B}}T$ ずつ割り当てた結果と一致します。
 
 <div class="tb-box" data-title="古典単原子理想気体の分配関数と熱力学量" markdown>
 $$

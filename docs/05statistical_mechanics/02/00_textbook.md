@@ -47,7 +47,7 @@ $$
 \frac{\partial S_1}{\partial E_1} - \frac{\partial S_2}{\partial E_2} = 0 \implies \beta_1 = \beta_2
 $$
 
-逆温度 $\beta = \dfrac{1}{k_{\mathrm{B}}T}$ から，熱力学の経験則である $T_1 = T_2$ がそのまま導かれました。また最初は $T_1 < T_2$ すなわち $\beta_1 > \beta_2$ であったとすると，$dS_{\mathrm{tot}} = k_{\mathrm{B}}(\beta_1 - \beta_2)\,dE_1 > 0$ を満たすには $dE_1 > 0$ である必要があり，熱が必ず高温側から低温側へ流れることも確かめることができます。
+逆温度 $\beta = \dfrac{1}{k_{\mathrm{B}}T}$ から，熱力学の経験則である $T_1 = T_2$ がそのまま導かれました。また最初は $T_1 < T_2$ すなわち $\beta_1 > \beta_2$ であったとすると，$dS_{\mathrm{tot}} = k_{\mathrm{B}}(\beta_1 - \beta_2)\,dE_1 > 0$ を満たすには $dE_1 > 0$ である必要があり，熱が高温側から低温側へ流れることも確かめることができます。
 
 <div class="tb-box" data-title="ミクロカノニカル分布と熱平衡条件" markdown>
 $$
