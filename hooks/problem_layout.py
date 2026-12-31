@@ -133,6 +133,9 @@ def _band_label(page) -> str:
 def on_page_content(html, page, config, files):
     if page.file.src_uri == "books.md":
         return _books(html)
+    if page.file.src_uri in ("terms.md", "privacy.md"):
+        # 利用について・プライバシーポリシー：節の見出しを，参考書紹介の分野の見出しと同じ形にする
+        return html.replace("<h2 ", '<h2 class="books-head" ')
     if page.is_homepage:
         return _home(html, page, config)
     if page.file.src_uri == "physmath.md":
