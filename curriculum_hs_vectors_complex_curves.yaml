@@ -1,0 +1,315 @@
+hs_vectors_complex_curves:
+  # ==========================================
+  # 第1章：平面上のベクトルと内積
+  # ==========================================
+  - theme: "平面上のベクトルと内積"
+    problems:
+      - id: "01_010"
+        title: "ベクトルの演算と一次独立"
+        difficulty: "基本"
+        setup: '零ベクトルでなく平行でもない2つのベクトル $\vec{a}, \vec{b}$ について、$(2s - t + 1)\vec{a} + (s + 3t - 10)\vec{b} = \vec{0}$ を満たす実数 $s, t$ の値を求める。また、$\vec{p} = (3, -1),\; \vec{q} = (1, 2)$ のとき $\vec{c} = (7, 0)$ を $s\vec{p} + t\vec{q}$ の形で表す係数 $s, t$ を求める。'
+
+      - id: "01_020"
+        title: "成分表示と大きさの最小値"
+        difficulty: "基本"
+        setup: '2つのベクトル $\vec{a} = (1, 2),\; \vec{b} = (3, -1)$ に対して、$|\vec{a} + t\vec{b}|$ の最小値とそのときの実数 $t$ の値を求める。また、$\vec{a} + t\vec{b}$ と $\vec{b}$ の関係（垂直条件）を確認する。'
+
+      - id: "01_030"
+        title: "内積の定義と二ベクトルのなす角"
+        difficulty: "基本"
+        setup: '$|\vec{a}| = 2,\; |\vec{b}| = 3,\; |\vec{a} - \vec{b}| = \sqrt{7}$ のとき、内積 $\vec{a}\cdot\vec{b}$、なす角 $\theta$、および $|\vec{a} + 2\vec{b}|$ の値を求める。また、$\vec{a} + k\vec{b}$ と $\vec{a} - \vec{b}$ が垂直になる実数 $k$ の値を求める。'
+
+      - id: "01_040"
+        title: "正射影ベクトルと点と直線の距離"
+        difficulty: "標準"
+        setup: 'ベクトル $\vec{a} = (4, 3)$ の方向へのベクトル $\vec{b} = (5, 1)$ の正射影ベクトルを求める。また、直線 $ax + by + c = 0$ の法線ベクトル $\vec{n} = (a, b)$ への正射影を用いて点と直線の距離の公式を導く。'
+
+      - id: "01_050"
+        title: "分点公式と共線条件（二直線の交点）"
+        difficulty: "標準"
+        setup: '三角形 OAB において辺 OA を $2:1$ に内分する点を P、辺 OB を $3:2$ に内分する点を Q とし、線分 AQ と BP の交点を R とする。$\overrightarrow{\mathrm{OA}} = \vec{a},\; \overrightarrow{\mathrm{OB}} = \vec{b}$ として $\overrightarrow{\mathrm{OR}}$ を $\vec{a}, \vec{b}$ で表し、直線 OR と辺 AB の交点 S に対する比 $\mathrm{AS} : \mathrm{SB}$ を求める。'
+
+      - id: "01_060"
+        title: "ベクトル方程式（直線と法線ベクトル・円）"
+        difficulty: "基本"
+        setup: '点 $\mathrm{A}(2, 1)$ を通り方向ベクトル $\vec{d} = (3, -4)$ をもつ直線、および法線ベクトル $\vec{n} = (1, 2)$ をもち点 $\mathrm{B}(3, -1)$ を通る直線の方程式を求める。また、2点 $\mathrm{P}(x_1, y_1),\; \mathrm{Q}(x_2, y_2)$ を直径の両端とする円のベクトル方程式 $\overrightarrow{\mathrm{AP}}\cdot\overrightarrow{\mathrm{AQ}} = 0$ が表す円の標準形を導く。'
+
+      - id: "01_070"
+        title: "終点の存在範囲と斜交座標"
+        difficulty: "標準"
+        setup: '三角形 OAB において $\overrightarrow{\mathrm{OP}} = s\overrightarrow{\mathrm{OA}} + t\overrightarrow{\mathrm{OB}}$ とおく。実数 $s, t$ が $s \ge 0,\; t \ge 0,\; 1 \le 2s + t \le 2$ を満たすときの点 P の存在範囲の面積が三角形 OAB の面積の何倍であるかを求める。'
+
+      - id: "01_080"
+        title: "三角形の重心・外心・垂心・内心"
+        difficulty: "発展"
+        setup: '辺の長さが $\mathrm{OA} = 3,\; \mathrm{OB} = 4,\; \mathrm{AB} = \sqrt{13}$ の三角形 OAB について、外心 E、垂心 H、および内心 I の位置ベクトル $\overrightarrow{\mathrm{OE}},\; \overrightarrow{\mathrm{OH}},\; \overrightarrow{\mathrm{OI}}$ を $\overrightarrow{\mathrm{OA}} = \vec{a},\; \overrightarrow{\mathrm{OB}} = \vec{b}$ で表し、オイラー線の関係式を確認する。'
+
+      - id: "01_090"
+        title: "面積公式と符号付き面積（行列式との対応）"
+        difficulty: "基本"
+        setup: '2つのベクトル $\vec{a} = (a_1, a_2),\; \vec{b} = (b_1, b_2)$ が張る三角形 OAB の面積公式 $S = \dfrac{1}{2} |a_1 b_2 - a_2 b_1|$ を内積 $|\vec{a}|^2|\vec{b}|^2 - (\vec{a}\cdot\vec{b})^2$ から導き、3点 $\mathrm{A}(1, 2),\; \mathrm{B}(4, 1),\; \mathrm{C}(3, 5)$ を頂点とする三角形の面積を求める。'
+
+      - id: "01_100"
+        title: "ベクトルと内積の最大最小（包絡・正円への応用）"
+        difficulty: "標準"
+        setup: '半径1の単位円周上の動点 P と定点 $\mathrm{A}(3, 4)$、$\mathrm{B}(-1, 2)$ に対し、内積 $\overrightarrow{\mathrm{AP}}\cdot\overrightarrow{\mathrm{BP}}$ の最大値と最小値、および $|\overrightarrow{\mathrm{PA}}|^2 + |\overrightarrow{\mathrm{PB}}|^2$ の最小値を与える点 P の座標を求める。'
+
+      - id: "01_110"
+        title: "三角比とベクトルによる幾何証明の定量化"
+        difficulty: "標準"
+        setup: '半径 $R$ の円に内接する三角形 ABC の外心を O とし、垂心を H とするとき、$\overrightarrow{\mathrm{OH}} = \overrightarrow{\mathrm{OA}} + \overrightarrow{\mathrm{OB}} + \overrightarrow{\mathrm{OC}}$ が成り立つことを用いて、$|\overrightarrow{\mathrm{OH}}|^2$ を $R$ と $\cos A, \cos B, \cos C$ で表す。'
+
+      - id: "01_120"
+        title: "力の分解・仕事とベクトル（物理・解析学への接続）"
+        difficulty: "基本"
+        setup: '一定の力 $\vec{F} = (4, 3)$ が物体を点 $\mathrm{A}(1, 2)$ から点 $\mathrm{B}(5, 5)$ まで直線的に移動させるとき、力 $\vec{F}$ の方向と垂直方向の成分分解と仕事 $W = \vec{F}\cdot\overrightarrow{\mathrm{AB}}$ を求め、斜面上を滑る物体の運動エネルギー変化との関係を確認する。'
+
+  # ==========================================
+  # 第2章：空間のベクトルと座標・立体
+  # ==========================================
+  - theme: "空間のベクトルと座標・立体"
+    problems:
+      - id: "02_010"
+        title: "空間座標と距離・対称点・球面の方程式"
+        difficulty: "基本"
+        setup: '2点 $\mathrm{A}(1, -2, 3),\; \mathrm{B}(3, 2, -1)$ について、$xy$ 平面・$y$ 軸・原点に関して A と対称な点の座標と線分 AB の中点を求める。また、線分 AB を直径とする球面が $zx$ 平面と交わってできる円の中心と半径を求める。'
+
+      - id: "02_020"
+        title: "空間における内積となす角・面積"
+        difficulty: "基本"
+        setup: '3点 $\mathrm{A}(1, 0, 2),\; \mathrm{B}(2, 2, 1),\; \mathrm{C}(0, 1, 4)$ について、$\overrightarrow{\mathrm{AB}}$ と $\overrightarrow{\mathrm{AC}}$ のなす角 $\cos\theta$、および三角形 ABC の面積を求める。また、原点 O から A, B, C へ張る四面体の対辺の垂直条件を調べる。'
+
+      - id: "02_030"
+        title: "共面条件と平面上の点の位置"
+        difficulty: "標準"
+        setup: '四面体 OABC において辺 OA, OB, OC をそれぞれ $1:2$, $2:1$, $3:1$ に内分する点を P, Q, R とする。また、点 S が 3点 P, Q, R の定める平面上にあり、直線 OS が三角形 ABC の重心 G を通るとき、$\overrightarrow{\mathrm{OS}}$ を $\overrightarrow{\mathrm{OA}}, \overrightarrow{\mathrm{OB}}, \overrightarrow{\mathrm{OC}}$ で表す。'
+
+      - id: "02_040"
+        title: "平面への垂線の足と点と平面の距離"
+        difficulty: "標準"
+        setup: '3点 $\mathrm{A}(1, 0, 0),\; \mathrm{B}(0, 2, 0),\; \mathrm{C}(0, 0, 3)$ を通る平面 $\alpha$ に対し、原点 O から $\alpha$ に下ろした垂線の足 H の座標、線分 OH の長さ、および四面体 OABC の体積を求める。'
+
+      - id: "02_050"
+        title: "空間における直線のベクトル方程式とねじれの位置"
+        difficulty: "標準"
+        setup: '2直線 $\ell_1: (x, y, z) = (1, 0, 2) + s(1, 1, -1)$ と $\ell_2: (x, y, z) = (0, 2, 1) + t(2, -1, 1)$ について、両方の直線に直交する線分 PQ の端点 P（$\ell_1$ 上）と Q（$\ell_2$ 上）の座標および最小距離 PQ を求める。'
+
+      - id: "02_060"
+        title: "平面の方程式と二平面のなす角・交線"
+        difficulty: "標準"
+        setup: '点 $(2, -1, 3)$ を通り法線ベクトル $\vec{n} = (1, 2, -2)$ をもつ平面の方程式を求める。また、2つの平面 $x + y + z = 3$ と $2x - y + z = 1$ のなす角の余弦と、交線の方向ベクトルおよび媒介変数表示を求める。'
+
+      - id: "02_070"
+        title: "球面と直線・平面の交わりと接平面"
+        difficulty: "標準"
+        setup: '球面 $x^2 + y^2 + z^2 - 2x + 4y - 6z + 5 = 0$ の中心と半径を求め、この球面上の点 $\mathrm{P}(2, 0, 5)$ における接平面の方程式を求める。また、原点を通る直線がこの球面と接するときの接点の軌跡の円の半径を求める。'
+
+      - id: "02_080"
+        title: "空間図形と等面四面体・外接球"
+        difficulty: "発展"
+        setup: 'すべての面が互いに合同な四面体（等面四面体）OABC について、対辺の長さが $\mathrm{OA}=\mathrm{BC}=a,\; \mathrm{OB}=\mathrm{CA}=b,\; \mathrm{OC}=\mathrm{AB}=c$ であるとき、この四面体を直方体に埋め込むことで体積 $V$ と外接球の半径 $R$ を $a, b, c$ で表す。'
+
+      - id: "02_090"
+        title: "ベクトルの外積（ベクトル積）と法線ベクトル"
+        difficulty: "発展"
+        setup: '2つの空間ベクトル $\vec{a} = (a_1, a_2, a_3),\; \vec{b} = (b_1, b_2, b_3)$ の外積 $\vec{a} \times \vec{b}$ の成分公式を確認し、$\vec{a} \times \vec{b}$ が $\vec{a}, \vec{b}$ の両方に直交すること、および $|\vec{a} \times \vec{b}| = |\vec{a}||\vec{b}|\sin\theta$ となることを恒等式から確かめる。'
+
+      - id: "02_100"
+        title: "スカラー三重積と四面体の体積"
+        difficulty: "発展"
+        setup: '3つのベクトル $\vec{a} = (1, 2, 0),\; \vec{b} = (0, 1, 3),\; \vec{c} = (2, 0, 1)$ が張る平行六面体の体積 $V = |\vec{a}\cdot(\vec{b}\times\vec{c})|$ を計算し、これを用いて四面体の体積が $\dfrac{1}{6}|\vec{a}\cdot(\vec{b}\times\vec{c})|$ で与えられることを確かめる。'
+
+      - id: "02_110"
+        title: "角運動量とローレンツ力（ベクトル解析への接続）"
+        difficulty: "発展"
+        setup: '位置ベクトル $\vec{r}(t)$ と運動量 $\vec{p}(t) = m\vec{v}(t)$ に対する角運動量 $\vec{L} = \vec{r} \times \vec{p}$ について、積の微分公式から時間微分 $\dfrac{d\vec{L}}{dt} = \vec{r} \times \vec{F}$ を導き、中心力のもとでの角運動量保存および `09vector_analysis` 第1章への橋渡しを確認する。'
+
+  # ==========================================
+  # 第3章：複素数平面と図形への応用
+  # ==========================================
+  - theme: "複素数平面と図形への応用"
+    problems:
+      - id: "03_010"
+        title: "複素数平面と共役複素数・絶対値の性質"
+        difficulty: "基本"
+        setup: '複素数 $z = \dfrac{1 + \sqrt{3}i}{1 - i}$ について、絶対値 $|z|$、偏角 $\arg z$（$0 \le \arg z < 2\pi$）、および実部・虚部を求める。また、$|z - 1| = |z + i|$ や $z\bar{z} - (1+i)\bar{z} - (1-i)z = 0$ が表す図形の方程式を求める。'
+
+      - id: "03_020"
+        title: "極形式と積・商の回転と拡大"
+        difficulty: "基本"
+        setup: '2つの複素数 $z_1 = \sqrt{3} + i,\; z_2 = 1 + i$ を極形式で表し、積 $z_1 z_2$ と商 $\dfrac{z_1}{z_2}$ の絶対値と偏角を求める。これを用いて $\cos\dfrac{\pi}{12},\; \sin\dfrac{\pi}{12}$ の正確な値を求める。'
+
+      - id: "03_030"
+        title: "ド・モアブルの定理と累乗の計算"
+        difficulty: "基本"
+        setup: 'ド・モアブルの定理を用いて $\left(\dfrac{1 + \sqrt{3}i}{1 + i}\right)^{12}$ の値を計算し、$(1 + i)^n$ が実数または純虚数となる最小の自然数 $n$ を求める。また、$\cos 3\theta,\; \sin 3\theta$ を $\cos\theta,\; \sin\theta$ の多項式として表す。'
+
+      - id: "03_040"
+        title: "一の累乗根と正多角形"
+        difficulty: "標準"
+        setup: '方程式 $z^5 = 1$ の解のうち実数でないものの1つを $\zeta = \cos\dfrac{2\pi}{5} + i\sin\dfrac{2\pi}{5}$ とするとき、$1 + \zeta + \zeta^2 + \zeta^3 + \zeta^4 = 0$ を用いて $\cos\dfrac{2\pi}{5}$ の値を求める。また、単位円に内接する正五角形の対角線の長さの積を求める。'
+
+      - id: "03_050"
+        title: "円分方程式と複素数の積・和"
+        difficulty: "発展"
+        setup: '$z^n = 1$ の解 $1, \zeta, \zeta^2, \dots, \zeta^{n-1}$ について恒等式 $z^n - 1 = (z-1)(z-\zeta)\cdots(z-\zeta^{n-1})$ を微分または $z=1$ の極限で評価することにより、$\prod_{k=1}^{n-1} \left|1 - \zeta^k\right| = n$ および $\sum_{k=1}^{n-1} \cos\dfrac{2k\pi}{n} = -1$ を求める。'
+
+      - id: "03_060"
+        title: "点の回転と平行移動"
+        difficulty: "標準"
+        setup: '複素数平面上の点 $z_0 = 2 + i$ を中心として点 $z_1 = 4 + 3i$ を反時計回りに $\dfrac{\pi}{3}$ 回転させた点 $w$ を求める。また、2点 $\mathrm{A}(1), \mathrm{B}(3+2i)$ を2頂点とする正三角形 ABC の第3の頂点 C を表す複素数をすべて求める。'
+
+      - id: "03_070"
+        title: "半直線のなす角と共線・垂直条件"
+        difficulty: "標準"
+        setup: '異なる3点 $\alpha, \beta, \gamma$ が一直線上にある条件および $\mathrm{AB} \perp \mathrm{AC}$ となる条件を $\dfrac{\gamma - \alpha}{\beta - \alpha}$ を用いて表す。また、$\alpha = 1,\; \beta = z,\; \gamma = z^2$ が直角二等辺三角形の頂点をなす複素数 $z$ をすべて求める。'
+
+      - id: "03_080"
+        title: "複素数平面上の軌跡とアポロニウスの円"
+        difficulty: "標準"
+        setup: '複素数 $z$ が $|z - 2| = 2|z + 1|$ を満たして動くときの点 $z$ の軌跡（中心と半径）を求める。また、点 $z$ が虚軸上を動くとき、$w = \dfrac{z - 1}{z + 1}$ が描く図形を求める。'
+
+      - id: "03_090"
+        title: "一次分数変換と反転の像"
+        difficulty: "発展"
+        setup: '変換 $w = \dfrac{1}{z}$ によって、円 $|z - 2| = 1$ および直線 $\mathrm{Re}(z) = 1$ がそれぞれどのような図形（直線または円）に写るかを、$z = \dfrac{1}{w}$ を代入して求める。'
+
+      - id: "03_100"
+        title: "三角形の外心・垂心と複素数"
+        difficulty: "発展"
+        setup: '単位円周上の異なる3点 $\alpha, \beta, \gamma$ を頂点とする三角形 ABC について、垂心 $h$ が $h = \alpha + \beta + \gamma$ で表されることを、$\bar{\alpha} = \dfrac{1}{\alpha}$ などの関係と垂直条件から導く。また、面積を複素数で表す公式を求める。'
+
+      - id: "03_110"
+        title: "三角関数の和と積への複素数の応用"
+        difficulty: "発展"
+        setup: '等比数列の和 $\sum_{k=0}^{n-1} e^{ik\theta}$（$\theta \ne 2m\pi$）の実部と虚部を取り出すことにより、和 $\sum_{k=1}^{n} \cos k\theta$ および $\sum_{k=1}^{n} \sin k\theta$ を閉じた三角関数の式で表す。'
+
+      - id: "03_120"
+        title: "オイラーの公式と交流フェーザ・正則関数への入口"
+        difficulty: "発展"
+        setup: '指数関数 $e^{i\theta} = \cos\theta + i\sin\theta$ の微分 $\dfrac{d}{d\theta}e^{i\theta} = ie^{i\theta}$ を用いて単振動 $x(t) = \mathrm{Re}(A e^{i\omega t})$ や RL 交流回路の複素インピーダンスを求め、`11complex_analysis` 第1章の正則関数および物理への接続を確認する。'
+
+  # ==========================================
+  # 第4章：二次曲線と極座標
+  # ==========================================
+  - theme: "二次曲線と極座標"
+    problems:
+      - id: "04_010"
+        title: "放物線の定義・焦点・準線と接線"
+        difficulty: "基本"
+        setup: '焦点が $(2, 0)$、準線が $x = -2$ の放物線の方程式と、その上の点 $(2, 4)$ における接線の方程式を求める。また、焦点から出る光線が放物面で反射した後の進行方向を接線と法線の傾きから求める。'
+
+      - id: "04_020"
+        title: "楕円の標準形と離心率・面積"
+        difficulty: "基本"
+        setup: '楕円 $\dfrac{x^2}{25} + \dfrac{y^2}{9} = 1$ の焦点、長軸・短軸の長さ、離心率 $e$、および囲まれた面積を求める。また、この楕円上の点 $(x_0, y_0)$ における接線と2焦点を結ぶ線分がなす角が等しいこと（光学的反射性質）を内積または垂線の比から確かめる。'
+
+      - id: "04_030"
+        title: "双曲線の標準形と漸近線"
+        difficulty: "基本"
+        setup: '双曲線 $\dfrac{x^2}{9} - \dfrac{y^2}{16} = 1$ の焦点の座標と漸近線の方程式を求める。また、この双曲線の任意の接線が2本の漸近線と作る三角形の面積が接点によらず一定値になることを求め、その値を計算する。'
+
+      - id: "04_040"
+        title: "離心率と準線による二次曲線の分類"
+        difficulty: "標準"
+        setup: '点 $\mathrm{F}(c, 0)$ からの距離と直線 $x = d$ からの距離の比が一定の定数 $e > 0$ に等しい点 P の軌跡を求め、$0 < e < 1$、$e = 1$、$e > 1$ に応じてそれぞれ楕円・放物線・双曲線になることを標準形に平方完成して確かめる。'
+
+      - id: "04_050"
+        title: "媒介変数表示と円錐曲線の接線・面積"
+        difficulty: "標準"
+        setup: '楕円 $(a\cos\theta, b\sin\theta)$ に内接する長方形の面積の最大値、および点 $\mathrm{P}$ が媒介変数表示 $x = t^2 - 1,\; y = t^3 - t$ で動くとき、自己交差する原点 $(0, 0)$ における2本の接線の傾きとループが囲む面積を求める。'
+
+      - id: "04_060"
+        title: "サイクロイドとアステロイドの長さ・面積"
+        difficulty: "標準"
+        setup: 'サイクロイド $x = a(\theta - \sin\theta),\; y = a(1 - \cos\theta)$（$0 \le \theta \le 2\pi$）が描く1アーチの長さ、$x$ 軸との間の面積、および回転体の体積を求める。同様にアステロイド $x = a\cos^3\theta,\; y = a\sin^3\theta$ の全長と面積を求める。'
+
+      - id: "04_070"
+        title: "極座標と極方程式の基本"
+        difficulty: "基本"
+        setup: '極座標 $(r, \theta)$ と直交座標 $(x, y)$ の変換を用いて、円 $(x-2)^2 + y^2 = 4$ および直線 $x + \sqrt{3}y = 2$ の極方程式を求める。逆に極方程式 $r = \dfrac{4}{1 + \cos\theta}$ を直交座標の方程式に直す。'
+
+      - id: "04_080"
+        title: "極方程式の図形と極座標での面積"
+        difficulty: "標準"
+        setup: '対数らせん $r = e^{a\theta}$ とカージオイド $r = a(1 + \cos\theta)$（$a > 0$）について、接線が動径となす角の一定性（対数らせん）と、カージオイドが囲む面積および曲線の長さを極座標の積分公式 $\frac{1}{2}\int r^2\,d\theta$、$\int \sqrt{r^2 + \left(\frac{dr}{d\theta}\right)^2}\,d\theta$ から求める。'
+
+      - id: "04_090"
+        title: "離心率を用いた極方程式とケプラー軌道の形"
+        difficulty: "発展"
+        setup: '極を焦点とし始線を主軸とする二次曲線の極方程式 $r = \dfrac{\ell}{1 + e\cos\theta}$ について、楕円（$0 < e < 1$）の近日点距離 $r_{\min}$・遠日点距離 $r_{\max}$・長半径 $a$・短半径 $b$ を $\ell$ と $e$ で表し、力学（万有引力の軌道、`01mechanics`）との対応を確認する。'
+
+      - id: "04_100"
+        title: "直交する接線の交点の軌跡（準円）"
+        difficulty: "発展"
+        setup: '楕円 $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1$（または双曲線）に対して引いた2本の接線が互いに直交するとき、その交点 P の軌跡（モンジュの円・準円）の方程式を求める。'
+
+      - id: "04_110"
+        title: "座標軸の回転と斜め二次曲線の標準化"
+        difficulty: "発展"
+        setup: '二次曲線 $5x^2 - 6xy + 5y^2 = 8$ について、原点周りの角 $\theta$ による回転変換を施して $xy$ の項が消える角 $\theta$ を求め、変換後の標準形からこの曲線が楕円であることを判定し長軸・短軸の長さと面積を求める。'
+
+  # ==========================================
+  # 第5章：行列と一次変換の入口
+  # ==========================================
+  - theme: "行列と一次変換の入口"
+    problems:
+      - id: "05_010"
+        title: "二行二列行列の演算と非可換性"
+        difficulty: "基本"
+        setup: '2次正方行列 $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix},\; B = \begin{pmatrix} 2 & -1 \\ 0 & 1 \end{pmatrix}$ に対して $AB$ と $BA$ を計算し、$AB \ne BA$ となることを確認する。また、零行列でないのに積 $CD = O$ となる零因子の組を1組構成し、交換が成り立つ条件を求める。'
+
+      - id: "05_020"
+        title: "行列式と逆行列の存在条件"
+        difficulty: "基本"
+        setup: '行列 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ に対し、$\Delta = ad - bc \ne 0$ のときの逆行列 $A^{-1}$ を求め、実際に $A A^{-1} = E$ となることを確かめる。また、$B = \begin{pmatrix} k-1 & 2 \\ 3 & k \end{pmatrix}$ が逆行列をもたない実数 $k$ の値と、そのとき $B\vec{x} = \vec{0}$ を満たす非自明解を求める。'
+
+      - id: "05_030"
+        title: "連立一次方程式の行列表現"
+        difficulty: "基本"
+        setup: '連立一次方程式 $\begin{cases} 3x + 2y = 7 \\ 5x + 4y = 13 \end{cases}$ を $A\vec{x} = \vec{b}$ と表し、逆行列 $A^{-1}$ を用いて解を求める。また、係数行列の行列式が0になる場合に解が存在しない条件と無数に存在する条件を直線の方程式から整理する。'
+
+      - id: "05_040"
+        title: "ケーリー・ハミルトンの定理と行列のべき乗"
+        difficulty: "標準"
+        setup: '2次正方行列 $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ に対して恒等式 $A^2 - (a+d)A + (ad-bc)E = O$ が成り立つことを成分計算で確認し、これを用いて $A = \begin{pmatrix} 4 & -1 \\ 2 & 1 \end{pmatrix}$ のべき乗 $A^n$ を $p_n A + q_n E$ の形（次数下げ）で表す。'
+
+      - id: "05_050"
+        title: "回転行列・対称移動・相似拡大"
+        difficulty: "基本"
+        setup: '原点周りの角 $\theta$ 回転の表現行列 $R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ と、直線 $y = x\tan\alpha$ に関する対称移動の表現行列を求める。また、$R(\alpha)R(\beta) = R(\alpha + \beta)$ の成分比較から三角関数の加法定理を導く。'
+
+      - id: "05_060"
+        title: "一次変換による直線・円の像と面積倍率"
+        difficulty: "標準"
+        setup: '行列 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ が表す一次変換によって、直線 $y = 2x + 1$ および単位円 $x^2 + y^2 = 1$ が写る像の方程式を求める。また、単位円が写る楕円の面積と元の円の面積の比が行列式 $|\det A|$ に等しいことを確かめる。'
+
+      - id: "05_070"
+        title: "行列式が零の一次変換（退化変換の像）"
+        difficulty: "標準"
+        setup: '行列 $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ が表す一次変換によって全平面 $\mathbb{R}^2$ が写される像（1次元の直線）と、原像が原点 $\vec{0}$ に写る点集合（核）の方程式を求め、像の次元と核の次元の和が2になることを確認する。'
+
+      - id: "05_080"
+        title: "不動直線と固有値・固有ベクトル"
+        difficulty: "標準"
+        setup: '行列 $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ について、$A\vec{v} = \lambda \vec{v}$（$\vec{v} \ne \vec{0}$）を満たす実数 $\lambda$（固有値）と方向ベクトル $\vec{v}$（固有ベクトル）を求める。これにより、原点を通る不動直線をすべて求める。'
+
+      - id: "05_090"
+        title: "固有ベクトルによる対角化と行列の累乗"
+        difficulty: "発展"
+        setup: '異なる固有値をもつ行列 $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ について、固有ベクトルを並べた行列 $P$ を用いて $P^{-1} A P = D$（対角行列）を求め、$A^n = P D^n P^{-1}$ から一般の $n$ に対する $A^n$ の各成分を求める。'
+
+      - id: "05_100"
+        title: "対角化と連立漸化式・複素固有値の回転"
+        difficulty: "発展"
+        setup: '連立漸化式 $\begin{pmatrix} x_{n+1} \\ y_{n+1} \end{pmatrix} = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix} \begin{pmatrix} x_n \\ y_n \end{pmatrix}$ の一般項を対角化によって求める。また、行列 $B = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}$ が実固有値をもたない場合について、相似拡大と回転の積 $r R(\theta)$ の形に分解して $B^n$ を求める。'
+
+      - id: "05_110"
+        title: "実対称行列の直交対角化と二次形式の主軸変換"
+        difficulty: "発展"
+        setup: '実対称行列 $S = \begin{pmatrix} 5 & -3 \\ -3 & 5 \end{pmatrix}$ の異なる固有値に属する2つの固有ベクトルが互いに直交することを確かめ、単位固有ベクトルからなる直交行列 $Q$ による変換で前章の二次形式 $5x^2 - 6xy + 5y^2 = 8$ の標準形を求める。'
+
+      - id: "05_120"
+        title: "複素行列・エルミート性の入口と線形代数への接続"
+        difficulty: "発展"
+        setup: '複素数の乗算 $z \mapsto (a + bi)z$ を実数成分の2行2列行列表現 $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$ と同一視できることを確認する。さらに複素行列 $H = \begin{pmatrix} 2 & 1-i \\ 1+i & 3 \end{pmatrix}$（随伴が自身に等しい行列）の固有値がすべて実数になることを計算し、`07linear_algebra`（線形代数と量子力学の演算子）への接続を確認する。'
