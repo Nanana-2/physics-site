@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.52]
+    \draw[->, line width=0.4pt] (-0.8,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.0) -- (0,6.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dashed, line width=0.65pt] (2,-1.8) -- (2,6.0);
+    \draw[dashed, line width=0.65pt] (-0.6,2) -- (4.6,2);
+    \draw[dotted, line width=0.65pt] (-0.6,4) -- (4.6,4);
+
+    % y = 1/(x-2) + 2
+    \draw[line width=0.65pt, domain=-0.5:1.74, samples=40] plot (\x, {1/(\x - 2) + 2});
+    \draw[line width=0.65pt, domain=2.26:4.5, samples=40] plot (\x, {1/(\x - 2) + 2});
+    % Highlighted y <= 0 (1.5 <= x < 2) and y >= 4 (2 < x <= 2.5)
+    \draw[line width=1.4pt, domain=1.5:1.74, samples=25] plot (\x, {1/(\x - 2) + 2});
+    \draw[line width=1.4pt, domain=2.26:2.5, samples=25] plot (\x, {1/(\x - 2) + 2});
+
+    \fill (1.5,0) circle (2.6pt) node[above left, font=\scriptsize] {$\tfrac{3}{2}$};
+    \fill (2.5,4) circle (2.6pt);
+    \draw[dotted, line width=0.6pt] (2.5,4) -- (2.5,0) node[below, font=\scriptsize] {$\tfrac{5}{2}$};
+    \node[below, font=\scriptsize] at (2,0) {$2$};
+    \node[left, font=\scriptsize] at (0,4) {$4$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

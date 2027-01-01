@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.68]
+    \draw[->, line width=0.4pt] (-0.8,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.8) -- (0,3.6) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dashed, line width=0.65pt] (-0.5,-0.5) -- (3.3,3.3) node[above right, font=\scriptsize] {$y=x$};
+    % y = 0.5 x^2 + 0.5 (x>=0) and inverse y = sqrt(2(x-0.5)) (x>=0.5)
+    \draw[line width=1.0pt, domain=0:2.4, samples=40] plot (\x, {0.5*\x*\x + 0.5});
+    \draw[line width=0.95pt, dotted, domain=0.5:3.38, samples=50] plot (\x, {sqrt(2*(\x - 0.5))});
+
+    \coordinate (A) at (2.0,2.5);
+    \coordinate (B) at (2.5,2.0);
+    \draw[dotted, line width=0.6pt] (A) -- (B);
+    \fill (A) circle (2.2pt) node[above left, font=\scriptsize] {$(a,b)$};
+    \fill (B) circle (2.2pt) node[below right, font=\scriptsize] {$(b,a)$};
+    \node[above, font=\scriptsize] at (1.55,2.85) {$y=f(x)$};
+    \node[right, font=\scriptsize] at (2.9,1.75) {$y=f^{-1}(x)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
