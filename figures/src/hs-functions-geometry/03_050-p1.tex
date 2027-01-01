@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.36]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (10,0);
+    \coordinate (A) at (6.6,6.12);
+    \coordinate (I) at (6.0,2.353);
+    \coordinate (D) at (6.0,0);
+    \coordinate (E) at (8.057,3.497);
+    \coordinate (F) at (4.4,4.08);
+
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw[line width=0.7pt] (I) circle (2.353);
+
+    \fill (A) circle (4pt) node[above, font=\scriptsize] {$A$};
+    \fill (B) circle (4pt) node[below left, font=\scriptsize] {$B$};
+    \fill (C) circle (4pt) node[below right, font=\scriptsize] {$C$};
+    \fill (D) circle (4pt) node[below, font=\scriptsize] {$D$};
+    \fill (E) circle (4pt) node[above right, font=\scriptsize] {$E$};
+    \fill (F) circle (4pt) node[above left, font=\scriptsize] {$F$};
+
+    \node[above left, font=\scriptsize] at (3.0,3.2) {$9$};
+    \node[above right, font=\scriptsize] at (8.6,3.1) {$7$};
+    \node[below, font=\scriptsize] at (5.0,-1.0) {$10$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

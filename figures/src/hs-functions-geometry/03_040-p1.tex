@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta, intersections, calc}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\r{0.82}
+  \draw (0,0) circle (\r);
+  \coordinate (A) at (140:\r);
+  \coordinate (B) at (200:\r);
+  \coordinate (C) at (270:\r);
+  \coordinate (D) at (10:\r);
+
+  \path[name path=ABext] (A) -- ($(A)!3.4!(B)$);
+  \path[name path=DCext] (D) -- ($(D)!3.0!(C)$);
+  \path[name intersections={of=ABext and DCext, by=P}];
+
+  \path[name path=DAext] (D) -- ($(D)!4.2!(A)$);
+  \path[name path=CBext] (C) -- ($(C)!4.2!(B)$);
+  \path[name intersections={of=DAext and CBext, by=Q}];
+
+  \draw (A) -- (P) -- (D) -- (Q) -- (C);
+  \draw (B) -- (C);
+
+  \fill (A) circle (1.4pt) node[above right, font=\scriptsize] {$A$};
+  \fill (B) circle (1.4pt) node[left, font=\scriptsize] {$B$};
+  \fill (C) circle (1.4pt) node[below right, font=\scriptsize] {$C$};
+  \fill (D) circle (1.4pt) node[right, font=\scriptsize] {$D$};
+  \fill (P) circle (1.4pt) node[below left, font=\scriptsize] {$P$};
+  \fill (Q) circle (1.4pt) node[above left, font=\scriptsize] {$Q$};
+
+  \node[font=\scriptsize] at ($(P)+(0.30,0.42)$) {$30^\circ$};
+  \node[font=\scriptsize] at ($(Q)+(0.48,-0.12)$) {$20^\circ$};
+\end{tikzpicture}
+\end{document}

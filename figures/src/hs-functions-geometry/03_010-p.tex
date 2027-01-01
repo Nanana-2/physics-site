@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.38]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (5,0);
+    \coordinate (D) at (3,0);
+    \coordinate (E) at (15,0);
+    \coordinate (A) at (4.5,3.97);
+    \coordinate (F) at (6.0,5.29);
+
+    \draw (B) -- (E);
+    \draw (B) -- (A) -- (C);
+    \draw (A) -- (F);
+    \draw[line width=0.7pt] (A) -- (D);
+    \draw[dashed, line width=0.7pt] (A) -- (E);
+
+    \draw[line width=0.5pt] (A) ++(-138.6:0.85) arc (-138.6:-110.7:0.85);
+    \draw[line width=0.5pt] (A) ++(-110.7:0.98) arc (-110.7:-82.8:0.98);
+    \draw[line width=0.5pt] (A) ++(-82.8:0.75) arc (-82.8:-20.7:0.75);
+    \draw[line width=0.5pt] (A) ++(-20.7:0.9) arc (-20.7:41.4:0.9);
+
+    \fill (A) circle (3.5pt) node[above left, font=\scriptsize] {$A$};
+    \fill (B) circle (3.5pt) node[below, font=\scriptsize] {$B$};
+    \fill (D) circle (3.5pt) node[below, font=\scriptsize] {$D$};
+    \fill (C) circle (3.5pt) node[below, font=\scriptsize] {$C$};
+    \fill (E) circle (3.5pt) node[below, font=\scriptsize] {$E$};
+
+    \node[above left, font=\scriptsize] at (2.1,2.0) {$6$};
+    \node[below, font=\scriptsize] at (2.4,-0.55) {$5$};
+    \node[left, font=\scriptsize] at (4.85,1.8) {$4$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
