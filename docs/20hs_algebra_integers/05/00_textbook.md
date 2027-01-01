@@ -30,7 +30,11 @@ $a$ を実部，$b$ を虚部と呼びます。
 任意の複素数 $\alpha, \beta$ について次の関係が成り立ちます。
 
 $$
-\overline{\alpha + \beta} = \overline{\alpha} + \overline{\beta},\quad \overline{\alpha \beta} = \overline{\alpha} \cdot \overline{\beta},\quad \overline{\left(\frac{\alpha}{\beta}\right)} = \frac{\overline{\alpha}}{\overline{\beta}}
+\begin{aligned}
+\overline{\alpha + \beta} &= \overline{\alpha} + \overline{\beta} \\
+\overline{\alpha \beta} &= \overline{\alpha} \cdot \overline{\beta} \\
+\overline{\left(\frac{\alpha}{\beta}\right)} &= \frac{\overline{\alpha}}{\overline{\beta}}
+\end{aligned}
 $$
 
 また $z + \overline{z} = 2a$ かつ $z\overline{z} = a^2 + b^2$ はともに実数になります。
@@ -41,7 +45,7 @@ $$
 ![複素数と共役複素数](../../assets/figures/hs-algebra-integers/05_000-t1-dark.svg#only-dark){ .figure-svg }
 
 $a > 0$ のとき負の数 $-a$ の平方根は $\pm \sqrt{a}\,i$ です。
-負の数の平方根を掛けたり割ったりするときは，必ず先に $\sqrt{-a} = \sqrt{a}\,i$ の形へ直してから計算します。
+負の数の平方根を掛けたり割ったりするときは，先に $\sqrt{-a} = \sqrt{a}\,i$ の形へ直してから計算します。
 これを怠ると $\sqrt{-2}\sqrt{-3} = \sqrt{6}$ のような符号の誤りが起きるため注意が必要です。
 
 ---
@@ -53,19 +57,29 @@ $a > 0$ のとき負の数 $-a$ の平方根は $\pm \sqrt{a}\,i$ です。
 
 <div class="tb-box" data-title="2次方程式と3次方程式の解と係数の関係" markdown>
 
-* $2$ 次方程式 $ax^2 + bx + c = 0$ の $2$ 解を $\alpha, \beta$ とすると，次が成り立ちます。
+* $2$ 次方程式 $ax^2 + bx + c = 0$ の $2$ 解を $\alpha, \beta$ とすると，次の関係が成り立ちます。
+
 $$
-\alpha + \beta = -\frac{b}{a},\quad \alpha \beta = \frac{c}{a}
+\begin{aligned}
+\alpha + \beta &= -\frac{b}{a} \\
+\alpha \beta &= \frac{c}{a}
+\end{aligned}
 $$
-* $3$ 次方程式 $ax^3 + bx^2 + cx + d = 0$ の $3$ 解を $\alpha, \beta, \gamma$ とすると，次が成り立ちます。
+
+* $3$ 次方程式 $ax^3 + bx^2 + cx + d = 0$ の $3$ 解を $\alpha, \beta, \gamma$ とすると，次の関係が成り立ちます。
+
 $$
-\alpha + \beta + \gamma = -\frac{b}{a},\quad \alpha\beta + \beta\gamma + \gamma\alpha = \frac{c}{a},\quad \alpha\beta\gamma = -\frac{d}{a}
+\begin{aligned}
+\alpha + \beta + \gamma &= -\frac{b}{a} \\
+\alpha\beta + \beta\gamma + \gamma\alpha &= \frac{c}{a} \\
+\alpha\beta\gamma &= -\frac{d}{a}
+\end{aligned}
 $$
 
 </div>
 
-これらを用いると方程式を直接解かなくても解の対称式の値を計算できます。
-実数係数の $2$ 次方程式が $2$ つの正の解をもつ条件は，判別式 $D \ge 0$ と和・積の符号から決まります。
+これらを用いると方程式を実際に解かなくても解の対称式の値を計算できます。
+$2$ つの解がともに正となる条件は，判別式 $D \ge 0$ と和・積の符号から決まります。
 
 ---
 
