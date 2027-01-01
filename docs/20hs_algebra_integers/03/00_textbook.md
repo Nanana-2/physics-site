@@ -135,7 +135,7 @@ $$
 ![半円による相加平均と相乗平均の幾何的解釈](../../assets/figures/hs-algebra-integers/03_000-t2-light.svg#only-light){ .figure-svg }
 ![半円による相加平均と相乗平均の幾何的解釈](../../assets/figures/hs-algebra-integers/03_000-t2-dark.svg#only-dark){ .figure-svg }
 
-相加平均と相乗平均の大小関係から最小値を求めるときは，積 $ab$ が定数になる形であるかと等号成立条件 $a = b$ を満たす正の実数が存在するかを必ず確認します。
+相加平均と相乗平均の大小関係から最小値を求めるときは，積 $ab$ が定数になる形であるかと等号成立条件 $a = b$ を満たす正の実数が存在するかを欠かさず確認します。
 
 <div class="tb-box" data-title="コーシー・シュワルツの不等式" markdown>
 
