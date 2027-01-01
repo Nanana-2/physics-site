@@ -15,7 +15,7 @@ import sys
 SKIP_ENV = re.compile(
     r"\\begin\{(aligned|cases|array|pmatrix|bmatrix|vmatrix|matrix|split|gather)\}"
 )
-REL_OP = re.compile(r"(?:=|\\equiv|\\implies|\\iff|\\ge|\\le|\\ne|<|>)")
+REL_OP = re.compile(r"(?:=|\\equiv\b|\\implies\b|\\iff\b|\\geq?\b|\\leq?\b|\\neq?\b|<|>)")
 INEQ_ONLY = re.compile(r"^(?:\\le|<)$")
 JP_CHAR = re.compile(r"[ぁ-んァ-ン一-龥]")
 
