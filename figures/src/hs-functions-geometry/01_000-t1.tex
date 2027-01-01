@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.8,0) -- (4.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.6) -- (0,3.8) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Parabola y = 0.7*(x - 2.2)^2 + 0.65
+  \draw[domain=0.15:4.25, samples=80] plot (\x, {0.7*(\x - 2.2)*(\x - 2.2) + 0.65});
+
+  % Axis of symmetry x = p
+  \draw[dashed, line width=0.55pt] (2.2,0) -- (2.2,3.55);
+  \node[above, font=\scriptsize] at (2.2,3.55) {$x = p$};
+
+  % Vertex (p, q) guides
+  \draw[dotted, line width=0.5pt] (0,0.65) -- (2.2,0.65);
+  \fill (2.2,0.65) circle (1.5pt);
+  \node[below right, font=\scriptsize] at (2.2,0.65) {$(p, q)$};
+  \node[below, font=\scriptsize] at (2.2,-0.04) {$p$};
+  \node[left, font=\scriptsize] at (0,0.65) {$q$};
+\end{tikzpicture}
+\end{document}

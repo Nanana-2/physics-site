@@ -1,0 +1,66 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Panel (i): a < 0
+  \begin{scope}[shift={(0,3.15)}]
+    \node[above right, font=\scriptsize] at (-0.55,2.25) {$a < 0$};
+    \draw[->, line width=0.4pt] (-0.55,0) -- (2.3,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.15);
+    \fill[black!12] (0.5,0) rectangle (1.6,1.8);
+    \draw[dashed, line width=0.5pt] (-0.25,0) -- (-0.25,1.65) node[above, font=\scriptsize] {$a$};
+    \draw[domain=-0.6:1.65, samples=60, line width=0.55pt, densely dashed] plot (\x, {0.4*(\x+0.25)*(\x+0.25)+0.3});
+    \draw[domain=0.5:1.6, samples=40, line width=1.2pt] plot (\x, {0.4*(\x+0.25)*(\x+0.25)+0.3});
+    \fill (0.5,{0.4*(0.75)*(0.75)+0.3}) circle (1.3pt);
+    \fill (1.6,{0.4*(1.85)*(1.85)+0.3}) circle (1.3pt);
+    \node[below, font=\scriptsize] at (0.5,-0.02) {$0$};
+    \node[below, font=\scriptsize] at (1.6,-0.02) {$2$};
+  \end{scope}
+
+  % Panel (ii): 0 <= a < 1
+  \begin{scope}[shift={(3.35,3.15)}]
+    \node[above right, font=\scriptsize] at (-0.55,2.25) {$0 \le a < 1$};
+    \draw[->, line width=0.4pt] (-0.55,0) -- (2.3,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.15);
+    \fill[black!12] (0.5,0) rectangle (1.6,1.8);
+    \draw[dashed, line width=0.5pt] (0.8,0) -- (0.8,1.85) node[above, font=\scriptsize] {$a$};
+    \draw[domain=0.1:1.8, samples=60, line width=0.55pt, densely dashed] plot (\x, {1.1*(\x-0.8)*(\x-0.8)+0.35});
+    \draw[domain=0.5:1.6, samples=40, line width=1.2pt] plot (\x, {1.1*(\x-0.8)*(\x-0.8)+0.35});
+    \fill (0.8,0.35) circle (1.3pt);
+    \fill (1.6,{1.1*(0.8)*(0.8)+0.35}) circle (1.3pt);
+    \node[below, font=\scriptsize] at (0.5,-0.02) {$0$};
+    \node[below, font=\scriptsize] at (1.6,-0.02) {$2$};
+  \end{scope}
+
+  % Panel (iii): 1 <= a <= 2
+  \begin{scope}[shift={(0,0)}]
+    \node[above right, font=\scriptsize] at (-0.55,2.25) {$1 \le a \le 2$};
+    \draw[->, line width=0.4pt] (-0.55,0) -- (2.3,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.15);
+    \fill[black!12] (0.5,0) rectangle (1.6,1.8);
+    \draw[dashed, line width=0.5pt] (1.3,0) -- (1.3,1.85) node[above, font=\scriptsize] {$a$};
+    \draw[domain=0.3:2.0, samples=60, line width=0.55pt, densely dashed] plot (\x, {1.1*(\x-1.3)*(\x-1.3)+0.35});
+    \draw[domain=0.5:1.6, samples=40, line width=1.2pt] plot (\x, {1.1*(\x-1.3)*(\x-1.3)+0.35});
+    \fill (1.3,0.35) circle (1.3pt);
+    \fill (0.5,{1.1*(-0.8)*(-0.8)+0.35}) circle (1.3pt);
+    \node[below, font=\scriptsize] at (0.5,-0.02) {$0$};
+    \node[below, font=\scriptsize] at (1.6,-0.02) {$2$};
+  \end{scope}
+
+  % Panel (iv): a > 2
+  \begin{scope}[shift={(3.35,0)}]
+    \node[above right, font=\scriptsize] at (-0.55,2.25) {$a > 2$};
+    \draw[->, line width=0.4pt] (-0.55,0) -- (2.3,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.15);
+    \fill[black!12] (0.5,0) rectangle (1.6,1.8);
+    \draw[dashed, line width=0.5pt] (2.05,0) -- (2.05,1.85) node[above, font=\scriptsize] {$a$};
+    \draw[domain=0.4:2.25, samples=60, line width=0.55pt, densely dashed] plot (\x, {0.48*(\x-2.05)*(\x-2.05)+0.3});
+    \draw[domain=0.5:1.6, samples=40, line width=1.2pt] plot (\x, {0.48*(\x-2.05)*(\x-2.05)+0.3});
+    \fill (0.5,{0.48*(-1.55)*(-1.55)+0.3}) circle (1.3pt);
+    \fill (1.6,{0.48*(-0.45)*(-0.45)+0.3}) circle (1.3pt);
+    \node[below, font=\scriptsize] at (0.5,-0.02) {$0$};
+    \node[below, font=\scriptsize] at (1.6,-0.02) {$2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

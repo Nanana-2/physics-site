@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top panel: Apollonius circle |z - 2| = 2|z + 1| -> |z + 2| = 2
+  \begin{scope}[shift={(0,3.75)}, scale=0.62]
+    \draw[->, line width=0.4pt] (-4.9,0) -- (3.0,0) node[right, font=\footnotesize] {$\mathrm{Re}\,z$};
+    \draw[->, line width=0.4pt] (0,-2.4) -- (0,2.7) node[above, font=\footnotesize] {$\mathrm{Im}\,z$};
+    \node[below right, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[line width=0.95pt] (-2,0) circle (2);
+    \fill (-2,0) circle (2.2pt);
+    \fill (2,0) circle (2.2pt);
+    \fill (-1,0) circle (2.2pt);
+    \fill (-4,0) circle (2.0pt);
+    \fill (0,0) circle (2.0pt);
+
+    % Point P on circle
+    \coordinate (P) at (-0.6, 1.414);
+    \draw[dashed, line width=0.55pt] (P) -- (2,0);
+    \draw[dashed, line width=0.55pt] (P) -- (-1,0);
+    \fill (P) circle (2.2pt) node[above right, font=\scriptsize] {$P(z)$};
+
+    \node[below left, font=\scriptsize] at (-4,0) {$-4$};
+    \node[below, font=\scriptsize] at (-2,0) {$-2$};
+    \node[below, font=\scriptsize] at (-1,0) {$-1$};
+    \node[below, font=\scriptsize] at (2,0) {$2$};
+  \end{scope}
+
+  % Bottom panel: w-plane unit circle excluding w = 1
+  \begin{scope}[shift={(0,0)}, scale=0.95]
+    \draw[->, line width=0.4pt] (-1.8,0) -- (2.1,0) node[right, font=\footnotesize] {$\mathrm{Re}\,w$};
+    \draw[->, line width=0.4pt] (0,-1.5) -- (0,1.65) node[above, font=\footnotesize] {$\mathrm{Im}\,w$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[line width=0.95pt] (0,0) circle (1);
+    % Open dot at w = 1
+    \fill[white] (1,0) circle (2.4pt);
+    \draw[line width=0.75pt] (1,0) circle (2.4pt);
+    \node[below right, font=\scriptsize] at (1,0) {$1$};
+    \node[below left, font=\scriptsize] at (-1,0) {$-1$};
+    \node[above left, font=\scriptsize] at (0,1) {$i$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

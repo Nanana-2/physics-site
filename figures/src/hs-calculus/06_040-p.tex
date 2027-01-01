@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\sx{1.35}
+  \def\sy{2.2}
+  % Shaded region D under y = sin x
+  \fill[black!12] plot[domain=0:3.14159, samples=80] ({\x*\sx}, {sin(\x r)*\sy}) -- (3.14159*\sx,0) -- (0,0) -- cycle;
+
+  % Axes
+  \draw[->, line width=0.4pt] (-0.4,0) -- (3.7*\sx,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.35) -- (0,1.25*\sy) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\footnotesize] at (0,0) {$O$};
+
+  % Curve y = sin x
+  \draw[domain=0:3.14159, samples=80] plot ({\x*\sx}, {sin(\x r)*\sy});
+
+  % Horizontal slice y = t (e.g. t = 0.65)
+  \def\tval{0.65}
+  \def\alph{0.7076}
+  \def\bet{2.4340}
+  \draw[line width=0.8pt] (0,{\tval*\sy}) -- (3.3*\sx,{\tval*\sy});
+  \draw[line width=1.6pt] ({\alph*\sx},{\tval*\sy}) -- ({\bet*\sx},{\tval*\sy});
+  \node[left, font=\scriptsize] at (0,{\tval*\sy}) {$t$};
+
+  % Dotted verticals
+  \draw[dotted, line width=0.5pt] ({\alph*\sx},0) -- ({\alph*\sx},{\tval*\sy});
+  \draw[dotted, line width=0.5pt] ({\bet*\sx},0) -- ({\bet*\sx},{\tval*\sy});
+  \draw[dashed, line width=0.5pt] ({1.5708*\sx},0) -- ({1.5708*\sx},\sy);
+
+  \fill ({\alph*\sx},{\tval*\sy}) circle (1.5pt);
+  \fill ({\bet*\sx},{\tval*\sy}) circle (1.5pt);
+
+  \node[below, font=\scriptsize] at ({\alph*\sx},0) {$\alpha(t)$};
+  \node[below, font=\scriptsize] at ({1.5708*\sx},0) {$\frac{\pi}{2}$};
+  \node[below, font=\scriptsize] at ({\bet*\sx},0) {$\beta(t)$};
+  \node[below, font=\scriptsize] at ({3.14159*\sx},0) {$\pi$};
+  \node[above right, font=\scriptsize] at ({2.1*\sx},{0.88*\sy}) {$y=\sin x$};
+\end{tikzpicture}
+\end{document}

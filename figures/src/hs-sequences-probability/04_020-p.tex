@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (A) at (1.9,3.1);
+  \coordinate (B) at (0.3,0.4);
+  \coordinate (C) at (3.6,0.2);
+  \coordinate (D) at (2.4,1.35);
+
+  % Tetrahedron edges
+  \draw[dashed, line width=0.5pt] (B) -- (D);
+  \draw[dashed, line width=0.5pt] (C) -- (D);
+  \draw[line width=0.6pt] (B) -- (C);
+  \draw[line width=0.6pt] (A) -- (B);
+  \draw[line width=0.6pt] (A) -- (C);
+  \draw[line width=0.6pt] (A) -- (D);
+
+  % Transition arrows from A
+  \draw[->, line width=1.0pt, bend right=16] (1.72,2.9) to node[left, font=\scriptsize] {$\frac{1}{3}$} (0.4,0.62);
+  \draw[->, line width=1.0pt, bend left=16] (2.08,2.9) to node[right, font=\scriptsize] {$\frac{1}{3}$} (3.5,0.42);
+  \draw[->, line width=1.0pt, bend left=14] (2.02,2.85) to node[right, font=\scriptsize, pos=0.58] {$\frac{1}{3}$} (2.42,1.55);
+
+  % Vertices
+  \fill (A) circle (1.8pt) node[above, font=\footnotesize] {$A$};
+  \fill (B) circle (1.6pt) node[below left, font=\footnotesize] {$B$};
+  \fill (C) circle (1.6pt) node[below right, font=\footnotesize] {$C$};
+  \fill (D) circle (1.6pt) node[right, font=\footnotesize] {$D$};
+\end{tikzpicture}
+\end{document}
