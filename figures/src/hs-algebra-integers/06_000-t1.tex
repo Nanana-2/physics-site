@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.6,0) -- (5.0,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.5) -- (0,3.2) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Interpolating quadratic through (1, 1.0), (2.4, 2.3), (4.0, 1.4):
+  % Let's use smooth parabola y = -0.58*(x - 2.35)^2 + 2.35
+  \draw[line width=1.0pt, domain=0.45:4.45, samples=80]
+    plot (\x, {-0.58*(\x - 2.35)*(\x - 2.35) + 2.35});
+
+  \pgfmathsetmacro{\ya}{-0.58*(0.9 - 2.35)*(0.9 - 2.35) + 2.35}
+  \pgfmathsetmacro{\yb}{-0.58*(2.5 - 2.35)*(2.5 - 2.35) + 2.35}
+  \pgfmathsetmacro{\yc}{-0.58*(4.0 - 2.35)*(4.0 - 2.35) + 2.35}
+
+  \draw[dashed, line width=0.5pt, black!60] (0.9,0) -- (0.9,\ya);
+  \draw[dashed, line width=0.5pt, black!60] (2.5,0) -- (2.5,\yb);
+  \draw[dashed, line width=0.5pt, black!60] (4.0,0) -- (4.0,\yc);
+
+  \fill (0.9,\ya) circle (2.0pt) node[above left, font=\scriptsize] {$(x_0, y_0)$};
+  \fill (2.5,\yb) circle (2.0pt) node[above, font=\scriptsize] {$(x_1, y_1)$};
+  \fill (4.0,\yc) circle (2.0pt) node[above right, font=\scriptsize] {$(x_2, y_2)$};
+
+  \node[below, font=\scriptsize] at (0.9,0) {$x_0$};
+  \node[below, font=\scriptsize] at (2.5,0) {$x_1$};
+  \node[below, font=\scriptsize] at (4.0,0) {$x_2$};
+  \node[right, font=\footnotesize] at (3.25,2.1) {$y = P(x)$};
+\end{tikzpicture}
+\end{document}

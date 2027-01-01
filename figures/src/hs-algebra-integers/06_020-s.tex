@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.8,0) -- (4.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.2) -- (0,2.6) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Nodes x=0.8, 2.2, 3.6 scaled nicely: map domain [0, 2] -> [0.8, 3.6], unit step = 1.4, height 1 -> 1.8
+  % L0(u) = (u-1)(u-2)/2, L1(u) = -u(u-2), L2(u) = u(u-1)/2
+  \draw[line width=1.0pt, domain=-0.25:2.25, samples=80]
+    plot ({0.8 + 1.4*\x}, {1.8*(0.5*(\x-1)*(\x-2))});
+  \draw[dashed, line width=0.85pt, black!70, domain=-0.25:2.25, samples=80]
+    plot ({0.8 + 1.4*\x}, {1.8*(-\x*(\x-2))});
+  \draw[dotted, line width=0.95pt, black!60, domain=-0.25:2.25, samples=80]
+    plot ({0.8 + 1.4*\x}, {1.8*(0.5*\x*(\x-1))});
+
+  \draw[dashed, line width=0.4pt, black!45] (0,1.8) -- (3.8,1.8);
+  \node[left, font=\scriptsize] at (0,1.8) {$1$};
+
+  \fill (0.8,1.8) circle (2.0pt);
+  \fill (2.2,1.8) circle (2.0pt);
+  \fill (3.6,1.8) circle (2.0pt);
+  \fill (0.8,0) circle (1.6pt);
+  \fill (2.2,0) circle (1.6pt);
+  \fill (3.6,0) circle (1.6pt);
+
+  \node[below, font=\scriptsize] at (0.8,0) {$x_0$};
+  \node[below, font=\scriptsize] at (2.2,0) {$x_1$};
+  \node[below, font=\scriptsize] at (3.6,0) {$x_2$};
+
+  \node[above right, font=\scriptsize] at (0.8,1.85) {$L_0(x)$};
+  \node[above, font=\scriptsize] at (2.2,1.88) {$L_1(x)$};
+  \node[above left, font=\scriptsize] at (3.6,1.85) {$L_2(x)$};
+\end{tikzpicture}
+\end{document}

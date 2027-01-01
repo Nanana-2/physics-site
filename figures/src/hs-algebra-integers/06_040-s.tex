@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Young's inequality area proof: y = x^{p-1} (use y = 0.25*x^2 for p=3, q=3/2)
+  % Let a = 2.6, b = 2.4 -> curve hits b at x = sqrt(9.6)=3.098 > a
+  \fill[black!12] (0,0) -- plot[domain=0:2.6, samples=60] (\x, {0.25*\x*\x}) -- (2.6,0) -- cycle;
+  \fill[black!22] (0,0) -- (0,2.4) -- (3.098,2.4) -- plot[domain=3.098:0, samples=60] (\x, {0.25*\x*\x}) -- cycle;
+
+  % Axes
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.2,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.2) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Curve y = x^{p-1}
+  \draw[line width=1.0pt, domain=0:3.45, samples=80]
+    plot (\x, {0.25*\x*\x});
+  \node[right, font=\footnotesize] at (3.4,2.85) {$y = x^{p-1}$};
+
+  % Rectangle a x b
+  \draw[dashed, line width=0.7pt] (2.6,0) -- (2.6,2.4) -- (0,2.4);
+  \draw[dashed, line width=0.5pt, black!60] (3.098,0) -- (3.098,2.4);
+
+  \node[below, font=\scriptsize] at (2.6,0) {$a$};
+  \node[left, font=\scriptsize] at (0,2.4) {$b$};
+  \node[below, font=\scriptsize] at (3.25,0) {$b^{q-1}$};
+
+  \node[font=\footnotesize] at (1.9,0.45) {$\dfrac{a^p}{p}$};
+  \node[font=\footnotesize] at (1.05,1.65) {$\dfrac{b^q}{q}$};
+\end{tikzpicture}
+\end{document}
