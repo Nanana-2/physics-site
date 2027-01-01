@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Axes: Real and Imaginary
+  \draw[->, line width=0.4pt] (-0.8,0) -- (3.6,0) node[right, font=\footnotesize] {$\mathrm{Re}$};
+  \draw[->, line width=0.4pt] (0,-2.3) -- (0,2.3) node[above, font=\footnotesize] {$\mathrm{Im}$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Points z = a + bi and \bar{z} = a - bi
+  \def\ax{2.3}
+  \def\by{1.5}
+  \draw[dashed, line width=0.5pt, black!60] (\ax,0) -- (\ax,\by);
+  \draw[dashed, line width=0.5pt, black!60] (0,\by) -- (\ax,\by);
+  \draw[dashed, line width=0.5pt, black!60] (\ax,0) -- (\ax,-\by);
+  \draw[dashed, line width=0.5pt, black!60] (0,-\by) -- (\ax,-\by);
+
+  \draw[->, line width=1.0pt] (0,0) -- (\ax,\by);
+  \draw[->, line width=1.0pt] (0,0) -- (\ax,-\by);
+
+  \fill (\ax,\by) circle (2.0pt) node[above right, font=\footnotesize] {$z = a + bi$};
+  \fill (\ax,-\by) circle (2.0pt) node[below right, font=\footnotesize] {$\overline{z} = a - bi$};
+
+  \node[below right, font=\scriptsize] at (\ax,0) {$a$};
+  \node[left, font=\scriptsize] at (0,\by) {$b$};
+  \node[left, font=\scriptsize] at (0,-\by) {$-b$};
+\end{tikzpicture}
+\end{document}
