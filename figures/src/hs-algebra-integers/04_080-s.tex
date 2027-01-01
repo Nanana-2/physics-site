@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.45]
+  % Axes
+  \draw[->, line width=0.4pt] (-3.2,0) -- (7.6,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-4.2) -- (0,6.6) node[above, font=\footnotesize] {$y$};
+  \node[above right, font=\scriptsize] at (0,0) {$O$};
+
+  % Asymptotes x = 2 and y = 1
+  \draw[dashed, line width=0.45pt, black!60] (2,-4.0) -- (2,6.3) node[above, font=\scriptsize] {$x=2$};
+  \draw[dashed, line width=0.45pt, black!60] (-3.0,1) -- (7.3,1) node[right, font=\scriptsize] {$y=1$};
+
+  % Hyperbola (x - 2)(y - 1) = 4
+  \draw[line width=0.95pt, domain=2.76:7.1, samples=80] plot (\x, {1 + 4/(\x - 2)});
+  \draw[line width=0.95pt, domain=-3.0:1.2, samples=80] plot (\x, {1 + 4/(\x - 2)});
+
+  % Integer lattice points
+  \fill (3,5) circle (3.2pt) node[above right, font=\scriptsize] {$(3,5)$};
+  \fill (4,3) circle (3.2pt) node[above right, font=\scriptsize] {$(4,3)$};
+  \fill (6,2) circle (3.2pt) node[above right, font=\scriptsize] {$(6,2)$};
+  \fill (1,-3) circle (3.2pt) node[below left, font=\scriptsize] {$(1,-3)$};
+  \fill (0,-1) circle (3.2pt) node[below left, font=\scriptsize] {$(0,-1)$};
+  \fill (-2,0) circle (3.2pt) node[above left, font=\scriptsize] {$(-2,0)$};
+\end{tikzpicture}
+\end{document}

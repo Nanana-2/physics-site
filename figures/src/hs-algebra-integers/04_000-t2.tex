@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{1.65}
+  % Faint circle for mod 5 residue classes
+  \draw[dashed, line width=0.45pt, black!45] (0,0) circle (\R);
+
+  % 5 residue nodes at angles 90, 18, -54, -126, 162
+  \foreach \k/\ang in {0/90, 1/18, 2/-54, 3/-126, 4/162} {
+    \coordinate (N\k) at (\ang:\R);
+  }
+
+  % Cycle arrows: 1 -> 2 -> 4 -> 3 -> 1 under multiplication by 2 (mod 5)
+  \draw[->, line width=0.95pt, shorten >=11pt, shorten <=11pt] (N1) to[bend left=18] (N2);
+  \draw[->, line width=0.95pt, shorten >=11pt, shorten <=11pt] (N2) to[bend left=14] (N4);
+  \draw[->, line width=0.95pt, shorten >=11pt, shorten <=11pt] (N4) to[bend left=14] (N3);
+  \draw[->, line width=0.95pt, shorten >=11pt, shorten <=11pt] (N3) to[bend left=18] (N1);
+
+  % Draw node circles on top
+  \foreach \k in {0,1,2,3,4} {
+    \fill[white] (N\k) circle (9.5pt);
+    \draw[line width=0.8pt] (N\k) circle (9.5pt);
+    \node[font=\footnotesize] at (N\k) {$\k$};
+  }
+
+  % Label below circle without overlapping arrows
+  \node[font=\scriptsize] at (0,-2.15) {$\times 2 \pmod{5}$};
+\end{tikzpicture}
+\end{document}
