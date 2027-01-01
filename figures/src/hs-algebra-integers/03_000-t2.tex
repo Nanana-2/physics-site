@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.3}
+  \def\xj{0.9} % a = R + xj, b = R - xj -> sqrt(ab) = sqrt(R^2 - xj^2)
+  \pgfmathsetmacro{\yh}{sqrt(\R*\R - \xj*\xj)}
+
+  % Semicircle
+  \draw[line width=0.95pt] (\R,0) arc (0:180:\R);
+  \draw[line width=0.8pt] (-\R,0) -- (\R,0);
+
+  % Radius from center O=(0,0) to P=(\xj,\yh)
+  \draw[dashed, line width=0.65pt] (0,0) -- (\xj,\yh);
+  % Altitude from (\xj,0) to P=(\xj,\yh)
+  \draw[line width=1.05pt] (\xj,0) -- (\xj,\yh);
+
+  % Right angle mark at (\xj,0)
+  \draw[line width=0.45pt] (\xj,0.22) -- (\xj-0.22,0.22) -- (\xj-0.22,0);
+
+  \fill (0,0) circle (1.5pt) node[below, font=\scriptsize] {$O$};
+  \fill (\xj,\yh) circle (1.5pt) node[above right, font=\scriptsize] {$P$};
+
+  % Labels for a, b, (a+b)/2, sqrt(ab)
+  \draw[<->, line width=0.45pt] (-\R,-0.45) -- (\xj,-0.45) node[midway, below, font=\scriptsize] {$a$};
+  \draw[<->, line width=0.45pt] (\xj,-0.45) -- (\R,-0.45) node[midway, below, font=\scriptsize] {$b$};
+  \node[left, font=\scriptsize] at ({\xj*0.45},{\yh*0.58}) {$\frac{a+b}{2}$};
+  \node[right, font=\scriptsize] at (\xj,{\yh*0.48}) {$\sqrt{ab}$};
+\end{tikzpicture}
+\end{document}

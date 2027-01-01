@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  \def\dx{0.46}
+  \def\dy{0.62}
+  % Pascal's triangle rows n=0..4
+  \node[font=\footnotesize] at (0,0) {$1$};
+
+  \node[font=\footnotesize] at (-1*\dx,-1*\dy) {$1$};
+  \node[font=\footnotesize] at (1*\dx,-1*\dy) {$1$};
+
+  \node[font=\footnotesize] at (-2*\dx,-2*\dy) {$1$};
+  \node[font=\footnotesize] at (0,-2*\dy) {$2$};
+  \node[font=\footnotesize] at (2*\dx,-2*\dy) {$1$};
+
+  \node[font=\footnotesize] at (-3*\dx,-3*\dy) {$1$};
+  \node[font=\footnotesize] at (-1*\dx,-3*\dy) {$3$};
+  \node[font=\footnotesize] at (1*\dx,-3*\dy) {$3$};
+  \node[font=\footnotesize] at (3*\dx,-3*\dy) {$1$};
+
+  \node[font=\footnotesize] at (-4*\dx,-4*\dy) {$1$};
+  \node[font=\footnotesize] at (-2*\dx,-4*\dy) {$4$};
+  \node[font=\footnotesize] at (0,-4*\dy) {$6$};
+  \node[font=\footnotesize] at (2*\dx,-4*\dy) {$4$};
+  \node[font=\footnotesize] at (4*\dx,-4*\dy) {$1$};
+
+  % Highlight addition 3 + 3 = 6
+  \draw[line width=0.6pt, ->] (-0.85*\dx,-3*\dy-0.18) -- (-0.15*\dx,-4*\dy+0.18);
+  \draw[line width=0.6pt, ->] (0.85*\dx,-3*\dy-0.18) -- (0.15*\dx,-4*\dy+0.18);
+
+  % Row labels on left
+  \foreach \r in {0,1,2,3,4} {
+    \node[left, font=\scriptsize, black!65] at (-4.9*\dx,-\r*\dy) {$n=\r$};
+  }
+\end{tikzpicture}
+\end{document}
