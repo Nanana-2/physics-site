@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{1.75}
+  % Vertices 1, omega, omega^2
+  \coordinate (Z0) at (0:\R);
+  \coordinate (Z1) at (120:\R);
+  \coordinate (Z2) at (240:\R);
+
+  \fill[black!8] (Z0) -- (Z1) -- (Z2) -- cycle;
+
+  \draw[->, line width=0.4pt] (-2.3,0) -- (2.5,0) node[right, font=\footnotesize] {$\mathrm{Re}$};
+  \draw[->, line width=0.4pt] (0,-2.2) -- (0,2.2) node[above, font=\footnotesize] {$\mathrm{Im}$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Unit circle
+  \draw[dashed, line width=0.55pt, black!60] (0,0) circle (\R);
+  \draw[line width=0.95pt] (Z0) -- (Z1) -- (Z2) -- cycle;
+
+  \fill (Z0) circle (2.0pt) node[above right, font=\footnotesize] {$1$};
+  \fill (Z1) circle (2.0pt) node[above left, font=\footnotesize] {$\omega$};
+  \fill (Z2) circle (2.0pt) node[below left, font=\footnotesize] {$\omega^2$};
+\end{tikzpicture}
+\end{document}

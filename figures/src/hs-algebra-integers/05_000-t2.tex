@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Tangent cubic y = 0.4*(x-1)^2*(x+1.5) = 0.4*(x^3 - 0.5x^2 - 2x + 1.5)
+  % Double root at x = 1, simple root at x = -1.5
+  \draw[->, line width=0.4pt] (-2.3,0) -- (2.5,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.9) -- (0,2.2) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=1.0pt, domain=-1.78:2.1, samples=100] plot (\x, {0.45*(\x-1)*(\x-1)*(\x+1.5)});
+
+  % Tangent mark at double root (1, 0)
+  \fill (1,0) circle (2.0pt);
+  \node[above, font=\scriptsize] at (1,0.10) {$\alpha$};
+  \node[below, font=\scriptsize] at (1.45,-0.50) {$f(\alpha)=0,\; f'(\alpha)=0$};
+  \draw[->, line width=0.4pt, black!70] (1.30,-0.46) -- (1.03,-0.08);
+
+  % Simple root at (-1.5, 0)
+  \fill (-1.5,0) circle (2.0pt);
+  \node[below right, font=\scriptsize] at (-1.5,-0.06) {$\beta$};
+\end{tikzpicture}
+\end{document}
