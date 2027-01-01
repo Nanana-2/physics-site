@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Number line for |x - a| < d
+  \draw[->, line width=0.4pt] (-0.5,0) -- (5.5,0) node[right, font=\footnotesize] {$x$};
+  \def\aa{2.5}
+  \def\dd{1.35}
+
+  \draw[line width=1.6pt] ({\aa-\dd},0) -- ({\aa+\dd},0);
+  \fill[white] ({\aa-\dd},0) circle (2.2pt);
+  \draw[line width=0.8pt] ({\aa-\dd},0) circle (2.2pt);
+  \fill[white] ({\aa+\dd},0) circle (2.2pt);
+  \draw[line width=0.8pt] ({\aa+\dd},0) circle (2.2pt);
+  \fill (\aa,0) circle (1.8pt);
+
+  \node[below, font=\scriptsize] at ({\aa-\dd},-0.06) {$a - d$};
+  \node[below, font=\scriptsize] at (\aa,-0.06) {$a$};
+  \node[below, font=\scriptsize] at ({\aa+\dd},-0.06) {$a + d$};
+
+  \draw[<->, line width=0.55pt] ({\aa-\dd},0.48) -- (\aa,0.48) node[midway, above, font=\scriptsize] {$d$};
+  \draw[<->, line width=0.55pt] (\aa,0.48) -- ({\aa+\dd},0.48) node[midway, above, font=\scriptsize] {$d$};
+\end{tikzpicture}
+\end{document}

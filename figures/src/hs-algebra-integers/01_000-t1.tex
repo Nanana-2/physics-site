@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.9pt]
+  \def\a{2.3}
+  \def\b{1.15}
+  \def\L{\a+\b}
+
+  \fill[black!12] (0,\b) rectangle (\a,\L);
+  \draw[line width=0.9pt] (0,0) rectangle (\L,\L);
+  \draw[line width=0.7pt] (\a,0) -- (\a,\L);
+  \draw[line width=0.7pt] (0,\b) -- (\L,\b);
+
+  \node[font=\footnotesize] at ({\a/2},{\b+\a/2}) {$a^2$};
+  \node[font=\footnotesize] at ({\a+\b/2},{\b+\a/2}) {$ab$};
+  \node[font=\footnotesize] at ({\a/2},{\b/2}) {$ab$};
+  \node[font=\footnotesize] at ({\a+\b/2},{\b/2}) {$b^2$};
+
+  \node[above, font=\scriptsize] at ({\a/2},\L) {$a$};
+  \node[above, font=\scriptsize] at ({\a+\b/2},\L) {$b$};
+  \node[left, font=\scriptsize] at (0,{\b+\a/2}) {$a$};
+  \node[left, font=\scriptsize] at (0,{\b/2}) {$b$};
+\end{tikzpicture}
+\end{document}
