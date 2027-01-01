@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Three configurations side-by-side (a=-1, a=1, a=5/4)
+  \begin{scope}[xshift=-2.3cm, scale=0.65]
+    \draw[->, line width=0.4pt] (-1.5,0) -- (1.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.3) -- (0,2.5) node[above, font=\scriptsize] {$y$};
+    \draw[domain=-1.45:1.45, samples=40] plot (\x, {\x*\x});
+    \draw[dashed, line width=0.75pt] (0,-1) circle (1);
+    \fill (0,0) circle (2.2pt);
+    \node[below, font=\scriptsize] at (0,-2.45) {$a=-1$};
+  \end{scope}
+
+  \begin{scope}[xshift=0cm, scale=0.65]
+    \draw[->, line width=0.4pt] (-1.5,0) -- (1.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.6) -- (0,2.5) node[above, font=\scriptsize] {$y$};
+    \draw[domain=-1.45:1.45, samples=40] plot (\x, {\x*\x});
+    \draw[dashed, line width=0.75pt] (0,1) circle (1);
+    \fill (0,0) circle (2.2pt);
+    \fill (-1,1) circle (2.2pt);
+    \fill (1,1) circle (2.2pt);
+    \node[below, font=\scriptsize] at (0,-0.75) {$a=1$};
+  \end{scope}
+
+  \begin{scope}[xshift=2.3cm, scale=0.65]
+    \draw[->, line width=0.4pt] (-1.5,0) -- (1.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.6) -- (0,2.5) node[above, font=\scriptsize] {$y$};
+    \draw[domain=-1.45:1.45, samples=40] plot (\x, {\x*\x});
+    \draw[dashed, line width=0.75pt] (0,1.25) circle (1);
+    \fill (-0.866,0.75) circle (2.2pt);
+    \fill (0.866,0.75) circle (2.2pt);
+    \node[below, font=\scriptsize] at (0,-0.75) {$a=\tfrac{5}{4}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

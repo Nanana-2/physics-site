@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.52]
+    \draw[->, line width=0.4pt] (-4.5,0) -- (7.0,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-1.0) -- (0,7.5) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % l: x - 2y + 4 = 0 => y = 0.5x + 2
+    \draw[line width=0.9pt] (-4.2,-0.1) -- (6.5,5.25) node[right, font=\scriptsize] {$l$};
+    % Perp line y = -2x + 4
+    \draw[dashed, line width=0.65pt] (-1.0,6.0) -- (2.5,-1.0);
+
+    \coordinate (P) at (5,2);
+    \coordinate (Q) at (3,6);
+    \coordinate (M) at (4,4);
+    \draw[dashed, line width=0.7pt] (P) -- (Q);
+    \draw[line width=0.5pt] (M) ++(-0.35,-0.175) -- ++(-0.175,0.35) -- ++(0.35,0.175);
+
+    \fill (P) circle (2.8pt) node[below right, font=\scriptsize] {$P(5,2)$};
+    \fill (Q) circle (2.8pt) node[above, font=\scriptsize] {$Q(3,6)$};
+    \fill (M) circle (2.5pt) node[right, font=\scriptsize] {$M(4,4)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

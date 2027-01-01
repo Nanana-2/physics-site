@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.58]
+    \draw[->, line width=0.4pt] (-3.8,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-3.8) -- (0,4.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % x^2+y^2=10 -> r=3.162
+    \draw (0,0) circle (3.162);
+    \coordinate (P) at (4,2);
+    \coordinate (T1) at (1,3);
+    \coordinate (T2) at (3,-1);
+
+    % Tangents y = -1/3 x + 10/3 and y = 3x - 10
+    \draw (-1.2,3.733) -- (4.6,1.8);
+    \draw (2.2,-3.4) -- (4.5,3.5);
+    \draw[dashed, line width=0.75pt] (T1) -- (T2);
+    \draw[dotted, line width=0.65pt] (0,0) -- (P);
+    \draw[dotted, line width=0.65pt] (0,0) -- (T1);
+    \draw[dotted, line width=0.65pt] (0,0) -- (T2);
+
+    \fill (P) circle (2.6pt) node[right, font=\scriptsize] {$P(4,2)$};
+    \fill (T1) circle (2.6pt) node[above, font=\scriptsize] {$T_1(1,3)$};
+    \fill (T2) circle (2.6pt) node[below right, font=\scriptsize] {$T_2(3,-1)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
