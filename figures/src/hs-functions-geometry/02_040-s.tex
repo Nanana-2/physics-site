@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-1.2,0) -- (3.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.5) -- (0,3.0) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % k = 1: y = x^2 - 2x + 3 = (x-1)^2 + 2 (scaled y*0.45)
+  \draw[line width=1.05pt, domain=-0.8:2.8, samples=60]
+    plot (\x, {0.45*((\x-1)*(\x-1) + 2)});
+  \node[right, font=\scriptsize] at (2.7,2.3) {$k > 0,\; D < 0$};
+
+  % k = 0: y = 3
+  \draw[dashed, line width=0.8pt, black!70] (-0.9,1.35) -- (3.2,1.35);
+  \node[left, font=\scriptsize] at (0,1.35) {$3$};
+  \node[right, font=\scriptsize] at (3.2,1.35) {$k = 0$};
+
+  \draw[dashed, line width=0.45pt, black!55] (1,0) -- (1,0.9);
+  \fill (1,0.9) circle (2.0pt);
+  \node[below, font=\scriptsize] at (1,0) {$1$};
+\end{tikzpicture}
+\end{document}

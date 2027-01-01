@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % D > 0
+  \begin{scope}[yshift=3.8cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.8,0) -- (2.2,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=-1.35:1.35, samples=50] plot (\x, {0.9*\x*\x - 0.8});
+    \fill (-0.943,0) circle (2.0pt);
+    \fill (0.943,0) circle (2.0pt);
+    \node[below left, font=\scriptsize] at (-0.943,0) {$\alpha$};
+    \node[below right, font=\scriptsize] at (0.943,0) {$\beta$};
+    \node[font=\scriptsize] at (-0.45,0.45) {$+$};
+    \node[font=\scriptsize] at (0.45,0.45) {$+$};
+    \node[font=\scriptsize] at (0,-0.45) {$-$};
+    \node[right, font=\scriptsize] at (1.55,1.0) {$D > 0$};
+  \end{scope}
+
+  % D = 0
+  \begin{scope}[yshift=1.9cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.8,0) -- (2.2,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=-1.2:1.2, samples=50] plot (\x, {0.9*\x*\x});
+    \fill (0,0) circle (2.0pt);
+    \node[below, font=\scriptsize] at (0,-0.05) {$\alpha$};
+    \node[font=\scriptsize] at (-0.65,0.55) {$+$};
+    \node[font=\scriptsize] at (0.65,0.55) {$+$};
+    \node[right, font=\scriptsize] at (1.55,0.8) {$D = 0$};
+  \end{scope}
+
+  % D < 0
+  \begin{scope}[yshift=0.0cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.8,0) -- (2.2,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=-1.15:1.15, samples=50] plot (\x, {0.9*\x*\x + 0.45});
+    \node[font=\scriptsize] at (0,0.95) {$+$};
+    \node[right, font=\scriptsize] at (1.55,0.8) {$D < 0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

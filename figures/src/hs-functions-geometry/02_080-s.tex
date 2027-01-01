@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top panel: two roots in (-1, 4)
+  \begin{scope}[yshift=3.1cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.2,0) -- (4.6,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=0.55:4.15, samples=55] plot (\x, {0.6*(\x-2.4)*(\x-2.4) - 0.75});
+    \draw[dashed, line width=0.5pt, black!60] (0.8,0) -- (0.8,0.786);
+    \draw[dashed, line width=0.5pt, black!60] (4.0,0) -- (4.0,0.786);
+    \draw[dashed, line width=0.5pt, black!60] (2.4,-0.75) -- (2.4,1.6);
+    \fill (0.8,0.786) circle (2.0pt);
+    \fill (4.0,0.786) circle (2.0pt);
+    \fill (1.28,0) circle (1.9pt);
+    \fill (3.52,0) circle (1.9pt);
+    \node[below, font=\scriptsize] at (0.8,0) {$-1$};
+    \node[below, font=\scriptsize] at (4.0,0) {$4$};
+    \node[above, font=\scriptsize] at (2.4,1.6) {$x = a$};
+    \node[left, font=\scriptsize] at (0.8,0.95) {$g(-1) > 0$};
+    \node[right, font=\scriptsize] at (4.0,0.95) {$g(4) > 0$};
+  \end{scope}
+
+  % Bottom panel: one root in [0, 3] with g(0)*g(3) < 0
+  \begin{scope}[yshift=0.0cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.2,0) -- (4.6,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=-0.65:3.8, samples=55] plot (\x, {0.42*(\x-1.9)*(\x-1.9) - 1.15});
+    \draw[dashed, line width=0.5pt, black!60] (0.5,0) -- (0.5,-0.326);
+    \draw[dashed, line width=0.5pt, black!60] (3.9,0) -- (3.9,0.53);
+    \fill (0.5,-0.326) circle (2.0pt);
+    \fill (3.9,0.53) circle (2.0pt);
+    \fill (3.55,0) circle (1.9pt);
+    \node[above, font=\scriptsize] at (0.5,0) {$0$};
+    \node[below, font=\scriptsize] at (3.9,0) {$3$};
+    \node[below left, font=\scriptsize] at (0.5,-0.35) {$g(0) < 0$};
+    \node[above left, font=\scriptsize] at (3.9,0.65) {$g(3) > 0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

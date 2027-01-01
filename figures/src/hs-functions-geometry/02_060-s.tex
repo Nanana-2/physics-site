@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % (1) ax^2 + bx + c > 0 on (-1, 3) -> opens downward
+  \begin{scope}[yshift=2.6cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.8,0) -- (3.8,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=-1.35:3.35, samples=55] plot (\x, {-0.45*(\x+1)*(\x-3)});
+    \draw[line width=1.5pt] (-1,0) -- (3,0);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (-1,0) circle (2.2pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (3,0) circle (2.2pt);
+    \node[below left, font=\scriptsize] at (-1,0) {$-1$};
+    \node[below right, font=\scriptsize] at (3,0) {$3$};
+    \node[font=\scriptsize] at (1,0.85) {$+$};
+    \node[right, font=\scriptsize] at (2.8,1.3) {(1)\; $a < 0$};
+  \end{scope}
+
+  % (2) ax^2 + bx + c < 0 on x < 1, x > 2 -> opens downward
+  \begin{scope}[yshift=0.0cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.8,0) -- (3.8,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=-0.3:3.3, samples=55] plot (\x, {-1.1*(\x-1)*(\x-2)});
+    \draw[line width=1.5pt] (-1.5,0) -- (1,0);
+    \draw[line width=1.5pt] (2,0) -- (3.5,0);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (1,0) circle (2.2pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (2,0) circle (2.2pt);
+    \node[above left, font=\scriptsize] at (1,0) {$1$};
+    \node[above right, font=\scriptsize] at (2,0) {$2$};
+    \node[font=\scriptsize] at (0.1,-0.8) {$-$};
+    \node[font=\scriptsize] at (2.9,-0.8) {$-$};
+    \node[right, font=\scriptsize] at (2.8,0.85) {(2)\; $a < 0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

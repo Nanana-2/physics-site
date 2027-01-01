@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[xscale=0.72, yscale=1.1]
+    \draw[->, line width=0.4pt] (-3.2,0) -- (3.4,0) node[right, font=\footnotesize] {$x$};
+    \draw[->, line width=0.4pt] (0,-1.1) -- (0,2.1) node[above, font=\footnotesize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % y = (2x + 1)/(x^2 + 1)
+    \draw[line width=1.05pt, domain=-3.0:3.0, samples=90]
+      plot (\x, {(2*\x + 1)/(\x*\x + 1)});
+
+    % Max at x = (-1 + sqrt(5))/2 = 0.618, y = (1 + sqrt(5))/2 = 1.618
+    % Min at x = (-1 - sqrt(5))/2 = -1.618, y = (1 - sqrt(5))/2 = -0.618
+    \draw[dashed, line width=0.65pt, black!70] (-2.9,1.618) -- (2.9,1.618);
+    \draw[dashed, line width=0.65pt, black!70] (-2.9,-0.618) -- (2.9,-0.618);
+
+    \fill (0.618,1.618) circle (2.0pt);
+    \fill (-1.618,-0.618) circle (2.0pt);
+
+    \node[above left, font=\scriptsize] at (0,1.62) {$\frac{1+\sqrt{5}}{2}$};
+    \node[below right, font=\scriptsize] at (0,-0.62) {$\frac{1-\sqrt{5}}{2}$};
+    \node[above, font=\scriptsize] at (2.2,1.65) {$y = k$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

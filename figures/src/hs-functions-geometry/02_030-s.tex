@@ -1,0 +1,44 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top-left: (1) (x-2)(x-3) < 0
+  \begin{scope}[xshift=0cm, yshift=2.4cm, scale=0.68]
+    \draw[->, line width=0.4pt] (-0.3,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[line width=1.0pt, domain=0.4:3.2, samples=40] plot (\x, {0.9*(\x-1.2)*(\x-2.4)});
+    \draw[line width=1.5pt] (1.2,0) -- (2.4,0);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (1.2,0) circle (2.2pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (2.4,0) circle (2.2pt);
+    \node[above left, font=\scriptsize] at (1.2,0) {$2$};
+    \node[above right, font=\scriptsize] at (2.4,0) {$3$};
+    \node[above, font=\scriptsize] at (1.8,1.5) {(1)};
+  \end{scope}
+
+  % Top-right: (3) (x-3)^2 <= 0
+  \begin{scope}[xshift=3.4cm, yshift=2.4cm, scale=0.68]
+    \draw[->, line width=0.4pt] (-0.3,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[line width=1.0pt, domain=0.5:3.1, samples=40] plot (\x, {0.7*(\x-1.8)*(\x-1.8)});
+    \fill (1.8,0) circle (2.4pt);
+    \node[below, font=\scriptsize] at (1.8,-0.05) {$3$};
+    \node[above, font=\scriptsize] at (1.8,1.5) {(3)};
+  \end{scope}
+
+  % Bottom-left: (4) x^2 - 2x + 5 < 0
+  \begin{scope}[xshift=0cm, yshift=0.0cm, scale=0.68]
+    \draw[->, line width=0.4pt] (-0.3,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[line width=1.0pt, domain=0.4:3.2, samples=40] plot (\x, {0.7*(\x-1.8)*(\x-1.8) + 0.55});
+    \node[below, font=\scriptsize] at (1.8,-0.05) {$1$};
+    \node[above, font=\scriptsize] at (1.8,1.7) {(4)};
+  \end{scope}
+
+  % Bottom-right: (5) (x-2)^2 > 0
+  \begin{scope}[xshift=3.4cm, yshift=0.0cm, scale=0.68]
+    \draw[->, line width=0.4pt] (-0.3,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[line width=1.0pt, domain=0.5:3.1, samples=40] plot (\x, {0.7*(\x-1.8)*(\x-1.8)});
+    \filldraw[fill=white, draw=black, line width=0.7pt] (1.8,0) circle (2.4pt);
+    \node[below, font=\scriptsize] at (1.8,-0.08) {$2$};
+    \node[above, font=\scriptsize] at (1.8,1.7) {(5)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
