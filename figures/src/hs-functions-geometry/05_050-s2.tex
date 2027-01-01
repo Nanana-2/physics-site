@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.62]
+    \begin{scope}
+      \clip (-1.8,-0.8) rectangle (4.2,4.5);
+      % (x-y+1)(x+y-3) < 0: top sector and bottom sector
+      \fill[black!15] (1,2) -- (-2.5,5.5) -- (4.5,5.5) -- cycle;
+      \fill[black!15] (1,2) -- (-2.5,-1.5) -- (4.5,-1.5) -- cycle;
+    \end{scope}
+    \draw[->, line width=0.4pt] (-1.8,0) -- (4.3,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.8) -- (0,4.6) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dashed, line width=0.8pt] (-1.6,-0.6) -- (3.5,4.5);
+    \draw[dashed, line width=0.8pt] (-1.5,4.5) -- (3.8,-0.8);
+    \fill[white] (1,2) circle (2.4pt);
+    \draw[line width=0.65pt] (1,2) circle (2.4pt);
+    \node[right, font=\scriptsize] at (1.15,2.0) {$(1,2)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

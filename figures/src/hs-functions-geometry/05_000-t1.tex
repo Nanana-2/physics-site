@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.38]
+    \draw[->, line width=0.4pt] (-3.2,0) -- (11.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-4.8) -- (0,5.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Apollonius circle centered at (6,0), r=4
+    \draw (6,0) circle (4);
+    \coordinate (A) at (-2,0);
+    \coordinate (B) at (4,0);
+    \coordinate (P) at (6,4);
+    \draw[dashed, line width=0.7pt] (A) -- (P) -- (B);
+
+    \fill (A) circle (4pt) node[below, font=\scriptsize] {$A$};
+    \fill (B) circle (4pt) node[below, font=\scriptsize] {$B$};
+    \fill (2,0) circle (4pt) node[below left, font=\scriptsize] {$D_1$};
+    \fill (10,0) circle (4pt) node[below right, font=\scriptsize] {$D_2$};
+    \fill (P) circle (4pt) node[above, font=\scriptsize] {$P$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.65]
+    \fill[black!14] (0,0) -- (4,0) -- (0,2) -- cycle;
+    \draw[->, line width=0.4pt] (-0.8,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.8) -- (0,3.6) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw (0,0) -- (4,0) -- (0,2) -- cycle;
+    \draw[dashed, line width=0.75pt] (1,1) circle (0.4472);
+    \draw[dotted, line width=0.7pt] (4,0) arc (0:90:4);
+
+    \fill (1,1) circle (2.2pt) node[below left, font=\scriptsize] {$(1,1)$};
+    \fill (4,0) circle (2.2pt) node[below, font=\scriptsize] {$4$};
+    \fill (0,2) circle (2.2pt) node[left, font=\scriptsize] {$2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

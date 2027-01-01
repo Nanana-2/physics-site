@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.68]
+    \fill[black!15] (1.414,1.414) arc (45:225:2) -- cycle;
+    \draw[->, line width=0.4pt] (-2.6,0) -- (2.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.6) -- (0,2.8) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw (0,0) circle (2);
+    \draw (-2.2,-2.2) -- (2.3,2.3);
+    \node[above right, font=\scriptsize] at (1.5,1.4) {$y=x$};
+    \node[below right, font=\scriptsize] at (1.9,0) {$2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
