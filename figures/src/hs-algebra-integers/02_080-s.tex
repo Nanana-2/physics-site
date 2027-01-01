@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.9pt]
+  \draw[line width=0.75pt] (0,0) rectangle (4.6,3.8);
+  \node[above left, font=\scriptsize] at (4.52,0.08) {$U$};
+
+  \coordinate (CA) at (1.75,2.25);
+  \coordinate (CB) at (2.85,2.25);
+  \coordinate (CC) at (2.30,1.35);
+
+  \begin{scope}
+    \clip (CA) circle (0.98);
+    \clip (CB) circle (0.98);
+    \fill[black!18] (CC) circle (0.98);
+  \end{scope}
+
+  \draw[line width=0.85pt] (CA) circle (0.98);
+  \draw[line width=0.85pt] (CB) circle (0.98);
+  \draw[line width=0.85pt] (CC) circle (0.98);
+
+  \node[font=\footnotesize] at (1.15,2.8) {$A$};
+  \node[font=\footnotesize] at (3.45,2.8) {$B$};
+  \node[font=\footnotesize] at (2.30,0.68) {$C$};
+  \node[font=\scriptsize] at (2.30,1.88) {$x$};
+\end{tikzpicture}
+\end{document}
