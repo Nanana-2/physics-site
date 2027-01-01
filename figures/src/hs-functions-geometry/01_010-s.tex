@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.82]
+  \draw[->, line width=0.4pt] (-2.2,0) -- (2.4,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.8) -- (0,3.2) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % C: y = 2x^2 - 3x + 1
+  \draw[line width=1.1pt, domain=-0.65:2.05, samples=60]
+    plot (\x, {2*\x*\x - 3*\x + 1});
+  \node[right, font=\scriptsize] at (1.9,2.3) {$C$};
+
+  % Cx (x-axis sym): y = -2x^2 + 3x - 1
+  \draw[dashed, line width=0.85pt, black!70, domain=-0.65:2.05, samples=60]
+    plot (\x, {-2*\x*\x + 3*\x - 1});
+  \node[right, font=\scriptsize] at (1.85,-2.1) {$C_x$};
+
+  % Cy (y-axis sym): y = 2x^2 + 3x + 1
+  \draw[dotted, line width=0.95pt, black!70, domain=-2.05:0.65, samples=60]
+    plot (\x, {2*\x*\x + 3*\x + 1});
+  \node[left, font=\scriptsize] at (-1.8,2.3) {$C_y$};
+
+  % CO (origin sym): y = -2x^2 - 3x - 1
+  \draw[dash dot, line width=0.8pt, black!55, domain=-2.05:0.65, samples=60]
+    plot (\x, {-2*\x*\x - 3*\x - 1});
+  \node[left, font=\scriptsize] at (-1.8,-2.1) {$C_O$};
+\end{tikzpicture}
+\end{document}

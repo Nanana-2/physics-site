@@ -1,0 +1,64 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top panel: (1) 0 <= x <= 3
+  \begin{scope}[yshift=4.8cm, xscale=0.65, yscale=0.22]
+    \draw[->, line width=0.4pt] (-1.0,0) -- (5.5,0) node[right, font=\footnotesize] {$x$};
+    \draw[->, line width=0.4pt] (0,-4.5) -- (0,8.0) node[above, font=\footnotesize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    \draw[dashed, line width=0.55pt, black!55, domain=-0.6:0, samples=15] plot (\x, {(\x-2)*(\x-2)-3});
+    \draw[line width=1.1pt, domain=0:3, samples=40] plot (\x, {(\x-2)*(\x-2)-3});
+    \draw[dashed, line width=0.55pt, black!55, domain=3:4.8, samples=25] plot (\x, {(\x-2)*(\x-2)-3});
+    \draw[dashed, line width=0.45pt, black!60] (2,0) -- (2,-3);
+    \draw[dashed, line width=0.45pt, black!60] (3,0) -- (3,-2);
+    \fill (0,1) circle (2.8pt);
+    \fill (2,-3) circle (2.8pt);
+    \fill (3,-2) circle (2.4pt);
+    \node[left, font=\scriptsize] at (0,1) {$1$};
+    \node[above, font=\scriptsize] at (2,0) {$2$};
+    \node[above, font=\scriptsize] at (3,0) {$3$};
+    \node[below, font=\scriptsize] at (2,-3) {$(2, -3)$};
+    \node[right, font=\scriptsize] at (3.7,4.5) {$0 \le x \le 3$};
+  \end{scope}
+
+  % Middle panel: (2) 3 <= x <= 5
+  \begin{scope}[yshift=2.2cm, xscale=0.65, yscale=0.22]
+    \draw[->, line width=0.4pt] (-1.0,0) -- (5.8,0) node[right, font=\footnotesize] {$x$};
+    \draw[->, line width=0.4pt] (0,-4.5) -- (0,8.0) node[above, font=\footnotesize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    \draw[dashed, line width=0.55pt, black!55, domain=-0.6:3, samples=40] plot (\x, {(\x-2)*(\x-2)-3});
+    \draw[line width=1.1pt, domain=3:5, samples=30] plot (\x, {(\x-2)*(\x-2)-3});
+    \draw[dashed, line width=0.45pt, black!60] (3,0) -- (3,-2);
+    \draw[dashed, line width=0.45pt, black!60] (5,0) -- (5,6);
+    \fill (3,-2) circle (2.8pt);
+    \fill (5,6) circle (2.8pt);
+    \node[above, font=\scriptsize] at (2,0) {$2$};
+    \node[above, font=\scriptsize] at (3,0) {$3$};
+    \node[below, font=\scriptsize] at (5,0) {$5$};
+    \node[left, font=\scriptsize] at (5,6) {$(5, 6)$};
+    \node[right, font=\scriptsize] at (3.2,-2.2) {$(3, -2)$};
+    \node[right, font=\scriptsize] at (0.3,5.5) {$3 \le x \le 5$};
+  \end{scope}
+
+  % Bottom panel: (3) -2 <= x <= 1
+  \begin{scope}[yshift=-0.8cm, xscale=0.65, yscale=0.14]
+    \draw[->, line width=0.4pt] (-2.6,0) -- (4.8,0) node[right, font=\footnotesize] {$x$};
+    \draw[->, line width=0.4pt] (0,-4.5) -- (0,15.0) node[above, font=\footnotesize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+    \draw[line width=1.1pt, domain=-2:1, samples=40] plot (\x, {(\x-2)*(\x-2)-3});
+    \draw[dashed, line width=0.55pt, black!55, domain=1:4.6, samples=40] plot (\x, {(\x-2)*(\x-2)-3});
+    \draw[dashed, line width=0.45pt, black!60] (-2,0) -- (-2,13);
+    \draw[dashed, line width=0.45pt, black!60] (1,0) -- (1,-2);
+    \fill (-2,13) circle (3.2pt);
+    \fill (1,-2) circle (3.2pt);
+    \node[below, font=\scriptsize] at (-2,0) {$-2$};
+    \node[above, font=\scriptsize] at (1,0) {$1$};
+    \node[above, font=\scriptsize] at (2,0) {$2$};
+    \node[right, font=\scriptsize] at (-2,13) {$(-2, 13)$};
+    \node[below, font=\scriptsize] at (1,-2) {$(1, -2)$};
+    \node[right, font=\scriptsize] at (1.5,11.0) {$-2 \le x \le 1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
