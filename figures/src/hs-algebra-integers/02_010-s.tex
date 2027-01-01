@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (6.0,0) node[right, font=\footnotesize] {$x$};
+  % Coordinates: -2 -> 0.5, 1 -> 2.7, 3 -> 4.1, 5 -> 5.3
+  \def\xm{0.5}
+  \def\xo{2.7}
+  \def\xt{4.1}
+  \def\xf{5.3}
+
+  % Intersection [1, 3]
+  \fill[black!14] (\xo,0) rectangle (\xt,0.72);
+
+  % A: (-2, 3] at height 0.72
+  \draw[line width=0.9pt] (\xm,0) -- (\xm,0.72) -- (\xt,0.72) -- (\xt,0);
+  \fill[white] (\xm,0) circle (2.2pt);
+  \draw[line width=0.8pt] (\xm,0) circle (2.2pt);
+  \fill (\xt,0) circle (2.0pt);
+  \node[above, font=\scriptsize] at ({(\xm+\xt)/2},0.75) {$A$};
+
+  % B: [1, 5) at height 1.2
+  \draw[line width=0.9pt] (\xo,0) -- (\xo,1.2) -- (\xf,1.2) -- (\xf,0);
+  \fill (\xo,0) circle (2.0pt);
+  \fill[white] (\xf,0) circle (2.2pt);
+  \draw[line width=0.8pt] (\xf,0) circle (2.2pt);
+  \node[above, font=\scriptsize] at ({(\xo+\xf)/2},1.23) {$B$};
+
+  \node[below, font=\scriptsize] at (\xm,-0.06) {$-2$};
+  \node[below, font=\scriptsize] at (\xo,-0.06) {$1$};
+  \node[below, font=\scriptsize] at (\xt,-0.06) {$3$};
+  \node[below, font=\scriptsize] at (\xf,-0.06) {$5$};
+\end{tikzpicture}
+\end{document}

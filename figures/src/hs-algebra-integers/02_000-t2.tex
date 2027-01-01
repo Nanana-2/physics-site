@@ -1,0 +1,17 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.9pt]
+  \draw[line width=0.75pt] (0,0) rectangle (4.6,2.8);
+  \node[above left, font=\scriptsize] at (4.52,0.08) {$U$};
+
+  \fill[black!10] (2.3,1.4) ellipse (1.65 and 1.05);
+  \draw[line width=0.85pt] (2.3,1.4) ellipse (1.65 and 1.05);
+  \fill[black!22] (2.05,1.35) ellipse (0.88 and 0.56);
+  \draw[line width=0.85pt] (2.05,1.35) ellipse (0.88 and 0.56);
+
+  \node[font=\footnotesize] at (2.05,1.35) {$P$};
+  \node[font=\footnotesize] at (3.35,1.85) {$Q$};
+  \node[below, font=\scriptsize] at (2.3,-0.08) {$P \subset Q \iff (p \Longrightarrow q)$};
+\end{tikzpicture}
+\end{document}

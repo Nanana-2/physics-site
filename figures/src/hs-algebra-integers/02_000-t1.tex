@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.9pt]
+  % Left panel: A \cap B shaded
+  \begin{scope}[shift={(0,0)}]
+    \draw[line width=0.75pt] (0,0) rectangle (3.1,2.2);
+    \node[above left, font=\scriptsize] at (3.05,0.05) {$U$};
+    \begin{scope}
+      \clip (1.15,1.1) circle (0.72);
+      \fill[black!15] (1.95,1.1) circle (0.72);
+    \end{scope}
+    \draw[line width=0.8pt] (1.15,1.1) circle (0.72);
+    \draw[line width=0.8pt] (1.95,1.1) circle (0.72);
+    \node[font=\scriptsize] at (0.80,1.1) {$A$};
+    \node[font=\scriptsize] at (2.30,1.1) {$B$};
+    \node[below, font=\scriptsize] at (1.55,-0.08) {$A \cap B$};
+  \end{scope}
+
+  % Right panel: \overline{A \cup B} = \overline{A} \cap \overline{B} shaded
+  \begin{scope}[shift={(3.75,0)}]
+    \fill[black!15] (0,0) rectangle (3.1,2.2);
+    \fill[white] (1.15,1.1) circle (0.72);
+    \fill[white] (1.95,1.1) circle (0.72);
+    \draw[line width=0.75pt] (0,0) rectangle (3.1,2.2);
+    \draw[line width=0.8pt] (1.15,1.1) circle (0.72);
+    \draw[line width=0.8pt] (1.95,1.1) circle (0.72);
+    \node[above left, font=\scriptsize] at (3.05,0.05) {$U$};
+    \node[font=\scriptsize] at (0.80,1.1) {$A$};
+    \node[font=\scriptsize] at (2.30,1.1) {$B$};
+    \node[below, font=\scriptsize] at (1.55,-0.08) {$\overline{A \cup B} = \overline{A} \cap \overline{B}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
