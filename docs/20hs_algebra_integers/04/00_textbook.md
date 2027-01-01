@@ -80,7 +80,11 @@ $$
 $a \equiv b \pmod{m}$ かつ $c \equiv d \pmod{m}$ ならば，次の式が成り立ちます。
 
 $$
-a + c \equiv b + d \pmod{m},\quad a - c \equiv b - d \pmod{m},\quad ac \equiv bd \pmod{m}
+\begin{aligned}
+a + c &\equiv b + d \pmod{m} \\
+a - c &\equiv b - d \pmod{m} \\
+ac &\equiv bd \pmod{m}
+\end{aligned}
 $$
 
 また任意の自然数 $k$ に対して $a^k \equiv b^k \pmod{m}$ が成り立ちます。
@@ -113,7 +117,7 @@ $m = 6$ のときは $2 \times 3 \equiv 0 \pmod{6}$ となり，$0$ でない数
 $n$ 進数 $a_k a_{k-1} \cdots a_1 a_0{}_{(n)}$ の値は展開式 $\displaystyle\sum_{j=0}^{k} a_j n^j$ で $10$ 進数に変換でき，逆に $10$ 進数を $n$ で割り続けて余りを下位から並べることで $n$ 進数へ変換できます。
 
 有理数 $\dfrac{p}{q}$ の小数表現は，既約分数にしたときの分母 $q$ の素因数によって性質が決まります。
-$10$ 進法では $q$ の素因数が $2$ と $5$ のみからなるとき有限小数となり，それ以外の素因数を含むときは必ず循環小数になります。
+$10$ 進法では $q$ の素因数が $2$ と $5$ のみからなるとき有限小数となり，それ以外の素因数を含むときは循環小数になります。
 
 ---
 
