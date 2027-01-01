@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.5,0) -- (4.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.4) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Convex curve y = 0.28*(x - 1.2)^2 + 0.65
+  \draw[line width=1.0pt, domain=0.4:4.3, samples=80]
+    plot (\x, {0.28*(\x - 1.2)*(\x - 1.2) + 0.65});
+
+  \pgfmathsetmacro{\xa}{0.8}
+  \pgfmathsetmacro{\xb}{3.9}
+  \pgfmathsetmacro{\ya}{0.28*(\xa - 1.2)*(\xa - 1.2) + 0.65}
+  \pgfmathsetmacro{\yb}{0.28*(\xb - 1.2)*(\xb - 1.2) + 0.65}
+  \pgfmathsetmacro{\xm}{0.4*\xa + 0.6*\xb}
+  \pgfmathsetmacro{\ymf}{0.28*(\xm - 1.2)*(\xm - 1.2) + 0.65}
+  \pgfmathsetmacro{\ymc}{0.4*\ya + 0.6*\yb}
+
+  % Chord
+  \draw[line width=0.8pt, black!75] (\xa,\ya) -- (\xb,\yb);
+
+  % Vertical guides
+  \draw[dashed, line width=0.5pt, black!60] (\xa,0) -- (\xa,\ya);
+  \draw[dashed, line width=0.5pt, black!60] (\xb,0) -- (\xb,\yb);
+  \draw[dashed, line width=0.5pt, black!60] (\xm,0) -- (\xm,\ymc);
+
+  \fill (\xa,\ya) circle (2.0pt);
+  \fill (\xb,\yb) circle (2.0pt);
+  \fill (\xm,\ymf) circle (2.0pt);
+  \fill (\xm,\ymc) circle (2.0pt);
+
+  \node[below, font=\scriptsize] at (\xa,0) {$a$};
+  \node[below, font=\scriptsize] at (\xb,0) {$b$};
+  \node[below, font=\scriptsize] at (\xm,0) {$\bar{x}$};
+
+  \node[above left, font=\scriptsize] at (\xa,\ya) {$(a, f(a))$};
+  \node[right, font=\scriptsize] at (\xb,\yb) {$(b, f(b))$};
+  \node[below right, font=\scriptsize] at (\xm,\ymf) {$f(\bar{x})$};
+  \node[above left, font=\scriptsize] at (\xm,\ymc) {$t f(a) + (1 - t)f(b)$};
+  \node[right, font=\footnotesize] at (4.1,2.95) {$y = f(x)$};
+\end{tikzpicture}
+\end{document}
