@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\sx{0.58}
+  \def\sy{0.44}
+  \draw[->, line width=0.4pt] (-4.4*\sx,0) -- (3.6*\sx,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4*\sy) -- (0,7.2*\sy) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Graph y = |x+2| + |x-1|
+  \draw[line width=1.05pt] (-3.8*\sx, 6.6*\sy) -- (-2*\sx, 3*\sy) -- (1*\sx, 3*\sy) -- (2.8*\sx, 6.6*\sy);
+
+  % Horizontal line y = 5
+  \draw[dashed, line width=0.65pt] (-4.0*\sx, 5*\sy) -- (3.1*\sx, 5*\sy) node[right, font=\scriptsize] {$y = 5$};
+
+  % Intersection points (-3, 5) and (2, 5)
+  \draw[dotted, line width=0.5pt] (-3*\sx, 0) -- (-3*\sx, 5*\sy);
+  \draw[dotted, line width=0.5pt] (2*\sx, 0) -- (2*\sx, 5*\sy);
+  \draw[dotted, line width=0.5pt] (-2*\sx, 0) -- (-2*\sx, 3*\sy);
+  \draw[dotted, line width=0.5pt] (1*\sx, 0) -- (1*\sx, 3*\sy);
+
+  \fill (-3*\sx, 5*\sy) circle (1.7pt);
+  \fill (2*\sx, 5*\sy) circle (1.7pt);
+
+  \node[below, font=\scriptsize] at (-3*\sx,-0.04) {$-3$};
+  \node[below, font=\scriptsize] at (-2*\sx,-0.04) {$-2$};
+  \node[below, font=\scriptsize] at (1*\sx,-0.04) {$1$};
+  \node[below, font=\scriptsize] at (2*\sx,-0.04) {$2$};
+  \node[above right, font=\scriptsize] at (0,3*\sy) {$3$};
+  \node[above right, font=\scriptsize] at (0,5*\sy) {$5$};
+\end{tikzpicture}
+\end{document}

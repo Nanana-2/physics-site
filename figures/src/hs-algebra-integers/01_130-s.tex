@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\sx{1.35}
+  \def\sy{1.85}
+  \draw[->, line width=0.4pt] (-0.35*\sx,0) -- (3.45*\sx,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.25*\sy) -- (0,1.35*\sy) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Sawtooth y = x - [x] on [0, 3]
+  \foreach \k in {0, 1, 2} {
+    \draw[line width=1.0pt] (\k*\sx,0) -- ({(\k+1)*\sx},1*\sy);
+    \fill (\k*\sx,0) circle (1.6pt);
+    \fill[white] ({(\k+1)*\sx},1*\sy) circle (1.9pt);
+    \draw[line width=0.75pt] ({(\k+1)*\sx},1*\sy) circle (1.9pt);
+  }
+  \fill (3*\sx,0) circle (1.6pt);
+
+  % Line y = x/4
+  \draw[dashed, line width=0.7pt] (0,0) -- (3.25*\sx,{3.25/4*\sy}) node[right, font=\scriptsize] {$y = \frac{1}{4}x$};
+
+  % Intersections at x = 0, 4/3, 8/3
+  \fill (0,0) circle (1.9pt);
+  \fill ({4/3*\sx},{1/3*\sy}) circle (1.9pt);
+  \fill ({8/3*\sx},{2/3*\sy}) circle (1.9pt);
+  \draw[dotted, line width=0.45pt] ({4/3*\sx},0) -- ({4/3*\sx},{1/3*\sy});
+  \draw[dotted, line width=0.45pt] ({8/3*\sx},0) -- ({8/3*\sx},{2/3*\sy});
+
+  \node[left, font=\scriptsize] at (0,1*\sy) {$1$};
+  \node[below, font=\scriptsize] at (1*\sx,-0.04) {$1$};
+  \node[below, font=\scriptsize] at ({4/3*\sx},-0.04) {$\frac{4}{3}$};
+  \node[below, font=\scriptsize] at (2*\sx,-0.04) {$2$};
+  \node[below, font=\scriptsize] at ({8/3*\sx},-0.04) {$\frac{8}{3}$};
+  \node[below, font=\scriptsize] at (3*\sx,-0.04) {$3$};
+\end{tikzpicture}
+\end{document}
