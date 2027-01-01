@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.4,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.2) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \coordinate (U) at (3.6,0.95);
+  \coordinate (V) at (2.1,2.6);
+
+  \draw[->, line width=1.1pt] (0,0) -- (U) node[below right, font=\footnotesize] {$\boldsymbol{a} = (a_1, a_2)$};
+  \draw[->, line width=1.1pt] (0,0) -- (V) node[above left, font=\footnotesize] {$\boldsymbol{b} = (b_1, b_2)$};
+
+  % Angle arc
+  \draw[line width=0.55pt] (0.72,0.19) arc (14.8:51.1:0.75);
+  \node[font=\scriptsize] at (0.95,0.62) {$\theta$};
+\end{tikzpicture}
+\end{document}
