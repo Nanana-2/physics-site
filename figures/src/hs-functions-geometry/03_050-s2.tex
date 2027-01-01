@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\r{1.05}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (-2.395,0);
+  \coordinate (A) at (116:\r);
+  \coordinate (B) at (-116:\r);
+  \coordinate (C) at (25:\r);
+
+  \draw (O) circle (\r);
+  \draw (P) -- (A);
+  \draw (P) -- (B);
+  \draw[line width=0.65pt] (A) -- (B) -- (C) -- cycle;
+
+  \fill (O) circle (1.2pt) node[below, font=\scriptsize] {$O$};
+  \fill (P) circle (1.5pt) node[left, font=\scriptsize] {$P$};
+  \fill (A) circle (1.5pt) node[above, font=\scriptsize] {$A$};
+  \fill (B) circle (1.5pt) node[below, font=\scriptsize] {$B$};
+  \fill (C) circle (1.5pt) node[right, font=\scriptsize] {$C$};
+  \node[font=\scriptsize] at (-1.62,0.22) {$52^\circ$};
+\end{tikzpicture}
+\end{document}

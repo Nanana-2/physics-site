@@ -1,0 +1,66 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Rectangular box ABCD-EFGH with plane BDE, AP, EP, AQ
+  \begin{scope}[xshift=-1.45cm]
+    % A=(0,0), B=(2.1,0), D=(0.8,0.85), C=(2.9,0.85)
+    % E=(0,1.75), F=(2.1,1.75), H=(0.8,2.60), G=(2.9,2.60)
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (2.1,0);
+    \coordinate (D) at (0.8,0.85);
+    \coordinate (C) at (2.9,0.85);
+    \coordinate (E) at (0,1.75);
+    \coordinate (F) at (2.1,1.75);
+    \coordinate (H) at (0.8,2.60);
+    \coordinate (G) at (2.9,2.60);
+    % P on BD closer to D (since AB=2sqrt(3), AD=2 => BP:PD = 3:1)
+    \coordinate (P) at (1.125,0.6375);
+    % Q on EP: in 30-60-90 triangle EAP, EQ:QP = 3:1
+    \coordinate (Q) at (0.844,0.916);
+
+    \fill[black!10] (B) -- (D) -- (E) -- cycle;
+    \draw (A) -- (B) -- (C) -- (G) -- (F) -- (B);
+    \draw (E) -- (F) -- (G) -- (H) -- (E) -- (A);
+    \draw[dashed, line width=0.6pt] (A) -- (D) -- (C);
+    \draw[dashed, line width=0.6pt] (D) -- (H);
+
+    \draw[line width=0.8pt] (B) -- (D) -- (E) -- cycle;
+    \draw[dashed, line width=0.7pt] (A) -- (P) -- (E);
+    \draw[line width=0.7pt] (A) -- (Q);
+
+    \fill (A) circle (1.3pt) node[below left, font=\scriptsize] {$A$};
+    \fill (B) circle (1.3pt) node[below, font=\scriptsize] {$B$};
+    \fill (C) circle (1.3pt) node[right, font=\scriptsize] {$C$};
+    \fill (D) circle (1.3pt) node[above right, font=\scriptsize] {$D$};
+    \fill (E) circle (1.3pt) node[left, font=\scriptsize] {$E$};
+    \fill (F) circle (1.3pt) node[above left, font=\scriptsize] {$F$};
+    \fill (G) circle (1.3pt) node[above right, font=\scriptsize] {$G$};
+    \fill (H) circle (1.3pt) node[above, font=\scriptsize] {$H$};
+    \fill (P) circle (1.4pt) node[above, font=\scriptsize] {$P$};
+    \fill (Q) circle (1.4pt) node[right, font=\scriptsize] {$Q$};
+  \end{scope}
+
+  % Right: Cross section triangle EAP
+  \begin{scope}[xshift=2.25cm, yshift=0.15cm]
+    \coordinate (A) at (0,0);
+    \coordinate (P) at (1.15,0);
+    \coordinate (E) at (0,1.99);
+    \coordinate (Q) at (0.8625,0.498);
+
+    \draw (A) -- (P) -- (E) -- cycle;
+    \draw[line width=0.7pt] (A) -- (Q);
+    \draw[line width=0.5pt] (A) ++(0.16,0) -- ++(0,0.16) -- ++(-0.16,0);
+    \draw[line width=0.5pt] (Q) ++(-0.13,-0.075) -- ++(-0.075,0.13) -- ++(0.13,0.075);
+
+    \fill (A) circle (1.4pt) node[below left, font=\scriptsize] {$A$};
+    \fill (P) circle (1.4pt) node[below right, font=\scriptsize] {$P$};
+    \fill (E) circle (1.4pt) node[above, font=\scriptsize] {$E$};
+    \fill (Q) circle (1.4pt) node[above right, font=\scriptsize] {$Q$};
+    \node[below, font=\scriptsize] at (0.58,0) {$\sqrt{3}$};
+    \node[left, font=\scriptsize] at (0,1.0) {$3$};
+    \node[above right, font=\scriptsize] at (0.55,1.15) {$2\sqrt{3}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

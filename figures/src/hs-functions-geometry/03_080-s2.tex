@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[xshift=-1.45cm]
+    \coordinate (N) at (0,1.45);
+    \coordinate (S) at (0,-1.45);
+    \coordinate (P) at (-1.25,-0.22);
+    \coordinate (Q) at (0.35,-0.45);
+    \coordinate (R) at (1.25,0.22);
+    \coordinate (T) at (-0.35,0.45);
+    \coordinate (O) at (0,0);
+
+    \draw (N) -- (P) -- (Q) -- (R) -- cycle;
+    \draw (N) -- (Q);
+    \draw (S) -- (P) -- (Q) -- (S) -- (R);
+    \draw[dashed, line width=0.65pt] (P) -- (T) -- (R);
+    \draw[dashed, line width=0.65pt] (N) -- (T) -- (S);
+    \draw[dashed, line width=0.65pt] (N) -- (S);
+    \fill (O) circle (1.4pt) node[right, font=\scriptsize] {$O$};
+  \end{scope}
+
+  \begin{scope}[xshift=1.55cm]
+    \coordinate (N) at (0,1.27);
+    \coordinate (S) at (0,-1.27);
+    \coordinate (M1) at (-0.90,0);
+    \coordinate (M2) at (0.90,0);
+    \coordinate (O) at (0,0);
+    \draw (N) -- (M1) -- (S) -- (M2) -- cycle;
+    \draw[dashed, line width=0.6pt] (M1) -- (M2);
+    \draw[dashed, line width=0.6pt] (N) -- (S);
+    \draw[line width=0.7pt] (O) circle (0.735);
+    \coordinate (K) at (0.49,0.58);
+    \draw[line width=0.7pt] (O) -- (K) node[midway, below right, font=\scriptsize] {$r$};
+    \fill (O) circle (1.4pt) node[below left, font=\scriptsize] {$O$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

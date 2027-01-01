@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.22]
+    \draw[line width=0.7pt] (7,3.875) circle (8.125);
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (14,0);
+    \coordinate (A) at (5,12);
+    \coordinate (H) at (5,0);
+    \coordinate (E) at (9,-4.25);
+
+    \fill[black!10] (A) -- (B) -- (H) -- cycle;
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw[line width=0.65pt] (A) -- (H);
+    \draw[dashed, line width=0.7pt] (A) -- (E) -- (C);
+    \draw[line width=0.5pt] (H) ++(-0.8,0) -- ++(0,0.8) -- ++(0.8,0);
+
+    \fill (A) circle (5pt) node[above, font=\scriptsize] {$A$};
+    \fill (B) circle (5pt) node[left, font=\scriptsize] {$B$};
+    \fill (C) circle (5pt) node[right, font=\scriptsize] {$C$};
+    \fill (H) circle (4.5pt) node[below, font=\scriptsize] {$H$};
+    \fill (E) circle (4.5pt) node[below, font=\scriptsize] {$E$};
+    \fill (7,3.875) circle (4.5pt) node[right, font=\scriptsize] {$O$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

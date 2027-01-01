@@ -1,0 +1,64 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top: internal and external angle bisectors
+  \begin{scope}[yshift=3.4cm]
+    \coordinate (B) at (-1.8,0);
+    \coordinate (C) at (0.6,0);
+    \coordinate (D) at (-0.4,0);
+    \coordinate (E) at (2.8,0);
+    \coordinate (A) at (-0.6,1.65);
+    \coordinate (F) at (-1.05,2.25);
+
+    \draw (B) -- (E);
+    \draw (B) -- (A) -- (C);
+    \draw (A) -- (F);
+    \draw[line width=0.7pt] (A) -- (D);
+    \draw[dashed, line width=0.7pt] (A) -- (E);
+
+    % Angle bisector arcs at A (internal)
+    \draw[line width=0.5pt] (A) ++(-125:0.32) arc (-125:-82:0.32);
+    \draw[line width=0.5pt] (A) ++(-82:0.36) arc (-82:-54:0.36);
+
+    % External bisector marks
+    \draw[line width=0.5pt] (A) ++(-54:0.28) arc (-54:-26:0.28);
+    \draw[line width=0.5pt] (A) ++(-26:0.33) arc (-26:126:0.33);
+
+    \fill (A) circle (1.5pt) node[above right, font=\scriptsize] {$A$};
+    \fill (B) circle (1.5pt) node[below, font=\scriptsize] {$B$};
+    \fill (D) circle (1.5pt) node[below, font=\scriptsize] {$D$};
+    \fill (C) circle (1.5pt) node[below, font=\scriptsize] {$C$};
+    \fill (E) circle (1.5pt) node[below, font=\scriptsize] {$E$};
+  \end{scope}
+
+  % Bottom: Ceva and Menelaus
+  \begin{scope}[yshift=0cm]
+    \coordinate (A) at (-0.3,2.1);
+    \coordinate (B) at (-2.0,0);
+    \coordinate (C) at (1.5,0);
+    \coordinate (P) at (-1.32,0.84);
+    \coordinate (Q) at (0.1,0);
+    \coordinate (S) at (0.78,0.84);
+    \coordinate (R) at (-0.42,0.68);
+    \coordinate (T) at (2.8,0);
+
+    \draw (B) -- (T);
+    \draw (B) -- (A) -- (C);
+    \draw[line width=0.6pt] (A) -- (Q);
+    \draw[line width=0.6pt] (B) -- (S);
+    \draw[line width=0.6pt] (C) -- (P);
+    \draw[dashed, line width=0.7pt] (P) -- (T);
+
+    \fill (A) circle (1.5pt) node[above, font=\scriptsize] {$A$};
+    \fill (B) circle (1.5pt) node[below left, font=\scriptsize] {$B$};
+    \fill (C) circle (1.5pt) node[below, font=\scriptsize] {$C$};
+    \fill (P) circle (1.5pt) node[above left, font=\scriptsize] {$P$};
+    \fill (Q) circle (1.5pt) node[below, font=\scriptsize] {$Q$};
+    \fill (S) circle (1.5pt) node[above right, font=\scriptsize] {$S$};
+    \fill (R) circle (1.5pt) node[above right, font=\scriptsize] {$R$};
+    \fill (T) circle (1.5pt) node[below, font=\scriptsize] {$T$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

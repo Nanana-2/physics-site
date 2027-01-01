@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (B) at (-1.8,0);
+  \coordinate (C) at (1.8,0);
+  \coordinate (A) at (-0.4,2.1);
+  \coordinate (E) at (-0.08,1.80);
+  \coordinate (F) at (-0.69,1.66);
+  \coordinate (H) at (-0.4,1.465);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.65pt] (B) -- (E);
+  \draw[line width=0.65pt] (C) -- (F);
+
+  \draw[line width=0.5pt] (E) ++(0.11,-0.105) -- ++(-0.105,-0.11) -- ++(-0.11,0.105);
+  \draw[line width=0.5pt] (F) ++(-0.10,-0.14) -- ++(0.14,-0.10) -- ++(0.10,0.14);
+
+  \fill (A) circle (1.5pt) node[above, font=\scriptsize] {$A$};
+  \fill (B) circle (1.5pt) node[below left, font=\scriptsize] {$B$};
+  \fill (C) circle (1.5pt) node[below right, font=\scriptsize] {$C$};
+  \fill (E) circle (1.4pt) node[above right, font=\scriptsize] {$E$};
+  \fill (F) circle (1.4pt) node[above left, font=\scriptsize] {$F$};
+  \fill (H) circle (1.6pt) node[below, font=\scriptsize] {$H$};
+  \node[below left, font=\scriptsize] at (-1.2,0.45) {$70^\circ$};
+  \node[below right, font=\scriptsize] at (1.2,0.45) {$50^\circ$};
+\end{tikzpicture}
+\end{document}
