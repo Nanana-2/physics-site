@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.85]
+  \draw[->, line width=0.4pt] (-0.8,0) -- (4.2,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.6) -- (0,3.8) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = -(x - 2)^2 + 3 on 0 <= x <= 3
+  \draw[dashed, line width=0.6pt, black!55, domain=-0.3:0, samples=20]
+    plot (\x, {-(\x - 2)*(\x - 2) + 3});
+  \draw[line width=1.1pt, domain=0:3, samples=60]
+    plot (\x, {-(\x - 2)*(\x - 2) + 3});
+  \draw[dashed, line width=0.6pt, black!55, domain=3:3.9, samples=25]
+    plot (\x, {-(\x - 2)*(\x - 2) + 3});
+
+  % Guides
+  \draw[dashed, line width=0.5pt, black!60] (2,0) -- (2,3) -- (0,3);
+  \draw[dashed, line width=0.5pt, black!60] (3,0) -- (3,2) -- (0,2);
+
+  \fill (0,-1) circle (2.2pt);
+  \fill (2,3) circle (2.2pt);
+  \fill (3,2) circle (2.2pt);
+
+  \node[left, font=\scriptsize] at (0,-1) {$-1$};
+  \node[left, font=\scriptsize] at (0,2) {$2$};
+  \node[left, font=\scriptsize] at (0,3) {$3$};
+  \node[below, font=\scriptsize] at (2,0) {$2$};
+  \node[below, font=\scriptsize] at (3,0) {$3$};
+  \node[above right, font=\scriptsize] at (2,3) {$(2, 3)$};
+  \node[right, font=\scriptsize] at (3,2) {$(3, 2)$};
+\end{tikzpicture}
+\end{document}

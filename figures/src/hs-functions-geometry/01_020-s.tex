@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[xscale=0.68, yscale=0.35]
+    \draw[->, line width=0.4pt] (-0.8,0) -- (6.8,0) node[right, font=\footnotesize] {$x$};
+    \draw[->, line width=0.4pt] (0,-5.0) -- (0,6.5) node[above, font=\footnotesize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % y = (x - 3)^2 - 4
+    \draw[line width=1.05pt, domain=-0.15:6.15, samples=70]
+      plot (\x, {(\x - 3)*(\x - 3) - 4});
+
+    \draw[dashed, line width=0.5pt, black!60] (3,-4.6) -- (3,5.2);
+    \draw[dashed, line width=0.5pt, black!60] (0,-4) -- (3,-4);
+
+    \fill (3,-4) circle (2.8pt);
+    \fill (1,0) circle (2.4pt);
+    \fill (5,0) circle (2.4pt);
+    \fill (0,5) circle (2.4pt);
+
+    \node[below, font=\scriptsize] at (1,0) {$1$};
+    \node[above right, font=\scriptsize] at (3,0) {$3$};
+    \node[below, font=\scriptsize] at (5,0) {$5$};
+    \node[left, font=\scriptsize] at (0,-4) {$-4$};
+    \node[left, font=\scriptsize] at (0,5) {$5$};
+    \node[below right, font=\scriptsize] at (3,-4) {$(3, -4)$};
+    \node[above, font=\scriptsize] at (3,5.2) {$x = 3$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[xscale=0.82, yscale=0.58]
+    \draw[->, line width=0.4pt] (-2.7,0) -- (2.9,0) node[right, font=\footnotesize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.6) -- (0,3.4) node[above, font=\footnotesize] {$z$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % z = -1/2 (x - 1)^2 + 5/2 on [-2, 2]
+    \draw[line width=1.1pt, domain=-2:2, samples=60]
+      plot (\x, {-0.5*(\x - 1)*(\x - 1) + 2.5});
+
+    \draw[dashed, line width=0.5pt, black!60] (1,0) -- (1,2.5) -- (0,2.5);
+    \draw[dashed, line width=0.5pt, black!60] (-2,0) -- (-2,-2) -- (0,-2);
+    \draw[dashed, line width=0.5pt, black!60] (2,0) -- (2,2);
+
+    \fill (1,2.5) circle (2.2pt);
+    \fill (-2,-2) circle (2.2pt);
+    \fill (2,2) circle (2.0pt);
+
+    \node[below, font=\scriptsize] at (-2,0) {$-2$};
+    \node[below, font=\scriptsize] at (1,0) {$1$};
+    \node[below, font=\scriptsize] at (2,0) {$2$};
+    \node[left, font=\scriptsize] at (0,2.5) {$\frac{5}{2}$};
+    \node[right, font=\scriptsize] at (0,-2) {$-2$};
+    \node[above right, font=\scriptsize] at (1,2.5) {$\left(1, \frac{5}{2}\right)$};
+    \node[below, font=\scriptsize] at (-2,-2.1) {$(-2, -2)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,45 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.5,0) -- (4.6,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.4) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Fixed interval [a, b] = [0.8, 3.8], midpoint m = 2.3, vertex p = 1.65 < m
+  \def\xa{0.8}
+  \def\xb{3.8}
+  \def\xm{2.3}
+  \def\xp{1.65}
+  \def\yq{0.65}
+
+  % Curve y = 0.45*(x - xp)^2 + yq
+  \draw[dashed, line width=0.6pt, black!55, domain=0.3:\xa, samples=25]
+    plot (\x, {0.45*(\x - \xp)*(\x - \xp) + \yq});
+  \draw[line width=1.1pt, domain=\xa:\xb, samples=60]
+    plot (\x, {0.45*(\x - \xp)*(\x - \xp) + \yq});
+  \draw[dashed, line width=0.6pt, black!55, domain=\xb:4.1, samples=25]
+    plot (\x, {0.45*(\x - \xp)*(\x - \xp) + \yq});
+
+  \pgfmathsetmacro{\ya}{0.45*(\xa - \xp)*(\xa - \xp) + \yq}
+  \pgfmathsetmacro{\yb}{0.45*(\xb - \xp)*(\xb - \xp) + \yq}
+
+  \draw[dashed, line width=0.5pt, black!60] (\xa,0) -- (\xa,\ya);
+  \draw[dashed, line width=0.5pt, black!60] (\xp,0) -- (\xp,\yq);
+  \draw[dashed, line width=0.45pt, black!45] (\xm,0) -- (\xm,2.9);
+  \draw[dashed, line width=0.5pt, black!60] (\xb,0) -- (\xb,\yb);
+
+  \fill (\xa,\ya) circle (2.0pt);
+  \fill (\xp,\yq) circle (2.0pt);
+  \fill (\xb,\yb) circle (2.0pt);
+
+  \node[below, font=\scriptsize] at (\xa,0) {$a$};
+  \node[below, font=\scriptsize] at (\xp,0) {$p$};
+  \node[below, font=\scriptsize] at (\xm,0) {$\frac{a+b}{2}$};
+  \node[below, font=\scriptsize] at (\xb,0) {$b$};
+
+  \node[below, font=\scriptsize] at (\xp,\yq) {$(p, q)$};
+  \node[above left, font=\scriptsize] at (\xb,\yb) {$(b, f(b))$};
+\end{tikzpicture}
+\end{document}
