@@ -58,6 +58,7 @@ $$
 </aside>
 
 <div class="textbook-problems" markdown>
+- [平方完成の基本計算練習](01_020.md)
 - [軸が動く2次関数の最大最小と場合分け](01_050.md)
 </div>
 
