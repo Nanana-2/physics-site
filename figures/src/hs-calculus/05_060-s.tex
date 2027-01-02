@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=1.2]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (2.7,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.7) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Quarter circle radius 2
+  \fill[black!12] (0,0) -- (2,0) arc (0:90:2) -- cycle;
+  \draw[line width=1.1pt] (2,0) arc (0:90:2);
+
+  % Sample ray at 38 deg
+  \def\ang{38}
+  \draw[dashed, line width=0.7pt] (0,0) -- ({2*cos(\ang)}, {2*sin(\ang)});
+  \draw[dotted, line width=0.6pt] ({2*cos(\ang)},0) -- ({2*cos(\ang)},{2*sin(\ang)});
+  \draw[line width=0.6pt] (0,0.45) arc (90:52:0.45);
+  \node[font=\scriptsize] at (0.28,0.62) {$\theta$};
+
+  \node[below, font=\scriptsize] at (2,0) {$2$};
+  \node[left, font=\scriptsize] at (0,2) {$2$};
+  \node[below, font=\scriptsize] at ({2*cos(\ang)},0) {$2\sin\theta$};
+  \node[above right, font=\scriptsize] at (1.35,1.5) {$y = \sqrt{4 - x^2}$};
+\end{tikzpicture}
+\end{document}
