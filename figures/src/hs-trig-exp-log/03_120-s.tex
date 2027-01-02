@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{1.9}
+  \coordinate (O) at (0,0);
+  % Inscribed triangle with A = 60 deg (BC horizontal at bottom), B = 48 deg, C = 72 deg
+  % B at 210 deg, C at 330 deg -> angle BOC = 120 deg -> A = 60 deg
+  \coordinate (B) at ({\R*cos(210)},{\R*sin(210)});
+  \coordinate (C) at ({\R*cos(330)},{\R*sin(330)});
+  \coordinate (A) at ({\R*cos(114)},{\R*sin(114)});
+
+  \draw[line width=0.8pt, black!70] (O) circle (\R);
+  \draw[line width=1.0pt] (A) -- (B) -- (C) -- cycle;
+
+  \draw[line width=0.55pt] (A) ++(-114:0.35) arc (-114:-54:0.35);
+  \node[below, font=\scriptsize] at (-0.62,1.38) {$\dfrac{\pi}{3}$};
+  \draw[line width=0.55pt] (B) ++(0:0.38) arc (0:66:0.38);
+  \node[above right, font=\scriptsize] at (-1.3,-0.88) {$\theta$};
+
+  \fill (A) circle (1.8pt) node[above left, font=\scriptsize] {$A$};
+  \fill (B) circle (1.8pt) node[below left, font=\scriptsize] {$B$};
+  \fill (C) circle (1.8pt) node[below right, font=\scriptsize] {$C$};
+  \fill (O) circle (1.5pt) node[right, font=\scriptsize] {$O$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.0}
+  \draw[->, line width=0.4pt] (-2.5,0) -- (2.7,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.3) -- (0,2.4) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.8pt, black!75] (0,0) circle (\R);
+
+  % P at 120 deg, Q at 40 deg, P' at 80 deg, Q' at 0 deg
+  \coordinate (P) at ({\R*cos(120)},{\R*sin(120)});
+  \coordinate (Q) at ({\R*cos(40)},{\R*sin(40)});
+  \coordinate (P1) at ({\R*cos(80)},{\R*sin(80)});
+  \coordinate (Q1) at (\R,0);
+
+  \draw[line width=0.95pt] (0,0) -- (P);
+  \draw[line width=0.95pt] (0,0) -- (Q);
+  \draw[dashed, line width=0.8pt] (P) -- (Q);
+
+  \draw[line width=0.85pt, black!60] (0,0) -- (P1);
+  \draw[dotted, line width=0.8pt] (P1) -- (Q1);
+
+  \fill (P) circle (1.8pt) node[above left, font=\scriptsize] {$P$};
+  \fill (Q) circle (1.8pt) node[above right, font=\scriptsize] {$Q$};
+  \fill (P1) circle (1.6pt) node[above, font=\scriptsize] {$P'$};
+  \fill (Q1) circle (1.8pt) node[below right, font=\scriptsize] {$Q'(1,\,0)$};
+\end{tikzpicture}
+\end{document}

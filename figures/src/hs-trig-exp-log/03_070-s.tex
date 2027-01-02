@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-1.8,0) -- (1.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.45) -- (0,2.5) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Point (-1, sqrt(3)) scaled by 1.1 -> (-1.1, 1.905)
+  \coordinate (A) at (-1.1,1.905);
+  \draw[->, line width=1.0pt] (0,0) -- (A);
+  \draw[dashed, line width=0.6pt, black!65] (A) -- (-1.1,0);
+  \draw[dashed, line width=0.6pt, black!65] (A) -- (0,1.905);
+
+  \draw[->, line width=0.55pt] (0.52,0) arc (0:120:0.52);
+  \node[above right, font=\scriptsize] at (0.22,0.45) {$\dfrac{2}{3}\pi$};
+
+  \fill (A) circle (1.9pt) node[above left, font=\scriptsize] {$(-1,\,\sqrt{3})$};
+  \node[below, font=\scriptsize] at (-1.1,0) {$-1$};
+  \node[right, font=\scriptsize] at (0,1.905) {$\sqrt{3}$};
+  \node[below left, font=\scriptsize] at (-0.55,1.0) {$2$};
+\end{tikzpicture}
+\end{document}

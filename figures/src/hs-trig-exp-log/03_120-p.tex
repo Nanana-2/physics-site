@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{3.4}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (\R,0);
+  \coordinate (B) at ({\R*cos(60)},{\R*sin(60)});
+
+  % Inscribed rectangle at theta = 26 deg
+  \def\th{26}
+  \coordinate (R) at ({\R*cos(\th)},{\R*sin(\th)});
+  \coordinate (Q) at ({\R*cos(\th)},0);
+  \coordinate (S) at ({\R*sin(\th)/tan(60)},{\R*sin(\th)});
+  \coordinate (P) at ({\R*sin(\th)/tan(60)},0);
+
+  \fill[black!10] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \draw[line width=0.95pt] (O) -- (A) arc (0:60:\R) -- cycle;
+  \draw[line width=0.95pt] (P) -- (Q) -- (R) -- (S) -- cycle;
+  \draw[dashed, line width=0.65pt, black!70] (O) -- (R);
+
+  \draw[line width=0.55pt] (0.75,0) arc (0:\th:0.75);
+  \node[right, font=\scriptsize] at (0.78,0.18) {$\theta$};
+
+  \fill (O) circle (1.8pt) node[below left, font=\scriptsize] {$O$};
+  \fill (A) circle (1.8pt) node[below right, font=\scriptsize] {$A$};
+  \fill (B) circle (1.8pt) node[above, font=\scriptsize] {$B$};
+  \fill (P) circle (1.6pt) node[below, font=\scriptsize] {$P$};
+  \fill (Q) circle (1.6pt) node[below, font=\scriptsize] {$Q$};
+  \fill (R) circle (1.8pt) node[above right, font=\scriptsize] {$R$};
+  \fill (S) circle (1.6pt) node[above left, font=\scriptsize] {$S$};
+
+  \node[above left, font=\scriptsize] at (1.55,0.82) {$2$};
+\end{tikzpicture}
+\end{document}
