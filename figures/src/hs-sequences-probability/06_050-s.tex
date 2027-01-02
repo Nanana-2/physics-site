@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  \draw[->, line width=0.4pt] (-0.25,0) -- (4.3,0) node[right, font=\footnotesize] {$k$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.4) node[above, font=\footnotesize] {$P(X=k)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Poisson(lambda=2): 0/0.1353, 1/0.2707, 2/0.2707, 3/0.1804, 4/0.0902, 5/0.0361, 6/0.0120
+  % Scale y * 7.0 -> peak ~ 1.89
+  \foreach \k/\p in {0/0.1353, 1/0.2707, 2/0.2707, 3/0.1804, 4/0.0902, 5/0.0361, 6/0.0120} {
+    \fill[black!18] ({0.52*\k + 0.35 - 0.16}, 0) rectangle ({0.52*\k + 0.35 + 0.16}, {7.0*\p});
+    \draw[line width=0.6pt] ({0.52*\k + 0.35 - 0.16}, 0) rectangle ({0.52*\k + 0.35 + 0.16}, {7.0*\p});
+    \node[below, font=\scriptsize] at ({0.52*\k + 0.35}, 0) {$\k$};
+  }
+  \node[right, font=\scriptsize] at (2.2,1.65) {$\lambda = 2$};
+\end{tikzpicture}
+\end{document}
