@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.5,0) -- (5.2,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.8) -- (0,2.1) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Profile curve y = f(x) and symmetric bottom -f(x)
+  \draw[line width=1.05pt, domain=0.8:4.2, samples=60] plot (\x, {0.75 + 0.55*sin(deg(\x*0.9))});
+  \draw[line width=0.65pt, dashed, domain=0.8:4.2, samples=60] plot (\x, {-(0.75 + 0.55*sin(deg(\x*0.9)))});
+
+  % End ellipses
+  \draw[line width=0.65pt] (0.8,0) ellipse (0.2 and {0.75 + 0.55*sin(deg(0.8*0.9))});
+  \draw[line width=0.65pt] (4.2,0) ellipse (0.22 and {0.75 + 0.55*sin(deg(4.2*0.9))});
+
+  % Disk slice at x = 2.4
+  \pgfmathsetmacro{\R}{0.75 + 0.55*sin(deg(2.4*0.9))}
+  \fill[black!15] (2.4,0) ellipse (0.26 and \R);
+  \draw[line width=0.85pt] (2.4,0) ellipse (0.26 and \R);
+  \draw[line width=0.85pt] (2.62,0) ellipse (0.26 and \R);
+
+  % Radius segment
+  \draw[line width=0.7pt] (2.4,0) -- (2.4,\R) node[midway, left, font=\scriptsize] {$f(x)$};
+
+  \node[below left, font=\scriptsize] at (0.8,0) {$a$};
+  \node[below right, font=\scriptsize] at (4.2,0) {$b$};
+  \node[below, font=\scriptsize] at (2.5,-0.12) {$x$};
+  \node[above right, font=\scriptsize] at (1.1,1.45) {$y = f(x)$};
+  \node[right, font=\scriptsize] at (2.88,0.85) {$S(x) = \pi\{f(x)\}^2$};
+\end{tikzpicture}
+\end{document}

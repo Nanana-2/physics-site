@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.4,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.8) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Quarter circle / decreasing curve y = 2.2*sqrt(1 - (x/3.6)^2)? Let's use y = 2.2 / (1 + x/3.6) -> f(x)=1/(1+x) on [0,1], scaled x*3.6, y*2.2
+  \foreach \k in {1,...,6} {
+    \pgfmathsetmacro{\xL}{3.6*(\k-1)/6}
+    \pgfmathsetmacro{\xR}{3.6*\k/6}
+    \pgfmathsetmacro{\h}{2.2/(1 + \k/6)}
+    \fill[black!12] (\xL,0) rectangle (\xR,\h);
+    \draw[line width=0.55pt] (\xL,0) rectangle (\xR,\h);
+  }
+
+  \draw[line width=1.05pt, domain=0:3.7, samples=60] plot (\x, {2.2/(1 + \x/3.6)});
+  \node[above right, font=\scriptsize] at (1.5,1.65) {$y = \frac{1}{1+x}$};
+
+  \node[below, font=\scriptsize] at (1.8,0) {$\frac{k}{n}$};
+  \node[below, font=\scriptsize] at (3.6,0) {$1$};
+\end{tikzpicture}
+\end{document}
