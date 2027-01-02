@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  \draw[->, line width=0.4pt] (-2.7,0) -- (2.8,0) node[right, font=\footnotesize] {$Z$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.35) node[above, font=\footnotesize] {$\varphi(z)$};
+  \node[below, font=\scriptsize] at (0,0) {$0$};
+
+  % Scale x = 0.72 * z -> z=+-1.96 at +-1.41
+  % Shaded tails |Z| >= 1.96
+  \fill[black!25] (-2.5,0) -- plot[domain=-2.5:-1.41, samples=30] (\x, {2.0*exp(-(\x/0.72)*(\x/0.72)/2)}) -- (-1.41,0) -- cycle;
+  \fill[black!25] (1.41,0) -- plot[domain=1.41:2.5, samples=30] (\x, {2.0*exp(-(\x/0.72)*(\x/0.72)/2)}) -- (2.5,0) -- cycle;
+
+  % Light center [-1.96, 1.96]
+  \fill[black!8] (-1.41,0) -- plot[domain=-1.41:1.41, samples=60] (\x, {2.0*exp(-(\x/0.72)*(\x/0.72)/2)}) -- (1.41,0) -- cycle;
+
+  % Curve
+  \draw[line width=0.9pt, domain=-2.5:2.5, samples=90]
+    plot (\x, {2.0*exp(-(\x/0.72)*(\x/0.72)/2)});
+
+  \draw[dashed, line width=0.5pt] (-1.41,0) -- (-1.41,{2.0*exp(-1.96*1.96/2)});
+  \draw[dashed, line width=0.5pt] (1.41,0) -- (1.41,{2.0*exp(-1.96*1.96/2)});
+  \node[below, font=\scriptsize] at (-1.41,0) {$-z_{\alpha/2}$};
+  \node[below, font=\scriptsize] at (1.41,0) {$z_{\alpha/2}$};
+  \node[font=\scriptsize] at (0,0.85) {$1 - \alpha$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  \draw[->, line width=0.4pt] (-2.7,0) -- (2.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.3) node[above, font=\footnotesize] {$y$};
+
+  % Center X=50 at x=0; sigma=10 -> 0.72cm per 10 units
+  % Fill [-1, 2] -> [-0.72, 1.44]
+  \fill[black!18] (-0.72,0) -- plot[domain=-0.72:1.44, samples=60] (\x, {1.95*exp(-(\x/0.72)*(\x/0.72)/2)}) -- (1.44,0) -- cycle;
+
+  \draw[line width=0.9pt, domain=-2.4:2.4, samples=90]
+    plot (\x, {1.95*exp(-(\x/0.72)*(\x/0.72)/2)});
+
+  \draw[dashed, line width=0.5pt] (0,0) -- (0,1.95);
+  \draw[dashed, line width=0.5pt] (-0.72,0) -- (-0.72,{1.95*exp(-0.5)});
+  \draw[dashed, line width=0.5pt] (1.44,0) -- (1.44,{1.95*exp(-2)});
+
+  \node[below, font=\scriptsize] at (-0.72,0) {$40$};
+  \node[below, font=\scriptsize] at (0,0) {$50$};
+  \node[below, font=\scriptsize] at (1.44,0) {$70$};
+\end{tikzpicture}
+\end{document}

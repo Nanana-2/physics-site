@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Scale x*1.7, y*2.4 -> peak at x=1 -> (1.7, 1.8)
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.0,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.35) node[above, font=\footnotesize] {$f(x)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Fill [0, 1] -> [0, 1.7]
+  \fill[black!18] (0,0) -- plot[domain=0:1.7, samples=40] (\x, {2.4*0.75*(\x/1.7)*(2-(\x/1.7))}) -- (1.7,0) -- cycle;
+
+  % Parabola on [0, 2] -> [0, 3.4]
+  \draw[line width=0.9pt, domain=0:3.4, samples=70]
+    plot (\x, {2.4*0.75*(\x/1.7)*(2-(\x/1.7))});
+
+  \draw[dashed, line width=0.5pt] (1.7,0) -- (1.7,1.8);
+  \draw[dotted, line width=0.4pt] (0,1.8) -- (1.7,1.8);
+  \node[below, font=\scriptsize] at (1.7,0) {$1$};
+  \node[below, font=\scriptsize] at (3.4,0) {$2$};
+  \node[left, font=\scriptsize] at (0,1.8) {$\frac{3}{4}$};
+\end{tikzpicture}
+\end{document}
