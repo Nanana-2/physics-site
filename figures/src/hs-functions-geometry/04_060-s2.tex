@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.52]
+    \draw[->, line width=0.4pt] (-0.5,0) -- (6.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.8) -- (0,4.5) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[line width=0.6pt] (-0.3,-0.3) -- (4.2,4.2) node[above right, font=\scriptsize] {$y=x$};
+    \coordinate (C) at (2,1);
+    \coordinate (Cp) at (1,2);
+    \coordinate (D) at (5,2);
+    \coordinate (Dp) at (5,-2);
+    \coordinate (Q) at (1.5,1.5);
+    \coordinate (R) at (3,0);
+
+    \draw (C) -- (Q) -- (R) -- (D);
+    \draw[dashed, line width=0.8pt] (Cp) -- (Dp);
+    \draw[dotted, line width=0.65pt] (C) -- (Cp);
+    \draw[dotted, line width=0.65pt] (D) -- (Dp);
+
+    \fill (C) circle (2.8pt) node[below, font=\scriptsize] {$C$};
+    \fill (Cp) circle (2.8pt) node[above left, font=\scriptsize] {$C'(1,2)$};
+    \fill (D) circle (2.8pt) node[above, font=\scriptsize] {$D$};
+    \fill (Dp) circle (2.8pt) node[below, font=\scriptsize] {$D'(5,-2)$};
+    \fill (Q) circle (2.5pt) node[left, font=\scriptsize] {$Q$};
+    \fill (R) circle (2.5pt) node[below left, font=\scriptsize] {$R$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

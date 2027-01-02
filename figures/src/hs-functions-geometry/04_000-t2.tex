@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Circle and chord distance d < r
+  \begin{scope}[xshift=-1.65cm]
+    \coordinate (C) at (0,0);
+    \draw (C) circle (1.2);
+    \draw (-1.35,0.68) -- (1.35,0.68);
+    \coordinate (H) at (0,0.68);
+    \coordinate (A) at (-0.989,0.68);
+    \coordinate (B) at (0.989,0.68);
+    \draw[dashed, line width=0.7pt] (C) -- (H) node[midway, right, font=\scriptsize] {$d$};
+    \draw[line width=0.7pt] (C) -- (A) node[midway, below left, font=\scriptsize] {$r$};
+    \draw[line width=0.5pt] (H) ++(-0.14,0) -- ++(0,-0.14) -- ++(0.14,0);
+    \fill (C) circle (1.4pt) node[below, font=\scriptsize] {$C$};
+    \fill (A) circle (1.4pt) node[above left, font=\scriptsize] {$A$};
+    \fill (B) circle (1.4pt) node[above right, font=\scriptsize] {$B$};
+  \end{scope}
+
+  % Right: External point P, two tangents, and polar line T1T2
+  \begin{scope}[xshift=1.75cm]
+    \coordinate (O) at (-0.45,0);
+    \def\r{1.05}
+    \draw (O) circle (\r);
+    % P at (1.55, 0) -> dist = 2.0, cos alpha = 1.05/2 = 0.525 -> alpha = 58.33 deg
+    \coordinate (P) at (1.55,0);
+    \draw (P) -- (0.10,0.894);
+    \draw (P) -- (0.10,-0.894);
+    \draw[dashed, line width=0.75pt] (0.10,1.2) -- (0.10,-1.2);
+    \fill (O) circle (1.4pt) node[left, font=\scriptsize] {$O$};
+    \fill (P) circle (1.5pt) node[right, font=\scriptsize] {$P$};
+    \fill (0.10,0.894) circle (1.4pt) node[above, font=\scriptsize] {$T_1$};
+    \fill (0.10,-0.894) circle (1.4pt) node[below, font=\scriptsize] {$T_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

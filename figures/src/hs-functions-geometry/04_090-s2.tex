@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.33]
+    \draw[->, line width=0.4pt] (-3.8,0) -- (7.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-6.5) -- (0,4.8) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \coordinate (C0) at (2,-1);
+    \draw (C0) circle (5);
+    \coordinate (P) at (4,1);
+    % Shortest chord through P(4,1): perp to (2,2), i.e., x + y = 5
+    % Intersects circle: (x-2)^2 + (6-x)^2 = 25 => 2x^2 - 16x + 15 = 0 -> x = 4 +- sqrt(17/2)
+    % x1 = 4 - 2.915 = 1.085, y1 = 3.915; x2 = 6.915, y2 = -1.915
+    \coordinate (E1) at (1.085,3.915);
+    \coordinate (E2) at (6.915,-1.915);
+
+    \draw (0.1,4.9) -- (7.8,-2.8) node[right, font=\scriptsize] {$m$};
+    \draw[dashed, line width=0.7pt] (C0) -- (P) node[midway, below right, font=\scriptsize] {$2\sqrt{2}$};
+    \draw[line width=0.7pt] (C0) -- (E1) node[midway, left, font=\scriptsize] {$5$};
+    \draw[line width=0.5pt] (P) ++(-0.35,-0.35) -- ++(-0.35,0.35) -- ++(0.35,0.35);
+
+    \fill (C0) circle (4.5pt) node[below, font=\scriptsize] {$(2,-1)$};
+    \fill (P) circle (4.5pt) node[above right, font=\scriptsize] {$P(4,1)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

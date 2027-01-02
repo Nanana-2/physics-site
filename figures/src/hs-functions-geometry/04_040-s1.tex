@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.55]
+    \draw[->, line width=0.4pt] (-0.8,0) -- (6.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-3.0) -- (0,6.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \coordinate (A) at (1,2);
+    \coordinate (B) at (4,-2);
+    \coordinate (C) at (5,5);
+    % Line AB: 4x + 3y - 10 = 0. Foot H from C(5,5): t = -(20+15-10)/25 = -1 -> H = (5-4, 5-3) = (1, 2) = A!!
+    % Wait: C-A = (4, 3) and B-A = (3, -4) -> dot = 12 - 12 = 0!! Triangle ABC is right-angled at A!!
+    \fill[black!10] (A) -- (B) -- (C) -- cycle;
+    \draw (A) -- (B) -- (C) -- cycle;
+    \draw[dashed, line width=0.6pt] (-0.5,4.0) -- (5.5,-4.0);
+    \draw[line width=0.5pt] (A) ++(0.32,0.24) -- ++(0.24,-0.32) -- ++(-0.32,-0.24);
+
+    \fill (A) circle (2.6pt) node[left, font=\scriptsize] {$A(1,2)$};
+    \fill (B) circle (2.6pt) node[below right, font=\scriptsize] {$B(4,-2)$};
+    \fill (C) circle (2.6pt) node[above right, font=\scriptsize] {$C(5,5)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

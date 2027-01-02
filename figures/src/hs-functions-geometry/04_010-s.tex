@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.33]
+    \draw[->, line width=0.4pt] (-3.5,0) -- (11.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-8.0) -- (0,12.5) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \coordinate (A) at (1,2);
+    \coordinate (B) at (7,-4);
+    \coordinate (C) at (4,5);
+    \coordinate (D) at (-2,11);
+    \coordinate (P) at (5,-2);
+    \coordinate (Q) at (10,-7);
+    \coordinate (G) at (4,1);
+
+    \draw (A) -- (B) -- (C) -- (D) -- cycle;
+    \draw (A) -- (C);
+    \draw[dashed, line width=0.6pt] (B) -- (Q);
+    \draw[dashed, line width=0.6pt] (B) -- (D);
+
+    \fill (A) circle (4.5pt) node[left, font=\scriptsize] {$A(1,2)$};
+    \fill (B) circle (4.5pt) node[below left, font=\scriptsize] {$B(7,-4)$};
+    \fill (C) circle (4.5pt) node[above right, font=\scriptsize] {$C(4,5)$};
+    \fill (D) circle (4.5pt) node[above left, font=\scriptsize] {$D(-2,11)$};
+    \fill (P) circle (4pt) node[below left, font=\scriptsize] {$P$};
+    \fill (Q) circle (4pt) node[below, font=\scriptsize] {$Q$};
+    \fill (G) circle (4pt) node[below right, font=\scriptsize] {$G$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

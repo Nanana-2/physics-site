@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.35]
+    \draw[->, line width=0.4pt] (-3.5,0) -- (8.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-3.5) -- (0,9.5) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % C1: x^2+y^2=5 -> r=2.236
+    \draw (0,0) circle (2.236);
+    % C2: center (3,4), r=2*sqrt(5)=4.472
+    \draw (3,4) circle (4.472);
+
+    \fill (3,4) circle (4pt) node[above right, font=\scriptsize] {$(3,4)$};
+    \node[below left, font=\scriptsize] at (-1.5,-1.5) {$C_1$};
+    \node[above left, font=\scriptsize] at (0.2,7.2) {$C_2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

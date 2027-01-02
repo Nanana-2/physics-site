@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.33]
+    \draw[->, line width=0.4pt] (-3.8,0) -- (7.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-6.5) -- (0,4.8) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Circle center C0=(2,-1), r=5
+    \coordinate (C0) at (2,-1);
+    \draw (C0) circle (5);
+
+    % Line 3x + 4y - 17 = 0 (k = -17): d = 3, chord length = 8
+    % Foot H = (2 + 3*3/5, -1 + 4*3/5) = (3.8, 1.4). Endpoints A, B along (-4, 3)/5 * 4 = (-3.2, 2.4)
+    % A = (0.6, 3.8), B = (7.0, -1.0)
+    \coordinate (H) at (3.8,1.4);
+    \coordinate (A) at (0.6,3.8);
+    \coordinate (B) at (7.0,-1.0);
+    \draw (-1.0,5.0) -- (8.2,-1.9);
+    \draw[dashed, line width=0.7pt] (C0) -- (H) node[midway, left, font=\scriptsize] {$3$};
+    \draw[line width=0.7pt] (C0) -- (A) node[midway, left, font=\scriptsize] {$5$};
+
+    \fill (C0) circle (4.5pt) node[below, font=\scriptsize] {$(2,-1)$};
+    \fill (H) circle (4pt) node[above right, font=\scriptsize] {$H$};
+    \fill (A) circle (4pt) node[above, font=\scriptsize] {$A$};
+    \fill (B) circle (4pt) node[right, font=\scriptsize] {$B$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

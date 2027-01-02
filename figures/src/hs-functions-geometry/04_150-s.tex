@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.68]
+    \draw[->, line width=0.4pt] (-2.8,0) -- (2.9,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.8) -- (0,2.9) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Rotated axes X, Y (45 deg)
+    \draw[->, line width=0.5pt] (-2.2,-2.2) -- (2.4,2.4) node[above right, font=\scriptsize] {$X$};
+    \draw[->, line width=0.5pt] (2.1,-2.1) -- (-2.2,2.2) node[above left, font=\scriptsize] {$Y$};
+
+    % Hyperbola xy = 1
+    \draw[line width=1.0pt, domain=0.38:2.6, samples=50] plot (\x, {1/\x});
+    \draw[line width=1.0pt, domain=-2.6:-0.38, samples=50] plot (\x, {1/\x});
+
+    \draw[dashed, line width=0.65pt] (0,0) circle (1.414);
+    \fill (1,1) circle (2.2pt) node[below right, font=\scriptsize] {$(1,1)$};
+    \fill (-1,-1) circle (2.2pt) node[above left, font=\scriptsize] {$(-1,-1)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
