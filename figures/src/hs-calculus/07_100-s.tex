@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-3.1,0) -- (3.2,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.5) -- (0,1.6) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Square wave f(x) = -1 (-pi < x < 0), +1 (0 < x < pi), scaled pi = 2.2, 1 = 0.95
+  \draw[line width=1.1pt] (-2.2,-0.95) -- (0,-0.95);
+  \draw[line width=1.1pt] (0,0.95) -- (2.2,0.95);
+  \draw[line width=0.8pt, dashed] (2.2,-0.95) -- (2.8,-0.95);
+  \draw[line width=0.8pt, dashed] (-2.8,0.95) -- (-2.2,0.95);
+
+  % Vertical jumps dotted
+  \draw[dotted, line width=0.55pt] (0,-0.95) -- (0,0.95);
+  \draw[dotted, line width=0.55pt] (2.2,-0.95) -- (2.2,0.95);
+  \draw[dotted, line width=0.55pt] (-2.2,-0.95) -- (-2.2,0.95);
+
+  % Open circles at discontinuities
+  \fill[white] (0,0.95) circle (1.8pt); \draw[line width=0.6pt] (0,0.95) circle (1.8pt);
+  \fill[white] (0,-0.95) circle (1.8pt); \draw[line width=0.6pt] (0,-0.95) circle (1.8pt);
+  \fill[white] (2.2,0.95) circle (1.8pt); \draw[line width=0.6pt] (2.2,0.95) circle (1.8pt);
+  \fill[white] (-2.2,-0.95) circle (1.8pt); \draw[line width=0.6pt] (-2.2,-0.95) circle (1.8pt);
+
+  \node[below, font=\scriptsize] at (-2.2,0) {$-\pi$};
+  \node[below, font=\scriptsize] at (2.2,0) {$\pi$};
+  \node[left, font=\scriptsize] at (0,0.95) {$1$};
+  \node[right, font=\scriptsize] at (0,-0.95) {$-1$};
+\end{tikzpicture}
+\end{document}

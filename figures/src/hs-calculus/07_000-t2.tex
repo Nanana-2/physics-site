@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.1) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Domain between y = 0.55 + 0.12*(x-2)^2 and y = 2.35 - 0.15*(x-2.3)^2 for x in [0.8, 3.9]
+  \fill[black!12]
+    plot[domain=0.8:3.9, samples=40] (\x, {2.35 - 0.15*(\x-2.3)^2})
+    -- plot[domain=3.9:0.8, samples=40] (\x, {0.55 + 0.12*(\x-2)^2})
+    -- cycle;
+
+  % Vertical slice at x = 2.2
+  \draw[line width=1.1pt] (2.2, {0.55 + 0.12*(2.2-2)^2}) -- (2.2, {2.35 - 0.15*(2.2-2.3)^2});
+  \fill (2.2, {0.55 + 0.12*(2.2-2)^2}) circle (1.6pt);
+  \fill (2.2, {2.35 - 0.15*(2.2-2.3)^2}) circle (1.6pt);
+
+  \draw[line width=1.0pt, domain=0.6:4.1, samples=50] plot (\x, {2.35 - 0.15*(\x-2.3)^2}) node[right, font=\scriptsize] {$\varphi_2(x)$};
+  \draw[line width=1.0pt, domain=0.6:4.1, samples=50] plot (\x, {0.55 + 0.12*(\x-2)^2}) node[right, font=\scriptsize] {$\varphi_1(x)$};
+
+  \draw[dashed, line width=0.55pt] (0.8,0) -- (0.8,{2.35 - 0.15*(0.8-2.3)^2});
+  \draw[dashed, line width=0.55pt] (3.9,0) -- (3.9,{2.35 - 0.15*(3.9-2.3)^2});
+  \draw[dotted, line width=0.5pt] (2.2,0) -- (2.2,{0.55 + 0.12*(2.2-2)^2});
+
+  \node[below, font=\scriptsize] at (0.8,0) {$a$};
+  \node[below, font=\scriptsize] at (2.2,0) {$x$};
+  \node[below, font=\scriptsize] at (3.9,0) {$b$};
+  \node[above left, font=\scriptsize] at (1.5,1.5) {$D$};
+\end{tikzpicture}
+\end{document}

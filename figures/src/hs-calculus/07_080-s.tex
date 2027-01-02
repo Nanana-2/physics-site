@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.5) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Scale: 1 unit = 2.6 cm
+  \fill[black!14, domain=0:2.6, samples=50]
+    plot (\x, {\x*\x/2.6}) -- (0,0) -- cycle;
+
+  \draw[line width=1.05pt] (-0.1,-0.1) -- (3.1,3.1) node[above right, font=\scriptsize] {$y = x$};
+  \draw[line width=1.05pt, domain=-0.1:2.95, samples=60] plot (\x, {\x*\x/2.6}) node[right, font=\scriptsize] {$y = x^2$};
+
+  \draw[dotted, line width=0.55pt] (2.6,0) -- (2.6,2.6) -- (0,2.6);
+  \fill (2.6,2.6) circle (1.8pt);
+  \node[below, font=\scriptsize] at (2.6,0) {$1$};
+  \node[left, font=\scriptsize] at (0,2.6) {$1$};
+  \node[font=\scriptsize] at (1.5,0.95) {$D$};
+\end{tikzpicture}
+\end{document}
