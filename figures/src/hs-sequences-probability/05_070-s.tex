@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  \fill (0,0) circle (1.4pt);
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[->, line width=0.9pt] (0,0) -- (3.1,0.4) node[right, font=\footnotesize] {$\boldsymbol{a}$};
+  \draw[->, line width=0.9pt] (0,0) -- (2.2,1.85) node[above right, font=\footnotesize] {$\boldsymbol{b}$};
+
+  % Projection dashed line
+  \draw[dashed, line width=0.5pt, black!70] (2.2,1.85) -- (2.41,0.31);
+
+  % Angle arc
+  \draw[line width=0.6pt] (0.75,0.10) arc[start angle=7.3, end angle=40.0, radius=0.76];
+  \node[font=\scriptsize] at (1.05,0.42) {$\theta$};
+  \node[below, font=\scriptsize, black!75] at (1.55,-0.25) {$r = \cos\theta$};
+\end{tikzpicture}
+\end{document}

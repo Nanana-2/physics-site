@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  % Data: min=2, Q1=3.5, Q2=7, Q3=8, max=10. Scale x -> 0.42*(val-1)
+  \draw[->, line width=0.4pt] (0,-0.65) -- (4.4,-0.65);
+  \foreach \v in {2,3,4,5,6,7,8,9,10} {
+    \draw[line width=0.4pt] ({0.42*(\v-1)}, -0.71) -- ({0.42*(\v-1)}, -0.59);
+    \node[below, font=\tiny] at ({0.42*(\v-1)}, -0.71) {$\v$};
+  }
+
+  % Boxplot above axis
+  \draw[line width=0.7pt] ({0.42*1}, 0.1) -- ({0.42*2.5}, 0.1);
+  \draw[line width=0.7pt] ({0.42*1}, -0.1) -- ({0.42*1}, 0.3);
+  \filldraw[fill=black!12, line width=0.8pt] ({0.42*2.5}, -0.22) rectangle ({0.42*7}, 0.42);
+  \draw[line width=1.1pt] ({0.42*6}, -0.22) -- ({0.42*6}, 0.42);
+  \draw[line width=0.7pt] ({0.42*7}, 0.1) -- ({0.42*9}, 0.1);
+  \draw[line width=0.7pt] ({0.42*9}, -0.1) -- ({0.42*9}, 0.3);
+
+  \node[above, font=\tiny] at ({0.42*2.5}, 0.45) {$3.5$};
+  \node[above, font=\tiny] at ({0.42*6}, 0.45) {$7$};
+  \node[above, font=\tiny] at ({0.42*7}, 0.45) {$8$};
+\end{tikzpicture}
+\end{document}
