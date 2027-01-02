@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  \fill (0,0) circle (1.5pt);
+  \node (A) at (2.1, 0.95) {$A$};
+  \node (Ac) at (2.1, -0.95) {$\overline{A}$};
+
+  \draw[->, line width=0.8pt] (0,0) -- (A) node[midway, above left, font=\scriptsize] {$0.01$};
+  \draw[->, line width=0.8pt] (0,0) -- (Ac) node[midway, below left, font=\scriptsize] {$0.99$};
+
+  \node (AB) at (4.5, 1.45) {$B \;(0.0095)$};
+  \node (ABc) at (4.5, 0.45) {$\overline{B}$};
+  \node (AcB) at (4.5, -0.45) {$B \;(0.0198)$};
+  \node (AcBc) at (4.5, -1.45) {$\overline{B}$};
+
+  \draw[->, line width=0.8pt] (A) -- (AB) node[midway, above, font=\scriptsize] {$0.95$};
+  \draw[->, line width=0.5pt, black!60] (A) -- (ABc) node[midway, below, font=\scriptsize] {$0.05$};
+  \draw[->, line width=0.8pt] (Ac) -- (AcB) node[midway, above, font=\scriptsize] {$0.02$};
+  \draw[->, line width=0.5pt, black!60] (Ac) -- (AcBc) node[midway, below, font=\scriptsize] {$0.98$};
+\end{tikzpicture}
+\end{document}

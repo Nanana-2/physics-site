@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  \draw[->, line width=0.4pt] (-0.25,0) -- (4.7,0) node[right, font=\footnotesize] {$k$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.5) node[above, font=\footnotesize] {$P_{20}(k)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % k=0..10 scaled x*0.38, y*10 -> peak at k=5 is 2.023
+  \foreach \k/\p in {
+    0/0.0032, 1/0.0211, 2/0.0669, 3/0.1339, 4/0.1897,
+    5/0.2023, 6/0.1686, 7/0.1124, 8/0.0609, 9/0.0271, 10/0.0099%
+  } {
+    \ifnum\k=5
+      \fill[black!32] ({0.38*\k + 0.22 - 0.11}, 0) rectangle ({0.38*\k + 0.22 + 0.11}, {10*\p});
+    \else
+      \fill[black!12] ({0.38*\k + 0.22 - 0.11}, 0) rectangle ({0.38*\k + 0.22 + 0.11}, {10*\p});
+    \fi
+    \draw[line width=0.5pt] ({0.38*\k + 0.22 - 0.11}, 0) rectangle ({0.38*\k + 0.22 + 0.11}, {10*\p});
+  }
+  \node[below, font=\scriptsize] at (0.22,0) {$0$};
+  \node[below, font=\scriptsize] at ({0.38*5 + 0.22}, 0) {$5$};
+  \node[below, font=\scriptsize] at ({0.38*10 + 0.22}, 0) {$10$};
+  \draw[dotted, line width=0.4pt] (0,2.023) -- ({0.38*5 + 0.22}, 2.023);
+  \node[left, font=\scriptsize] at (0,2.023) {$0.20$};
+\end{tikzpicture}
+\end{document}

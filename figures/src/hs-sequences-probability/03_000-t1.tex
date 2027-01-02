@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.8pt]
+  % Unit square [0,3.2] x [0,3.2] split into A (width 1.1) and bar{A} (width 2.1)
+  \draw[line width=0.8pt] (0,0) rectangle (3.2,3.2);
+  \draw[line width=0.7pt] (1.1,0) -- (1.1,3.2);
+
+  % Event B inside A: height 2.2 (top or bottom -> bottom [0, 2.2])
+  \fill[black!22] (0,0) rectangle (1.1,2.2);
+  % Event B inside bar{A}: height 0.9 ([0, 0.9])
+  \fill[black!10] (1.1,0) rectangle (3.2,0.9);
+
+  \draw[line width=0.7pt] (0,2.2) -- (1.1,2.2);
+  \draw[line width=0.7pt] (1.1,0.9) -- (3.2,0.9);
+
+  \node[above, font=\scriptsize] at (0.55,3.25) {$A$};
+  \node[above, font=\scriptsize] at (2.15,3.25) {$\overline{A}$};
+  \node[font=\scriptsize] at (0.55,1.1) {$A \cap B$};
+  \node[font=\scriptsize] at (2.15,0.45) {$\overline{A} \cap B$};
+  \node[font=\scriptsize, black!65] at (0.55,2.7) {$A \cap \overline{B}$};
+  \node[font=\scriptsize, black!65] at (2.15,2.05) {$\overline{A} \cap \overline{B}$};
+\end{tikzpicture}
+\end{document}
