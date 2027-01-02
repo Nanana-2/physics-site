@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.8,0) node[right, font=\footnotesize] {$n$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.6) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Scale: x_unit = 0.85, y_unit = 0.1 -> at n=5: 2^5 = 32 -> 3.2, 5^2 = 25 -> 2.5
+  % Curves (dashed/solid) for visual comparison on n in [1, 5.2]
+  \draw[line width=0.9pt, domain=0.8:5.15, samples=80]
+    plot ({0.82*\x}, {0.1*2^\x});
+  \draw[dashed, line width=0.8pt, black!70, domain=0.8:5.15, samples=80]
+    plot ({0.82*\x}, {0.1*\x*\x});
+
+  \node[left, font=\scriptsize] at (4.15,3.25) {$2^n$};
+  \node[right, font=\scriptsize, black!75] at (4.22,2.5) {$n^2$};
+
+  % Discrete points n = 1, 2, 3, 4, 5
+  \foreach \nn/\etwo/\esq in {1/2/1, 2/4/4, 3/8/9, 4/16/16, 5/32/25} {
+    \fill ({0.82*\nn}, {0.1*\etwo}) circle (1.5pt);
+    \draw[fill=white, line width=0.7pt] ({0.82*\nn}, {0.1*\esq}) circle (1.5pt);
+    \node[below, font=\scriptsize] at ({0.82*\nn}, 0) {$\nn$};
+  }
+  % Mark overlap at n=2 and n=4 cleanly
+  \draw[dotted, line width=0.4pt] ({0.82*4},0) -- ({0.82*4},1.6) -- (0,1.6);
+  \node[left, font=\scriptsize] at (0,1.6) {$16$};
+  \draw[dotted, line width=0.4pt] ({0.82*5},0) -- ({0.82*5},3.2);
+\end{tikzpicture}
+\end{document}

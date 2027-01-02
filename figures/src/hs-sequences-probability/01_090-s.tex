@@ -1,0 +1,41 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.4,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.4) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Curve y = x^2 scaled: x in [0.4, 3.6], y_scale = 0.25 -> at x=3, y=2.25; x=1->0.25, x=2->1, x=3->2.25
+  % Actually represent integer grid cleanly: x_unit = 0.9, y_unit = 0.26
+  \draw[line width=0.9pt, domain=0.7:3.35, samples=60]
+    plot (\x, {0.26*\x*\x});
+  \node[above left, font=\scriptsize] at (3.25,2.75) {$y = x^2$};
+
+  % Vertical slices at x = 1, 2, 3
+  \draw[dashed, line width=0.5pt, black!65] (1,0) -- (1,0.26);
+  \draw[dashed, line width=0.5pt, black!65] (2,0) -- (2,1.04);
+  \draw[dashed, line width=0.5pt, black!65] (3,0) -- (3,2.34);
+
+  % Lattice points for x=1 (y=1), x=2 (y=1..4), x=3 (y=1..9)
+  \fill (1,0.26) circle (1.4pt);
+  \foreach \yy in {1,...,4} {
+    \fill (2,0.26*\yy) circle (1.4pt);
+  }
+  \foreach \yy in {1,...,9} {
+    \fill (3,0.26*\yy) circle (1.4pt);
+  }
+
+  \node[below, font=\scriptsize] at (1,0) {$1$};
+  \node[below, font=\scriptsize] at (2,0) {$2$};
+  \node[below, font=\scriptsize] at (3,0) {$3$};
+  \node[below, font=\scriptsize] at (3.85,0) {$n$};
+  \node[left, font=\scriptsize] at (0,0.26) {$1$};
+  \node[left, font=\scriptsize] at (0,1.04) {$4$};
+  \node[left, font=\scriptsize] at (0,2.34) {$9$};
+  \draw[dotted, line width=0.4pt] (0,0.26) -- (1,0.26);
+  \draw[dotted, line width=0.4pt] (0,1.04) -- (2,1.04);
+  \draw[dotted, line width=0.4pt] (0,2.34) -- (3,2.34);
+\end{tikzpicture}
+\end{document}

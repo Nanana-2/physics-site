@@ -1,0 +1,37 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.5,0) node[right, font=\footnotesize] {$c_n$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,4.3) node[above, font=\footnotesize] {$c_{n+1}$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Horizontal asymptote y = 4
+  \draw[dotted, line width=0.5pt, black!70] (0,4) -- (4.3,4);
+  \node[left, font=\scriptsize] at (0,4) {$4$};
+
+  % y = x
+  \draw[dashed, line width=0.7pt, black!65] (0,0) -- (4.1,4.1) node[above right, font=\scriptsize] {$y = x$};
+
+  % y = 4 - 3/x for x in [0.78, 4.3]
+  \draw[line width=0.9pt, domain=0.78:4.3, samples=90]
+    plot (\x, {4 - 3/\x});
+  \node[below right, font=\scriptsize] at (3.4,3.12) {$y = \dfrac{4x-3}{x}$};
+
+  % Fixed points (1,1) and (3,3)
+  \fill (1,1) circle (1.5pt);
+  \fill (3,3) circle (1.5pt);
+  \draw[dotted, line width=0.4pt] (1,0) -- (1,1) -- (0,1);
+  \draw[dotted, line width=0.4pt] (3,0) -- (3,3) -- (0,3);
+  \node[below, font=\scriptsize] at (1,0) {$1$};
+  \node[left, font=\scriptsize] at (0,1) {$1$};
+  \node[below, font=\scriptsize] at (3,0) {$3$};
+  \node[left, font=\scriptsize] at (0,3) {$3$};
+
+  % Cobweb from c_1 = 2 -> c_2 = 2.5 -> c_3 = 2.8
+  \draw[line width=0.65pt] (2,0) -- (2,2.5) -- (2.5,2.5) -- (2.5,2.8) -- (2.8,2.8);
+  \fill (2,0) circle (1.2pt);
+  \node[below, font=\scriptsize] at (2,0) {$2$};
+\end{tikzpicture}
+\end{document}
