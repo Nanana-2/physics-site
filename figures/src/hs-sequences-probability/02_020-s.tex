@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  % 4 boys M1..M4 and 5 slots _ between/outside them
+  \foreach \i in {1,...,4} {
+    \pgfmathsetmacro{\x}{(\i - 2.5)*1.3}
+    \draw[fill=black!12, line width=0.8pt] (\x-0.32,-0.28) rectangle (\x+0.32,0.28);
+    \node[font=\footnotesize] at (\x,0) {$M_\i$};
+  }
+  \foreach \s in {0,...,4} {
+    \pgfmathsetmacro{\xs}{(\s - 2.0)*1.3}
+    \draw[line width=0.6pt, black!75] (\xs,-0.75) -- (\xs,-0.15);
+    \fill (\xs,-0.15) circle (1.3pt);
+    \node[below, font=\scriptsize] at (\xs,-0.75) {$\square$};
+  }
+\end{tikzpicture}
+\end{document}

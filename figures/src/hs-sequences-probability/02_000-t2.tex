@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.8pt]
+  % Three-circle Venn diagram for inclusion-exclusion
+  \draw[dashed, line width=0.6pt, black!70] (-2.3,-1.65) rectangle (2.3,1.85);
+  \node[below right, font=\scriptsize] at (-2.25,1.8) {$U$};
+
+  \fill[black!10] (-0.65,0.45) circle (0.95);
+  \fill[black!10] (0.65,0.45) circle (0.95);
+  \fill[black!10] (0,-0.55) circle (0.95);
+
+  \draw (-0.65,0.45) circle (0.95);
+  \draw (0.65,0.45) circle (0.95);
+  \draw (0,-0.55) circle (0.95);
+
+  \node[font=\footnotesize] at (-1.2,0.95) {$A_1$};
+  \node[font=\footnotesize] at (1.2,0.95) {$A_2$};
+  \node[font=\footnotesize] at (0,-1.15) {$A_3$};
+\end{tikzpicture}
+\end{document}

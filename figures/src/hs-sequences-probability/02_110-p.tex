@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  % Grid 0..4 x 0..4 scaled by 0.72 -> 2.88 x 2.88
+  \draw[->, line width=0.4pt] (-0.3,0) -- (3.35,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.35) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.5pt, black!45] (0,0) grid[step=0.72] (2.88,2.88);
+  \draw[dashed, line width=0.8pt] (0,0) -- (2.88,2.88) node[above right, font=\scriptsize] {$y = x$};
+
+  \fill (2.88,2.88) circle (1.8pt);
+  \node[below right, font=\scriptsize] at (2.88,0) {$n$};
+  \node[left, font=\scriptsize] at (0,2.88) {$n$};
+  \node[above left, font=\scriptsize] at (2.88,2.88) {$(n,n)$};
+\end{tikzpicture}
+\end{document}
