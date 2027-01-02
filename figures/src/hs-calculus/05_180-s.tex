@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=1.05]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (2.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.5) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Shaded area for y = |x^2 - 1| on [0, 2]
+  \fill[black!12] (0,0) -- plot[domain=0:1, samples=30] (\x, {1 - \x*\x}) -- (1,0) -- cycle;
+  \fill[black!12] (1,0) -- plot[domain=1:2, samples=30] (\x, {\x*\x - 1}) -- (2,0) -- cycle;
+
+  \draw[line width=1.1pt, domain=0:1, samples=30] plot (\x, {1 - \x*\x});
+  \draw[line width=1.1pt, domain=1:2, samples=30] plot (\x, {\x*\x - 1});
+  \draw[line width=0.7pt] (2,0) -- (2,3);
+  \draw[dotted, line width=0.55pt] (0,3) -- (2,3);
+
+  \node[below, font=\scriptsize] at (1,0) {$1$};
+  \node[below, font=\scriptsize] at (2,0) {$2$};
+  \node[left, font=\scriptsize] at (0,1) {$1$};
+  \node[left, font=\scriptsize] at (0,3) {$3$};
+  \node[above left, font=\scriptsize] at (1.9,2.3) {$y = |x^2 - 1|$};
+\end{tikzpicture}
+\end{document}

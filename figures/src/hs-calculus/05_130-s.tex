@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: Even function
+  \begin{scope}[xshift=-1.85cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-2.2,0) -- (2.2,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.5) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \fill[black!12] (-1.6,0) -- plot[domain=-1.6:1.6, samples=40] (\x, {0.45 + 0.55*\x*\x}) -- (1.6,0) -- cycle;
+    \draw[line width=1.05pt, domain=-1.7:1.7, samples=50] plot (\x, {0.45 + 0.55*\x*\x});
+    \draw[line width=0.7pt] (-1.6,0) -- (-1.6,{0.45 + 0.55*1.6*1.6});
+    \draw[line width=0.7pt] (1.6,0) -- (1.6,{0.45 + 0.55*1.6*1.6});
+
+    \node[below, font=\scriptsize] at (-1.6,0) {$-a$};
+    \node[below, font=\scriptsize] at (1.6,0) {$a$};
+    \node[above, font=\scriptsize] at (0,2.05) {$f(-x)=f(x)$};
+  \end{scope}
+
+  % Right: Odd function
+  \begin{scope}[xshift=1.85cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-2.2,0) -- (2.2,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-1.8) -- (0,2.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \fill[black!12] (-1.5,0) -- plot[domain=-1.5:1.5, samples=50] (\x, {0.42*\x*\x*\x}) -- (1.5,0) -- cycle;
+    \draw[line width=1.05pt, domain=-1.6:1.6, samples=50] plot (\x, {0.42*\x*\x*\x});
+    \draw[line width=0.7pt] (-1.5,0) -- (-1.5,{0.42*(-1.5)^3});
+    \draw[line width=0.7pt] (1.5,0) -- (1.5,{0.42*(1.5)^3});
+
+    \node[above, font=\scriptsize] at (-1.5,0) {$-a$};
+    \node[below, font=\scriptsize] at (1.5,0) {$a$};
+    \node[above, font=\scriptsize] at (0,1.75) {$g(-x)=-g(x)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

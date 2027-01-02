@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.95]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.8,0) node[right, font=\scriptsize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.1) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Area under y = 1.2 + 0.45*sin((t-0.5)*1.2 r) + 0.15*t
+  \fill[black!10] (0.7,0) -- plot[domain=0.7:3.0, samples=40] (\x, {1.2 + 0.45*sin((\x-0.5)*1.2 r) + 0.15*\x}) -- (3.0,0) -- cycle;
+  % Thin slice [3.0, 3.4]
+  \fill[black!25] (3.0,0) -- plot[domain=3.0:3.4, samples=15] (\x, {1.2 + 0.45*sin((\x-0.5)*1.2 r) + 0.15*\x}) -- (3.4,0) -- cycle;
+
+  \draw[line width=1.1pt, domain=0.4:4.3, samples=60] plot (\x, {1.2 + 0.45*sin((\x-0.5)*1.2 r) + 0.15*\x});
+  \draw[line width=0.7pt] (0.7,0) -- (0.7, {1.2 + 0.45*sin((0.7-0.5)*1.2 r) + 0.15*0.7});
+  \draw[line width=0.7pt] (3.0,0) -- (3.0, {1.2 + 0.45*sin((3.0-0.5)*1.2 r) + 0.15*3.0});
+  \draw[line width=0.7pt] (3.4,0) -- (3.4, {1.2 + 0.45*sin((3.4-0.5)*1.2 r) + 0.15*3.4});
+
+  \node[below, font=\scriptsize] at (0.7,0) {$a$};
+  \node[below, font=\scriptsize] at (3.0,0) {$x$};
+  \node[below right, font=\scriptsize] at (3.3,0) {$x + \Delta x$};
+  \node[font=\scriptsize] at (1.85,0.75) {$S(x)$};
+  \node[above, font=\scriptsize] at (2.2,2.15) {$y = f(t)$};
+\end{tikzpicture}
+\end{document}
