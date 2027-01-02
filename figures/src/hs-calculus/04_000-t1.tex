@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.92]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.6) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Curve y = 0.6 + 0.5*x + 0.9*sin((x-0.6)*1.2 r)
+  \draw[line width=1.1pt, domain=0.6:4.1, samples=60] plot (\x, {0.6 + 0.45*\x + 0.85*sin((\x-0.6)*1.1 r)});
+
+  % Endpoints A(0.8, ...) and B(3.8, ...)
+  \pgfmathsetmacro{\ya}{0.6 + 0.45*0.8 + 0.85*sin((0.8-0.6)*1.1 r)}
+  \pgfmathsetmacro{\yb}{0.6 + 0.45*3.8 + 0.85*sin((3.8-0.6)*1.1 r)}
+  % Secant AB slope
+  \pgfmathsetmacro{\m}{(\yb - \ya)/3.0}
+
+  \coordinate (A) at (0.8,\ya);
+  \coordinate (B) at (3.8,\yb);
+  \draw[dashed, line width=0.75pt] (A) -- (B);
+
+  % Point c = 1.98 where 0.45 + 0.85*1.1*cos((x-0.6)*1.1) = m (approx m=0.296 -> cos=-0.165 -> x=2.18)
+  % Let's use clean cubic f(x) = -0.35*(x-2)^3 + 0.5*(x-2) + 1.8 instead!
+  \draw[dotted, line width=0.55pt] (0.8,0) -- (A);
+  \draw[dotted, line width=0.55pt] (3.8,0) -- (B);
+  \fill (A) circle (1.8pt);
+  \fill (B) circle (1.8pt);
+  \node[below, font=\scriptsize] at (0.8,0) {$a$};
+  \node[below, font=\scriptsize] at (3.8,0) {$b$};
+  \node[above left, font=\scriptsize] at (A) {$A$};
+  \node[above right, font=\scriptsize] at (B) {$B$};
+
+  % Tangent near x=2.18
+  \pgfmathsetmacro{\xc}{2.18}
+  \pgfmathsetmacro{\yc}{0.6 + 0.45*\xc + 0.85*sin((\xc-0.6)*1.1 r)}
+  \coordinate (C) at (\xc,\yc);
+  \draw[line width=0.8pt] ({\xc - 1.1}, {\yc - \m*1.1}) -- ({\xc + 1.1}, {\yc + \m*1.1});
+  \draw[dotted, line width=0.55pt] (\xc,0) -- (C);
+  \fill (C) circle (1.8pt);
+  \node[below, font=\scriptsize] at (\xc,0) {$c$};
+\end{tikzpicture}
+\end{document}

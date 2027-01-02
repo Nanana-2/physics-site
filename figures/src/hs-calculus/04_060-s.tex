@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Left: y = x e^{-x}
+  \begin{scope}[xshift=-1.85cm, scale=0.68]
+    \draw[->, line width=0.4pt] (-0.9,0) -- (4.3,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-1.4) -- (0,2.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Scale y by 3 for clarity: y = 3 x e^{-x}
+    \draw[line width=1.05pt, domain=-0.38:4.0, samples=60] plot (\x, {3*\x*exp(-\x)});
+    \fill (1,{3*exp(-1)}) circle (2.2pt);
+    \fill (2,{6*exp(-2)}) circle (2.2pt);
+    \draw[dotted, line width=0.55pt] (1,0) -- (1,{3*exp(-1)}) -- (0,{3*exp(-1)});
+    \draw[dotted, line width=0.55pt] (2,0) -- (2,{6*exp(-2)});
+
+    \node[below, font=\scriptsize] at (1,0) {$1$};
+    \node[below, font=\scriptsize] at (2,0) {$2$};
+    \node[left, font=\scriptsize] at (0,{3*exp(-1)}) {$\frac{1}{e}$};
+    \node[above right, font=\scriptsize] at (1.8,1.2) {$y = x e^{-x}$};
+  \end{scope}
+
+  % Right: y = ln(x)/x
+  \begin{scope}[xshift=1.85cm, scale=0.68]
+    \draw[->, line width=0.4pt] (-0.4,0) -- (4.6,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-1.4) -- (0,2.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Scale x by 0.65 -> t = x/0.65? No, plot ln(x)/x directly with x in [0.68, 4.5], scaled y by 3
+    \draw[line width=1.05pt, domain=0.66:4.4, samples=60] plot (\x, {3*ln(\x)/\x});
+    \fill (1,0) circle (2.0pt);
+    \fill (2.7183,{3*exp(-1)}) circle (2.2pt);
+    \draw[dotted, line width=0.55pt] (2.7183,0) -- (2.7183,{3*exp(-1)}) -- (0,{3*exp(-1)});
+
+    \node[below right, font=\scriptsize] at (0.9,0) {$1$};
+    \node[below, font=\scriptsize] at (2.7183,0) {$e$};
+    \node[left, font=\scriptsize] at (0,{3*exp(-1)}) {$\frac{1}{e}$};
+    \node[above right, font=\scriptsize] at (2.4,1.35) {$y = \frac{\ln x}{x}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
