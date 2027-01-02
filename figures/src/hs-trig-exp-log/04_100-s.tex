@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Compare 2^x vs x^2 on [0, 5.2], scale x by 0.65, y by 0.08
+  \draw[->, line width=0.4pt] (-0.35,0) -- (3.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.35) -- (0,3.1) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = 2^x (solid): x in [0, 5.1]
+  \draw[line width=1.05pt, domain=0:5.15, samples=90]
+    plot ({0.65*\x}, {0.08*(2^\x)});
+  % y = x^2 (dashed): x in [0, 5.1]
+  \draw[dashed, line width=0.9pt, black!70, domain=0:5.15, samples=80]
+    plot ({0.65*\x}, {0.08*(\x*\x)});
+
+  % Intersections at x=2 (y=4) and x=4 (y=16)
+  \fill ({0.65*2},{0.08*4}) circle (1.7pt);
+  \fill ({0.65*4},{0.08*16}) circle (1.8pt);
+  \draw[dotted, line width=0.55pt] ({0.65*4},0) -- ({0.65*4},{0.08*16});
+  \draw[dotted, line width=0.55pt] ({0.65*5},0) -- ({0.65*5},{0.08*32});
+
+  \node[below, font=\scriptsize] at ({0.65*2},0) {$2$};
+  \node[below, font=\scriptsize] at ({0.65*4},0) {$4$};
+  \node[below, font=\scriptsize] at ({0.65*5},0) {$5$};
+
+  \node[left, font=\scriptsize] at (3.25,2.65) {$y = 2^x$};
+  \node[right, font=\scriptsize, black!75] at (3.35,2.05) {$y = x^2$};
+\end{tikzpicture}
+\end{document}

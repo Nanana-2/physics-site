@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Compare monotonicity of y = a^x for a > 1 vs 0 < a < 1
+  \draw[->, line width=0.4pt] (-1.9,0) -- (2.4,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.35) -- (0,2.9) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = 2^x (solid, a > 1)
+  \draw[line width=1.05pt, domain=-1.7:1.95, samples=80]
+    plot (\x, {0.65*(2^\x)});
+  % y = (1/2)^x (dashed, 0 < a < 1)
+  \draw[dashed, line width=0.9pt, black!70, domain=-1.7:1.95, samples=80]
+    plot (\x, {0.65*(2^(-\x))});
+
+  % Reference x1 < x2 on x-axis
+  \def\xa{0.6}
+  \def\xb{1.45}
+  \draw[dotted, line width=0.55pt] (\xa,0) -- (\xa,{0.65*(2^\xa)});
+  \draw[dotted, line width=0.55pt] (\xb,0) -- (\xb,{0.65*(2^\xb)});
+  \fill (\xa,{0.65*(2^\xa)}) circle (1.7pt);
+  \fill (\xb,{0.65*(2^\xb)}) circle (1.7pt);
+  \fill (\xa,{0.65*(2^(-\xa))}) circle (1.6pt);
+  \fill (\xb,{0.65*(2^(-\xb))}) circle (1.6pt);
+
+  \node[below, font=\scriptsize] at (\xa,0) {$x_1$};
+  \node[below, font=\scriptsize] at (\xb,0) {$x_2$};
+  \node[left, font=\scriptsize] at (0,0.65) {$1$};
+  \node[right, font=\scriptsize] at (1.55,2.2) {$a > 1$};
+  \node[left, font=\scriptsize, black!75] at (-1.1,2.2) {$0 < a < 1$};
+\end{tikzpicture}
+\end{document}
