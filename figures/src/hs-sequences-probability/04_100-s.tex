@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  \draw[line width=0.8pt] (0,0) circle (0.26) node[font=\scriptsize] {$2$};
+  \draw[line width=0.8pt] (2.0,0) circle (0.26) node[font=\scriptsize] {$1$};
+  \draw[line width=0.8pt] (4.0,0) circle (0.26) node[font=\scriptsize] {$0$};
+
+  \draw[->, line width=0.8pt] (0.26,-0.10) to[bend right=25] (1.74,-0.10);
+  \node[below, font=\scriptsize] at (1.0,-0.32) {$1$};
+
+  \draw[->, line width=0.8pt] (3.74,-0.10) to[bend left=25] (2.26,-0.10);
+  \node[below, font=\scriptsize] at (3.0,-0.32) {$1$};
+
+  \draw[->, line width=0.75pt] (1.74,0.12) to[bend right=25] (0.26,0.12);
+  \node[above, font=\scriptsize] at (1.0,0.34) {$\frac{1}{4}$};
+
+  \draw[->, line width=0.75pt] (2.26,0.12) to[bend left=25] (3.74,0.12);
+  \node[above, font=\scriptsize] at (3.0,0.34) {$\frac{1}{4}$};
+
+  \draw[->, line width=0.65pt, black!70] (1.84,0.23) to[out=135,in=45,looseness=5] (2.16,0.23);
+  \node[above, font=\scriptsize] at (2.0,0.72) {$\frac{1}{2}$};
+\end{tikzpicture}
+\end{document}

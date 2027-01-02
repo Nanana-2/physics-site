@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  \draw[line width=0.8pt] (0,0) circle (0.3) node[font=\footnotesize] {$A$};
+  \draw[line width=0.8pt] (2.6,0) circle (0.3) node[font=\footnotesize] {$B$};
+
+  \draw[->, line width=0.8pt] (0.28,0.16) to[bend left=22] (2.32,0.16);
+  \node[above, font=\scriptsize] at (1.3,0.42) {$P(A \to B)$};
+
+  \draw[->, line width=0.8pt] (2.32,-0.16) to[bend left=22] (0.28,-0.16);
+  \node[below, font=\scriptsize] at (1.3,-0.42) {$P(B \to A)$};
+
+  \draw[->, line width=0.65pt, black!70] (-0.25,0.18) to[out=135,in=225,looseness=5] (-0.25,-0.18);
+  \node[left, font=\scriptsize] at (-0.65,0) {$P(A \to A)$};
+
+  \draw[->, line width=0.65pt, black!70] (2.85,0.18) to[out=45,in=-45,looseness=5] (2.85,-0.18);
+  \node[right, font=\scriptsize] at (3.25,0) {$P(B \to B)$};
+\end{tikzpicture}
+\end{document}
