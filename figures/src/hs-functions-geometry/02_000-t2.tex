@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.6,0) -- (4.5,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.1) -- (0,2.8) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Parabola y = 0.7*(x - 2.6)^2 - 0.75, roots at 2.6 +- sqrt(0.75/0.7) = 1.565, 3.635
+  \draw[line width=1.05pt, domain=0.75:4.3, samples=60] plot (\x, {0.7*(\x - 2.6)*(\x - 2.6) - 0.75});
+
+  \pgfmathsetmacro{\fp}{0.7*(1.0 - 2.6)*(1.0 - 2.6) - 0.75}
+  \draw[dashed, line width=0.5pt, black!60] (1.0,0) -- (1.0,\fp);
+  \draw[dashed, line width=0.5pt, black!60] (2.6,-0.75) -- (2.6,2.1);
+
+  \fill (1.0,\fp) circle (2.0pt);
+  \fill (1.565,0) circle (2.0pt);
+  \fill (3.635,0) circle (2.0pt);
+  \fill (2.6,-0.75) circle (1.8pt);
+
+  \node[below, font=\scriptsize] at (1.0,0) {$p$};
+  \node[below left, font=\scriptsize] at (1.565,0) {$\alpha$};
+  \node[below right, font=\scriptsize] at (3.635,0) {$\beta$};
+  \node[above right, font=\scriptsize] at (1.0,\fp) {$f(p) > 0$};
+  \node[above, font=\scriptsize] at (2.6,2.1) {$x = m > p$};
+  \node[below, font=\scriptsize] at (2.6,-0.8) {$D > 0$};
+\end{tikzpicture}
+\end{document}

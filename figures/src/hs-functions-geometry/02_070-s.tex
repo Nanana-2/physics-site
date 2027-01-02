@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top panel: both roots > 1 (D > 0, axis > 1, f(1) > 0)
+  \begin{scope}[yshift=3.1cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-0.5,0) -- (4.5,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=0.65:4.1, samples=55] plot (\x, {0.65*(\x-2.4)*(\x-2.4) - 0.85});
+    \draw[dashed, line width=0.5pt, black!60] (1.0,0) -- (1.0,0.424);
+    \draw[dashed, line width=0.5pt, black!60] (2.4,-0.85) -- (2.4,1.6);
+    \fill (1.0,0.424) circle (2.0pt);
+    \fill (1.256,0) circle (2.0pt);
+    \fill (3.544,0) circle (2.0pt);
+    \node[below, font=\scriptsize] at (1.0,0) {$1$};
+    \node[above, font=\scriptsize] at (2.4,1.6) {$x = m > 1$};
+    \node[left, font=\scriptsize] at (1.0,0.65) {$f(1) > 0$};
+    \node[below, font=\scriptsize] at (2.4,-0.9) {$D > 0$};
+  \end{scope}
+
+  % Bottom panel: one root < 1 and one root > 1 (f(1) < 0)
+  \begin{scope}[yshift=0.0cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-0.5,0) -- (4.5,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=0.25:4.15, samples=55] plot (\x, {0.55*(\x-2.2)*(\x-2.2) - 1.15});
+    \draw[dashed, line width=0.5pt, black!60] (1.0,0) -- (1.0,-0.358);
+    \fill (1.0,-0.358) circle (2.0pt);
+    \fill (0.754,0) circle (2.0pt);
+    \fill (3.646,0) circle (2.0pt);
+    \node[above, font=\scriptsize] at (1.0,0) {$1$};
+    \node[below right, font=\scriptsize] at (1.0,-0.45) {$f(1) < 0$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top: cubic y = (x+1)(x-1)(x-3)
+  \begin{scope}[yshift=3.2cm, xscale=0.72, yscale=0.22]
+    \draw[->, line width=0.4pt] (-2.2,0) -- (4.2,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=-1.55:3.45, samples=70]
+      plot (\x, {(\x+1)*(\x-1)*(\x-3)});
+    \filldraw[fill=white, draw=black, line width=0.7pt] (-1,0) circle (2.6pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (1,0) circle (2.6pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (3,0) circle (2.6pt);
+    \node[below right, font=\scriptsize] at (-1,0) {$-1$};
+    \node[below left, font=\scriptsize] at (1,0) {$1$};
+    \node[below right, font=\scriptsize] at (3,0) {$3$};
+    \node[font=\scriptsize] at (0,2.6) {$+$};
+    \node[font=\scriptsize] at (2,-2.6) {$-$};
+    \node[right, font=\scriptsize] at (3.4,5.5) {(1)};
+  \end{scope}
+
+  % Bottom: quartic y = (x+2)(x-1)^2(x-4)
+  \begin{scope}[yshift=0.0cm, xscale=0.62, yscale=0.08]
+    \draw[->, line width=0.4pt] (-2.8,0) -- (4.8,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.05pt, domain=-2.35:4.3, samples=80]
+      plot (\x, {(\x+2)*(\x-1)*(\x-1)*(\x-4)});
+    \fill (-2,0) circle (3.2pt);
+    \fill (1,0) circle (3.2pt);
+    \fill (4,0) circle (3.2pt);
+    \node[below right, font=\scriptsize] at (-2,0) {$-2$};
+    \node[above, font=\scriptsize] at (1,1.0) {$1$};
+    \node[below right, font=\scriptsize] at (4,0) {$4$};
+    \node[font=\scriptsize] at (-0.6,-8.5) {$-$};
+    \node[font=\scriptsize] at (2.7,-10.0) {$-$};
+    \node[right, font=\scriptsize] at (4.2,14) {(2)};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

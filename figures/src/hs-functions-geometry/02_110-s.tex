@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % a < 0: downward opening, (x - 1/a)(x - 1) > 0
+  \begin{scope}[yshift=3.4cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.6,0) -- (3.4,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.0pt, domain=-1.2:2.2, samples=50] plot (\x, {-0.7*(\x+0.6)*(\x-1.2)});
+    \filldraw[fill=white, draw=black, line width=0.7pt] (-0.6,0) circle (2.2pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (1.2,0) circle (2.2pt);
+    \node[below, font=\scriptsize] at (-0.6,-0.05) {$\frac{1}{a}$};
+    \node[below, font=\scriptsize] at (1.2,-0.05) {$1$};
+    \node[right, font=\scriptsize] at (2.1,0.9) {$a < 0$};
+  \end{scope}
+
+  % 0 < a < 1: upward opening, 1 < 1/a
+  \begin{scope}[yshift=1.7cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.6,0) -- (3.4,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.0pt, domain=-0.6:2.8, samples=50] plot (\x, {0.75*(\x-0.4)*(\x-2.0)});
+    \filldraw[fill=white, draw=black, line width=0.7pt] (0.4,0) circle (2.2pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (2.0,0) circle (2.2pt);
+    \node[above left, font=\scriptsize] at (0.4,0) {$1$};
+    \node[above right, font=\scriptsize] at (2.0,0) {$\frac{1}{a}$};
+    \node[right, font=\scriptsize] at (2.1,0.9) {$0 < a < 1$};
+  \end{scope}
+
+  % a > 1: upward opening, 1/a < 1
+  \begin{scope}[yshift=0.0cm, scale=0.72]
+    \draw[->, line width=0.4pt] (-1.6,0) -- (3.4,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=1.0pt, domain=-0.8:2.6, samples=50] plot (\x, {0.75*(\x-0.2)*(\x-1.8)});
+    \filldraw[fill=white, draw=black, line width=0.7pt] (0.2,0) circle (2.2pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (1.8,0) circle (2.2pt);
+    \node[above left, font=\scriptsize] at (0.2,0) {$\frac{1}{a}$};
+    \node[above right, font=\scriptsize] at (1.8,0) {$1$};
+    \node[right, font=\scriptsize] at (2.1,0.9) {$a > 1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Case a < 1: (-2, 5) and [a, 1] giving integers -1, 0, 1
+  \begin{scope}[yshift=2.2cm, scale=0.68]
+    \draw[->, line width=0.4pt] (-3.2,0) -- (5.8,0) node[right, font=\footnotesize] {$x$};
+    % Fixed (-2, 5)
+    \draw[line width=0.85pt] (-2,0.55) -- (5,0.55);
+    \draw[line width=0.55pt] (-2,0) -- (-2,0.55);
+    \draw[line width=0.55pt] (5,0) -- (5,0.55);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (-2,0) circle (2.0pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (5,0) circle (2.0pt);
+
+    % Moving [a, 1]
+    \draw[line width=1.15pt] (-1.35,0.28) -- (1,0.28);
+    \draw[line width=0.7pt] (-1.35,0) -- (-1.35,0.28);
+    \draw[line width=0.7pt] (1,0) -- (1,0.28);
+    \fill (-1.35,0) circle (2.0pt);
+    \fill (1,0) circle (2.0pt);
+
+    % Integer ticks
+    \foreach \k in {-2,-1,0,1,2,3,4,5}
+      \draw[line width=0.4pt] (\k,-0.08) -- (\k,0.08);
+    \node[below, font=\scriptsize] at (-2,-0.08) {$-2$};
+    \node[below, font=\scriptsize] at (-1.35,-0.32) {$a$};
+    \node[below, font=\scriptsize] at (-1,-0.08) {$-1$};
+    \node[below, font=\scriptsize] at (0,-0.08) {$0$};
+    \node[below, font=\scriptsize] at (1,-0.08) {$1$};
+    \node[below, font=\scriptsize] at (5,-0.08) {$5$};
+    \node[above, font=\scriptsize] at (1.5,0.65) {$a < 1$};
+  \end{scope}
+
+  % Case a > 1: (-2, 5) and [1, a] giving integers 1, 2, 3
+  \begin{scope}[yshift=0.0cm, scale=0.68]
+    \draw[->, line width=0.4pt] (-3.2,0) -- (5.8,0) node[right, font=\footnotesize] {$x$};
+    \draw[line width=0.85pt] (-2,0.55) -- (5,0.55);
+    \draw[line width=0.55pt] (-2,0) -- (-2,0.55);
+    \draw[line width=0.55pt] (5,0) -- (5,0.55);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (-2,0) circle (2.0pt);
+    \filldraw[fill=white, draw=black, line width=0.7pt] (5,0) circle (2.0pt);
+
+    \draw[line width=1.15pt] (1,0.28) -- (3.45,0.28);
+    \draw[line width=0.7pt] (1,0) -- (1,0.28);
+    \draw[line width=0.7pt] (3.45,0) -- (3.45,0.28);
+    \fill (1,0) circle (2.0pt);
+    \fill (3.45,0) circle (2.0pt);
+
+    \foreach \k in {-2,-1,0,1,2,3,4,5}
+      \draw[line width=0.4pt] (\k,-0.08) -- (\k,0.08);
+    \node[below, font=\scriptsize] at (-2,-0.08) {$-2$};
+    \node[below, font=\scriptsize] at (1,-0.08) {$1$};
+    \node[below, font=\scriptsize] at (2,-0.08) {$2$};
+    \node[below, font=\scriptsize] at (3,-0.08) {$3$};
+    \node[below, font=\scriptsize] at (3.45,-0.32) {$a$};
+    \node[below, font=\scriptsize] at (4,-0.08) {$4$};
+    \node[below, font=\scriptsize] at (5,-0.08) {$5$};
+    \node[above, font=\scriptsize] at (1.5,0.65) {$a > 1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
