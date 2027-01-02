@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.52]
+    % b=5, c=8, A=60 deg -> B=(0,0), A=(4,0)? Let A=(0,0), C=(8,0), B=(2.5, 4.33)
+    \coordinate (A) at (0,0);
+    \coordinate (B) at (8,0);
+    \coordinate (C) at (2.5,4.33);
+
+    \draw[line width=1.0pt] (A) -- (B) -- (C) -- cycle;
+    \draw[line width=0.55pt] (A) ++(0:0.9) arc (0:60:0.9);
+    \node[above right, font=\scriptsize] at (0.65,0.2) {$60^\circ$};
+
+    \fill (A) circle (3.2pt) node[below left, font=\scriptsize] {$A$};
+    \fill (B) circle (3.2pt) node[below right, font=\scriptsize] {$B$};
+    \fill (C) circle (3.2pt) node[above, font=\scriptsize] {$C$};
+
+    \node[below, font=\scriptsize] at (4,-0.15) {$8$};
+    \node[above left, font=\scriptsize] at (1.2,2.2) {$5$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

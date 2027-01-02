@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.62]
+    \coordinate (B) at (0,0);
+    \coordinate (C) at (7,0);
+    \coordinate (A) at (2.714,4.199);
+    \coordinate (I) at (3,1.633);
+    \coordinate (H1) at (3,0);
+
+    \draw[line width=1.0pt] (A) -- (B) -- (C) -- cycle;
+    \draw[line width=0.75pt, black!70] (I) circle (1.633);
+
+    % Segments from incenter I to vertices
+    \draw[dashed, line width=0.65pt, black!65] (I) -- (A);
+    \draw[dashed, line width=0.65pt, black!65] (I) -- (B);
+    \draw[dashed, line width=0.65pt, black!65] (I) -- (C);
+    % Radius r perpendicular to BC
+    \draw[line width=0.75pt] (I) -- (H1);
+    \draw[line width=0.5pt] (H1) ++(0,0.3) -- ++(0.3,0) -- ++(0,-0.3);
+
+    \fill (A) circle (2.8pt) node[above, font=\scriptsize] {$A$};
+    \fill (B) circle (2.8pt) node[below left, font=\scriptsize] {$B$};
+    \fill (C) circle (2.8pt) node[below right, font=\scriptsize] {$C$};
+    \fill (I) circle (2.5pt) node[above right, font=\scriptsize] {$I$};
+
+    \node[left, font=\scriptsize] at (3.0,0.85) {$r$};
+    \node[above left, font=\scriptsize] at (1.3,2.15) {$5$};
+    \node[above right, font=\scriptsize] at (4.9,2.15) {$6$};
+    \node[below, font=\scriptsize] at (3.5,-0.15) {$7$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

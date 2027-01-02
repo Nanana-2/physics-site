@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.2}
+  % Axes
+  \draw[->, line width=0.4pt] (-2.9,0) -- (2.9,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.75) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Semicircle of radius 1
+  \draw[line width=0.95pt] (\R,0) arc (0:180:\R);
+  \node[below, font=\scriptsize] at (\R,0) {$1$};
+  \node[below, font=\scriptsize] at (-\R,0) {$-1$};
+  \node[above left, font=\scriptsize] at (0,\R) {$1$};
+
+  % Point P(cos theta, sin theta) at 125 deg
+  \def\ang{125}
+  \coordinate (P) at ({\R*cos(\ang)},{\R*sin(\ang)});
+  \coordinate (H) at ({\R*cos(\ang)},0);
+  \draw[line width=0.95pt] (0,0) -- (P);
+  \draw[dashed, line width=0.6pt, black!65] (P) -- (H);
+  \draw[dashed, line width=0.6pt, black!65] (P) -- (0,{\R*sin(\ang)});
+
+  % Angle arc
+  \draw[->, line width=0.6pt] (0.55,0) arc (0:\ang:0.55);
+  \node[above right, font=\scriptsize] at (0.35,0.42) {$\theta$};
+
+  % Labels
+  \fill (P) circle (2.0pt) node[above left, font=\scriptsize] {$P(\cos\theta,\,\sin\theta)$};
+  \node[below, font=\scriptsize] at (H) {$\cos\theta$};
+  \node[right, font=\scriptsize] at (0,{\R*sin(\ang)}) {$\sin\theta$};
+  \node[midway, right, font=\scriptsize] at ({0.5*\R*cos(\ang)},{0.5*\R*sin(\ang)+0.1}) {$1$};
+\end{tikzpicture}
+\end{document}

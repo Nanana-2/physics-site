@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (H) at (0,0);
+  \coordinate (P) at (0,2.2);
+  \coordinate (B) at (1.8,-0.9);
+  \coordinate (A) at (3.6,0.25);
+
+  % Horizontal ground triangle
+  \draw[line width=0.7pt, black!70] (H) -- (B) -- (A) -- (H);
+  % Vertical tower
+  \draw[line width=1.1pt] (H) -- (P);
+  % Sightlines
+  \draw[dashed, line width=0.7pt] (A) -- (P);
+  \draw[dashed, line width=0.7pt] (B) -- (P);
+
+  % Right angle marks at H
+  \draw[line width=0.5pt] (0,0.22) -- (0.22,0.24) -- (0.22,0.02);
+  \draw[line width=0.5pt] (0,0.22) -- (0.16,0.14) -- (0.16,-0.08);
+
+  % Elevation angle labels
+  \node[above left, font=\scriptsize] at (2.8,0.12) {$30^\circ$};
+  \node[above left, font=\scriptsize] at (1.5,-0.55) {$45^\circ$};
+  \node[below right, font=\scriptsize] at (0.35,-0.05) {$30^\circ$};
+
+  \fill (H) circle (1.8pt) node[left, font=\scriptsize] {$H$};
+  \fill (P) circle (1.8pt) node[above, font=\scriptsize] {$P$};
+  \fill (A) circle (1.8pt) node[right, font=\scriptsize] {$A$};
+  \fill (B) circle (1.8pt) node[below, font=\scriptsize] {$B$};
+
+  \node[below right, font=\scriptsize] at (2.75,-0.35) {$30$};
+\end{tikzpicture}
+\end{document}

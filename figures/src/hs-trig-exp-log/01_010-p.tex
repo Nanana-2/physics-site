@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.1}
+  \draw[->, line width=0.4pt] (-2.7,0) -- (2.7,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.6) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Semicircle of radius 5 scaled to 2.1 (1 unit = 0.42 cm)
+  \draw[line width=0.9pt] (\R,0) arc (0:180:\R);
+  \node[below, font=\scriptsize] at (\R,0) {$5$};
+  \node[below, font=\scriptsize] at (-\R,0) {$-5$};
+
+  % Point P(-3, 4) -> (-1.26, 1.68)
+  \coordinate (P) at (-1.26,1.68);
+  \coordinate (H) at (-1.26,0);
+  \draw[line width=0.95pt] (0,0) -- (P);
+  \draw[dashed, line width=0.6pt, black!65] (P) -- (H);
+  \draw[line width=0.5pt] (H) ++(0,0.2) -- ++(0.2,0) -- ++(0,-0.2);
+
+  \draw[->, line width=0.6pt] (0.55,0) arc (0:126.87:0.55);
+  \node[above right, font=\scriptsize] at (0.3,0.42) {$\theta$};
+
+  \fill (P) circle (2.0pt) node[above left, font=\scriptsize] {$P(-3,\,4)$};
+  \node[above right, font=\scriptsize] at (-0.65,0.85) {$5$};
+\end{tikzpicture}
+\end{document}

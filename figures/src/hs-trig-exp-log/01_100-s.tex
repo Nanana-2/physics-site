@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (B) at (-2.0,-0.4);
+  \coordinate (C) at (-0.6,-1.1);
+  \coordinate (D) at (2.2,-0.2);
+  \coordinate (H) at (-0.1,-0.55);
+  \coordinate (A) at (-0.1,2.2);
+
+  % Base triangle BCD
+  \draw[line width=0.95pt] (B) -- (C) -- (D);
+  \draw[dashed, line width=0.7pt, black!70] (B) -- (D);
+  % Slant edges
+  \draw[line width=0.95pt] (A) -- (B);
+  \draw[line width=0.95pt] (A) -- (C);
+  \draw[line width=0.95pt] (A) -- (D);
+  % Altitude AH and circumradius segments
+  \draw[dashed, line width=0.75pt] (A) -- (H);
+  \draw[dotted, line width=0.7pt, black!70] (H) -- (B);
+  \draw[dotted, line width=0.7pt, black!70] (H) -- (D);
+  \draw[line width=0.5pt] (H) ++(0,0.22) -- ++(0.22,0.03) -- ++(0,-0.22);
+
+  \fill (A) circle (1.8pt) node[above, font=\scriptsize] {$A$};
+  \fill (B) circle (1.8pt) node[left, font=\scriptsize] {$B$};
+  \fill (C) circle (1.8pt) node[below, font=\scriptsize] {$C$};
+  \fill (D) circle (1.8pt) node[right, font=\scriptsize] {$D$};
+  \fill (H) circle (1.6pt) node[below right, font=\scriptsize] {$H$};
+
+  \node[below left, font=\scriptsize] at (-1.35,-0.75) {$3$};
+  \node[below right, font=\scriptsize] at (0.85,-0.7) {$7$};
+  \node[above, font=\scriptsize] at (0.5,-0.32) {$8$};
+  \node[above left, font=\scriptsize] at (-1.1,0.95) {$7$};
+\end{tikzpicture}
+\end{document}
