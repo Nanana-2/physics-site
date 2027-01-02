@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (4.2,0.5);
+  \coordinate (B) at (1.5,3.2);
+  % P on OA with OP:PA = 2:1 -> P = 2/3 A = (2.8, 0.333)
+  \coordinate (P) at (2.8,0.3333);
+  % Q on OB with OQ:QB = 3:2 -> Q = 3/5 B = (0.9, 1.92)
+  \coordinate (Q) at (0.9,1.92);
+  % R = 4/9 A + 1/3 B = (2.3667, 1.2889)
+  \coordinate (R) at (2.3667,1.2889);
+  % S = 4/7 A + 3/7 B = (3.0429, 1.6571)
+  \coordinate (S) at (3.0429,1.6571);
+
+  \draw[line width=1.05pt] (O) -- (A) -- (B) -- cycle;
+  \draw[line width=0.8pt] (A) -- (Q);
+  \draw[line width=0.8pt] (B) -- (P);
+  \draw[line width=0.8pt, dashed] (O) -- (S);
+
+  \fill (P) circle (1.7pt) node[below, font=\scriptsize] {$P$};
+  \fill (Q) circle (1.7pt) node[left, font=\scriptsize] {$Q$};
+  \fill (R) circle (1.8pt) node[above right, font=\scriptsize] {$R$};
+  \fill (S) circle (1.7pt) node[above right, font=\scriptsize] {$S$};
+
+  \node[below left, font=\scriptsize] at (O) {$O$};
+  \node[below right, font=\scriptsize] at (A) {$A$};
+  \node[above, font=\scriptsize] at (B) {$B$};
+\end{tikzpicture}
+\end{document}

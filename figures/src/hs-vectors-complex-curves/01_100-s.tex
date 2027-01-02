@@ -1,0 +1,34 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Triangle OAB with OA=3, OB=4, AB=sqrt(13) -> a=(3,0), b=(1.5, 3.7081)? Let's check: a.b=6 => b_x = 2, b_y = sqrt(16-4) = 2*sqrt(3) = 3.4641!
+  % Wait: |b - a|^2 = (2-3)^2 + 12 = 1 + 12 = 13! EXACT!
+  % Scale by 0.9: O=(0,0), A=(2.7, 0), B=(1.8, 3.1177)
+  % E = 2/9 A + 5/12 B = (0.6 + 0.75, 1.2990) = (1.35, 1.2990)
+  % G = 1/3 A + 1/3 B = (1.5, 1.0392)
+  % H = 5/9 A + 1/6 B = (1.5 + 0.3, 0.5196) = (1.8, 0.5196)
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.7,0);
+  \coordinate (B) at (1.8,3.1177);
+  \coordinate (E) at (1.35,1.2990);
+  \coordinate (G) at (1.5,1.0392);
+  \coordinate (H) at (1.8,0.5196);
+
+  \draw[line width=1.05pt] (O) -- (A) -- (B) -- cycle;
+  % Altitudes lightly
+  \draw[dotted, line width=0.55pt] (B) -- (1.8,0);
+  \draw[dotted, line width=0.55pt] (A) -- (0.9,1.5588);
+  % Euler line E - G - H
+  \draw[line width=0.8pt, dashed] (E) -- (H);
+
+  \fill (E) circle (1.8pt) node[left, font=\scriptsize] {$E$};
+  \fill (G) circle (1.8pt) node[above right, font=\scriptsize] {$G$};
+  \fill (H) circle (1.8pt) node[below right, font=\scriptsize] {$H$};
+
+  \node[below left, font=\scriptsize] at (O) {$O$};
+  \node[below right, font=\scriptsize] at (A) {$A$};
+  \node[above, font=\scriptsize] at (B) {$B$};
+\end{tikzpicture}
+\end{document}

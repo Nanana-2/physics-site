@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (2.8,0.6);
+  \coordinate (B) at (1.1,2.0);
+  \coordinate (C) at (3.9,2.6);
+
+  \draw[->, line width=1.05pt] (O) -- (A) node[midway, below, font=\scriptsize] {$\vec{a}$};
+  \draw[->, line width=1.05pt] (O) -- (B) node[midway, left, font=\scriptsize] {$\vec{b}$};
+  \draw[dashed, line width=0.6pt] (A) -- (C);
+  \draw[dashed, line width=0.6pt] (B) -- (C);
+  \draw[->, line width=1.05pt] (O) -- (C) node[midway, above left, font=\scriptsize] {$\vec{a}+\vec{b}$};
+  \draw[->, line width=0.85pt] (B) -- (A) node[midway, above right, font=\scriptsize] {$\vec{a}-\vec{b}$};
+
+  \node[below left, font=\scriptsize] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (4.0,0.4);
+  \coordinate (B) at (1.4,3.0);
+  \coordinate (Ah) at (2.0,0.2); % 1/2 A
+  \coordinate (B2) at (2.8,6.0); % 2 B? Too tall! Scale down B: B=(1.0, 1.5), 2B=(2.0, 3.0)
+  \coordinate (B1) at (0.9,1.45);
+  \coordinate (B2s) at (1.8,2.9);
+
+  % Region: 1 <= 2s + t <= 2, s >= 0, t >= 0 -> trapezoid with vertices (0,1)B1, (0,2)B2s, (1,0)A, (0.5,0)Ah
+  \fill[black!15] (Ah) -- (A) -- (B2s) -- (B1) -- cycle;
+
+  \draw[->, line width=0.95pt] (O) -- (A) node[below right, font=\scriptsize] {$A$};
+  \draw[->, line width=0.95pt] (O) -- (B1) node[left, font=\scriptsize] {$B$};
+  \draw[line width=0.8pt] (O) -- (B2s);
+  \draw[line width=0.95pt] (Ah) -- (B1);
+  \draw[line width=0.95pt] (A) -- (B2s);
+
+  \fill (Ah) circle (1.7pt) node[below, font=\scriptsize] {$A'$};
+  \fill (B2s) circle (1.7pt) node[above left, font=\scriptsize] {$B'$};
+  \node[below left, font=\scriptsize] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

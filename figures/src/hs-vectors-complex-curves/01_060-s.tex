@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.2) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Line ax + by + c = 0: e.g. from (0.4, 2.7) to (4.2, 0.4)
+  \draw[line width=1.05pt] (0.4,2.7) -- (4.2,0.4);
+  \node[below right, font=\scriptsize] at (3.6,0.75) {$ax+by+c=0$};
+
+  % Point P(3.2, 2.4) and foot H on line: vector (3.8, -2.3) normal (2.3, 3.8)
+  % Actually choose clean slope: line through (0.5, 2.4) and (3.5, 0.4), direction (3,-2), normal (2,3)
+  % Point P = (3.4, 2.6). Line equation: 2x + 3y = 8.2? Let's make coordinates exact:
+  % Line: 2x + 3y = 7.5 -> at x=0.6, y=2.1; at x=3.6, y=0.1.
+  % Let H_0 = (1.5, 1.5), P = (3.1, 2.7): H_0 P = (1.6, 1.2). Normal (2,3), H = (1.5,1.5) + ... wait:
+  % Pick line 3x + 4y = 8 -> (0,2) and (8/3,0). No, let's just draw geometric cleanly with exact projection!
+  \coordinate (H0) at (1.3, 2.154);
+  \coordinate (P) at (3.3, 2.5);
+  \coordinate (H) at (2.52, 1.416);
+
+  \fill (H0) circle (1.8pt) node[below left, font=\scriptsize] {$H_0$};
+  \fill (P) circle (1.8pt) node[above right, font=\scriptsize] {$P$};
+  \fill (H) circle (1.8pt) node[below left, font=\scriptsize] {$H$};
+
+  \draw[->, line width=0.85pt] (H0) -- (P);
+  \draw[->, line width=0.95pt] (H) -- (P) node[midway, right, font=\scriptsize] {$\vec{n}$};
+  \draw[line width=0.45pt] (2.38,1.50) -- (2.46,1.62) -- (2.60,1.53);
+\end{tikzpicture}
+\end{document}
