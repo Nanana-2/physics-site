@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.7pt]
+  % Stars and bars: 3 + 5 + 4 = 12 -> 14 slots: 0..13
+  % Circles at 0,1,2 | bar at 3 | circles at 4,5,6,7,8 | bar at 9 | circles at 10,11,12,13
+  \foreach \i in {0,1,2, 4,5,6,7,8, 10,11,12,13} {
+    \draw[fill=black!10, line width=0.7pt] ({0.42*\i}, 0) circle (0.14);
+  }
+  \foreach \b in {3, 9} {
+    \draw[line width=1.1pt] ({0.42*\b}, -0.26) -- ({0.42*\b}, 0.26);
+  }
+  % Braces/labels for x=3, y=5, z=4
+  \draw[line width=0.5pt] (0,-0.38) -- (0.84,-0.38);
+  \node[below, font=\scriptsize] at (0.42,-0.38) {$x=3$};
+  \draw[line width=0.5pt] (1.68,-0.38) -- (3.36,-0.38);
+  \node[below, font=\scriptsize] at (2.52,-0.38) {$y=5$};
+  \draw[line width=0.5pt] (4.20,-0.38) -- (5.46,-0.38);
+  \node[below, font=\scriptsize] at (4.83,-0.38) {$z=4$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.7pt]
+  % 4 x 5 grid: x in [0,4], y in [0,5], scaled by 0.72
+  \draw[line width=0.7pt, black!80] (0,0) grid[step=0.72] (2.88,3.60);
+
+  % Points A(0,0), P(2,2), Q(3,4), B(4,5)
+  \fill (0,0) circle (2.0pt);
+  \node[below left, font=\scriptsize] at (0,0) {$A$};
+
+  \fill (1.44,1.44) circle (2.0pt);
+  \node[below right, font=\scriptsize] at (1.44,1.44) {$P$};
+
+  \draw[fill=white, line width=0.9pt] (2.16,2.88) circle (2.2pt);
+  \node[above left, font=\scriptsize] at (2.16,2.88) {$Q$};
+
+  \fill (2.88,3.60) circle (2.0pt);
+  \node[above right, font=\scriptsize] at (2.88,3.60) {$B$};
+\end{tikzpicture}
+\end{document}
