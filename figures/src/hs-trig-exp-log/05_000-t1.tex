@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % y = log_2(x) and y = log_{1/2}(x), scale x by 0.7, y by 0.75
+  \draw[->, line width=0.4pt] (-0.45,0) -- (3.3,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.0) -- (0,2.15) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = log_2(x) = ln(x)/ln(2), x from 0.28 to 4.2 -> plot param t in [-1.8, 2.0] as (0.7*2^t, 0.75*t)
+  \draw[line width=1.05pt, domain=-1.8:2.05, samples=80]
+    plot ({0.7*(2^\x)}, {0.75*\x});
+  % y = log_{1/2}(x) = -log_2(x)
+  \draw[dashed, line width=0.9pt, black!70, domain=-1.8:2.05, samples=80]
+    plot ({0.7*(2^\x)}, {-0.75*\x});
+
+  \fill (0.7,0) circle (1.8pt) node[below right, font=\scriptsize] {$1$};
+  \node[right, font=\scriptsize] at (2.25,1.45) {$y = \log_a x\;(a > 1)$};
+  \node[right, font=\scriptsize, black!75] at (2.15,-1.45) {$y = \log_a x\;(0 < a < 1)$};
+\end{tikzpicture}
+\end{document}

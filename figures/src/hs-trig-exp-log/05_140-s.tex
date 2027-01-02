@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % y = ln(1 + x) and tangent y = x at origin, scale 1.4
+  \draw[->, line width=0.4pt] (-1.2,0) -- (2.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.5) -- (0,2.2) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = ln(1 + x)
+  \draw[line width=1.05pt, domain=-0.65:1.85, samples=80]
+    plot ({1.3*\x}, {1.3*ln(1 + \x)});
+  % Tangent y = x
+  \draw[dashed, line width=0.85pt, black!70] (-1.0,-1.0) -- (2.0,2.0);
+
+  \fill (0,0) circle (1.8pt);
+  \node[right, font=\scriptsize] at (2.4,1.3) {$y = \ln(1 + x)$};
+  \node[above left, font=\scriptsize, black!75] at (1.9,1.85) {$y = x$};
+\end{tikzpicture}
+\end{document}

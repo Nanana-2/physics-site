@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Compare log_a x inequality for a > 1 vs 0 < a < 1
+  \draw[->, line width=0.4pt] (-0.4,0) -- (3.3,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.8) -- (0,1.95) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=1.05pt, domain=-1.5:1.95, samples=80]
+    plot ({0.75*(2^\x)}, {0.7*\x});
+  \draw[dashed, line width=0.9pt, black!70, domain=-1.5:1.95, samples=80]
+    plot ({0.75*(2^\x)}, {-0.7*\x});
+
+  \def\xa{1.2}
+  \def\xb{2.4}
+  \draw[dotted, line width=0.55pt] (\xa,{-0.7*ln(\xa/0.75)/ln(2)}) -- (\xa,{0.7*ln(\xa/0.75)/ln(2)});
+  \draw[dotted, line width=0.55pt] (\xb,{-0.7*ln(\xb/0.75)/ln(2)}) -- (\xb,{0.7*ln(\xb/0.75)/ln(2)});
+
+  \fill (\xa,{0.7*ln(\xa/0.75)/ln(2)}) circle (1.6pt);
+  \fill (\xb,{0.7*ln(\xb/0.75)/ln(2)}) circle (1.6pt);
+  \fill (\xa,{-0.7*ln(\xa/0.75)/ln(2)}) circle (1.6pt);
+  \fill (\xb,{-0.7*ln(\xb/0.75)/ln(2)}) circle (1.6pt);
+
+  \node[below, font=\scriptsize] at (\xa,0) {$x_1$};
+  \node[below, font=\scriptsize] at (\xb,0) {$x_2$};
+  \node[below left, font=\scriptsize] at (0.75,0) {$1$};
+  \node[right, font=\scriptsize] at (2.8,1.35) {$a > 1$};
+  \node[right, font=\scriptsize, black!75] at (2.75,-1.35) {$0 < a < 1$};
+\end{tikzpicture}
+\end{document}

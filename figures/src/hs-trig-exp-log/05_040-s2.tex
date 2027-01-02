@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Symmetry of y = 2^x and y = log_2(x) with sample symmetric points (1,2) and (2,1)
+  \draw[->, line width=0.4pt] (-1.4,0) -- (3.2,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.4) -- (0,3.2) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[dotted, line width=0.7pt, black!65] (-1.2,-1.2) -- (2.9,2.9);
+  \node[above right, font=\scriptsize, black!75] at (2.3,2.35) {$y = x$};
+
+  \draw[line width=1.05pt, domain=-1.7:1.95, samples=80]
+    plot ({0.75*\x}, {0.75*(2^\x)});
+  \draw[dashed, line width=0.95pt, domain=-1.7:1.95, samples=80]
+    plot ({0.75*(2^\x)}, {0.75*\x});
+
+  \draw[dotted, line width=0.55pt] (0.75,1.5) -- (1.5,0.75);
+  \fill (0.75,1.5) circle (1.8pt) node[above left, font=\scriptsize] {$(1,\,2)$};
+  \fill (1.5,0.75) circle (1.8pt) node[below right, font=\scriptsize] {$(2,\,1)$};
+  \fill (0,0.75) circle (1.6pt) node[left, font=\scriptsize] {$1$};
+  \fill (0.75,0) circle (1.6pt) node[below, font=\scriptsize] {$1$};
+\end{tikzpicture}
+\end{document}
