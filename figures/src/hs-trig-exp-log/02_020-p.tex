@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.0}
+  \draw[->, line width=0.4pt] (-2.6,0) -- (2.6,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.45) -- (0,2.45) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.85pt] (0,0) circle (\R);
+  \node[below right, font=\scriptsize] at (\R,0) {$1$};
+  \node[below left, font=\scriptsize] at (-\R,0) {$-1$};
+
+  % Angle -5*pi/4 = -225 deg -> terminates at 135 deg
+  \coordinate (P) at ({\R*cos(135)},{\R*sin(135)});
+  \draw[line width=1.0pt] (0,0) -- (P);
+  \draw[dashed, line width=0.6pt, black!65] (P) -- ({\R*cos(135)},0);
+
+  % Clockwise arc from 0 to -225 deg
+  \draw[->, line width=0.65pt] (0.62,0) arc (0:-225:0.62);
+  \node[below left, font=\scriptsize] at (-0.42,-0.52) {$-\dfrac{5}{4}\pi$};
+
+  \fill (P) circle (2.0pt) node[above left, font=\scriptsize] {$P$};
+\end{tikzpicture}
+\end{document}

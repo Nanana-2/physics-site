@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % y = cos(x)*cos(2x) over [0, 2pi], scale: 2pi -> 4.0 cm (pi -> 2.0 cm), y -> 1.1 cm
+  \draw[->, line width=0.4pt] (-0.35,0) -- (4.5,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.45) -- (0,1.5) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Shaded signed area under y = cos(x)*cos(2x) on [0, 2pi]
+  \fill[black!12] (0,0) -- plot[domain=0:4.0, samples=140] (\x, {1.1*cos(deg(\x*3.14159265/2.0))*cos(deg(2*\x*3.14159265/2.0))}) -- (4.0,0) -- cycle;
+
+  \draw[line width=1.05pt, domain=0:4.0, samples=140]
+    plot (\x, {1.1*cos(deg(\x*3.14159265/2.0))*cos(deg(2*\x*3.14159265/2.0))});
+
+  \node[left, font=\scriptsize] at (0,1.1) {$1$};
+  \node[left, font=\scriptsize] at (0,-1.1) {$-1$};
+
+  \foreach \xp/\lbl in {1.0/$\dfrac{\pi}{2}$, 2.0/$\pi$, 3.0/$\dfrac{3}{2}\pi$, 4.0/$2\pi$} {
+    \draw[line width=0.4pt] (\xp,-0.06) -- (\xp,0.06);
+    \node[below, font=\scriptsize] at (\xp,-0.06) {\lbl};
+  }
+
+  \fill (1.0,0) circle (1.6pt);
+  \fill (3.0,0) circle (1.6pt);
+  \node[above right, font=\scriptsize] at (2.15,0.95) {$y = \cos x \cos 2x$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.0}
+  \draw[->, line width=0.4pt] (-2.6,0) -- (2.6,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.5) -- (0,2.5) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.8pt, black!75] (0,0) circle (\R);
+
+  % theta = 32 deg, -theta = -32 deg, theta+pi = 212 deg, theta+pi/2 = 122 deg
+  \def\ang{32}
+  \coordinate (P1) at ({\R*cos(\ang)},{\R*sin(\ang)});
+  \coordinate (P2) at ({\R*cos(-\ang)},{\R*sin(-\ang)});
+  \coordinate (P3) at ({\R*cos(\ang+180)},{\R*sin(\ang+180)});
+  \coordinate (P4) at ({\R*cos(\ang+90)},{\R*sin(\ang+90)});
+
+  \draw[line width=0.9pt] (0,0) -- (P1);
+  \draw[line width=0.85pt, black!70] (0,0) -- (P2);
+  \draw[line width=0.85pt, black!70] (0,0) -- (P3);
+  \draw[dashed, line width=0.85pt] (0,0) -- (P4);
+
+  \draw[dotted, line width=0.55pt, black!60] (P1) -- (P2);
+  \draw[dotted, line width=0.55pt, black!60] (P1) -- (P3);
+
+  \draw[->, line width=0.55pt] (0.55,0) arc (0:\ang:0.55);
+  \node[right, font=\scriptsize] at (0.56,0.16) {$\theta$};
+
+  \fill (P1) circle (1.8pt) node[above right, font=\scriptsize] {$\theta$};
+  \fill (P2) circle (1.8pt) node[below right, font=\scriptsize] {$-\theta$};
+  \fill (P3) circle (1.8pt) node[below left, font=\scriptsize] {$\theta+\pi$};
+  \fill (P4) circle (1.8pt) node[above left, font=\scriptsize] {$\theta+\dfrac{\pi}{2}$};
+\end{tikzpicture}
+\end{document}

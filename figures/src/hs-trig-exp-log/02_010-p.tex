@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.2}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (\R,0);
+  \coordinate (B) at ({\R*cos(120)},{\R*sin(120)});
+
+  \fill[black!10] (O) -- (A) arc (0:120:\R) -- cycle;
+  \draw[line width=1.0pt] (O) -- (A) arc (0:120:\R) -- cycle;
+
+  \draw[->, line width=0.6pt] (0.55,0) arc (0:120:0.55);
+  \node[above right, font=\scriptsize] at (0.18,0.52) {$\dfrac{2}{3}\pi$};
+
+  \fill (O) circle (1.8pt) node[below, font=\scriptsize] {$O$};
+  \node[below, font=\scriptsize] at (1.1,-0.02) {$6$};
+  \node[above right, font=\scriptsize] at (0.65,2.1) {$l$};
+\end{tikzpicture}
+\end{document}

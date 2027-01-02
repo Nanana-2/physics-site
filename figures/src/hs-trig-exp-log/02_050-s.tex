@@ -1,0 +1,39 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % y = 2*sin(2x - pi/3) on [0, pi], scale: pi -> 3.0 cm, y -> 0.7 cm/unit
+  \draw[->, line width=0.4pt] (-0.35,0) -- (3.55,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.8) -- (0,1.9) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Reference y = 2*sin(2x) dashed
+  \draw[dashed, line width=0.65pt, black!50, domain=0:3.0, samples=100]
+    plot (\x, {1.4*sin(deg(2*(\x*3.14159265/3.0)))});
+
+  % Shifted y = 2*sin(2x - pi/3)
+  \draw[line width=1.1pt, domain=0:3.0, samples=100]
+    plot (\x, {1.4*sin(deg(2*(\x*3.14159265/3.0) - 3.14159265/3))});
+
+  \draw[dotted, line width=0.5pt, black!60] (0,1.4) -- (3.05,1.4);
+  \draw[dotted, line width=0.5pt, black!60] (0,-1.4) -- (3.05,-1.4);
+  \node[left, font=\scriptsize] at (0,1.4) {$2$};
+  \node[left, font=\scriptsize] at (0,-1.4) {$-2$};
+  \node[left, font=\scriptsize] at (0,-1.21) {$-\sqrt{3}$};
+
+  % Key points: pi/6 = 0.5, 5pi/12 = 1.25, 2pi/3 = 2.0, 11pi/12 = 2.75, pi = 3.0
+  \fill (0,-1.212) circle (1.6pt);
+  \fill (0.5,0) circle (1.8pt);
+  \fill (1.25,1.4) circle (1.8pt);
+  \fill (2.0,0) circle (1.8pt);
+  \fill (2.75,-1.4) circle (1.8pt);
+  \fill (3.0,-1.212) circle (1.6pt);
+
+  \node[below, font=\scriptsize] at (0.5,-0.06) {$\dfrac{\pi}{6}$};
+  \node[below, font=\scriptsize] at (1.25,-0.06) {$\dfrac{5}{12}\pi$};
+  \node[below left, font=\scriptsize] at (2.05,-0.04) {$\dfrac{2}{3}\pi$};
+  \node[above, font=\scriptsize] at (2.75,0.06) {$\dfrac{11}{12}\pi$};
+  \node[below right, font=\scriptsize] at (3.0,-0.04) {$\pi$};
+\end{tikzpicture}
+\end{document}
