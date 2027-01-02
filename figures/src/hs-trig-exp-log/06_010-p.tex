@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % x(t) = exp(-0.22*t)*sin(2*t) on [0, 3pi/2 + 0.5], scale x by 0.65, y by 1.8
+  % pi/4 -> 0.51, 5pi/4 -> 2.55
+  \draw[->, line width=0.4pt] (-0.3,0) -- (3.8,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-1.8) -- (0,2.1) node[above, font=\footnotesize] {$x$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Envelopes +- exp(-0.22*t)
+  \draw[dashed, line width=0.7pt, black!60, domain=0:5.4, samples=80]
+    plot ({0.65*\x}, {1.8*exp(-0.22*\x)});
+  \draw[dashed, line width=0.7pt, black!60, domain=0:5.4, samples=80]
+    plot ({0.65*\x}, {-1.8*exp(-0.22*\x)});
+
+  % Curve
+  \draw[line width=1.05pt, domain=0:5.4, samples=160]
+    plot ({0.65*\x}, {1.8*exp(-0.22*\x)*sin(deg(2*\x))});
+
+  % Tangent points t0 = pi/4, t1 = 5pi/4
+  \fill ({0.65*0.7854},{1.8*exp(-0.22*0.7854)}) circle (1.8pt);
+  \fill ({0.65*3.927},{1.8*exp(-0.22*3.927)}) circle (1.8pt);
+  \draw[dotted, line width=0.55pt] ({0.65*0.7854},0) -- ({0.65*0.7854},{1.8*exp(-0.22*0.7854)});
+  \draw[dotted, line width=0.55pt] ({0.65*3.927},0) -- ({0.65*3.927},{1.8*exp(-0.22*3.927)});
+
+  \node[below, font=\scriptsize] at ({0.65*0.7854},0) {$t_0$};
+  \node[below, font=\scriptsize] at ({0.65*3.927},0) {$t_1$};
+  \node[left, font=\scriptsize] at (0,1.8) {$1$};
+\end{tikzpicture}
+\end{document}

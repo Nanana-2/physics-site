@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Logistic curve N(t) = K / (1 + exp(-(t - t0))), t0 = 1.6, K = 2.0
+  \draw[->, line width=0.4pt] (-0.35,0) -- (3.6,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.35) -- (0,2.45) node[above, font=\footnotesize] {$N(t)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Carrying capacity asymptote y = K = 2.0
+  \draw[dashed, line width=0.65pt, black!60] (0,2.0) -- (3.4,2.0);
+  \node[left, font=\scriptsize] at (0,2.0) {$K$};
+
+  % Logistic curve
+  \draw[line width=1.05pt, domain=0:3.35, samples=100]
+    plot (\x, {2.0/(1 + exp(-1.6*(\x - 1.5)))});
+
+  % Inflection point (t0, K/2) = (1.5, 1.0)
+  \draw[dotted, line width=0.55pt] (1.5,0) -- (1.5,1.0) -- (0,1.0);
+  \fill (1.5,1.0) circle (2.0pt);
+  \node[below, font=\scriptsize] at (1.5,0) {$t_0$};
+  \node[left, font=\scriptsize] at (0,1.0) {$\dfrac{K}{2}$};
+\end{tikzpicture}
+\end{document}

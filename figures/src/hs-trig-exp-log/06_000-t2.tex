@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Beat waveform y(t) = 1.5*cos(pi*t/2)*sin(9*pi*t) for t in [0, 3.8]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.0,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-1.85) -- (0,1.95) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Beat envelopes +- 1.5*cos(0.9*x)
+  \draw[dashed, line width=0.7pt, black!65, domain=0:3.6, samples=100]
+    plot (\x, {1.5*cos(deg(0.9*\x))});
+  \draw[dashed, line width=0.7pt, black!65, domain=0:3.6, samples=100]
+    plot (\x, {-1.5*cos(deg(0.9*\x))});
+
+  % Rapid carrier wave
+  \draw[line width=0.9pt, domain=0:3.6, samples=260]
+    plot (\x, {1.5*cos(deg(0.9*\x))*sin(deg(14*\x))});
+
+  \node[left, font=\scriptsize] at (0,1.5) {$2A$};
+  \node[left, font=\scriptsize] at (0,-1.5) {$-2A$};
+\end{tikzpicture}
+\end{document}

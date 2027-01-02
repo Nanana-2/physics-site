@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Phasor addition: V1 = (3,0), V2 = (1.5, 2.598), V = (4.5, 2.598), scale 0.65
+  \draw[->, line width=0.4pt] (-0.4,0) -- (3.5,0) node[right, font=\footnotesize] {$\mathrm{Re}$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.2) node[above, font=\footnotesize] {$\mathrm{Im}$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \coordinate (V1) at (1.95,0);
+  \coordinate (V2) at (0.975,1.689);
+  \coordinate (V) at (2.925,1.689);
+
+  \draw[->, line width=0.95pt] (0,0) -- (V1);
+  \draw[->, line width=0.95pt] (0,0) -- (V2);
+  \draw[->, line width=1.15pt] (0,0) -- (V);
+
+  \draw[dashed, line width=0.6pt, black!65] (V1) -- (V);
+  \draw[dashed, line width=0.6pt, black!65] (V2) -- (V);
+
+  \draw[->, line width=0.55pt] (0.55,0) arc (0:60:0.55);
+  \node[above right, font=\scriptsize] at (0.25,0.45) {$\dfrac{\pi}{3}$};
+  \draw[->, line width=0.55pt] (0.95,0) arc (0:30:0.95);
+  \node[right, font=\scriptsize] at (0.92,0.22) {$\dfrac{\pi}{6}$};
+
+  \node[below, font=\scriptsize] at (1.95,0) {$\dot{V}_1$};
+  \node[above left, font=\scriptsize] at (V2) {$\dot{V}_2$};
+  \node[above right, font=\scriptsize] at (V) {$\dot{V}$};
+\end{tikzpicture}
+\end{document}
