@@ -1,0 +1,40 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=2.7]
+  % Axes
+  \draw[->, line width=0.4pt] (-0.15,0) -- (1.45,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.15) -- (0,1.45) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Shaded sector OAB (angle 38 deg)
+  \def\ang{38}
+  \fill[black!12] (0,0) -- (1,0) arc (0:\ang:1) -- cycle;
+
+  % Quarter circle arc
+  \draw[line width=0.9pt] (1,0) arc (0:80:1);
+
+  % Point A(1,0), B(cos, sin), T(1, tan)
+  \coordinate (A) at (1,0);
+  \coordinate (B) at ({cos(\ang)},{sin(\ang)});
+  \coordinate (T) at (1,{tan(\ang)});
+
+  % Triangle OAB and outer triangle OAT
+  \draw[line width=0.8pt] (0,0) -- (T) -- (A);
+  \draw[line width=0.8pt] (A) -- (B);
+  \draw[dotted, line width=0.6pt] (B) -- ({cos(\ang)},0);
+
+  % Angle arc
+  \draw[line width=0.6pt] (0.28,0) arc (0:\ang:0.28);
+  \node[font=\scriptsize] at (0.39,0.13) {$\theta$};
+
+  % Points and labels
+  \fill (A) circle (0.6pt);
+  \fill (B) circle (0.6pt);
+  \fill (T) circle (0.6pt);
+  \node[below, font=\scriptsize] at (1,0) {$A(1,0)$};
+  \node[above left, font=\scriptsize] at (B) {$B$};
+  \node[above right, font=\scriptsize] at (T) {$T(1,\tan\theta)$};
+\end{tikzpicture}
+\end{document}
