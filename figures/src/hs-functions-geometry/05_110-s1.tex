@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.52]
+    \fill[black!15] (4,0) -- (0,2) -- (-4,0) -- (0,-2) -- cycle;
+    \draw[->, line width=0.4pt] (-4.8,0) -- (5.0,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.8) -- (0,2.9) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw (4,0) -- (0,2) -- (-4,0) -- (0,-2) -- cycle;
+    \node[below right, font=\scriptsize] at (4,0) {$4$};
+    \node[below left, font=\scriptsize] at (-4,0) {$-4$};
+    \node[above right, font=\scriptsize] at (0,2) {$2$};
+    \node[below right, font=\scriptsize] at (0,-2) {$-2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

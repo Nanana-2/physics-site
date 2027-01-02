@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.38]
+    \draw[->, line width=0.4pt] (-1.0,0) -- (8.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-1.0) -- (0,8.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Disk (x-4)^2+(y-3)^2 <= 9
+    \fill[black!14] (4,3) circle (3);
+    \draw (4,3) circle (3);
+    % Line through O and (4,3) to max point (6.4, 4.8)
+    \draw[dashed, line width=0.7pt] (0,0) -- (6.4,4.8);
+    % Upper tangent from O: slope 24/7, touches at (4 - 3*24/25, 3 + 3*7/25) = (1.12, 3.84)
+    \draw[line width=0.75pt] (0,0) -- (2.1,7.2);
+
+    \fill (4,3) circle (4pt) node[right, font=\scriptsize] {$C(4,3)$};
+    \fill (4,0) circle (4pt) node[below, font=\scriptsize] {$(4,0)$};
+    \fill (1.12,3.84) circle (4pt) node[left, font=\scriptsize] {$T$};
+    \fill (6.4,4.8) circle (4pt);
+    \fill (1.6,1.2) circle (4pt);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

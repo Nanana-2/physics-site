@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.38]
+    \draw[->, line width=0.4pt] (-3.2,0) -- (11.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-4.8) -- (0,5.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw (6,0) circle (4);
+    \coordinate (A) at (-2,0);
+    \coordinate (B) at (4,0);
+    \coordinate (P) at (6,4);
+    \fill[black!10] (A) -- (B) -- (P) -- cycle;
+    \draw[dashed, line width=0.7pt] (A) -- (P) -- (B);
+
+    \fill (A) circle (4pt) node[below left, font=\scriptsize] {$A(-2,0)$};
+    \fill (B) circle (4pt) node[below, font=\scriptsize] {$B(4,0)$};
+    \fill (2,0) circle (4pt) node[below, font=\scriptsize] {$2$};
+    \fill (6,0) circle (3.5pt) node[below, font=\scriptsize] {$6$};
+    \fill (10,0) circle (4pt) node[below right, font=\scriptsize] {$10$};
+    \fill (P) circle (4pt) node[above, font=\scriptsize] {$(6,4)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

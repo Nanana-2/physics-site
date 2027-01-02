@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.68]
+    \fill[black!15] (0,3) -- plot[domain=0:4, samples=50] (\x, {\x*\x - 4*\x + 3}) -- (4,3) -- cycle;
+    \draw[->, line width=0.4pt] (-0.8,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-1.5) -- (0,3.9) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dashed, line width=0.85pt, domain=-0.2:4.2, samples=50] plot (\x, {\x*\x - 4*\x + 3});
+    \draw[line width=0.95pt] (-0.4,3) -- (4.4,3);
+
+    % Lattice points inside y > x^2-4x+3 and y <= 3:
+    \foreach \x/\ys in {1/{1,2,3}, 2/{0,1,2,3}, 3/{1,2,3}} {
+      \foreach \y in \ys {
+        \fill (\x,\y) circle (2.2pt);
+      }
+    }
+    % Excluded boundary intersections (0,3), (4,3)
+    \fill[white] (0,3) circle (2.3pt); \draw[line width=0.65pt] (0,3) circle (2.3pt);
+    \fill[white] (4,3) circle (2.3pt); \draw[line width=0.65pt] (4,3) circle (2.3pt);
+    \node[above left, font=\scriptsize] at (0,3) {$3$};
+    \node[below right, font=\scriptsize] at (4,0) {$4$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

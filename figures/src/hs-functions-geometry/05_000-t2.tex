@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.55]
+    \draw[->, line width=0.4pt] (-0.8,0) -- (5.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.8) -- (0,5.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Feasible polygon: (0,0), (4,0), (3,2), (0,3)
+    \fill[black!12] (0,0) -- (4,0) -- (3,2) -- (0,3) -- cycle;
+    \draw (0,0) -- (4,0) -- (3,2) -- (0,3) -- cycle;
+
+    % Objective lines x + y = k
+    \draw[dashed, line width=0.7pt] (-0.4,5.4) -- (5.2,-0.2);
+    \draw[dotted, line width=0.7pt] (-0.4,3.4) -- (3.4,-0.4);
+    \draw[->, line width=0.7pt] (2.4,0.6) -- (3.5,1.7);
+
+    \fill (3,2) circle (2.6pt) node[above right, font=\scriptsize] {$(3,2)$};
+    \node[right, font=\scriptsize] at (4.5,0.6) {$k$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

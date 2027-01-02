@@ -1,0 +1,19 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.52]
+    \draw[->, line width=0.4pt] (-2.8,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-3.5) -- (0,3.6) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \fill[black!15] (0,0) circle (2);
+    \draw (0,0) circle (2);
+    \draw[dashed, line width=0.8pt] (1,0) circle (3);
+    \fill (1,0) circle (2.6pt) node[below right, font=\scriptsize] {$1$};
+    \fill (-2,0) circle (2.6pt) node[below left, font=\scriptsize] {$-2$};
+    \fill (4,0) circle (2.6pt) node[below right, font=\scriptsize] {$4$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

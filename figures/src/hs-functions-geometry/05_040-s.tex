@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.68]
+    \draw[->, line width=0.4pt] (-0.8,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.6) -- (0,4.5) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Swept region y >= 0.5*(x-2)^2 + 1
+    \fill[black!12] (-0.5,4.125) -- plot[domain=-0.5:4.5, samples=50] (\x, {0.5*(\x-2)*(\x-2) + 1}) -- (4.5,4.125) -- cycle;
+    % Boundary y = 0.5(x-2)^2 + 1
+    \draw[line width=1.0pt, domain=-0.5:4.5, samples=50] plot (\x, {0.5*(\x-2)*(\x-2) + 1});
+    % Vertex locus y = (x-2)^2 + 1
+    \draw[dashed, line width=0.8pt, domain=0.15:3.85, samples=40] plot (\x, {(\x-2)*(\x-2) + 1});
+
+    \fill (2,1) circle (2.2pt) node[below, font=\scriptsize] {$(2,1)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
