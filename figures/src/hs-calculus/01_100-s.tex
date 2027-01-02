@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (0,0) -- (6.0,0);
+
+  % Points on number line: S_2 = 0.8, S_4 = 1.9, S = 2.65, S_5 = 3.25, S_3 = 4.0, S_1 = 5.3
+  \draw[line width=1.4pt] (1.9,0) -- (3.25,0);
+
+  \foreach \x/\lbl in {0.8/S_2, 1.9/S_4, 2.65/S, 3.25/S_5, 4.0/S_3, 5.3/S_1} {
+    \fill (\x,0) circle (2.0pt);
+    \node[below=3pt, font=\scriptsize] at (\x,0) {$\lbl$};
+  }
+
+  % Step arcs showing oscillation shrinking
+  \draw[->, line width=0.65pt, bend left=32] (5.3,0.12) to (0.8,0.12);
+  \draw[->, line width=0.65pt, bend left=32] (0.8,0.12) to (4.0,0.12);
+  \draw[->, line width=0.65pt, bend left=32] (4.0,0.12) to (1.9,0.12);
+  \draw[->, line width=0.65pt, bend left=35] (1.9,0.12) to (3.25,0.12);
+
+  % Bracket for a_5 = S_5 - S_4
+  \draw[line width=0.55pt] (1.9,-0.65) -- (1.9,-0.80) -- (3.25,-0.80) -- (3.25,-0.65);
+  \node[below, font=\scriptsize] at (2.575,-0.82) {$a_5$};
+\end{tikzpicture}
+\end{document}

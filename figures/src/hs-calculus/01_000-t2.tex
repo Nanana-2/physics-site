@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (0,0) -- (5.4,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,0) -- (0,3.1) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Outer rectangles of height 1/k on [k, k+1] for k=1,2,3,4
+  \fill[black!12] (1,0) rectangle (2,2.4);
+  \fill[black!12] (2,0) rectangle (3,1.2);
+  \fill[black!12] (3,0) rectangle (4,0.8);
+  \fill[black!12] (4,0) rectangle (5,0.6);
+
+  \draw[line width=0.7pt] (1,0) rectangle (2,2.4);
+  \draw[line width=0.7pt] (2,0) rectangle (3,1.2);
+  \draw[line width=0.7pt] (3,0) rectangle (4,0.8);
+  \draw[line width=0.7pt] (4,0) rectangle (5,0.6);
+
+  % Curve y = 2.4/x
+  \draw[line width=1.1pt, domain=0.85:5.1, samples=60] plot (\x, {2.4/\x});
+  \node[above right, font=\scriptsize] at (1.5,1.65) {$y = \dfrac{1}{x}$};
+
+  \node[below, font=\scriptsize] at (1,0) {$1$};
+  \node[below, font=\scriptsize] at (2,0) {$2$};
+  \node[below, font=\scriptsize] at (3,0) {$3$};
+  \node[below, font=\scriptsize] at (4,0) {$4$};
+  \node[below, font=\scriptsize] at (5,0) {$5$};
+  \node[left, font=\scriptsize] at (0,2.4) {$1$};
+  \draw[dotted, line width=0.55pt] (0,2.4) -- (1,2.4);
+\end{tikzpicture}
+\end{document}

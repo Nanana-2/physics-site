@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.88]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.5,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,4.3) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = x
+  \draw[dashed, line width=0.65pt] (0,0) -- (4.1,4.1);
+  \node[above right, font=\scriptsize] at (3.7,3.7) {$y = x$};
+
+  % y = (4x+3)/(x+2)
+  \draw[line width=1.1pt, domain=0:4.2, samples=60] plot (\x, {(4*\x + 3)/(\x + 2)});
+  \node[right, font=\scriptsize] at (3.2,3.45) {$y = \dfrac{4x+3}{x+2}$};
+
+  % Cobweb staircase from b_1 = 1 -> 7/3 -> 37/13 -> 3
+  \draw[line width=0.75pt] (1,0) -- (1,2.333) -- (2.333,2.333) -- (2.333,2.846) -- (2.846,2.846) -- (2.846,2.968);
+  \fill (1,0) circle (1.6pt);
+  \fill (3,3) circle (2.0pt);
+
+  \draw[dotted, line width=0.55pt] (3,0) -- (3,3);
+  \node[below, font=\scriptsize] at (1,0) {$b_1$};
+  \node[below, font=\scriptsize] at (2.333,0) {$b_2$};
+  \draw[dotted, line width=0.55pt] (2.333,0) -- (2.333,2.333);
+  \node[below, font=\scriptsize] at (3.05,0) {$3$};
+\end{tikzpicture}
+\end{document}
