@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.1}
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (\R,0);
+  \coordinate (B) at ({\R*cos(57.2958)},{\R*sin(57.2958)});
+
+  \fill[black!10] (O) -- (A) arc (0:57.2958:\R) -- cycle;
+  \draw[line width=0.7pt, black!45] (O) circle (\R);
+  \draw[line width=1.0pt] (O) -- (A);
+  \draw[line width=1.0pt] (O) -- (B);
+  \draw[line width=1.3pt] (A) arc (0:57.2958:\R);
+
+  \draw[->, line width=0.6pt] (0.58,0) arc (0:57.2958:0.58);
+  \node[right, font=\scriptsize] at (0.58,0.28) {$1\text{ rad}$};
+
+  \fill (O) circle (1.8pt) node[below left, font=\scriptsize] {$O$};
+  \fill (A) circle (1.8pt) node[right, font=\scriptsize] {$A$};
+  \fill (B) circle (1.8pt) node[above right, font=\scriptsize] {$B$};
+
+  \node[below, font=\scriptsize] at (1.05,-0.02) {$r$};
+  \node[above right, font=\scriptsize] at (1.85,1.05) {$r$};
+\end{tikzpicture}
+\end{document}

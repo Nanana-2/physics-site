@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % y = 3 * cos(2x - pi/3), x in [0, 7pi/6] mapped so pi = 2.4 cm (1 cm = pi/2.4), y scale 0.55
+  \draw[->, line width=0.4pt] (-0.4,0) -- (3.5,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.05) -- (0,2.15) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Plot y = 0.55 * 3 * cos(2 * (x*pi/2.4) - pi/3) over x in [-0.2, 3.1]
+  \draw[line width=1.05pt, domain=-0.2:3.1, samples=120]
+    plot (\x, {1.65*cos(deg(2*(\x*3.14159265/2.4) - 3.14159265/3))});
+
+  % Horizontal reference lines at y = 3 and y = -3
+  \draw[dotted, line width=0.5pt, black!60] (0,1.65) -- (2.9,1.65);
+  \draw[dotted, line width=0.5pt, black!60] (0,-1.65) -- (2.9,-1.65);
+  \node[left, font=\scriptsize] at (0,1.65) {$3$};
+  \node[left, font=\scriptsize] at (0,-1.65) {$-3$};
+  \node[left, font=\scriptsize] at (0,0.825) {$\dfrac{3}{2}$};
+
+  % Key x points: pi/6 = 0.4, 2pi/3 = 1.6, 7pi/6 = 2.8
+  \draw[dashed, line width=0.55pt, black!60] (0.4,0) -- (0.4,1.65);
+  \draw[dashed, line width=0.55pt, black!60] (1.6,0) -- (1.6,-1.65);
+  \draw[dashed, line width=0.55pt, black!60] (2.8,0) -- (2.8,1.65);
+
+  \fill (0,0.825) circle (1.7pt);
+  \fill (0.4,1.65) circle (1.7pt);
+  \fill (1.6,-1.65) circle (1.7pt);
+  \fill (2.8,1.65) circle (1.7pt);
+
+  \node[below, font=\scriptsize] at (0.4,-0.06) {$\dfrac{\pi}{6}$};
+  \node[above, font=\scriptsize] at (1.6,0.06) {$\dfrac{2}{3}\pi$};
+  \node[below, font=\scriptsize] at (2.8,-0.06) {$\dfrac{7}{6}\pi$};
+\end{tikzpicture}
+\end{document}

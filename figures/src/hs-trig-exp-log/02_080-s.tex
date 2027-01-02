@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.0}
+  % Shaded sector for cos t < -sqrt(3)/2 (150 < t < 210)
+  \fill[black!12] (0,0) -- ({\R*cos(150)},{\R*sin(150)}) arc (150:210:\R) -- cycle;
+
+  \draw[->, line width=0.4pt] (-2.6,0) -- (2.5,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.4) -- (0,2.4) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.8pt, black!75] (0,0) circle (\R);
+
+  \coordinate (A) at ({\R*cos(150)},{\R*sin(150)});
+  \coordinate (B) at ({\R*cos(210)},{\R*sin(210)});
+  \draw[dashed, line width=0.65pt] ({-\R*0.866},-2.1) -- ({-\R*0.866},2.1);
+  \node[above, font=\scriptsize] at ({-\R*0.866},2.1) {$-\dfrac{\sqrt{3}}{2}$};
+
+  \draw[dashed, line width=0.7pt] (0,0) -- (A);
+  \draw[dashed, line width=0.7pt] (0,0) -- (B);
+  \draw[line width=1.6pt] (A) arc (150:210:\R);
+  \draw[fill=white, line width=0.8pt] (A) circle (2.2pt);
+  \draw[fill=white, line width=0.8pt] (B) circle (2.2pt);
+
+  \node[above left, font=\scriptsize] at (A) {$\dfrac{5}{6}\pi$};
+  \node[below left, font=\scriptsize] at (B) {$\dfrac{7}{6}\pi$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{1.9}
+  \draw[->, line width=0.4pt] (-2.6,0) -- (2.9,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.4) -- (0,2.5) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.85pt] (0,0) circle (\R);
+  \draw[dashed, line width=0.6pt, black!65] (\R,-2.1) -- (\R,2.2);
+  \node[below right, font=\scriptsize] at (\R,0) {$1$};
+  \node[below left, font=\scriptsize] at (-\R,0) {$-1$};
+
+  % Angle theta = 40 deg with 1 full turn spiral indicator
+  \def\ang{40}
+  \coordinate (P) at ({\R*cos(\ang)},{\R*sin(\ang)});
+  \coordinate (T) at (\R,{\R*tan(\ang)});
+  \draw[line width=1.0pt] (0,0) -- (T);
+  \draw[dashed, line width=0.55pt, black!65] (P) -- ({\R*cos(\ang)},0);
+
+  \draw[->, line width=0.6pt] (0.55,0) arc (0:\ang:0.55);
+  \node[right, font=\scriptsize] at (0.58,0.18) {$\theta$};
+
+  \fill (P) circle (2.0pt) node[above left, font=\scriptsize] {$P(\cos\theta,\,\sin\theta)$};
+  \fill (T) circle (1.8pt) node[right, font=\scriptsize] {$(1,\,\tan\theta)$};
+  \node[above right, font=\scriptsize] at (\R,2.05) {$x = 1$};
+\end{tikzpicture}
+\end{document}

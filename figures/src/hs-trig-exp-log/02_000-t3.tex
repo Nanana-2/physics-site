@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % x scale: pi -> 1.5 cm, y scale: 1 -> 1.0 cm
+  \draw[->, line width=0.4pt] (-0.5,0) -- (3.9,0) node[right, font=\footnotesize] {$\theta$};
+  \draw[->, line width=0.4pt] (0,-1.45) -- (0,1.55) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = sin(theta) over [0, 2pi] (0 to 3.0)
+  \draw[line width=1.05pt, domain=0:3.25, samples=90]
+    plot (\x, {sin(deg(\x * 3.14159265 / 1.5))});
+  % y = cos(theta) dashed
+  \draw[dashed, line width=0.85pt, black!70, domain=0:3.25, samples=90]
+    plot (\x, {cos(deg(\x * 3.14159265 / 1.5))});
+
+  \draw[dotted, line width=0.5pt, black!60] (0,1) -- (3.2,1);
+  \draw[dotted, line width=0.5pt, black!60] (0,-1) -- (3.2,-1);
+
+  \node[left, font=\scriptsize] at (0,1) {$1$};
+  \node[left, font=\scriptsize] at (0,-1) {$-1$};
+
+  \foreach \xp/\lbl in {0.75/$\dfrac{\pi}{2}$, 1.5/$\pi$, 2.25/$\dfrac{3}{2}\pi$, 3.0/$2\pi$} {
+    \draw[line width=0.4pt] (\xp,-0.06) -- (\xp,0.06);
+    \node[below, font=\scriptsize] at (\xp,-0.06) {\lbl};
+  }
+
+  \node[above right, font=\scriptsize] at (0.8,1.02) {$y = \sin\theta$};
+  \node[right, font=\scriptsize, black!75] at (3.2,0.88) {$y = \cos\theta$};
+\end{tikzpicture}
+\end{document}

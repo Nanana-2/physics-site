@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % x(t) = 4*sin((pi/2)t + pi/6) for t in [0, 4.4], scale: t=1 -> 0.85 cm, x=1 -> 0.42 cm
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.1,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-2.1) -- (0,2.2) node[above, font=\footnotesize] {$x$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=1.05pt, domain=0:3.74, samples=120]
+    plot (\x, {1.68*sin(deg((3.14159265/2)*(\x/0.85) + 3.14159265/6))});
+
+  \draw[dotted, line width=0.5pt, black!60] (0,1.68) -- (3.7,1.68);
+  \draw[dotted, line width=0.5pt, black!60] (0,-1.68) -- (3.7,-1.68);
+  \node[left, font=\scriptsize] at (0,1.68) {$4$};
+  \node[left, font=\scriptsize] at (0,-1.68) {$-4$};
+  \node[left, font=\scriptsize] at (0,0.84) {$2$};
+
+  % t = 2/3 -> 0.567, t = 8/3 -> 2.267, t = 4 -> 3.4
+  \draw[dashed, line width=0.55pt, black!60] (0.567,0) -- (0.567,1.68);
+  \draw[dashed, line width=0.55pt, black!60] (2.267,0) -- (2.267,-1.68);
+  \draw[dashed, line width=0.55pt, black!60] (3.4,0) -- (3.4,0.84);
+  \draw[dotted, line width=0.5pt, black!60] (0,0.84) -- (3.4,0.84);
+
+  \fill (0,0.84) circle (1.7pt);
+  \fill (0.567,1.68) circle (1.7pt);
+  \fill (2.267,-1.68) circle (1.7pt);
+  \fill (3.4,0.84) circle (1.7pt);
+
+  \node[below, font=\scriptsize] at (0.567,-0.06) {$\dfrac{2}{3}$};
+  \node[above, font=\scriptsize] at (2.267,0.06) {$\dfrac{8}{3}$};
+  \node[below, font=\scriptsize] at (3.4,-0.06) {$4$};
+\end{tikzpicture}
+\end{document}
