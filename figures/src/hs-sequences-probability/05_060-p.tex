@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (3.3,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.6) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Gridlines every 0.5cm per unit
+  \draw[dotted, line width=0.35pt, black!35] (0,0) grid[step=0.5] (3.0,3.2);
+  \foreach \k in {1,2,3,4,5} {
+    \node[below, font=\scriptsize] at ({0.5*\k},0) {$\k$};
+  }
+  \foreach \k in {1,2,3,4,5,6} {
+    \node[left, font=\scriptsize] at (0,{0.5*\k}) {$\k$};
+  }
+
+  % Points (1,2), (2,3), (3,5), (4,4), (5,6)
+  \foreach \px/\py in {1/2, 2/3, 3/5, 4/4, 5/6} {
+    \fill ({0.5*\px},{0.5*\py}) circle (1.8pt);
+  }
+\end{tikzpicture}
+\end{document}
