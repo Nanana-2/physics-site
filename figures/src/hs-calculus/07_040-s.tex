@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (5.0,0) node[right, font=\scriptsize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.7) node[above, font=\scriptsize] {$N$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Carrying capacity K = 2.2, N_0 = 0.275 (K/N_0 - 1 = 7), inflection at t_* = ln(7)/1.2 = 1.622
+  \draw[dashed, line width=0.6pt] (0,2.2) -- (4.6,2.2);
+  \node[left, font=\scriptsize] at (0,2.2) {$K$};
+
+  \draw[line width=1.05pt, domain=0:4.5, samples=70] plot (\x, {2.2 / (1 + 7*exp(-1.2*\x))});
+
+  \fill (0,0.275) circle (1.8pt);
+  \node[left, font=\scriptsize] at (0,0.32) {$N_0$};
+
+  \fill (1.622,1.1) circle (2.0pt);
+  \draw[dotted, line width=0.55pt] (1.622,0) -- (1.622,1.1) -- (0,1.1);
+  \node[left, font=\scriptsize] at (0,1.1) {$\frac{K}{2}$};
+  \node[below, font=\scriptsize] at (1.622,0) {$t_*$};
+\end{tikzpicture}
+\end{document}

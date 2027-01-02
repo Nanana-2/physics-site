@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (3.7,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.7) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Outer quarter disk B_{sqrt(2)*R}, R = 2.0 -> sqrt(2)*R = 2.828
+  \fill[black!8] (0,0) -- (2.828,0) arc (0:90:2.828) -- cycle;
+  % Square D_R = [0, 2.0]^2
+  \fill[black!15] (0,0) rectangle (2.0,2.0);
+  % Inner quarter disk B_R
+  \fill[black!25] (0,0) -- (2.0,0) arc (0:90:2.0) -- cycle;
+
+  \draw[line width=0.9pt] (2.0,0) arc (0:90:2.0);
+  \draw[line width=0.9pt] (0,2.0) -- (2.0,2.0) -- (2.0,0);
+  \draw[line width=0.9pt, dashed] (2.828,0) arc (0:90:2.828);
+
+  \node[below, font=\scriptsize] at (2.0,0) {$R$};
+  \node[below, font=\scriptsize] at (2.828,0) {$\sqrt{2}R$};
+  \node[left, font=\scriptsize] at (0,2.0) {$R$};
+  \node[left, font=\scriptsize] at (0,2.828) {$\sqrt{2}R$};
+
+  \node[font=\scriptsize] at (0.85,0.85) {$B_R$};
+  \node[font=\scriptsize] at (1.72,1.72) {$D_R$};
+  \node[font=\scriptsize] at (2.35,2.2) {$B_{\sqrt{2}R}$};
+\end{tikzpicture}
+\end{document}

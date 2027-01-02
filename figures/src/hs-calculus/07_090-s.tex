@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (3.6,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.5) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Polar area element between r=1.55, r=2.05 and theta=28, 44 deg
+  \fill[black!22]
+    (28:1.55) -- (28:2.05) arc (28:44:2.05) -- (44:1.55) arc (44:28:1.55) -- cycle;
+  \draw[line width=0.8pt]
+    (28:1.55) -- (28:2.05) arc (28:44:2.05) -- (44:1.55) arc (44:28:1.55) -- cycle;
+
+  % Rays and arcs
+  \draw[dashed, line width=0.55pt] (0,0) -- (28:2.8);
+  \draw[dashed, line width=0.55pt] (0,0) -- (44:2.8);
+  \draw[line width=0.6pt] (0.7,0) arc (0:28:0.7);
+  \node[right, font=\scriptsize] at (0.68,0.18) {$\theta$};
+  \node[above right, font=\scriptsize] at (36:2.1) {$r\,d\theta$};
+  \node[below right, font=\scriptsize] at (28:1.75) {$dr$};
+
+  % Outer unit quarter circle
+  \draw[line width=0.95pt] (2.9,0) arc (0:90:2.9);
+  \node[below, font=\scriptsize] at (2.9,0) {$1$};
+  \node[left, font=\scriptsize] at (0,2.9) {$1$};
+\end{tikzpicture}
+\end{document}

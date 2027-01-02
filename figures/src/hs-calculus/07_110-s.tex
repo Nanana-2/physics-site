@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.8) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Endpoints a=0.7, b=4.1
+  % Base curve y(x)
+  \draw[line width=1.1pt, domain=0.7:4.1, samples=50] plot (\x, {0.8 + 0.35*(\x-0.7) + 0.35*sin(deg(3.14159*(\x-0.7)/3.4))});
+  % Varied curve y(x) + eps*eta(x)
+  \draw[line width=0.9pt, dashed, domain=0.7:4.1, samples=50] plot (\x, {0.8 + 0.35*(\x-0.7) + 0.8*sin(deg(3.14159*(\x-0.7)/3.4))});
+
+  \fill (0.7,0.8) circle (1.8pt);
+  \fill (4.1,1.99) circle (1.8pt);
+  \draw[dotted, line width=0.55pt] (0.7,0) -- (0.7,0.8);
+  \draw[dotted, line width=0.55pt] (4.1,0) -- (4.1,1.99);
+
+  % Vertical arrow showing eps*eta(x) at x=2.4
+  \draw[<->, line width=0.65pt] (2.4, 1.745) -- (2.4, 2.195) node[midway, right, font=\scriptsize] {$\varepsilon\eta(x)$};
+
+  \node[below, font=\scriptsize] at (0.7,0) {$a$};
+  \node[below, font=\scriptsize] at (4.1,0) {$b$};
+  \node[below right, font=\scriptsize] at (2.8,1.5) {$y(x)$};
+\end{tikzpicture}
+\end{document}
