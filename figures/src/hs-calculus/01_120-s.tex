@@ -1,0 +1,35 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (0,0) -- (5.5,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,2.8) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Lower rectangles on [k, k+1] with height ln(k) for k=2,3,4 (k=1 has height 0)
+  % Scale y by 1.35 * ln(x)
+  \fill[black!12] (2,0) rectangle (3,{1.35*ln(2)});
+  \fill[black!12] (3,0) rectangle (4,{1.35*ln(3)});
+  \fill[black!12] (4,0) rectangle (5,{1.35*ln(4)});
+
+  \draw[line width=0.7pt] (2,0) rectangle (3,{1.35*ln(2)});
+  \draw[line width=0.7pt] (3,0) rectangle (4,{1.35*ln(3)});
+  \draw[line width=0.7pt] (4,0) rectangle (5,{1.35*ln(4)});
+
+  % Upper rectangles on [k-1, k] with height ln(k) dashed
+  \draw[dashed, line width=0.65pt] (1,0) rectangle (2,{1.35*ln(2)});
+  \draw[dashed, line width=0.65pt] (2,{1.35*ln(2)}) -- (2,{1.35*ln(3)}) -- (3,{1.35*ln(3)});
+  \draw[dashed, line width=0.65pt] (3,{1.35*ln(3)}) -- (3,{1.35*ln(4)}) -- (4,{1.35*ln(4)});
+
+  % Curve y = 1.35 * ln(x)
+  \draw[line width=1.1pt, domain=1:5.15, samples=60] plot (\x, {1.35*ln(\x)});
+  \node[right, font=\scriptsize] at (4.5,2.28) {$y = \ln x$};
+
+  \node[below, font=\scriptsize] at (1,0) {$1$};
+  \node[below, font=\scriptsize] at (2,0) {$2$};
+  \node[below, font=\scriptsize] at (3,0) {$3$};
+  \node[below, font=\scriptsize] at (4,0) {$4$};
+  \node[below, font=\scriptsize] at (5,0) {$5$};
+\end{tikzpicture}
+\end{document}
