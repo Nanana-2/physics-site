@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Intersection of y = 2x and y = -3x + 5 at (1, 2)
+  % Scale x, y by 0.65 -> (0.65, 1.3)
+  \draw[->, line width=0.4pt] (-0.9,0) -- (2.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.75) -- (0,2.55) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = 2x: (-0.3, -0.6) to (1.15, 2.3)
+  \draw[line width=0.95pt] (-0.3,-0.6) -- (1.15,2.3);
+  % y = -3x + 5 (scaled by 0.65: Y = -3X + 3.25): X=0.3 -> Y=2.35, X=1.3 -> Y=-0.65
+  \draw[line width=0.95pt] (0.3,2.35) -- (1.3,-0.65);
+
+  % Angle alpha (for y = 2x, 63.4 deg) and beta (for y = -3x+5, 108.4 deg)
+  \coordinate (I) at (0.65,1.3);
+  \fill (I) circle (1.8pt);
+  \draw[line width=0.55pt] (I) ++(63.4:0.45) arc (63.4:108.4:0.45);
+  \node[above, font=\scriptsize] at (0.65,1.8) {$\theta$};
+
+  \node[right, font=\scriptsize] at (1.1,2.2) {$y = 2x$};
+  \node[right, font=\scriptsize] at (1.28,-0.45) {$y = -3x + 5$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.0}
+  \draw[->, line width=0.4pt] (-2.4,0) -- (2.7,0) node[right, font=\footnotesize] {$\mathrm{Re}\,z$};
+  \draw[->, line width=0.4pt] (0,-0.5) -- (0,2.55) node[above, font=\footnotesize] {$\mathrm{Im}\,z$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.8pt, black!75] (\R,0) arc (0:180:\R);
+  \node[below, font=\scriptsize] at (\R,0) {$1$};
+  \node[below, font=\scriptsize] at (-\R,0) {$-1$};
+
+  \def\anga{35}
+  \def\angb{70}
+  \def\angab{105}
+  \coordinate (Z1) at ({\R*cos(\anga)},{\R*sin(\anga)});
+  \coordinate (Z2) at ({\R*cos(\angab)},{\R*sin(\angab)});
+
+  \draw[->, line width=0.95pt] (0,0) -- (Z1);
+  \draw[->, line width=1.0pt] (0,0) -- (Z2);
+
+  \draw[->, line width=0.55pt] (0.55,0) arc (0:\anga:0.55);
+  \node[right, font=\scriptsize] at (0.54,0.2) {$\alpha$};
+  \draw[->, line width=0.55pt] ({\R*0.42*cos(\anga)},{\R*0.42*sin(\anga)}) arc (\anga:\angab:{\R*0.42});
+  \node[above right, font=\scriptsize] at (0.28,0.82) {$\beta$};
+
+  \fill (Z1) circle (1.8pt) node[above right, font=\scriptsize] {$e^{i\alpha}$};
+  \fill (Z2) circle (2.0pt) node[above left, font=\scriptsize] {$e^{i(\alpha+\beta)}$};
+\end{tikzpicture}
+\end{document}

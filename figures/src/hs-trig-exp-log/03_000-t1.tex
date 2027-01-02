@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.0}
+  \draw[->, line width=0.4pt] (-2.5,0) -- (2.6,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.35) -- (0,2.45) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.8pt, black!75] (0,0) circle (\R);
+
+  % alpha = 115 deg, beta = 35 deg
+  \def\anga{115}
+  \def\angb{35}
+  \coordinate (P) at ({\R*cos(\anga)},{\R*sin(\anga)});
+  \coordinate (Q) at ({\R*cos(\angb)},{\R*sin(\angb)});
+
+  \draw[line width=0.95pt] (0,0) -- (P);
+  \draw[line width=0.95pt] (0,0) -- (Q);
+  \draw[dashed, line width=0.85pt] (P) -- (Q);
+
+  \draw[->, line width=0.55pt] (0.55,0) arc (0:\angb:0.55);
+  \node[right, font=\scriptsize] at (0.52,0.2) {$\beta$};
+  \draw[->, line width=0.55pt] (0.85,0) arc (0:\anga:0.85);
+  \node[above, font=\scriptsize] at (0.25,0.85) {$\alpha$};
+  \draw[line width=0.55pt] ({1.15*cos(\angb)},{1.15*sin(\angb)}) arc (\angb:\anga:1.15);
+  \node[above right, font=\scriptsize] at (0.15,1.15) {$\alpha-\beta$};
+
+  \fill (P) circle (1.8pt) node[above left, font=\scriptsize] {$P(\cos\alpha,\,\sin\alpha)$};
+  \fill (Q) circle (1.8pt) node[above right, font=\scriptsize] {$Q(\cos\beta,\,\sin\beta)$};
+\end{tikzpicture}
+\end{document}
