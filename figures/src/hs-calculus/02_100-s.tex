@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.68]
+  \draw[->, line width=0.4pt] (-2.6,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.8) -- (0,5.6) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Asymptotes x=1 and y=x+1
+  \draw[dashed, line width=0.65pt] (1,-2.6) -- (1,5.4);
+  \draw[dashed, line width=0.65pt] (-2.4,-1.4) -- (4.4,5.4);
+
+  % y = (x^2+1)/(x-1) = x + 1 + 2/(x-1)
+  \draw[line width=1.05pt, domain=1.44:4.2, samples=60] plot (\x, {\x + 1 + 2/(\x - 1)});
+  \draw[line width=1.05pt, domain=-2.2:0.42, samples=60] plot (\x, {\x + 1 + 2/(\x - 1)});
+
+  \node[below left, font=\scriptsize] at (1,0) {$1$};
+  \node[above right, font=\scriptsize] at (3.2,4.4) {$y = x + 1$};
+\end{tikzpicture}
+\end{document}
