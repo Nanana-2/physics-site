@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.8pt]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.6,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.25) -- (0,2.8) node[above, font=\footnotesize] {$P(X=x)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Symmetric-like bars with mean mu
+  \foreach \k/\h in {1/0.45, 2/1.1, 3/2.1, 4/1.1, 5/0.45} {
+    \fill[black!18] ({0.72*\k - 0.18}, 0) rectangle ({0.72*\k + 0.18}, \h);
+    \draw[line width=0.6pt] ({0.72*\k - 0.18}, 0) rectangle ({0.72*\k + 0.18}, \h);
+    \node[below, font=\scriptsize] at ({0.72*\k}, 0) {$x_\k$};
+  }
+  % Mean marker
+  \draw[dashed, line width=0.7pt] ({0.72*3}, 0) -- ({0.72*3}, 2.45);
+  \node[above, font=\scriptsize] at ({0.72*3}, 2.45) {$\mu = E(X)$};
+  % Sigma span
+  \draw[<->, line width=0.6pt] ({0.72*2}, 1.55) -- ({0.72*3}, 1.55);
+  \node[above, font=\scriptsize] at ({0.72*2.5}, 1.55) {$\sigma$};
+\end{tikzpicture}
+\end{document}

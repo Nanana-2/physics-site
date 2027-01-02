@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  \draw[line width=0.7pt] (0,0) circle (0.24) node[font=\scriptsize] {$S_0$};
+  \draw[line width=0.7pt] (2.0,0) circle (0.24) node[font=\scriptsize] {$S_1$};
+  \draw[line width=0.9pt] (4.0,0) circle (0.24) node[font=\scriptsize] {$S_2$};
+  \draw[line width=0.5pt] (4.0,0) circle (0.31);
+
+  \draw[->, line width=0.8pt] (0.26,0) -- (1.74,0) node[midway, above, font=\scriptsize] {$\frac{1}{2}$};
+  \draw[->, line width=0.8pt] (2.26,0) -- (3.67,0) node[midway, above, font=\scriptsize] {$\frac{1}{2}$};
+
+  % Tail resets
+  \draw[->, line width=0.65pt, black!70] (2.0,-0.26) to[bend left=40] (0.1,-0.26);
+  \node[below, font=\scriptsize] at (1.05,-0.62) {$\frac{1}{2}$};
+
+  \draw[->, line width=0.65pt, black!70] (-0.15,0.21) to[out=135,in=45,looseness=5] (0.15,0.21);
+  \node[above, font=\scriptsize] at (0,0.68) {$\frac{1}{2}$};
+\end{tikzpicture}
+\end{document}
