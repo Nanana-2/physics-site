@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.88]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.3,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,4.3) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = x
+  \draw[dashed, line width=0.6pt] (-0.2,-0.2) -- (3.9,3.9);
+  \node[above right, font=\scriptsize] at (3.6,3.6) {$y = x$};
+
+  % f(x) = 0.25 x^2 + 0.5 on [0.4, 3.6]
+  \draw[line width=1.1pt, domain=0.4:3.4, samples=50] plot (\x, {0.25*\x*\x + 0.5});
+  \node[above left, font=\scriptsize] at (2.8,2.6) {$y = f(x)$};
+
+  % Inverse reflection (0.25 t^2 + 0.5, t)
+  \draw[line width=1.1pt, domain=0.4:3.4, samples=50] plot ({0.25*\x*\x + 0.5}, \x);
+  \node[below right, font=\scriptsize] at (2.6,2.2) {$y = f^{-1}(x)$};
+
+  % Symmetric points P(2, 1.5) and Q(1.5, 2)
+  \coordinate (P) at (2.0,1.5);
+  \coordinate (Q) at (1.5,2.0);
+  \draw[dotted, line width=0.6pt] (P) -- (Q);
+  \fill (P) circle (1.7pt);
+  \fill (Q) circle (1.7pt);
+
+  % Tangent at P (slope 1.0) and at Q (slope 1.0)? Better pick t = 2.4 -> (2.4, 1.94) slope 1.2? No: (1.4, 0.99) slope 0.7 vs (0.99, 1.4) slope 1/0.7!
+  \node[below right, font=\scriptsize] at (P) {$(a,b)$};
+  \node[above left, font=\scriptsize] at (Q) {$(b,a)$};
+\end{tikzpicture}
+\end{document}
