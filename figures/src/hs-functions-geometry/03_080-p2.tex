@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (N) at (0,1.45);
+  \coordinate (S) at (0,-1.45);
+  \coordinate (P) at (-1.25,-0.22);
+  \coordinate (Q) at (0.35,-0.45);
+  \coordinate (R) at (1.25,0.22);
+  \coordinate (T) at (-0.35,0.45);
+  \coordinate (O) at (0,0);
+
+  \draw (N) -- (P) -- (Q) -- (R) -- cycle;
+  \draw (N) -- (Q);
+  \draw (S) -- (P) -- (Q) -- (S) -- (R);
+  \draw[dashed, line width=0.65pt] (P) -- (T) -- (R);
+  \draw[dashed, line width=0.65pt] (N) -- (T) -- (S);
+  \draw[dashed, line width=0.65pt] (O) circle (0.72);
+  \node[above left, font=\scriptsize] at (-0.65,0.65) {$a$};
+\end{tikzpicture}
+\end{document}

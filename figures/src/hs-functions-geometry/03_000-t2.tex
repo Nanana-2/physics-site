@@ -1,0 +1,83 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Top: cyclic quadrilateral & alternate segment theorem
+  \begin{scope}[yshift=3.4cm]
+    % Cyclic quad
+    \begin{scope}[xshift=-1.65cm]
+      \draw (0,0) circle (1.25cm);
+      \coordinate (A) at (130:1.25);
+      \coordinate (B) at (205:1.25);
+      \coordinate (C) at (300:1.25);
+      \coordinate (D) at (35:1.25);
+      \coordinate (E) at (1.5,-1.08);
+      \draw (A) -- (B) -- (C) -- (D) -- cycle;
+      \draw[line width=0.6pt] (C) -- (E);
+      % Angles A and DCE
+      \draw[line width=0.5pt] (A) ++(-118:0.28) arc (-118:-28:0.28);
+      \draw[line width=0.5pt] (C) ++(0:0.28) arc (0:53:0.28);
+      \node[above left, font=\scriptsize] at (A) {$A$};
+      \node[left, font=\scriptsize] at (B) {$B$};
+      \node[below, font=\scriptsize] at (C) {$C$};
+      \node[above right, font=\scriptsize] at (D) {$D$};
+      \node[below, font=\scriptsize] at (E) {$E$};
+    \end{scope}
+
+    % Alternate segment theorem
+    \begin{scope}[xshift=1.65cm]
+      \draw (0,0) circle (1.25cm);
+      \coordinate (A) at (0,-1.25);
+      \coordinate (B) at (-0.98,0.78);
+      \coordinate (C) at (1.05,0.68);
+      \draw (A) -- (B) -- (C) -- cycle;
+      \draw[line width=0.7pt] (-1.3,-1.25) -- (1.45,-1.25);
+      \coordinate (T) at (1.35,-1.25);
+      \draw[line width=0.5pt] (A) ++(0:0.32) arc (0:61:0.32);
+      \draw[line width=0.5pt] (B) ++(-64:0.32) arc (-64:-3:0.32);
+      \node[below, font=\scriptsize] at (A) {$A$};
+      \node[above left, font=\scriptsize] at (B) {$B$};
+      \node[above right, font=\scriptsize] at (C) {$C$};
+      \node[below, font=\scriptsize] at (T) {$T$};
+    \end{scope}
+  \end{scope}
+
+  % Bottom: Power of a point (internal and external)
+  \begin{scope}[yshift=0cm]
+    \begin{scope}[xshift=-1.65cm]
+      \draw (0,0) circle (1.25cm);
+      \coordinate (A) at (155:1.25);
+      \coordinate (B) at (-25:1.25);
+      \coordinate (C) at (65:1.25);
+      \coordinate (D) at (-125:1.25);
+      \coordinate (P) at (-0.12,-0.15);
+      \draw (A) -- (B);
+      \draw (C) -- (D);
+      \draw[dashed, line width=0.6pt] (A) -- (C);
+      \draw[dashed, line width=0.6pt] (B) -- (D);
+      \fill (P) circle (1.5pt) node[above right, font=\scriptsize] {$P$};
+      \node[left, font=\scriptsize] at (A) {$A$};
+      \node[right, font=\scriptsize] at (B) {$B$};
+      \node[above, font=\scriptsize] at (C) {$C$};
+      \node[below, font=\scriptsize] at (D) {$D$};
+    \end{scope}
+
+    \begin{scope}[xshift=1.65cm]
+      \draw (0.3,0) circle (1.1cm);
+      \coordinate (P) at (-1.65,-0.55);
+      % Secant from P through circle centered at (0.3,0), r=1.1
+      \coordinate (A) at (-0.61,-0.61);
+      \coordinate (B) at (1.35,-0.32);
+      % Tangent point
+      \coordinate (T) at (-0.28,0.93);
+      \draw (P) -- (B);
+      \draw (P) -- (T);
+      \fill (P) circle (1.5pt) node[below left, font=\scriptsize] {$P$};
+      \fill (A) circle (1.4pt) node[below, font=\scriptsize] {$A$};
+      \fill (B) circle (1.4pt) node[below right, font=\scriptsize] {$B$};
+      \fill (T) circle (1.4pt) node[above, font=\scriptsize] {$T$};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (B) at (-1.45,0);
+  \coordinate (C) at (1.45,0);
+  \coordinate (A) at (-0.25,2.0);
+  \coordinate (E) at (0.37,1.27);
+  \coordinate (F) at (-0.68,1.29);
+
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.65pt] (B) -- (E);
+  \draw[line width=0.65pt] (C) -- (F);
+  \draw[line width=0.75pt] (E) -- (F);
+
+  \draw[line width=0.5pt] (E) ++(0.11,-0.13) -- ++(-0.13,-0.11) -- ++(-0.11,0.13);
+  \draw[line width=0.5pt] (F) ++(-0.08,-0.13) -- ++(0.13,-0.08) -- ++(0.08,0.13);
+
+  \fill (A) circle (1.4pt) node[above, font=\scriptsize] {$A$};
+  \fill (B) circle (1.4pt) node[below left, font=\scriptsize] {$B$};
+  \fill (C) circle (1.4pt) node[below right, font=\scriptsize] {$C$};
+  \fill (E) circle (1.4pt) node[right, font=\scriptsize] {$E$};
+  \fill (F) circle (1.4pt) node[left, font=\scriptsize] {$F$};
+  \node[font=\scriptsize] at (-0.98,0.22) {$64^\circ$};
+  \node[font=\scriptsize] at (0.92,0.22) {$48^\circ$};
+\end{tikzpicture}
+\end{document}

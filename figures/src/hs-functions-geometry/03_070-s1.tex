@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.30]
+    \coordinate (O1) at (0,0);
+    \coordinate (O2) at (10,0);
+    \draw (O1) circle (5);
+    \draw (O2) circle (3);
+    \draw[line width=0.6pt] (O1) -- (O2);
+
+    \coordinate (A) at (1,4.899);
+    \coordinate (B) at (10.6,2.939);
+    \coordinate (H) at (0.6,2.939);
+
+    \draw (A) -- (B);
+    \draw[line width=0.65pt] (O1) -- (A);
+    \draw[line width=0.65pt] (O2) -- (B);
+    \draw[dashed, line width=0.7pt] (O2) -- (H);
+
+    \fill (O1) circle (4.5pt) node[below left, font=\scriptsize] {$O_1$};
+    \fill (O2) circle (4.5pt) node[below right, font=\scriptsize] {$O_2$};
+    \fill (A) circle (4.5pt) node[above, font=\scriptsize] {$A$};
+    \fill (B) circle (4.5pt) node[above, font=\scriptsize] {$B$};
+    \fill (H) circle (4.5pt) node[left, font=\scriptsize] {$H$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,46 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Plane alpha
+  \coordinate (M1) at (-2.4,-0.8);
+  \coordinate (M2) at (2.2,-0.8);
+  \coordinate (M3) at (3.0,1.0);
+  \coordinate (M4) at (-1.6,1.0);
+  \fill[black!10] (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+  \draw[line width=0.7pt] (M1) -- (M2) -- (M3) -- (M4) -- cycle;
+  \node[font=\scriptsize] at (2.35,0.65) {$\alpha$};
+
+  % Line l in plane alpha
+  \coordinate (L1) at (0.3,-0.65);
+  \coordinate (L2) at (1.5,0.85);
+  \draw (L1) -- (L2);
+  \node[above right, font=\scriptsize] at (L2) {$l$};
+
+  % Points P, O, A
+  \coordinate (O) at (-0.6,0.05);
+  \coordinate (P) at (-0.6,2.1);
+  \coordinate (A) at (0.85,0.0375);
+
+  % Segments PO, OA, PA
+  \draw (P) -- (O);
+  \draw (O) -- (A);
+  \draw (P) -- (A);
+
+  % Right angle at O (PO perp OA)
+  \draw[line width=0.5pt] (O) ++(0.18,0) -- ++(0,0.18) -- ++(-0.18,0);
+  % Right angle at A (OA perp l)
+  \draw[line width=0.5pt] (A) ++(-0.17,0) -- ++(0.09,0.12) -- ++(0.17,0);
+  % Right angle marker on PA perp l
+  \draw[line width=0.5pt] (A) ++(-0.12,0.17) -- ++(0.10,0.13) -- ++(0.12,-0.17);
+
+  % Angle theta at A (dihedral angle)
+  \draw[line width=0.5pt] (A) ++(180:0.42) arc (180:125:0.42);
+  \node[font=\scriptsize] at (0.30,0.23) {$\theta$};
+
+  \fill (P) circle (1.5pt) node[above, font=\scriptsize] {$P$};
+  \fill (O) circle (1.5pt) node[left, font=\scriptsize] {$O$};
+  \fill (A) circle (1.5pt) node[below right, font=\scriptsize] {$A$};
+\end{tikzpicture}
+\end{document}

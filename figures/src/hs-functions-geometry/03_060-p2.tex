@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\r{1.15}
+  \coordinate (O) at (0.7,0);
+  \draw (O) circle (\r);
+  \coordinate (T) at (0.04,0.94);
+  \coordinate (Q) at (-1.844,-0.379);
+  \coordinate (E) at (-0.44,-0.15);
+  \coordinate (F) at (1.80,0.20);
+
+  \draw (Q) -- (T);
+  \draw (Q) -- (F);
+  \draw[line width=0.65pt] (T) -- (E);
+
+  \fill (Q) circle (1.5pt) node[below left, font=\scriptsize] {$Q$};
+  \fill (T) circle (1.5pt) node[above, font=\scriptsize] {$T$};
+  \fill (E) circle (1.5pt) node[below, font=\scriptsize] {$E$};
+  \fill (F) circle (1.5pt) node[right, font=\scriptsize] {$F$};
+
+  \node[below, font=\scriptsize] at (-1.12,-0.30) {$4$};
+  \node[below, font=\scriptsize] at (0.70,-0.02) {$5$};
+\end{tikzpicture}
+\end{document}

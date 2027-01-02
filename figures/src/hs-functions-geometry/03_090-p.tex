@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (2.3,0);
+  \coordinate (D) at (0.85,0.92);
+  \coordinate (C) at (3.15,0.92);
+  \coordinate (E) at (0,1.9);
+  \coordinate (F) at (2.3,1.9);
+  \coordinate (H) at (0.85,2.82);
+  \coordinate (G) at (3.15,2.82);
+  \coordinate (P) at (1.21,0.69);
+  \coordinate (Q) at (0.91,0.99);
+
+  \fill[black!10] (B) -- (D) -- (E) -- cycle;
+  \draw (A) -- (B) -- (C) -- (G) -- (F) -- (B);
+  \draw (E) -- (F) -- (G) -- (H) -- (E) -- (A);
+  \draw[dashed, line width=0.6pt] (A) -- (D) -- (C);
+  \draw[dashed, line width=0.6pt] (D) -- (H);
+
+  \draw[line width=0.8pt] (B) -- (D) -- (E) -- cycle;
+  \draw[dashed, line width=0.7pt] (A) -- (P);
+  \draw[dashed, line width=0.7pt] (A) -- (Q);
+
+  \fill (A) circle (1.3pt) node[below left, font=\scriptsize] {$A$};
+  \fill (B) circle (1.3pt) node[below, font=\scriptsize] {$B$};
+  \fill (C) circle (1.3pt) node[right, font=\scriptsize] {$C$};
+  \fill (D) circle (1.3pt) node[above right, font=\scriptsize] {$D$};
+  \fill (E) circle (1.3pt) node[left, font=\scriptsize] {$E$};
+  \fill (F) circle (1.3pt) node[above left, font=\scriptsize] {$F$};
+  \fill (G) circle (1.3pt) node[above right, font=\scriptsize] {$G$};
+  \fill (H) circle (1.3pt) node[above, font=\scriptsize] {$H$};
+  \fill (P) circle (1.4pt) node[above, font=\scriptsize] {$P$};
+  \fill (Q) circle (1.4pt) node[right, font=\scriptsize] {$Q$};
+
+  \node[below, font=\scriptsize] at (1.15,0) {$2\sqrt{3}$};
+  \node[above left, font=\scriptsize] at (0.45,0.45) {$2$};
+  \node[left, font=\scriptsize] at (0,0.95) {$3$};
+\end{tikzpicture}
+\end{document}
