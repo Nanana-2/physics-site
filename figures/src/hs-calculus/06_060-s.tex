@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-2.8,0) -- (3.0,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.6) -- (0,2.7) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Profile curve y = 2.0*sin(deg(pi*x/2.5)) on [0, 2.5]
+  \draw[line width=1.05pt, domain=0:2.5, samples=50] plot (\x, {2.0*sin(deg(3.14159*\x/2.5))});
+  \draw[line width=0.65pt, dashed, domain=0:2.5, samples=50] plot ({-\x}, {2.0*sin(deg(3.14159*\x/2.5))});
+
+  % Cylindrical shell at radius r = 1.45, height h = 2.0*sin(deg(pi*1.45/2.5))
+  \pgfmathsetmacro{\H}{2.0*sin(deg(3.14159*1.45/2.5))}
+  \fill[black!15] (-1.45,0) -- (-1.45,\H) -- (-1.27,\H) -- (-1.27,0) -- cycle;
+  \fill[black!15] (1.27,0) -- (1.27,\H) -- (1.45,\H) -- (1.45,0) -- cycle;
+  \draw[line width=0.75pt] (-1.45,0) -- (-1.45,\H);
+  \draw[line width=0.75pt] (1.45,0) -- (1.45,\H);
+  \draw[line width=0.55pt] (-1.27,0) -- (-1.27,\H);
+  \draw[line width=0.55pt] (1.27,0) -- (1.27,\H);
+
+  % Top and bottom ellipses of shell
+  \draw[line width=0.75pt] (0,\H) ellipse (1.45 and 0.25);
+  \draw[line width=0.55pt] (0,\H) ellipse (1.27 and 0.22);
+  \draw[line width=0.55pt, dashed] (1.45,0) arc (0:180:1.45 and 0.25);
+  \draw[line width=0.75pt] (-1.45,0) arc (180:360:1.45 and 0.25);
+
+  \node[below, font=\scriptsize] at (1.36,-0.06) {$x$};
+  \node[above right, font=\scriptsize] at (1.45,\H) {$\Delta x$};
+  \node[right, font=\scriptsize] at (2.1,1.35) {$y = f(x)$};
+\end{tikzpicture}
+\end{document}

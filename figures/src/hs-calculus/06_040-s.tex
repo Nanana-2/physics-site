@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-1.2,0) -- (3.5,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.1) -- (0,2.1) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Cardioid r = 1.4*(1 + cos theta)
+  \fill[black!10, domain=0:360, samples=120]
+    plot ({1.4*(1+cos(\x))*cos(\x)}, {1.4*(1+cos(\x))*sin(\x)}) -- cycle;
+
+  % Infinitesimal sector between theta = 32 deg and 44 deg
+  \fill[black!28, domain=32:44, samples=12]
+    (0,0) -- plot ({1.4*(1+cos(\x))*cos(\x)}, {1.4*(1+cos(\x))*sin(\x)}) -- cycle;
+  \draw[line width=0.6pt] (0,0) -- ({1.4*(1+cos(32))*cos(32)}, {1.4*(1+cos(32))*sin(32)});
+  \draw[line width=0.6pt] (0,0) -- ({1.4*(1+cos(44))*cos(44)}, {1.4*(1+cos(44))*sin(44)});
+
+  \draw[line width=1.05pt, domain=0:360, samples=120]
+    plot ({1.4*(1+cos(\x))*cos(\x)}, {1.4*(1+cos(\x))*sin(\x)});
+
+  \draw[line width=0.5pt] (0.55,0) arc (0:32:0.55);
+  \node[right, font=\scriptsize] at (0.52,0.18) {$\theta$};
+  \node[above right, font=\scriptsize] at (2.1,1.3) {$r = a(1+\cos\theta)$};
+  \node[below right, font=\scriptsize] at (2.8,0) {$2a$};
+\end{tikzpicture}
+\end{document}

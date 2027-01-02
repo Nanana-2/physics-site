@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.5,0) -- (3.9,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,3.8) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Scale: 1 unit = 2.8 cm
+  \fill[black!12, domain=0:2.8, samples=50]
+    plot (\x, {\x*\x/2.8}) -- (0,0) -- cycle;
+
+  % Line y = x and parabola y = x^2
+  \draw[line width=1.05pt] (-0.2,-0.2) -- (3.4,3.4) node[above right, font=\scriptsize] {$y = x$};
+  \draw[line width=1.05pt, domain=-0.3:3.2, samples=60] plot (\x, {\x*\x/2.8}) node[right, font=\scriptsize] {$y = x^2$};
+
+  % Point P at x=0.55*2.8 = 1.54, y=0.3025*2.8 = 0.847
+  % Foot H on y=x is s/sqrt(2) = (x+y)/2 = 1.1935
+  \pgfmathsetmacro{\px}{1.54}
+  \pgfmathsetmacro{\py}{0.847}
+  \pgfmathsetmacro{\hx}{1.1935}
+  \draw[line width=0.8pt] (\px,\py) -- (\hx,\hx) node[midway, below right, font=\scriptsize] {$r$};
+  \fill (\px,\py) circle (2pt) node[below right, font=\scriptsize] {$P$};
+  \fill (\hx,\hx) circle (1.8pt) node[above left, font=\scriptsize] {$H$};
+  \fill (2.8,2.8) circle (1.8pt) node[below right, font=\scriptsize] {$(1,1)$};
+  \draw[dotted, line width=0.55pt] (2.8,0) -- (2.8,2.8) -- (0,2.8);
+  \node[below, font=\scriptsize] at (2.8,0) {$1$};
+  \node[left, font=\scriptsize] at (0,2.8) {$1$};
+\end{tikzpicture}
+\end{document}

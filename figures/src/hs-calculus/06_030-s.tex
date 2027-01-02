@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (5.4,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.3) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Cycloid x = 0.75*(t - sin t), y = 0.75*(1 - cos t) for t in [0, 2*pi]
+  \fill[black!12, domain=0:6.2832, samples=80]
+    plot ({0.75*(\x - sin(deg(\x)))}, {0.75*(1 - cos(deg(\x)))}) -- cycle;
+  \draw[line width=1.05pt, domain=0:6.2832, samples=80]
+    plot ({0.75*(\x - sin(deg(\x)))}, {0.75*(1 - cos(deg(\x)))});
+
+  \draw[dotted, line width=0.55pt] (0,1.5) -- ({0.75*3.14159},1.5) -- ({0.75*3.14159},0);
+  \fill ({0.75*3.14159},1.5) circle (1.8pt);
+
+  \node[left, font=\scriptsize] at (0,1.5) {$2a$};
+  \node[below, font=\scriptsize] at ({0.75*3.14159},0) {$\pi a$};
+  \node[below, font=\scriptsize] at ({0.75*6.2832},0) {$2\pi a$};
+  \node[above right, font=\scriptsize] at ({0.75*3.14159},1.5) {$(\pi a,\, 2a)$};
+\end{tikzpicture}
+\end{document}
