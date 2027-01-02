@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % N(t) = N0 * (1/2)^(t/T), scale t/T = x in [0, 3.2], N0 -> 2.2 cm
+  \draw[->, line width=0.4pt] (-0.35,0) -- (3.8,0) node[right, font=\footnotesize] {$t$};
+  \draw[->, line width=0.4pt] (0,-0.35) -- (0,2.7) node[above, font=\footnotesize] {$N(t)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=1.05pt, domain=0:3.3, samples=90]
+    plot (\x, {2.2*(2^(-\x))});
+
+  % Marks at T, 2T, 3T
+  \draw[dashed, line width=0.55pt, black!60] (1,0) -- (1,1.1) -- (0,1.1);
+  \draw[dashed, line width=0.55pt, black!60] (2,0) -- (2,0.55) -- (0,0.55);
+  \draw[dashed, line width=0.55pt, black!60] (3,0) -- (3,0.275);
+
+  \fill (0,2.2) circle (1.8pt) node[left, font=\scriptsize] {$N_0$};
+  \fill (1,1.1) circle (1.8pt);
+  \fill (2,0.55) circle (1.8pt);
+  \fill (3,0.275) circle (1.6pt);
+
+  \node[left, font=\scriptsize] at (0,1.1) {$\dfrac{1}{2}N_0$};
+  \node[left, font=\scriptsize] at (0,0.55) {$\dfrac{1}{4}N_0$};
+  \node[below, font=\scriptsize] at (1,0) {$T$};
+  \node[below, font=\scriptsize] at (2,0) {$2T$};
+  \node[below, font=\scriptsize] at (3,0) {$3T$};
+\end{tikzpicture}
+\end{document}

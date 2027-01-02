@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % y = 2^(x - 1) - 2, scale y by 0.65
+  \draw[->, line width=0.4pt] (-1.6,0) -- (3.3,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.8) -- (0,2.5) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Asymptote y = -2 -> -1.3
+  \draw[dashed, line width=0.65pt, black!60] (-1.5,-1.3) -- (3.1,-1.3);
+  \node[below left, font=\scriptsize] at (0,-1.3) {$-2$};
+  \node[right, font=\scriptsize, black!70] at (1.8,-1.52) {$y = -2$};
+
+  % Curve y = 0.65*(2^(x-1) - 2)
+  \draw[line width=1.05pt, domain=-1.5:2.95, samples=80]
+    plot (\x, {0.65*(2^(\x - 1) - 2)});
+
+  \fill (0,-0.975) circle (1.8pt) node[left, font=\scriptsize] {$-\dfrac{3}{2}$};
+  \fill (2,0) circle (1.8pt) node[below right, font=\scriptsize] {$2$};
+  \node[right, font=\scriptsize] at (2.3,1.5) {$y = 2^{x - 1} - 2$};
+\end{tikzpicture}
+\end{document}

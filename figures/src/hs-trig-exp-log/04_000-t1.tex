@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % x in [-2.2, 2.2], y in [-0.4, 4.2] scaled y by 0.65
+  \draw[->, line width=0.4pt] (-2.5,0) -- (2.6,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.35) -- (0,3.1) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = 2^x (solid)
+  \draw[line width=1.05pt, domain=-2.2:2.05, samples=80]
+    plot (\x, {0.65*(2^\x)});
+  % y = (1/2)^x (dashed)
+  \draw[dashed, line width=0.9pt, black!70, domain=-2.05:2.2, samples=80]
+    plot (\x, {0.65*(2^(-\x))});
+
+  \fill (0,0.65) circle (1.8pt) node[below left, font=\scriptsize] {$1$};
+  \node[right, font=\scriptsize] at (1.6,2.15) {$y = a^x\;(a > 1)$};
+  \node[left, font=\scriptsize, black!75] at (-1.5,2.2) {$y = a^x\;(0 < a < 1)$};
+\end{tikzpicture}
+\end{document}
