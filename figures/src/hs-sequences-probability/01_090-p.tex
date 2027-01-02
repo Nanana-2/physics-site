@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \draw[->, line width=0.4pt] (-0.4,0) -- (4.8,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.7) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Triangle x >= 0, y >= 0, x + 2y <= 2n (drawn for n = 2 scaled to (4,0), (0,2))
+  \fill[black!12] (0,0) -- (4,0) -- (0,2) -- cycle;
+  \draw[line width=0.9pt] (4,0) -- (0,2);
+
+  \node[below, font=\scriptsize] at (4,0) {$2n$};
+  \node[left, font=\scriptsize] at (0,2) {$n$};
+  \node[above right, font=\scriptsize] at (1.7,1.15) {$x + 2y = 2n$};
+\end{tikzpicture}
+\end{document}

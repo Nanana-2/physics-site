@@ -1,0 +1,26 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.7pt]
+  % Group boxes / rows
+  \foreach \row/\y/\elems in {
+    1/2.4/{1},
+    2/1.6/{2, 3},
+    3/0.8/{4, 5, 6},
+    4/0.0/{7, 8, 9, 10}%
+  } {
+    \node[left, font=\scriptsize, black!70] at (-1.8, \y) {$m=\row$:};
+    \foreach \val [count=\i from 0] in \elems {
+      \pgfmathsetmacro{\xpos}{-(\row-1)*0.45 + \i*0.9}
+      \ifnum\i=0
+        \draw[fill=black!15, line width=0.7pt] (\xpos-0.36, \y-0.26) rectangle (\xpos+0.36, \y+0.26);
+      \else
+        \draw[line width=0.5pt, black!75] (\xpos-0.36, \y-0.26) rectangle (\xpos+0.36, \y+0.26);
+      \fi
+      \node[font=\footnotesize] at (\xpos, \y) {$\val$};
+    }
+    \node[right, font=\scriptsize, black!70] at (1.9, \y) {$(\row)$};
+  }
+  \node[font=\scriptsize] at (0, -0.6) {$\vdots$};
+\end{tikzpicture}
+\end{document}
