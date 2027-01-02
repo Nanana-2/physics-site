@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.52]
+    \coordinate (O) at (4,0.577);
+    \coordinate (A) at (0,0);
+    \coordinate (D) at (8,0);
+    \coordinate (B) at (2.5,4.330);
+    \coordinate (C) at (5.5,4.330);
+
+    \draw[line width=0.7pt, black!65] (O) circle (4.0415);
+    \draw[line width=1.0pt] (A) -- (B) -- (C) -- (D) -- cycle;
+
+    \fill (A) circle (3pt) node[below left, font=\scriptsize] {$A$};
+    \fill (B) circle (3pt) node[above left, font=\scriptsize] {$B$};
+    \fill (C) circle (3pt) node[above right, font=\scriptsize] {$C$};
+    \fill (D) circle (3pt) node[below right, font=\scriptsize] {$D$};
+
+    \node[left, font=\scriptsize] at (1.15,2.25) {$5$};
+    \node[above, font=\scriptsize] at (4,4.35) {$3$};
+    \node[right, font=\scriptsize] at (6.85,2.25) {$5$};
+    \node[below, font=\scriptsize] at (4,-0.1) {$8$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

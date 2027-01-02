@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{2.1}
+  \draw[->, line width=0.4pt] (-2.7,0) -- (2.7,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.4) -- (0,2.55) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=0.8pt, black!75] (\R,0) arc (0:180:\R);
+
+  % theta = 35 deg and 180-theta = 145 deg
+  \def\ang{35}
+  \coordinate (P) at ({\R*cos(\ang)},{\R*sin(\ang)});
+  \coordinate (Q) at ({-\R*cos(\ang)},{\R*sin(\ang)});
+
+  \draw[line width=0.95pt] (0,0) -- (P);
+  \draw[line width=0.95pt, black!70] (0,0) -- (Q);
+  \draw[dashed, line width=0.6pt, black!60] (Q) -- (P);
+  \draw[dashed, line width=0.6pt, black!60] (P) -- ({\R*cos(\ang)},0);
+  \draw[dashed, line width=0.6pt, black!60] (Q) -- ({-\R*cos(\ang)},0);
+
+  \draw[->, line width=0.55pt] (0.55,0) arc (0:\ang:0.55);
+  \node[right, font=\scriptsize] at (0.56,0.2) {$\theta$};
+  \draw[->, line width=0.55pt] (0.85,0) arc (0:145:0.85);
+  \node[above, font=\scriptsize] at (-0.42,0.75) {$180^\circ-\theta$};
+
+  \fill (P) circle (1.8pt) node[above right, font=\scriptsize] {$(\cos\theta,\,\sin\theta)$};
+  \fill (Q) circle (1.8pt) node[above left, font=\scriptsize] {$(-\cos\theta,\,\sin\theta)$};
+\end{tikzpicture}
+\end{document}

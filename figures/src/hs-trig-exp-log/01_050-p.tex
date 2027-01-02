@@ -1,0 +1,27 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \def\R{1.9}
+  \coordinate (O) at (0,0);
+  % Inscribed triangle with A=60, B=45, C=75
+  \coordinate (B) at ({\R*cos(195)},{\R*sin(195)});
+  \coordinate (C) at ({\R*cos(315)},{\R*sin(315)});
+  \coordinate (A) at ({\R*cos(90)},{\R*sin(90)});
+
+  \draw[line width=0.75pt, black!65] (O) circle (\R);
+  \draw[line width=1.0pt] (A) -- (B) -- (C) -- cycle;
+
+  % Angle labels
+  \node[below, font=\scriptsize] at (0,1.45) {$60^\circ$};
+  \node[above right, font=\scriptsize] at (-1.4,-0.48) {$45^\circ$};
+
+  \fill (A) circle (1.8pt) node[above, font=\scriptsize] {$A$};
+  \fill (B) circle (1.8pt) node[below left, font=\scriptsize] {$B$};
+  \fill (C) circle (1.8pt) node[below right, font=\scriptsize] {$C$};
+  \fill (O) circle (1.5pt) node[right, font=\scriptsize] {$O$};
+
+  \node[below, font=\scriptsize] at (-0.15,-1.2) {$6$};
+\end{tikzpicture}
+\end{document}

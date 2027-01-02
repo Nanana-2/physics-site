@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (3.6,0);
+  \coordinate (B) at (1.8,2.2);
+
+  \draw[->, line width=1.0pt] (O) -- (A) node[below right, font=\footnotesize] {$A$};
+  \draw[->, line width=1.0pt] (O) -- (B) node[above right, font=\footnotesize] {$B$};
+  \draw[->, line width=0.9pt, dashed] (A) -- (B);
+
+  \draw[line width=0.6pt] (0.65,0) arc (0:50.7:0.65);
+  \node[above right, font=\scriptsize] at (0.55,0.22) {$\theta$};
+
+  \fill (O) circle (1.8pt) node[below left, font=\scriptsize] {$O$};
+  \node[below, font=\scriptsize] at (1.8,-0.05) {$\boldsymbol{a}$};
+  \node[above left, font=\scriptsize] at (0.85,1.15) {$\boldsymbol{b}$};
+  \node[above right, font=\scriptsize] at (2.75,1.15) {$\boldsymbol{b} - \boldsymbol{a}$};
+\end{tikzpicture}
+\end{document}
