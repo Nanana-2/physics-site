@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Log-log plot: X = log10(x), Y = log10(y), line through (0, 1) and (2, 4)
+  % Scale X by 0.9, Y by 0.55
+  \draw[->, line width=0.4pt] (-0.6,0) -- (2.7,0) node[right, font=\footnotesize] {$\log_{10} x$};
+  \draw[->, line width=0.4pt] (0,-0.45) -- (0,2.7) node[above, font=\footnotesize] {$\log_{10} y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Line Y = 1.5 X + 1 -> in TikZ coords: (0.9*X, 0.55*(1.5*X + 1))
+  \draw[line width=1.05pt] ({0.9*(-0.4)},{0.55*(1.5*(-0.4)+1)}) -- ({0.9*2.3},{0.55*(1.5*2.3+1)});
+
+  \draw[dashed, line width=0.55pt, black!60] (1.8,0) -- (1.8,2.2) -- (0,2.2);
+  \fill (0,0.55) circle (1.8pt) node[left, font=\scriptsize] {$1$};
+  \fill (1.8,2.2) circle (1.8pt) node[above left, font=\scriptsize] {$(2,\,4)$};
+
+  \node[below, font=\scriptsize] at (1.8,0) {$2$};
+  \node[left, font=\scriptsize] at (0,2.2) {$4$};
+\end{tikzpicture}
+\end{document}

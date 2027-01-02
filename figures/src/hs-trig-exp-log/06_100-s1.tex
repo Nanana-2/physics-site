@@ -1,0 +1,18 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % 3-petal rose r = cos(3*theta), radius 1.8 cm
+  \draw[->, line width=0.4pt] (-1.6,0) -- (2.3,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-2.0) -- (0,2.0) node[above, font=\footnotesize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Parametric plot for theta in [0, 180] deg
+  \draw[line width=1.05pt, domain=0:180, samples=180]
+    plot ({1.8*cos(3*\x)*cos(\x)}, {1.8*cos(3*\x)*sin(\x)});
+
+  \fill (1.8,0) circle (1.7pt) node[below right, font=\scriptsize] {$1$};
+  \node[above right, font=\scriptsize] at (1.05,1.45) {$r = \cos 3\theta$};
+\end{tikzpicture}
+\end{document}

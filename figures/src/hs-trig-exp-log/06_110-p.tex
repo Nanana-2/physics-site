@@ -1,0 +1,42 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Coupled oscillators: wall -- k -- m1 -- k' -- m2 -- k -- wall
+  % Left wall at x = 0, right wall at x = 5.4
+  \draw[line width=1.0pt] (0,-0.45) -- (0,0.45);
+  \draw[line width=1.0pt] (5.4,-0.45) -- (5.4,0.45);
+  \foreach \y in {-0.35,-0.15,0.05,0.25} {
+    \draw[line width=0.45pt] (0,\y) -- (-0.18,\y-0.12);
+    \draw[line width=0.45pt] (5.4,\y) -- (5.58,\y+0.12);
+  }
+
+  % Springs
+  \draw[decorate, decoration={coil, aspect=0.45, segment length=3.2pt, amplitude=3pt}, line width=0.75pt]
+    (0,0) -- (1.35,0);
+  \draw[decorate, decoration={coil, aspect=0.45, segment length=3.2pt, amplitude=3pt}, line width=0.75pt]
+    (1.95,0) -- (3.45,0);
+  \draw[decorate, decoration={coil, aspect=0.45, segment length=3.2pt, amplitude=3pt}, line width=0.75pt]
+    (4.05,0) -- (5.4,0);
+
+  % Masses m1 and m2
+  \fill[black!15] (1.35,-0.32) rectangle (1.95,0.32);
+  \draw[line width=0.95pt] (1.35,-0.32) rectangle (1.95,0.32);
+  \fill[black!15] (3.45,-0.32) rectangle (4.05,0.32);
+  \draw[line width=0.95pt] (3.45,-0.32) rectangle (4.05,0.32);
+
+  \node[font=\scriptsize] at (1.65,0) {$m$};
+  \node[font=\scriptsize] at (3.75,0) {$m$};
+
+  \node[above, font=\scriptsize] at (0.68,0.18) {$k$};
+  \node[above, font=\scriptsize] at (2.7,0.18) {$k'$};
+  \node[above, font=\scriptsize] at (4.72,0.18) {$k$};
+
+  % Displacement arrows x1, x2
+  \draw[->, line width=0.65pt] (1.65,0.52) -- (2.2,0.52);
+  \node[above, font=\scriptsize] at (1.92,0.52) {$x_1$};
+  \draw[->, line width=0.65pt] (3.75,0.52) -- (4.3,0.52);
+  \node[above, font=\scriptsize] at (4.02,0.52) {$x_2$};
+\end{tikzpicture}
+\end{document}

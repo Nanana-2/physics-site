@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  % Gaussian y = 2.0 * exp(-0.8*x^2), half-max y = 1.0 at x = +- sqrt(ln(2)/0.8) = +- 0.931
+  \draw[->, line width=0.4pt] (-2.6,0) -- (2.7,0) node[right, font=\footnotesize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.35) -- (0,2.45) node[above, font=\footnotesize] {$f(x)$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  \draw[line width=1.05pt, domain=-2.3:2.3, samples=100]
+    plot (\x, {2.0*exp(-0.8*\x*\x)});
+
+  \draw[dotted, line width=0.6pt] (-0.931,0) -- (-0.931,1.0) -- (0.931,1.0) -- (0.931,0);
+  \draw[<->, line width=0.7pt] (-0.931,0.5) -- (0.931,0.5);
+  \node[above right, font=\scriptsize] at (0.05,0.5) {$\Delta x$};
+
+  \fill (0,2.0) circle (1.7pt) node[above right, font=\scriptsize] {$A$};
+  \fill (0,1.0) circle (1.5pt) node[above right, font=\scriptsize] {$\dfrac{A}{2}$};
+\end{tikzpicture}
+\end{document}
