@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.95]
+  \draw[->, line width=0.4pt] (-0.3,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-0.3) -- (0,3.8) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % Curve y = 0.25 x^2 + 0.4
+  \draw[line width=1.1pt, domain=0.3:4.2, samples=60] plot (\x, {0.2*\x*\x + 0.4});
+
+  % Points P(1.2, 0.688) and Q(3.4, 2.712)
+  \coordinate (P) at (1.2, {0.2*1.2*1.2 + 0.4});
+  \coordinate (Q) at (3.4, {0.2*3.4*3.4 + 0.4});
+
+  % Secant line PQ
+  \draw[dashed, line width=0.75pt] (0.5, 0.044) -- (4.0, 3.264);
+  % Tangent line at P: slope = 0.4 * 1.2 = 0.48
+  \draw[line width=0.8pt] (0.2, {0.688 - 0.48*1.0}) -- (3.8, {0.688 + 0.48*2.6});
+
+  % Guides
+  \draw[dotted, line width=0.55pt] (1.2,0) -- (P);
+  \draw[dotted, line width=0.55pt] (3.4,0) -- (Q);
+  \draw[dotted, line width=0.55pt] (P) -- (3.4,0.688);
+
+  \fill (P) circle (1.8pt);
+  \fill (Q) circle (1.8pt);
+  \node[below, font=\scriptsize] at (1.2,0) {$a$};
+  \node[below, font=\scriptsize] at (3.4,0) {$a + h$};
+  \node[above left, font=\scriptsize] at (P) {$P$};
+  \node[above left, font=\scriptsize] at (Q) {$Q$};
+  \node[right, font=\scriptsize] at (3.4,1.7) {$f(a+h)-f(a)$};
+  \node[below, font=\scriptsize] at (2.3,0.68) {$h$};
+\end{tikzpicture}
+\end{document}
