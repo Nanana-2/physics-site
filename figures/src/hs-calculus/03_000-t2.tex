@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt, scale=0.85]
+  \draw[->, line width=0.4pt] (-1.6,0) -- (4.2,0) node[right, font=\scriptsize] {$x$};
+  \draw[->, line width=0.4pt] (0,-1.6) -- (0,4.2) node[above, font=\scriptsize] {$y$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % y = x
+  \draw[dashed, line width=0.6pt] (-1.4,-1.4) -- (3.8,3.8);
+
+  % y = e^x
+  \draw[line width=1.1pt, domain=-1.4:1.35, samples=60] plot (\x, {exp(\x)});
+  \node[left, font=\scriptsize] at (1.3,3.6) {$y = e^x$};
+
+  % y = ln x
+  \draw[line width=1.1pt, domain=0.22:3.9, samples=60] plot (\x, {ln(\x)});
+  \node[below right, font=\scriptsize] at (3.2,1.15) {$y = \ln x$};
+
+  % Tangents at (0,1) and (1,0) both slope 1
+  \draw[dotted, line width=0.75pt] (-1.1,-0.1) -- (1.4,2.4);
+  \draw[dotted, line width=0.75pt] (0.0,-1.0) -- (2.5,1.5);
+
+  \fill (0,1) circle (1.8pt);
+  \fill (1,0) circle (1.8pt);
+  \node[above left, font=\scriptsize] at (0,1) {$1$};
+  \node[below right, font=\scriptsize] at (1,0) {$1$};
+\end{tikzpicture}
+\end{document}
