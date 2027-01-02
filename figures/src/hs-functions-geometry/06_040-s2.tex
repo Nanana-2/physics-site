@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.38]
+    \draw[->, line width=0.4pt] (-5.8,0) -- (5.2,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.0) -- (0,3.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dashed, line width=0.7pt, domain=-5.5:4, samples=50] plot (\x, {-sqrt(-\x + 4) + 2});
+    \draw[line width=1.25pt, domain=-5:3, samples=45] plot (\x, {-sqrt(-\x + 4) + 2});
+
+    \draw[dotted, line width=0.6pt] (-5,0) -- (-5,-1) -- (0,-1);
+    \draw[dotted, line width=0.6pt] (3,0) -- (3,1) -- (0,1);
+    \draw[dotted, line width=0.6pt] (4,0) -- (4,2) -- (0,2);
+
+    \fill (-5,-1) circle (3.5pt);
+    \fill (3,1) circle (3.5pt);
+    \fill (4,2) circle (3.2pt);
+
+    \node[above, font=\scriptsize] at (-5,0) {$-5$};
+    \node[below, font=\scriptsize] at (3,0) {$3$};
+    \node[below, font=\scriptsize] at (4,0) {$4$};
+    \node[right, font=\scriptsize] at (0,-1) {$-1$};
+    \node[left, font=\scriptsize] at (0,1) {$1$};
+    \node[left, font=\scriptsize] at (0,2) {$2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

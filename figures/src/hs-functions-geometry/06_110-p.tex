@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.65]
+    \draw[->, line width=0.4pt] (-2.6,0) -- (2.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.6) -- (0,3.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % y = cosh x = (e^x + e^-x)/2
+    \draw[line width=1.0pt, domain=-1.75:1.75, samples=50] plot (\x, {0.5*(exp(\x) + exp(-\x))});
+    % y = sinh x = (e^x - e^-x)/2
+    \draw[dashed, line width=0.9pt, domain=-1.65:1.65, samples=50] plot (\x, {0.5*(exp(\x) - exp(-\x))});
+
+    \fill (0,1) circle (2.2pt) node[above left, font=\scriptsize] {$1$};
+    \node[right, font=\scriptsize] at (1.55,2.5) {$\cosh x$};
+    \node[right, font=\scriptsize] at (1.55,1.8) {$\sinh x$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

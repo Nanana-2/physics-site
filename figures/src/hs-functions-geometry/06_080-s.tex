@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.45]
+    \draw[->, line width=0.4pt] (-2.8,0) -- (7.2,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-1.5) -- (0,5.8) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % (f o g)(x) = sqrt(4 - x^2) (-2 <= x <= 2)
+    \draw[line width=1.05pt] (2,0) arc (0:180:2);
+    % (g o f)(x) = 6 - x (x >= 1)
+    \draw[dashed, line width=0.95pt] (1,5) -- (6.8,-0.8);
+
+    \fill (1,5) circle (3pt) node[above right, font=\scriptsize] {$(1,5)$};
+    \fill (6,0) circle (2.8pt) node[above right, font=\scriptsize] {$6$};
+    \node[below, font=\scriptsize] at (-2,0) {$-2$};
+    \node[below, font=\scriptsize] at (2,0) {$2$};
+    \node[above left, font=\scriptsize] at (0,2) {$2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

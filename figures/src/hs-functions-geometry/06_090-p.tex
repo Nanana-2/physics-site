@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.62]
+    \draw[->, line width=0.4pt] (-2.6,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.6) -- (0,2.8) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \foreach \k in {-2, 0, 2} {
+      \draw[line width=1.0pt] (\k,0) -- ({\k+2},2);
+      \fill (\k,0) circle (2.2pt);
+      \fill[white] ({\k+2},2) circle (2.2pt);
+      \draw[line width=0.65pt] ({\k+2},2) circle (2.2pt);
+      \draw[dotted, line width=0.55pt] ({\k+2},2) -- ({\k+2},0);
+    }
+    \node[below, font=\scriptsize] at (-2,0) {$-2$};
+    \node[below, font=\scriptsize] at (2,0) {$2$};
+    \node[below, font=\scriptsize] at (4,0) {$4$};
+    \node[above left, font=\scriptsize] at (0,2) {$2$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

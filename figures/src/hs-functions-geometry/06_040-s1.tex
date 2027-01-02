@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.52]
+    \draw[->, line width=0.4pt] (-0.8,0) -- (7.5,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-0.8) -- (0,4.5) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dotted, line width=0.6pt] (3,0) -- (3,1) -- (0,1);
+    \draw[dotted, line width=0.6pt] (5,0) -- (5,3) -- (0,3);
+    \draw[line width=1.0pt, domain=3:7.2, samples=45] plot (\x, {sqrt(2*\x - 6) + 1});
+    \fill (3,1) circle (2.6pt);
+    \fill (5,3) circle (2.6pt) node[above left, font=\scriptsize] {$(5,3)$};
+
+    \node[below, font=\scriptsize] at (3,0) {$3$};
+    \node[below, font=\scriptsize] at (5,0) {$5$};
+    \node[left, font=\scriptsize] at (0,1) {$1$};
+    \node[left, font=\scriptsize] at (0,3) {$3$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

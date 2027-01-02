@@ -1,0 +1,20 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.46]
+    \draw[->, line width=0.4pt] (-2.6,0) -- (4.8,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-4.6) -- (0,2.2) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    % Unit circle
+    \draw[dotted, line width=0.75pt] (0,0) circle (1);
+    % Scaled and translated ellipse: center (1,-2), a=3, b=2
+    \draw[line width=1.0pt] (1,-2) ellipse (3 and 2);
+    \fill (1,-2) circle (3pt) node[below right, font=\scriptsize] {$(1,-2)$};
+    \fill (4,-2) circle (2.6pt) node[right, font=\scriptsize] {$(4,-2)$};
+    \fill (1,0) circle (2.6pt) node[above right, font=\scriptsize] {$1$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

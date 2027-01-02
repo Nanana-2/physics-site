@@ -1,0 +1,22 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.9pt]
+  \begin{scope}[scale=0.58]
+    \draw[->, line width=0.4pt] (-2.6,0) -- (4.0,0) node[right, font=\scriptsize] {$x$};
+    \draw[->, line width=0.4pt] (0,-2.6) -- (0,4.0) node[above, font=\scriptsize] {$y$};
+    \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+    \draw[dashed, line width=0.65pt] (-2.2,-2.2) -- (3.6,3.6) node[above right, font=\scriptsize] {$y=x$};
+    % y = sqrt(x+2) (x>=-2)
+    \draw[line width=1.0pt, domain=-2:3.6, samples=60] plot (\x, {sqrt(\x + 2)});
+    % y = x^2 - 2 (x>=0)
+    \draw[line width=0.95pt, dotted, domain=0:2.4, samples=45] plot (\x, {\x*\x - 2});
+
+    \fill (-2,0) circle (2.4pt) node[below, font=\scriptsize] {$-2$};
+    \fill (0,-2) circle (2.4pt) node[left, font=\scriptsize] {$-2$};
+    \fill (2,2) circle (2.6pt) node[above left, font=\scriptsize] {$(2,2)$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
