@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>=Stealth, line width=0.7pt]
+  \draw[->, line width=0.4pt] (-0.25,0) -- (4.4,0) node[right, font=\footnotesize] {$n$};
+  \draw[->, line width=0.4pt] (0,-1.7) -- (0,1.7) node[above, font=\footnotesize] {$X_n$};
+  \node[below left, font=\scriptsize] at (0,0) {$O$};
+
+  % +- sqrt(n) envelopes: scale x = 0.4 per step (n=0..9 -> 0..3.6), y = 0.45
+  \draw[dashed, line width=0.75pt, black!70, domain=0:3.7, samples=60]
+    plot (\x, {0.45*sqrt(\x/0.4)});
+  \draw[dashed, line width=0.75pt, black!70, domain=0:3.7, samples=60]
+    plot (\x, {-0.45*sqrt(\x/0.4)});
+
+  \node[above left, font=\scriptsize] at (3.7,1.42) {$\sqrt{n}$};
+  \node[below left, font=\scriptsize] at (3.7,-1.42) {$-\sqrt{n}$};
+
+  % Sample random walk path (9 steps)
+  \draw[line width=0.9pt] (0,0) -- (0.4,0.45) -- (0.8,0) -- (1.2,0.45) -- (1.6,0.9) -- (2.0,0.45) -- (2.4,0.9) -- (2.8,1.35) -- (3.2,0.9) -- (3.6,1.35);
+  % Another sample path
+  \draw[line width=0.65pt, black!55] (0,0) -- (0.4,-0.45) -- (0.8,-0.9) -- (1.2,-0.45) -- (1.6,-0.9) -- (2.0,-1.35) -- (2.4,-0.9) -- (2.8,-0.45) -- (3.2,-0.9) -- (3.6,-0.45);
+\end{tikzpicture}
+\end{document}

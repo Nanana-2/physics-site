@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[line width=0.7pt]
+  % Left: Regular tetrahedron ABCD
+  \coordinate (B) at (-2.4,-0.65);
+  \coordinate (C) at (-1.0,-0.85);
+  \coordinate (D) at (-0.5,-0.25);
+  \coordinate (A) at (-1.5,1.0);
+
+  \draw[line width=0.8pt] (A) -- (B) -- (C) -- cycle;
+  \draw[line width=0.8pt] (A) -- (D) -- (C);
+  \draw[dashed, line width=0.6pt, black!65] (B) -- (D);
+
+  \fill (A) circle (1.5pt); \node[above, font=\scriptsize] at (A) {$A$};
+  \fill (B) circle (1.5pt); \node[below left, font=\scriptsize] at (B) {$B$};
+  \fill (C) circle (1.5pt); \node[below right, font=\scriptsize] at (C) {$C$};
+  \fill (D) circle (1.5pt); \node[right, font=\scriptsize] at (D) {$D$};
+
+  % Right: Square ABCD
+  \coordinate (SA) at (1.0,0.85);
+  \coordinate (SB) at (1.0,-0.65);
+  \coordinate (SC) at (2.5,-0.65);
+  \coordinate (SD) at (2.5,0.85);
+
+  \draw[line width=0.8pt] (SA) -- (SB) -- (SC) -- (SD) -- cycle;
+  \fill (SA) circle (1.5pt); \node[above left, font=\scriptsize] at (SA) {$A$};
+  \fill (SB) circle (1.5pt); \node[below left, font=\scriptsize] at (SB) {$B$};
+  \fill (SC) circle (1.5pt); \node[below right, font=\scriptsize] at (SC) {$C$};
+  \fill (SD) circle (1.5pt); \node[above right, font=\scriptsize] at (SD) {$D$};
+\end{tikzpicture}
+\end{document}
